@@ -1,0 +1,50 @@
+# Structured prospective study-plan summary from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
+# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-CR-P07",
+  "study_type": "empirical",
+  "research_question": "Czy zdecydowany ton błędnej rekomendacji AI zwiększa ryzyko zmiany prawidłowej decyzji na nieprawidłową?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Wśród prób z poprawną decyzją wstępną błędna rekomendacja przedstawiona zdecydowanie częściej prowadzi do błędnej decyzji końcowej niż identyczna rekomendacja ostrożna.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "W próbach początkowej niezgodności z rekomendacją zdecydowany ton zmniejsza różnicę prawdopodobieństw przyjęcia poprawnej i błędnej porady.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Eksploracyjnie: pewność własnego osądu przed ekspozycją moderuje wpływ tonu.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Powtarzane próby online w układzie 2×2: ton i poprawność rekomendacji niezależnie losowane po decyzji wstępnej; zamrożone bodźce, równoważność treści.",
+    "unit_of_analysis": "Próba z klastrowaniem na poziomie uczestnika; wnioskowanie warunkowe względem banku zadań.",
+    "population": "Osoby pełnoletnie",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Marginalna różnica ryzyka przejścia od poprawnej decyzji wstępnej do błędnej końcowej (ton zdecydowany minus ostrożny), tylko próby z błędną poradą i prawidłową decyzją wstępną.",
+      "unit": "różnica ryzyka",
+      "definition": "Marginalna różnica ryzyka przejścia od poprawnej decyzji wstępnej do błędnej końcowej (ton zdecydowany minus ostrożny), tylko próby z błędną poradą i prawidłową decyzją wstępną."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Estymator Hájeka z równą wagą kwalifikujących się prób, 95% PU z klastrową wariancją funkcji wpływu i kwantylem t; H1 tylko gdy dolna granica >0.",
+      "Wrażliwość na braki przez skrajne przypisania, model logistyczny dodatkowy; H2 kontrast marginalnych różnic ryzyk w próbach początkowej niezgodności, H3 eksploracyjna."
+    ],
+    "validation": "Niezależna ocena klucza i treści, pilotaż tonu, symulacja dokładnego estymatora, uprzednia ocena etyczna i debriefing. Liczebność niezamrożona."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

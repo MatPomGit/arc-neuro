@@ -1,0 +1,55 @@
+# Structured prospective study-plan summary from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
+# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-CR-P06",
+  "study_type": "empirical",
+  "research_question": "Czy krótka edukacja o ograniczeniach AI i krytycznej weryfikacji poprawia trafność osądu w nowych zadaniach bez AI względem neutralnej lekcji?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Wyższy odsetek trafnych odpowiedzi w bezpośrednim postteście po korekcie wyniku bazowego.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Przewaga również w nowych zadaniach po siedmiu dniach.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Niższy wynik Briera; kalibracja sensu stricto wymaga osobnej oceny.",
+      "status": "proposed"
+    },
+    {
+      "id": "H4",
+      "statement": "Wyższy wynik rubryki jakości uzasadnienia.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Dwuramienny eksperyment online, randomizacja warstwowa 1:1 po preteście, 15-minutowe szkolenie i aktywna kontrola; bezpośredni i siedmiodniowy posttest na równoważonych formach bez AI.",
+    "unit_of_analysis": "Uczestnik",
+    "population": "Pełnoletnie osoby polskojęzyczne",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Proporcja poprawnych odpowiedzi w bezpośrednim postteście; efekt przydziału niezależnie od zaangażowania.",
+      "unit": "punkty procentowe",
+      "definition": "Proporcja poprawnych odpowiedzi w bezpośrednim postteście; efekt przydziału niezależnie od zaangażowania."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "ANCOVA wyniku bezpośredniego z wynikiem bazowym, warstwą randomizacji i kolejnością form; HC3 i 95% PU, dwustronny test H1.",
+      "Wtórne pomiary transferu, Brier i rubryka uzasadnienia; kontrola braków i analizy wrażliwości MCAR/MAR/MNAR. Scenariusze liczebności są orientacyjne."
+    ],
+    "validation": "Niezależna ocena klucza, pilotaże poznawczy i ilościowy, równoważność form i rzetelność, symulacje własności estymatora, etyka i zamrożenie protokołu przed rekrutacją."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
