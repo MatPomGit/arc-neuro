@@ -1,0 +1,50 @@
+# Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
+# Source protocol remains authoritative; null is not an approved value.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AAL-P02",
+  "study_type": "empirical",
+  "research_question": "Czy kontekstowa adaptacja prezentacji funkcji inteligentnego domu w symulacji 2D zmienia deklarowane wymagania umysłowe względem interfejsu statycznego?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Poprawna adaptacja przy stabilnym układzie wiąże się z niższymi deklarowanymi wymaganiami umysłowymi niż interfejs statyczny.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Korzyść adaptacji jest większa w scenariuszach złożonych niż prostych (kontrast interakcji).",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "H3a: nietrafna adaptacja zwiększa wymagania umysłowe przy zachowaniu stabilności układu. H3b: zmiana położenia kontrolek zwiększa wymagania umysłowe przy zachowaniu trafności adaptacji.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Kontrolowane porównanie wariantów interfejsu 2D w porównywalnych scenariuszach; trafność adaptacji, stabilność układu i poziom złożoności muszą zostać określone przed pomiarem.",
+    "unit_of_analysis": "Oceny po scenariuszu z zależnością obserwacji pochodzących od uczestników i scenariuszy.",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Deklarowane wymagania umysłowe",
+      "unit": "punkty skali",
+      "definition": "Średnia różnica oceny po scenariuszu: poprawna adaptacja o stabilnym układzie minus interfejs statyczny; przykładowo mental demand NASA-TLX. Wagi scenariuszy i obsługa prób przerwanych do zamrożenia."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Oszacować średni kontrast adaptacja minus statyczny dla wcześniej zdefiniowanego rozkładu scenariuszy, z przedziałem niepewności i analizą braków.",
+      "H2 dotyczy interakcji; H3a i H3b odrębnych kontrastów trafności i stabilności. Status drugorzędowy zależy od kontroli wielokrotności."
+    ],
+    "validation": "Wybór skali i populacji, kalibracja scenariuszy, pilotaż, analiza precyzji i zatwierdzenie etyczne przed akwizycją."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

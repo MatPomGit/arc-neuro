@@ -1,0 +1,40 @@
+# Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
+# Source protocol remains authoritative; null is not an approved value.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AAL-P08",
+  "study_type": "empirical",
+  "research_question": "Czy rodzaj przypomnienia różnicuje prawdopodobieństwo poprawnego wykonania odroczonego zamiaru w ustalonym oknie po przerwaniu zadania?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Hipoteza dwustronna: prawdopodobieństwo poprawnej realizacji zamiaru różni się między przypomnieniem kontekstowym a czasowym. Brak uprzednio przyjętego kierunku.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Kontrolowany eksperyment behawioralny w symulacji 2D; przypomnienie kontekstowe wobec czasowego, z wyrównaniem liczby, treści i widoczności komunikatów. Układ wewnątrzosobniczy jest wariantem roboczym.",
+    "unit_of_analysis": "Okazja do realizacji zamiaru, z zależnością prób w obrębie uczestników i scenariuszy.",
+    "population": "Dorośli zdolni do świadomej zgody i obsługi interfejsu 2D po instruktażu; kryteria wymagają zatwierdzenia.",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Poprawna realizacja odroczonego zamiaru",
+      "unit": "różnica ryzyk w punktach procentowych",
+      "definition": "Marginalna różnica prawdopodobieństw poprawnego wykonania zamiaru w określonym oknie: przypisanie do przypomnienia kontekstowego minus czasowego."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Regresja logistyczna z efektami uczestnika i scenariusza oraz marginalną standaryzacją przewidywań; przedział niepewności uwzględniający zależności.",
+      "Dwustronny test H1; odróżnić ważne okazje bez wykonania od utraty danych i awarii. Wtórne wyniki eksploracyjne, ewentualna kontrola Holma po zdefiniowaniu rodziny."
+    ],
+    "validation": "Zamrozić randomizację, definicję ważnej okazji, okno, reguły braków, model i liczebność przed rekrutacją; pilotaż i etyka."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

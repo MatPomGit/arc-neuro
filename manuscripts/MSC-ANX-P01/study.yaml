@@ -1,0 +1,55 @@
+# Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
+# Source protocol remains authoritative; null is not an approved value.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-ANX-P01",
+  "study_type": "empirical",
+  "research_question": "Czy nasilenie objawów lękowych współwystępuje z kosztami przełączania reguł i strategiami wyboru przy ryzyku i niejednoznaczności?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Większy wynik GAD-7 wiąże się z większym kosztem przełączania po kontroli szybkości bazowej i uprzednio wybranych współzmiennych.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Warunkowo względem różnicy wartości oczekiwanej i wariancji wyższy GAD-7 wiąże się z rzadszym wyborem opcji o większej wariancji.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Warunkowo względem nominalnego kontrastu wypłat i szerokości przedziału wyższy GAD-7 wiąże się z rzadszym wyborem opcji o nieznanych prawdopodobieństwach.",
+      "status": "proposed"
+    },
+    {
+      "id": "H4",
+      "statement": "Eksploracyjnie: związki z decyzjami pozostają po uwzględnieniu indywidualnego kosztu przełączania.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Badanie przekrojowe online: GAD-7, zadanie przełączania reguł oraz zadania decyzji przy ryzyku i niejednoznaczności.",
+    "unit_of_analysis": "Uczestnik dla głównego kosztu przełączania; próby zagnieżdżone w uczestniku dla modeli dodatkowych.",
+    "population": "Pełnoletni użytkownicy komputera z klawiaturą.",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Koszt przełączania reguł",
+      "unit": "ms na 5 punktów GAD-7",
+      "definition": "Średnia różnica kosztu przełączania związana z pięciopunktową różnicą GAD-7 przy ustalonych współzmiennych."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Regresja wieloraka kosztu przełączania na GAD-7 i ustalone współzmienne; diagnostyka reszt i regresja odporna jako analiza wrażliwości.",
+      "Model mieszany prób z interakcją przełączenie–GAD-7; model logistyczny trafności i odrębny model logistyczny wyborów. H2 i H3 z korektą Holma; H4 eksploracyjna."
+    ],
+    "validation": "Projekt pilotażu i plan analiz pozostają prospektywne; ustalić jakość techniczną, liczebność, obsługę braków i etykę. Wstępny cel liczebności nie jest zatwierdzonym N."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
