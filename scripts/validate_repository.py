@@ -42,7 +42,7 @@ REQUIRED = (
     "docs/architecture/README.md", "docs/architecture/portfolio-boundaries.md",
     "docs/architecture/data-flow.md", "docs/architecture/reproducibility.md",
     "docs/security/threat-model.md", "docs/security/incident-response.md",
-    "docs/operations/runbook.md", "docs/adr/README.md",
+    "docs/runbook.md", "docs/adr/README.md",
     "docs/adr/0001-ownership-boundaries.md", "docs/adr/0002-publication-boundaries.md",
     "docs/adr/0003-issue-autonomy-boundaries.md", "config/documentation-policy.json",
     "config/pages-policy.json", "config/issues-policy.json",
