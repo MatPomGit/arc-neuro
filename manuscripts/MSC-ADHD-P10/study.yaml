@@ -1,0 +1,38 @@
+# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-ADHD-P10",
+  "study_type": "simulation",
+  "research_question": null,
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Przy dodatniej częstości definitywnego porzucenia zadania estymator skumulowanej częstości powrotu uwzględniający porzucenie ma mniejsze bezwzględne obciążenie prawdopodobieństwa powrotu do 30 s niż dopełnienie estymatora Kaplana i Meiera cenzorujące porzucenie.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "W symulacji referencją jest prawdopodobieństwo zadane przez generator. Należy oddzielić administracyjny koniec okna, definitywne porzucenie i utratę pomiaru; zależną od niewidocznego stanu utratę obserwacji zbada analiza wrażliwości. Porównanie obejmie scenariusz kontrolny bez zdarzeń konkurencyjnych.",
+    "unit_of_analysis": null,
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "bezwzględne obciążenie oszacowania skumulowanej częstości poprawnego powrotu do 30 s",
+      "unit": null,
+      "definition": "bezwzględne obciążenie oszacowania skumulowanej częstości poprawnego powrotu do 30 s; operacjonalizacja według manuskryptu."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem."
+    ],
+    "validation": "Zakres: Wnioskowanie o czasie recovery przy cenzorowaniu i niepełnej obserwacji. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
