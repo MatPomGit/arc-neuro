@@ -1,0 +1,50 @@
+# Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
+# Source protocol remains authoritative; null is not an approved value.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-FAT-P01",
+  "study_type": "empirical",
+  "research_question": "Czy prawdopodobieństwo błędu hamowania w próbach no-go zmienia się wraz z kolejnymi blokami?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "W kolejnych blokach wzrośnie prawdopodobieństwo błędu komisji w próbach no-go.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Subiektywne zmęczenie wzrośnie pomiędzy początkiem a końcem zadania.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Eksploracyjnie: większy wzrost zmęczenia będzie związany z większym pogorszeniem wydajności, z uwzględnieniem odmiennego kierunku możliwego dla czasu reakcji.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Pomiary powtarzane w jednej sesji online; równoważne bloki SART oddzielone krótką oceną aktualnego zmęczenia.",
+    "unit_of_analysis": "Blok prób no-go w obrębie uczestnika.",
+    "population": "Młodzi dorośli w wieku 18–30 lat.",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Błąd komisji w próbach no-go",
+      "unit": "iloraz szans i marginalne prawdopodobieństwo",
+      "definition": "Zmiana prawdopodobieństwa błędu komisji w kolejnych blokach, z mianownikiem liczby prób no-go."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Dwumianowy model mieszany: numer bloku, intercept uczestnika i rozważane nachylenie losowe; 95% PU; ocenić nieliniowość czasu wykonywania zadania.",
+      "Zmęczenie modelować oddzielnie; sen, kofeina, pora dnia i jakość techniczna jako ustalone współzmienne; kontrola wielokrotności dla wyników dodatkowych."
+    ],
+    "validation": "Pilotaż długości i liczby bloków; liczebność z symulacji mocy lub precyzji, kryteria jakości i zatwierdzenie etyczne."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

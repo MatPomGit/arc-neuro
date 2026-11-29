@@ -1,0 +1,45 @@
+# Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
+# Source protocol remains authoritative; null is not an approved value.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AAL-P06",
+  "study_type": "empirical",
+  "research_question": "Czy jawne uzasadnienie alarmu zwiększa trafność eskalacji, a możliwość potwierdzenia przekazania alarmu zwiększa poczucie kontroli użytkownika?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "W próbach z alarmem wymagającym interwencji jawne uzasadnienie zwiększy prawdopodobieństwo trafnej eskalacji w porównaniu z ogólnym komunikatem o tym samym priorytecie.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "W scenariuszach niewymagających natychmiastowej reakcji możliwość samodzielnego potwierdzenia przekazania alarmu zwiększy ocenę kontroli użytkownika względem przekazania automatycznego.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Losowane scenariusze alarmowe z niezależnym różnicowaniem priorytetu i kosztu przerwania czynności; osobny blok oceny potwierdzenia przekazania z perspektywy użytkownika.",
+    "unit_of_analysis": "Próba alarmowa z efektami uczestnika i scenariusza.",
+    "population": "Opiekunowie w części oceniającej eskalację; perspektywa użytkownika w odrębnym bloku.",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Trafna eskalacja",
+      "unit": "różnica prawdopodobieństw",
+      "definition": "Różnica prawdopodobieństw trafnej eskalacji alarmów wymagających interwencji dla uzasadnienia jawnego wobec ogólnego."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Model logistyczny z efektami uczestnika i scenariusza; oszacowanie kontrastu z przedziałem niepewności.",
+      "Zamrozić reguły jakości, obsługę braków i kontrolę wielokrotności; raportować pełne mianowniki."
+    ],
+    "validation": "Klucz poprawności ustalony przez niezależny panel przed badaniem; wymagana zgoda i ocena etyczna."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
