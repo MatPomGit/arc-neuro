@@ -1,0 +1,31 @@
+# Summary of existing sections at ffeace87c2c8129682979bc534402c6920434bbf: 04_study_design, 05_analysis.
+# Hypothesis labels in this summary are local; source hypotheses and freezes remain authoritative.
+# Null means unresolved or not representable as a single endpoint in this summary.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-ADHD-P05",
+  "study_type": "methods",
+  "research_question": "Czy synchronizowane EEG jest powtarzalne i dostarcza informacji ponad zachowanie w zadaniu recovery?",
+  "hypotheses": [],
+  "design": {
+    "type": "E0 walidacja techniczna; E1 obserwacyjne badanie pediatryczne; E2 walidacja inkrementalna bez neurofeedbacku.",
+    "unit_of_analysis": "Dziecko; okna w zdarzeniach i sesjach",
+    "population": "Dzieci wykonujące zamrożone zadanie",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": null,
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Modele powtarzanych pomiarów faz EEG; niezależnie zdefiniowane T_EEG i T_rec; zależność z uwzględnieniem cenzorowania.",
+      "Porównanie modeli na wspólnych podziałach uczestników; kandydackie błędy synchronizacji i utraty okien, bez zamrożonej głównej metryki."
+    ],
+    "validation": "Weryfikacja surowego EEG, zegarów, jednostek, utraty pakietów, artefaktów i EMG; bramki E1 przed E2."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

@@ -1,0 +1,41 @@
+# Summary of existing sections at ffeace87c2c8129682979bc534402c6920434bbf: 03_study_design, 04_analysis.
+# Hypothesis labels in this summary are local; source hypotheses and freezes remain authoritative.
+# Null means unresolved or not representable as a single endpoint in this summary.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-ADHD-P02",
+  "study_type": "methods",
+  "research_question": "Czy lokalne cechy mimiki zwiększają trafność przewidywania deklaracji dziecka, że zadanie było zbyt trudne?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Model z cechami mimiki zmniejsza średnią, ważoną równo po dzieciach stratę logarytmiczną względem modelu bez kamery.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Obserwacyjna faza A, sparowane predykcje na tych samych etykietowanych okazjach; kamera nie steruje adaptacją.",
+    "unit_of_analysis": "Dziecko",
+    "population": "Dzieci wykonujące zadanie ARC-ADHD",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Różnica log-loss modelu bazowego i rozszerzonego",
+      "unit": "nats",
+      "definition": "Średnia po dzieciach z różnic średnich strat logarytmicznych na identycznych okazjach z dostępnymi danymi. Dodatnia wartość sprzyja kamerze."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Zagnieżdżona walidacja grupowana po dzieciach; bootstrap uczestników; wspólne clipping prawdopodobieństw; model kontrolujący samą dostępność kamery.",
+      "Analiza pokrycia, kalibracji, braków odpowiedzi i warunków rejestracji."
+    ],
+    "validation": "Próg praktycznie użytecznej poprawy, reguła GO i wszystkie okna zamrażane przed oceną. Bez wnioskowania o emocjach ani skuteczności klinicznej."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
