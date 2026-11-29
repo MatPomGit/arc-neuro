@@ -8,7 +8,7 @@ Czytaj po kolei: `program.json`, `PROJECT_STATE.yaml`, `RESEARCH.md`, `ARCHITECT
 4. Przed odtworzeniem wyników użyj przypiętego commitu i manifestu eksperymentu (`--mode reproduce`). Nigdy nie zastępuj zamrożonego SNAPSHOT aktualnym `main` podczas analizy historycznej.
 5. Nie publikuj danych osobowych, surowych EEG/wideo/eye trackingu ani identyfikatorów niepublicznych projektów. Kontrakty aparatury utrzymywane są przez właścicieli badań; ARC prezentuje tylko zaakceptowane metadane.
 6. Rozróżniaj `planned`, `source_written`, `tested`, `hardware_verified`, `submitted`, `published`; nie wymyślaj DOI, etyki, statystyk, potwierdzenia uploadu OSF ani dostępności urządzeń.
-7. Dla każdego PR zachowuj exact SHA, przegląd techniczny i obowiązujące limity prac. Nie uruchamiaj niezaufanego kodu na uprzywilejowanej infrastrukturze ani nie wprowadzaj dodatkowych kosztów.
+7. Dla każdego PR zachowuj exact SHA, przegląd techniczny i limit 4 PR i 4 aktywnych gałęzi na każde ARC niezależnie, bez sumowania portfela. Nie uruchamiaj niezaufanego kodu na uprzywilejowanej infrastrukturze ani nie wprowadzaj dodatkowych kosztów.
 8. Publikacja GitHub Pages, migracja projektów i zmiany uprawnień wymagają oddzielnej zgody.
 9. Repozytoria niepubliczne podlegają kontroli dostępu i nie są częścią publicznego katalogu; nie zakładaj, że masz do nich dostęp.
 10. Nie kasuj ani nie archiwizuj historycznych repozytoriów bez mapy odwołań i potwierdzenia właściciela.
@@ -29,3 +29,7 @@ Przyjmowanie zadań i ich triage wykonuj zgodnie z [docs/issues.md](docs/issues.
 13. Publiczne katalogi roboczych artykułów w `manuscripts/` mają rzeczywiste nazwy `MSC-...`, tytuły i przypisania naukowe. Zakaz tworzenia anonimowych `slot-NNN` i ukrywania tytułów wyłącznie z powodu publiczności repozytorium. Ograniczenia jawności dotyczą poufnych danych, kodu i odnośników do prywatnych źródeł; zatwierdzenia Pages pozostają odrębne.
 
 14. W każdej własnej publikacji i szkicu naukowym programu, także w `manuscripts/`, jawnie wskazuj `Mateusz Pomianek` jako właściciela naukowego (`scientific_owner`). W polach autora manuskryptu uwzględniaj go, gdy jest autorem pracy; nie usuwaj potwierdzonych współautorów i nie przypisuj autorstwa cudzych publikacji. Nie utożsamiaj właściciela naukowego z lokalizacją kanonicznych źródeł ani z podmiotem praw autorskich. Brak wpisu w publicznym portfolio nie unieważnia tego przypisania. Podczas tworzenia i audytu manuskryptów sprawdzaj zgodność deklaracji autora, README i metadanych bez fabrykowania niepotwierdzonych informacji.
+
+## Wspólny standard dokumentacji
+
+Stosuj [standard ARC](docs/arc-standard.md) i sprawdzaj `python scripts/validate_arc_standard.py --report`. Własne nowe prace muszą spełniać wspólny kontrakt; zastane braki usuwać bez wymyślania dowodów.
