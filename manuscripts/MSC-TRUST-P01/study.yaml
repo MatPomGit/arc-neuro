@@ -1,0 +1,43 @@
+# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-TRUST-P01",
+  "study_type": "empirical",
+  "research_question": "Czy medium modyfikuje selektywność przyjmowania poprawnych i błędnych porad AI?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Różnica prawdopodobieństw akceptacji poprawnych i błędnych porad zależy od medium.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Symulowany humanoid zwiększa przyjmowanie błędnych porad względem 2D.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Porównanie 2D, XR i symulowanego humanoida z równoważeniem kolejności, identycznymi treścią i informacją o trafności.",
+    "unit_of_analysis": "Osoba i scenariusz",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Interakcja medium i poprawności porady",
+      "unit": null,
+      "definition": "Decyzja o przyjęciu porady, odrębnie od deklaracji zaufania."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Model logistyczny z efektami uczestnika i scenariusza; estymand i reguły braków przed danymi."
+    ],
+    "validation": "Kontrola treści, dostępności przesłanek, kolejności i etyki."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

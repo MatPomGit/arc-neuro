@@ -1,0 +1,38 @@
+# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-SYNC-P04",
+  "study_type": "simulation",
+  "research_question": "Czy model dryfu zegara poprawia pokrycie przedziałów synchronizacji?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Przy monotonicznym dryfie model estymujący nachylenie daje pokrycie bliższe 95% niż model stałego przesunięcia.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Symulacja z zadaną mapą czasu, losowa i blokowa utrata pakietów, zdarzenia niewykorzystane do dopasowania.",
+    "unit_of_analysis": "Niezależny scenariusz symulacyjny",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Różnica bezwzględnych odchyleń pokrycia",
+      "unit": null,
+      "definition": "Porównanie odległości od nominalnego 95%; także szerokość przedziału."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Porównanie pokrycia i szerokości na zdarzeniach testowych; oddzielne mechanizmy utraty pakietów."
+    ],
+    "validation": "Walidacja komponentu przy zachowaniu decyzji o wstrzymaniu samodzielnego artykułu."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

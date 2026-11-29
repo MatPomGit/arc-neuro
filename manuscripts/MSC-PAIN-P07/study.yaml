@@ -1,0 +1,49 @@
+# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-PAIN-P07",
+  "study_type": "empirical",
+  "research_question": "Czy obserwacja osłabia spadek gotowości do pomocy przy wzroście kosztu?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Interakcja kosztu i widoczności w warunkowym logarytmie szans wyboru pomocy jest dodatnia.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Większa korzyść odbiorcy zwiększa szanse prywatnej pomocy.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Wyższy koszt zmniejsza szanse pomocy.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Wewnątrzosobniczy układ 2×2×2, 24 próby; jedna losowana do realizacji. Hipotetyczny pilotaż i wariant z realnymi wypłatami to różne estymandy.",
+    "unit_of_analysis": "Osoba, próby zagnieżdżone",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Wybór kosztownej opcji B",
+      "unit": null,
+      "definition": "Binarna decyzja; główny kontrast interakcji kosztu i widoczności w pełnym modelu."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Logistyczny model mieszany z losowym interceptem osoby, pełne interakcje; dwustronny Wald 0,05 z oczekiwanym znakiem H1; H2/H3 osobna rodzina Holma.",
+      "Raport osiem prawdopodobieństw marginalnych, PU i warunkowy iloraz ilorazów szans; analizy braków i alternatywnej struktury efektów."
+    ],
+    "validation": "Losowanie kolejności i pozycji opcji, neutralna instrukcja i test reguł; koszty realnych wypłat wymagają zgody; symulacja liczebności nie jest wynikiem empirycznym."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

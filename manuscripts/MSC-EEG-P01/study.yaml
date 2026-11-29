@@ -1,0 +1,32 @@
+# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-EEG-P01",
+  "study_type": "methods",
+  "research_question": "Czy Neurolyze odtwarza PSD i moc alfa SciPy przy identycznych ustawieniach?",
+  "hypotheses": [],
+  "design": {
+    "type": "Syntetyczne sygnały, 3 częstotliwości próbkowania × 2 długości × 3 typy sygnału; testy archiwum EEGZ i eksportu.",
+    "unit_of_analysis": "Sygnał syntetyczny",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Zgodność PSD i mocy alfa",
+      "unit": null,
+      "definition": "Identyczne siatki i zgodność numeryczna z tolerancją względną i bezwzględną 1e-10."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Welch: symetryczne okno Hanna, usuwanie średniej, 50% nakładanie, jawne granice 8–13 Hz. Dopasowanie wszystkich parametrów do SciPy."
+    ],
+    "validation": "Źródło opisuje test techniczny, nie wynik empiryczny; osobne dowody BIDS i dopuszczenie danych."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

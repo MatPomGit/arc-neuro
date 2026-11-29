@@ -1,0 +1,32 @@
+# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-EEG-P02",
+  "study_type": "methods",
+  "research_question": "Jaka jest kompletność i zgodność technicznej akwizycji EEG dla każdej konfiguracji i ścieżki?",
+  "hypotheses": [],
+  "design": {
+    "type": "Po trzy próby 60 s na konfigurację i ścieżkę; osobne bloki surowych powiadomień i BrainFlow, równoważona kolejność.",
+    "unit_of_analysis": "Rozpoczęta próba techniczna",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Odsetek pełnych sesji",
+      "unit": null,
+      "definition": "Pełna akwizycja, poprawne archiwum i pokrycie osi czasu, mianownik obejmuje wszystkie rozpoczęte próby."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Dokładny przedział dwumianowy; regresja czasu względem referencji, offset, dryf ppm, reszty i przerwy; analiza liczników."
+    ],
+    "validation": "Niezależna referencja wejść, zegara i amplitudy; progi przed odczytem wyników fizycznych."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
