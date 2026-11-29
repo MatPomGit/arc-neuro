@@ -1,0 +1,31 @@
+# Summary of simulation_protocol.yaml at 8eb4add45455435c195c6103b1c0ffcde7c8febb; source protocol is authoritative.
+# Partial freezes remain partial; no new hypothesis IDs or data claims.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-ATTACH-P02",
+  "study_type": "simulation",
+  "research_question": "Under which observation conditions can a known dynamical generator be recovered from feedback-regulated action trajectories, and when are competing models practically observationally equivalent?",
+  "hypotheses": [],
+  "design": {
+    "type": "Simulation across P/PI/PID, context-only and autoregressive generators, with required ARX/state-space, nonlinear saturation and regime-switching extensions. Vary length, observation interval, measurement noise, missingness, feedback strength and clipping. Contiguous 60/20/20 development split; causal history crosses boundaries.",
+    "unit_of_analysis": "Independently generated trajectory.",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": null,
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Retain four unresolved primary estimands: family recovery probability, paired final-test loss difference, trajectory-level near-tie probability and condition-level paired mean loss equivalence. No single primary chosen in this summary.",
+      "Practical-equivalence tolerance, interval method, multiplicity and tie rules pending prospective freeze. Fit failures and Monte Carlo uncertainty retained; validation-only competitor selection.",
+      "One-step conditional prediction given observed history, no future-dependent preprocessing; recursive multistep rollout not implemented."
+    ],
+    "validation": "Design structure frozen but numerical grid and confirmatory equivalence rules pending. Prior stress test is motivation only; no human mechanism claims. Require configuration hash, source commit, environment and output checksums."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
