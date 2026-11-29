@@ -1,0 +1,40 @@
+# Structured prospective study-plan summary from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
+# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-CR-P11",
+  "study_type": "methods",
+  "research_question": "Czy predyktor jakości dowodu przewiduje oceny ekspertów lepiej niż predyktor stylu na niewidzianych tematach?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Predyktor wykorzystujący weryfikowalność przesłanek i adekwatność dowodu osiągnie wyższą korelację rang z zaślepioną oceną ekspertów niż predyktor cech stylu w tematach wyłączonych z dopasowania.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Porównanie predyktorów na tej samej puli odpowiedzi, niezależne kodowanie jakości dowodu i perswazyjności przez ekspertów.",
+    "unit_of_analysis": "Temat jako jednostka bootstrapu; odpowiedzi i rodziny parafraz zagnieżdżone.",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Różnica korelacji rang z ocenami ekspertów między predyktorami.",
+      "unit": "różnica korelacji",
+      "definition": "Różnica korelacji rang z ocenami ekspertów między predyktorami."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Bootstrap po tematach; podziały bez przecieku rodzin parafraz; analiza wrażliwości według modeli generujących.",
+      "Przedział niepewności, pełne mianowniki i uprzednio ustalone reguły braków."
+    ],
+    "validation": "Zaślepione oceny ekspertów, rozłączne tematy, ustalone kryteria oceny, zgoda i etyka gdy wymagane."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

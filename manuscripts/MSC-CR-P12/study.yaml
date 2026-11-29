@@ -1,0 +1,55 @@
+# Structured prospective study-plan summary from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
+# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-CR-P12",
+  "study_type": "empirical",
+  "research_question": "Czy trening weryfikacji porad AI poprawia rozróżnianie poprawnych i błędnych porad w niećwiczonych dziedzinach po 14 dniach?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Dodatnia różnica zmian czułości w transferze dalekim po 14 dniach.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Dodatni efekt transferu bliskiego bezpośrednio po treningu i większa zmiana bliska niż daleka w tej samej sesji.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Wzrost trafnych odrzuceń przy utrzymaniu akceptacji poprawnych porad w granicy 5 punktów procentowych względem kontroli po korekcie bazowej.",
+      "status": "proposed"
+    },
+    {
+      "id": "H4",
+      "statement": "Większa czułość przy większej wyjściowej wiedzy dziedzinowej.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Dwuramienny eksperyment online, randomizacja 1:1 po pomiarze bazowym; trening weryfikacji przesłanek vs aktywna kontrola; równoległe testy bez feedbacku bezpośrednio i po 14 dniach, bliskie i dwie domeny dalekie.",
+    "unit_of_analysis": "Uczestnik i scenariusz jako efekty losowe; próby zagnieżdżone.",
+    "population": "Dorośli polskojęzyczni",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "ITT: równo ważona średnia dla dwóch domen dalekich z różnic zmian d′ pomiędzy bazą i 14. dniem w ramionach randomizacji.",
+      "unit": "d′ (skala probitowa)",
+      "definition": "ITT: równo ważona średnia dla dwóch domen dalekich z różnic zmian d′ pomiędzy bazą i 14. dniem w ramionach randomizacji."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Model probitowy z pełnymi interakcjami ramienia, fali, domeny i poprawności oraz efektami losowymi uczestnika i scenariusza dla kryterium i czułości.",
+      "Dodatni efekt wymaga przedziału wykluczającego zero; osobno kryterium odrzucania, akceptacja poprawnej porady i kalibracja Brier/nachylenie/przesunięcie. Moderacja treningu eksploracyjna."
+    ],
+    "validation": "Niezależna ocena klucza, pilotaż, zamrożenie form i planu analiz; brak danych empirycznych treningu. Symulacja tylko do planowania."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
