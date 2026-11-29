@@ -1,0 +1,17 @@
+# Czasopisma docelowe MSC-SYNC-P04
+
+Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+## Kryterium dopasowania
+
+Przedziały niepewności synchronizacji smartfon–EEG przy dryfie i utracie pakietów. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](study.md).
+
+## Kandydaci w kolejności tematycznej
+
+1. [IEEE Transactions on Instrumentation and Measurement](https://ieee-ims.org/publication/ieee-tim). Warunek: innowacja metrologiczna, kalibracja i niepewność pomiaru.
+2. [Journal of Neuroscience Methods](https://shop.elsevier.com/journals/journal-of-neuroscience-methods/0165-0270). Warunek: innowacyjna metoda neuronaukowa z niezależną walidacją.
+3. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+
+## Warunki zgłoszenia
+
+Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
