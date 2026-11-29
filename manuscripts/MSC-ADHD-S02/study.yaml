@@ -1,0 +1,34 @@
+# Summary of existing sections at ffeace87c2c8129682979bc534402c6920434bbf: 04_replay_validation.
+# Hypothesis labels in this summary are local; source hypotheses and freezes remain authoritative.
+# Null means unresolved or not representable as a single endpoint in this summary.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-ADHD-S02",
+  "study_type": "methods",
+  "research_question": "Czy schemat zdarzeń i semantyczny walidator poprawnie odróżniają reprezentacje poprawne i naruszenia inwariantów?",
+  "hypotheses": [],
+  "design": {
+    "type": "Referencyjny korpus zgodności, deterministyczne mutacje, osobne testy replay i idempotencji kolejki.",
+    "unit_of_analysis": "Przypadek testowy",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Zgodność korpusu",
+      "unit": "proporcja",
+      "definition": "Akceptacja 3/3 reprezentacji referencyjnych, odrzucenie 7/7 mutacji i 7/7 właściwych diagnostyk jako kryteria, nie wyniki."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Walidacja JSON Schema i semantyki, oddzielny test specyficzności diagnostyk, raport JSON/CSV z każdą porażką."
+    ],
+    "validation": "Archiwizacja SHA, poleceń, środowiska, raportu i testów replay/kolejki. Brak deklarowanego wyniku wykonania."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

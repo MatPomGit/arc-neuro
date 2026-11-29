@@ -1,0 +1,43 @@
+# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-EYE-P03",
+  "study_type": "methods",
+  "research_question": null,
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Przy ustalonych regionach gry i modelu wyuczonym w dobrym oświetleniu makro-F1 spadnie po obniżeniu oświetlenia.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Spadek będzie większy na telefonie niewykorzystywanym w dopasowaniu niż na telefonie rozwojowym.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Rozkład prób i przypisanie regionów ustali się względem zsynchronizowanej referencji. Główny kontrast obejmie wszystkie uprzednio kwalifikowane próby, z raportowaniem braku klasyfikacji oraz przedziałami otrzymanymi przez bootstrap po osobach. Trudność rozróżnienia regionów sąsiadujących będzie analizowana oddzielnie.",
+    "unit_of_analysis": null,
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "różnica makro-F1 między dwoma poziomami oświetlenia",
+      "unit": null,
+      "definition": "różnica makro-F1 między dwoma poziomami oświetlenia; operacjonalizacja według manuskryptu."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem."
+    ],
+    "validation": "Zakres: Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

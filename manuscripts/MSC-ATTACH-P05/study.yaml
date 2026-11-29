@@ -1,0 +1,43 @@
+# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-ATTACH-P05",
+  "study_type": "simulation",
+  "research_question": null,
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Jeżeli prawdopodobieństwo odpowiedzi maleje wraz z nieobserwowaną intensywnością reakcji i ta zależność wzmacnia się w czasie, analiza dostępnych pomiarów zaniży dodatni trend w porównaniu z prawdą generatora.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Przy brakach MAR i nieregularnych odstępach model z rzeczywistym czasem zmniejszy błąd estymacji trendu względem modelu indeksującego czas numerem pomiaru.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Porównanie symulacyjne wykorzysta obciążenie estymatora nachylenia i pokrycie 95-procentowych przedziałów. Analiza MNAR zmienia założoną wielkość różnicy między obserwowanymi i brakującymi wynikami oraz raportuje, kiedy odwraca się znak wniosku.",
+    "unit_of_analysis": null,
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "obciążenie estymatora trendu względem wartości z generatora",
+      "unit": null,
+      "definition": "obciążenie estymatora trendu względem wartości z generatora; operacjonalizacja według manuskryptu."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem."
+    ],
+    "validation": "Zakres: Informacyjne braki danych i nieregularne interwały pomiaru przywiązania. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
