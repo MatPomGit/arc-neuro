@@ -9,3 +9,11 @@ Stan źródłowy: IDEA / DEFER. Plan proponowany, nie stanowi zamrożenia protok
 - [ ] T5: Walidacja uczestnikowa, ablacje, analiza braków, przedziały niepewności i raport APA.
 
 Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodologiczna i decyzja właściciela. Statusy naukowe nie zmieniają się automatycznie.
+
+## Uzupełnienia wykonawcze
+
+Źródła: [study.md](study.md), [main.tex](main.tex); powiązane zadania programu: [#51](https://github.com/MatPomGit/arc-neuro/issues/51), [#53](https://github.com/MatPomGit/arc-neuro/issues/53).
+
+Po GO w T2 zdefiniować recovery niezależnie od predyktorów; w T3 porównać modele unimodalne i fuzję z maskami jakości, bez przecieku między osobami. Symulacja awarii modalności nie zastępuje walidacji empirycznej. W T5 raportować kalibrację i przyrost trafności względem samej telemetrii.
+
+Przed wykonaniem ustalić pierwsze nieukończone zadanie z dostępnych dowodów. Zachować bramki i kolejność T1–T5; nie powielać kolejki Issues. Przed zgłoszeniem artykułu przeprowadzić audyt redakcyjny, kompilację i weryfikację zgodności wniosków z dowodami. Zgłoszenie wymaga odrębnej decyzji.
