@@ -1,0 +1,14 @@
+# ROADMAP — MSC-MGR-P01 — Nasilenie objawów pourazowych a deklarowane korzystanie z generatywnej AI do wsparcia emocjonalnego: badanie przekrojowe
+
+Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacją odczytaj aktualny protokół, istniejące Issues i dowody; nie duplikuj prac. Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Nie zmieniaj statusu naukowego ani zgód.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- | --- |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-MGR-P01 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
+| T02 | Zamrozić definicje nasilenia objawów pourazowych i deklarowanego korzystania z GenAI; sprawdzić aktualny kanoniczny protokół bez kopiowania prywatnych materiałów. | Jawne definicje, estymand i protokół | T01 GO | BLOCKED |
+| T03 | Audytować uprawnienia do skal, trafność pomiaru, plan próby i współzmienne; symulować moc dla zatwierdzonego modelu. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
+| T04 | Po zgodach przeprowadzić pilotaż i badanie przekrojowe według prerejestracji. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
+| T05 | Oszacować związki z niepewnością i analizą wrażliwości; nie interpretować korelacji jako przyczynowości. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
+| T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
