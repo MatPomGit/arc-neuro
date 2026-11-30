@@ -1,0 +1,30 @@
+# ROADMAP — MSC-ATTACH-P01
+
+Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [epik programu #73](https://github.com/MatPomGit/arc-neuro/issues/73), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- | --- |
+| T01 | Audyt teorii i źródeł, matryca twierdzeń, porównanie konkurencyjnych modeli regulacji przywiązania. Zachować zamrożoną wersję zgłoszeniową; potwierdzić stan redakcyjny. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+| T02 | Opracować propozycje falsyfikowalnych przewidywań i mapę dowodów; analiza danych wtórnych tylko przy potwierdzonych prawach. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | BLOCKED |
+| T03 | Przygotować wersjonowany rejestr uwag i odpowiedzi recenzenckich; nie zmieniać zgłoszonej wersji bez decyzji autora. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
+| T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## Istniejące zadania (migawka treści; status i dowody pozostają w Issues)
+
+### [#74](https://github.com/MatPomGit/arc-neuro/issues/74) — [literature] [P0] MSC-ATTACH-P01: M01 source and novelty review
+- [ ] Check verified submission status, full-text references, competing dynamic/control-system attachment accounts and novelty matrix.
+- [ ] Audit all central claims against primary sources; record unsupported or overstrong statements without changing the submitted version.
+- [ ] Prepare a versioned reviewer-response evidence matrix and clearly separate current manuscript from proposed revisions.
+
+### Definition of Done
+Source-by-claim matrix with DOI/metadata provenance, outstanding access blockers and editorial change suggestions; no edit of frozen/submitted version.
+
+### [#76](https://github.com/MatPomGit/arc-neuro/issues/76) — [dataset] [P0] Attachment Dynamics: legally reusable longitudinal relationship datasets
+- [ ] Search candidate longitudinal/ESM relationship datasets and document original constructs, timings, population, licensing and access.
+- [ ] Assess whether H1 comparable-lag dyadic inference and M04 coupling are identifiable from each dataset.
+- [ ] Prepare GO/DEFER/NO-GO comparison, extraction plan and authorized-data-only codebook without importing personal records.
+
+### Definition of Done
+Provenance-backed feasibility matrix with sample/interval suitability, access restrictions and explicit no-go when incompatible.
