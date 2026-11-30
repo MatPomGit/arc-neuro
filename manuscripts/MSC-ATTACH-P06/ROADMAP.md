@@ -1,0 +1,12 @@
+# ROADMAP — MSC-ATTACH-P06
+
+Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [epik programu #73](https://github.com/MatPomGit/arc-neuro/issues/73), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- | --- |
+| T01 | Utrzymać IDEA_REVIEW; zdefiniować bliskość i autonomię oraz konteksty, odróżnić od teorii P01. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+| T02 | Porównać modele jednowymiarowy i dwuwymiarowy, symulować identyfikowalność i niezmienniczość. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | BLOCKED |
+| T03 | Po GO ocenić dostępność legalnych danych, a ewentualne badanie po zgodach; raportować rozdzielność konstruktów i niepewność. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
+| T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
