@@ -1,7 +1,6 @@
 # ARC Neuro
 
-**Program badawczy:** `arc-neuro`  
-**Opieka naukowa:** Mateusz Pomianek
+**Program badawczy:** `arc-neuro`
 
 ARC Neuro integruje badania nad poznaniem, afektem, neurorozwojem, zachowaniem społecznym i psychometrią. Głównym kryterium przynależności pracy jest pytanie badawcze dotyczące funkcjonowania człowieka, nie zaś samo zastosowanie określonej aparatury, sztucznej inteligencji czy rzeczywistości rozszerzonej.
 
