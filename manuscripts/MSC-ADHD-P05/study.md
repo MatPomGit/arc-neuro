@@ -1,4 +1,4 @@
-# MSC-ADHD-P05 — EEG Muse S Athena zsynchronizowane ze zdarzeniami regulacji
+# MSC-ADHD-P05: EEG Muse S Athena zsynchronizowane ze zdarzeniami regulacji
 
 **Program:** `arc-neuro` · **obszar:** `ndd` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `ACTIVE`.
 
