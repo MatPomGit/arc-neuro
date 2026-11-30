@@ -6,7 +6,8 @@
 
 **Przedmiot:** Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Różnica prawdopodobieństw trafnej eskalacji alarmów wymagających interwencji dla jawnego uzasadnienia wobec ogólnego komunikatu o tym samym priorytecie (H1). Jednostką analizy jest próba alarmowa. Formalny opis znajduje się w [study.yaml](study.yaml).
+- **Proponowane wyniki drugorzędowe:** deklarowane obciążenie opiekuna po bloku alarmów, odsetek zbędnych eskalacji oraz ocena kontroli użytkownika (H2). Narzędzia pomiarowe i szczegółowe reguły wymagają zatwierdzenia.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AAL-P02`, `MSC-AAL-P03`.
