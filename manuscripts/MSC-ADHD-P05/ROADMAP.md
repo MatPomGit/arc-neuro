@@ -1,14 +1,11 @@
-# ROADMAP — MSC-ADHD-P05 — EEG Muse S Athena zsynchronizowane ze zdarzeniami regulacji
+# Roadmap MSC-ADHD-P05
 
-Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Istniejące zadania programu (zakres powiązany, nie pełne epiki tego artykułu): [#53](https://github.com/MatPomGit/arc-neuro/issues/53). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
+Stan źródłowy: MANUSCRIPT / ACTIVE. Plan proponowany, nie stanowi zamrożenia protokołu ani autoryzacji akwizycji. Właściciel naukowy: Mateusz Pomianek.
 
-| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
-| --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P05 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Zamrozić definicje zdarzeń recovery, zegara EEG, artefaktów i jakości sygnału. | Zapisane definicje, estymand i plan analizy | T01 GO | BLOCKED |
-| T03 | Przetestować offset, dryf, utratę pakietów i artefakty na syntetycznym replay; osobno kwalifikować urządzenie Muse. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
-| T04 | Po zgodach zweryfikować pomiar fizyczny i użyteczność cech w rzeczywistych sesjach. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
-| T05 | Oszacować błąd synchronizacji i trafność inkrementalną EEG, z analizą jakości i braków. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
-| T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+- [ ] T1: E0 badania: potwierdzić dostęp do surowego EEG Muse S Athena, jednostki, utratę pakietów, synchronizację i jitter.
+- [ ] T2: Zdefiniować siatkę okien, ich czas końca, progi jakości, referencję i reguły cenzorowania; uzgodnić konwencję z P01.
+- [ ] T3: Zaimplementować niezależny estymator w Pythonie oraz testy na syntetycznych danych z brakami, nieregularnością i granicami.
+- [ ] T4: E1 badania: po technicznym GO i wymaganych zgodach pilotaż pediatryczny, ocena wykonalności i powtarzalności.
+- [ ] T5: E2 badania: po GO zamrozić metrykę inkrementalną i plan liczebności; walidacja grupowana, kontrola EMG/ruchu, raport.
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodologiczna i decyzja właściciela. Statusy naukowe nie zmieniają się automatycznie.
