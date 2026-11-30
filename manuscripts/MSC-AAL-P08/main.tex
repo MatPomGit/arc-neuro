@@ -7,6 +7,7 @@
 \usepackage{amsmath}
 \usepackage{geometry}
 \geometry{margin=27mm}
+\usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
 
 % Kanoniczny tytuł zgodny z identyfikatorem MSC-AAL-P08.
@@ -18,7 +19,7 @@
 % należy zweryfikować i uzupełnić zgodnie z wymaganiami docelowego czasopisma.
 \title{Pamięć prospektywna po przerwaniu zadania: przypomnienia kontekstowe wobec czasowych}
 \author{Mateusz Pomianek}
-\date{Szkic naukowy, wersja 0.9.1}
+\date{Szkic naukowy, wersja 0.9.2}
 
 \begin{document}
 \maketitle
@@ -33,21 +34,21 @@ Pamięć prospektywna umożliwia realizację zamiaru odroczonego podczas wykonyw
 Właścicielem naukowym i autorem szkicu jest Mateusz Pomianek. Identyfikator koncepcji to \texttt{MSC-AAL-P08}. Jest to propozycja przyszłego badania empirycznego, pozostająca na etapie \texttt{IDEA/HOLD}, a nie manuskrypt oparty na zgromadzonych danych. Obecność szkicu w \texttt{arc-neuro} nie przesądza o lokalizacji kanonicznego projektu, protokołu ani danych. Ich właściciel musi zostać potwierdzony w portfolio przed rozpoczęciem realizacji. Powiązania z koncepcjami \texttt{MSC-AAL-P02}, \texttt{MSC-AAL-P06} i \texttt{MSC-ADHD-P01} wymagają sprawdzenia pod kątem rozłączności pytań i wyników badawczych.
 
 \section{Wprowadzenie}
-Pamięć prospektywna oznacza realizację wcześniej sformułowanego zamiaru w odpowiednim momencie. Wieloprocesowy model jej funkcjonowania rozróżnia świadome monitorowanie wskazówek oraz bardziej spontaniczne przywoływanie zamiaru, zależne od właściwości sytuacji i zadania \cite{McDanielEinstein2000}. Przerwanie czynności może angażować konkurujące cele. Model aktywacji celów opisuje wznowienie działania w kategoriach dostępności celu, interferencji i wskazówek wspomagających jego odzyskanie \cite{AltmannTrafton2002}.
+Pamięć prospektywna oznacza realizację wcześniej sformułowanego zamiaru w odpowiednim momencie. Wieloprocesowy model jej funkcjonowania rozróżnia świadome monitorowanie wskazówek oraz bardziej spontaniczne przywoływanie zamiaru, zależne od właściwości sytuacji i zadania \citep{McDanielEinstein2000}. Przerwanie czynności może angażować konkurujące cele. Model aktywacji celów opisuje wznowienie działania w kategoriach dostępności celu, interferencji i wskazówek wspomagających jego odzyskanie \citep{AltmannTrafton2002}.
 
-Zewnętrzne przypomnienia stanowią sposób odciążenia pamięci. Badania nad strategicznym przenoszeniem odroczonych intencji do otoczenia wskazują, że użytkownicy mogą dostosowywać ustanawianie wskazówek do obciążenia pamięciowego i ryzyka rozproszenia \cite{Gilbert2015}. Nie oznacza to automatycznie, że przypomnienia generowane przez system będą równie skuteczne ani że przypomnienie kontekstowe przewyższy czasowe.
+Zewnętrzne przypomnienia stanowią sposób odciążenia pamięci. Badania nad strategicznym przenoszeniem odroczonych intencji do otoczenia wskazują, że użytkownicy mogą dostosowywać ustanawianie wskazówek do obciążenia pamięciowego i ryzyka rozproszenia \citep{Gilbert2015}. Nie oznacza to automatycznie, że przypomnienia generowane przez system będą równie skuteczne ani że przypomnienie kontekstowe przewyższy czasowe.
 
 W projekcie domowego interfejsu 2D szczególnie ważne jest odróżnienie rozpoznania okazji do wykonania odroczonej czynności od kosztów wznowienia zadania głównego. Różnica między interwencjami może wynikać ze zgodności wskazówki z sytuacją, jej przewidywalności, rzeczywistego czasu prezentacji albo dodatkowego kosztu uwagowego. Luka badawcza pozostaje hipotezą wymagającą przeglądu badań bezpośrednio porównujących oba typy przypomnień przy kontrolowanej liczbie, treści i czasie komunikatów.
 
 \section{Ramy pojęciowe i stan literatury}
 \subsection{Monitorowanie i spontaniczne przywołanie zamiaru}
-Wieloprocesowa koncepcja pamięci prospektywnej zakłada różny udział monitorowania i spontanicznego przypominania w zależności od właściwości sygnału \cite{McDanielEinstein2000}. Kontekstowe wyzwalanie przypomnienia może zwiększyć diagnostyczność sygnału, ale wymaga empirycznej kontroli związku między sygnałem a okazją do działania.
+Wieloprocesowa koncepcja pamięci prospektywnej zakłada różny udział monitorowania i spontanicznego przypominania w zależności od właściwości sygnału \citep{McDanielEinstein2000}. Kontekstowe wyzwalanie przypomnienia może zwiększyć diagnostyczność sygnału, ale wymaga empirycznej kontroli związku między sygnałem a okazją do działania.
 
 \subsection{Przerwanie zadania i dostępność celu}
-Model pamięci celów wskazuje na znaczenie interferencji, aktywacji reprezentacji celu i wspomagających wskazówek \cite{AltmannTrafton2002}. Sukces wykonania odroczonej intencji nie jest równoważny szybkiemu wznowieniu zadania. Należy rozdzielić miary obu procesów oraz kontrolować długość i wymagania przerwania.
+Model pamięci celów wskazuje na znaczenie interferencji, aktywacji reprezentacji celu i wspomagających wskazówek \citep{AltmannTrafton2002}. Sukces wykonania odroczonej intencji nie jest równoważny szybkiemu wznowieniu zadania. Należy rozdzielić miary obu procesów oraz kontrolować długość i wymagania przerwania.
 
 \subsection{Zewnętrzne wspomaganie i koszt uwagi}
-Zewnętrzne wskazówki mogą zastępować część wewnętrznego monitorowania intencji, czego przykładem są badania nad strategicznym ustanawianiem przypomnień \cite{Gilbert2015}. Projektowane powiadomienia dostarczane przez system różnią się jednak od wskazówek samodzielnie tworzonych przez uczestnika. Możliwe jest zarówno ułatwienie pamiętania, jak i niekorzystne zakłócenie trwającej czynności.
+Zewnętrzne wskazówki mogą zastępować część wewnętrznego monitorowania intencji, czego przykładem są badania nad strategicznym ustanawianiem przypomnień \citep{Gilbert2015}. Projektowane powiadomienia dostarczane przez system różnią się jednak od wskazówek samodzielnie tworzonych przez uczestnika. Możliwe jest zarówno ułatwienie pamiętania, jak i niekorzystne zakłócenie trwającej czynności.
 
 \subsection{Konkurencyjne mechanizmy}
 Rozważane wyjaśnienia obejmują większą zgodność przypomnienia kontekstowego z okazją do działania, większą przewidywalność przypomnienia czasowego, różnice w rzeczywistej chwili prezentacji oraz koszt przełączenia uwagi. Tych mechanizmów nie należy utożsamiać. Jeżeli nie da się ich odrębnie manipulować lub mierzyć, interpretacja musi dotyczyć porównania całych wariantów interfejsu.
@@ -233,7 +234,7 @@ Przedział ufności dla różnicy, pkt proc. & do uzupełnienia \\
 Jeżeli model nie będzie identyfikowalny, nie zbiegnie się lub liczba zdarzeń okaże się niewystarczająca, należy to zgłosić zamiast zastępować wynik nieudokumentowaną estymacją. Raport powinien opisywać właściwy mianownik, zastosowaną standaryzację, strukturę efektów losowych i ewentualne odstępstwa od prerejestracji.
 
 \subsection{Wyniki wtórne, eksploracyjne i analizy wrażliwości}
-Przyszłe zestawienia wtórne powinny obejmować pominięcia, powtórzenia odroczonych czynności i opóźnienie wznowienia zadania. Dla zdarzeń należy podawać liczebnik, właściwy mianownik i procent albo częstość, a dla czasu jednostkę w sekundach, liczbę dostępnych obserwacji oraz odpowiednią miarę położenia i rozproszenia. Nie wolno łączyć braku reakcji przy ważnej okazji z utratą danych wskutek awarii.
+Przyszłe zestawienia wtórne powinny obejmować pominięcia, powtórzenia odroczonych czynności i opóźnienie wznowienia zadania. Dla zdarzeń należy podawać liczebność, właściwy mianownik i procent albo częstość, a dla czasu jednostkę w sekundach, liczbę dostępnych obserwacji oraz odpowiednią miarę położenia i rozproszenia. Nie wolno łączyć braku reakcji przy ważnej okazji z utratą danych wskutek awarii.
 
 Wyniki eksploracyjne oraz analizy wrażliwości powinny być raportowane oddzielnie od testu H1. Przy analizach wielokrotnych należy jawnie wskazać rodzinę porównań i zastosowaną korektę, jeżeli została uprzednio zaplanowana. Brak wykrytej różnicy nie uzasadnia twierdzenia o równoważności przypomnień.
 
@@ -265,7 +266,7 @@ Dodatnia różnica prawdopodobieństw, obliczona jako warunek kontekstowy minus 
 Przedział ufności obejmujący zero albo obejmujący jednocześnie efekty o odmiennym znaczeniu praktycznym świadczyłby o ograniczonej rozstrzygalności, a nie o wykazanej równoważności. Równoważność wymaga osobnego planu i uzasadnionego marginesu. Hipotezę H1 wolno traktować konfirmacyjnie tylko wtedy, gdy jej kontrast, populacja, model i reguły wyłączeń zostały ustalone przed dostępem do danych. W przeciwnym przypadku wyniki byłyby eksploracyjne.
 
 \subsection{Konkurencyjne mechanizmy}
-Odmienny wynik obu warunków może wynikać z trafności kontekstowej wskazówki, przewidywalności przypomnienia czasowego, rzeczywistej chwili jego prezentacji lub kosztów przełączania uwagi. Wieloprocesowy model pamięci prospektywnej \cite{McDanielEinstein2000} i model aktywacji celów \cite{AltmannTrafton2002} opisują różne, potencjalnie współdziałające procesy. Wynik behawioralny nie identyfikuje samodzielnie ich udziału. Badania nad samodzielnym ustanawianiem przypomnień \cite{Gilbert2015} również nie przesądzają o skuteczności powiadomień generowanych przez system. Bez osobnych manipulacji można porównać pakiety interwencji, lecz nie wyizolowany mechanizm wyzwalania.
+Odmienny wynik obu warunków może wynikać z trafności kontekstowej wskazówki, przewidywalności przypomnienia czasowego, rzeczywistej chwili jego prezentacji lub kosztów przełączania uwagi. Wieloprocesowy model pamięci prospektywnej \citep{McDanielEinstein2000} i model aktywacji celów \citep{AltmannTrafton2002} opisują różne, potencjalnie współdziałające procesy. Wynik behawioralny nie identyfikuje samodzielnie ich udziału. Badania nad samodzielnym ustanawianiem przypomnień \citep{Gilbert2015} również nie przesądzają o skuteczności powiadomień generowanych przez system. Bez osobnych manipulacji można porównać pakiety interwencji, lecz nie wyizolowany mechanizm wyzwalania.
 
 \subsection{Wykonanie zamiaru a wznowienie działania}
 Możliwa korzyść w realizacji odroczonej intencji może współwystępować z wydłużeniem wznowienia zadania głównego. Możliwy jest również odwrotny układ. Te wskaźniki należy raportować osobno, bez tworzenia nieuzasadnionej miary złożonej. Efektywność pamięci prospektywnej, koszt uwagowy przypomnienia i poprawność powrotu do działania to powiązane, lecz nietożsame cechy zachowania.
@@ -278,7 +279,7 @@ Jeżeli przyszły eksperyment będzie wystarczająco kontrolowany, może dostarc
 Poprawne wykonanie czynności w określonym oknie jest wskaźnikiem zachowania, nie bezpośrednim pomiarem pamięci prospektywnej. Niepowodzenie może wynikać z niezrozumienia instrukcji, błędu obsługi, niedostarczenia komunikatu, opóźnionej reakcji lub zapomnienia intencji. Należy zatem sprawdzić czytelność sygnałów, poprawność definicji okazji do działania, dokładność znaczników czasu i powtarzalność klasyfikacji prób. Wyrównanie liczby powiadomień nie gwarantuje równoważności ich czasu pojawienia się ani informacyjności.
 
 \subsection{Trafność wewnętrzna i źródła zakłóceń}
-Efekt kolejności warunków, uczenie się scenariuszy, przenoszenie strategii, zmęczenie i trudność przerwań mogą wpływać na wynik. Nawet prawidłowy przydział losowy nie eliminuje błędów dostarczenia interwencji, różnic w jej faktycznym czasie i selektywnych braków danych. Gdy timing komunikatów stanowi składnik manipulacji, nie należy automatycznie kontrolować go jako zwykłej kowariaty, ponieważ zmieniłoby to interpretowany estymand.
+Efekt kolejności warunków, uczenie się scenariuszy, przenoszenie strategii, zmęczenie i trudność przerwań mogą wpływać na wynik. Nawet prawidłowy przydział losowy nie eliminuje błędów dostarczenia interwencji, różnic w jej faktycznym czasie i selektywnych braków danych. Gdy moment prezentacji komunikatów stanowi składnik manipulacji, nie należy automatycznie kontrolować go jako zwykłej kowariaty, ponieważ zmieniłoby to interpretowany estymand.
 
 \subsection{Dobór próby i ograniczenia statystyczne}
 Rekrutacja dogodnościowa oraz wymagania obsługi interfejsu 2D mogą ograniczać reprezentatywność próby. Liczebność, liczba prób i korelacje wewnątrzosobnicze wymagają uzasadnienia przed badaniem. Mała liczba zdarzeń, niepełne logi, brak zbieżności modelu lub duży odsetek technicznie nieważnych prób mogą uniemożliwić precyzyjną estymację. Pominięcie przy ważnej okazji musi zostać odróżnione od utraty pomiaru. Wiele wskaźników wtórnych i analiz podgrup zwiększa ryzyko pozornych odkryć, dlatego ich status konfirmacyjny lub eksploracyjny wymaga jawnego określenia.
@@ -293,9 +294,9 @@ Przed zmianą statusu \texttt{NEW\_CROSS\_PROGRAM\_IDEA\_HOLD} konieczne są pot
 
 \section*{Literatura zweryfikowana na etapie koncepcyjnym}
 \begin{thebibliography}{9}
-\bibitem{AltmannTrafton2002} Altmann, E. M., \& Trafton, J. G. (2002). Memory for goals: An activation-based model. \textit{Cognitive Science, 26}(1), 39--83. \url{https://doi.org/10.1207/s15516709cog2601_2}
-\bibitem{Gilbert2015} Gilbert, S. J. (2015). Strategic offloading of delayed intentions into the external environment. \textit{The Quarterly Journal of Experimental Psychology, 68}(5), 971--992. \url{https://doi.org/10.1080/17470218.2014.972963}
-\bibitem{McDanielEinstein2000} McDaniel, M. A., \& Einstein, G. O. (2000). Strategic and automatic processes in prospective memory retrieval: A multiprocess framework. \textit{Applied Cognitive Psychology, 14}(7), S127--S144. \url{https://doi.org/10.1002/acp.775}
+\bibitem[Altmann \& Trafton(2002)]{AltmannTrafton2002} Altmann, E. M., \& Trafton, J. G. (2002). Memory for goals: An activation-based model. \textit{Cognitive Science, 26}(1), 39--83. \url{https://doi.org/10.1207/s15516709cog2601_2}
+\bibitem[Gilbert(2015)]{Gilbert2015} Gilbert, S. J. (2015). Strategic offloading of delayed intentions into the external environment. \textit{Quarterly Journal of Experimental Psychology, 68}(5), 971--992. \url{https://doi.org/10.1080/17470218.2014.972963}
+\bibitem[McDaniel \& Einstein(2000)]{McDanielEinstein2000} McDaniel, M. A., \& Einstein, G. O. (2000). Strategic and automatic processes in prospective memory retrieval: A multiprocess framework. \textit{Applied Cognitive Psychology, 14}(7), S127--S144. \url{https://doi.org/10.1002/acp.775}
 \end{thebibliography}
 
 \section*{Transparentność badawcza i oświadczenia wydawnicze}
