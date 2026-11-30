@@ -1,5 +1,9 @@
 # Historia zmian MSC-AAL-P02
 
+## 0.1.9 (2026-11-30)
+
+Uzupełniono datę wersji, przeniesiono aktywną bibliografię do istniejącego `references.bib`, doprecyzowano warunkowość realizacji schematu 2 × 2 i zsynchronizowano proponowane wyniki drugorzędowe w `study.yaml`. Nie zmieniono hipotez, statusu naukowego ani dostępności danych. Dane bibliograficzne zachowano bez niezależnej weryfikacji DOI.
+
 ## 2026-11-29: punkt odniesienia dokumentacji
 
 Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-AAL-P02). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
