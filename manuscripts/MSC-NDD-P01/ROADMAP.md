@@ -1,0 +1,14 @@
+# ROADMAP — MSC-NDD-P01 — Architektura kontekstowej fuzji multimodalnej dla NDD
+
+Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadania: Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- | --- |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-NDD-P01 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
+| T02 | Określić kontekst, modalności, referencyjny wynik i granice nieklinicznej interpretacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+| T03 | Zbudować minimalny model fuzji z maskami jakości i porównaniami unimodalnymi. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
+| T04 | Testować syntetyczne awarie, zmiany domeny i brak danych; weryfikacja rzeczywistych danych tylko po zgodach. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
+| T05 | Ocenić wartość inkrementalną kontekstu i kalibrację bez przecieku między uczestnikami. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
+| T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.

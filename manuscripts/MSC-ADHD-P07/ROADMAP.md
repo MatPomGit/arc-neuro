@@ -1,0 +1,14 @@
+# ROADMAP — MSC-ADHD-P07 — Indywidualny dobór strategii regulacji i skuteczność w kontekście
+
+Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Istniejące zadania programu (zakres powiązany, nie pełne epiki tego artykułu): [#45](https://github.com/MatPomGit/arc-neuro/issues/45), [#46](https://github.com/MatPomGit/arc-neuro/issues/46), [#47](https://github.com/MatPomGit/arc-neuro/issues/47), [#48](https://github.com/MatPomGit/arc-neuro/issues/48), [#49](https://github.com/MatPomGit/arc-neuro/issues/49), [#50](https://github.com/MatPomGit/arc-neuro/issues/50). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- | --- |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P07 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
+| T02 | Zdefiniować strategie regulacji, kontekst i efekt indywidualny; oddzielić wybór strategii od oceny skuteczności. | Zapisane definicje, estymand i plan analizy | T01 GO | BLOCKED |
+| T03 | Zbudować symulator polityk stałych i personalizowanych z kontrolą selekcji i carryover. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
+| T04 | Opracować warunkowy protokół porównań wewnątrzosobniczych, z bramką etyczną i bezpieczeństwem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
+| T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
+| T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.

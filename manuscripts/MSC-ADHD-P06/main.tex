@@ -2,10 +2,13 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[polish]{babel}
+\usepackage{csquotes}
 \usepackage{lmodern}
 \usepackage{geometry}
 \geometry{margin=27mm}
 \usepackage[backend=biber,style=apa]{biblatex}
+% APA localization fallback: TeX Live does not ship polish-apa.lbx.
+\DeclareLanguageMapping{polish}{english-apa}
 \addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
 

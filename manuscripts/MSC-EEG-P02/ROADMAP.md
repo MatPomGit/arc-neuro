@@ -1,0 +1,12 @@
+# ROADMAP — MSC-EEG-P02
+
+Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: PROPOSED; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- | --- |
+| T01 | Zdefiniować pełną sesję techniczną, mianownik rozpoczętych prób, konfigurację i backend; odróżnić kwalifikację urządzenia od poprawności oprogramowania P01. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+| T02 | Ustalić niezależne odniesienie dla jednostek, metadanych i czasu; przygotować testy utraty pakietów, reconnect i jakości sesji. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | BLOCKED |
+| T03 | Po technicznej autoryzacji wykonać powtarzalne próby dla każdej konfiguracji; raportować odsetki pełnych sesji i przedziały niepewności bez wniosków klinicznych. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+| T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.

@@ -36,3 +36,7 @@ Stosuj [standard ARC](docs/arc-standard.md) i sprawdzaj `python scripts/validate
 
 ## KISS / DRY / YAGNI
 Twórz wyłącznie potrzebne katalogi. Metody i wyniki przy właściwym manuskrypcie; konfiguracja w `config/`, schematy w `schemas/`, dokumentacja w `docs/`, skrypty w `scripts/`, testy i syntetyczne przykłady w `tests/`. Źródła strony: `site/`; wynik: `build/site/`. Nie duplikuj metadanych, aparatury ani oprogramowania.
+
+## Plan realizacji manuskryptu
+
+Przed pracą nad MSC odczytaj jego kanoniczny plan, study.md, dokumentację, Issues i PR. Zachowaj istniejący plan, jeśli spełnia kontrakt; w przeciwnym razie uzupełnij go, preferując `manuscripts/MSC-*/ROADMAP.md` u właściciela. Plan zawiera indywidualne zadania, zależności, mierzalne rezultaty, kryteria odbioru i dowody. Nie duplikuj kolejki Issues. Dla IDEA/HOLD najpierw ustal wykonalność i GO/NO-GO. Wybieraj pierwsze nieukończone zadanie z dostępnymi zależnościami i uprawnieniami; E0–E8 opisuje cykl wykonania, nie zastępuje planu naukowego. Aktualizuj dowody w kanonicznym źródle. Nie zmieniaj statusu naukowego ani zgód na podstawie planu; nie ujawniaj prywatnych danych ani planów.
