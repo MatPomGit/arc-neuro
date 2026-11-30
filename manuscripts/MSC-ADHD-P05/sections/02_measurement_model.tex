@@ -51,19 +51,14 @@ D_{\mathrm{EEG}}(t)
 
 where \(Q(t)\) contains only features passing the frozen signal-quality rule.
 
-A candidate neural recovery latency is
-
+Let \(t_0\) be the \texttt{RECOVERY\_MONITORING} onset used by the core behavioral recovery endpoint, and let \(t_k\) denote the ordered, prespecified EEG window timestamps from that onset. Define the set of candidate stable-sequence starts as
 \[
-T_{\mathrm{EEG}}^{(e)}
-=
-\inf
-\left\{
-\tau \ge 0:
-D_{\mathrm{EEG}}(t)\le\delta_{\mathrm{EEG}}
-\text{ for }
-w_{\mathrm{EEG}}
-\text{ consecutive windows}
-\right\}.
+\begin{aligned}
+\mathcal{K}_e=\{k:\;&t_k\ge t_0,\quad
+D_{\mathrm{EEG}}(t_{k+i})\le\delta_{\mathrm{EEG}}\\
+&\text{for all }i=0,\ldots,w_{\mathrm{EEG}}-1,\\
+&\text{with consecutive quality-passed windows}\}.
+\end{aligned}
 \]
-
-Its time origin is the same \texttt{RECOVERY\_MONITORING} onset used by the core behavioral recovery endpoint. The EEG threshold, valid-feature requirement, stability count, and censoring rule are calibrated from measurement properties only. They cannot be selected to maximize association with behavioral \(T_{\mathrm{rec}}\), external symptoms, or treatment response.
+Missing or invalid windows interrupt the sequence; they cannot be skipped.
+For a nonempty \(\mathcal{K}_e\), let \(k_*=\min\mathcal{K}_e\). Two distinct candidate latencies are the stable-sequence onset \(t_{k_*}-t_0\) and its confirmation timestamp \(t_{k_*+w_{\mathrm{EEG}}-1}-t_0\). The proposed primary convention is confirmation, using the end timestamp of the last qualifying window; onset is a sensitivity measure. The definition of \(T_{\mathrm{EEG}}^{(e)}\) must select one of these conventions before analysis, aligned with the behavioral timing definition. Window timestamps refer to window ends; windows used for recovery must not include samples before monitoring onset. If no qualifying sequence is observed, apply the prespecified censoring and invalid-recording rules rather than assigning a recovery time. The EEG threshold, valid-feature requirement, stability count, and censoring rule are calibrated from measurement properties only. They cannot be selected to maximize association with behavioral \(T_{\mathrm{rec}}\), external symptoms, or treatment response.

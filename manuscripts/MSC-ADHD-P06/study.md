@@ -6,7 +6,7 @@
 
 **Przedmiot:** Synergia EEG, mimiki i zachowania w pomiarze recovery.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Zob. [Materiał i metody w manuskrypcie](main.tex): kontrast wyników Briera, model multimodalny minus model telemetrii. Hipoteza zakłada wartość ujemną; definicja pozostaje propozycją do zatwierdzenia.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-ADHD-P02`, `MSC-ADHD-P05`.

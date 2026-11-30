@@ -1,19 +1,19 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Proponowany plan; źródło kanoniczne: main.tex. Protokół niezamrożony.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P06",
   "study_type": "methods",
-  "research_question": null,
+  "research_question": "Czy EEG i mimika poprawiają prognozowanie poprawnego wznowienia ponad telemetrię?",
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Model wykorzystujący EEG, mimikę i telemetrię z pierwszych 5 s od zakłócenia osiągnie niższy wynik Briera niż model wykorzystujący tę samą telemetrię przy prognozowaniu poprawnego wznowienia zadania między 5. a 30. sekundą.",
+      "statement": "Model wykorzystujący EEG, mimikę i telemetrię z pierwszych 5 s od zakłócenia osiągnie niższy wynik Briera niż model wykorzystujący tę samą telemetrię przy prognozowaniu poprawnego wznowienia zadania w przedziale od 5. do 30. sekundy, włącznie.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "Porównanie obejmie epizody trwające co najmniej 5 s. Cechy mimiki i EEG użyte jako predyktory muszą poprzedzać przyszłe wznowienie, a poprawność wznowienia określi zapis zdarzeń zadaniowych. Różnicę wyników Briera obliczy się dla tych samych epizodów w walidacji grupowanej według osoby. Porównania z pominięciem EEG lub mimiki oraz analiza epizodów z brakującym sygnałem będą analizami dodatkowymi.",
-    "unit_of_analysis": null,
+    "type": "Porównanie obejmie epizody bez wznowienia przed 5. sekundą. Wszystkie predyktory pochodzą z przedziału $[0,5)$ s, a poprawne wznowienie określi zapis zdarzeń zadaniowych w przedziale $[5,30]$ s. Reguła dotyczy także telemetrii; zdarzenie dokładnie w 5. sekundzie należy wyłącznie do okna wyniku. Proponowany kontrast: średnia sparowanych różnic kwadratowych błędów predykcji w obrębie osoby, następnie średnia z równą wagą osób; walidacja grupowana i resampling uczestników. Porównania z pominięciem EEG lub mimiki oraz analiza epizodów z brakującym sygnałem będą analizami dodatkowymi. Wynik dodatni wymaga udokumentowanego poprawnego wznowienia w oknie wyniku; wynik ujemny wymaga kompletnej obserwacji do 30. sekundy bez takiego zdarzenia. Utrata obserwacji przed końcem okna bez wcześniej potwierdzonego zdarzenia oznacza brak etykiety, nie wynik ujemny. Takie epizody wyłącza się z głównego sparowanego kontrastu, raportuje ich liczebność według uczestnika i ocenia w analizie wrażliwości; uczestnicy bez ocenialnych epizodów nie wchodzą do średniej.",
+    "unit_of_analysis": "epizod",
     "population": null,
     "sample_size": null
   },
@@ -21,7 +21,7 @@
     "primary": {
       "name": "różnica wyników Briera pomiędzy modelem multimodalnym a modelem telemetrii",
       "unit": null,
-      "definition": "różnica wyników Briera pomiędzy modelem multimodalnym a modelem telemetrii; operacjonalizacja według manuskryptu."
+      "definition": "Wynik Briera modelu multimodalnego minus wynik Briera modelu telemetrii; wartość ujemna oznacza przewagę modelu multimodalnego. Definicja proponowana."
     },
     "secondary": []
   },

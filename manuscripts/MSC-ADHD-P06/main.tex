@@ -5,11 +5,13 @@
 \usepackage{lmodern}
 \usepackage{geometry}
 \geometry{margin=27mm}
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
 
 \title{Synergia EEG, mimiki i zachowania w pomiarze recovery}
 \author{Mateusz Pomianek}
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 0.1.0 | 30 listopada 2026}
 
 \begin{document}
 \maketitle
@@ -22,19 +24,19 @@ Proponowana miara główna to różnica wyników Briera pomiędzy modelem multim
 
 \section{Wprowadzenie}
 
-Zalecenia dla EEG wskazują znaczenie udokumentowania artefaktów i synchronizacji (Pernet et al., 2020), a literatura kalibracji odróżnia trafność klasyfikacji od zgodności prognozowanych prawdopodobieństw z częstością zdarzeń (Guo et al., 2017).
+Zalecenia dla EEG wskazują znaczenie udokumentowania artefaktów i synchronizacji \parencite{source2}, a literatura kalibracji odróżnia trafność klasyfikacji od zgodności prognozowanych prawdopodobieństw z częstością zdarzeń \parencite{source1}.
 
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
 
-\paragraph{H1.} Model wykorzystujący EEG, mimikę i telemetrię z pierwszych 5 s od zakłócenia osiągnie niższy wynik Briera niż model wykorzystujący tę samą telemetrię przy prognozowaniu poprawnego wznowienia zadania między 5. a 30. sekundą.
+\paragraph{H1.} Model wykorzystujący EEG, mimikę i telemetrię z pierwszych 5 s od zakłócenia osiągnie niższy wynik Briera niż model wykorzystujący tę samą telemetrię przy prognozowaniu poprawnego wznowienia zadania w przedziale od 5. do 30. sekundy, włącznie.
 
 \section{Materiał i metody}
 
-Pierwszorzędowy wskaźnik: różnica wyników Briera pomiędzy modelem multimodalnym a modelem telemetrii.
+Pierwszorzędowy wskaźnik: wynik Briera modelu multimodalnego pomniejszony o wynik Briera modelu telemetrii. Wartość ujemna oznacza przewagę modelu multimodalnego.
 
-Porównanie obejmie epizody trwające co najmniej 5 s. Cechy mimiki i EEG użyte jako predyktory muszą poprzedzać przyszłe wznowienie, a poprawność wznowienia określi zapis zdarzeń zadaniowych. Różnicę wyników Briera obliczy się dla tych samych epizodów w walidacji grupowanej według osoby. Porównania z pominięciem EEG lub mimiki oraz analiza epizodów z brakującym sygnałem będą analizami dodatkowymi.
+Porównanie obejmie epizody bez wznowienia przed 5. sekundą. Wszystkie predyktory pochodzą z przedziału $[0,5)$ s, a poprawne wznowienie określi zapis zdarzeń zadaniowych w przedziale $[5,30]$ s. Reguła dotyczy także telemetrii; zdarzenie dokładnie w 5. sekundzie należy wyłącznie do okna wyniku. Wynik dodatni wymaga udokumentowanego poprawnego wznowienia w oknie wyniku; wynik ujemny wymaga kompletnej obserwacji do 30. sekundy bez takiego zdarzenia. Utrata obserwacji przed końcem okna bez wcześniej potwierdzonego zdarzenia oznacza brak etykiety, nie wynik ujemny. Takie epizody wyłącza się z głównego sparowanego kontrastu, raportuje ich liczebność według uczestnika i ocenia w analizie wrażliwości; uczestnicy bez ocenialnych epizodów nie wchodzą do średniej. Proponowany kontrast obliczy się na tych samych epizodach w walidacji grupowanej według osoby: najpierw średnia sparowanych różnic kwadratowych błędów predykcji w obrębie osoby, następnie średnia tych różnic z równą wagą osób. Niepewność oszacuje się z resamplingiem na poziomie uczestnika; szczegółową procedurę należy zamrozić przed analizą. Porównania z pominięciem EEG lub mimiki oraz analiza epizodów z brakującym sygnałem będą analizami dodatkowymi.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
@@ -54,14 +56,6 @@ Potencjalne ograniczenia obejmują artefakty EEG, niejednoznaczność mimiki jak
 
 Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
 
-\section*{Bibliografia}
-
-{\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\hangindent=1.27cm
-Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K. Q. (2017). On calibration of modern neural networks. \textit{Proceedings of the 34th International Conference on Machine Learning, 70}, 1321--1330. \url{https://proceedings.mlr.press/v70/guo17a.html}\par
-\hangindent=1.27cm
-Pernet, C., Garrido, M. I., Gramfort, A., Maurits, N., Michel, C. M., Pang, E., Salmelin, R., Schoffelen, J.-M., Valdes-Sosa, P. A., \& Puce, A. (2020). Issues and recommendations from the OHBM COBIDAS MEEG committee for reproducible EEG and MEG research. \textit{Nature Neuroscience, 23}(12), 1473--1483. \url{https://doi.org/10.1038/s41593-020-00709-0}\par
-}
+\printbibliography[title={Bibliografia}]
 
 \end{document}
