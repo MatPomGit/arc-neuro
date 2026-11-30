@@ -46,6 +46,13 @@ class RecoveryDefinitionTests(unittest.TestCase):
         self.assertNotIn("\u2014", heading)
         self.assertNotIn("\u2013", heading)
 
+    def test_reference_timestamps(self):
+        # Fixed prespecified grid: absent windows retain their slot.
+        times = [0.5, 1.0, 1.5, 2.0]
+        pair = candidate_pair([0.5, None, 0.6, 0.7], 1.0, 2)
+        self.assertEqual(tuple(times[i] for i in pair), (1.5, 2.0))
+        self.assertIsNone(candidate_pair([0.5, None, 0.6], 1.0, 2))
+
     def test_candidate_examples(self):
         examples = (
             ([2.0, 0.8, 0.7], (1, 2)),
