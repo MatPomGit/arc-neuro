@@ -34,7 +34,28 @@
       "unit": "punkty skali",
       "definition": "Średnia różnica oceny po scenariuszu: poprawna adaptacja o stabilnym układzie minus interfejs statyczny; przykładowo mental demand NASA-TLX. Wagi scenariuszy i obsługa prób przerwanych do zamrożenia."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Ukończenie scenariusza",
+        "unit": "status binarny",
+        "definition": "Poprawne ukończenie przypisanego scenariusza według wcześniej określonego warunku zakończenia."
+      },
+      {
+        "name": "Liczba błędów krytycznych",
+        "unit": "liczba na scenariusz",
+        "definition": "Liczba błędów zdefiniowanych uprzednio w specyfikacji scenariusza."
+      },
+      {
+        "name": "Czas do ukończenia zadania",
+        "unit": "czas",
+        "definition": "Czas od udostępnienia interaktywnego ekranu do osiągnięcia celu; strategia obsługi prób nieukończonych do ustalenia przed badaniem."
+      },
+      {
+        "name": "Ocena użyteczności",
+        "unit": "punkty wybranej skali",
+        "definition": "Subiektywna ocena użyteczności; narzędzie i sposób pomiaru do zatwierdzenia przed badaniem."
+      }
+    ]
   },
   "analysis": {
     "methods": [
