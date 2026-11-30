@@ -6,7 +6,7 @@
 
 **Przedmiot:** Wartość inkrementalna zachowania twarzy względem telemetrii zadania.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Definicję proponowanego estymandu, miary i jednostki analizy zawierają [plan analizy](sections/04_analysis.tex) oraz jego [podsumowanie](study.yaml). Protokół nie został zamrożony.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
