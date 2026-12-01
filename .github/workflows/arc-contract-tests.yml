@@ -44,6 +44,8 @@ jobs:
       - name: Validate ARC contract
         shell: bash
         run: python3 -B scripts/validate_repository.py --phase scaffold
+      - name: Verify complete ARC package structure without legacy exceptions
+        run: python3 -B scripts/validate_arc_standard.py --strict --report
       - name: Verify optional programme branding
         run: python3 -B scripts/site_branding.py
       - name: Enforce Unicode budgets, public Pages and Issues/JUMP contracts
@@ -52,8 +54,6 @@ jobs:
           python3 -B scripts/validate_documentation.py
           python3 -B scripts/validate_pages.py
           python3 -B scripts/validate_issues.py
-      - name: Test EYE-P01 reference geometry
-        run: python3 -B -m unittest discover -s manuscripts/MSC-EYE-P01 -p 'test_geometry.py' -v
       - name: Run offline unit tests
         shell: bash
         run: python3 -B -m unittest discover -s tests -v
@@ -65,45 +65,64 @@ jobs:
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -m pip install --disable-pip-version-check -r config/schema-requirements.txt
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -m pip check
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -B scripts/validate_v3_metadata.py
-      - name: Test synthetic ANX statistical reference in isolated venv
+      - name: Prepare shared statistical compatibility environment
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m venv "${RUNNER_TEMP}/arc-neuro-anx-analysis"
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -m pip install --disable-pip-version-check -r manuscripts/MSC-ANX-P01/reference/requirements-ci.txt
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -m pip check
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -B -m unittest discover -s manuscripts/MSC-ANX-P01/reference -p 'test_*.py' -v
-      - name: Test imported H1 statistical modules in compatibility environment
-        shell: bash
-        run: |
-          set -euo pipefail
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -B -m unittest discover -s manuscripts/MSC-ATTACH-P01/analysis -p 'test_*.py' -v
-      - name: Test imported M02 simulator in isolated environment
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m venv "${RUNNER_TEMP}/arc-attachment-m02"
-          "${RUNNER_TEMP}/arc-attachment-m02/bin/python" -m pip install --disable-pip-version-check -r manuscripts/MSC-ATTACH-P02/analysis/requirements-lock.txt
-          "${RUNNER_TEMP}/arc-attachment-m02/bin/python" -m pip check
-          "${RUNNER_TEMP}/arc-attachment-m02/bin/python" -B -m unittest discover -s manuscripts/MSC-ATTACH-P02/analysis -p 'test_*.py' -v
-      - name: Test CR-P12 signal detection, contrast and candidate bank
-        run: |
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -B -m unittest discover -s manuscripts/MSC-CR-P12 -p 'test_*.py' -v
-      - name: Test DERA-P01 synthetic ordinal category risk
-        run: |
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -B -m unittest discover -s manuscripts/MSC-DERA-P01 -p 'test_*.py' -v
-      - name: Test ZAH Python ordinal models in isolated environment
+          venv="${RUNNER_TEMP}/arc-neuro-anx-analysis"
+          python3 -m venv "$venv"
+          "$venv/bin/python" -m pip install --disable-pip-version-check -r manuscripts/MSC-ANX-P01/reference/requirements-ci.txt
+          "$venv/bin/python" -m pip check
+      - name: Discover and run manuscript unit suites
         shell: bash
         env:
           ARC_PYMC_SMOKE: "1"
         run: |
           set -euo pipefail
-          venv="${RUNNER_TEMP}/arc-zah"
-          python3 -m venv "$venv"
-          "$venv/bin/python" -m pip install --disable-pip-version-check -r manuscripts/MSC-ZAH-P02/requirements.txt -r manuscripts/MSC-ZAH-P03/requirements.txt
-          "$venv/bin/python" -m pip check
-          for paper in MSC-ZAH-P02 MSC-ZAH-P03; do
-            "$venv/bin/python" -B -m unittest discover -s "manuscripts/$paper" -p 'test_*.py' -v
+          shared="${RUNNER_TEMP}/arc-neuro-anx-analysis"
+          # ZAH studies use a compatible joint PyMC environment; discover its manifests.
+          shopt -s nullglob
+          zah=(manuscripts/MSC-ZAH-*/requirements.txt)
+          if (("${#zah[@]}")); then
+            python3 -m venv "${RUNNER_TEMP}/arc-zah"
+            args=()
+            for manifest in "${zah[@]}"; do args+=(-r "$manifest"); done
+            "${RUNNER_TEMP}/arc-zah/bin/python" -m pip install --disable-pip-version-check "${args[@]}"
+            "${RUNNER_TEMP}/arc-zah/bin/python" -m pip check
+          fi
+          mapfile -t suites < <(find manuscripts -type f -name 'test_*.py' -printf '%h\n' | sort -u)
+          test "${#suites[@]}" -gt 0
+          for suite in "${suites[@]}"; do
+            venv="$shared"
+            case "$suite" in
+              manuscripts/MSC-EEG-P01)
+                # External eeg_athenalyze implementation is not vendored in ARC.
+                echo "UNAVAILABLE: $suite (external EEG implementation)"
+                continue ;;
+              manuscripts/MSC-ATTACH-P01/analysis)
+                # Existing CI compatibility environment, not reproduction of pinned results.
+                ;;
+              manuscripts/MSC-ANX-P01/reference) ;;
+              manuscripts/MSC-ZAH-*) venv="${RUNNER_TEMP}/arc-zah" ;;
+              *)
+                manifest=""
+                for name in requirements-ci.txt requirements-lock.txt requirements.txt; do
+                  if [[ -f "$suite/$name" ]]; then manifest="$suite/$name"; break; fi
+                done
+                if [[ -n "$manifest" ]]; then
+                  # Reuse the shared environment only for an exact subset of its pinned requirements.
+                  if ! comm -23 <(grep -vE '^[[:space:]]*(#|$)' "$manifest" | sort -u) <(grep -vE '^[[:space:]]*(#|$)' manuscripts/MSC-ANX-P01/reference/requirements-ci.txt | sort -u) | grep -q .; then
+                    :
+                  else
+                    venv="${RUNNER_TEMP}/arc-suite-$(printf '%s' "$suite" | sha256sum | cut -c1-16)"
+                    python3 -m venv "$venv"
+                    "$venv/bin/python" -m pip install --disable-pip-version-check -r "$manifest"
+                    "$venv/bin/python" -m pip check
+                  fi
+                fi ;;
+            esac
+            echo "Testing $suite"
+            "$venv/bin/python" -B -m unittest discover -s "$suite" -p 'test_*.py' -v
           done
       - name: Test local ANX browser demo contract
         shell: bash

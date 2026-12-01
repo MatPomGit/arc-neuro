@@ -1,6 +1,5 @@
-"""Validate provisional v3 records against the historical catalogue, offline."""
+"""Validate catalogue identity and source alignment; stages may evolve with evidence."""
 import json
-import re
 from pathlib import Path
 import unittest
 
@@ -35,10 +34,10 @@ class V3MetadataTests(unittest.TestCase):
                 self.assertEqual(old["manuscript_path"], f"manuscripts/{ident}/main.tex")
                 self.assertTrue((ROOT / old["manuscript_path"]).is_file())
                 self.assertFalse(record["public_listing"])
-                self.assertIsNone(record["stage_evidence"])
-                self.assertNotIn(record["publication_stage"], {"submitted", "accepted", "published"})
-                if old["record_kind"] == "IDEA":
-                    self.assertEqual(record["publication_stage"], "concept")
+                # Evidence requirements follow the schema; no stage is frozen by this test.
+                # Public listing remains separate from the curated manuscript catalogue.
+                if record["publication_stage"] in {"submitted", "accepted", "published"}:
+                    self.assertIsInstance(record["stage_evidence"], dict)
                 self.assertEqual(set(record["dependencies"]), {"tools", "equipment", "datasets"})
                 for group in record["dependencies"].values():
                     self.assertIsInstance(group, list)

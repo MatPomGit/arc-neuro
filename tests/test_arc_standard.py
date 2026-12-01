@@ -14,8 +14,9 @@ SPEC.loader.exec_module(validator)
 
 class CommonStandardTests(unittest.TestCase):
     def test_repository_has_no_new_structural_gaps(self):
-        errors, _ = validator.audit(ROOT)
+        errors, gaps = validator.audit(ROOT, strict=True)
         self.assertEqual([], errors)
+        self.assertEqual([], gaps)
 
     def test_new_package_cannot_inherit_legacy_exceptions(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -23,7 +24,7 @@ class CommonStandardTests(unittest.TestCase):
             (root / "config").mkdir()
             for filename in ("arc-standard.json", "documentation-policy.json", "pages-policy.json"):
                 (root / "config" / filename).write_bytes((ROOT / "config" / filename).read_bytes())
-            (root / "config/arc-standard-legacy.json").write_text(json.dumps({"standard_version": "1.0.0", "missing": {}}))
+            (root / "config/arc-standard-legacy.json").write_text(json.dumps({"standard_version": json.loads((root / "config/arc-standard.json").read_text())["version"], "missing": {}}))
             (root / "program.json").write_text('{"schema_version": 3}')
             (root / "manuscripts/MSC-TEST-P01").mkdir(parents=True)
             errors, _ = validator.audit(root)
