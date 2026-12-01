@@ -1,8 +1,10 @@
 """Inspect curated generated HTML after a strict MkDocs build."""
 from __future__ import annotations
 import re
+from html import unescape
 import sys
 from pathlib import Path
+from validate_pages import EDITORIAL
 
 def validate(site: Path) -> list[str]:
     if not site.is_dir() or site.is_symlink():
@@ -25,7 +27,8 @@ def validate(site: Path) -> list[str]:
             errors.append(f"symlink: {p.relative_to(site)}")
             continue
         txt = p.read_text(encoding="utf-8")
-        if forbidden.search(txt):
+        visible = unescape(re.sub(r"<[^>]*>", " ", txt))
+        if forbidden.search(txt) or any(pattern.search(visible) for pattern in EDITORIAL):
             errors.append(f"internal text found in {p.relative_to(site)}")
     return errors
 
