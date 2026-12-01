@@ -87,7 +87,15 @@ class ARCContractTests(unittest.TestCase):
         self.assertIn("license: MIT", citation)
 
     def test_unconfigured_publish_is_blocked(self):
-        issues=validate(ROOT,"publish")
+        def unconfigured(root, relative, issues):
+            data = load_json(root, relative, issues)
+            if relative == "program.json":
+                data.update(pages_status="not_configured", pages_url=None)
+            elif relative == "config/public-projects.json":
+                data["projects"] = []
+            return data
+        with patch("validate_repository.load_json", side_effect=unconfigured):
+            issues = validate(ROOT, "publish")
         self.assertIn("Program publishing requires at least one project and research line", issues)
         self.assertIn("No reviewed public Pages configuration", issues)
 

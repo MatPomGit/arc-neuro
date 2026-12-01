@@ -60,13 +60,6 @@ class ScientificOwnerRegression(unittest.TestCase):
                 self.assertEqual(len(fields), 1, "Expected exactly one scientific owner")
                 self.assertRegex(fields[0], EXPECTED_NAME)
 
-    def test_confirmed_owner_across_all_manuscripts(self):
-        """Owner's explicit authorship confirmation applies to all catalogue IDs."""
-        found = inventory()
-        self.assertTrue(found)
-        offenders = {paper_id: fields for paper_id, fields in found.items()
-                     if len(fields) != 1 or not EXPECTED_NAME.match(fields[0])}
-        self.assertFalse(offenders, f"OWNER_METADATA_MISSING_OR_INVALID: {offenders}")
 
 
 if __name__ == "__main__":
