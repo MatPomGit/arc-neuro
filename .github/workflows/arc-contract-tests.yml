@@ -65,6 +65,7 @@ jobs:
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -m pip install --disable-pip-version-check -r config/schema-requirements.txt
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -m pip check
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -B scripts/validate_v3_metadata.py
+          "${RUNNER_TEMP}/arc-v3-schema/bin/python" -B -m unittest discover -s tests -p test_v3_metadata.py -v
       - name: Prepare shared statistical compatibility environment
         shell: bash
         run: |
@@ -80,6 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           shared="${RUNNER_TEMP}/arc-neuro-anx-analysis"
+          shared_requirements=manuscripts/MSC-ANX-P01/reference/requirements-ci.txt
           # ZAH studies use a compatible joint PyMC environment; discover its manifests.
           shopt -s nullglob
           zah=(manuscripts/MSC-ZAH-*/requirements.txt)
@@ -90,7 +92,9 @@ jobs:
             "${RUNNER_TEMP}/arc-zah/bin/python" -m pip install --disable-pip-version-check "${args[@]}"
             "${RUNNER_TEMP}/arc-zah/bin/python" -m pip check
           fi
-          mapfile -t suites < <(find manuscripts -type f -name 'test_*.py' -printf '%h\n' | sort -u)
+          suite_paths="$(find manuscripts -type f -name 'test_*.py' -printf '%h\n' | sort -u)"
+          test -n "$suite_paths"
+          mapfile -t suites <<< "$suite_paths"
           test "${#suites[@]}" -gt 0
           for suite in "${suites[@]}"; do
             venv="$shared"
@@ -111,9 +115,8 @@ jobs:
                 done
                 if [[ -n "$manifest" ]]; then
                   # Reuse the shared environment only for an exact subset of its pinned requirements.
-                  if ! comm -23 <(grep -vE '^[[:space:]]*(#|$)' "$manifest" | sort -u) <(grep -vE '^[[:space:]]*(#|$)' manuscripts/MSC-ANX-P01/reference/requirements-ci.txt | sort -u) | grep -q .; then
-                    :
-                  else
+                  extra="$(comm -23 <(grep -vE '^[[:space:]]*(#|$)' "$manifest" | sort -u) <(grep -vE '^[[:space:]]*(#|$)' "$shared_requirements" | sort -u))"
+                  if [[ -n "$extra" ]]; then
                     venv="${RUNNER_TEMP}/arc-suite-$(printf '%s' "$suite" | sha256sum | cut -c1-16)"
                     python3 -m venv "$venv"
                     "$venv/bin/python" -m pip install --disable-pip-version-check -r "$manifest"

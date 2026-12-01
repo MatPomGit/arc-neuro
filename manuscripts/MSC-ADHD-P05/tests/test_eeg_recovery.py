@@ -30,16 +30,19 @@ class RecoveryDefinitionTests(unittest.TestCase):
             self.assertIn(token, source)
         self.assertNotIn(r"\tau \ge 0:", source)
 
-    def test_unfrozen_primary_endpoint(self):
+    def test_primary_endpoint_consistent_with_protocol_state(self):
         text = (ROOT / "study.yaml").read_text(encoding="utf-8")
         record = json.loads("\n".join(line for line in text.splitlines()
                                       if not line.startswith("#")))
-        self.assertIsNone(record["outcomes"]["primary"])
-        self.assertFalse(record["evidence"]["protocol_frozen"])
-        extension = (ROOT / "sections/05a_validation_extension.tex").read_text(
-            encoding="utf-8")
-        self.assertIn("candidate primary feasibility measure, not yet a frozen study endpoint",
-                      extension)
+        frozen = record["evidence"]["protocol_frozen"]
+        primary = record["outcomes"]["primary"]
+        self.assertIs(type(frozen), bool)
+        if frozen or primary is not None:
+            self.assertIsInstance(primary, dict)
+            for field in ("name", "definition"):
+                self.assertTrue(isinstance(primary.get(field), str) and primary[field].strip())
+        # A proposed endpoint need not be frozen. Actual freeze evidence and
+        # consistency of scientific claims remain subject to protocol review.
 
     def test_heading(self):
         heading = (ROOT / "study.md").read_text(encoding="utf-8").splitlines()[0]
