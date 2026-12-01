@@ -38,14 +38,23 @@ class V3MetadataTests(unittest.TestCase):
                 self.assertEqual(record["manuscript"]["path"], old["manuscript_path"])
                 self.assertEqual(old["manuscript_path"], f"manuscripts/{ident}/main.tex")
                 self.assertTrue((ROOT / old["manuscript_path"]).is_file())
-                self.assertFalse(record["public_listing"])
+                self.assertIs(type(record["public_listing"]), bool)
                 # Evidence requirements follow the schema; no stage is frozen by this test.
-                # Public listing remains separate from the curated manuscript catalogue.
+                # A listing request is not publication approval; the project gate is separate.
                 if record["publication_stage"] in {"submitted", "accepted", "published"}:
                     self.assertIsInstance(record["stage_evidence"], dict)
                 self.assertEqual(set(record["dependencies"]), {"tools", "equipment", "datasets"})
                 for group in record["dependencies"].values():
                     self.assertIsInstance(group, list)
+
+    @unittest.skipIf(Draft202012Validator is None, "Run in the existing schema CI environment")
+    def test_local_listing_flag_is_not_frozen(self):
+        validator = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+        sample = next(record for paper in CATALOG
+                      if (record := json.loads((ROOT / paper["readme_path"]).with_name("paper.json").read_text(encoding="utf-8")))["owner"].get("mode") == "local")
+        for value in (False, True):
+            self.assertTrue(validator.is_valid({**sample, "public_listing": value}))
+        self.assertFalse(validator.is_valid({**sample, "public_listing": "true"}))
 
     @unittest.skipIf(Draft202012Validator is None, "Run in the existing schema CI environment")
     def test_publication_stage_requires_matching_evidence(self):

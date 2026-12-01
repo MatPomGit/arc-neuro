@@ -30,17 +30,12 @@ class ManuscriptDirectoryTests(unittest.TestCase):
                 self.assertFalse(folder.is_symlink())
                 self.assertFalse((folder/"main.tex").is_symlink())
     def test_confirmed_authorship_in_every_catalog_manuscript(self):
-        """All catalogue drafts: README metadata and LaTeX authorship agree."""
+        """LaTeX authorship; README ownership is checked by the owner regression."""
         records = CATALOG["papers"]
         self.assertTrue(records)
         for paper in records:
             with self.subTest(manuscript_id=paper["id"]):
-                readme = (ROOT / paper["readme_path"]).read_text(encoding="utf-8")
                 tex = (ROOT / paper["manuscript_path"]).read_text(encoding="utf-8")
-                self.assertRegex(
-                    readme,
-                    r"(?m)^\*\*Właściciel naukowy i autor szkicu:\*\* Mateusz Pomianek\b",
-                )
                 author_fields = re.findall(r"\\(?:author|authorsnames)(?:\[[^\]]*\])?\{([^}]*)\}", tex)
                 self.assertEqual(len(author_fields), 1, "Expected one LaTeX author declaration")
                 self.assertIn("Mateusz Pomianek", author_fields[0])

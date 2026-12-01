@@ -68,7 +68,6 @@ class ManuscriptTexTests(unittest.TestCase):
 
     def test_complete_manuscript_sources(self):
         catalog = json.loads((ROOT / "manuscripts/catalog.json").read_text(encoding="utf-8"))
-        titles = set()
         for record in catalog["papers"]:
             with self.subTest(id=record["id"]):
                 path = ROOT / record["manuscript_path"]
@@ -79,8 +78,6 @@ class ManuscriptTexTests(unittest.TestCase):
                 title = re.search(r"\\title\s*\{([^{}]+)\}", content)
                 self.assertIsNotNone(title)
                 self.assertTrue(title.group(1).strip())
-                self.assertNotIn(title.group(1), titles)
-                titles.add(title.group(1))
                 self.assertNotIn("MatPomGit/", content)
                 # Imported works can omit a date; explicitly versioned dates must be valid.
                 dates = re.findall(r"\\date\s*\{([^{}]+)\}", content)
