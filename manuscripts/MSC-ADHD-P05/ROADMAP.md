@@ -1,5 +1,7 @@
 # Roadmap MSC-ADHD-P05
 
+ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
 Stan źródłowy: MANUSCRIPT / ACTIVE. Plan proponowany, nie stanowi zamrożenia protokołu ani autoryzacji akwizycji. Właściciel naukowy: Mateusz Pomianek.
 
 - [ ] T1: E0 badania: potwierdzić dostęp do surowego EEG Muse S Athena, jednostki, utratę pakietów, synchronizację i jitter.
@@ -12,7 +14,7 @@ Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodolog
 
 ## Uzupełnienia wykonawcze
 
-Źródła: [study.md](study.md), [main.tex](main.tex); powiązane zadania programu: [#53](https://github.com/MatPomGit/arc-neuro/issues/53).
+Źródła: [study.md](study.md), [main.tex](main.tex); powiązane zadania programu: niniejszy plan.
 
 W T1–T3 testować offset, dryf, utratę pakietów i artefakty na syntetycznym replay; kwalifikację fizycznego urządzenia oddzielić od testów syntetycznych. W T5 raportować również błąd synchronizacji i analizę jakości sygnału.
 
@@ -23,3 +25,9 @@ Przed wykonaniem ustalić pierwsze nieukończone zadanie z dostępnych dowodów.
 Wstępna kwalifikacja T1: dostęp do surowego EEG i skalowanie NOT_VERIFIED, synchronizacja PLANNED, kwalifikacja aparatury oraz pomiary jitteru i dryfu NOT_RUN. Dopuszczalna jest walidacja syntetyczna w Pythonie, ale nie zastępuje potwierdzenia fizycznej synchronizacji i dostępu do sygnału Muse S Athena. Techniczne GO pozostaje niepotwierdzone.
 
 Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.
+
+## Kryteria szczegółowe zachowane w konsolidacji
+
+- EEG synchronization and artifact benchmark: Specify timestamp synchronization, artifact detection and signal-quality thresholds; separate synthetic validation from hardware and participant evidence.
+
+Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.

@@ -1,6 +1,8 @@
 # ROADMAP — MSC-ADHD-R02 — Przegląd niskokanałowego i mobilnego EEG w interwencjach poznawczych
 
-Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadania: [#54](https://github.com/MatPomGit/arc-neuro/issues/54) Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
+ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
+Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [plan programu](../../ROADMAP.md#adhd) Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |

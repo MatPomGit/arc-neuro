@@ -1,6 +1,8 @@
 # ROADMAP — MSC-ADHD-R01 — Przegląd czasowych miar powrotu do regulacji
 
-Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadania: [#56](https://github.com/MatPomGit/arc-neuro/issues/56), [#57](https://github.com/MatPomGit/arc-neuro/issues/57), [#58](https://github.com/MatPomGit/arc-neuro/issues/58), [#54](https://github.com/MatPomGit/arc-neuro/issues/54) Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
+ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
+Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: niniejszy plan, [plan programu](../../ROADMAP.md#adhd) Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
@@ -12,3 +14,11 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## Kryteria szczegółowe zachowane w konsolidacji
+
+- independent eligibility rescreening: Preserve source record identities and provenance, independently screen excluded interruption studies, reconcile disagreements and update eligibility flow without automatically changing inclusion counts.
+- recovery benchmark robustness: Extend synthetic recovery benchmark with varied drift, noise, missingness and censoring; report denominators, bias and sensitivity, distinguish synthetic from empirical validation.
+- missing abstract recovery: Recover bibliographic metadata and abstracts for records with incomplete evidence, independently adjudicate eligibility and document unresolved records without fabricating abstracts.
+
+Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.

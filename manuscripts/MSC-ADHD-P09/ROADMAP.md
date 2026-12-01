@@ -1,6 +1,8 @@
 # ROADMAP — MSC-ADHD-P09 — Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami
 
-Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Istniejące zadania programu (zakres powiązany, nie pełne epiki tego artykułu): [#53](https://github.com/MatPomGit/arc-neuro/issues/53), [#59](https://github.com/MatPomGit/arc-neuro/issues/59). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
+ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
+Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [MSC-ADHD-P05](../MSC-ADHD-P05/ROADMAP.md), [plan programu](../../ROADMAP.md#adhd). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |

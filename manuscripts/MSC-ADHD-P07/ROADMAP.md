@@ -1,6 +1,8 @@
 # ROADMAP — MSC-ADHD-P07 — Indywidualny dobór strategii regulacji i skuteczność w kontekście
 
-Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Istniejące zadania programu (zakres powiązany, nie pełne epiki tego artykułu): [#45](https://github.com/MatPomGit/arc-neuro/issues/45), [#46](https://github.com/MatPomGit/arc-neuro/issues/46), [#47](https://github.com/MatPomGit/arc-neuro/issues/47), [#48](https://github.com/MatPomGit/arc-neuro/issues/48), [#49](https://github.com/MatPomGit/arc-neuro/issues/49), [#50](https://github.com/MatPomGit/arc-neuro/issues/50). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
+ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
+Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#45](https://github.com/MatPomGit/arc-neuro/issues/45), [MSC-ADHD-P01](../MSC-ADHD-P01/ROADMAP.md), [MSC-ADHD-P01](../MSC-ADHD-P01/ROADMAP.md), [MSC-ADHD-P01](../MSC-ADHD-P01/ROADMAP.md), [MSC-ADHD-P01](../MSC-ADHD-P01/ROADMAP.md), [MSC-ADHD-P01](../MSC-ADHD-P01/ROADMAP.md). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |

@@ -1,5 +1,7 @@
 # Roadmap MSC-ADHD-P06
 
+ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
 Stan źródłowy: IDEA / DEFER. Plan proponowany, nie stanowi zamrożenia protokołu ani autoryzacji akwizycji. Właściciel naukowy: Mateusz Pomianek.
 
 - [ ] T1: Utrzymać DEFER do oceny odrębności wobec P02/P05 oraz wykonalności synchronizacji.
@@ -12,7 +14,7 @@ Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodolog
 
 ## Uzupełnienia wykonawcze
 
-Źródła: [study.md](study.md), [main.tex](main.tex); powiązane zadania programu: [#51](https://github.com/MatPomGit/arc-neuro/issues/51), [#53](https://github.com/MatPomGit/arc-neuro/issues/53).
+Źródła: [study.md](study.md), [main.tex](main.tex); powiązane zadania programu: [MSC-ADHD-P02](../MSC-ADHD-P02/ROADMAP.md), [MSC-ADHD-P05](../MSC-ADHD-P05/ROADMAP.md).
 
 Po GO w T2 zdefiniować recovery niezależnie od predyktorów; w T3 porównać modele unimodalne i fuzję z maskami jakości, bez przecieku między osobami. Symulacja awarii modalności nie zastępuje walidacji empirycznej. W T5 raportować kalibrację i przyrost trafności względem samej telemetrii.
 
