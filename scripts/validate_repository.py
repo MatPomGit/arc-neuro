@@ -127,8 +127,10 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
     for field, expected in {"repository_full_name": "MatPomGit/arc-neuro", "manuscript_root": "manuscripts", "site_root": "site", "site_output": "build/site"}.items():
         if meta.get(field) != expected:
             issues.append(f"Invalid program.json {field}")
-    if meta.get("template_version") != "1.0.0":
-        issues.append("Unexpected program template version")
+    if not isinstance(meta.get("template_version"), str) or not re.fullmatch(
+        r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", meta["template_version"]
+    ):
+        issues.append("Invalid program template version (expected SemVer core)")
     programme = meta.get("programme")
     # This deployed arc-neuro repository is public; metadata cannot disable privacy checks.
     if programme != "arc-neuro":

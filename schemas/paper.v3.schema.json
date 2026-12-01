@@ -532,6 +532,78 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "publication_stage": {
+            "const": "submitted"
+          }
+        },
+        "required": [
+          "publication_stage"
+        ]
+      },
+      "then": {
+        "properties": {
+          "stage_evidence": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "submission_receipt"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "publication_stage": {
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "publication_stage"
+        ]
+      },
+      "then": {
+        "properties": {
+          "stage_evidence": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "editorial_decision"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "publication_stage": {
+            "const": "published"
+          }
+        },
+        "required": [
+          "publication_stage"
+        ]
+      },
+      "then": {
+        "properties": {
+          "stage_evidence": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "publication_record"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "title": "ARC paper metadata v3",

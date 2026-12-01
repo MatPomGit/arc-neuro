@@ -87,7 +87,15 @@ class ARCContractTests(unittest.TestCase):
         self.assertIn("license: MIT", citation)
 
     def test_unconfigured_publish_is_blocked(self):
-        issues=validate(ROOT,"publish")
+        def unconfigured(root, relative, issues):
+            data = load_json(root, relative, issues)
+            if relative == "program.json":
+                data.update(pages_status="not_configured", pages_url=None)
+            elif relative == "config/public-projects.json":
+                data["projects"] = []
+            return data
+        with patch("validate_repository.load_json", side_effect=unconfigured):
+            issues = validate(ROOT, "publish")
         self.assertIn("Program publishing requires at least one project and research line", issues)
         self.assertIn("No reviewed public Pages configuration", issues)
 
@@ -200,8 +208,18 @@ class ARCContractTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     load_publication_approvals(root)
 
-    def test_public_approvals_registry_is_initially_empty(self):
-        self.assertEqual(load_publication_approvals(ROOT), {})
+    def test_template_version_accepts_release_increments(self):
+        for version in ("1.1.0", "2.0.0", "12.34.56", "01.2.3", "1.2", None):
+            with self.subTest(version=version):
+                def injected(root, relative, issues):
+                    data = load_json(root, relative, issues)
+                    if relative == "program.json":
+                        data["template_version"] = version
+                    return data
+                with patch("validate_repository.load_json", side_effect=injected):
+                    issues = validate(ROOT, "scaffold")
+                invalid = any("Invalid program template version" in x for x in issues)
+                self.assertEqual(invalid, version in ("01.2.3", "1.2", None))
 
     def test_ambiguous_json_keys_and_nonfinite_numbers_fail_closed(self):
         for text in ('{"id":1,"id":2}', '{"value":NaN}', '{"value":Infinity}'):

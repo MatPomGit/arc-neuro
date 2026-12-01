@@ -23,8 +23,16 @@ class PagesPolicyTests(unittest.TestCase):
 
     def test_curated_site_passes(self):
         self.assertEqual([], validator.check_pages(ROOT))
-        self.assertEqual(["index.md", "projects.md", "articles.md", "ndd.md", "affect.md", "cognition.md", "social.md", "psychometrics.md"], json.loads(
-            (ROOT / "config/pages-policy.json").read_text(encoding="utf-8"))["public_files"])
+    def test_explicitly_allowlisted_new_page_is_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.fixture(tmp)
+            policy = root / "config/pages-policy.json"
+            data = json.loads(policy.read_text(encoding="utf-8"))
+            data["public_files"].append("synthetic-public-example.md")
+            policy.write_text(json.dumps(data), encoding="utf-8")
+            (root / "site/synthetic-public-example.md").write_text(
+                "# Synthetic public example\n", encoding="utf-8")
+            self.assertEqual([], validator.check_pages(root))
 
     def test_internal_docs_source_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -48,8 +56,20 @@ class PagesPolicyTests(unittest.TestCase):
     def test_editorial_note_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(tmp)
-            (root / "site/index.md").write_text("Uwagi redakcyjne: napisz dalej", encoding="utf-8")
-            self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md", validator.check_pages(root))
+            for note in (
+                "Uwagi redakcyjne: napisz dalej",
+                "Uwagi edytorskie: zmienić opis",
+                "Polecenie dla właściciela: popraw opis",
+                "Autorze, uzupełnij opis",
+                "<!-- Notatka dla właściciela: sprawdź tekst -->",
+                "Note for the author: revise the abstract",
+            ):
+                with self.subTest(note=note):
+                    (root / "site/index.md").write_text(note, encoding="utf-8")
+                    self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md", validator.check_pages(root))
+            (root / "site/index.md").write_text(
+                "Badania nad zachowaniem agentów AI i decyzjami autorów.", encoding="utf-8")
+            self.assertEqual([], validator.check_pages(root))
 
     def test_public_internal_link_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

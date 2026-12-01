@@ -19,16 +19,23 @@ UNSAFE_SEGMENTS = {"docs", "research", "manuscripts", "software",
                    "portfolio", "areas", "data", "results", "equipment",
                    "secrets", "credentials", "private", "raw", "students",
                    "participants", "agents.md", "contributing.md", "internal"}
-BANNED = (
+EDITORIAL = (
     re.compile(r"\b(?:AGENTS\.md|AGENT_WORKFLOW|CONTRIBUTING(?:\.md)?)\b", re.I),
     re.compile(r"\b(?:TODO|FIXME|REPLACE(?:_[A-Z0-9_]+)?|PLACEHOLDER|TBD|"
                r"NOT_RUN|NOT_VERIFIED|NOT_CONFIGURED|NOT_ASSESSED|NOT_COLLECTED)\b", re.I),
     re.compile(r"(?:instrukcj\w*\s+dla\s+agent\w*|poleceni\w*\s+dla\s+agent\w*|"
                r"dla\s+agenta\s*:|agent\s*:\s*(?:wykonaj|zmień|dodaj|popraw|sprawdź)|"
                r"agent instructions|system prompt|developer instructions)", re.I),
-    re.compile(r"(?:uwagi?\s+redakcyjne|notatk\w*\s+(?:dla\s+)?(?:autora|redaktora)|"
-               r"editorial notes?|notes? to (?:author|editor)|"
+    re.compile(r"(?:uwag\w*\s+(?:redakcyjn\w*|edytorsk\w*)|"
+               r"notatk\w*\s+(?:dla\s+)?(?:autora|redaktora|edytora|właściciela)|"
+               r"(?:uwag\w*|poleceni\w*|instrukcj\w*)\s+dla\s+(?:autora|redaktora|edytora|właściciela)|"
+               r"editorial notes?|editor.s notes?|notes? (?:to|for) (?:the )?(?:author|editor|owner)|"
                r"przed publikacją|do uzupełnienia|wstaw tutaj)", re.I),
+    re.compile(r"(?:^|[\n>:])\s*(?:autor(?:ze)?|redaktor(?:ze)?|edytor(?:ze)?|właściciel(?:u)?|"
+               r"author|editor|owner)\s*[:,]\s*(?:wykonaj|zmień|dodaj|popraw|sprawdź|uzupełnij|"
+               r"usuń|przeredaguj|napisz|please|add|edit|revise|remove|update|check)\b", re.I),
+)
+BANNED = EDITORIAL + (
     re.compile(r"(?:jak\s+(?:pomóc|wspierać)\s+(?:projekt|repozytorium)|"
                r"how to contribute|contributing guidelines|"
                r"contribute to (?:this|the) (?:project|repository)|"

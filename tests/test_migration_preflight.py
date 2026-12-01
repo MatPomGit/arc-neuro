@@ -22,12 +22,13 @@ class NeuroMigrationPreflightTests(unittest.TestCase):
         self.assertEqual(report["record_count"], len(records))
         self.assertEqual(report["record_kinds"], dict(Counter(p["record_kind"] for p in records)))
         self.assertEqual(report["historical_record_count"], 63)
-        self.assertEqual(report["historical_record_kinds"], {"IDEA": 31, "MANUSCRIPT": 32})
         historical_ids = {line.strip() for line in (ROOT / "config/historical-manuscripts-63.txt").read_text(encoding="utf-8").splitlines()
                           if line.strip() and not line.lstrip().startswith("#")}
+        self.assertEqual(report["historical_record_kinds"], dict(Counter(
+            p["record_kind"] for p in records if p["id"] in historical_ids)))
         self.assertEqual(report["later_record_ids"], sorted({p["id"] for p in records} - historical_ids))
         self.assertEqual(report["research_lines"], dict(Counter(p["area"] for p in records)))
-        self.assertGreater(len(report["historical_stage_values"]), 5)
+        self.assertEqual(report["historical_stage_values"], sorted({p["stage"] for p in records}))
 
     def test_valid_catalog_growth_does_not_change_frozen_migration_evidence(self):
         records = json.loads((ROOT / "manuscripts/catalog.json").read_text(encoding="utf-8"))
@@ -101,12 +102,18 @@ class NeuroMigrationPreflightTests(unittest.TestCase):
         self.assertEqual(report["inventory_status"], "FAIL")
         self.assertIn("expected_63_historical_unique_msc", report["findings"])
 
-    def test_three_later_ideas_are_excluded_from_migration_evidence(self):
-        report = audit(ROOT)
-        self.assertEqual(report["historical_record_count"], 63)
-        self.assertEqual(report["migration_status"], "BLOCKED")
+    def test_historical_idea_can_become_manuscript_without_rewriting_snapshot(self):
+        catalog = json.loads((ROOT / "manuscripts/catalog.json").read_text(encoding="utf-8"))
+        historical_ids = set((ROOT / "config/historical-manuscripts-63.txt").read_text(encoding="utf-8").splitlines())
+        row = next(p for p in catalog["papers"] if p["id"] in historical_ids)
+        row["record_kind"] = "MANUSCRIPT" if row["record_kind"] == "IDEA" else "IDEA"
+        row["stage"] = "PROSPECTIVE"
+        metadata = [json.loads((ROOT / path).read_text(encoding="utf-8"))
+                    for path in ("config/research-lines.json", "program.json")]
+        with patch("migration_preflight.json.loads", side_effect=[catalog, *metadata]):
+            report = audit(ROOT)
+        self.assertEqual(report["inventory_status"], "PASS", report["findings"])
         self.assertFalse(report["migration_ready"])
-        self.assertTrue({"MSC-ANX-P01", "MSC-FAT-P01", "MSC-INTERO-P01"} <= set(report["later_record_ids"]))
 
     def test_duplicate_msc_fails(self):
         catalog = json.loads((ROOT / "manuscripts/catalog.json").read_text(encoding="utf-8"))

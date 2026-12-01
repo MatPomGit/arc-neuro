@@ -44,6 +44,8 @@ jobs:
       - name: Validate ARC contract
         shell: bash
         run: python3 -B scripts/validate_repository.py --phase scaffold
+      - name: Verify complete ARC package structure without legacy exceptions
+        run: python3 -B scripts/validate_arc_standard.py --strict --report
       - name: Verify optional programme branding
         run: python3 -B scripts/site_branding.py
       - name: Enforce Unicode budgets, public Pages and Issues/JUMP contracts
@@ -52,8 +54,6 @@ jobs:
           python3 -B scripts/validate_documentation.py
           python3 -B scripts/validate_pages.py
           python3 -B scripts/validate_issues.py
-      - name: Test EYE-P01 reference geometry
-        run: python3 -B -m unittest discover -s manuscripts/MSC-EYE-P01 -p 'test_geometry.py' -v
       - name: Run offline unit tests
         shell: bash
         run: python3 -B -m unittest discover -s tests -v
@@ -65,70 +65,11 @@ jobs:
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -m pip install --disable-pip-version-check -r config/schema-requirements.txt
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -m pip check
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -B scripts/validate_v3_metadata.py
-      - name: Test synthetic ANX statistical reference in isolated venv
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m venv "${RUNNER_TEMP}/arc-neuro-anx-analysis"
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -m pip install --disable-pip-version-check -r manuscripts/MSC-ANX-P01/reference/requirements-ci.txt
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -m pip check
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -B -m unittest discover -s manuscripts/MSC-ANX-P01/reference -p 'test_*.py' -v
-      - name: Test imported H1 statistical modules in compatibility environment
-        shell: bash
-        run: |
-          set -euo pipefail
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -B -m unittest discover -s manuscripts/MSC-ATTACH-P01/analysis -p 'test_*.py' -v
-      - name: Test imported M02 simulator in isolated environment
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m venv "${RUNNER_TEMP}/arc-attachment-m02"
-          "${RUNNER_TEMP}/arc-attachment-m02/bin/python" -m pip install --disable-pip-version-check -r manuscripts/MSC-ATTACH-P02/analysis/requirements-lock.txt
-          "${RUNNER_TEMP}/arc-attachment-m02/bin/python" -m pip check
-          "${RUNNER_TEMP}/arc-attachment-m02/bin/python" -B -m unittest discover -s manuscripts/MSC-ATTACH-P02/analysis -p 'test_*.py' -v
-      - name: Test CR-P12 signal detection, contrast and candidate bank
-        run: |
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -B -m unittest discover -s manuscripts/MSC-CR-P12 -p 'test_*.py' -v
-      - name: Test DERA-P01 synthetic ordinal category risk
-        run: |
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -B -m unittest discover -s manuscripts/MSC-DERA-P01 -p 'test_*.py' -v
-      - name: Test ZAH Python ordinal models in isolated environment
-        shell: bash
+          "${RUNNER_TEMP}/arc-v3-schema/bin/python" -B -m unittest discover -s tests -p test_v3_metadata.py -v
+      - name: Discover and run manuscript tests and reference checks
         env:
           ARC_PYMC_SMOKE: "1"
-        run: |
-          set -euo pipefail
-          venv="${RUNNER_TEMP}/arc-zah"
-          python3 -m venv "$venv"
-          "$venv/bin/python" -m pip install --disable-pip-version-check -r manuscripts/MSC-ZAH-P02/requirements.txt -r manuscripts/MSC-ZAH-P03/requirements.txt
-          "$venv/bin/python" -m pip check
-          for paper in MSC-ZAH-P02 MSC-ZAH-P03; do
-            "$venv/bin/python" -B -m unittest discover -s "manuscripts/$paper" -p 'test_*.py' -v
-          done
-      - name: Test local ANX browser demo contract
-        shell: bash
-        run: |
-          set -euo pipefail
-          ref=manuscripts/MSC-ANX-P01/reference
-          python3 -B "$ref/export_demo.py" "${RUNNER_TEMP}/anx-demo.json" --seed 42
-          node --check "$ref/browser_demo/app.mjs"
-          ANX_DEMO_MANIFEST="${RUNNER_TEMP}/anx-demo.json" node --test "$ref/browser_demo/core.test.mjs"
-      - name: Test ANX browser demo in local Chromium
-        shell: bash
-        run: |
-          set -euo pipefail
-          venv="${RUNNER_TEMP}/arc-neuro-anx-analysis"
-          ANX_CHROME="$(command -v google-chrome)" "$venv/bin/python" -B manuscripts/MSC-ANX-P01/reference/browser_demo/e2e.py -v
-      - name: Test CR-P12 browser prototype in local Chromium
-        shell: bash
-        run: |
-          venv="${RUNNER_TEMP}/arc-neuro-anx-analysis"
-          ANX_CHROME="$(command -v google-chrome)" "$venv/bin/python" -B manuscripts/MSC-CR-P12/browser_e2e.py
-      - name: Record ANX environment provenance
-        shell: bash
-        run: |
-          set -euo pipefail
-          "${RUNNER_TEMP}/arc-neuro-anx-analysis/bin/python" -B manuscripts/MSC-ANX-P01/reference/environment.py
+        run: python3 -B scripts/run_manuscript_ci.py
       - name: Read-only v2 migration inventory preflight
         run: python3 -B scripts/migration_preflight.py
       - name: Verify public GitHub review evidence

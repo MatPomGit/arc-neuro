@@ -84,8 +84,7 @@ def audit(root: Path = ROOT) -> dict:
     historical_kinds = Counter(row.get("record_kind") for row in historical)
     if len(historical) != 63 or len(present_ids) != 63 or present_ids != historical_ids:
         findings.append("expected_63_historical_unique_msc")
-    if historical_kinds != Counter({"MANUSCRIPT": 32, "IDEA": 31}):
-        findings.append("unexpected_historical_manuscript_idea_split")
+    # The original ID snapshot is immutable; current classifications may evolve.
     if len(records) != len(identifiers):
         findings.append("non_unique_new_msc")
     if program.get("schema_version") != 3 or registry.get("schema_version") != 1:
