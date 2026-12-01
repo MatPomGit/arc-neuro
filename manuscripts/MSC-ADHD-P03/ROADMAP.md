@@ -12,3 +12,9 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Istniejące zada
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
+
+Wstępny przegląd T01 objął macierz dowodów, której pełna treść nie została utrwalona. Decyzja robocza: GO dla dalszego audytu metodologicznego i przygotowania protokołu; NO-GO dla rekrutacji, ekspozycji uczestników i wniosków empirycznych. T01 pozostaje otwarte, bez odblokowania T02–T06.
+
+Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.
