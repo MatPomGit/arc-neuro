@@ -1,6 +1,8 @@
 # ROADMAP — MSC-ZAH-P03
 
-Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: NEW_RESEARCH_PROGRAM_IDEA_HOLD; bez zmiany statusu ani zgód. Powiązany [Issue #20](https://github.com/MatPomGit/arc-neuro/issues/20) obejmuje trzy kandydatury, a nie odrębny pełny harmonogram. EEG i ET nie są wymagane. Przed realizacją uzgodnić aktualne Issues, protokół i dowody.
+ROADMAP.md jest kanonicznym planem i rejestrem dowodów; nie powielać w Issues. Stan HOLD i wszystkie bramki pozostają bez zmian.
+
+Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: NEW_RESEARCH_PROGRAM_IDEA_HOLD; bez zmiany statusu ani zgód. Powiązany [plan programu](../../ROADMAP.md#social-uncanny-valley) obejmuje trzy kandydatury, a nie odrębny pełny harmonogram. EEG i ET nie są wymagane. Przed realizacją uzgodnić aktualne Issues, protokół i dowody.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |

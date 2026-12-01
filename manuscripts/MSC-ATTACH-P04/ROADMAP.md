@@ -1,6 +1,8 @@
 # ROADMAP — MSC-ATTACH-P04
 
-Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [epik programu #73](https://github.com/MatPomGit/arc-neuro/issues/73), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności. Nie przyznaje nowych zgód.
+
+Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
@@ -11,7 +13,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
-## Istniejące zadania (migawka treści; status i dowody pozostają w Issues)
+## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 
 ### [#76](https://github.com/MatPomGit/arc-neuro/issues/76) — [dataset] [P0] Attachment Dynamics: legally reusable longitudinal relationship datasets
 - [ ] Search candidate longitudinal/ESM relationship datasets and document original constructs, timings, population, licensing and access.
@@ -21,7 +23,7 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy nie cofają
 ### Definition of Done
 Provenance-backed feasibility matrix with sample/interval suitability, access restrictions and explicit no-go when incompatible.
 
-### [#78](https://github.com/MatPomGit/arc-neuro/issues/78) — [analyze] [P1] MSC-ATTACH-P04: M04 longitudinal estimands and GO/NO-GO
+### Etap szczegółowy — [analyze] [P1] MSC-ATTACH-P04: M04 longitudinal estimands and GO/NO-GO
 - [ ] AI: formally specify lag/estimand, confounds, temporal sampling and identification limitations.
 - [ ] AI: test synthetic missingness and sensitivity, and compare available lawful secondary datasets.
 - [ ] Human gate: approve any new prospective diary/ESM protocol only if secondary evidence cannot answer the hypothesis; obtain ethics approval separately.

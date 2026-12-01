@@ -1,6 +1,8 @@
 # ROADMAP — MSC-ATTACH-P02
 
-Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [epik programu #73](https://github.com/MatPomGit/arc-neuro/issues/73), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności. Nie przyznaje nowych zgód.
+
+Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
@@ -11,9 +13,9 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
-## Istniejące zadania (migawka treści; status i dowody pozostają w Issues)
+## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 
-### [#75](https://github.com/MatPomGit/arc-neuro/issues/75) — [simulate] [P0] MSC-ATTACH-P02: M02 parameter recovery and competing mechanisms
+### Etap szczegółowy — [simulate] [P0] MSC-ATTACH-P02: M02 parameter recovery and competing mechanisms
 - [ ] Read M02 protocol and identify parameter aliasing, structural identifiability and nuisance assumptions.
 - [ ] Implement seeded parameter-recovery benchmarks, model misspecification, missingness, and independent holdout checks.
 - [ ] Report null/negative findings, uncertainty and conditions where mechanisms cannot be distinguished.
