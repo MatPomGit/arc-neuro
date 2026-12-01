@@ -14,7 +14,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def compile_all(root: Path = ROOT, timeout: int = 40) -> list[str]:
+def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = None) -> list[str]:
+    root = root.resolve()
+    if pdf_dir is not None:
+        build = root / 'build'
+        pdf_dir = pdf_dir.absolute()
+        if (build.is_symlink() or pdf_dir.resolve() != pdf_dir or pdf_dir.parent != build
+                or pdf_dir.name == 'site' or pdf_dir.exists() or pdf_dir.is_symlink()):
+            return ['PDF export requires a new non-symlink direct child of build/, except build/site']
     errors: list[str] = []
     latex = shutil.which("pdflatex")
     if latex is None:
@@ -26,11 +33,13 @@ def compile_all(root: Path = ROOT, timeout: int = 40) -> list[str]:
         actual = {src.parent.name for src in files}
         if actual != expected or len(expected) != len(catalog["papers"]):
             errors.append(f"Catalog mismatch: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}")
+        staging = Path(tmp) / "export"
+        staging.mkdir()
         for src in files:
             rel = src.relative_to(root).as_posix()
             dest = Path(tmp) / src.parent.name
             dest.mkdir(parents=True, exist_ok=True)
-            if src.is_symlink():
+            if src.is_symlink() or src.parent.is_symlink():
                 errors.append(f"{rel}: symlink denied")
                 continue
             try:
@@ -71,16 +80,21 @@ def compile_all(root: Path = ROOT, timeout: int = 40) -> list[str]:
                 ):
                     errors.append(f"{rel}: bibliography/reference validation failed")
                 else:
+                    if pdf_dir is not None:
+                        shutil.copyfile(pdf, staging / (src.parent.name + ".pdf"))
                     print(f"PASS PDF: {rel}")
             except (subprocess.TimeoutExpired, OSError) as exc:
                 errors.append(f"{rel}: {type(exc).__name__}")
+        if not errors and pdf_dir is not None:
+            shutil.copytree(staging, pdf_dir)
     return errors
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--pdf-dir", type=Path, help="Export candidates outside public site after successful compilation")
     args = parser.parse_args()
-    errors = compile_all(args.root)
+    errors = compile_all(args.root, pdf_dir=args.pdf_dir)
     for err in errors:
         print("FAIL:", err)
     print("arc-neuro-latex:", "FAIL" if errors else "PASS")

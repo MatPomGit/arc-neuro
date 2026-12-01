@@ -1,6 +1,8 @@
 # ROADMAP — MSC-ADHD-P03 — Wpływ obustronnej stymulacji słuchowej na regulację
 
-Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Istniejące zadania programu (zakres powiązany, nie pełne epiki tego artykułu): [#52](https://github.com/MatPomGit/arc-neuro/issues/52). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
+ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
+Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: niniejszy plan. Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
@@ -18,3 +20,9 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają 
 Wstępny przegląd T01 objął macierz dowodów, której pełna treść nie została utrwalona. Decyzja robocza: GO dla dalszego audytu metodologicznego i przygotowania protokołu; NO-GO dla rekrutacji, ekspozycji uczestników i wniosków empirycznych. T01 pozostaje otwarte, bez odblokowania T02–T06.
 
 Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.
+
+## Kryteria szczegółowe zachowane w konsolidacji
+
+- bilateral audio study design: Specify acoustic matching, counterbalancing, tolerability and safety controls. Validate physical playback separately from psychological outcomes.
+
+Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.
