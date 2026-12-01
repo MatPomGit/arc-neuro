@@ -17,3 +17,9 @@ Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodolog
 W T2–T3 uwzględnić kontrolę ruchu, brak obserwacji, testy syntetyczne, porównanie telemetrii z modelem rozszerzonym o mimikę i ochronę prywatności. W T5 zachować również wynik negatywny i analizę wrażliwości.
 
 Przed wykonaniem ustalić pierwsze nieukończone zadanie z dostępnych dowodów. Zachować bramki i kolejność T1–T5; nie powielać kolejki Issues. Przed zgłoszeniem artykułu przeprowadzić audyt redakcyjny, kompilację i weryfikację zgodności wniosków z dowodami. Zgłoszenie wymaga odrębnej decyzji.
+
+## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
+
+Ustalenia wstępne T1: check-in powinien być niezależny od predyktorów; kamera w fazie obserwacyjnej nie steruje adaptacją, a zachowanie twarzy nie jest bezpośrednią miarą emocji. Wymaga potwierdzenia zgodności z P01 oraz harmonogramu check-in. T1 nieukończone; nie potwierdzono warunków rozpoczęcia kolejnego zadania.
+
+Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.

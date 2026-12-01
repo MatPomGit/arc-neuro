@@ -17,3 +17,9 @@ Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodolog
 W T1–T3 testować offset, dryf, utratę pakietów i artefakty na syntetycznym replay; kwalifikację fizycznego urządzenia oddzielić od testów syntetycznych. W T5 raportować również błąd synchronizacji i analizę jakości sygnału.
 
 Przed wykonaniem ustalić pierwsze nieukończone zadanie z dostępnych dowodów. Zachować bramki i kolejność T1–T5; nie powielać kolejki Issues. Przed zgłoszeniem artykułu przeprowadzić audyt redakcyjny, kompilację i weryfikację zgodności wniosków z dowodami. Zgłoszenie wymaga odrębnej decyzji.
+
+## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
+
+Wstępna kwalifikacja T1: dostęp do surowego EEG i skalowanie NOT_VERIFIED, synchronizacja PLANNED, kwalifikacja aparatury oraz pomiary jitteru i dryfu NOT_RUN. Dopuszczalna jest walidacja syntetyczna w Pythonie, ale nie zastępuje potwierdzenia fizycznej synchronizacji i dostępu do sygnału Muse S Athena. Techniczne GO pozostaje niepotwierdzone.
+
+Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.

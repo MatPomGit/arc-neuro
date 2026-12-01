@@ -17,3 +17,9 @@ Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodolog
 Po GO w T2 zdefiniować recovery niezależnie od predyktorów; w T3 porównać modele unimodalne i fuzję z maskami jakości, bez przecieku między osobami. Symulacja awarii modalności nie zastępuje walidacji empirycznej. W T5 raportować kalibrację i przyrost trafności względem samej telemetrii.
 
 Przed wykonaniem ustalić pierwsze nieukończone zadanie z dostępnych dowodów. Zachować bramki i kolejność T1–T5; nie powielać kolejki Issues. Przed zgłoszeniem artykułu przeprowadzić audyt redakcyjny, kompilację i weryfikację zgodności wniosków z dowodami. Zgłoszenie wymaga odrębnej decyzji.
+
+## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
+
+Potencjalna odrębność od P05 wynika z predykcji wznowienia i wymaga wykazania dodatkowej wartości fuzji EEG, mimiki i telemetrii. Odrębność oceniono jedynie częściowo; wykonalność synchronizacji i kwalifikacja aparatury pozostają niepotwierdzone. Offset, dryf, jitter i artefakty ruchowe wymagają weryfikacji. T1 otwarte, T2–T5 niedostępne bez GO; IDEA/DEFER bez zmian.
+
+Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.
