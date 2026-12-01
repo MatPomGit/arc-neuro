@@ -1,12 +1,13 @@
 """Inspect curated generated HTML after a strict MkDocs build."""
 from __future__ import annotations
 import re
+import json
 from html import unescape
 import sys
 from pathlib import Path
-from validate_pages import EDITORIAL
+from validate_pages import EDITORIAL, reviewed_pdf, valid_pdf_registry, ROOT
 
-def validate(site: Path) -> list[str]:
+def validate(site: Path, root: Path = ROOT) -> list[str]:
     if not site.is_dir() or site.is_symlink():
         return ["site directory missing or symlink"]
     html = sorted(site.rglob("*.html"))
@@ -22,6 +23,21 @@ def validate(site: Path) -> list[str]:
         re.IGNORECASE,
     )
     errors = []
+    try:
+        policy = json.loads((root / "config/pages-policy.json").read_text(encoding="utf-8"))
+        if not valid_pdf_registry(policy):
+            errors.append("invalid PDF registry")
+        else:
+            actual = {p.relative_to(site).as_posix() for p in site.rglob("*")
+                      if p.suffix.lower() == ".pdf"}
+            expected = set(policy.get("approved_pdf_sha256", {}))
+            if actual != expected:
+                errors.append("rendered PDF inventory differs from approved registry")
+            for name in actual:
+                if not reviewed_pdf(site, name, policy):
+                    errors.append("unapproved rendered PDF: " + name)
+    except (OSError, ValueError):
+        errors.append("unreadable PDF registry")
     for p in html:
         if p.is_symlink():
             errors.append(f"symlink: {p.relative_to(site)}")

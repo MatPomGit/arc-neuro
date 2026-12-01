@@ -1,6 +1,6 @@
 # Artykuły i kierunki badań
 
-Portfolio ARC Neuro obejmuje **63 prace i koncepcje badawcze** z pięciu obszarów. Każdą pozycję przedstawiono za pomocą problemu naukowego i krótkiego omówienia. Prace znajdują się na różnych etapach opracowania; ich obecność w katalogu nie oznacza opublikowania w czasopiśmie.
+Poniżej przedstawiono wybór prac i koncepcji badawczych ARC Neuro z pięciu obszarów. Każdą pozycję przedstawiono za pomocą problemu naukowego i krótkiego omówienia. Prace znajdują się na różnych etapach opracowania; ich obecność w katalogu nie oznacza opublikowania w czasopiśmie.
 
 | Obszar | Przedmiot badań | Liczba prac |
 | --- | --- | ---: |
@@ -11,3 +11,9 @@ Portfolio ARC Neuro obejmuje **63 prace i koncepcje badawcze** z pięciu obszar�
 | [Psychometria i jakość pomiaru](psychometrics.md) | Rzetelność narzędzi, EEG, okulometria i synchronizacja danych. | 8 |
 
 [O programie](index.md) · [Projekty badawcze](projects.md)
+
+## Manuskrypty PDF
+
+Szkice i publikacje z dostępnym PDF; etap nie oznacza akceptacji przez czasopismo.
+
+Obecnie nie ma udostępnionych plików PDF.
