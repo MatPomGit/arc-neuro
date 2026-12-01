@@ -1,6 +1,6 @@
-# ROADMAP — MSC-AAL-P02 — Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home
+# ROADMAP: MSC-AAL-P02. Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home
 
-Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacją odczytaj aktualny protokół, istniejące Issues i dowody; nie duplikuj prac. Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Nie zmieniaj statusu naukowego ani zgód.
+Plan prospektywny: [projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowanego dedykowanego Issue.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
@@ -11,18 +11,15 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 | T05 | Porównać obciążenie, błędy i czas; kontrolować kompromis szybkość–dokładność. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór macierzy T01, następnie T02 po pozytywnej recenzji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: odbiór macierzy T01, następnie T02 po pozytywnej recenzji. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
-## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
+## Ustalenia historyczne (2026-11-30 i 2026-12-01)
 
-W przeglądzie wstępnym rozpoznano pytanie badawcze, hipotezy H1–H3, wstępny estymand i zmienne zależne. Odrębność literaturowa, liczebność próby, zamrożenie protokołu, wykonalność symulacji 2D i infrastruktura pozostają niepotwierdzone. Decyzja robocza: GO wyłącznie dla przygotowania dokumentacji i dalszej oceny wykonalności; NO-GO dla badań empirycznych. T01 pozostaje NOT_VERIFIED, T02–T06 zablokowane.
-
-Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.
-
+W poprzedniej iteracji T01 miał stan NOT_VERIFIED. Rozpoznano pytanie, hipotezy i estymand; zachowano streszczenie bez pełnej macierzy. Ówczesna decyzja: GO dla dokumentacji, NO-GO dla badań. Aktualny stan określa tabela zadań.
 
 ## T01. Macierz dowodów i decyzja (2026-12-02)
 
-Podstawa audytu: [rewizja bazowa](https://github.com/MatPomGit/arc-neuro/commit/13a51a9e9018313f85d8d7fdb938a6e1acff3009), main.tex, study.md, study.yaml, paper.json, references.bib i katalog. Stan badań pozostaje planned/concept. Poniższe rozpoznanie jest celowanym przeglądem źródeł, nie przeglądem systematycznym. Kwerenda 02.12.2026: adaptive user interfaces accuracy predictability; smart home interface cognitive workload task complexity; context adaptive smart home interface mental demand; NASA-TLX mental demand. Sprawdzono publicznie dostępne rekordy, streszczenia i opisy autorów; nie deklaruje się pełnotekstowego odbioru wszystkich publikacji.
+Podstawa audytu: [rewizja bazowa](https://github.com/MatPomGit/arc-neuro/commit/13a51a9e9018313f85d8d7fdb938a6e1acff3009), main.tex, study.md, study.yaml, paper.json, references.bib i katalog. Stan badań pozostaje planned/concept. Kwerenda 02.12.2026: adaptive user interfaces accuracy predictability; smart home interface cognitive workload task complexity; context adaptive smart home interface mental demand; NASA-TLX mental demand. Wykorzystano publiczne rekordy i dostępne opisy; przegląd celowany, nie systematyczny ani pełnotekstowy.
 
 | Dowód | Znaczenie i ograniczenie |
 | --- | --- |
@@ -34,24 +31,26 @@ Podstawa audytu: [rewizja bazowa](https://github.com/MatPomGit/arc-neuro/commit/
 | [Tran i in., 2026](https://doi.org/10.1177/10711813261485167), ref09 | Przegląd systemów multimodalnych dla osób starszych; nie dowodzi skuteczności konkretnej manipulacji 2D. |
 | [NASA-TLX](https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/), ref06 | Mental demand jest odrębnym wymiarem subiektywnego obciążenia zadaniem; nie utożsamiać go z wynikiem całej skali ani z obciążeniem poznawczym jako całością. |
 | [Cowan](https://pubmed.ncbi.nlm.nih.gov/11515286/), [Risko i Gilbert](https://doi.org/10.1016/j.tics.2016.07.002), [Sweller](https://doi.org/10.1207/s15516709cog1202_4), [Wickens](https://doi.org/10.1518/001872008X288394), ref01/07/08/10 | Uzasadnienie teoretyczne ograniczeń zasobów i odciążania; brak bezpośredniego dowodu dla projektowanego kontrastu. |
-| [Sadeghi i in., 2026](https://doi.org/10.1016/j.jss.2026.112827) | Bliski precedens: eksperyment z wyjaśnieniami statycznymi i kontekstowymi w środowisku Smart Home (N=159); P02 zmienia prezentację funkcji, nie treść wyjaśnień. |
-| [Room for Improvement, 2026](https://doi.org/10.1145/3810237) | Porównanie reprezentacji dashboardu przy różnych poziomach złożoności diagnostyki (N=36). P02 bada kontekstowe wyróżnianie funkcji przy równoważnej treści, nie diagnostykę awarii. |
-| [Wang, 2026](https://econpapers.repec.org/article/iggjmhci0/v_3a17_3ay_3a2026_3ai_3a1_3ap_3a1-17.htm) | Bliski precedens adaptacyjnych rekomendacji oświetlenia w biurze; opis wskazuje na pomiar NASA-TLX. Pełny tekst wydawcy niedostępny w tym audycie. Nie przenosić wielkości efektu do obliczeń mocy. |
+| [Sadeghi i in., 2026](https://doi.org/10.1016/j.jss.2026.112827) | Wyjaśnienia statyczne i kontekstowe w Smart Home; P02 zmienia prezentację funkcji, nie treść wyjaśnień. |
+| [Room for Improvement, 2026](https://doi.org/10.1145/3810237) | Reprezentacje panelu sterowania przy różnych poziomach złożoności diagnostyki; P02 bada wyróżnianie funkcji, nie diagnostykę awarii. |
+| [Wang, 2026](https://econpapers.repec.org/article/iggjmhci0/v_3a17_3ay_3a2026_3ai_3a1_3ap_3a1-17.htm) | Adaptacyjny interfejs oświetlenia biura wobec ręcznego komparatora (36 pracowników; ogólny NASA-TLX). P02 rozdziela trafność, stabilność i złożoność przy równoważnych możliwościach działania. Nie przenosić wielkości efektu na mental demand ani na próbę domową. |
 
-Odrębność w portfelu: odczytano karty projektów P01 (architektura i odporność), P03 (detekcja anomalii ADL), P04 (bezpieczna interpretacja poleceń), P06 (eskalacja alarmów), P07 (AR wobec 2D), P08 (pamięć prospektywna) oraz MSC-EYE-P04 (adaptacja na podstawie spojrzenia). P02 dotyczy wymagań umysłowych podczas obsługi funkcji w deterministycznym interfejsie 2D. Wspólne środowisko nie oznacza wspólnego estymandu. Odrębność robocza na poziomie dostępnych kart jest uzasadniona; nie potwierdzono niepublicznej proweniencji ani pełnego protokołu porównawczego. Nie deklarować pierwszeństwa w literaturze.
+Odrębność: publiczne karty study.md, odczyt 02.12.2026: [MSC-AAL-P01](https://github.com/MatPomGit/arc-ai/blob/88c8f113544ca1639339d8d6396938e9265704e0/manuscripts/MSC-AAL-P01/study.md) (architektura); [MSC-AAL-P03](https://github.com/MatPomGit/arc-ai/blob/88c8f113544ca1639339d8d6396938e9265704e0/manuscripts/MSC-AAL-P03/study.md) (anomalie ADL); [MSC-AAL-P04](https://github.com/MatPomGit/arc-ai/blob/88c8f113544ca1639339d8d6396938e9265704e0/manuscripts/MSC-AAL-P04/study.md) (interpretacja poleceń); [MSC-AAL-P06](https://github.com/MatPomGit/arc-neuro/blob/13a51a9e9018313f85d8d7fdb938a6e1acff3009/manuscripts/MSC-AAL-P06/study.md) (eskalacja alarmów); [MSC-AAL-P07](https://github.com/MatPomGit/arc-xr/blob/9aafd33d065e755e75a92426c9a3ca64c6e22161/manuscripts/MSC-AAL-P07/study.md) (AR wobec 2D); [MSC-AAL-P08](https://github.com/MatPomGit/arc-neuro/blob/13a51a9e9018313f85d8d7fdb938a6e1acff3009/manuscripts/MSC-AAL-P08/study.md) (pamięć prospektywna); [MSC-EYE-P04](https://github.com/MatPomGit/arc-neuro/blob/13a51a9e9018313f85d8d7fdb938a6e1acff3009/manuscripts/MSC-EYE-P04/study.md) (adaptacja na podstawie spojrzenia). P02 bada wymagania umysłowe w interfejsie 2D. Odrębność robocza dotyczy kart; pełne protokoły i niepubliczna proweniencja pozostają niepotwierdzone. Nie deklarować pierwszeństwa w literaturze.
+
+Publiczne README poniżej potwierdzają deklarowany zakres, nie działanie ani integrację.
 
 | Zależność | Stan odczytu i decyzja |
 | --- | --- |
-| app-carehome | UNAVAILABLE: odczyt metadanych zwrócił 404; brak podstaw do wnioskowania o nieistnieniu. |
-| lib-adapt | Dostępna publiczna biblioteka Kotlin/JVM monitorująca stabilność; brak potwierdzonej integracji i dopasowania do P02. |
-| lib-events | Dostępna publiczna biblioteka Python walidująca zdarzenia; kandydat, nie zweryfikowana integracja. |
-| lib-sim | Dostępna publiczna biblioteka Python do symulacji deterministycznych; istniejący model nie jest symulatorem Smart Home. |
-| lib-vlm | Dostępna dokumentacja architektury; brak deklarowanej implementacji. Nie jest wymagana dla deterministycznej manipulacji. |
+| app-carehome | UNAVAILABLE (404); nie przesądza o istnieniu repozytorium. |
+| [lib-adapt](https://github.com/MatPomGit/lib-adapt/blob/f35f59264a1ebadb63d6b699d3fe86c5e4476225/README.md) | Kotlin/JVM, monitoring stabilności; dopasowanie niepotwierdzone. |
+| [lib-events](https://github.com/MatPomGit/lib-events/blob/786335535e7362626505e3dfe3a498d9ffd629ad/README.md) | Python, walidacja zdarzeń; kandydat. |
+| [lib-sim](https://github.com/MatPomGit/lib-sim/blob/75f96262534efaaac9672c5bdeed96d56ebe9ad0/README.md) | Python, symulacje deterministyczne; model nie dotyczy Smart Home. |
+| [lib-vlm](https://github.com/MatPomGit/lib-vlm/blob/46054b67bdce8325b705791020bb319d358491c8/README.md) | Architektura; deklarowany brak implementacji; zbędna dla podstawowego wariantu. |
 | ST-06 | NOT_VERIFIED; stanowisko proponowane. |
 | Protokół, liczebność, zgody | NOT_VERIFIED; study.yaml nie zawiera zatwierdzonej liczebności ani zamrożonego protokołu. |
 
-Wykonalność: proponowany minimalny wariant to lokalne środowisko 2D, jawne reguły kontekstu, identyczny zbiór działań i treści, deterministyczny reset oraz replay. Nie wymaga usług płatnych, fizycznego IoT, VLM ani pomiarów biometrycznych. Nie potwierdzono działającej implementacji; jej wykonanie należy do T03. Podstawowy kontrast S/A przy stabilnych kontrolkach oraz dwóch poziomach złożoności należy zachować; warianty błędnej adaptacji i zmiennego układu mogą być osobnymi kontrastami tylko przy wykonalności. W T02 należy określić skalę, estymand, wagi scenariuszy, kryteria błędów i przerwanych prób oraz plan kalibracji i precyzji. Nie zakładać automatycznie reprezentatywności dla osób starszych.
+Minimalny wariant: lokalne środowisko 2D, jawne reguły kontekstu, identyczne działania i treści, deterministyczny reset i odtwarzanie przebiegu. Bez płatnych usług, fizycznego IoT, VLM i biometrii. Implementacja niepotwierdzona; należy do T03. Zachować kontrast S/A przy stabilnych kontrolkach i dwóch poziomach złożoności; dodatkowe kontrasty zależą od wykonalności. W T02 ustalić skalę, estymand, wagi scenariuszy, kryteria błędów i przerwanych prób, kalibrację i precyzję. Nie zakładać reprezentatywności dla osób starszych.
 
-Decyzja T01: **GO dla dalszego projektowania T02**, **NO-GO dla rekrutacji, pomiarów i twierdzeń o skuteczności**. Warunkami przed T04 są odbiór protokołu, testy T03, uzasadniona liczebność, ocena etyczna i organizacyjna oraz kwalifikacja stanowiska. Jeżeli nie da się zachować równoważnych działań lub rozdzielić trafności od zmiany układu, ograniczyć hipotezy przed pomiarami. Nie zmieniono statusu naukowego ani zgód.
+Decyzja T01: **GO dla T02**, **NO-GO dla rekrutacji, pomiarów i twierdzeń o skuteczności**. Przed T04: odbiór protokołu, testy T03, uzasadniona liczebność, ocena etyczna i organizacyjna oraz kwalifikacja stanowiska. Ograniczyć hipotezy, jeśli nie można zachować równoważnych działań lub rozdzielić trafności od zmiany układu. Status naukowy i zgody bez zmian.
 
-Dowody techniczne: odczyt GitHub i źródeł publicznych; config/public-projects.json zawiera pustą listę projektów. Polecenie bootstrap audit-live nie zostało wykonane w uwierzytelnionym checkout; środowisko lokalne nie rozwiązuje adresu github.com. Nie raportuje się CURRENT/STALE dla nieprzypiętych zależności. Zmiana dokumentacyjna, bez danych uczestników i kodu wykonawczego. Wymagane kontrole CI na HEAD i rewizji merge pozostają do potwierdzenia przed integracją.
+Dowody: odczyt GitHub i źródeł publicznych. Pusty config/public-projects.json nie zastępuje walidacji zależności. Audit-live w uwierzytelnionym checkout: UNAVAILABLE. Nie przypisuje się CURRENT/STALE nieprzypiętym zależnościom. Bez danych uczestników i kodu wykonawczego. CI HEAD i merge wymagane przed integracją.
