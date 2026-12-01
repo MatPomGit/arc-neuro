@@ -1,6 +1,6 @@
 # M04: ecological measurement and bridge protocol
 
-Status: candidate plan; no human observations and no new validated instrument. This document describes measurement, not controller diagnosis. It does not change the authoritative H1 instrument.
+Version 0.1.0, 2026-12-01. Status: candidate plan; no human observations and no new validated instrument. This document describes measurement, not controller diagnosis. It does not change the authoritative H1 instrument.
 
 ## Construct-to-observation mapping
 
@@ -54,3 +54,38 @@ Validation: reserve entire unseen people/couples for generalization, keeping all
 Any relationship of scale scores to fitted dynamic parameters is a separate secondary question, contingent on identifiability under observation conditions. Report parameter uncertainty and predictive ambiguity; an apparent gain correlation does not validate a P/PI/PID psychological type. If M03 does not yield defensible distinct scores, pause confirmation or prospectively revise M04 around an established trait with a new protocol/version. Do not recover the candidate construct by changing M04's final-test scoring.
 
 No M03 EFA/CFA is repeated as a primary M04 result; no ARC H1/H2/H3 test is duplicated as a primary bridge result. Exact duration, prompts, sample N, burden, compensation and any dyadic module remain pending; do not adopt the H1 14 × 6 schedule without calibration.
+
+
+## T01: candidate estimands, observation windows and identification
+
+### Primary prediction target
+
+For person i and consecutive observations j and j+1, let Y(i,j+1) denote self-reported initiation of at least one intentional relational change during the explicitly defined interval following prompt j. A new candidate binary initiation item is needed; do not threshold H1 approach/distancing scores to manufacture this outcome. Record opportunity separately. The primary target is conditional on a reported opportunity, with joint opportunity/action prediction as a secondary sensitivity analysis. No opportunity, skipped response and technical failure are not negative action labels.
+
+Compare a baseline probabilistic model using authorized adjacent traits, known context and elapsed/scheduled exposure with an augmented model adding the independently validated frozen M03 score. Primary candidate estimand is the difference in expected Brier loss, baseline minus augmented, on previously unseen people, averaged first over eligible windows within person and then equally over people. Positive values favour augmentation. Report participant-cluster bootstrap confidence intervals (dyad clusters if explicitly linked), calibration and log loss as secondary metrics. Predictor availability must match the intended prediction time: actual future opportunity is used only to define the conditional evaluation population, not as a prospective input. Post-window stress, contact or responsiveness cannot be predictors of the same window. Fit a separate two-stage opportunity/action model for unconditional prediction. No participant-level random effects estimated from held-out outcomes in the unseen-person evaluation; marginalize over their distribution. Later-time predictions for known people are separate.
+
+A provisional minimum practically interesting Brier improvement of 0.01 is a design assumption, not an established clinical threshold. Compare null and smaller improvements in simulation, and justify the final target before freeze. A baseline trait association or in-sample coefficient is not evidence of incremental prediction.
+
+### Temporal contract and secondary coupling
+
+Candidate schedule: 14 days, four daytime prompts per day, with individualized waking-hour scheduling. This is a feasibility scenario, not an approved schedule. Primary analysis admits consecutive scheduled prompts completed on the same local calendar day with actual elapsed time 1 to 4 hours. Anchor the action recall window to the preceding completed eligible prompt, record actual item times and exclude windows whose state assessment follows the action onset when onset is known. Missing intervening scheduled prompts break the primary sequence. Overnight, first daily prompt and longer gaps are excluded from lag analysis, not from descriptive burden reporting. Store UTC timestamps and timezone; handle daylight-saving changes using actual UTC elapsed time. Evaluate alternative windows 1–3 and 1–6 hours separately without selecting a window on held-out performance. Calibrate schedule and burden before freeze; the H1 protocol is unchanged.
+
+Let e(i,j) = desired closeness minus perceived closeness, measured at prompt j. Secondary coupling is the conditional association of within-person discrepancy with subsequent action initiation, distinct from between-person mean discrepancy. A candidate logistic mixed model includes a person intercept, baseline traits, elapsed time and time-of-day, prior observed action, and prespecified pre-window stress/context. Decompose e into person mean and deviation; in prospective evaluation estimate means from past observations only, never future held-out data. Distinguish retrospective descriptive within-person decomposition from prospective prediction. Approach and distancing remain separate exploratory outcomes; signed action is a secondary summary only. Allow nonlinear discrepancy and lag interaction as prespecified sensitivity models. Reverse temporal association is a falsification check, not causal identification.
+
+### Identification and evidence matrix
+
+| Question | Required observation | Current evidence / limit |
+| --- | --- | --- |
+| Baseline propensity adds prediction | Frozen validated M03 score, later initiation, adjacent traits and grouped holdout | M03 still planned; no human evidence |
+| Within-person coupling | Ordered state and subsequent action with timestamps and repeated variation | Candidate H1 items; no verified M04 observations |
+| Opportunity-conditioned action | Distinct opportunity and initiation variables | Candidate new items require cognitive review |
+| Partner-to-partner coupling | Both partners linked with consent, synchronized measurements and sufficient variation | Not identified in default individual design; optional separate module |
+| Causal effect or P/PI/PID identification | Additional assumptions, design and independent identifiability evidence | Not identified by observational prediction alone |
+
+Potential confounders include relationship duration, shared schedules, stress, prior actions, time of day, stable response tendencies and unmeasured partner behaviour. Distinguish pre-window confounders from post-window mediators/colliders. Shared-method bias, measurement error in discrepancy, informative nonresponse, irregular timing and unobserved opportunities may distort associations. Use complete eligible windows as a transparent reference analysis, then compare inverse-probability observation weighting under explicit MAR assumptions and MNAR pattern-mixture sensitivity; never assume missing means zero. Assess positivity and weight instability. No causal interpretation or inferred partner intent.
+
+### T02 simulation and feasibility gates (not executed)
+
+Use seeded Python synthetic data with independent participant-level development/test splits, optionally linked dyad scenarios. Candidate N = 100, 200, 300, 400, 500; days = 7, 14, 21; prompts/day = 3, 4, 6; response loss = 10%, 25%, 40%; vary opportunity prevalence, baseline action rate, clustering, lag jitter, correlated measurement errors and null/small incremental effects. Include MAR and MNAR dropout, misspecified nonlinear dynamics and absent coupling. Generate true opportunity and action separately; retain provenance and distinguish synthetic truth from observations. Begin with diagnostic runs and use at least 1000 replicates per retained scenario for production. Candidate gates: model convergence >= 95%, nominal 95% interval coverage 93–97%, type-I error <= 7% under the null, and adequate precision for the primary Brier difference (candidate CI width <= 0.02). Report Monte Carlo uncertainty and failure rates; no sample size is approved. Select feasible designs without changing the final test set. Pilot burden/compliance and opportunity frequency must be evaluated before any confirmatory recruitment.
+
+Historical dataset screening remains in the existing secondary_data document; its annual panel and daily diary NO-GO decisions are historical metadata findings, not fresh access verification. Issue #76 must establish current release, construct mapping, timing and lawful access before secondary analysis. Issue #78 remains open. T01 disposition: GO for bounded design and synthetic feasibility work, DEFER for human data collection and confirmatory M04 until M03 validation or an independently justified prospective fallback, secondary-data assessment and ethics/governance decisions. No claim of completed simulation, human validation, recruitment or authorization.
