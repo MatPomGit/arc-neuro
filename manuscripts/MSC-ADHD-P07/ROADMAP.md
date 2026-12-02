@@ -11,9 +11,9 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 | T03 | Zbudować symulator polityk stałych i personalizowanych z kontrolą selekcji i carryover. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
 | T04 | Opracować warunkowy protokół porównań wewnątrzosobniczych, z bramką etyczną i bezpieczeństwem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | GO |
 | T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | GO |
-| T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | REVIEW_PENDING |
+| T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: recenzja T06. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+T06: oczekiwanie na decyzję właściciela. Rekrutacja, pomiary i publikacja: odrębne zgody.
 
 ## Ustalenia historyczne (2026-11-30/12-01)
 
@@ -52,4 +52,4 @@ T02 (2 XII): [definicje](study.md), [plan formalny](study.yaml), [estymand i ana
 
 E5 T02 GO. CI osobno. NO-GO: ludzie, klinika, pierwszeństwo, publikacja, wdrożenie. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. T01 GO; IDEA/DEFER bez zmian.
 
-T03 GO E5: [kod](analysis/simulate.py), [config](analysis/config.json), [test E4](results/REVIEW_SMOKE.md). E5: 16/16, 80 replikacji, 576 pól i SVG identyczne; 22 scenariusze. Pełny NOT_RUN. T04 GO E5: [protokół/G1–G7](study.md), F01–F06; zgody brak, NO-GO empiryczne. T05 GO E5: [wyniki](results/T05_REVIEW.md), 25/25, 700+280; 6 replik, 510 pól identycznych. EB nieskalibrowane. T06 E4 [audyt](results/T06_AUDIT.md), F01–F05, PDF 9 str., REVIEW_PENDING; decyzja właściciela wymagana.
+T03 GO E5: [kod](analysis/simulate.py), [config](analysis/config.json), [test E4](results/REVIEW_SMOKE.md). E5: 16/16, 80 replikacji, 576 pól i SVG identyczne; 22 scenariusze. Pełny NOT_RUN. T04 GO E5: [protokół/G1–G7](study.md), F01–F06; zgody brak, NO-GO empiryczne. T05 GO E5: [wyniki](results/T05_REVIEW.md), 25/25, 700+280; 6 replik, 510 pól identycznych. EB nieskalibrowane. T06 E5 [audyt](results/T06_AUDIT.md): F01–F05, PDF 9 str., 25/25 PASS; BLOCKED (decyzja właściciela).

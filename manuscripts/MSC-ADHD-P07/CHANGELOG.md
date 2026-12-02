@@ -47,3 +47,7 @@ Redakcja, rozdzielenie prospektywnego MRT od T03/T05, pełniejszy opis DGP i mod
 ## 2026-12-02: T06, szkic 0.5.1
 
 F01–F05: harmonogram odpowiedzi, równanie OPE, parametry DGP i optymalizacji, wyniki wrażliwości i MCSE, proporcjonalna oś SD, terminologia i zapis APA. Lokalna kompilacja 9 stron, bez błędów; dane, kod i H1 bez zmian. REVIEW_PENDING, decyzja właściciela nadal wymagana.
+
+## 2026-12-02: T06, odbiór E5
+
+F01–F05 PASS redakcyjnie; ponowna kompilacja 9 stron, 25/25 testów, 35/35 wartości nowej tabeli zgodnych. T06 BLOCKED do decyzji właściciela naukowego. Wersja 0.5.1 i status IDEA/DEFER bez zmian; CI odrębne, brak autoryzacji publikacji i badania.
