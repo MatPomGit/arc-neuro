@@ -5,13 +5,13 @@ Plan prospektywny: [projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-AAL-P02 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Zdefiniować obciążenie poznawcze oraz kontekstową adaptację Smart Home; ustalić komparator statyczny. | Jawne definicje, estymand i protokół | T01 GO | NOT_VERIFIED |
-| T03 | Zbudować minimalny scenariusz zadaniowy z deterministycznym replay i kontrolą treści interfejsu. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
+| T02 | Zdefiniować obciążenie poznawcze oraz kontekstową adaptację Smart Home; ustalić komparator statyczny. | Jawne definicje, estymand i protokół | T01 GO | PASS |
+| T03 | Zbudować minimalny scenariusz zadaniowy z deterministycznym replay i kontrolą treści interfejsu. | Reprodukowalna procedura lub kod Python i testy | T02 | NOT_VERIFIED |
 | T04 | Pilotaż wykonalności i równoważności zadań, następnie badanie po zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Porównać obciążenie, błędy i czas; kontrolować kompromis szybkość–dokładność. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór T02; projekt protokołu w study.md, study.yaml i main.tex 0.1.10. T03 po odbiorze. CI niezweryfikowane. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03. T02 PASS dokumentacyjne: study.md, study.yaml, main.tex 0.1.11; przegląd E5 [SHA](https://github.com/MatPomGit/arc-neuro/commit/ff0a4e3f4a56cfac8167378e6a372c0268ebf0c9). CI osobno. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30 i 2026-12-01)
 
