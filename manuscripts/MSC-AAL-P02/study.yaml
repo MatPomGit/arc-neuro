@@ -22,7 +22,7 @@
     }
   ],
   "design": {
-    "type": "Schemat wewnątrzosobniczy 2 × 2 (S/A × proste/złożone); A wyróżnia funkcję według jawnej reguły kontekstu bez zmiany geometrii, treści, dostępnych działań lub ścieżki; S prezentuje funkcje neutralnie. Kolejność: zrównoważony kwadrat Williamsa, rotacja scenariuszy, trening i reset.",
+    "type": "Schemat wewnątrzosobniczy 2 × 2 (S/A × proste/złożone); A wyróżnia funkcję według jawnej reguły kontekstu bez zmiany geometrii, treści, dostępnych działań lub ścieżki; S prezentuje funkcje neutralnie. Kolejność: zrównoważony kwadrat Williamsa, rotacja scenariuszy, trening i reset. Każdy scenariusz występuje w S i A u różnych uczestników bez powtórzenia u tej samej osoby.",
     "unit_of_analysis": "Oceny po scenariuszu z zależnością obserwacji pochodzących od uczestników i scenariuszy.",
     "population": "Proponowana próba dogodnościowa pełnoletnich osób zdolnych do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami.",
     "sample_size": null
@@ -47,7 +47,7 @@
       {
         "name": "Czas do ukończenia zadania",
         "unit": "czas",
-        "definition": "Monotoniczny czas od udostępnienia interfejsu do celu lub zakończenia próby. Limit czasu, awaria, dobrowolne przerwanie i brak odpowiedzi mają odrębne kody."
+        "definition": "Czas do celu obserwowany przy sukcesie; osobny monotoniczny czas ekspozycji od udostępnienia do końca próby. Limit administracyjny to cenzurowanie prawostronne; awaria i rezygnacja to odrębne zdarzenia."
       },
       {
         "name": "Ocena użyteczności",
@@ -59,10 +59,10 @@
   "analysis": {
     "methods": [
       "H1: liniowy model mieszany z interakcją wariantu i złożoności, kolejnością, numerem próby, doświadczeniem oraz losowymi efektami uczestnika i scenariusza; nachylenie wariantu dla uczestnika, jeśli identyfikowalne. Dwustronne alfa 0,05, 95% CI.",
-      "H2 drugorzędowa: różnica kontrastów A minus S między poziomami złożoności. H3a i H3b poza podstawowym eksperymentem.",
+      "H2 drugorzędowa: różnica kontrastów A minus S między poziomami złożoności; nominalne 95% CI bez odrębnej deklaracji potwierdzenia. H3a i H3b poza podstawowym eksperymentem.",
       "Analiza wrażliwości: model porządkowy i odchylenia od MAR. Raportować ukończenie, błędy i czas łącznie; czas wśród ukończonych prób jest opisem warunkowym."
     ],
-    "validation": "Przed T04: kalibracja scenariuszy i limitów czasu, weryfikacja języka i kotwic skali, uzasadnienie minimalnego efektu i liczebności poprzez symulację precyzji lub mocy, ustalenie liczby prób, reguły uproszczenia modelu i zakresu analizy braków; wymagane zgody. T03 bez uczestników."
+    "validation": "Przed T04: kalibracja scenariuszy i limitów czasu, weryfikacja języka i kotwic skali, uzasadnienie minimalnego efektu i liczebności poprzez symulację precyzji lub mocy, ustalenie liczby prób, reguły uproszczenia modelu i zakresu analizy braków; wymagane zgody. T03 bez uczestników. Przed akwizycją sprawdzić pełny rząd macierzy efektów stałych, nie dublować okresu i numeru próby oraz zweryfikować krzyżowanie scenariuszy z wariantem; usunąć konfuzję przez zmianę przydziału."
   },
   "evidence": {
     "empirical_results": "not_available",
