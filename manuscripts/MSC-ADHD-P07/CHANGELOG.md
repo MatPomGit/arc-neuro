@@ -43,3 +43,7 @@ GO dla analizy syntetycznej F01–F06. Zgodność blobów, manifestu, wyciągu C
 ## 2026-12-02: T06, szkic 0.5.0
 
 Redakcja, rozdzielenie prospektywnego MRT od T03/T05, pełniejszy opis DGP i modelu, wyniki, dwie tabele i wykres TikZ, dyskusja, osiem DOI. Lokalna kompilacja 8 stron i kontrola wizualna; audyt w results/T06_AUDIT.md. H1 zachowana, brak zgód i walidacji; REVIEW_PENDING, decyzja właściciela wymagana.
+
+## 2026-12-02: T06, szkic 0.5.1
+
+F01–F05: harmonogram odpowiedzi, równanie OPE, parametry DGP i optymalizacji, wyniki wrażliwości i MCSE, proporcjonalna oś SD, terminologia i zapis APA. Lokalna kompilacja 9 stron, bez błędów; dane, kod i H1 bez zmian. REVIEW_PENDING, decyzja właściciela nadal wymagana.
