@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [M
 | T05 | Ocenić zgodność i granice generalizacji, nie utożsamiać korelacji ze zgodnością. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03, syntetyczny replay i perturbacje. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, wykonanie testów E2. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: audyt wykonalności i odrębności (2026-12-02)
 
@@ -55,7 +55,7 @@ Wniosek: nie wykazano pierwszeństwa. Potencjalnie odrębny wkład to ilościowe
 
 GO dokumentacyjne T02 po E5; IDEA / DEFER bez zmian. NO-GO dla pomiarów i publikacji. Szczegóły estymandu, tolerancji, wspólnych par, braków, zgodności a trafności oraz warunków replay zachowano w [study.md](study.md). Nie deklarować odrębnej publikacji przed rozstrzygnięciem nakładania P01/P04.
 
-E4 F01–F04: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146295431). [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146334375): odbiór dokumentacyjny F01–F04 PASS na HEAD b6f27dea920e0f3730735532c35df7ce63c1de38. T01 GO; historyczny odbiór E5 przed realizacją T02. Kontrola statyczna kryteriów i limitu PASS; bez ponownej kwerendy. P04 UNAVAILABLE. audit-live i lokalne walidatory NOT_RUN; wcześniejszy DNS bez logu P09. CI #46831651481 IN_PROGRESS w chwili odczytu; CI HEAD i merge oraz odbiór PR nadal wymagane. WIP: jeden PR, dwie gałęzie z main. Bez akwizycji, kosztów i publikacji.
+T01: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146295431), [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146334375). F01–F04 PASS dokumentacyjne na HEAD b6f27dea920e0f3730735532c35df7ce63c1de38. P04 UNAVAILABLE. audit-live NOT_RUN; CI HEAD i merge oraz odbiór PR wymagane.
 
 ## T02 (2026-12-02)
 
@@ -64,3 +64,7 @@ Projekt T02: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex
 E4 T02: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146425108). F01–F03: Hoeffding, wspólny horyzont 20000 ms, bramki 90%/5%, flaga STOP, kontrola degeneracji D, wersja 0.2.1.
 
 E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146467386) na HEAD 26aa668a756cce434df5e576bf16d02a61590870. F01–F03 PASS dokumentacyjne; T02 GO, T03 NOT_VERIFIED. Hoeffding przy wszystkich sukcesach wymaga n>=738 dla dolnej granicy 0,95; wykonalność progu do T04, nie docelowe N. CI #46833431463 IN_PROGRESS przy odbiorze; kompilacja i audit-live NOT_RUN. T03 tylko syntetycznie. Bez akwizycji, publikacji i merge.
+
+## T03 (2026-12-02)
+
+E1: [replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), instrukcja w study.md. Parametry P01 importowane, 13 scenariuszy, biblioteka standardowa Python. Testy NOT_RUN, T03 NOT_VERIFIED do E2. Bez fizycznej walidacji. R2 kod analityczny. Nie zmieniono bramek.
