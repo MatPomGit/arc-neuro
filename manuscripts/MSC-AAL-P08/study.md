@@ -94,6 +94,10 @@ Przegląd statyczny na bf66c1e37f5e4a35ee105385fc21e17a16d0a0a1: F01/F03/F05/F06
 
 Lokalne pobranie przypiętego kodu nieudane: DNS raw.githubusercontent.com. CI 46997956807 było queued w pierwszym odczycie. E4 wymagane z przyczyn merytorycznych, nie z powodu oczekiwania na CI. T03 pozostaje NOT_VERIFIED, T04 BLOCKED, HOLD bez zmian.
 
+### T03 E4: korekta F07–F08 (03.12.2026)
+
+Sprzeczny ślad (potwierdzona poprawna akcja intencji w oknie przy niepotwierdzonej okazji) jest odrzucany przez ValueError, nie klasyfikowany jako sukces ani pominięcie. Potwierdzony sukces z potwierdzoną okazją zachowuje wartość po późniejszej utracie obserwacji. Przy last_reliable=None czas wznowienia jest None i status unobserved, niezależnie od przyczyny STOP; przyczyna pozostaje w stop_reason. Wiarygodne t=0 jest odrębnym przypadkiem (zdarzenie lub niepełna obserwacja). Dodano testy regresji F07/F08. Testy: `python -m unittest discover -s tests -p test_msc_aal_p08.py -v`. Odbiór po wykonaniu testów; HOLD bez zmian.
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.

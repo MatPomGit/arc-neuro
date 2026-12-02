@@ -142,6 +142,29 @@ class ScenarioTests(unittest.TestCase):
         self.assertFalse(classify([act(1000, "B", "resume")]).resumed)
         self.assertEqual(classify([E(10000, "intention")]).y, 0)
 
+    def test_f07_conflicting_opportunity(self):
+        with self.assertRaises(ValueError):
+            classify([act(10000)], O(90000, False))
+        self.assertEqual(classify([act(10000), E(20000, "log_loss")],
+                                  O(15000, True)).y, 1)
+
+    def test_f08_no_observation_vs_zero_time(self):
+        x = classify([], O(None, False))
+        self.assertIsNone(x.resume_time)
+        self.assertEqual(x.censor, "unobserved")
+        self.assertFalse(x.resumed)
+        x = classify([E(0, "log_loss")], O(None, False))
+        self.assertIsNone(x.resume_time)
+        self.assertEqual(x.stop_reason, "log_loss")
+        x = classify([act(0, kind="resume")], O(0, False))
+        self.assertEqual(x.resume_time, 0)
+        self.assertTrue(x.resumed)
+        self.assertEqual(x.censor, "event")
+        x = classify([], O(0, False))
+        self.assertEqual(x.resume_time, 0)
+        self.assertFalse(x.resumed)
+        self.assertEqual(x.censor, "incomplete")
+
     def test_f06_post_stop_actions(self):
         self.assertIsNone(classify([E(20000, "log_loss"), act(25000)], O(19000, True)).y)
         self.assertTrue(classify([act(1000, kind="resume"), E(20000, "log_loss")],

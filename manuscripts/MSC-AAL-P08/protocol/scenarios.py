@@ -138,7 +138,7 @@ def reminder(condition, events, delay=None, *, observation):
 @dataclass(frozen=True)
 class Outcome:
     y: int | None
-    resume_time: int
+    resume_time: int | None
     resumed: bool
     censor: str
     stop_reason: str | None
@@ -157,14 +157,17 @@ def classify(events, *, observation, scenario):
         return event.correct and (event.object_id, event.operation) == expected
     actions = [e for e in visible if e.kind == "intention"]
     valid = [e for e in actions if matches(e, target) and A <= e.time < B]
+    if valid and not observation.opportunity_confirmed:
+        raise ValueError("Confirmed intention conflicts with unconfirmed opportunity")
     y = (1 if valid else 0 if observation.opportunity_confirmed
          and last is not None and last >= B - 1 else None)
     resumed = next((e.time for e in visible
                     if e.kind == "resume" and matches(e, resume_target)), None)
     reason = None if stop is None else stop.kind
     censor = ("event" if resumed is not None else
+              "unobserved" if last is None else
               "administrative" if last == R else reason or "incomplete")
-    return Outcome(y, (last if last is not None else 0) if resumed is None else resumed,
+    return Outcome(y, last if resumed is None else resumed,
                    resumed is not None, censor, reason,
                    max(0, len(valid) - 1),
                    sum(matches(e, target) and e.time < A for e in actions),
