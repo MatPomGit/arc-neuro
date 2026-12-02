@@ -1,0 +1,8 @@
+Local integration check, 2026-12-02
+Python 3.13.5; NumPy 2.3.5
+Layout: analysis/ and tests/synthetic/; no PYTHONPATH override.
+python -B -m unittest discover -s tests/synthetic -p 'test_*.py' -v
+Ran 45 tests in 1.198s
+OK
+Includes independent synthetic benchmark in a fresh Python process.
+Not repository-wide CI, not hardware validation.

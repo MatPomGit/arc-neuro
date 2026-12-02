@@ -46,7 +46,9 @@ Odczyt uwierzytelniony przywrócony: base main 13a51a9e9018313f85d8d7fdb938a6e1a
 
 Odtworzenie syntetyczne (z katalogu manuskryptu, środowisko Python z NumPy):
 ```sh
-PYTHONPATH=analysis python -m unittest discover -s tests/synthetic -v
+python -B -m unittest discover -s tests/synthetic -p 'test_*.py' -v
 python analysis/verify_e5.py
 ```
-Zachowano istniejący test kontraktu w tests/test_eeg_recovery.py; nowe testy w osobnym podkatalogu nie zastępują go. Wymagane osobne uruchomienie w CI. Nie zmieniono manuskryptu ani protokołu.
+Zachowano istniejący test kontraktu w tests/test_eeg_recovery.py; nowe testy w osobnym podkatalogu nie zastępują go. Automatyczne wykrywanie podkatalogów testów przez scripts/run_manuscript_ci.py potwierdzono odczytem kodu; ścieżkę importu dostosowano do jego wywołania. Dodano test uruchamiający niezależny benchmark jako osobny proces. Nie zmieniono manuskryptu ani protokołu.
+
+Integracja: lokalny test w odtworzonej strukturze repozytorium (Python 3.13.5, NumPy 2.3.5) 45/45 PASS w 1,198 s, w tym 44 dotychczasowe testy i jeden test niezależnego benchmarku. Kod estymatora i weryfikatora bez zmian, trzy testy z pakietu zmienione wyłącznie w zakresie importu; zachowane wersje źródłowe w poprzednim commicie e46e6cf00dff9e8d9c9929dc3fd6f9b8a37c4986. [Dowód integracji](results/integration.txt). CI dokładnego HEAD i rewizji merge nadal wymagane. Wspólny manifest CI zawiera NumPy 2.3.5. Bez zmiany workflow, bez dodatkowych zależności.
