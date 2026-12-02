@@ -6,10 +6,24 @@
 
 **Przedmiot:** Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** wymiar Mental Demand NASA-TLX (0–100, wyższy wynik oznacza większe wymagania), oceniany po każdej rozpoczętej próbie, również nieukończonej, jeżeli uczestnik chce i może odpowiedzieć. Nie jest to miara całego obciążenia poznawczego.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Metodologia:** prospektywny protokół T02 poniżej; bez wyników empirycznych i bez zamrożenia protokołu.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Protokół T02 (projekt do zatwierdzenia)
+
+Schemat wewnątrzosobniczy 2 × 2: statyczny S lub adaptacyjny A, zadanie proste lub złożone. S prezentuje wszystkie funkcje neutralnie. A wyróżnia funkcję zgodną z jawną regułą stanu i celu, bez przemieszczania kontrolek, ukrywania funkcji ani skracania ścieżki. Identyczne treści, geometria, działania i stany początkowe w obu wariantach. Trafność określa reguła referencyjna, niezależnie od sukcesu uczestnika. Proste zadania wymagają jednej decyzji, złożone co najmniej trzech zależnych decyzji; równoważne warianty w obrębie poziomu wymagają kalibracji. H3a i H3b pozostają poza podstawowym eksperymentem.
+
+Każdy uczestnik otrzymuje wszystkie cztery warunki w kontrbalansowanej kolejności (zrównoważony kwadrat Williamsa), z rotacją równoważnych wariantów scenariuszy, treningiem poza próbami ocenianymi i resetem stanu. Proponowana populacja: pełnoletnie osoby zdolne do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami; próba dogodnościowa, bez roszczenia reprezentatywności klinicznej.
+
+Estymand H1: średnia różnica A minus S w punktach Mental Demand, z równą wagą obu poziomów złożoności oraz równymi wagami scenariuszy w obrębie poziomu i uczestników. H2: różnica kontrastów A minus S między zadaniami złożonymi i prostymi. Ocenę pobiera się bezpośrednio po zakończeniu lub przerwaniu próby, przed informacją zwrotną. Wersja językowa i kotwice skali wymagają weryfikacji przed akwizycją.
+
+Sukces oznacza osiągnięcie uprzednio określonego stanu docelowego. Błąd krytyczny to wykonanie działania naruszającego jawny zakaz bezpieczeństwa scenariusza; ponowne naruszenie liczy się jako osobne zdarzenie. Czas mierzy się monotonicznie od udostępnienia interfejsu do celu lub zakończenia próby. Limit czasu ustala się po kalibracji, identycznie dla porównywanych wariantów scenariusza. Nieukończenie nie oznacza braku oceny Mental Demand; nie przypisuje się brakującej ocenie zera. Awaria, limit czasu, dobrowolne przerwanie i brak odpowiedzi mają odrębne kody; nie usuwa się niepowodzeń na podstawie wyniku.
+
+Analiza H1: liniowy model mieszany z interakcją wariantu i złożoności, kolejnością, numerem próby, doświadczeniem oraz losowymi efektami uczestnika i scenariusza; nachylenie wariantu dla uczestnika, jeśli identyfikowalne. Przed akwizycją określić regułę uproszczenia modelu. H1: dwustronny poziom 0,05, 95% CI; H2 drugorzędowa. Analiza wrażliwości: model porządkowy i odchylenia od MAR (przesunięcia brakujących ocen w granicach skali). Raportować ukończenie, błędy i czas łącznie; czas w ukończonych próbach jest opisem warunkowym, nie samodzielnym dowodem korzyści. Limity czasu i inne powody przerwania rozróżniać.
+
+Przed T04: uzasadnić minimalną różnicę praktyczną i liczebność na podstawie symulacji precyzji lub mocy z parametrami kalibracyjnymi, zatwierdzić język skali, liczbę prób, limity czasu, zasady uproszczenia modelu i zakres analizy braków. T03 może realizować techniczny scenariusz bez uczestników. Badania z uczestnikami wymagają odrębnych zgód.
 
 ## Stanowisko badawcze
 
