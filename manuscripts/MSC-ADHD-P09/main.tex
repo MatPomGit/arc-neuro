@@ -18,7 +18,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 0.2.0 | 2 grudnia 2026}
 
 \begin{document}
 
@@ -38,19 +38,25 @@ Analiza zgodności metod pomiaru wymaga jawnego oszacowania różnic między pom
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
 
-\paragraph{H1.} Bezwzględna różnica czasu wznowienia wyznaczanego na dwóch urządzeniach będzie większa podczas sesji mobilnej z rozproszeniami niż w sesji o kontrolowanej pozycji i oświetleniu.
+H1. Bezwzględna różnica czasu wznowienia wyznaczanego na dwóch urządzeniach będzie większa podczas sesji mobilnej z rozproszeniami niż w sesji o kontrolowanej pozycji i oświetleniu.
 
 \section{Materiał i metody}
 
 Pierwszorzędowy wskaźnik: różnica między kontekstami w medianie bezwzględnych rozbieżności czasów wznowienia.
 
-W obu kontekstach urządzenia mają rejestrować ten sam epizod równocześnie, ze wspólną referencją czasową. Kontrast kontekstów dotyczy mediany bezwzględnych różnic, z bootstrapem po uczestnikach. Oddzielnie należy oszacować obciążenie kierunkowe i granice zgodności oraz odsetek epizodów, w których jedno urządzenie nie dostarczyło pomiaru.
+Te same dwa tory pomiarowe mają rejestrować równocześnie ten sam epizod u danego uczestnika, w obu kontekstach, z porównywalnymi zadaniami i równoważoną kolejnością warunków. Czas recovery oznacza czas od początku monitorowania do pierwszego wejścia w sekwencję stabilnego powrotu, potwierdzonego retrospektywnie, w milisekundach. Czas potwierdzenia jest odrębną miarą. Oba tory muszą stosować tę samą definicję wyniku i wspólną skalę czasu. Populacja, liczebność, sprzęt i parametry pomiaru pozostają nieustalone.
+
+Dla ważnej pary oznaczono różnicę $d=T_B-T_A$. Kontrast główny to $D=M_1-M_0$, gdzie $M_c$ jest ważoną medianą $|d|$ w kontekście $c$ (0: kontrolowany, 1: mobilny). Uczestnicy z co najmniej jedną ważną parą obserwowanych czasów w obu kontekstach mają jednakowe wagi, rozdzielone równo między ich ważne pary w każdym kontekście. Estymand jest warunkowy względem dostępności tych par.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
 \section{Plan analizy}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+Planowany dwustronny 95\% przedział ufności dla $D$ wykorzystuje 5000 replikacji bootstrapu uczestników, z zachowaniem obu kontekstów w każdym bloku. Wsparcie H1 wymaga dodatniej dolnej granicy przedziału. Dodatkowo oszacowane zostaną średnia różnica kierunkowa, empiryczne granice zgodności (kwantyle 2,5\% i 97,5\%) oraz udział par w uprzednio ustalonym marginesie, oddzielnie w obu kontekstach. Brak różnicy kontekstów nie oznacza dobrej zgodności bezwzględnej.
+
+Roboczy margines do testów syntetycznych wynosi 500 ms dla różnic bezwzględnych i 250 ms dla zmiany mediany. Są to parametry projektowe, nie zatwierdzone progi badania. Kryterium kandydackie wymaga udziału co najmniej 95\% par w pierwszym marginesie w obu kontekstach (dolna granica 95\% przedziału ufności) oraz 90\% przedziału dla $D$ wewnątrz drugiego marginesu, aby mówić o stabilności. Przed akwizycją progi wymagają uzasadnienia i zamrożenia.
+
+Cenzorowanie, brak lub nieważność pomiaru oraz przerwanie bezpieczeństwa są odrębnymi statusami. Nie imputuje się czasów cenzorowanych ani brakujących w analizie głównej. Raport obejmie pełne mianowniki, dostępność par i analizę wrażliwości na selekcję oraz jakość. Projekt pozostaje prospektywny; szczegółowy plan, kryteria kwalifikacji i decyzje przed badaniem określa dokumentacja projektu.
 
 \section{Wyniki}
 
