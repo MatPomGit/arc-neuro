@@ -1,19 +1,19 @@
 # ROADMAP — MSC-ADHD-P07 — Indywidualny dobór strategii regulacji i skuteczność w kontekście
 
-ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+Kanoniczny rejestr zadań i dowodów. Issues dla blokad, usterek i zależności; brak dowodu nie oznacza cofnięcia postępu.
 
 Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#45](https://github.com/MatPomGit/arc-neuro/issues/45), [MSC-ADHD-P01](../MSC-ADHD-P01/ROADMAP.md). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P07 | Macierz dowodów i GO/NO-GO | brak | REVIEW_PENDING |
-| T02 | Zdefiniować strategie regulacji, kontekst i efekt indywidualny; oddzielić wybór strategii od oceny skuteczności. | Zapisane definicje, estymand i plan analizy | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P07 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Zdefiniować strategie regulacji, kontekst i efekt indywidualny; oddzielić wybór strategii od oceny skuteczności. | Zapisane definicje, estymand i plan analizy | T01 GO | READY |
 | T03 | Zbudować symulator polityk stałych i personalizowanych z kontrolą selekcji i carryover. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
 | T04 | Opracować warunkowy protokół porównań wewnątrzosobniczych, z bramką etyczną i bezpieczeństwem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór macierzy T01; T02 po pozytywnym odbiorze. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02 (dokumentacja metodologiczna). Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30/12-01)
 
@@ -38,7 +38,7 @@ Podstawa: main `13a51a9e9018313f85d8d7fdb938a6e1acff3009`, HEAD E3 `80c9f1877ce4
 | EMA ADHD, przegląd (2026), [PMID 42126465](https://pubmed.ncbi.nlm.nih.gov/42126465/) | Dynamiczna dysregulacja, zgodność 60–99%. | Nie przenosić zgodności na własny protokół ani utożsamiać EMA z MRT. |
 | Rauschenberg i in. (2026), [DOI](https://doi.org/10.1038/s41398-026-04475-8), [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13615972/) | MRT AI4U, N=49, średni wiek 20,6; ML vs losowy dobór. Odporność psychiczna B=0,147 (95% CI 0,004–0,290), brak dowodu korzyści dla afektu. | Bliski precedens personalizacji; nie specyficzne ADHD ani wynik zadaniowy. Niekontrolowane zmiany przed i po nie są przyczynowe. |
 | Klasnja i in. (2015), [PMID 26651463](https://pubmed.ncbi.nlm.nih.gov/26651463/); Boruvka i in. (2018), [PMID 30467446](https://pubmed.ncbi.nlm.nih.gov/30467446/) | MRT, moderacja efektów bliskich; ważona centrowana regresja. | Nie gwarantuje identyfikacji efektu jednostkowego ani wartości polityki. |
-| Astenvald i in. (2026), [PMID 41561809](https://pubmed.ncbi.nlm.nih.gov/41561809/) | N=176, 10–17 lat; rzadsze strategie adaptacyjne w samoopisie i zadaniu ADHD. | Użycie nie jest skutecznością. |
+| Astenvald i in. (2026), [PMID 41561809](https://pubmed.ncbi.nlm.nih.gov/41561809/) | N=176, 10–17 lat; samoopis n=94 (13–17). Rzadsze strategie adaptacyjne w obu pomiarach ADHD. | Użycie nie jest skutecznością. |
 | Różnice płci (2026), [PMID 42999524](https://pubmed.ncbi.nlm.nih.gov/42999524/) | N=341, 10–12 lat; eksploracyjna interakcja ADHD × płeć dla akceptacji. | Nie efekt randomizowanego doboru. |
 | Enav i in. (2026), [DOI](https://doi.org/10.1155/cad/1976383) | N=30 walidacja bodźców, N=58 wybór reinterpretacji przy niższej i dystrakcji przy wyższej intensywności (10–12 lat). | Wybór, nie efekt przydziału. |
 | te Brinke i in. (2021), [PMID 34111699](https://pubmed.ncbi.nlm.nih.gov/34111699/) | N=108, mikrotrial modułów; poprawa deklarowanych strategii, większy spadek problemów eksternalizacyjnych w kontroli; brak efektu kolejności. | Nie chwilowe MRT ani próba ADHD. |
@@ -50,4 +50,4 @@ Kandydacka luka: różnica efektów przydziału podpowiedzi zmiany działania wz
 
 T02: efekt przydziału A w stratach kontekstu C, nie przyczynowy efekt C bez jego randomizacji. Gdy C zależy od historii, określić referencyjny rozkład historii. Log dostępności, znane prawdopodobieństwa, dodatniość, brak nakładania podpowiedzi, zależność epizodów od wcześniejszych decyzji. Oddzielić moderację, efekty indywidualne (skurcz, niepewność, powtórzenia) i wartość polityki (stałe reguły, niezależna ocena poza próbką uczenia, carryover). Symulacja nie zastąpi badania. Nie deklarować nowości samej personalizacji.
 
-Decyzja: warunkowe GO dla dokumentacyjnego T02 po odbiorze T01. NO-GO dla badań z ludźmi, klinicznych wniosków, deklaracji pierwszeństwa, publikacji i wdrożenia. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. Historycznie checkout/audit-live UNAVAILABLE (DNS); w E4 nie uruchomiono walidatorów ani symulacji. T01 REVIEW_PENDING, T02 BLOCKED; IDEA/DEFER bez zmian.
+E5 (2 XII): odbiór naukowy F01–F04 na HEAD E4; GO dla dokumentacyjnego T02. CI odrębna bramka PR. NO-GO dla badań z ludźmi, klinicznych wniosków, deklaracji pierwszeństwa, publikacji i wdrożenia. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. Historycznie checkout/audit-live UNAVAILABLE (DNS); w E4 nie uruchomiono walidatorów ani symulacji. T01 GO, T02 READY; IDEA/DEFER bez zmian.
