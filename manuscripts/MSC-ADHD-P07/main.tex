@@ -20,7 +20,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.2.2 | 2 grudnia 2026}
+\date{Szkic naukowy, wersja 0.3.0 | 2 grudnia 2026}
 
 \begin{document}
 
@@ -52,6 +52,14 @@ Proponowany wynik $Y_{it}=1$ oznacza pierwszy kwalifikowany powrót w ciągu 30 
 
 Rejestr epizodów obejmuje pseudonim uczestnika, sesję, czas, kolejność, historię przed przydziałem, dostępność i przyczyny niedostępności, kontekst, przydział, prawdopodobieństwo, dostarczenie podpowiedzi, wykonanie, wynik i status pomiaru. Populacja, liczebność, kwalifikacja aparatury i ostateczne kryterium powrotu pozostają nieustalone. Przed kontaktem z uczestnikami wymagane są odrębne zgody i kwalifikacja bezpieczeństwa.
 
+\subsection{Warunkowy protokół i bezpieczeństwo}
+
+Kandydacka populacja obejmuje pełnoletnie osoby z potwierdzonym ADHD, zdolne do świadomej zgody i wykonania zadania po odpowiednim dostosowaniu. Grupa bez ADHD nie jest konieczna do H1. Proponuje się dwie sesje po 20 planowanych okazji, z kontekstami zrównoważonymi w harmonogramie; nie gwarantuje to równej liczby zrandomizowanych epizodów. Po 5 s wspólnej prezentacji przewiduje się pięć pięciosekundowych okazji odpowiedzi. Instruktaż, ćwiczenia i przerwy nie wchodzą do wyniku. Parametry i populacja wymagają zatwierdzenia, liczebność pełnej symulacji mocy. Prowadzący rejestruje również niewykonane okazje i przyczyny niedostępności.
+
+Zatrzymanie na życzenie uczestnika, w razie dyskomfortu lub awarii ma pierwszeństwo przed badaniem. Nie wznawia się procedury bez dobrowolnej zgody i potwierdzenia bezpieczeństwa. Udokumentowany sukces przed zatrzymaniem zachowuje wartość $Y=1$, a przerwanie bezpieczeństwa jest rejestrowane osobno. Jeśli zatrzymanie uniemożliwia wykonanie zadania przed sukcesem, wynik oznacza się jako TRUNCATED, nie jako zwykły brak MAR. Proponowany odrębny kompozyt sukcesu bez przerwania bezpieczeństwa przyjmuje 1 dla sukcesu bez przerwania w całym oknie 30 s, 0 dla przerwania bezpieczeństwa lub pełnego okna bez sukcesu, a brak dla nieustalonego wyniku lub statusu. Nie zastępuje H1; zmiana głównego estymandu wymaga odrębnego zatwierdzenia i symulacji. Bez rozwiązania problemu TRUNCATED nie wolno rozpocząć badania.
+
+Szczegółowy protokół warunkowy i rejestr bramek G1--G7 znajdują się w \texttt{study.md}. Przed kontaktem z uczestnikami wymagane są udokumentowane decyzje naukowe, etyczne, dotyczące ochrony danych, bezpieczeństwa i kwalifikacji infrastruktury. Dane pseudonimizowane nie są anonimowe; przyjęto zasadę minimalizacji, oddzielenia klucza, ograniczenia dostępu i zatwierdzenia retencji przez administratora. Nie potwierdzono żadnej formalnej zgody. Symulator jest reprodukowalny, ale nie potwierdza tolerancji zadania, trafności pomiaru ani mocy badania.
+
 \section{Plan analizy}
 
 Niech $H_{it}$ oznacza historię przed decyzją, a $Y_{it}(a)$ potencjalny wynik przy chwilowym przydziale $a$, przy wcześniejszej historii generowanej przez referencyjny MRT. Główny cel jest ważony dostępnymi epizodami, nie osobami. Przed badaniem należy ustalić wspólny horyzont i harmonogram potencjalnych okazji $t=1,\ldots,T$; niedostępne okazje nie są randomizowane. Niech $D_{itc}=\mathbf{1}\{I_{it}=1,C_{it}=c\}$. Pod rozkładem referencyjnego MRT definiujemy
@@ -76,7 +84,7 @@ Heterogeniczność analizować eksploracyjnie przez hierarchiczny model logistyc
 
 Ocena personalizacji jest odrębnym celem. Dla polityki $\pi(a\mid H,C)$ proponuje się wartość chwilową w referencyjnym rozkładzie dostępnych epizodów, estymowaną na niezależnym zbiorze za pomocą wag $\pi(A\mid H,C)/P(A\mid H,C,I=1)$. Porównać polityki stałe, kontekstową i personalizowaną przy tym samym rozkładzie historii; odrębnie ocenić uogólnianie na nowych osobach (rozłączne zbiory uczestników) i personalizację u tych samych osób (chronologicznie wcześniejszy blok uczenia i późniejszy blok oceny, bez informacji z przyszłości). Oba cele mają odrębne wyniki i nie są łączone. Nie wykorzystywać wyników ocenianych epizodów do doboru polityki. Wartość chwilowa nie jest wartością wdrożenia w długim horyzoncie: zmiany dostępności, selekcja i efekty przeniesienia wymagają odrębnej symulacji scenariuszy sekwencyjnych. Raportować niepewność i wsparcie polityki, bez deklaracji jej przewagi klinicznej.
 
-T03 oceni na danych syntetycznych błąd estymacji, pokrycie przedziałów, moc reguły H1, scenariusze zerowe (w tym tylko jeden dodatni składnik H1), heterogeniczność, selekcję, MAR i MNAR oraz efekty przeniesienia. Raport obejmie liczbę replikacji, błędy standardowe Monte Carlo (MCSE), odsetek nieestymowalnych replikacji i wyniki warunkowe na estymowalności; bez arbitralnych progów klinicznych. Metody doboru liczebności dla binarnych wyników MRT opisali Cohn i in. (2023); ich wzoru dla efektu względnego nie przenosi się wprost na koniunkcję dwóch różnic ryzyka. Wyniki symulacji posłużą do uzasadnienia liczebności i reguł analizy; nie są dowodem empirycznym. Przed badaniem należy rozstrzygnąć, czy przerwanie bezpieczeństwa oznacza brak pomiaru dobrze zdefiniowanego wyniku, czy zdarzenie uniemożliwiające jego definicję. W drugim przypadku nie wolno stosować MAR automatycznie; potrzebny jest odrębny jawny estymand i przegląd etyczny w T04. W T03 analizuje się wyłącznie syntetyczne scenariusze z dobrze zdefiniowanym wynikiem. Wszystkie decyzje ostatecznego protokołu muszą być zamrożone przed dostępem do danych wynikowych.
+T03 oceni na danych syntetycznych błąd estymacji, pokrycie przedziałów, moc reguły H1, scenariusze zerowe (w tym tylko jeden dodatni składnik H1), heterogeniczność, selekcję, MAR i MNAR oraz efekty przeniesienia. Raport obejmie liczbę replikacji, błędy standardowe Monte Carlo (MCSE), odsetek nieestymowalnych replikacji i wyniki warunkowe na estymowalności; bez arbitralnych progów klinicznych. Metody doboru liczebności dla binarnych wyników MRT opisali Cohn i in. (2023); ich wzoru dla efektu względnego nie przenosi się wprost na koniunkcję dwóch różnic ryzyka. Wyniki symulacji posłużą do uzasadnienia liczebności i reguł analizy; nie są dowodem empirycznym. Klasyfikacja TRUNCATED i kandydacki kompozyt zostały opisane w protokole T04. Nie stosować MAR do wyniku niezdefiniowanego; ostateczne rozstrzygnięcie głównego estymandu jest warunkiem rozpoczęcia badania. W T03 analizuje się wyłącznie syntetyczne scenariusze z dobrze zdefiniowanym wynikiem. Wszystkie decyzje ostatecznego protokołu muszą być zamrożone przed dostępem do danych wynikowych.
 
 \section{Status dowodów i granice własności}
 

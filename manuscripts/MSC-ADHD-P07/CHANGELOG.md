@@ -15,3 +15,7 @@ F01–F05: ilorazowy cel i estymacja, reguła koniunkcji H1, kryterium powrotu, 
 ## 2026-12-02: T02, szkic 0.2.2
 
 Odbiór naukowy F01–F05. Poprawiono autorstwo i pełne metadane Cohn i in. (2023), dodano odrębną pracę Qian i in. (2021). Rozróżniono brak pomiaru od wyniku niezdefiniowanego po przerwaniu bezpieczeństwa. GO wyłącznie dla T03 syntetycznego, bez zamrożenia protokołu i bez zgód empirycznych.
+
+## 2026-12-02: T04, szkic 0.3.0
+
+Warunkowy protokół dorosłych z ADHD, robocze dwie sesje po 20 okazji, procedura kwalifikacji, STOP, TRUNCATED, pomocniczy kompozyt, ochrona danych i rejestr G1–G7. Zgody, populacja i N niezatwierdzone, brak realizacji empirycznej. T04 REVIEW_PENDING.

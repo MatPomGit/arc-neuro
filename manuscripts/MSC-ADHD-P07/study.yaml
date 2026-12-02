@@ -1,4 +1,4 @@
-# Prospektywny plan T02, 2026-12-02; definicje w study.md, analiza w main.tex. Parametry niezatwierdzone; null oznacza brak ustalenia.
+# Prospektywny plan T02/T04, 2026-12-02; definicje w study.md, analiza w main.tex. Parametry niezatwierdzone; null oznacza brak ustalenia.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P07",
@@ -12,7 +12,7 @@
     }
   ],
   "design": {
-    "type": "MRT, randomizacja Bernoulliego na dostępnym epizodzie; proponowane p=0,5, kontekst przed alokacją, wspólne t0 i równe okna 30 s, bez nakładania interwencji. Proponowane wspólne 5 s prezentacji/blokady, 25 s oceny; harmonogram okazji i horyzont T ustalić przed badaniem.",
+    "type": "MRT, randomizacja Bernoulliego na dostępnym epizodzie; proponowane p=0,5, kontekst przed alokacją, wspólne t0 i równe okna 30 s, bez nakładania interwencji. Proponowane wspólne 5 s prezentacji/blokady, 25 s oceny; harmonogram okazji i horyzont T ustalić przed badaniem. Kandydat: dwie sesje po 20 planowanych okazji, zrównoważony kontekst, pięć okazji odpowiedzi po 5 s do 30 s; parametry niezatwierdzone.",
     "unit_of_analysis": "Dostępny zrandomizowany epizod, zagnieżdżony w uczestniku i sesji; główny cel ważony epizodami.",
     "population": null,
     "sample_size": null
@@ -21,9 +21,12 @@
     "primary": {
       "name": "różnica efektów przydziału strategii między kontekstami na skali prawdopodobieństwa poprawnego powrotu",
       "unit": "Różnica prawdopodobieństw (raport w punktach procentowych).",
-      "definition": "theta = Delta_1 - Delta_0; Delta_c = E[Y(1)-Y(0) | C=c,I=1] pod referencyjnym rozkładem historii MRT. Y=1 dla kwalifikowanego powrotu w 30 s od alokacji, 0 dla kompletnego ważnego okna bez powrotu, brak przy niepełnej obserwacji bez rozpoznanego powrotu. C=1 naprawialny, C=0 nienaprawialny; A=1 zmiana działania, A=0 pauza. Trzy kolejne poprawne odpowiedzi; reset po błędzie lub braku odpowiedzi, luka techniczna bez wcześniejszego sukcesu oznacza niepełny pomiar. Estymand Delta_c to iloraz oczekiwanej sumy efektów i oczekiwanej liczby dostępnych epizodów w stracie."
+      "definition": "theta = Delta_1 - Delta_0; Delta_c = E[Y(1)-Y(0) | C=c,I=1] pod referencyjnym rozkładem historii MRT. Y=1 dla kwalifikowanego powrotu w 30 s od alokacji, 0 dla kompletnego ważnego okna bez powrotu, brak przy niepełnej obserwacji bez rozpoznanego powrotu. C=1 naprawialny, C=0 nienaprawialny; A=1 zmiana działania, A=0 pauza. Trzy kolejne poprawne odpowiedzi; reset po błędzie lub braku odpowiedzi, luka techniczna bez wcześniejszego sukcesu oznacza niepełny pomiar. Estymand Delta_c to iloraz oczekiwanej sumy efektów i oczekiwanej liczby dostępnych epizodów w stracie. TRUNCATED: zatrzymanie uniemożliwiające wykonanie zadania bez stwierdzonego sukcesu; nie kodować jako zwykłego braku MAR. Przed badaniem rozstrzygnąć estymand, inaczej NO-GO."
     },
-    "secondary": []
+    "secondary": [
+      "Kandydat kompozytu sukcesu bez przerwania bezpieczeństwa do 30 s; 1 dla sukcesu bez przerwania, 0 dla przerwania bezpieczeństwa lub pełnego okna bez sukcesu, brak przy nieustalonym wyniku/statusie; odrębny estymand, nie zastępuje H1.",
+      "Opis przerwań, dyskomfortu i rezygnacji według kontekstu i przydziału."
+    ]
   },
   "analysis": {
     "methods": [
@@ -32,7 +35,7 @@
       "MAR względem H,C,A: R/q, mianownik wszystkich losowanych, ponowne dopasowanie q w bootstrapie; skrajne uzupełnienia i granice theta [L1-U0,U1-L0], MNAR.",
       "Hierarchiczny model efektów indywidualnych; odrębne oceny polityk na nowych osobach i późniejszych blokach tych samych osób, bez wycieku przyszłości; wartość chwilowa odrębna od długookresowej."
     ],
-    "validation": "T03: prawda referencyjna, błąd, pokrycie CI, moc koniunkcji, scenariusze zerowe i częściowo zerowe, heterogeniczność, selekcja, carryover, MAR/MNAR, dodatniość, ocena polityk; raport MCSE i nieestymowalnych replikacji. Parametry robocze, protokół niezamrożony; populacja i N nieustalone, zgody #45."
+    "validation": "T03: prawda referencyjna, błąd, pokrycie CI, moc koniunkcji, scenariusze zerowe i częściowo zerowe, heterogeniczność, selekcja, carryover, MAR/MNAR, dodatniość, ocena polityk; raport MCSE i nieestymowalnych replikacji. Parametry robocze, protokół niezamrożony; populacja i N nieustalone, zgody #45. T04: warunkowa populacja pełnoletnia ADHD, T=40 proponowane; G1–G7 w study.md, brak dowodów zgód i kwalifikacji. TRUNCATED wymaga rozstrzygnięcia przed badaniem. Rekrutacja, pilotaż, akwizycja NO-GO; T05 wyłącznie syntetyczny."
   },
   "evidence": {
     "empirical_results": "not_available",
