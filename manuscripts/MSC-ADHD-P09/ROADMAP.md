@@ -60,3 +60,5 @@ E4 F01–F04: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestre
 ## T02 (2026-12-02)
 
 Projekt 0.2.0: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Zachowano H1, określono ważone mediany, populację ważnych par, bootstrap, marginesy robocze 500/250 ms i statusy braków. T02 REVIEW_PENDING; T03 po odbiorze. Brak zatwierdzenia progów, sprzętu, N i zgód. Ryzyko R1 dokumentacyjne, R2 przyszłej analizy. Kontrola statyczna spójności; kompilacja, audit-live i CI wymagają weryfikacji. Bez akwizycji.
+
+E4 T02 (02.12.2026): [recenzja E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146425108). F01: CI Hoeffdinga dla udziału zgodnych par, bootstrap D zachowany. F02: horyzont 20000 ms, wspólna siatka, bramki dostępności 90% i rozbieżności statusów 5%, STOP jako osobna flaga. F03: spójne reguły w trzech plikach, wersja 0.2.1; brak rozstrzygnięcia przy degeneracji D. Progi pozostają robocze, T02 REVIEW_PENDING do E5. Testy T03, kompilacja i audit-live NOT_RUN; CI exact HEAD i merge wymagane. Bez akwizycji i publikacji.
