@@ -1,9 +1,9 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Skrót projektu T02, wersja 0.2.0; kanoniczny opis: study.md. Null oznacza parametr nieustalony.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P09",
   "study_type": "methods",
-  "research_question": null,
+  "research_question": "Czy rozbieżność równoczesnych pomiarów T_rec tego samego epizodu wzrasta w kontekście mobilnym z rozproszeniami względem kontrolowanego?",
   "hypotheses": [
     {
       "id": "H1",
@@ -12,24 +12,42 @@
     }
   ],
   "design": {
-    "type": "W obu kontekstach urządzenia mają rejestrować ten sam epizod równocześnie, ze wspólną referencją czasową. Kontrast kontekstów dotyczy mediany bezwzględnych różnic, z bootstrapem po uczestnikach. Oddzielnie należy oszacować obciążenie kierunkowe i granice zgodności oraz odsetek epizodów, w których jedno urządzenie nie dostarczyło pomiaru.",
-    "unit_of_analysis": null,
+    "type": "Powtarzane pomiary: te same dwa tory w obu kontekstach u tych samych uczestników, wspólny epizod i skala czasu, zrównoważona kolejność; szczegóły w study.md.",
+    "unit_of_analysis": "para obserwowanych ważnych czasów w epizodzie, z grupowaniem według uczestnika",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
       "name": "różnica między kontekstami w medianie bezwzględnych rozbieżności czasów wznowienia",
-      "unit": null,
-      "definition": "różnica między kontekstami w medianie bezwzględnych rozbieżności czasów wznowienia; operacjonalizacja według manuskryptu."
+      "unit": "ms",
+      "definition": "D=M_1-M_0, M_c ważona mediana |T_B-T_A|; równa masa uczestników mających ważne obserwowane pary w obu kontekstach, równe wagi par w obrębie uczestnika i kontekstu."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Podpisana rozbieżność i granice zgodności",
+        "unit": "ms",
+        "definition": "T_B-T_A: ważona średnia oraz kwantyle 0,025 i 0,975 osobno w kontekstach."
+      },
+      {
+        "name": "Zgodność w marginesie",
+        "unit": "proporcja",
+        "definition": "P(|T_B-T_A| <= e), roboczo e=500 ms; stabilność D względem m=250 ms, progi niezatwierdzone."
+      },
+      {
+        "name": "Dostępność i rozbieżność statusów",
+        "unit": "proporcja",
+        "definition": "Pełne mianowniki kwalifikowanych epizodów, statusy obu torów i udział ważnych par; osobno cenzorowanie, brak/nieważność i STOP."
+      }
+    ]
   },
   "analysis": {
     "methods": [
-      "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem."
+      "Ważone mediany i różnica D; 5000 replikacji bootstrapu blokowego uczestników, ziarno 20261202, dwustronny 95% CI, H1 gdy dolna granica >0.",
+      "Ważona średnia różnic, empiryczne granice zgodności, wykres Bland–Altman; 95% CI udziału w e oraz 90% CI D dla roboczej tolerancji m.",
+      "Brak imputacji czasów; osobne statusy i pełne mianowniki; analiza wrażliwości zgodnie ze study.md."
     ],
-    "validation": "Zakres: Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "T03 syntetyczne replay i perturbacje; kandydackie e=500 ms, m=250 ms, udział w e >=0,95 i dostępność ważnych statusów >=0,90; niezamrożone. T04 kwalifikacja fizyczna i zgody. Kanoniczne szczegóły: study.md."
   },
   "evidence": {
     "empirical_results": "not_available",
