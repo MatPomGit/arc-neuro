@@ -5,8 +5,8 @@ import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"analysis"))
 from tasks import task_bank,score,SEQUENCES
-from simulate import generate,calibrate
-from estimators import estimate,impute,resample,standardized
+from simulate import generate,calibrate,stream,risk,fixed
+from estimators import estimate,impute,resample,standardized,point
 
 CFG=dict(n=40,effect=.1,retention=.5,missing=.1,mechanism="MAR",
          practice=.15,arm_practice=0.,form_time=0.,form_arm=0.,
@@ -46,6 +46,16 @@ class TaskTests(unittest.TestCase):
         self.assertEqual(score([(10,1,"a","action","x"),(10,1,"s","SAFETY_STOP",None)],10,"x")[30],(None,"TECHNICAL"))
         self.assertEqual(score([(10,1,"a","action","x"),(10,2,"s","SAFETY_STOP",None)],10,"x")[30],(1,"OK"))
 
+    def test_invalid_telemetry(self):
+        for event in [(float("nan"),1,"a","action","x"),(5,-1,"a","action","x"),
+                      (5,1,"a","action","z")]:
+            self.assertEqual(score([event],45,"x",allowed_cards={"x","y"})[30],(None,"TECHNICAL"))
+        self.assertEqual(score([],45,"x",flags=["SAFETY_STOP"])[30],(None,"SAFETY_STOP"))
+        self.assertEqual(score([(10,1,"a","action","x")],45,"x",flags=["CUE"])[30],(None,"CUE"))
+        self.assertEqual(score([(5,2,"a","action","x"),(6,1,"b","action","y")],45,"x")[30],(None,"TECHNICAL"))
+        self.assertEqual(score([],float("inf"),"x")[30],(None,"TECHNICAL"))
+        self.assertEqual(score([(5,1,"a","action","x"),(5,1,"a","action","x")],45,"x")[30],(1,"OK"))
+
     def test_structural(self):
         self.assertEqual(score([],0,"x",flags=["VISIT_ABSENT"])[30],(None,"VISIT_ABSENT"))
         self.assertEqual(score([],0,"x",flags=["UNDEFINED","DATA_NOT_PERMITTED"])[30],(None,"DATA_NOT_PERMITTED"))
@@ -71,7 +81,7 @@ class SimulationTests(unittest.TestCase):
         for arm in (0,1):
             for s in (0,1):
                 self.assertEqual(np.sum((b["arm"]==arm)&(b["stratum"]==s)),10)
-        np.testing.assert_array_equal(standardized(np.zeros(9),.5,np.zeros(40),a["stratum"]),np.zeros(3))
+        np.testing.assert_array_equal(standardized(np.zeros(11),.5,np.zeros(40),a["stratum"],a["forms"][:,0]),np.zeros(3))
 
     def test_imputation_guard_and_observed(self):
         a,_,_=generate(CFG,np.random.default_rng(42))
@@ -81,6 +91,36 @@ class SimulationTests(unittest.TestCase):
         np.testing.assert_array_equal(y[observed],a["y"][observed])
         a["reason"][0,2,0]="UNDEFINED"
         with self.assertRaises(ValueError):impute(a,np.random.default_rng(7))
+
+    def test_stream_and_extremes(self):
+        a,_,_=generate(CFG,stream(42,"base",0,0),diagnostics=True)
+        _=stream(42,"base",0,1).random(1000)
+        b,_,_=generate(CFG,stream(42,"base",0,0),diagnostics=True)
+        for k in a:np.testing.assert_array_equal(a[k],b[k])
+        a.pop("oracle");a.pop("diagnostic");a.pop("inclusion")
+        missing=np.isnan(a["y"])
+        for delta in [(-np.inf,-np.inf),(np.inf,np.inf)]:
+            y=impute(a,np.random.default_rng(1),delta)
+            self.assertTrue(np.all(y[missing]==int(delta[0]>0)))
+
+    def test_truth_independent_integration(self):
+        from scipy.integrate import quad
+        from scipy.special import expit
+        for cfg in [CFG,{**CFG,"sd_person":2.,"sd_visit":1.,"form_arm":.4,"form_time":.25}]:
+            shifts,_=calibrate(cfg)
+            for a in (0,1):
+                for t in (1,2):
+                    eta=fixed(a,t,*np.meshgrid(np.arange(2),np.arange(3),np.arange(8),indexing="ij"),cfg,shifts[t] if a else 0.)
+                    sd=np.hypot(cfg["sd_person"],cfg["sd_visit"])
+                    q=quad(lambda z:float(expit(eta+sd*z).mean())*np.exp(-z*z/2)/np.sqrt(2*np.pi),-12,12,epsabs=1e-10)[0]
+                    self.assertAlmostEqual(risk(a,t,cfg,shifts[t] if a else 0.),q,places=5)
+
+    def test_quadrature_and_gee(self):
+        a,_,_=generate({**CFG,"missing":0,"n":80},np.random.default_rng(42))
+        est=[point(a,np.random.default_rng(100),m=1,nodes=k) for k in (15,31,61)]
+        np.testing.assert_allclose(est[0],est[2],atol=.003)
+        gee=point(a,np.random.default_rng(100),m=1,method="gee")
+        self.assertTrue(np.isfinite(gee).all())
 
     def test_small_estimation(self):
         a,_,_=generate({**CFG,"missing":0,"n":80},np.random.default_rng(42))

@@ -6,6 +6,7 @@ Imputation is an approximate hierarchical predictive model, not a validated
 implementation of a final multilevel MI/SAP.
 """
 import numpy as np
+import warnings
 from numpy.polynomial.hermite import hermgauss
 from scipy.optimize import minimize
 from scipy.special import expit, logsumexp
@@ -17,23 +18,29 @@ Q = Q * np.sqrt(2)
 LW = np.log(W / np.sqrt(np.pi))
 
 
-def design(arm, time, baseline, stratum, form, slot):
-    arm, time, baseline, stratum, form, slot = np.broadcast_arrays(
-        arm, time, baseline, stratum, form, slot)
+def design(arm, time, baseline, stratum, form, slot, base_form):
+    arm, time, baseline, stratum, form, slot, base_form = np.broadcast_arrays(
+        arm, time, baseline, stratum, form, slot, base_form)
     return np.stack((np.ones_like(arm), arm, time, arm*time,
                      baseline, stratum, form == 1, form == 2,
-                     (slot-3.5)/3.5), axis=-1).astype(float)
+                     (slot-3.5)/3.5, base_form == 1, base_form == 2), axis=-1).astype(float)
 
 
-def fit_glmm(x, y):
+def quadrature(nodes):
+    q, w = hermgauss(nodes)
+    return q*np.sqrt(2), np.log(w/np.sqrt(np.pi))
+
+
+def fit_glmm(x, y, nodes=15):
     """x: participant x repeated trials x predictors; y fully imputed."""
+    q, lw = quadrature(nodes)
     k = x.shape[-1]
     def objective(par):
         b = par[:k]
-        re = np.exp(par[k]) * Q
+        re = np.exp(par[k]) * q
         eta = (x @ b)[..., None] + re
         ll = np.sum(y[..., None]*eta - np.logaddexp(0, eta), axis=1)
-        logp = ll + LW
+        logp = ll + lw
         post = np.exp(logp - logsumexp(logp, axis=1, keepdims=True))
         residual = (y[..., None] - expit(eta))*post[:, None, :]
         grad = np.r_[np.einsum("ntk,ntq->k", x, residual),
@@ -42,8 +49,13 @@ def fit_glmm(x, y):
     opt = minimize(objective, np.r_[np.zeros(k), -0.5], jac=True,
                    method="L-BFGS-B", bounds=[(-14, 14)]*k+[(-5, 2)],
                    options={"maxiter": 150, "ftol": 1e-9})
-    if not opt.success or not np.isfinite(opt.fun) or np.any(np.abs(opt.x[:k]) >= 13.99):
+    projected = opt.jac.copy()
+    if opt.x[k] <= -4.99 and projected[k] > 0:
+        projected[k] = 0
+    if not opt.success or not np.isfinite(opt.fun) or not np.isfinite(projected).all() or np.max(np.abs(projected)) > .05 or np.any(np.abs(opt.x[:k]) >= 13.99) or opt.x[k] >= 1.99:
         raise RuntimeError("GLMM nonconvergence or coefficient boundary")
+    if opt.x[k] <= -4.99:
+        warnings.warn("GLMM variance at lower numerical boundary", RuntimeWarning)
     return opt.x[:k], float(np.exp(opt.x[k]))
 
 
@@ -83,6 +95,8 @@ def impute(data, rng, delta=(0., 0.)):
         raise ValueError("Full behavioral ITT unavailable; no imputation")
     if not np.isnan(y).any():
         return y.copy()
+    if delta in ((-np.inf,-np.inf),(np.inf,np.inf),(-np.inf,np.inf),(np.inf,-np.inf)):
+        return np.where(np.isfinite(y), y, (np.asarray(delta)[data["arm"]][:,None,None]>0).astype(float))
     n = len(y)
     if not np.isfinite(y).any():
         raise RuntimeError("No observed trials")
@@ -94,11 +108,11 @@ def impute(data, rng, delta=(0., 0.)):
     observed = np.isfinite(y)
     count = observed.sum(axis=2)
     total = np.nansum(y,axis=2)
-    # Leave the current row out of all history summaries, including observed rows.
+    # Use other visits only; no same-visit leave-one-out availability leakage.
     features = []
     for t in range(3):
-        c = count[:,t,None,None] - (v == t)*observed
-        z = total[:,t,None,None] - (v == t)*np.nan_to_num(y)
+        c = np.where(v == t, 0, count[:,t,None,None])
+        z = np.where(v == t, 0, total[:,t,None,None])
         features.extend(((z+0.5)/(c+1), c/8))
     arr = np.broadcast_arrays(np.ones((n,3,8)), a, x, v==1, v==2,
                               a*(v==1), a*(v==2), f==1, f==2,
@@ -118,20 +132,22 @@ def impute(data, rng, delta=(0., 0.)):
     return np.where(observed, y, rng.binomial(1,pred))
 
 
-def standardized(beta, sigma, baseline, stratum):
+def standardized(beta, sigma, baseline, stratum, base_form, nodes=15):
     """Uniform form/slot support implied by all six permutations at each visit."""
-    n = len(baseline)
+    q, lw = quadrature(nodes)
+    # Given the baseline form, two remaining permutations are admissible.
+    remaining = (base_form[:,None] + np.array([1,2])) % 3
     def p(a,t):
         x = design(a,t,baseline[:,None,None],stratum[:,None,None],
-                   np.arange(3)[None,:,None],np.arange(8)[None,None,:])
+                   remaining[:,:,None],np.arange(8)[None,None,:],base_form[:,None,None])
         eta = x @ beta
-        return float(np.mean(np.sum(expit(eta[...,None]+sigma*Q)*np.exp(LW),axis=-1)))
+        return float(np.mean(np.sum(expit(eta[...,None]+sigma*q)*np.exp(lw),axis=-1)))
     post = p(1,0)-p(0,0)
     day14 = p(1,1)-p(0,1)
     return np.array([day14,post,day14-post])
 
 
-def point(data, rng, m=2, delta=(0.,0.), method="glmm"):
+def point(data, rng, m=2, delta=(0.,0.), method="glmm", nodes=15):
     if method not in ("glmm","gee"):
         raise ValueError("Unknown estimator")
     estimates = []
@@ -141,9 +157,11 @@ def point(data, rng, m=2, delta=(0.,0.), method="glmm"):
         n = len(base)
         x = design(data["arm"][:,None,None],np.arange(2)[None,:,None],
                    base[:,None,None],data["stratum"][:,None,None],
-                   data["forms"][:,1:,None],np.arange(8)[None,None,:]).reshape(n,16,-1)
-        beta,sigma = (fit_glmm if method=="glmm" else fit_gee)(x,y[:,1:,:].reshape(n,16))
-        estimates.append(standardized(beta,sigma,base,data["stratum"]))
+                   data["forms"][:,1:,None],np.arange(8)[None,None,:],
+                   data["forms"][:,0,None,None]).reshape(n,16,-1)
+        post = y[:,1:,:].reshape(n,16)
+        beta,sigma = fit_glmm(x,post,nodes) if method=="glmm" else fit_gee(x,post)
+        estimates.append(standardized(beta,sigma,base,data["stratum"],data["forms"][:,0],nodes))
     return np.mean(estimates,axis=0)
 
 
@@ -161,11 +179,14 @@ def estimate(data,rng,*,m=2,b=19,delta=(0.,0.),method="glmm"):
     """
     if m < 1 or b < 2:
         raise ValueError("m>=1 and b>=2 required")
-    center = point(data,rng,m,delta,method)
+    center_rng = np.random.default_rng(rng.integers(0,2**63))
+    sample_rng = np.random.default_rng(rng.integers(0,2**63))
+    imp_rng = np.random.default_rng(rng.integers(0,2**63))
+    center = point(data,center_rng,m,delta,method)
     draws = []
     for _ in range(b):
         try:
-            draws.append(point(resample(data,rng),rng,m,delta,method))
+            draws.append(point(resample(data,sample_rng),np.random.default_rng(imp_rng.integers(0,2**63)),m,delta,method))
         except (RuntimeError, ValueError, np.linalg.LinAlgError):
             pass
     if len(draws) < max(2,int(np.ceil(0.9*b))):

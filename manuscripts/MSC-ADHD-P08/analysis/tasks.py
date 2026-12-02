@@ -1,6 +1,8 @@
 """Synthetic task bank and threshold-specific scoring. No participant interface."""
 from itertools import permutations
 from random import Random
+from math import isfinite
+from numbers import Real, Integral
 
 FORMS = ("A", "B", "C")
 SEQUENCES = tuple(permutations(FORMS))
@@ -29,47 +31,55 @@ def task_bank(seed=20261202):
     return bank
 
 
-def score(events, complete_until, target, *, flags=(), thresholds=THRESHOLDS):
-    """Return {h: (Y or None, reason)}. Seconds relative to unlock.
-    Event tuples: (time, sequence, event_id, kind, value).
-    Stop/cue/technical events take precedence at an unresolved boundary.
-    A verified earlier result survives a later stop; no continuation required.
-    complete_until certifies continuous valid telemetry, not merely last event.
+def score(events, complete_until, target, *, flags=(), thresholds=THRESHOLDS,
+          allowed_cards=None):
+    """Score only certified telemetry; untimed invalidation flags are conservative.
+    Event tuple: (seconds from unlock, sequence, ID, kind, value).
     """
     flags = set(flags)
-    unknown = flags - set(PRIORITY)
-    if unknown:
-        raise ValueError(f"Unknown flags: {unknown}")
-    structural = set(PRIORITY[:4]) & flags
-    if structural:
-        reason = next(k for k in PRIORITY if k in structural)
+    if flags - set(PRIORITY):
+        raise ValueError("Unknown flags")
+    if flags:
+        reason = next(k for k in PRIORITY if k in flags)
         return {h: (None, reason) for h in thresholds}
-    by_id = {}
+    def valid_time(t):
+        return isinstance(t, Real) and not isinstance(t, bool) and isfinite(t)
+    if not valid_time(complete_until) or complete_until < 0:
+        return {h: (None, "TECHNICAL") for h in thresholds}
+    if allowed_cards is not None and target not in allowed_cards:
+        raise ValueError("Target outside card bank")
+    by_id, invalid_at = {}, float("inf")
     for e in events:
         t, seq, eid, kind, value = e
-        if t < 0:
+        if not valid_time(t):
+            invalid_at = 0
             continue
-        if kind not in ("action", "SAFETY_STOP", "REFUSAL", "CUE", "TECHNICAL"):
+        if t < 0:
+            if kind != "action":
+                invalid_at = 0
+            continue
+        if (not isinstance(seq, Integral) or isinstance(seq, bool) or seq < 0
+                or not isinstance(eid, str) or not eid
+                or kind not in ("action", "SAFETY_STOP", "REFUSAL", "CUE", "TECHNICAL")
+                or (kind == "action" and (not isinstance(value, str) or not value
+                    or (allowed_cards is not None and value not in allowed_cards)))):
+            invalid_at = min(invalid_at, t)
             continue
         if eid in by_id and by_id[eid] != e:
-            # Conflict makes chronology at and after the earliest conflict invalid.
-            complete_until = min(complete_until, min(t, by_id[eid][0]))
-            flags.add("TECHNICAL")
+            invalid_at = min(invalid_at, t, by_id[eid][0])
         else:
             by_id[eid] = e
     ordered = sorted(by_id.values(), key=lambda e: (e[0], e[1]))
-    # No reliable order for distinct events with the same sequence/time.
     for left, right in zip(ordered, ordered[1:]):
-        if left[:2] == right[:2]:
-            complete_until = min(complete_until, left[0])
-            flags.add("TECHNICAL")
+        if left[1] >= right[1]:
+            invalid_at = min(invalid_at, left[0])
     result = {}
     for h in thresholds:
         value, reason = None, None
         for t, seq, eid, kind, card in ordered:
             if t > h:
                 break
-            if t > complete_until or (t == complete_until and "TECHNICAL" in flags):
+            if t >= invalid_at or t > complete_until:
                 reason = "TECHNICAL"
                 break
             if kind != "action":
@@ -78,9 +88,11 @@ def score(events, complete_until, target, *, flags=(), thresholds=THRESHOLDS):
             value = int(card == target)
             break
         if value is None and reason is None:
-            if complete_until >= h and not (complete_until == h and "TECHNICAL" in flags):
+            if invalid_at <= h:
+                reason = "TECHNICAL"
+            elif complete_until >= h:
                 value = 0
             else:
-                reason = next((k for k in PRIORITY[4:] if k in flags), "INCOMPLETE")
+                reason = "INCOMPLETE"
         result[h] = (value, reason if value is None else "OK")
     return result
