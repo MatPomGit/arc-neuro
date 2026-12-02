@@ -36,7 +36,7 @@ No unregistered feature subset or alternative weight vector belongs in the prima
 
 ## 3. Hard-gate results
 
-For each candidate report the numerator, denominator, proportion, confidence interval where useful, and pass/fail result.
+For each candidate report the numerator, denominator, proportion, confidence interval where useful, and pass/fail result. Computability and timing coverage use all core-eligible events; additionally report comparisons on the common timing-qualified subset.
 
 | Gate | B | B+S | B+V | B+S+V |
 | --- | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ Apply in this order:
 1. Reject every candidate that fails a hard gate.
 2. If B passes all hard gates, retain B unless a prespecified measurement failure specifically requires an enriched model and the enriched model resolves that failure.
 3. If B fails and multiple enriched models pass, prefer the lowest complexity rank.
-4. For equal complexity, prefer lower feature missingness and lower leave-one-trial instability.
+4. For equal complexity, prefer lower feature missingness, then lower worst-case leave-one-trial instability. If B+S and B+V remain exactly tied, prefer B+S because fewer correct GO observations are required. Failure of mandatory B computability cannot be rescued by timing.
 5. Do not use clinical or external outcome association as a tie-breaker.
 6. If no candidate passes, do not manufacture a winner. Redesign the recovery operationalization and repeat construct-validation work before Phase 1.
 
@@ -144,7 +144,8 @@ Freeze:
 - stability-window count in score updates:
 - latency origin = RECOVERY_MONITORING onset:
 - T_pre/T_rec/T_total definitions:
-- monitoring censor limit:
+- monitoring censor limit (confirmation strictly before the boundary):
+- rule for uncomputable update (breaks stability run):
 - missing-feature policy:
 - measurement-context lock version:
 - right-censoring reasons:
