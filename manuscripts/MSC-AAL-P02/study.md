@@ -35,7 +35,7 @@ Z katalogu głównego repozytorium uruchomić:
 python -m unittest discover -s manuscripts/MSC-AAL-P02/tests -v
 ```
 
-Testy sprawdzają równoważność stanów i kontrolek, wyróżnienie kontekstowe, deterministyczność, błędy, reset, niepoprawne dane i kontrbalansowanie. Nie wymagają pakietów zewnętrznych. Wszystkie czasy i zdarzenia są syntetyczne. Prototyp nie ma GUI, nie realizuje pomiaru NASA-TLX i nie steruje urządzeniami; zgodność geometrii graficznej oraz równoważność psychometryczna wymagają dalszej walidacji. Przydział ośmiu slotów jest wzorcem technicznym, nie ustaloną liczebnością próby.
+Testy są również włączone do głównego zestawu przez tests/test_msc_aal_p02.py (python -m unittest discover -s tests -v). Funkcja presentation udostępnia stan kontrolek i wyróżnienie przed pierwszym działaniem; replay zwraca initial_view i final_view. Testy sprawdzają częściowe wykonanie, niechronologiczne zdarzenia oraz równoważność stanów i kontrolek, wyróżnienie kontekstowe, deterministyczność, błędy, reset, niepoprawne dane i kontrbalansowanie. Nie wymagają pakietów zewnętrznych. Wszystkie czasy i zdarzenia są syntetyczne. Prototyp nie ma GUI, nie realizuje pomiaru NASA-TLX i nie steruje urządzeniami; zgodność geometrii graficznej oraz równoważność psychometryczna wymagają dalszej walidacji. Przydział ośmiu slotów jest wzorcem technicznym, nie ustaloną liczebnością próby.
 
 ## Stanowisko badawcze
 
