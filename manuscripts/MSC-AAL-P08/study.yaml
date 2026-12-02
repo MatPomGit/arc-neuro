@@ -1,5 +1,4 @@
-# Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
-# Source protocol remains authoritative; null is not an approved value.
+# Prospective summary of the draft T02 protocol in study.md; no approved parameters or empirical results.
 {
   "schema_version": 1,
   "paper_id": "MSC-AAL-P08",
@@ -13,8 +12,8 @@
     }
   ],
   "design": {
-    "type": "Kontrolowany eksperyment behawioralny w symulacji 2D; przypomnienie kontekstowe wobec czasowego, z wyrównaniem liczby, treści i widoczności komunikatów. Układ wewnątrzosobniczy jest wariantem roboczym.",
-    "unit_of_analysis": "Okazja do realizacji zamiaru, z zależnością prób w obrębie uczestników i scenariuszy.",
+    "type": "Roboczy randomizowany eksperyment wewnątrzosobniczy 2D; kontrbalansowanie kolejności i przypisania równoważnych scenariuszy. Jedna planowana prezentacja, identyczna treść i widoczność; rozkład opóźnień T dopasowany do niezależnych scenariuszy referencyjnych C. Brak kontekstu nie wyklucza okazji.",
+    "unit_of_analysis": "Zaplanowana okazja do realizacji odrębnej intencji, z zależnością prób w obrębie uczestników i scenariuszy.",
     "population": "Dorośli zdolni do świadomej zgody i obsługi interfejsu 2D po instruktażu; kryteria wymagają zatwierdzenia.",
     "sample_size": null
   },
@@ -22,16 +21,28 @@
     "primary": {
       "name": "Poprawna realizacja odroczonego zamiaru",
       "unit": "różnica ryzyk w punktach procentowych",
-      "definition": "Marginalna różnica prawdopodobieństw poprawnego wykonania zamiaru w określonym oknie: przypisanie do przypomnienia kontekstowego minus czasowego."
+      "definition": "Marginalna różnica ryzyk poprawnego wykonania intencji (co najmniej jedno poprawne działanie w [a,b), względem zakończenia przerwania t=0), C minus T, zgodnie z przypisaniem reguły. Okno niezależne od przypomnienia; brak poprawnego wykonania przy kompletnej obserwacji to 0; nieobserwowalny wynik nie jest zerem."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Czas poprawnego wznowienia zadania głównego",
+        "unit": "s",
+        "definition": "Pierwsza poprawna operacja kontynuująca poprzedni cel od t=0; prawostronne cenzorowanie administracyjne przy horyzoncie R; awarie i wycofanie osobno."
+      },
+      {
+        "name": "Powtórzenia i błędy czasowe",
+        "unit": "liczba zdarzeń na okazję",
+        "definition": "Powtórzenia, działania przedwczesne, spóźnione i błędne rejestrowane oddzielnie; nie zmieniają uprzednio ustalonego Y=1."
+      }
+    ]
   },
   "analysis": {
     "methods": [
       "Regresja logistyczna z efektami uczestnika i scenariusza oraz marginalną standaryzacją przewidywań; przedział niepewności uwzględniający zależności.",
-      "Dwustronny test H1; odróżnić ważne okazje bez wykonania od utraty danych i awarii. Wtórne wyniki eksploracyjne, ewentualna kontrola Holma po zdefiniowaniu rodziny."
+      "Dwustronny test H1; odróżnić ważne okazje bez wykonania od utraty danych i awarii. Wtórne wyniki eksploracyjne, ewentualna kontrola Holma po zdefiniowaniu rodziny.",
+      "Zachować przypisany warunek mimo niedostarczenia wynikającego z reguły; osobno kodować awarię prezentacji, brak okazji wskutek awarii i utratę logu. Raportować wszystkie randomizowane okazje, braki według warunku i skrajne przypisania brakujących Y w analizie wrażliwości. Nie korygować głównego efektu o rzeczywisty moment przypomnienia."
     ],
-    "validation": "Zamrozić randomizację, definicję ważnej okazji, okno, reguły braków, model i liczebność przed rekrutacją; pilotaż i etyka."
+    "validation": "Robocze reguły w study.md, T02. Przed akwizycją ustalić a, b, R, czas przerwania, długość ekspozycji i referencyjny rozkład opóźnień w T03; zamrozić randomizację, klasyfikację, model, obsługę braków i liczebność. T04 wymaga zgód. Protokół niezamrożony."
   },
   "evidence": {
     "empirical_results": "not_available",
