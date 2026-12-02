@@ -49,6 +49,26 @@ Odczyt źródeł na 5befa382ed366a1e3a65fe24f1b478019bd2bdbd. PARTIAL; odbiór p
 
 E4: F01–F07 poprawiono w protokole i zsynchronizowano plan oraz manuskrypt; odbiór E5 pozostaje otwarty. Brak zmian H1, statusu naukowego, uprawnień i kryteriów odbioru. Testy repozytorium i audit-live nieuruchomione. 
 
+## T03. Specyfikacja scenariuszy offline (E1, 2026-12-03)
+
+Wyłącznie deterministyczne testy techniczne, bez uczestników i wyników empirycznych. Parametry robocze, niezatwierdzone do pilotażu. Implementacja Python 3, biblioteka standardowa, bez zależności od aplikacji, sieci ani aparatury.
+
+### Parametry i reguły
+
+Czas w całkowitych milisekundach zegara wirtualnego. Przerwanie 30 s, wspólny początek t=0 po zakończeniu przerwania. Okno intencji [10 s,60 s), horyzont wznowienia R=90 s (włącznie), ekspozycja 5 s. Zdarzenie kontekstowe kwalifikuje się w [0 s,55 s], włącznie; C wybiera pierwsze takie zdarzenie, T ma ustalony przed próbą czas z zestawu 15,25,35,45 s. Brak kontekstu: zero komunikatów C, bez zastępstwa. Oba warianty mają najwyżej jedną prezentację identycznego komunikatu, również jeśli intencja została już wykonana. Okazja do wykonania intencji jest niezależna od kontekstu i komunikatu. Koniec planowanej obserwacji 90 s, chyba że wystąpi awaria lub wycofanie.
+
+Dwa odrębne scenariusze robocze A i B: segregowanie przedmiotów oraz układanie wyposażenia; w każdym odrębny obiekt i czynność intencji oraz operacja wznowienia zadania. To przykłady techniczne, nie potwierdzenie psychometrycznej równoważności. Losować osoby do czterech kombinacji sekwencji CA/TB, TA/CB, CB/TA, TB/CA w pełnym bloku (liczba 4); każda osoba ma dwa okresy, oba warunki i każdy scenariusz raz. Używać jawnego ziarna pseudolosowego. To minimalny blok techniczny, nie plan liczebności badania.
+
+Referencyjne przebiegi C: cztery niezależnie skonstruowane ślady z pierwszym kwalifikującym zdarzeniem odpowiednio w 15,25,35,45 s. Rozkład T jest dokładnie tym samym multizbiorem w teście referencyjnym; przydział czasu T niezależny od aktualnego śladu. Dla par różnych przebiegów C i identycznego T sprawdzić różne czasy C oraz identyczny czas T. Nie zakładać równości rozkładów i liczby faktycznych prezentacji u ludzi. Tolerancja w zegarze wirtualnym: 0 ms; tolerancja realnego interfejsu niezweryfikowana.
+
+### Kontrakt implementacyjny
+
+Plik protocol/scenarios.py: czyste funkcje harmonogramu, generowania bloków przypisań i klasyfikacji logów; identyfikatory scenariusza, warunku, okresu, czasu planowanego i rzeczywistego, typ zdarzenia, poprawność działania, stan okazji i obserwowalności. Utrata logu i awaria scenariusza oznaczane osobno; awaria prezentacji nie usuwa obserwowalnego Y. Potwierdzony sukces w oknie zachować mimo późniejszej utraty logu, jeśli zapis wiarygodny. Brak sukcesu przy niepełnej obserwacji to brak Y, nie zero. Wznowienie w R włącznie jest zdarzeniem; kompletna obserwacja bez wznowienia daje cenzorowanie administracyjne w R; przedwczesna utrata obserwacji ma odrębny kod i czas ostatniej wiarygodnej obserwacji. Oba wyniki klasyfikować niezależnie. Walidować typy, granice i porządek zdarzeń; jednoznacznie ustalić kolejność przy równych znacznikach czasu. Testy syntetyczne, bez interpretacji skuteczności.
+
+### Kryteria odbioru technicznego
+
+UT01 pierwszy kwalifikujący kontekst C; UT02 niezmienny czas T mimo zmiany kontekstu; UT03 najwyżej jeden komunikat, identyczna długość i treść; UT04 brak kontekstu bez zastępstwa; UT05 granice okna intencji i wznowienia; UT06 pominięcie odróżnione od awarii pomiaru, scenariusza i prezentacji; UT07 potwierdzony sukces mimo późniejszej utraty logu; UT08 administracyjne i przedwczesne zakończenie obserwacji; UT09 pełny blok i brak powtórzenia scenariusza; UT10 identyczny multizbiór opóźnień referencyjnych; UT11 reprodukowalność z ustalonym ziarnem; UT12 niezależność klasyfikacji obu wyników, również sukces przed przypomnieniem. Dodatkowo odrzucanie niepoprawnych logów i parametrów. Testy unittest; uruchomienie lokalne przed E5 oraz CI według AGENTS.md. T04 pozostaje zablokowane do wymaganych zgód.
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
