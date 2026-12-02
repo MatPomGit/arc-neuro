@@ -1,5 +1,9 @@
 # Historia zmian MSC-ADHD-P01
 
+## 0.1.1 (2026-12-03)
+
+T02: doprecyzowano ograniczony operacyjny czas recovery, ważenie uczestników, granicę potwierdzenia i rozdzielenie braków od administracyjnego niepotwierdzenia. Synchronizacja planu analizy i manuskryptu; bez danych, kalibracji lub zamrożenia protokołu.
+
 ## 0.1.0 (2026-11-30)
 
 Wprowadzono jawne oznaczenie wersji roboczej i daty w main.tex zgodnie ze standardem ARC. Nie zmieniono treści naukowej, hipotez, planu analizy ani statusu publikacji. Jest to pierwsza jawna wersja w tym pliku; wcześniejszą historię zachowuje Git.
