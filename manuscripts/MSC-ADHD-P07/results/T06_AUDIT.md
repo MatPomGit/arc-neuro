@@ -1,0 +1,36 @@
+# T06: audyt redakcyjny, wersja 0.5.0 (2026-12-02)
+
+Zakres: MSC-ADHD-P07, redakcja szkicu i kontrola zgodności z dowodami, nie zatwierdzenie publikacji. Źródło lokalnie kompilowane: Git blob 5e26b02b5d987aa2d3b1343bf61220e66ff8cd1c, SHA256 b91fb465ef52872ca17befbf88c922391e24bac839c6d38e11463b9fe41e8643. Właściciel naukowy i autor: Mateusz Pomianek. Decyzja właściciela: NOT_VERIFIED.
+
+## Macierz twierdzeń
+
+| Twierdzenie | Dowód i granice |
+| --- | --- |
+| ADHD i dysregulacja emocji | Beheshti i in. (2020), metaanaliza; nie waliduje proponowanego wyniku ani podpowiedzi |
+| H1, MRT, różnica ryzyka, bootstrap, brak wyniku | study.md, study.yaml, T02 i T04; projekt prospektywny, nie weryfikacja H1 |
+| Testy estymacji T03 | results/REVIEW_SMOKE.md, 80 replikacji; referencja theta 0,11961, bias 0,00327, RMSE 0,03237, H1 6/10; MNAR 0,11923, 0,03961, 0,05547, 8/10. Nie są szacunkami mocy |
+| T05: wartość aktualizacji | results/t05_review_e4.csv, rzędy 7/7/15/15, 100 replikacji w każdym z czterech scenariuszy; 700 podstawowych + 280 dodatkowych dopasowań, nie 980 niezależnych replikacji |
+| T05: EB i stabilność | ten sam CSV, 64,85/65,28/77,15/88,70% pokrycia, przedziały warunkowe; brak pełnej kalibracji, brak wniosków klinicznych |
+| Wrażliwość kwadratury | results/t05_quadrature_summary.csv; maksymalnie 8,88 p.p. różnicy predykcji, 9,84% niezgodności decyzji dla 7 vs 15 w dużej heterogeniczności |
+| Wykonalność badania | study.md, G1–G7, #45; formalne zgody niepotwierdzone, pełna moc NOT_RUN, populacja i N niezatwierdzone |
+
+## Bibliografia
+
+Zweryfikowano identyfikatory DOI i zgodność zakresu cytowań w rekordach wydawców oraz PubMed. Zachowano tytuł Qian w wersji wydawcy (liczba mnoga effects; PubMed/PMC stosuje effect). Dodano dwa źródła, bez deklaracji przeglądu systematycznego lub pierwszeństwa. Ręczna bibliografia APA 7, osiem pozycji; references.bib utrzymany w zgodności z treścią.
+
+| Źródło | Rekord |
+| --- | --- |
+| Beheshti 2020 | https://doi.org/10.1186/s12888-020-2442-7 |
+| Bonanno i Burton 2013 | https://doi.org/10.1177/1745691613504116 |
+| Boruvka 2018 | https://doi.org/10.1080/01621459.2017.1305274 |
+| Cohn 2023 | https://doi.org/10.1002/sim.9748 |
+| Klasnja 2015 | https://doi.org/10.1037/hea0000305 |
+| Morris 2019 | https://doi.org/10.1002/sim.8086 |
+| Qian 2021 | https://doi.org/10.1093/biomet/asaa070 |
+| Zhang 2025 | https://doi.org/10.3758/s13428-025-02885-y |
+
+## Kompilacja i kontrola
+
+Lokalne wykonanie w izolowanym katalogu, dwukrotne `pdflatex -no-shell-escape -halt-on-error -file-line-error -interaction=nonstopmode main.tex`: PASS, 8 stron A4. Ostateczny PDF SHA256 cfd3076e2c2d2d645971bbd6627490aa087745cb67451d6121d730b39d1b601f. Brak overfull/underfull i nierozwiązanych odwołań w końcowym logu; jedynie ostrzeżenie epstopdf o wyłączonym shell escape (celowe). Wizualnie sprawdzono render wszystkich ośmiu stron oraz szczegółowo stronę wyników i bibliografii; poprawiono przekroczenia marginesu i samotny wyraz na początku strony. Dwie tabele i wektorowy wykres TikZ z oznaczeniem jednostek i źródłem. PDF pozostaje lokalnym artefaktem kontroli, nie publikacją Pages ani zatwierdzoną wersją.
+
+Kryterium T06 jeszcze nieodebrane: kompilacja lokalna PASS dla identycznego źródła, recenzja E3 oczekiwana, CI dokładnego HEAD i merge osobno, decyzja właściciela NOT_VERIFIED. Nie zmieniono H1, danych ani kodu analiz, nie zatwierdzono publikacji, nie rozpoczęto badania.

@@ -1,117 +1,162 @@
 \documentclass[11pt,a4paper]{article}
-
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
-
 \usepackage[polish]{babel}
-
 \usepackage{lmodern}
-
-\usepackage{amsmath}
-
+\usepackage{amsmath,amssymb,booktabs,tabularx,tikz}
 \usepackage{geometry}
-
 \geometry{margin=27mm}
-
 \usepackage[hidelinks]{hyperref}
-
 \title{Indywidualny dobór strategii regulacji i skuteczność w kontekście}
-
 \author{Mateusz Pomianek}
-
-\date{Szkic naukowy, wersja 0.4.1 | 2 grudnia 2026}
-
+\date{Szkic naukowy, wersja 0.5.0 | 2 grudnia 2026}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-
-Proponowana miara główna to różnica efektów przydziału strategii między kontekstami na skali prawdopodobieństwa poprawnego powrotu.
-
+Elastyczność regulacyjna wymaga uwzględnienia możliwości działania w danym kontekście. Zaproponowano projekt mikrorandomizowany porównujący podpowiedź zmiany działania z krótką pauzą po błędzie zadaniowym. Główny estymand określa różnicę efektów przydziału na prawdopodobieństwo poprawnego powrotu w ciągu 30 s między kontekstem naprawialnym i nienaprawialnym. Odrębnie przeprowadzono eksploracyjną analizę syntetyczną wartości indywidualnej aktualizacji polityki z wykorzystaniem logistycznego modelu efektów losowych. W 19 scenariuszach wykonano 700 replikacji oraz 280 dodatkowych dopasowań kontrolnych. Przy odchyleniu standardowym losowego nachylenia 0,5 i 1,0 średni przyrost referencyjnej wartości chwilowej względem tego samego modelu bez aktualizacji wynosił odpowiednio 0,253 i 3,467 punktu procentowego. Nominalne 95\% warunkowe przedziały efektów indywidualnych obejmowały prawdę syntetyczną odpowiednio w 77,15\% i 88,70\% przypadków w tych scenariuszach. Wyniki wskazują na zależność potencjalnej korzyści od heterogeniczności, lecz nie uzasadniają stosowania modelu w indywidualnych decyzjach klinicznych. Nie zebrano danych od uczestników, nie zwalidowano pomiaru ani nie ustalono liczebności badania.
 \end{abstract}
+\noindent\textit{Słowa kluczowe:} ADHD, elastyczność regulacyjna, mikrorandomizacja, heterogeniczność efektów, personalizacja, symulacja Monte Carlo.
 
 \section{Wprowadzenie}
+Trudności regulacji emocji współwystępują z ADHD również w dorosłości (Beheshti i in., 2020). Elastyczność regulacyjna akcentuje dopasowanie strategii do wymagań sytuacji oraz możliwość zmiany strategii w odpowiedzi na informację zwrotną (Bonanno i Burton, 2013). Wyniki badań nad regulacją emocji nie rozstrzygają jednak, która z dwóch krótkich podpowiedzi będzie korzystniejsza po konkretnym błędzie zadaniowym. W szczególności naprawialność skutku błędu może moderować efekt przydziału, a cechy osoby mogą dodatkowo zmieniać ten efekt.
 
-Elastyczność regulacyjna zakłada dopasowanie strategii do dostępnych możliwości działania (Bonanno \& Burton, 2013). Mikrorandomizacja pozwala szacować efekt bliski momentowi przydziału strategii (Klasnja et al., 2015).
+Mikrorandomizowane badania (ang. \textit{micro-randomized trials}, MRT) pozwalają oceniać bliskie w czasie efekty przydziału interwencji i ich moderację (Boruvka i in., 2018; Klasnja i in., 2015; Qian i in., 2021). Sama predykcja wyniku nie dowodzi jednak przewagi decyzji podejmowanej na jej podstawie. Rozpatrywany tu wkład polega na prospektywnej operacjonalizacji naprawialności błędu, porównaniu strategii przy równym czasie oceny oraz oddzieleniu kontrastu przyczynowego od wartości polityki doboru podpowiedzi. Jest to hipoteza dotycząca określonego zadania, nie deklaracja pierwszeństwa w badaniach personalizacji. Wskaźnik powrotu odzwierciedla zachowanie zadaniowe, a nie bezpośrednio zmianę emocji; krótka pauza i zmiana działania nie są pełnymi interwencjami psychoterapeutycznymi.
 
 \section{Cel i pytania badawcze}
-
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+Pytanie główne dotyczy tego, czy naprawialność błędu moderuje efekt losowego przydziału podpowiedzi na poprawny powrót do wspólnego celu. Pytanie eksploracyjne dotyczy dodatkowej wartości aktualizacji indywidualnej względem tej samej polityki populacyjnej bez aktualizacji, przy identycznym rozkładzie historii oceny. Ocena syntetyczna drugiego pytania nie stanowi testu pierwszego.
 
 \paragraph{H1.} Podpowiedź ukierunkowana na zmianę działania zwiększy prawdopodobieństwo poprawnego powrotu w ciągu 30 s względem krótkiej pauzy, gdy zadanie oferuje dostępny sposób naprawienia błędu. Przewaga będzie mniejsza w sytuacji, w której naprawienie skutku błędu jest niedostępne.
 
-\section{Materiał i metody}
+\section{Projekt prospektywnego badania}
+\subsection{Randomizacja i operacjonalizacja}
+Dostępność $I_{it}=1$ oznacza kwalifikowany błąd uczestnika $i$ w okazji $t$, wykonalność obu podpowiedzi, brak aktywnego okna poprzedniej randomizacji i brak przesłanki zatrzymania. Kontekst $C_{it}=1$ oznacza możliwość naprawienia skutku błędu, a $C_{it}=0$ jej brak. W obu przypadkach powrót do wspólnego celu pozostaje możliwy. Kontekst i dostępność ustala się przed przydziałem. Przy $I_{it}=1$ proponuje się losowanie Bernoulliego z prawdopodobieństwem $p_{it}=0{,}5$: $A_{it}=1$ oznacza podpowiedź zmiany działania, $A_{it}=0$ krótką pauzę. Przydział i faktyczne prawdopodobieństwo zapisuje się przed prezentacją; nie wyklucza się epizodów ze względu na niedostarczenie lub niewykonanie podpowiedzi. Wspólny czas $t_0$ to chwila alokacji, po której następuje 5 s jednakowej prezentacji i blokady odpowiedzi, a potem 25 s oceny. Nie dopuszcza się nakładania okien. Podpowiedzi wymagają wyrównania czasu, obciążenia i informacji o regule.
 
-Projekt zakłada mikrorandomizację przy każdym dostępnym epizodzie błędu. Dostępność $I_{it}=1$ oznacza kwalifikowany błąd uczestnika $i$ w momencie $t$, wykonalność obu podpowiedzi, brak aktywnego okna poprzedniej randomizacji i brak przesłanki przerwania ze względów bezpieczeństwa. Kontekst $C_{it}=1$ oznacza możliwość naprawienia skutku błędu, a $C_{it}=0$ brak takiej możliwości. W obu kontekstach dalszy powrót do tego samego celu musi być możliwy. Kontekst i dostępność ustala się przed przydziałem, niezależnie od późniejszej odpowiedzi.
-
-Przydział $A_{it}=1$ oznacza podpowiedź zmiany następnego działania, $A_{it}=0$ podpowiedź krótkiej pauzy. Obie są wykonalne w obu kontekstach. Proponuje się losowanie Bernoulliego z prawdopodobieństwem $p_{it}=0{,}5$ w każdym dostępnym epizodzie, z rejestracją faktycznej wartości $p_{it}$. Wspólny początek $t_0$ to chwila alokacji. Roboczo przyjmuje się jednakowy pięciosekundowy czas prezentacji i blokady odpowiedzi w obu ramionach oraz pozostałe 25 s na ocenę. Kolejny przydział nie może nastąpić przed zakończeniem 30 s i ewentualnej przerwy bezpieczeństwa. Parametry wymagają kalibracji. Podpowiedzi należy wyrównać pod względem czasu, obciążenia i informacji o regule. Kontrast dotyczy przydziału pakietu podpowiedzi, nie wyizolowanego mechanizmu emocjonalnego.
-
-Proponowany wynik $Y_{it}=1$ oznacza pierwszy kwalifikowany powrót w ciągu 30 s od $t_0$, roboczo trzy kolejne poprawne działania zgodne z regułą docelową; $Y_{it}=0$ oznacza pełne, ważne okno bez powrotu. Próby oceny, reguły i okazje odpowiedzi są jednakowe w obu kontekstach i ramionach. Naprawienie skutku wcześniejszego błędu nie jest warunkiem sukcesu. Okazje oceny mają wspólny, ustalany przed badaniem harmonogram po upływie 5 s i do 30 s włącznie. Błąd lub brak odpowiedzi w zaplanowanej okazji resetuje licznik; luka techniczna przerywa sekwencję i bez uprzednio stwierdzonego sukcesu wymaga odrębnej klasyfikacji według protokołu. Nie łączy się poprawnych odpowiedzi przez lukę. Sukces następuje w chwili trzeciej kolejnej poprawnej odpowiedzi. Harmonogram i reguły ważności wymagają kalibracji. Niepełna obserwacja bez rozpoznanego powrotu oznacza MISSING tylko dla dobrze zdefiniowanego wyniku; klasyfikacja zatrzymania jest odrębna. Przerwania bezpieczeństwa i niedostarczenie podpowiedzi rejestruje się osobno; nie wyklucza się obserwacji ze względu na wykonanie strategii. Wynik jest miarą zachowania zadaniowego, nie bezpośrednim pomiarem regulacji emocji.
-
-Rejestr epizodów obejmuje pseudonim uczestnika, sesję, czas, kolejność, historię przed przydziałem, dostępność i przyczyny niedostępności, kontekst, przydział, prawdopodobieństwo, dostarczenie podpowiedzi, wykonanie, wynik i status pomiaru. Populacja, liczebność, kwalifikacja aparatury i ostateczne kryterium powrotu pozostają nieustalone. Przed kontaktem z uczestnikami wymagane są odrębne zgody i kwalifikacja bezpieczeństwa.
+Wynik $Y_{it}=1$ oznacza pierwszy kwalifikowany powrót w ciągu 30 s, operacyjnie trzy kolejne poprawne odpowiedzi na wspólną regułę. $Y_{it}=0$ oznacza ważne kompletne okno bez sukcesu. Naprawienie wcześniejszego błędu nie stanowi kryterium sukcesu. W każdym ramieniu przewiduje się pięć identycznych okazji odpowiedzi po 5 s od zakończenia prezentacji. Błąd lub brak odpowiedzi przy działającym pomiarze resetuje licznik. Luka techniczna przerywa sekwencję; nie łączy się odpowiedzi przez lukę. Sukces następuje w chwili trzeciej kolejnej poprawnej odpowiedzi. Niedostępne i niewykonane okazje oznacza się oddzielnie. Rejestr obejmuje pseudonim, sesję, okazję, historię przed przydziałem, kontekst, dostępność, przydział, prawdopodobieństwo, dostarczenie, wykonanie, wynik i status jakości oraz bezpieczeństwa.
 
 \subsection{Warunkowy protokół i bezpieczeństwo}
+Kandydacka populacja obejmuje pełnoletnie osoby z potwierdzonym ADHD, zdolne do świadomej zgody i wykonania zadania po odpowiednim dostosowaniu. Grupa porównawcza bez ADHD nie jest konieczna do H1. Proponuje się dwie sesje po 20 planowanych okazji, pięć bloków po cztery okazje (po dwa konteksty w losowej kolejności) w każdej sesji. Konteksty są równoważone w harmonogramie, niekoniecznie wśród dostępnych epizodów. W proponowanym zadaniu klasyfikacji symboli błąd to zarejestrowany wybór niezgodny z regułą. W jednym kontekście skutki błędu można cofnąć podczas przejścia po wspólnym oknie oceny, w drugim są nieodwracalne. Reguła, bodźce i możliwości powrotu podczas okna oceny muszą być jednakowe. Instruktaż, ćwiczenia i przerwy nie wchodzą do wyniku. Nie wymusza się błędów ani kontynuacji. Populacja, liczebność, tolerancja, trafność pomiaru i kwalifikacja stanowiska pozostają niezatwierdzone.
 
-Kandydacka populacja obejmuje pełnoletnie osoby z potwierdzonym ADHD, zdolne do świadomej zgody i wykonania zadania po odpowiednim dostosowaniu. Grupa bez ADHD nie jest konieczna do H1. Proponuje się dwie sesje po 20 planowanych okazji, z kontekstami zrównoważonymi w harmonogramie; nie gwarantuje to równej liczby zrandomizowanych epizodów. Kandydat zadania to klasyfikacja symboli według wspólnej reguły, z kwalifikowanym błędem wyboru i możliwością korekty żetonu po oknie w jednym kontekście. Pięć bloków po cztery okazje (2+2 konteksty w losowej kolejności) na sesję. Po 5 s wspólnej prezentacji przewiduje się pięć pięciosekundowych okazji odpowiedzi. Szczegóły czasu, reguł i równoważności w protokole. Instruktaż, ćwiczenia i przerwy nie wchodzą do wyniku. Parametry i populacja wymagają zatwierdzenia, liczebność pełnej symulacji mocy. Prowadzący rejestruje również niewykonane okazje i przyczyny niedostępności.
+Zatrzymanie na życzenie uczestnika, w razie dyskomfortu lub awarii ma pierwszeństwo przed kompletnością pomiaru. Udokumentowany sukces przed zatrzymaniem zachowuje wartość $Y=1$; zdarzenie bezpieczeństwa rejestruje się odrębnie. Dalsza klasyfikacja jest następująca: MISSING dotyczy nieznanego, ale dobrze zdefiniowanego wyniku; TRUNCATED oznacza zatrzymanie uniemożliwiające wykonanie przed sukcesem; TRUNCATED\_AMBIGUOUS oznacza wcześniejszą lukę i zatrzymanie uniemożliwiające rozstrzygnięcie sukcesu. Pomocniczy kompozyt sukcesu bez przerwania bezpieczeństwa do 30 s wynosi 0 przy udokumentowanym STOP lub znanym $Y=0$, 1 przy $Y=1$ i potwierdzonym braku STOP, w pozostałych przypadkach pozostaje nieznany. Kompozyt stanowi odrębny estymand. Nie stosuje się MAR ani skrajnych uzupełnień do wyników niezdefiniowanych; bez zatwierdzonego rozwiązania nie rozstrzyga się H1.
 
-Zatrzymanie na życzenie uczestnika, w razie dyskomfortu lub awarii ma pierwszeństwo przed badaniem. Nie wznawia się procedury bez dobrowolnej zgody i potwierdzenia bezpieczeństwa. Udokumentowany sukces przed zatrzymaniem zachowuje wartość $Y=1$, a przerwanie bezpieczeństwa jest rejestrowane osobno. Jeśli zatrzymanie uniemożliwia wykonanie zadania przed sukcesem, wynik oznacza się jako TRUNCATED, nie jako zwykły brak MAR. Proponowany odrębny kompozyt sukcesu bez przerwania bezpieczeństwa przyjmuje 1 dla sukcesu bez przerwania w całym oknie 30 s, 0 dla udokumentowanego STOP lub znanego $Y=0$, a brak w pozostałych nierozstrzygniętych przypadkach. Wcześniejsza luka i zatrzymanie uniemożliwiające rozstrzygnięcie sukcesu oznaczają TRUNCATED\_AMBIGUOUS. Nie zastępuje H1; zmiana głównego estymandu wymaga odrębnego zatwierdzenia i symulacji. Bez rozwiązania problemu TRUNCATED nie wolno rozpocząć badania.
+Szczegóły protokołu, klasyfikacji zdarzeń i bramek wykonalności znajdują się w \texttt{study.md}. Przed pilotażem wymagane są G1a, G2a i G3 do G6 dla tej fazy oraz odrębna zgoda; po G7 wymagane są G2b, G1b i potwierdzenie pozostałych bramek dla pełnego badania. Pilotaż ocenia wykonalność i jakość, nie H1. Epizody randomizowane wymagają uprzednio zatwierdzonego postępowania przy TRUNCATED. Pseudonimizacja nie oznacza anonimizacji; minimalizacja danych, oddzielenie klucza, role, dostęp, retencja i procedury eskalacji wymagają zatwierdzenia instytucjonalnego. Nie potwierdzono żadnej formalnej zgody. Rekrutacja, pilotaż i akwizycja danych są niedopuszczalne na obecnym etapie.
 
-Szczegółowy protokół warunkowy i rejestr bramek G1--G7 znajdują się w \texttt{study.md}. Przed pilotażem wymagane są G1a, G2a i G3--G6 dla tej fazy oraz odrębna zgoda; po G7 wymagane G2b, G1b i ponowne potwierdzenie G3--G6 dla pełnego badania. Pilotaż służy ocenie wykonalności i jakości, bez rozstrzygania H1; randomizowane epizody wymagają uprzednio zatwierdzonego postępowania przy TRUNCATED. Każda faza wymaga rzeczywistych decyzji; obecnie NO-GO. Dane pseudonimizowane nie są anonimowe; przyjęto zasadę minimalizacji, oddzielenia klucza, ograniczenia dostępu i zatwierdzenia retencji przez administratora. Nie potwierdzono żadnej formalnej zgody. Symulator jest reprodukowalny, ale nie potwierdza tolerancji zadania, trafności pomiaru ani mocy badania.
-
-\section{Plan analizy}
-
-Niech $H_{it}$ oznacza historię przed decyzją, a $Y_{it}(a)$ potencjalny wynik przy chwilowym przydziale $a$, przy wcześniejszej historii generowanej przez referencyjny MRT. Główny cel jest ważony dostępnymi epizodami, nie osobami. Przed badaniem należy ustalić wspólny horyzont i harmonogram potencjalnych okazji $t=1,\ldots,T$; niedostępne okazje nie są randomizowane. Niech $D_{itc}=\mathbf{1}\{I_{it}=1,C_{it}=c\}$. Pod rozkładem referencyjnego MRT definiujemy
+\section{Plan analizy prospektywnej}
+\subsection{Estymand główny}
+Niech $H_{it}$ oznacza historię przed decyzją, a $Y_{it}(a)$ potencjalny wynik przy chwilowym przydziale $a$, przy wcześniejszej historii generowanej przez referencyjny MRT. Dla wspólnego horyzontu $t=1,\ldots,T$ i $D_{itc}=\mathbf{1}\{I_{it}=1,C_{it}=c\}$ definiujemy
 \[
-\Delta_c=\frac{E[\sum_{t=1}^{T}D_{itc}\{Y_{it}(1)-Y_{it}(0)\}]}{E[\sum_{t=1}^{T}D_{itc}]},
-\qquad \theta=\Delta_1-\Delta_0.
+\Delta_c=\frac{E[\sum_{t=1}^{T}D_{itc}\{Y_{it}(1)-Y_{it}(0)\}]}{E[\sum_{t=1}^{T}D_{itc}]},\qquad \theta=\Delta_1-\Delta_0.
 \]
-Oczekiwania dotyczą uczestników i historii generowanych przez referencyjny MRT, przy dodatnim oczekiwanym mianowniku. Definicja uwzględnia losową liczbę dostępnych epizodów. Metodologiczny punkt odniesienia stanowią Boruvka i in. (2018) oraz Qian i in. (2021); niniejsza skala różnicy ryzyka nie jest tożsama ze skalą względną stosowaną w metodach dla wyników binarnych. Randomizacja identyfikuje efekt przydziału w stratach, nie przyczynowy efekt zmiany kontekstu bez jego randomizacji. Wnioskowanie wymaga spójności, dodatniości, sekwencyjnej randomizacji i braku interferencji między uczestnikami. Zależność od wcześniejszych interwencji wewnątrz osoby nie jest wykluczona. H1 przewiduje $\theta>0$ i $\Delta_1>0$. Główny kontrast to $\theta$; $\Delta_1$ jest koniecznym składnikiem H1. Pełne H1 uznaje się za wspierane tylko wtedy, gdy dolne końce obu dwustronnych przedziałów 95\% przekraczają zero. Jest to konserwatywna reguła koniunkcji, nie dwa niezależne twierdzenia o skuteczności. Jeśli spełniony jest tylko jeden warunek, nie stwierdza się potwierdzenia całej H1.
+Oczekiwania dotyczą uczestników i historii w referencyjnym MRT; mianownik musi być dodatni. Cel ważony jest epizodami, nie osobami. Kontrast na skali różnicy ryzyka odróżnia się od efektu względnego dla wyników binarnych (Qian i in., 2021). Randomizacja identyfikuje efekt przydziału w stratach przy spójności, dodatniości, sekwencyjnej randomizacji oraz braku interferencji między osobami; nie identyfikuje automatycznie przyczynowego efektu zmiany kontekstu wśród dostępnych epizodów. H1 wymaga $\theta>0$ i $\Delta_1>0$. Pełne H1 wspierają wyłącznie wyniki, w których oba dolne końce dwustronnych 95\% przedziałów przekraczają zero. Reguła koniunkcji jest konserwatywna.
 
-Dla kompletnych wyników w dostępnym epizodzie proponuje się estymację opartą na znanym prawdopodobieństwie przydziału:
+Dla kompletnych wyników stosuje się ilorazowy estymator wykorzystujący składniki Horvitza i Thompsona:
 \[
-Z_{it}=\frac{A_{it}Y_{it}}{p_{it}}-
-\frac{(1-A_{it})Y_{it}}{1-p_{it}},\qquad
-\widehat{\Delta}_c=\frac{\sum_{it:I=1,C=c}Z_{it}}{n_c},
-\qquad \widehat\theta=\widehat\Delta_1-\widehat\Delta_0.
+Z_{it}=\frac{A_{it}Y_{it}}{p_{it}}-\frac{(1-A_{it})Y_{it}}{1-p_{it}},\quad
+\widehat{\Delta}_c=\frac{\sum_{it:I=1,C=c}Z_{it}}{n_c},\quad
+\widehat\theta=\widehat\Delta_1-\widehat\Delta_0.
 \]
-Tutaj $n_c$ jest liczbą wszystkich dostępnych zrandomizowanych epizodów w stracie, a wzór w tej postaci zakłada kompletne wyniki. Jest to ilorazowy estymator wykorzystujący składniki Horvitza i Thompsona; losowy mianownik nie gwarantuje dokładnej nieobciążoności w skończonej próbie. Raportuje się kontrasty w punktach procentowych, dwustronne przedziały 95\% z bootstrapem klastrów uczestników i liczebności w każdej kombinacji kontekstu i przydziału. Bootstrap zachowuje wszystkie sesje i epizody wylosowanej osoby. Pokrycie i stabilność przy małej liczbie klastrów należy ocenić w T03; gdy stratum jest puste lub nie ma empirycznego wsparcia obu ramion, kontrast oznaczyć jako nieestymowalny. Analogicznie oznaczać nieestymowalne powtórzenia bootstrapu, raportować ich odsetek i nie wydawać rozstrzygnięcia H1 przy niewiarygodnym przedziale; nie zastępować braków zerem ani ukrywać nieudanych replikacji. Analiza pomocnicza z równą wagą osób dotyczy innego celu; określić dostępność obu kontekstów i raportować wyłączenia.
+$n_c$ jest liczbą wszystkich dostępnych zrandomizowanych epizodów w stracie. Losowy mianownik nie gwarantuje dokładnej nieobciążoności w skończonej próbie. Raportuje się punkty procentowe i dwustronne 95\% przedziały z bootstrapem uczestników zachowującym całe sesje i epizody. Puste straty, brak empirycznego wsparcia obu ramion oraz nieestymowalne replikacje raportuje się jawnie; niewiarygodny przedział wyklucza rozstrzygnięcie H1. Analiza z równą wagą osób dotyczy innego celu.
 
-Wyłącznie dla dobrze zdefiniowanego wyniku, w przypadku braków pierwotny cel obejmuje wszystkie zrandomizowane epizody (Zhang i in., 2025). Niech $R_{it}=1$ oznacza znany wynik, a $R_{it}=0$ brak wyniku. Przy MAR względem $H_{it},C_{it},A_{it},I_{it}=1$ proponuje się oszacować $q_{it}=P(R_{it}=1\mid H_{it},C_{it},A_{it},I_{it}=1)$ i zastąpić składnik $Z_{it}$ przez $R_{it}Z_{it}/\widehat q_{it}$ (dla $R=0$ wkład wynosi zero bez imputowania wyniku). Mianownik $n_c$ pozostaje liczbą wszystkich dostępnych zrandomizowanych epizodów. Model obserwacji dopasowuje się ponownie w każdej próbie bootstrapu. Sprawdzić dodatniość, wsparcie i stabilność wag; brak wsparcia oznacza nieestymowalność. Analiza kompletnych obserwacji jest pomocnicza. Dla analizy skrajnych uzupełnień binarnych oszacować dolną $L_c$ i górną $U_c$ granicę kontrastu w każdej stracie, przypisując brakom w ramieniu aktywnym odpowiednio 0 i 1, a w kontrolnym odwrotnie, z wagami randomizacji. Granice dla $\theta$ to $[L_1-U_0,U_1-L_0]$; są to granice wrażliwości estymacji, nie przedział ufności. Dodatkowo ocenić scenariusze MNAR. Ani MAR, ani skrajne uzupełnienia nie dotyczą TRUNCATED lub TRUNCATED\_AMBIGUOUS; bez zatwierdzonego rozwiązania nie rozstrzygać H1. Powody braków i przerwań raportować według ramienia i kontekstu. Rozważyć pomocniczy kompozyt sukcesu bez przerwania bezpieczeństwa, nie zastępując głównego celu.
+\subsection{Braki wyników i dobór liczebności}
+Dla dobrze zdefiniowanego wyniku niech $R_{it}=1$ oznacza obserwację. Przy MAR względem $H,C,A,I=1$ proponuje się oszacować $q_{it}=P(R_{it}=1\mid H_{it},C_{it},A_{it},I_{it}=1)$ i zastąpić składnik $Z_{it}$ przez $R_{it}Z_{it}/\widehat q_{it}$, z zerowym wkładem dla $R=0$ bez imputowania wyniku. Mianownik obejmuje wszystkie zrandomizowane epizody, model obserwacji jest ponownie dopasowywany w bootstrapie. Potrzebne są kontrole dodatniości, wsparcia i wag (Zhang i in., 2025). Analiza kompletnych obserwacji jest pomocnicza. Przy skrajnych uzupełnieniach binarnych dolne i górne granice $L_c,U_c$ powstają przez przypisanie brakującym wynikom w ramieniu aktywnym odpowiednio 0 i 1, a kontrolnym odwrotnie, z wagami randomizacji. Granice dla $\theta$ to $[L_1-U_0,U_1-L_0]$; nie są przedziałem ufności. Rozważa się scenariusze MNAR. Powody braków i przerwań raportuje się według kontekstu i ramienia. Braki wyniku niezdefiniowanego po zatrzymaniu nie podlegają tej procedurze.
 
-Heterogeniczność analizować eksploracyjnie przez hierarchiczny model logistyczny z losowym wyrazem wolnym i skurczem efektu strategii; ewentualne losowe interakcje zależą od informacji w danych. Efekty indywidualne wyrażać jako standaryzowane różnice prawdopodobieństw w określonym rozkładzie historii danej osoby, wraz z niepewnością; pojedynczy wynik nie identyfikuje efektu jednostkowego. Nie porównywać osób wybierających różne strategie jak grup losowanych.
+Dobór liczebności wymaga oceny błędu estymacji, pokrycia, mocy koniunkcji H1, częściowych hipotez zerowych, selekcji i carryover oraz nieestymowalności. Wzór Cohn i in. (2023) dla efektu względnego nie przenosi się wprost na koniunkcję dwóch różnic ryzyka. T03 dostarcza reprodukowalnego symulatora, lecz jego pełny przebieg mocy nie został wykonany. Przed ustaleniem N potrzebna jest symulacja zgodna z ostatecznym harmonogramem i rozwiązaniem problemu zatrzymania. Plan należy zamrozić przed dostępem do danych wynikowych.
 
-Ocena personalizacji jest odrębnym celem. Dla polityki $\pi(a\mid H,C)$ proponuje się wartość chwilową w referencyjnym rozkładzie dostępnych epizodów, estymowaną na niezależnym zbiorze za pomocą wag $\pi(A\mid H,C)/P(A\mid H,C,I=1)$. Porównać polityki stałe, kontekstową i personalizowaną przy tym samym rozkładzie historii; odrębnie ocenić uogólnianie na nowych osobach (rozłączne zbiory uczestników) i personalizację u tych samych osób (chronologicznie wcześniejszy blok uczenia i późniejszy blok oceny, bez informacji z przyszłości). Oba cele mają odrębne wyniki i nie są łączone. Nie wykorzystywać wyników ocenianych epizodów do doboru polityki. Wartość chwilowa nie jest wartością wdrożenia w długim horyzoncie: zmiany dostępności, selekcja i efekty przeniesienia wymagają odrębnej symulacji scenariuszy sekwencyjnych. Raportować niepewność i wsparcie polityki, bez deklaracji jej przewagi klinicznej.
+\section{Metody analizy syntetycznej}
+\subsection{Cel i mechanizm generowania danych}
+Opis symulacji rozdziela cel, mechanizm generowania danych (DGP), estymandy, metody i miary oceny zgodnie z zaleceniami ADEMP (Morris i in., 2019). T03 jest kontrolą metod estymacji i symulatorem polityk przy losowym kontekście zależnym od historii, nie pełnym badaniem mocy. T05 jest odrębnym eksperymentem obliczeniowym z binarnym, dobrze zdefiniowanym wynikiem; nie generuje surowych sekwencji odpowiedzi, przerwań bezpieczeństwa ani danych klinicznych.
 
-T03 oceni na danych syntetycznych błąd estymacji, pokrycie przedziałów, moc reguły H1, scenariusze zerowe (w tym tylko jeden dodatni składnik H1), heterogeniczność, selekcję, MAR i MNAR oraz efekty przeniesienia. Raport obejmie liczbę replikacji, błędy standardowe Monte Carlo (MCSE), odsetek nieestymowalnych replikacji i wyniki warunkowe na estymowalności; bez arbitralnych progów klinicznych. Metody doboru liczebności dla binarnych wyników MRT opisali Cohn i in. (2023); ich wzoru dla efektu względnego nie przenosi się wprost na koniunkcję dwóch różnic ryzyka. Wyniki symulacji posłużą do uzasadnienia liczebności i reguł analizy; nie są dowodem empirycznym. Aktualny DGP T03 ma losowy kontekst i ciągły carryover. Przed ustaleniem liczebności należy odwzorować zrównoważone bloki, odstęp sesji i scenariusze resetu stanu, rezygnacji oraz nieodbytych okazji. Klasyfikacja TRUNCATED i kandydacki kompozyt zostały opisane w protokole T04. Nie stosować MAR do wyniku niezdefiniowanego; ostateczne rozstrzygnięcie głównego estymandu jest warunkiem rozpoczęcia badania. W T03 analizuje się wyłącznie syntetyczne scenariusze z dobrze zdefiniowanym wynikiem. Wszystkie decyzje ostatecznego protokołu muszą być zamrożone przed dostępem do danych wynikowych.
+W T05 dwie sesje zawierają po 20 planowanych okazji, w pięciu blokach 2+2. W podstawowym DGP profil $x_i\in\{-1,1\}$ jest losowany z równymi prawdopodobieństwami, $u_i\sim N(0,0{,}45^2)$ oraz $v_i\sim N(0,\sigma_v^2)$ są niezależne. Dla historii ostatniego przydziału $h_{it}$ logity ryzyka sukcesu wynoszą
+\begin{align*}
+\eta_{it}(0)&=-0{,}2+0{,}3x_i+0{,}2C_{it}+0{,}4h_{it}+u_i,\\
+\eta_{it}(1)&=\eta_{it}(0)-0{,}15+0{,}7C_{it}+0{,}15x_i+v_i.
+\end{align*}
+Prawdopodobieństwo dostępności wynosi $0{,}65+0{,}12C_{it}+s(y_{i,\mathrm{prev}}-0{,}5)$, obcięte do przedziału $[0,1]$; w scenariuszu bazowym $s=0{,}2$. Przydział w dostępnym epizodzie jest losowany z $p=0{,}5$. Stan historii po przerwie między sesjami zachowuje się w części (w scenariuszu bazowym współczynnik 0,5). Rozpatruje się też pełny reset, brak resetu, rezygnację niezależną i zależną od ostatniego wyniku, brak selekcji i silniejszą selekcję, MCAR, MAR zależne od $C,A$ lub dodatkowo $x$, MNAR oraz $N=40,80,120,200,400$. Bazowo $N=80$, połowa osób służy uczeniu, połowa ocenie. Cztery poziomy $\sigma_v$ wynoszą 0, 0,2, 0,5 i 1,0. Są to założenia obliczeniowe, nie oszacowania dla ADHD.
 
-\section{Status dowodów i granice własności}
+\subsection{Model, efekty indywidualne i polityki}
+Dopasowano model logistyczny z predyktorami $1,A,C,AC,x,Ax,h$ i niezależnym normalnym losowym wyrazem wolnym oraz losowym nachyleniem $A$. Marginalną funkcję wiarygodności przybliżano tensorową kwadraturą Gaussa i Hermite'a, początkowo rzędu 7 w każdym wymiarze, z ograniczeniem SD do [0,05; 2,5] i małą karą kwadratową efektów stałych. Wrażliwość oceniano dla rzędów 7, 11, 15 i dolnej granicy 0,005. Model warunkuje na obserwowanych epizodach; selekcja zależna od nieobserwowanego wcześniejszego wyniku może być informatywna.
 
-Koncepcja figuruje w katalogu programu ARC Neuro jako MSC-ADHD-P07 (IDEA/DEFER). Metadane \texttt{paper.json} wskazują lokalne repozytorium kanoniczne programu, przy nieustalonym identyfikatorze projektu. Właścicielem naukowym jest Mateusz Pomianek. Nie oznacza to zatwierdzenia protokołu, praw do danych ani publicznej rejestracji projektu.
+Parametry populacyjne dopasowano na osobach uczących, a dla każdej osoby testowej zaktualizowano rozkład efektów losowych wyłącznie na podstawie jej pierwszej sesji. Standaryzowany efekt indywidualny uśrednia różnice ryzyka na wspólnej siatce $C=0,1$ oraz $h=0,1$ (cztery równe wagi, profil osoby zachowany). Warunkowy przedział empirycznego Bayesa (EB) wyznaczono z kwantyli rozkładu efektu na węzłach kwadratury przy ustalonych oszacowanych parametrach populacyjnych. Przedział pomija ich niepewność. Pokrycie oceniano względem znanych indywidualnych efektów syntetycznych na tej samej siatce, również dla osób bez obserwacji w drugiej sesji. Pojedyncza obserwacja nie identyfikuje efektu jednostkowego.
 
-Zamrożenie estymandu i reguł analizy musi nastąpić przed dostępem do danych.
+Dla polityki $\pi(a\mid H,C)$ wartość chwilowa dotyczy rozkładu dostępnych epizodów referencyjnego MRT. Ocenę poza polityką (OPE) oparto na wagach $\pi(A\mid H,C)/P(A\mid H,C,I=1)$ oraz wagach obserwacji, z kontrolą wsparcia i efektywnej liczebności ważonej (ESS). W MAR zależnym od profilu uwzględniono $x$ w modelu obserwacji; MNAR świadomie narusza założenia. Politykę populacyjną bez aktualizacji oceniano odrębnie na pierwszej sesji osób testowych. Główny kontrast eksploracyjny to różnica wartości indywidualnej aktualizacji i tego samego modelu bez aktualizacji na identycznych późnych historiach. Dodatkowe komparatory to pauza, zmiana działania, polityka losowa, kontekstowa i profilowa. Utajone ryzyka wykorzystano wyłącznie do wyznaczenia syntetycznej wartości referencyjnej, nie uczenia. Stabilność decyzji oceniano retrospektywnie na dwóch sesjach, przy wspólnym profilu, kontekście i historii $h=0$, wśród osób z obserwacjami w obu sesjach. Nie jest to dowód niezależności sesji.
 
-\section{Wyniki}
+\subsection{Wykonanie i niepewność}
+Rozszerzony przebieg T05 obejmował 100 replikacji w każdym z czterech scenariuszy heterogeniczności i 20 w każdym z 15 scenariuszy wrażliwości (700 łącznie). Powtórzono 200 dopasowań z kwadraturą rzędu 15 na tych samych ziarnach oraz 80 dopasowań dla czterech ustawień na 20 sparowanych zbiorach. Wykonano obliczenia w Pythonie 3.13.5, NumPy 2.3.5 i SciPy 1.17.0, z ziarnem 20261203. Średnie i błędy standardowe Monte Carlo (MCSE) obliczano między replikacjami, a przedziały średniej z rozkładu $t$. Nie są to przedziały efektu empirycznego. Kod, konfiguracje, polecenia, manifest i wyciągi wyników znajdują się w materiałach towarzyszących. Pełne wyniki per replikacja można odtworzyć z CLI; nie są przechowywane w zdalnym wyciągu.
 
-Nie zebrano danych empirycznych dla tej koncepcji.
+\section{Wyniki syntetyczne}
+\subsection{Kontrole estymacji T03}
+W 80 replikacjach kontrolnych (osiem scenariuszy po 10, 39 bootstrapów, referencyjna populacja syntetyczna 500 osób) w scenariuszu referencyjnym oszacowanie prawdy $\theta$ wyniosło 0,11961, średni błąd 0,00327, RMSE 0,03237, a reguła H1 była spełniona w 6/10 replikacji. Dla MNAR odpowiednio 0,11923, 0,03961, 0,05547 i 8/10. Są to testy działania kodu, nie wiarygodne szacunki mocy, błędu pierwszego rodzaju ani pokrycia. Pełny przebieg T03 pozostaje niewykonany (\texttt{results/REVIEW\_SMOKE.md}).
 
-W eksploracyjnej analizie syntetycznej T05 zastosowano logistyczny model z niezależnym normalnym losowym wyrazem wolnym i efektem strategii, dopasowany przez kwadraturę Gaussa--Hermite'a. Rozszerzony przebieg obejmował 700 replikacji w 19 scenariuszach, w tym 100 na każdy z czterech kluczowych poziomów heterogeniczności, oraz 280 dodatkowych dopasowań kontrolnych na powtarzanych zbiorach. Wartość chwilową indywidualnej aktualizacji porównano z tym samym modelem populacyjnym bez aktualizacji na wspólnych późnych historiach. Dla SD losowego nachylenia 0,5, przy rzędzie kwadratury 15, średnia różnica referencyjna wyniosła 0,253 punktu procentowego (95\% przedział średniej Monte Carlo [0,149; 0,358]), OPE 0,233 ([-0,156; 0,621]). Dla SD 1,0 odpowiednio 3,467 ([3,133; 3,800]) i 4,033 ([3,291; 4,775]). Wynik zależy od założeń DGP i nie jest efektem sekwencyjnego wdrożenia. Przedziały t dotyczą średniej replikacji, nie efektu empirycznego.
+\subsection{Wartość indywidualnej aktualizacji T05}
+W tabeli~\ref{tab:gain} i na rysunku~\ref{fig:gain} zestawiono dodatkową wartość indywidualnej aktualizacji względem modelu populacyjnego bez aktualizacji. Dla umiarkowanej i dużej heterogeniczności wykorzystano wyniki rzędu 15, dla pozostałych rzędu 7. Wszystkie 980 dopasowań zakończyło się flagą sukcesu optymalizatora; maksymalny projektowany gradient przebiegu podstawowego wyniósł 0,114. Flaga sukcesu nie dowodzi identyfikowalności ani dokładności kwadratury.
+\begin{table}[htbp]
+\centering\small
+\caption{Przyrost chwilowej wartości polityki (punkty procentowe).}
+\label{tab:gain}
+\begin{tabular}{crrrr}
+\toprule
+$\sigma_v$ & Rząd & Referencja & 95\% przedział MC & OPE (95\% MC)\\
+\midrule
+0 & 7 & $-0{,}026$ & $[-0{,}062;0{,}010]$ & $0{,}037\;[-0{,}117;0{,}191]$\\
+0,2 & 7 & 0,015 & $[-0{,}039;0{,}068]$ & $-0{,}059\;[-0{,}300;0{,}182]$\\
+0,5 & 15 & 0,253 & $[0{,}149;0{,}358]$ & $0{,}233\;[-0{,}156;0{,}621]$\\
+1,0 & 15 & 3,467 & $[3{,}133;3{,}800]$ & $4{,}033\;[3{,}291;4{,}775]$\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\raggedright Uwaga. Po 100 replikacji na wiersz; przedziały średniej Monte Carlo. Źródło: \texttt{results/t05\_review\_e4.csv}.
+\end{table}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3cm,y=1cm, every node/.style={font=\small}]
+\draw[->] (-0.12,-0.45) -- (-0.12,4.35) node[above] {p.p.};
+\draw[->] (-0.12,-0.45) -- (3.15,-0.45);
+\foreach \y in {0,1,2,3,4}{\draw[gray!30] (-0.12,\y) -- (3.05,\y);\node[left] at (-0.12,\y) {\y};}
+\draw[gray] (-0.12,0) -- (3.05,0);
+\foreach \x/\m/\l/\h/\lab in {0.25/-0.026/-0.062/0.010/0,1.08/0.015/-0.039/0.068/{0,2},1.91/0.253/0.149/0.358/{0,5},2.74/3.467/3.133/3.800/{1,0}}{
+\draw[thick] (\x,\l) -- (\x,\h);\draw (\x-0.045,\l) -- (\x+0.045,\l);\draw (\x-0.045,\h) -- (\x+0.045,\h);\fill (\x,\m) circle (2pt);\node[below] at (\x,-0.45) {\lab};}
+\node[below] at (1.5,-0.95) {SD losowego nachylenia w DGP (logit)};
+\end{tikzpicture}
+\caption{Referencyjny przyrost wartości chwilowej; punkty i 95\% przedziały średniej Monte Carlo. Źródło: tabela~\ref{tab:gain}.}
+\label{fig:gain}
+\end{figure}
 
-Standaryzowane warunkowe przedziały EB dla indywidualnego efektu nie obejmują niepewności oszacowanych parametrów populacyjnych. Pokrycie syntetycznej prawdy wyniosło 77,15\% i 88,70\% w dwóch powyższych scenariuszach; przy brakach zależnych od profilu 51,63\%. Nie są zatem skalibrowane do decyzji indywidualnych. Analiza rzędu kwadratury ujawniła do 9,84\% niezgodności decyzji między 7 a 15 węzłami przy dużej heterogeniczności, mimo zachowania średniego kontrastu. Raport \texttt{results/T05\_REVIEW.md} zawiera wrażliwość na selekcję, rezygnację, reset, braki i liczebność syntetyczną. Zbieżność optymalizatora nie dowodzi identyfikowalności. Nie określono mocy H1 ani liczebności badania; bez walidacji i zgód empirycznych.
+Dla $\sigma_v=0{,}5$ przyrost względem stałej zmiany działania wyniósł 1,462 p.p., względem polityki kontekstowej 0,320 p.p.; dla $\sigma_v=1$ odpowiednio 4,139 i 3,323 p.p. Te porównania nie są miarą samej aktualizacji indywidualnej. W umiarkowanym scenariuszu przyrost referencyjny był niewielki, a przedział OPE obejmował zero. W scenariuszu dużej heterogeniczności oba kontrasty z modelem bez aktualizacji były dodatnie. Nie oceniano wartości sekwencyjnego wdrożenia modelu T05.
 
-\section{Dyskusja i ograniczenia}
+\subsection{Niepewność i stabilność}
+\begin{table}[htbp]
+\centering\small
+\caption{Kalibracja warunkowych przedziałów EB i retrospektywna zgodność decyzji.}
+\label{tab:eb}
+\begin{tabular}{crrrr}
+\toprule
+$\sigma_v$ & Pokrycie (\%) & Szerokość (p.p.) & Zgodność $C=0$ (\%) & Zgodność $C=1$ (\%)\\
+\midrule
+0 & 64,85 & 11,90 & 94,13 & 99,45\\
+0,2 & 65,28 & 16,01 & 92,70 & 98,83\\
+0,5 & 77,15 & 30,47 & 80,35 & 92,83\\
+1,0 & 88,70 & 48,51 & 75,20 & 79,70\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\raggedright Uwaga. Rzędy kwadratury i liczba replikacji jak w tabeli~\ref{tab:gain}. Pokrycie dotyczy prawdy syntetycznej; nominalnie 95\%. Źródło: \texttt{results/t05\_review\_e4.csv}.
+\end{table}
+Pokrycie warunkowych przedziałów EB było niższe od 95\% we wszystkich czterech scenariuszach (tabela~\ref{tab:eb}); przy brakach zależnych od profilu wyniosło 51,63\%. Przy $\sigma_v=0$ dolna granica SD uniemożliwia oszacowanie dokładnego zera; 58\% oszacowań losowego nachylenia znalazło się na granicy. W dużej heterogeniczności maksymalna różnica predykcji między rzędami 7 i 15 wyniosła 8,88 p.p., a niezgodność decyzji 9,84\%; dla 11 i 15 odpowiednio 1,54 p.p. i 0,89\%. Wyższy rząd nie jest dowodem dokładności absolutnej. Zgodność decyzji zależy również od częstości wyboru strategii; wysoka zgodność może odzwierciedlać stały wybór. Wrażliwość na selekcję, reset, rezygnację, braki i liczebność, mianowniki oraz wsparcie polityk udokumentowano w \texttt{results/T05\_REVIEW.md} i CSV.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+\section{Dyskusja}
+Symulacja wskazuje, że indywidualna aktualizacja nie zapewnia automatycznej przewagi nad polityką populacyjną. Gdy losowe efekty są małe, poprawa predykcji dzięki skurczowi nie musi zmieniać decyzji w stopniu wystarczającym do zwiększenia wartości. Przy dużej heterogeniczności potencjalna korzyść rośnie, lecz wzrasta też rozbieżność decyzji między sesjami. Wartość referencyjna wykorzystuje znane ryzyka DGP; OPE zależy od obserwowalnych wyników, wsparcia i poprawności modelu obserwacji. Rozbieżność tych miar nie jest zaskakująca przy skończonych próbach i brakach. Wyniki nie uzasadniają wniosku, że taki sam rozkład efektów występuje w populacji ADHD. Nie potwierdzają też H1, ponieważ pytanie o różnicę efektów przydziału między kontekstami jest odrębne od pytania o wartość aktualizacji polityki.
+
+Istotny wynik negatywny stanowi niedostateczne pokrycie przedziałów EB. Warunkowanie na oszacowanych parametrach populacyjnych, granice SD, ograniczona informacja wewnątrz osoby i skończona kwadratura ograniczają kalibrację. Zbieżność numeryczna nie wystarcza do uzasadnienia indywidualnego zalecenia. Przed takim zastosowaniem potrzebne byłyby m.in. uwzględnienie niepewności populacyjnej, walidacja kalibracji, weryfikacja jakości i stabilności pomiaru oraz odrębna ocena bezpieczeństwa. Wspólna próba oceny wymaga walidacji; poprawność techniczna symulatora jej nie zastępuje.
+
+Ograniczenia DGP obejmują narzuconą postać modelu, brak surowych sekwencji, warunkowanie na dostępnych i obserwowanych epizodach, potencjalnie informatywną selekcję, uproszczone braki i rezygnację między sesjami. Ocena późnych historii MRT nie określa skutków stosowania innej polityki w całym horyzoncie, ponieważ wybory mogą zmienić przyszłą dostępność i historię. Niezależnie od analizy wrażliwości nie rozwiązano problemu przerwań uniemożliwiających definicję wyniku. Nie wykonano pełnej analizy mocy ani nie ustalono docelowej liczebności. Nie należy przenosić wyniku zadaniowego na skuteczność regulacji emocji, objawy ADHD czy funkcjonowanie kliniczne.
 
 \section{Wnioski}
+Projekt umożliwia rozdzielenie efektu przydziału krótkiej podpowiedzi od dodatkowej wartości jej indywidualnego doboru. W przedstawionych danych syntetycznych największa korzyść aktualizacji wystąpiła przy dużej heterogeniczności; przy umiarkowanej korzyść była niewielka i niejednoznaczna w OPE. Niedostateczna kalibracja przedziałów indywidualnych i wrażliwość numeryczna ograniczają możliwość stosowania modelu do decyzji o konkretnej osobie. Dalsze prace wymagają walidacji pomiaru, rozwiązania problemu zatrzymania, uzasadnienia liczebności i formalnych zgód. To nie jest zatwierdzony protokół ani wynik kliniczny.
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+\section*{Dostępność materiałów i status}
+Kod, raporty i wyciągi wyników syntetycznych są przechowywane przy manuskrypcie. Nie ma danych uczestników ani zatwierdzonej prerejestracji. Właścicielem naukowym i autorem szkicu jest Mateusz Pomianek. Status dokumentu: koncepcja odroczona; brak decyzji o zgłoszeniu do czasopisma i realizacji empirycznej.
 
 \section*{Bibliografia}
-
-{\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+{\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\hangindent=1.27cm
+Beheshti, A., Chavanon, M.-L., \& Christiansen, H. (2020). Emotion dysregulation in adults with attention deficit hyperactivity disorder: A meta-analysis. \textit{BMC Psychiatry, 20}, Article 120. \url{https://doi.org/10.1186/s12888-020-2442-7}\par
 \hangindent=1.27cm
 Bonanno, G. A., \& Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. \textit{Perspectives on Psychological Science, 8}(6), 591--612. \url{https://doi.org/10.1177/1745691613504116}\par
 \hangindent=1.27cm
@@ -121,9 +166,9 @@ Cohn, E. R., Qian, T., \& Murphy, S. A. (2023). Sample size considerations for m
 \hangindent=1.27cm
 Klasnja, P., Hekler, E. B., Shiffman, S., Boruvka, A., Almirall, D., Tewari, A., \& Murphy, S. A. (2015). Microrandomized trials: An experimental design for developing just-in-time adaptive interventions. \textit{Health Psychology, 34}(Suppl.), 1220--1228. \url{https://doi.org/10.1037/hea0000305}\par
 \hangindent=1.27cm
+Morris, T. P., White, I. R., \& Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. \textit{Statistics in Medicine, 38}(11), 2074--2102. \url{https://doi.org/10.1002/sim.8086}\par
+\hangindent=1.27cm
 Qian, T., Yoo, H., Klasnja, P., Almirall, D., \& Murphy, S. A. (2021). Estimating time-varying causal excursion effects in mobile health with binary outcomes. \textit{Biometrika, 108}(3), 507--527. \url{https://doi.org/10.1093/biomet/asaa070}\par
 \hangindent=1.27cm
-Zhang, S., Dziak, J. J., Benson, L., Yap, J. R. T., Jones, D. R., Lam, C. Y., Potter, L. N., Wetter, D. W., \& Nahum-Shani, I. (2025). Missing data in microrandomized trials: Challenges and opportunities. \textit{Behavior Research Methods, 57}, Article 344. \url{https://doi.org/10.3758/s13428-025-02885-y}\par
-}
-
+Zhang, S., Dziak, J. J., Benson, L., Yap, J. R. T., Jones, D. R., Lam, C. Y., Potter, L. N., Wetter, D. W., \& Nahum-Shani, I. (2025). Missing data in microrandomized trials: Challenges and opportunities. \textit{Behavior Research Methods, 57}(12), Article 344. \url{https://doi.org/10.3758/s13428-025-02885-y}\par}
 \end{document}

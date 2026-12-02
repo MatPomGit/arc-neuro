@@ -39,3 +39,7 @@ F01–F06: 700 replikacji, 280 dodatkowych dopasowań, przedziały EB i pokrycie
 ## 2026-12-02: T05, odbiór E5
 
 GO dla analizy syntetycznej F01–F06. Zgodność blobów, manifestu, wyciągu CSV i ponowne 25/25 testów; sześć dopasowań odtworzono, 510 pól identycznych. Niskie pokrycie EB, brak pełnej analizy mocy i zgód. Wersja manuskryptu 0.4.1 bez zmian. T06 READY do redakcji i audytu, bez autoryzacji publikacji.
+
+## 2026-12-02: T06, szkic 0.5.0
+
+Redakcja, rozdzielenie prospektywnego MRT od T03/T05, pełniejszy opis DGP i modelu, wyniki, dwie tabele i wykres TikZ, dyskusja, osiem DOI. Lokalna kompilacja 8 stron i kontrola wizualna; audyt w results/T06_AUDIT.md. H1 zachowana, brak zgód i walidacji; REVIEW_PENDING, decyzja właściciela wymagana.
