@@ -201,7 +201,7 @@ def summarize(pairs, cfg):
             counter["observed_pair"] += 1
             groups[c][pair.participant].append(b.time - a.time)
             ba[c].append({"participant": pair.participant, "mean_ms": (a.time+b.time)/2,
-                          "difference_ms": b.time-a.time})
+                          "difference_ms": b.time-a.time, "confirmation_difference_ms": b.confirmation-a.confirmation})
     common = sorted(groups[0].keys() & groups[1].keys())
     blocks = {c: [groups[c][i] for i in common] for c in (0, 1)}
     e, m = cfg["e_ms"], cfg["m_ms"]
@@ -212,7 +212,9 @@ def summarize(pairs, cfg):
         availability = valid/eligible if eligible else None
         discordance = k["status_disagreement"]/valid if valid else None
         report["contexts"][str(c)] = {
-            "counts": dict(sorted(k.items())), "persons": len(persons[c]),
+            "counts": {**{key: k[key] for key in ("scheduled", "eligible", "not_done", "ineligible",
+                        "valid_status_pair", "observed_pair", "status_disagreement", "stop_flag",
+                        "one_missing", "both_missing")}, **dict(sorted(k.items()))}, "persons": len(persons[c]),
             "excluded_from_common": len(persons[c]-set(common)),
             "availability": availability, "status_disagreement": discordance,
             "one_missing_fraction": k["one_missing"]/eligible if eligible else None,
@@ -224,6 +226,9 @@ def summarize(pairs, cfg):
             "common": describe(blocks[c], e),
             "all_available": describe(list(groups[c].values()), e),
             "bland_altman": ba[c]}
+    report["sensitivity_e"] = {str(e0): {str(c): describe(blocks[c], e0) for c in (0,1)}
+                               for e0 in cfg["e_sensitivity_ms"]}
+    report["sensitivity_m"] = {str(m0): None for m0 in cfg["m_sensitivity_ms"]}
     report.update(D_ms=None, ci95=None, ci90=None, h1_supported=None, stable=None,
                   bootstrap_degenerate=None, bootstrap_replicates=0)
     if not common:
@@ -243,6 +248,8 @@ def summarize(pairs, cfg):
     report["ci90"] = [percentile(samples, .05), percentile(samples, .95)]
     if not report["bootstrap_degenerate"]:
         report["h1_supported"] = report["ci95"][0] > 0
+        report["sensitivity_m"] = {str(m0): report["ci90"][0] > -m0 and report["ci90"][1] < m0
+                                   for m0 in cfg["m_sensitivity_ms"]}
         report["stable"] = (report["ci90"][0] > -m and report["ci90"][1] < m
                             and all(x["quality_gate"] and
                                     x["common"]["hoeffding_95"][0] >= cfg["agreement_min"]
@@ -254,6 +261,7 @@ def scenarios(cfg):
     """Same synthetic latent episode in A and B; perturb B's measured stream."""
     scenarios = {
         "identity": {}, "context_delay": {"delay": 1000},
+        "heterogeneous_delay": {"heterogeneous": True},
         "calibrated_clock": {"offset": 500, "ppm": 300},
         "residual_clock": {"anchor_error": 150},
         "jitter": {"jitter": 80}, "low_frequency": {"period": 1500},
@@ -271,6 +279,8 @@ def scenarios(cfg):
                     a = track(cfg, onset)
                     kw = dict(options) if c else {}
                     delay = kw.pop("delay", 0)
+                    if kw.pop("heterogeneous", False):
+                        delay = 1000*(i % 3)
                     missing = kw.pop("missing", False)
                     censor = kw.pop("censor", False)
                     selective = kw.pop("selective", False)
