@@ -27,3 +27,7 @@ F01–F06: rozdzielenie bramek przed i po pilotażu, konkret zadania i harmonogr
 ## 2026-12-02: T04, szkic 0.3.2
 
 Odbiór dokumentacyjny F01–F06; usunięto identyfikator repozytorium z LaTeX (regresja test_manuscript_tex), zachowano własność w paper.json. Uściślono pilotaż i klasyfikację luk. GO dokumentacyjne T04, T05 tylko syntetycznie, zgody NOT_VERIFIED; CI odrębnie.
+
+## 2026-12-02: T05, szkic 0.4.0
+
+Model logistyczny z losowym interceptem i nachyleniem, zrównoważone sesje, rezygnacja, reset, wstępna analiza 15×10 replikacji, 21 testów lokalnych. Wyniki syntetyczne, bez ustalenia N i walidacji klinicznej; REVIEW_PENDING.

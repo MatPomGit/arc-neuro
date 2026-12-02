@@ -20,7 +20,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.3.2 | 2 grudnia 2026}
+\date{Szkic naukowy, wersja 0.4.0 | 2 grudnia 2026}
 
 \begin{document}
 
@@ -95,6 +95,10 @@ Zamrożenie estymandu i reguł analizy musi nastąpić przed dostępem do danych
 \section{Wyniki}
 
 Nie zebrano danych empirycznych dla tej koncepcji.
+
+W eksploracyjnej analizie syntetycznej T05 zastosowano logistyczny model z niezależnym normalnym losowym wyrazem wolnym i efektem strategii, dopasowany przez kwadraturę Gaussa--Hermite'a (7 na 7 węzłów), z rozdzieleniem osób uczących i ocenianych oraz pierwszej i drugiej sesji. Wygenerowano po 10 replikacji 15 scenariuszy (150 dopasowań, wszystkie zbieżne). Dla syntetycznego odchylenia standardowego losowego nachylenia 0,5 średnia przewaga indywidualnej aktualizacji nad stałą zmianą działania wyniosła 1,45 punktu procentowego (MCSE 0,36), a nad polityką kontekstową 0,04 (MCSE 0,16). Dla odchylenia 1,0 przewaga wyniosła odpowiednio 4,41 (MCSE 0,54) i 3,72 (MCSE 0,52). Retrospektywna zgodność decyzji w dwóch sesjach spadła z 88,4\% do 77,8\% między tymi scenariuszami. Są to wartości chwilowe obliczone z syntetycznych potencjalnych ryzyk, nie efekty empiryczne ani sekwencyjnego wdrożenia. Raport i odtwarzalne parametry w \texttt{results/T05.md}.
+
+Mała liczba replikacji, graniczne oszacowania wariancji, brak oceny wrażliwości kwadratury i potencjalna informatywność braków ograniczają interpretację. Nie określono mocy H1 ani liczebności badania; pełna analiza pozostaje niewykonana.
 
 \section{Dyskusja i ograniczenia}
 
