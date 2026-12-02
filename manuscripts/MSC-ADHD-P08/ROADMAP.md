@@ -7,13 +7,13 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P08 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Zdefiniować transfer poza grę, niezależne zadania i odroczone punkty pomiarowe. | Zapisane definicje, estymand i plan analizy | T01 GO | NOT_VERIFIED |
+| T02 | Zdefiniować transfer poza grę, niezależne zadania i odroczone punkty pomiarowe. | Zapisane definicje, estymand i plan analizy | T01 GO | REVIEW_PENDING |
 | T03 | Przygotować równoważne zadania i symulację retencji, utraty obserwacji oraz efektów praktyki. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
 | T04 | Po wykonalności i zgodach zaplanować podłużne porównanie z kontrolą ekspozycji. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Oszacować transfer i trwałość z uwzględnieniem braków i powtarzanych pomiarów. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, projekt koncepcyjny. Brak potwierdzenia nie cofa prac. Badania i publikacja wymagają zgód.
+Następne zadanie: odbiór T02. Brak potwierdzenia nie cofa prac. Badania i publikacja wymagają zgód.
 
 ## Ustalenia wstępne T01 (30.11–1.12.2026)
 
@@ -50,6 +50,8 @@ E3: `f3a396c1154ec2c7366be820abf2aab4b1eef1b4`, [recenzja](https://github.com/Ma
 
 ### Decyzja T01
 
-GO dla koncepcyjnego T02 po odbiorze T01, NO-GO dla badań i twierdzeń o pierwszeństwie lub skuteczności klinicznej. W T02 ustalić granicę P01/P08, populację, główny kontrast ITT na poziomie osoby (marginalna różnica prawdopodobieństw poprawnego wznowienia), nowa treść i kontekst, brak podpowiedzi, wspólne reguły oceny, równoważne formy z losową kolejnością; uzasadnić 14 dni i próg 30 s. Oddzielić natychmiastowy transfer poza grę, odroczony kontrast i zmianę kontrastu jako estymand trwałości, nie różnicę istotności; kontrolować ekspozycję, trudność, oczekiwania, leki, praktykę i braki obserwacji. Nie interpretować wyniku jako swoistej poprawy regulacji emocji bez dodatkowej walidacji. Brak pomiaru nie jest niepowodzeniem wznowienia. T02 niezamrożone.
+GO dla koncepcyjnego T02 po odbiorze T01, NO-GO dla badań i twierdzeń o pierwszeństwie lub skuteczności klinicznej. Zakres T02: odrębność P01/P08, transfer poza grę, estymandy i plan analizy. Próg 30 s i termin 14 dni kandydackie; brak wyniku nie jest niepowodzeniem. Bez zamrożenia protokołu.
 
 E5 (2.12.2026): F01–F04 odebrane, GO tylko dla T02; odrębność P01/P08 warunkowa. [CI 46803700539](https://github.com/MatPomGit/arc-neuro/actions/runs/46803700539): HEAD `83ce2ac4df28fc9d0f0eb2b1d0b083a7e94cf586`, merge `cff64c7f730624b327dcbfcb396901a636dcd3c3`, oba PASS, SHA potwierdzone w logach. Nowy HEAD wymaga CI. Audit-live UNAVAILABLE (ponowny DNS, 128); lokalne walidatory NOT_RUN. R1, revert. IDEA/DEFER bez zmian; brak zgody na badania.
+
+T02 E2 (2.12.2026): [projekt](study.md), [plan formalny](study.yaml), [manuskrypt](main.tex). Definicje Y, trzy formy, ITT Delta14, Deltapost i Deltaret, MAR/MNAR. T02 REVIEW_PENDING; T03 BLOCKED do odbioru. Brak danych, N i zgód. CI nowej rewizji wymagane.

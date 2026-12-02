@@ -1,35 +1,49 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Projekt prospektywny T02, wersja 0.2.0 (2026-12-02). Definicje i ograniczenia: study.md. Nie zamrożono protokołu.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P08",
   "study_type": "empirical",
-  "research_question": null,
+  "research_question": "Czy przydział treningu doboru strategii zwiększa prawdopodobieństwo samodzielnego poprawnego wznowienia nowej czynności 14 dni po planowym zakończeniu treningu względem aktywnej gry kontrolnej?",
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Dwa tygodnie po treningu udział poprawnie wznowionych prób w nowym zadaniu bez gry będzie większy po treningu doboru strategii niż po grze kontrolnej o tej samej długości i trudności.",
+      "statement": "Dwa tygodnie po planowym zakończeniu treningu marginalne prawdopodobieństwo poprawnego wznowienia nowej czynności bez gry i podpowiedzi będzie większe po przydziale treningu doboru strategii niż po przydziale aktywnej gry kontrolnej.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "Poprawne wznowienie oznacza wykonanie właściwej następnej czynności w 30 s po standaryzowanym zakłóceniu, bez podpowiedzi. Główny kontrast to różnica prawdopodobieństw z uwzględnieniem pomiaru wyjściowego. Wynik podczas gry i wynik bezpośrednio po treningu będą raportowane osobno.",
-    "unit_of_analysis": null,
-    "population": null,
+    "type": "Proponowane dwuramienne równoległe badanie randomizowane 1:1, T0 przed randomizacją, Tpost 0–2 dni i T14 12–16 dni po planowym końcu treningu.",
+    "unit_of_analysis": "uczestnik; zaplanowane próby zagnieżdżone w osobie",
+    "population": "proponowane dzieci z ADHD w wieku 8–12 lat",
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "prawdopodobieństwo poprawnego wznowienia czynności w nowym zadaniu dwa tygodnie po treningu",
-      "unit": null,
-      "definition": "prawdopodobieństwo poprawnego wznowienia czynności w nowym zadaniu dwa tygodnie po treningu; operacjonalizacja według manuskryptu."
+      "name": "Delta14: marginalna różnica prawdopodobieństw poprawnego wznowienia po 14 dniach",
+      "unit": "różnica prawdopodobieństw (raportowana w punktach procentowych)",
+      "definition": "Y=1 dla poprawnej pierwszej celowej czynności zakończonej do 30 s włącznie od odblokowania po przerwaniu, bez podpowiedzi; Y=0 dla rozstrzygniętego niepowodzenia; brak dla nierozstrzygniętego lub nieważnego pomiaru. Delta14=p(1,14)-p(0,14), ITT, równa waga osób i zaplanowanych slotów, wspólna standaryzacja."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Deltapost",
+        "unit": "różnica prawdopodobieństw",
+        "definition": "p(1,post)-p(0,post); transfer bezpośredni, eksploracyjny"
+      },
+      {
+        "name": "Deltaret",
+        "unit": "różnica różnic prawdopodobieństw",
+        "definition": "Delta14-Deltapost; trwałość względnego efektu, eksploracyjna"
+      }
+    ]
   },
   "analysis": {
     "methods": [
-      "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem."
+      "Bernoulli-logit GLMM: ramię, czas kategorialny, interakcja, wynik wyjściowy, forma, slot i czynniki randomizacji; intercept losowy uczestnika.",
+      "Marginalna standaryzacja przez całkowanie efektu losowego, wspólny rozkład zmiennych wyjściowych i form; równa waga osób i 8 zaplanowanych slotów na wizytę; bootstrap osób w ramionach, 95% CI.",
+      "ITT: treatment policy dla adherencji i zmian leczenia; MAR, wielokrotna imputacja brakujących zmiennych wyjściowych, MNAR pattern-mixture z przesunięciami logitu -1, 0, +1 oraz granice skrajne.",
+      "Jeden główny kontrast, dwustronne alfa 0,05; wtórne eksploracyjne; reguły zbieżności, pokrycie CI i łączenie imputacji z bootstrapem do T03."
     ],
-    "validation": "Zakres: Podłużny transfer uczenia regulacji poza grę. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "T03: formy A/B/C (8 prób każda), niezależne zrównoważenie permutacji, przerwanie 10 s, rejestracja do 45 s dla wrażliwości 20/30/45 s, praktyka i dropout; propozycje, nie zatwierdzony protokół. T04: bramki etyczne, bezpieczeństwo, kwalifikacja i odrębność P01/P08."
   },
   "evidence": {
     "empirical_results": "not_available",

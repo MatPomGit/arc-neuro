@@ -1,31 +1,45 @@
-# MSC-ADHD-P08 — Podłużny transfer uczenia regulacji poza grę
+# MSC-ADHD-P08: Podłużny transfer uczenia regulacji poza grę
 
-**Program:** `arc-neuro` · **obszar:** `ndd` · **rodzaj:** `IDEA` · **etap źródłowy:** `DEFER`.
+Program: arc-neuro. Obszar: ndd. Rodzaj: IDEA. Etap: DEFER. Właściciel naukowy: Mateusz Pomianek. Wersja koncepcji 0.2.0, 2026-12-02. T02 jest projektem metodologicznym, nie zamrożonym protokołem ani zgodą na badanie. Formalne pola: [study.yaml](study.yaml); źródło hipotezy: [main.tex](main.tex); dowody literaturowe: [ROADMAP.md](ROADMAP.md).
 
-## Projekt badania
+## Pytanie i zakres
 
-**Przedmiot:** Podłużny transfer uczenia regulacji poza grę.
+Czy przydział treningu doboru strategii w porównaniu z aktywną grą kontrolną zwiększa prawdopodobieństwo samodzielnego poprawnego wznowienia nowej czynności 14 dni po planowym zakończeniu treningu? H1: różnica prawdopodobieństw jest dodatnia. Wynik behawioralny nie jest swoistą miarą regulacji emocji i nie jest dowodem poprawy klinicznej. Transfer oznacza generalizację do niewyćwiczonej treści i kontekstu, bez mechaniki gry ani podpowiedzi strategii; odroczenie samo w sobie nie dowodzi generalizacji. Zmiana kontrastu w czasie opisuje trwałość względnego efektu, nie indywidualną retencję mechanizmu.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** `MSC-ADHD-P01`.
+P01 obejmuje pomiary transferowe i przyszły wynik kliniczny. P08 dotyczy behawioralnego odroczonego wyniku bez wskazówek; P07 dotyczy chwilowego efektu mikrorandomizacji podpowiedzi. Jeśli P01 obejmie identyczny kontrast i populację, należy włączyć wynik do P01 albo przed uzyskaniem danych uzgodnić odrębny estymand i hierarchię analiz. Współdzieloną próbę raportować jawnie. T02 nie zatwierdza samodzielnej publikacji.
 
-## Stanowisko badawcze
+## Projekt i porównanie
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+Kandydat: dwuramienne równoległe badanie z randomizacją 1:1 na poziomie uczestnika po pomiarze wyjściowym; dzieci 8–12 lat z ADHD, zgodnie z proponowaną populacją P01. Kryteria diagnostyczne, włączenia, wyłączenia, stabilności leczenia i wielkość próby wymagają uzasadnienia przed badaniem; N nieustalone. Dopuszczalne równoważenie przydziału według kategorii wieku i leczenia ustalonego przed randomizacją; szczegóły procedury i ukrycia alokacji w T04. Nie zmieniać leczenia na potrzeby treningu. Ocena niezależna od ramienia (osoba oceniająca nie zna przydziału, jeżeli wykonalne).
 
-## Aplikacje
+Ramię 1: trening doboru strategii regulacji i powrotu do celu. Ramię 0: wiarygodna aktywna gra bez systematycznej sekwencji regulacji i treningu strategii. Dopasować planowaną liczbę i długość sesji, trudność, kontakt, nagrody, wymagania ruchowe i jakość oprawy, zgodnie z [kontraktem kontroli P01](../MSC-ADHD-P01/contracts/docs/active_control_specification.md). Różnice ekspozycji, adherencji, oczekiwań i kontaminację opisać; nie korygować głównego efektu przydziału o zmienne po randomizacji. Wspólne instrukcje neutralne. Dodatkowe leczenie lub przerwanie treningu nie zmienia przydziału analitycznego.
 
-- **`app-regulation-mobile`** (`APP-ARC-02`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+## Niezależne zadanie i harmonogram
 
-## Biblioteki
+Kandydat na zadanie: neutralny interfejs 2D porządkowania kart według jawnej sekwencji czynności (np. kompletowanie zestawu), bez punktacji, nagród, awatarów ani sygnałów regulacyjnych. Uczestnik poznaje regułę, rozpoczyna sekwencję, następnie wykonuje krótką neutralną czynność przerywającą o z góry ustalonym czasie (kandydat 10 s). Stan sekwencji jest zachowany. Po ustaniu przerwania wspólny neutralny sygnał umożliwia wznowienie, lecz nie wskazuje następnego kroku ani strategii. Nie stosować celowego wywoływania silnej frustracji. Instrukcja i sygnały identyczne w obu ramionach.
 
-- **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
-- **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+Trzy formy A/B/C z odmiennymi bodźcami i zadaniami powierzchniowymi, wspólną strukturą kroków, liczbą alternatyw, złożonością, czasem i regułą oceny. Kandydat: 8 zaplanowanych prób na formę (po jednej próbie testowej na każdy z 8 slotów), osobna neutralna próba instruktażowa, bez punktów i informacji o poprawności prób testowych. Z góry wyznaczyć jeden prawidłowy następny krok dla każdej próby. Sześć permutacji kolejności A/B/C przydzielać niezależnie od ramienia, w miarę możliwości zrównoważone; bez ponownego użycia tych samych bodźców u osoby. T03 ma sprawdzić równoważność form i zakłócenia praktyką, a przed badaniem zweryfikować trafność i rozkład trudności. Używać tego samego neutralnego stanowiska pomiarowego; zmiany urządzenia dokumentować, nie interpretować jako transfer.
 
-## Proweniencja i warunki realizacji
+T0: przed randomizacją. Tpost: 0–2 dni po planowym zakończeniu treningu. T14: 14 dni, okno 12–16 dni od planowego końca (nie od ostatniej faktycznie ukończonej sesji). Okna odnoszą się do harmonogramu ustalonego przed randomizacją; odchylenia zapisać. Pomiar poza oknem nie zastępuje głównego pomiaru, może służyć analizie wrażliwości. Nie ma treningu ani dodatkowych podpowiedzi podczas pomiaru. Termin 14 dni jest pragmatyczną próbą rozdzielenia efektu bezpośredniego i późniejszego, nie zatwierdzonym progiem klinicznym. Pomiar wewnątrz gry pozostaje odrębny.
 
-Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+## Reguły oceny
 
-Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+Czas t=0 to faktyczne odblokowanie interfejsu po przerwaniu; zegar monotoniczny. Pierwsza celowa czynność zadaniowa jest oceniana względem ustalonego kroku (pomijać zdarzenia techniczne). Y=1, jeśli jest poprawna i zakończona do 30 s włącznie bez podpowiedzi. Y=0, jeśli pierwsza czynność jest błędna lub do 30 s nie ma poprawnej pierwszej czynności, przy kompletnym prawidłowym pomiarze; nie resetować zegara ani nie zaliczać korekty po błędzie. Nie używać czasu 30 s jako wartości zastępczej brakującego czasu. Próg 30 s pochodzi ze szkicu; T03 ma zbadać podłogę, sufit i wrażliwość 20/30/45 s (dłuższe okno wymaga rejestracji do 45 s, bez dodatkowych podpowiedzi). Próg główny nie może zależeć od zaobserwowanej przewagi ramienia.
+
+Brak sesji, wycofanie zgody, odmowa, przerwanie bezpieczeństwa przed klasyfikacją, awaria pomiaru lub niedozwolona podpowiedź: brak wyniku, z rozłącznym kodem przyczyny. Nie klasyfikować jako 0 ani usuwać z mianownika planowanych prób. Jeżeli wynik rozstrzygnięto poprawnie przed przerwaniem i uczestnik nie wycofał zgody na jego użycie, zachować go zgodnie z zasadami etycznymi. Pomoc udzielona ze względów bezpieczeństwa ma pierwszeństwo. Raportować przepływ osób, liczbę planowanych, ważnych, rozstrzygniętych i brakujących prób według ramienia i czasu oraz wyniki poza oknem. Progi kwalifikacji i rzetelność niezależnego pomiaru do T03/T04.
+
+## Estymandy i analiza
+
+A=1 trening, A=0 kontrola; t=post lub 14. Niech p(a,t) oznacza średnie marginalne prawdopodobieństwo Y=1 przy przydziale a, u wszystkich randomizowanych, z równą wagą osób i 8 zaplanowanych slotów na osobę, standaryzowane do wspólnego rozkładu zmiennych wyjściowych i form. Zdefiniowano efekt przydziału (ITT, strategia treatment policy dla adherencji i modyfikacji leczenia), nie efekt ukończenia treningu. Braki wymagają założeń identyfikacyjnych; nie imputować wyników, których wykorzystanie jest niedozwolone. Główny estymand Delta14=p(1,14)-p(0,14) w punktach procentowych po przemnożeniu przez 100; H1: Delta14>0. Drugorzędowe eksploracyjne: Deltapost=p(1,post)-p(0,post) oraz Deltaret=Delta14-Deltapost. Nie wnioskować o zmianie efektu z różnicy istotności. Nie traktować Deltaret bliskiego zeru jako dowodu równoważności.
+
+Proponowany model: Bernoulli-logit z losowym interceptem uczestnika dla prób post i 14, efekty stałe ramienia, czasu, ich interakcji, odsetka poprawnych prób wyjściowych, formy, slotu oraz z góry określonych czynników randomizacji. Czas kategorialny. Marginalne predykcje dla obu przydziałów z całkowaniem po rozkładzie efektu losowego i uśrednieniem po wspólnym rozkładzie bazowym oraz planowanych slotach i formach. Wyznaczyć Delta14, Deltapost, Deltaret z 95% CI; kandydat: bootstrap osób w ramionach z pełnym ponownym dopasowaniem i standaryzacją, uwzględniający korelację pomiarów. Dwustronny poziom 0,05 dla jednego głównego kontrastu; pozostałe kontrasty eksploracyjne, bez osobnej deklaracji skuteczności. Przy niestabilności dopasowania rozważyć z góry określony marginalny model GEE z korektą małopróbkową; T03 ma ocenić pokrycie CI, zbieżność i ustalić regułę wyboru niezależnie od wyniku.
+
+Raportować braki według przyczyn, ramienia, wizyty i wyników wyjściowych. Analiza główna przy założeniu MAR warunkowo względem modelowanych predyktorów; brakujące zmienne wyjściowe wymagają imputacji wielokrotnej uwzględniającej strukturę danych, bez zastępowania zerem. Dla wrażliwości: kontrolowana imputacja według modelu pattern-mixture z przesunięciem logitu brakującego Y (siatka kandydacka -1, 0, +1 w każdym ramieniu), skrajne granice 0/1 dla braków jako scenariusze, analiza prób ważnych wyłącznie opisowa/wrażliwościowa. Jeśli zgodnie z prawem nie można użyć danych wycofanej osoby, raportować zakres dostępnych informacji i ograniczenie identyfikacji ITT. T03 ma ustalić metodę łączenia niepewności imputacji i bootstrapu oraz progi zbieżności przed dostępem do wyników.
+
+## Następne bramki
+
+T03: symulacje w Pythonie, bez danych uczestników; zbadać praktykę, formę, korelację wewnątrzosobniczą, dropout, różne wartości efektu i progi czasowe. N, minimalny istotny efekt i liczba prób do uzasadnienia, nie ustalone na podstawie fikcyjnych danych. T04: zgody, rejestracja, bezpieczeństwo, walidacja aparatury i odrębność P01/P08, zamrożenie protokołu, SAP i przydziału. T05 wymaga rzeczywistych danych po zgodach. [Issue #45](https://github.com/MatPomGit/arc-neuro/issues/45) jest bramką etyczną i bezpieczeństwa. Brak upoważnienia do rekrutacji, kontaktu z uczestnikami, pomiarów ani publikacji.
+
+## Stanowisko i zależności
+
+ST-07: PROPOSED_BY_SCOPE, NOT_VERIFIED. app-regulation-mobile (OPTIONAL, APP-ARC-02), lib-adapt i lib-events: repozytoria istnieją według T01; kwalifikacja budowy i integracji niepotwierdzona. Zadanie transferowe może działać niezależnie od gry. Stan PLANNED_NOT_CREATED w starszych metadanych był historyczny; nie oznacza gotowości. Szczegółowa proweniencja materiałów niepublicznych pozostaje poza publiczną kartą. Nie zebrano danych empirycznych.
