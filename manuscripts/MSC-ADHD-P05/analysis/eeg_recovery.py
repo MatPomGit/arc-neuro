@@ -123,11 +123,11 @@ class Recovery:
 
 def recovery(ends_ms, distance, *, monitoring_ms, duration_ms, stride_ms,
              horizon_ms, threshold, consecutive, telemetry_complete=True):
-    """Conservative candidate rule; separately report both time conventions."""
+    """Conservative candidate rule; empty window series is incomplete, not censored."""
     t, d = np.asarray(ends_ms), np.asarray(distance,float)
     if (not all(map(_int,(monitoring_ms,duration_ms,stride_ms,horizon_ms,consecutive)))
             or not isinstance(telemetry_complete,(bool,np.bool_)) or t.ndim != 1 or t.shape != d.shape
-            or not np.issubdtype(t.dtype,np.integer) or duration_ms <= 0 or stride_ms <= 0
+            or (t.size > 0 and not np.issubdtype(t.dtype,np.integer)) or duration_ms <= 0 or stride_ms <= 0
             or stride_ms > duration_ms or horizon_ms < duration_ms or consecutive < 1 or not _finite(threshold) or threshold < 0
             or np.any(t[1:] <= t[:-1]) or np.any(d[np.isfinite(d)]<0)):
         raise ValueError('invalid recovery input')

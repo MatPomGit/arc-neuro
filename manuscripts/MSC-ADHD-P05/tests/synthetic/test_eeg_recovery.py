@@ -46,7 +46,21 @@ class TestEEG(unittest.TestCase):
     def test_censor(self):
         r=self.r([3000,4000,5000,6000,7000],[2]*5); self.assertEqual((r.status,r.censor_ms),('right_censored',6000))
     def test_no_data(self):
-        self.assertEqual(self.r(np.array([],dtype=int),[]).status,'invalid_incomplete')
+        for t in ([], (), np.array([],dtype=int), np.array([],dtype=float)):
+            with self.subTest(t=t):
+                r=self.r(t,[])
+                self.assertEqual(r.status,'invalid_incomplete')
+                self.assertIsNone(r.onset_ms)
+                self.assertIsNone(r.confirmation_ms)
+                self.assertIsNone(r.censor_ms)
+                self.assertIsNone(r.onset_censor_ms)
+    def test_empty_telemetry_precedence(self):
+        self.assertEqual(self.r([],[],telemetry_complete=False).status,'invalid_telemetry')
+    def test_nonempty_float_end_rejected(self):
+        with self.assertRaises(ValueError): self.r([3000.,4000.],[.5,.5])
+    def test_empty_mismatched_shapes_rejected(self):
+        with self.assertRaises(ValueError): self.r([], [1.])
+        with self.assertRaises(ValueError): self.r(np.empty((0,1)), [])
     def test_pre_monitoring(self):
         with self.assertRaises(ValueError): self.r([2000,3000],[.5,.5])
     def test_irregular_grid(self):
