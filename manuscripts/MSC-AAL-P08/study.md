@@ -36,6 +36,19 @@ Efekt przypisania reguły C względem T na prawdopodobieństwo Y=1, marginalizow
 
 Instrukcja, sprawdzenie rozumienia, trening, losowanie sekwencji, ustanowienie intencji, zadanie główne, przerwanie, powrót i obserwacja obu niezależnych wyników do odpowiednich horyzontów. Nie kończyć rejestracji wznowienia po sukcesie intencji ani odwrotnie. Log: warunek przypisany, scenariusz i wersja, kolejność, t=0, a, b, R, kontekst, zaplanowane i rzeczywiste wyzwolenie i wyświetlenie, działania i wznowienie, stan obserwowalności oraz powody awarii. T03 ma ustalić i przetestować konkretne wartości a, b, R, czas przerwania, długość ekspozycji oraz rozkład opóźnień na scenariuszach bez udziału ludzi; przed odbiorem T02 należy sprawdzić, czy parametry te nie pozostawiają niejednoznacznych reguł klasyfikacji. Pilotaż T04 dopiero po wymaganych zgodach. Brak wyników empirycznych i zmiany HOLD.
 
+### Recenzja T02 E3 (03.12.2026)
+
+Odczyt źródeł na 5befa382ed366a1e3a65fe24f1b478019bd2bdbd. PARTIAL; odbiór po E4/E5. Ustalenia do naprawy:
+- F01: main.tex dopuszcza wyłączenie po niedostarczeniu; zachować przypisany warunek, niezależnie od ekspozycji.
+- F02: main.tex dopuszcza zakończenie po wykonaniu intencji; obserwować oba wyniki niezależnie.
+- F03: określić założenie MAR warunkowo względem przypisania i uprzednich zmiennych, procedurę imputacji/standaryzacji oraz granice skrajnych przypisań; nie utożsamiać braku okazji z pominięciem.
+- F04: jawna randomizacja sekwencji na osobę, zrównoważenie scenariusza i okresu, uwzględnienie okresu w modelu.
+- F05: prawdopodobieństwo poprawnego wznowienia do R i ograniczony średni czas do wznowienia (RMST), osobno awarie; nie analizować wyłącznie osób wznawiających.
+- F06: jedna planowana prezentacja, osobne faktyczne dostarczenia i opóźnienia; T03 ma sprawdzić tolerancje i kontrast strategii bez danych ludzkich.
+- F07: ustalić granice parametrów i rozróżnić poprawność intencji od powtórzeń; sukces zarejestrowany przed późniejszą utratą logu pozostaje sukcesem, o ile jego poprawność jest potwierdzona. Zsynchronizować study.yaml, main.tex i changelog.
+
+Brak zmian H1, statusu naukowego, uprawnień i kryteriów odbioru. Testy repozytorium i audit-live nieuruchomione. 
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
