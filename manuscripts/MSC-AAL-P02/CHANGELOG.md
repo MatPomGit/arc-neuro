@@ -1,5 +1,9 @@
 # Historia zmian MSC-AAL-P02
 
+## 0.1.11 (2026-12-02)
+
+Rozdzielono czas ekspozycji i czas do celu, ustalono hierarchię hipotez i warunki identyfikowalności modelu. Bez zmiany statusu badań.
+
 ## 0.1.10 (2026-12-02)
 
 Doprecyzowano projekt protokołu T02: Mental Demand NASA-TLX, kontrast A minus S, schemat 2 × 2, reguły adaptacji, kontrbalansowanie, obsługę nieukończonych prób i plan analiz. Protokół pozostaje niezamrożony; bez danych, zgód i zmiany statusu naukowego.
