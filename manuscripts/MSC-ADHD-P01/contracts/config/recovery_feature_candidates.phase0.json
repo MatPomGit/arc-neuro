@@ -131,7 +131,7 @@
     "interpretation": {
       "zero": "no detected deficit relative to the stable target-rule recovery reference under the selected feature definition",
       "negative": "one or more included feature deficits remain",
-      "recovery_rule": "q_e(t) >= -delta for the full stability window"
+      "recovery_rule": "q_e(t) >= -delta for consecutive computable score updates; an uncomputable update breaks the run; confirmation must occur strictly before the monitoring horizon"
     },
     "no_positive_compensation": true,
     "rationale": "Above-reference performance in one feature cannot cancel a clinically or behaviorally relevant deficit in another feature."
@@ -159,10 +159,12 @@
     ],
     "decision_rule": [
       "Reject any candidate that fails a hard gate.",
+      "Use all core-eligible events as the denominator for computability and timing coverage; report additional comparisons on the common timing-qualified subset.",
+      "Failure of the mandatory behavioral feature's computability cannot be rescued by a timing component.",
       "Evaluate the leave-one-trial robustness gate across the full prespecified delta x stability grid; do not choose the threshold combination that makes a model pass.",
       "If model B passes all hard gates, retain B unless a more complex model is required by a prespecified measurement failure that B does not resolve.",
       "If B fails and multiple enriched models pass, prefer the lowest complexity rank.",
-      "Within the same complexity rank, prefer lower feature missingness and lower leave-one-trial instability.",
+      "Within the same complexity rank, prefer lower feature missingness, then lower worst-case leave-one-trial instability; if B+S and B+V remain exactly tied, prefer B+S because it requires fewer correct GO observations.",
       "Do not prefer a model merely because it reduces censoring or produces shorter recovery latency.",
       "Document all candidate results, including rejected definitions, before freezing the Phase 1 model."
     ],
