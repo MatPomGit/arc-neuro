@@ -15,3 +15,10 @@ GLMM: kwadratura GH 15 węzłów (kontrole 31/61), marginalna wiarygodność, ko
 Imputacja pozostaje przybliżonym kandydatem hierarchicznym, nie zatwierdzonym MI. Wykorzystuje inne wizyty; wspólny RE jest przybliżeniem. Bootstrap osób w warstwach/ramionach, nowe ID, ponowna imputacja, próg sukcesu 90%. Niezależne strumienie danych i estymacji, sparowane scenariusze/metody/delta. Benchmark pełnych danych i oracle-IPW używa prawdy DGP wyłącznie w diagnostyce; nie jest estymatorem danych rzeczywistych. Raport pokrycia warunkowego i awarii oraz MCSE. Przesunięcia logitu i skrajne 0/1 wyłącznie dla definiowalnych dopuszczalnych braków. Wartość missing to bazowe ryzyko nieobecności na wizycie, nie odsetek utraconych uczestników. Wersje, seed, parametry i hasze w manifest.json. Progi z jednej historii; dodatkowy blok diagnostyczny nie wchodzi do głównego kontrastu.
 
 Wyniki i ograniczenia: [T03.md](../results/T03.md). Nie wybrano finalnego estymatora, nie zatwierdzono N, nie zamrożono protokołu, nie uzyskano zgód. Wymagana ocena docelowego M/B, właściwości MI/CI i empiryczna walidacja po odrębnych zgodach. Bez badań z ludźmi.
+
+
+### Uzupełniające porównanie F03
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_f03.py --out /tmp/p08-f03 --workers 4
+
+Opcjonalnie --start i --stop wyznaczają półotwarty zakres replikacji (0–24). Przy łączeniu partii uporządkować rekordy według scenario, rep, method; sprawdzić brak luk/duplikatów, przeliczyć podsumowanie przez summarize. Stały PLAN określa budżet, kandydatów i kryteria, a manifest hasze i środowisko. Wariant no-RE jest porównaniem uproszczonym, nie właściwym MI. Wyniki w [f03_summary.json](../results/f03_summary.json) oraz [f03_manifest.json](../results/f03_manifest.json). Pełny odbiór nie nastąpił.
