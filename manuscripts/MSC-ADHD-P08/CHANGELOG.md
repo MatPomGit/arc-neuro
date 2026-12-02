@@ -15,3 +15,7 @@ Wprowadzono poprawki F01–F05: niezależny blok diagnostyczny, jednoznaczne reg
 ## 2026-12-02: 0.2.2 (T03 E4)
 
 Ujednolicono standaryzację warunkową na formie bazowej, poprawiono klasyfikację i strumienie losowe, wykonano ograniczone testy i pilotaż syntetyczny. Finalny SAP i pełna walidacja pozostają niezatwierdzone.
+
+## 2026-12-02: T03 E4, walidator U01–U05
+
+Skorygowano półszerokość Wilsona, kryteria odbioru i diagnostykę. Dodano ograniczony plan przesiewowy, bez zmiany wersji manuskryptu, estymandu ani danych; obliczenia oczekują.

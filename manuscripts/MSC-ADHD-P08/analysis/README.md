@@ -17,8 +17,12 @@ Imputacja pozostaje przybliżonym kandydatem hierarchicznym, nie zatwierdzonym M
 Wyniki i ograniczenia: [T03.md](../results/T03.md). Nie wybrano finalnego estymatora, nie zatwierdzono N, nie zamrożono protokołu, nie uzyskano zgód. Wymagana ocena docelowego M/B, właściwości MI/CI i empiryczna walidacja po odrębnych zgodach. Bez badań z ludźmi.
 
 
-### Uzupełniające porównanie F03
+### Uzupełniające porównanie F03/U01–U04
 
-    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_f03.py --out /tmp/p08-f03 --workers 4
+Historyczne R=24: [wyniki](../results/f03_summary.json), [manifest](../results/f03_manifest.json) i przypięty kod 00c7484758844466fde3114dff3a1ddef06d10ba. Nie nadpisywać tych plików. W historycznym polu coverage_precision brakowało czynnika z; nie interpretować go jako 95% półszerokości Wilsona.
 
-Opcjonalnie --start i --stop wyznaczają półotwarty zakres replikacji (0–24). Przy łączeniu partii uporządkować rekordy według scenario, rep, method; sprawdzić brak luk/duplikatów, przeliczyć podsumowanie przez summarize. Stały PLAN określa budżet, kandydatów i kryteria, a manifest hasze i środowisko. Wariant no-RE jest porównaniem uproszczonym, nie właściwym MI. Wyniki w [f03_summary.json](../results/f03_summary.json) oraz [f03_manifest.json](../results/f03_manifest.json). Pełny odbiór nie nastąpił.
+Nowy przesiew z niezależnym seedem 20261204: 6 scenariuszy, R=4, M=2, B=19; porównanie prefiksów M=2/5 oraz B=9/19. 24 zbiory, 72 replikacje metod, maks. 1368 replikacji bootstrapowych metod (2736 dopasowań dla M=2, dodatkowo 360 punktowych). MCAR/MAR/MNAR w rodzinach efektu zerowego lub dodatniego korzystają ze wspólnego strumienia DGP; estymatory i bootstrap sparowane w obrębie zbioru. Nie gwarantuje to pełnej kalibracji CI. Próg średniej maksymalnej zmiany krańców CI B=9/19: 2 p.p., wyłącznie przesiewowy. MCSE i półszerokość Wilsona 95% raportowane osobno, oba progi 2 p.p. R=4 nie wystarcza do ich potwierdzenia.
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_f03.py --out /tmp/p08-u03 --workers 2
+
+Opcjonalnie --start i --stop wyznaczają półotwarty zakres 0–4; pełna agregacja przez summarize wymaga każdego klucza scenario/rep/method dokładnie raz. Niepełna partia ma status PARTIAL. Zachować replicates.json, summary.json i manifest.json w odrębnym katalogu. Kryteria są diagnostyczne, nie wybierają automatycznie estymatora. Diagnostyka per metoda i faza obejmuje typ/treść ostrzeżenia i błędu, liczby nieudanych dopasowań. Wariant no-RE nie jest właściwym MI. Nowe obliczenia jeszcze NOT_RUN; pełny odbiór nie nastąpił.

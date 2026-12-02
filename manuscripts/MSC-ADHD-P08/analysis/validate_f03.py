@@ -7,16 +7,19 @@ from pathlib import Path
 import platform
 import sys
 import warnings
+from collections import Counter
 import numpy as np
 import scipy
 import statsmodels
 from simulate import generate, stream
 from estimators import impute, design, fit_glmm, fit_gee, standardized, resample
 
-PLAN = dict(seed=20261203, scenarios=['null_complete','base','mnar'],
-            rep=24, m=2, b=39, m_stability=5, min_success=.9,
+# Independent screening seed; historical R=24 evidence remains pinned to its SHA.
+PLAN = dict(seed=20261204, scenarios=['null_complete','null_mar','null_mnar','mcar','base','mnar'],
+            rep=4, m=2, b=19, b_small=9, m_stability=5, min_success=.9,
             bias_limit=.02, coverage_range=[.90,.98], type_I_limit=.10,
-            mcse_limit=.02, mi_difference_limit=.01,
+            mcse_limit=.02, wilson_half_width_limit=.02, mi_difference_limit=.01,
+            bootstrap_difference_limit=.02,
             methods=['glmm_re','gee_re','gee_no_re'])
 
 
@@ -30,69 +33,155 @@ def fit(y, data, method):
     return standardized(beta,sigma,base,data['stratum'],data['forms'][:,0])[0]
 
 
-def points(data, rng, m):
-    draws={k:[] for k in PLAN['methods']}
+def points(data, rng, m, *, plan=None, diagnostics=None, phase='point'):
+    plan = PLAN if plan is None else plan
+    draws = {k: [] for k in plan['methods']}
     for _ in range(m):
-        seed=int(rng.integers(0,2**63))
+        seed = int(rng.integers(0, 2**63))
         for k in draws:
-            try:
-                y=impute(data,np.random.default_rng(seed),shared_re=k!='gee_no_re')
-                draws[k].append(fit(y,data,k))
-            except (RuntimeError, ValueError, np.linalg.LinAlgError):
-                draws[k].append(np.nan)
-    return {k:np.asarray(v) for k,v in draws.items()}
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter('always')
+                try:
+                    y = impute(data, np.random.default_rng(seed), shared_re=k != 'gee_no_re')
+                    value = float(fit(y, data, k))
+                    if not np.isfinite(value):
+                        raise RuntimeError('nonfinite estimate')
+                    draws[k].append(value)
+                except (RuntimeError, ValueError, np.linalg.LinAlgError) as exc:
+                    draws[k].append(np.nan)
+                    if diagnostics is not None:
+                        diagnostics[k]['errors'][f'{phase}: {type(exc).__name__}: {exc}'] += 1
+            if diagnostics is not None:
+                for w in caught:
+                    diagnostics[k]['warnings'][f'{phase}: {w.category.__name__}: {w.message}'] += 1
+    return {k: np.asarray(v) for k, v in draws.items()}
+
+
+def case_configs(config, plan=None):
+    plan = PLAN if plan is None else plan
+    cases = {c['name']: {**config['defaults'], **c} for c in config['cases']}
+    cases['null_mar'] = {**cases['base'], 'name': 'null_mar', 'effect': 0.}
+    return [cases[name] for name in plan['scenarios']]
 
 
 def one(job):
-    cfg,i=job; name=cfg['name']; seed=PLAN['seed']; m=PLAN['m']; b=PLAN['b']
-    data,truth,_=generate(cfg,stream(seed,name,i,0))
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter('always')
-        centers=points(data,stream(seed,name,i,1),PLAN['m_stability'])
-        boots={k:[] for k in centers}
-        for j in range(b):
-            sampled=resample(data,stream(seed,name,i,1000+j))
-            d=points(sampled,stream(seed,name,i,2000+j),m)
-            for k in d:
-                if np.isfinite(d[k]).all(): boots[k].append(float(d[k].mean()))
-        rows=[]
-        for k in centers:
-            e=float(centers[k][:m].mean()); stable=float(centers[k].mean())
-            success=np.isfinite(e) and len(boots[k])>=np.ceil(PLAN['min_success']*b)
-            lo,hi=np.quantile(boots[k],[.025,.975]) if success else (np.nan,np.nan)
-            clean=lambda v: float(v) if np.isfinite(v) else None
-            rows.append(dict(scenario=name,rep=i,method=k,truth=float(truth[0]),estimate=clean(e),
-                lo=clean(lo),hi=clean(hi),stable=clean(stable),bootstrap_ok=len(boots[k]),
-                success=bool(success),missing=float(np.isnan(data['y']).mean()),
-                warning_count=len(caught)))
+    cfg, i, *optional = job
+    plan = optional[0] if optional else PLAN
+    name = cfg['name']; seed = plan['seed']; m = plan['m']; b = plan['b']
+    # Common random numbers within effect families; only missingness differs.
+    family = 'null' if cfg['effect'] == 0 else 'alternative'
+    data, truth, _ = generate(cfg, stream(seed, family, i, 0))
+    diag = {k: {'errors': Counter(), 'warnings': Counter()} for k in plan['methods']}
+    centers = points(data, stream(seed, family, i, 1), plan['m_stability'],
+                     plan=plan, diagnostics=diag, phase='point')
+    boots = {k: [] for k in centers}
+    early = {k: [] for k in centers}
+    for j in range(b):
+        sampled = resample(data, stream(seed, family, i, 1000+j))
+        d = points(sampled, stream(seed, family, i, 2000+j), m,
+                   plan=plan, diagnostics=diag, phase='bootstrap')
+        for k in d:
+            if np.isfinite(d[k]).all():
+                value = float(d[k].mean())
+                boots[k].append(value)
+                if j < plan['b_small']:
+                    early[k].append(value)
+    rows = []
+    clean = lambda v: float(v) if np.isfinite(v) else None
+    for k in centers:
+        e = float(centers[k][:m].mean()); stable = float(centers[k].mean())
+        success = np.isfinite(e) and len(boots[k]) >= max(2, np.ceil(plan['min_success']*b))
+        small_success = len(early[k]) >= max(2, np.ceil(plan['min_success']*plan['b_small']))
+        lo, hi = np.quantile(boots[k], [.025, .975]) if success else (np.nan, np.nan)
+        sl, sh = np.quantile(early[k], [.025, .975]) if small_success else (np.nan, np.nan)
+        rows.append(dict(scenario=name, rep=i, method=k, truth=float(truth[0]),
+                         estimate=clean(e), lo=clean(lo), hi=clean(hi), stable=clean(stable),
+                         small_lo=clean(sl), small_hi=clean(sh), bootstrap_ok=len(boots[k]),
+                         bootstrap_small_ok=len(early[k]), success=bool(success),
+                         missing=float(np.isnan(data['y']).mean()),
+                         point_imputation_failures=int((~np.isfinite(centers[k])).sum()),
+                         bootstrap_failures=b-len(boots[k]),
+                         errors=dict(diag[k]['errors']), warnings=dict(diag[k]['warnings'])))
     return rows
 
 
-def summarize(rows):
-    out=[]
-    for case in PLAN['scenarios']:
-        for method in PLAN['methods']:
-            allr=[x for x in rows if x['scenario']==case and x['method']==method]
-            rs=[x for x in allr if x['success']]; n=len(rs)
+def wilson_half_width(p, n, z=1.959963984540054):
+    if n < 1 or not 0 <= p <= 1:
+        raise ValueError('invalid proportion or denominator')
+    return z*np.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n)
+
+
+def summarize(rows, *, plan=None, start=0, stop=None):
+    plan = PLAN if plan is None else plan
+    stop = plan['rep'] if stop is None else stop
+    if not 0 <= start < stop <= plan['rep']:
+        raise ValueError('invalid replication range')
+    expected = {(c, i, m) for c in plan['scenarios'] for i in range(start, stop)
+                for m in plan['methods']}
+    keys = [(x['scenario'], x['rep'], x['method']) for x in rows]
+    if len(set(keys)) != len(keys):
+        raise ValueError('duplicate method-replication rows')
+    if set(keys) != expected:
+        raise ValueError('missing or unexpected method-replication rows')
+    full = start == 0 and stop == plan['rep']
+    out = []
+    def verdict(ok):
+        return 'PASS' if ok else 'FAIL'
+    for case in plan['scenarios']:
+        for method in plan['methods']:
+            allr = [x for x in rows if x['scenario']==case and x['method']==method]
+            rs = [x for x in allr if x['success']]; n = len(rs); total = len(allr)
+            criteria = {'success_rate': verdict(n/total >= plan['min_success'])}
             if not n:
-                out.append(dict(scenario=case,method=method,success=0,total=len(allr),decision='FAIL'));continue
-            err=np.array([x['estimate']-x['truth'] for x in rs]); cover=np.mean([x['lo']<=x['truth']<=x['hi'] for x in rs]); reject=np.mean([x['lo']>0 or x['hi']<0 for x in rs]); shift=np.array([abs(x['stable']-x['estimate']) for x in rs if x['stable'] is not None]); mcse=np.sqrt(cover*(1-cover)/n)
-            z=1.96; precision=np.sqrt(cover*(1-cover)/n+z*z/(4*n*n))/(1+z*z/n)
-            out.append(dict(scenario=case,method=method,success=n,total=len(allr),bias=float(err.mean()),rmse=float(np.sqrt((err**2).mean())),coverage=float(cover),rejection=float(reject),mcse_bias=float(err.std(ddof=1)/np.sqrt(n)) if n>1 else None,mcse_coverage=float(mcse),mcse_rejection=float(np.sqrt(reject*(1-reject)/n)),coverage_precision=float(precision),mi_shift=float(shift.mean()) if len(shift) else None,mi_valid=len(shift),bootstrap_ok=sum(x['bootstrap_ok'] for x in allr),bootstrap_total=len(allr)*PLAN['b'],decision='NOT_VERIFIED' if precision>PLAN['mcse_limit'] else 'REVIEW_REQUIRED'))
+                out.append(dict(scenario=case, method=method, success=0, total=total,
+                                complete_plan=full, criteria=criteria, decision='FAIL' if full else 'PARTIAL'))
+                continue
+            err = np.array([x['estimate']-x['truth'] for x in rs])
+            cover = float(np.mean([x['lo']<=x['truth']<=x['hi'] for x in rs]))
+            reject = float(np.mean([x['lo']>0 or x['hi']<0 for x in rs]))
+            shift = [abs(x['stable']-x['estimate']) for x in rs if x['stable'] is not None]
+            bshift = [max(abs(x['small_lo']-x['lo']), abs(x['small_hi']-x['hi']))
+                      for x in rs if x.get('small_lo') is not None and x.get('small_hi') is not None]
+            mcse = float(np.sqrt(cover*(1-cover)/n))
+            half = float(wilson_half_width(cover,n))
+            null = all(abs(x['truth']) < 1e-9 for x in allr)
+            criteria.update(bias=verdict(abs(err.mean())<=plan['bias_limit']),
+                            coverage=verdict(plan['coverage_range'][0]<=cover<=plan['coverage_range'][1]),
+                            type_I=verdict(reject<=plan['type_I_limit']) if null else 'NOT_APPLICABLE',
+                            mcse=verdict(mcse<=plan['mcse_limit']),
+                            wilson_precision=verdict(half<=plan['wilson_half_width_limit']),
+                            mi_stability=(verdict(np.mean(shift)<=plan['mi_difference_limit']) if len(shift)==n else 'NOT_VERIFIED'),
+                            bootstrap_stability=(verdict(np.mean(bshift)<=plan['bootstrap_difference_limit']) if len(bshift)==n else 'NOT_VERIFIED'))
+            # Screening thresholds are descriptive, never automatic estimator selection.
+            substantive = ('success_rate','bias','coverage','type_I','mi_stability','bootstrap_stability')
+            decision = ('PARTIAL' if not full else
+                        'FAIL' if any(criteria[k]=='FAIL' for k in substantive) else
+                        'NOT_VERIFIED' if any(v in ('FAIL','NOT_VERIFIED') for v in criteria.values()) else
+                        'REVIEW_REQUIRED')
+            out.append(dict(scenario=case, method=method, success=n, total=total,
+                            complete_plan=full, bias=float(err.mean()), rmse=float(np.sqrt((err**2).mean())),
+                            coverage=cover, rejection=reject, rejection_kind='type_I' if null else 'power',
+                            mcse_bias=float(err.std(ddof=1)/np.sqrt(n)) if n>1 else None,
+                            mcse_coverage=mcse, mcse_rejection=float(np.sqrt(reject*(1-reject)/n)),
+                            wilson_half_width=half, mi_shift=float(np.mean(shift)) if shift else None,
+                            mi_valid=len(shift), bootstrap_shift=float(np.mean(bshift)) if bshift else None,
+                            bootstrap_stability_valid=len(bshift),
+                            bootstrap_ok=sum(x['bootstrap_ok'] for x in allr),
+                            bootstrap_total=total*plan['b'], criteria=criteria, decision=decision))
     return out
 
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--out',required=True); ap.add_argument('--workers',type=int,default=3); ap.add_argument('--start',type=int,default=0); ap.add_argument('--stop',type=int,default=24); args=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument('--out',required=True); ap.add_argument('--workers',type=int,default=3); ap.add_argument('--start',type=int,default=0); ap.add_argument('--stop',type=int,default=PLAN['rep']); args=ap.parse_args()
     if not 0 <= args.start < args.stop <= PLAN['rep']: ap.error('invalid replication range')
     config=json.loads(Path(__file__).with_name('config.json').read_text())
-    jobs=[({**config['defaults'],**c},i) for c in config['cases'] if c['name'] in PLAN['scenarios'] for i in range(args.start,args.stop)]
+    jobs=[(c,i) for c in case_configs(config) for i in range(args.start,args.stop)]
     out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
     rows=[]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for rs in pool.map(one,jobs): rows.extend(rs)
     (out/'replicates.json').write_text(json.dumps(rows,separators=(',',':'),allow_nan=False)+'\n')
-    summary=summarize(rows)
+    summary=summarize(rows, start=args.start, stop=args.stop)
     (out/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     files=['tasks.py','simulate.py','estimators.py','validate_f03.py','config.json']
     manifest=dict(synthetic=True,plan=PLAN,replication_range=[args.start,args.stop],workers=args.workers,python=sys.version,platform=platform.platform(),numpy=np.__version__,scipy=scipy.__version__,statsmodels=statsmodels.__version__,sources={k:hashlib.sha256(Path(__file__).with_name(k).read_bytes()).hexdigest() for k in files},artifacts={k:hashlib.sha256((out/k).read_bytes()).hexdigest() for k in ['summary.json','replicates.json']})
