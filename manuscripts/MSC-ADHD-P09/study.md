@@ -17,18 +17,18 @@
 
 ## Aplikacje
 
-- **`app-regulation-mobile`** (`APP-ARC-02`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+- **`app-regulation-mobile`** (`APP-ARC-02`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; repozytorium istnieje; prototyp inżynierski, participant readiness false. Budowa i kwalifikacja urządzeń niepotwierdzone.
 
 ## Biblioteki
 
-- **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
-- **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+- **`lib-adapt`**: istniejąca biblioteka JVM, eksperymentalne API 0.1.0; zależność zadeklarowana w Gradle aplikacji, wykonanie i zgodność wyników niepotwierdzone.
+- **`lib-events`**: istniejąca biblioteka Python, eksperymentalne API 0.1.0; możliwa walidacja offline, integracja z aplikacją niepotwierdzona.
 
 ## Proweniencja i warunki realizacji
 
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
-Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Istnienie repozytoriów i zadeklarowane interfejsy nie są dowodem działającej integracji ani gotowości badawczej. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
 
 ## T02. Specyfikacja pomiaru i plan analizy
 
@@ -76,3 +76,7 @@ python manuscripts/MSC-ADHD-P09/analysis/replay.py > /tmp/p09-replay.json
 Replay importuje parametry przykładowego kontraktu P01 z jego pliku JSON, sprawdza ich zgodność z T02 i zwraca SHA-256 źródła. Nie implementuje ponownie sterownika gry ani walidatora S02; wejściem jest syntetyczna trajektoria już obliczonego q. Kod referencyjny S02 nie był dostępny pod ścieżką opisaną w manuskrypcie; zgodność z pełnym schematem zdarzeń nie jest potwierdzona. Dwa tory obserwują tę samą trajektorię; scenariusz opóźnienia symuluje błąd pomiaru B, nie zmianę zachowania. Rekonstrukcja stosuje ostatnią próbkę w budżecie wieku na wspólnej siatce, bez look-ahead; fizyczny czas próbki jest syntetycznym oracle, niedostępnym jako taki w rzeczywistym urządzeniu; kotwice kalibracyjne i kontrolne są rozłączne. Budżet wieku próbki 350 ms i pozostałość synchronizacji 100 ms to wyłącznie kandydackie ustawienia symulacji. Model zegara jest afiniczny, nie dowodzi fizycznej dokładności.
 
 Raport JSON zawiera pełne mianowniki, statusy, kontrast, CI, pary do wykresu zgodności, wrażliwość e oraz m (m wyłącznie warunek CI, nie pełna bramka), flagi zerowej szerokości CI95/CI90 i jawne nierozstrzygnięcie przy degeneracji. Adapter syntetyczny odrzuca czasy poza wspólną siatką, niezgodne potwierdzenia i STOP bez flagi. Zestaw 13 scenariuszy jest techniczny, nie jest dowodem trafności, mocy ani liczebności badania. Parametry i wyniki nie są progami empirycznymi. Dowody wykonania E2 i E4: [T03_REPLAY.md](results/T03_REPLAY.md). Bez danych uczestników.
+
+## T04: wykonalność
+
+[Raport wykonalności i protokół kwalifikacji](results/T04_FEASIBILITY.md). Odczytano aktualne źródła trzech komponentów; potwierdzono deklarację zależności lib-adapt, nie wykonanie na urządzeniu. ST-07, niezależna referencja, fizyczne bramki i zgody pozostają niepotwierdzone. Raport dokumentacyjny nie jest zgodą na pomiar ani nie odblokowuje T05. Obliczenie n>=738 dla konserwatywnej bramki Hoeffdinga przy wszystkich sukcesach jest ograniczeniem wykonalności, nie docelowym N. H1 i plan T02 bez zmian.
