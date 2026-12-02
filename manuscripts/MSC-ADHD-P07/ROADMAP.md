@@ -52,4 +52,4 @@ T02 (2 XII): [definicje](study.md), [plan formalny](study.yaml), [estymand i ana
 
 E5 (2 XII): odbiór naukowy F01–F04 na HEAD E4; GO dla dokumentacyjnego T02. CI odrębna bramka PR. NO-GO dla badań z ludźmi, klinicznych wniosków, deklaracji pierwszeństwa, publikacji i wdrożenia. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. T01 GO; IDEA/DEFER bez zmian.
 
-T03 GO E5: [kod](analysis/simulate.py), [config](analysis/config.json), E2 [smoke](results/SMOKE.md), E4 [test](results/REVIEW_SMOKE.md). E5: 16/16, 80 replikacji, 576 pól i SVG identyczne; 22 scenariusze. Pełny NOT_RUN. T04 E2: [protokół i G1–G7](study.md), REVIEW_PENDING; NO-GO empiryczne.
+T03 GO E5: [kod](analysis/simulate.py), [config](analysis/config.json), E2 [smoke](results/SMOKE.md), E4 [test](results/REVIEW_SMOKE.md). E5: 16/16, 80 replikacji, 576 pól i SVG identyczne; 22 scenariusze. Pełny NOT_RUN. T04 E4: [protokół/G1–G7](study.md), F01–F06; REVIEW_PENDING; NO-GO empiryczne.

@@ -19,3 +19,7 @@ Odbiór naukowy F01–F05. Poprawiono autorstwo i pełne metadane Cohn i in. (20
 ## 2026-12-02: T04, szkic 0.3.0
 
 Warunkowy protokół dorosłych z ADHD, robocze dwie sesje po 20 okazji, procedura kwalifikacji, STOP, TRUNCATED, pomocniczy kompozyt, ochrona danych i rejestr G1–G7. Zgody, populacja i N niezatwierdzone, brak realizacji empirycznej. T04 REVIEW_PENDING.
+
+## 2026-12-02: T04, szkic 0.3.1
+
+F01–F06: rozdzielenie bramek przed i po pilotażu, konkret zadania i harmonogram, tabela zdarzeń i kompozyt, wymagania DGP, role, wycofanie i zawieszenie, spójność planu i własności. Parametry robocze, zgody niepotwierdzone, brak realizacji empirycznej.
