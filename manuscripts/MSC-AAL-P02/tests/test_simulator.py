@@ -56,6 +56,37 @@ class SimulatorTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sim.replay("simple_light", "S", events, end)
 
+    def test_presentation(self):
+        for name, steps in sim.SCENARIOS.items():
+            for position in range(len(steps) + 1):
+                s = sim.presentation(name, "S", position)
+                a = sim.presentation(name, "A", position)
+                self.assertEqual(s["controls"], a["controls"])
+                self.assertEqual(s["state"], a["state"])
+                self.assertIsNone(s["highlight"])
+                self.assertEqual(a["highlight"],
+                                 steps[position] if position < len(steps) else None)
+        with self.assertRaises(ValueError):
+            sim.presentation("simple_light", "A", 2)
+
+    def test_partial_execution_and_order(self):
+        events = [sim.Event(2, "light"), sim.Event(3, "heat")]
+        for variant in ("S", "A"):
+            result = sim.replay("complex_light", variant, events, 10)
+            self.assertFalse(result["success"])
+            self.assertIsNone(result["goal_ms"])
+            self.assertEqual(dict(result["state"]),
+                             {"light": True, "vent": False,
+                              "heat": False, "alarm": False})
+            self.assertEqual(result["initial_view"]["highlight"],
+                             "light" if variant == "A" else None)
+            self.assertEqual(result["final_view"]["highlight"],
+                             "vent" if variant == "A" else None)
+            self.assertFalse(result["trace"][1]["accepted"])
+        with self.assertRaises(ValueError):
+            sim.replay("complex_light", "A",
+                       [sim.Event(3, "light"), sim.Event(2, "vent")], 10)
+
     def test_allocation(self):
         from collections import Counter
         positions = Counter()
