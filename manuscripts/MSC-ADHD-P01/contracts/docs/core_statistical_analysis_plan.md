@@ -62,9 +62,9 @@ For eligible challenge event e, define three ordered process times:
 - `T_rec`: recovery-monitoring onset to the first score update beginning a fully confirmed qualifying stability run;
 - `T_total = T_pre + T_rec`: challenge onset to the same stable-return threshold entry.
 
-The **primary mechanistic time-to-event quantity is T_rec**, because this isolates measurable post-regulation performance recovery from the duration of pause/orient/strategy execution. `T_pre` and `T_total` are secondary process variables and must be reported rather than silently folded into `T_rec`.
+T_rec isolates measurable post-regulation performance recovery from strategy duration. The proposed primary mechanistic endpoint is the bounded operational time Y at common horizon tau = c_e: T_rec if the run is confirmed strictly before tau, tau if a valid and fully observed probe ends without confirmation, and missing otherwise. The horizon contribution is not an observed recovery latency. `T_pre` and `T_total` are secondary process variables and must be reported rather than silently folded into `T_rec`.
 
-T_rec is right-censored when a complete qualifying stability run is not confirmed before the monitoring censor limit. The censor clock begins at `RECOVERY_MONITORING` onset, not challenge onset.
+The event record marks administrative nonconfirmation at the monitoring limit. The clock begins at `RECOVERY_MONITORING` onset. An uncomputable update breaks a consecutive stability run; confirmation exactly at the limit is not qualifying. Backdated latent threshold entry is not independently right-censored at that limit.
 
 The event-level analysis should account for:
 
@@ -77,7 +77,7 @@ The event-level analysis should account for:
 
 Each recovery event also has a locked measurement context containing the active task rule, cognitive-difficulty state, sensory configuration, response-window timing, stimulus distribution and any prespecified event-level cue assignment. Ordinary adaptation is suspended while recovery is measured. A score-relevant context change invalidates the mechanistic event; it is not recoded as faster recovery or ordinary right-censoring. Scientific recovery validity is therefore modeled separately from telemetry completeness.
 
-Candidate models include mixed-effects survival or accelerated-failure-time approaches. Model choice should be driven by the observed data-generating structure in feasibility work, then frozen before pilot inferential analysis.
+Use identical scheduled assessment probes in both randomized arms. For complete scheduled probes, average Y within each child, then estimate the baseline-adjusted between-arm mean difference with participant-level uncertainty. Report observed-probe contrasts separately if probes are unavailable; sensitivity analyses vary missing probe values within [0, tau] under explicit assumptions. Do not assign children without valid probes zero or tau. Use time to actual confirmation, without backdating, for a censoring-aware participant-weighted survival sensitivity analysis. Freeze the final estimation and missingness procedure before pilot inference. Report gate computability and timing coverage on all core-eligible events, with a separate common timing-qualified subset for candidate comparisons.
 
 ## Recovery-score sensitivity analysis
 
