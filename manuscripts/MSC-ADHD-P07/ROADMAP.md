@@ -10,10 +10,10 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 | T02 | Zdefiniować strategie regulacji, kontekst i efekt indywidualny; oddzielić wybór strategii od oceny skuteczności. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
 | T03 | Zbudować symulator polityk stałych i personalizowanych z kontrolą selekcji i carryover. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
 | T04 | Opracować warunkowy protokół porównań wewnątrzosobniczych, z bramką etyczną i bezpieczeństwem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | GO |
-| T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | REVIEW_PENDING |
-| T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+| T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | GO |
+| T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | READY |
 
-Następne zadanie: odbiór T05. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T06 (redakcja/audyt). Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30/12-01)
 
@@ -50,6 +50,6 @@ Kandydacka luka: różnica efektów przydziału podpowiedzi zmiany działania wz
 
 T02 (2 XII): [definicje](study.md), [plan formalny](study.yaml), [estymand i analiza](main.tex). MRT, p=0,5 proponowane; wspólne t0, 30 s; różnica ryzyka, bootstrap osób, braki, efekty indywidualne i niezależna ocena polityk. Protokół roboczy, brak danych. E4: F01–F05, iloraz celu, koniunkcja H1, reset sekwencji, R/q i granice theta, osobne oceny polityki, MCSE. E5: odbiór naukowy T02 GO; T03 odblokowano. W T04 rozstrzygnąć definicję wyniku po przerwaniu bezpieczeństwa.
 
-E5: T02 GO. CI odrębna bramka PR. NO-GO dla badań z ludźmi, klinicznych wniosków, deklaracji pierwszeństwa, publikacji i wdrożenia. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. T01 GO; IDEA/DEFER bez zmian.
+E5: T02 GO. CI osobno. NO-GO: ludzie, wnioski kliniczne, pierwszeństwo, publikacja, wdrożenie. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. T01 GO; IDEA/DEFER bez zmian.
 
-T03 GO E5: [kod](analysis/simulate.py), [config](analysis/config.json), E2 [smoke](results/SMOKE.md), E4 [test](results/REVIEW_SMOKE.md). E5: 16/16, 80 replikacji, 576 pól i SVG identyczne; 22 scenariusze. Pełny NOT_RUN. T04 GO E5: [protokół/G1–G7](study.md), F01–F06; zgody brak, NO-GO empiryczne. T05 E2 [wyniki](results/T05.md); E4 [recenzja](results/T05_REVIEW.md): 25/25, 700+280 dopasowań, REVIEW_PENDING.
+T03 GO E5: [kod](analysis/simulate.py), [config](analysis/config.json), E2 [smoke](results/SMOKE.md), E4 [test](results/REVIEW_SMOKE.md). E5: 16/16, 80 replikacji, 576 pól i SVG identyczne; 22 scenariusze. Pełny NOT_RUN. T04 GO E5: [protokół/G1–G7](study.md), F01–F06; zgody brak, NO-GO empiryczne. T05 GO E5: [wyniki](results/T05_REVIEW.md), 25/25, 700+280; 6 replik, 510 pól identycznych. EB nieskalibrowane. T06 READY.

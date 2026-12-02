@@ -35,3 +35,7 @@ Model logistyczny z losowym interceptem i nachyleniem, zrównoważone sesje, rez
 ## 2026-12-02: T05, szkic 0.4.1
 
 F01–F06: 700 replikacji, 280 dodatkowych dopasowań, przedziały EB i pokrycie, wrażliwość, komparator populacyjny, diagnostyka i eksport. Niewystarczające pokrycie EB; brak walidacji klinicznej i mocy. T05 REVIEW_PENDING.
+
+## 2026-12-02: T05, odbiór E5
+
+GO dla analizy syntetycznej F01–F06. Zgodność blobów, manifestu, wyciągu CSV i ponowne 25/25 testów; sześć dopasowań odtworzono, 510 pól identycznych. Niskie pokrycie EB, brak pełnej analizy mocy i zgód. Wersja manuskryptu 0.4.1 bez zmian. T06 READY do redakcji i audytu, bez autoryzacji publikacji.
