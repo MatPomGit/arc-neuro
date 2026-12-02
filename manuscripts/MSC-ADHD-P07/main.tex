@@ -8,6 +8,8 @@
 
 \usepackage{lmodern}
 
+\usepackage{amsmath}
+
 \usepackage{geometry}
 
 \geometry{margin=27mm}
@@ -18,7 +20,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 0.2.0 | 2 grudnia 2026}
 
 \begin{document}
 
@@ -42,15 +44,39 @@ Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfik
 
 \section{Materiał i metody}
 
-Pierwszorzędowy wskaźnik: różnica efektów przydziału strategii między kontekstami na skali prawdopodobieństwa poprawnego powrotu.
+Projekt zakłada mikrorandomizację przy każdym dostępnym epizodzie błędu. Dostępność $I_{it}=1$ oznacza kwalifikowany błąd uczestnika $i$ w momencie $t$, wykonalność obu podpowiedzi, brak aktywnego okna poprzedniej randomizacji i brak przesłanki przerwania ze względów bezpieczeństwa. Kontekst $C_{it}=1$ oznacza możliwość naprawienia skutku błędu, a $C_{it}=0$ brak takiej możliwości. W obu kontekstach dalszy powrót do tego samego celu musi być możliwy. Kontekst i dostępność ustala się przed przydziałem, niezależnie od późniejszej odpowiedzi.
 
-W dostępnych momentach randomizacji należy przydzielić jedną z dwóch podpowiedzi i modelować interakcję przydziału z ustalonym przed randomizacją kontekstem. Zmienność efektów między osobami wymaga osobnej analizy ze skurczem oszacowań. Należy ustalić reguły kolejnej randomizacji i odstęp między podpowiedziami.
+Przydział $A_{it}=1$ oznacza podpowiedź zmiany następnego działania, $A_{it}=0$ podpowiedź krótkiej pauzy. Obie są wykonalne w obu kontekstach. Proponuje się losowanie Bernoulliego z prawdopodobieństwem $p_{it}=0{,}5$ w każdym dostępnym epizodzie, z rejestracją faktycznej wartości $p_{it}$. Wspólny początek $t_0$ to chwila alokacji. Roboczo przyjmuje się jednakowy pięciosekundowy czas prezentacji i blokady odpowiedzi w obu ramionach oraz pozostałe 25 s na ocenę. Kolejny przydział nie może nastąpić przed zakończeniem 30 s i ewentualnej przerwy bezpieczeństwa. Parametry wymagają kalibracji.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Proponowany wynik $Y_{it}=1$ oznacza pierwszy kwalifikowany powrót w ciągu 30 s od $t_0$, roboczo trzy kolejne poprawne działania zgodne z regułą docelową; $Y_{it}=0$ oznacza pełne, ważne okno bez powrotu. Próby oceny, reguły i okazje odpowiedzi są jednakowe w obu kontekstach i ramionach. Naprawienie skutku wcześniejszego błędu nie jest warunkiem sukcesu. Niepełna obserwacja bez rozpoznanego powrotu oznacza brak wyniku, a nie porażkę. Przerwania bezpieczeństwa i niedostarczenie podpowiedzi rejestruje się osobno; nie wyklucza się obserwacji ze względu na wykonanie strategii. Wynik jest miarą zachowania zadaniowego, nie bezpośrednim pomiarem regulacji emocji.
+
+Rejestr epizodów obejmuje pseudonim uczestnika, sesję, czas, kolejność, historię przed przydziałem, dostępność i przyczyny niedostępności, kontekst, przydział, prawdopodobieństwo, dostarczenie podpowiedzi, wykonanie, wynik i status pomiaru. Populacja, liczebność, kwalifikacja aparatury i ostateczne kryterium powrotu pozostają nieustalone. Przed kontaktem z uczestnikami wymagane są odrębne zgody i kwalifikacja bezpieczeństwa.
 
 \section{Plan analizy}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+Niech $H_{it}$ oznacza historię przed decyzją, a $Y_{it}(a)$ potencjalny wynik przy chwilowym przydziale $a$, przy wcześniejszej historii generowanej przez referencyjny MRT. Główny cel jest ważony dostępnymi epizodami, nie osobami. Definiujemy
+\[
+\Delta_c=E[Y_{it}(1)-Y_{it}(0)\mid C_{it}=c,I_{it}=1],
+\qquad \theta=\Delta_1-\Delta_0.
+\]
+Oczekiwanie obejmuje rozkład historii referencyjnego MRT w danej stracie kontekstu. Randomizacja identyfikuje efekt przydziału w stratach, nie przyczynowy efekt zmiany kontekstu bez jego randomizacji. Wnioskowanie wymaga spójności, dodatniości, sekwencyjnej randomizacji i braku interferencji między uczestnikami. Zależność od wcześniejszych interwencji wewnątrz osoby nie jest wykluczona. H1 przewiduje $\theta>0$ i $\Delta_1>0$. Główny kontrast to $\theta$; $\Delta_1$ jest wynikiem wspierającym, a nie niezależnym potwierdzeniem klinicznym.
+
+Dla kompletnych wyników w dostępnym epizodzie proponuje się estymację opartą na znanym prawdopodobieństwie przydziału:
+\[
+Z_{it}=\frac{A_{it}Y_{it}}{p_{it}}-
+\frac{(1-A_{it})Y_{it}}{1-p_{it}},\qquad
+\widehat{\Delta}_c=\frac{\sum_{it:I=1,C=c}Z_{it}}{n_c},
+\qquad \widehat\theta=\widehat\Delta_1-\widehat\Delta_0.
+\]
+Tutaj $n_c$ jest liczbą wszystkich dostępnych zrandomizowanych epizodów w stracie, a wzór w tej postaci zakłada brak brakujących wyników. Raportuje się kontrasty w punktach procentowych, dwustronne przedziały 95\% z bootstrapem klastrów uczestników i liczebności w każdej kombinacji kontekstu i przydziału. Bootstrap zachowuje wszystkie sesje i epizody wylosowanej osoby. Pokrycie i stabilność przy małej liczbie klastrów należy ocenić w T03; nie raportować kontrastu przy braku dodatniości. Analiza pomocnicza z równą wagą osób dotyczy innego celu; określić dostępność obu kontekstów i raportować wyłączenia.
+
+W przypadku braków pierwotny cel obejmuje wszystkie zrandomizowane epizody. Przy założeniu MAR warunkowo względem historii i przydziału zastosować dodatkowe ważenie odwrotnością oszacowanego prawdopodobieństwa obserwacji; sprawdzić dodatniość i stabilność wag. Analiza kompletnych obserwacji jest pomocnicza. Przedstawić skrajne granice dla brakujących wyników binarnych oraz analizę wrażliwości na MNAR. Powody braków i przerwań raportować według ramienia i kontekstu. Rozważyć pomocniczy kompozyt sukcesu bez przerwania bezpieczeństwa, nie zastępując głównego celu.
+
+Heterogeniczność analizować eksploracyjnie przez hierarchiczny model logistyczny z losowym wyrazem wolnym i skurczem efektu strategii; ewentualne losowe interakcje zależą od informacji w danych. Efekty indywidualne wyrażać jako standaryzowane różnice prawdopodobieństw w określonym rozkładzie historii danej osoby, wraz z niepewnością; pojedynczy wynik nie identyfikuje efektu jednostkowego. Nie porównywać osób wybierających różne strategie jak grup losowanych.
+
+Ocena personalizacji jest odrębnym celem. Dla polityki $\pi(a\mid H,C)$ proponuje się wartość chwilową w referencyjnym rozkładzie dostępnych epizodów, estymowaną na niezależnym zbiorze za pomocą wag $\pi(A\mid H,C)/P(A\mid H,C,I=1)$. Porównać polityki stałe, kontekstową i personalizowaną przy tym samym rozkładzie historii; rozdzielić uczenie i ocenę według osób, a personalizację wewnątrzosobniczą według wcześniejszych i późniejszych bloków z oddzielną oceną. Nie wykorzystywać wyników ocenianych epizodów do doboru polityki. Wartość chwilowa nie jest wartością wdrożenia w długim horyzoncie: zmiany dostępności, selekcja i efekty przeniesienia wymagają odrębnej symulacji scenariuszy sekwencyjnych. Raportować niepewność i wsparcie polityki, bez deklaracji jej przewagi klinicznej.
+
+T03 oceni na danych syntetycznych błąd estymacji, pokrycie przedziałów, stabilność, scenariusze zerowe, heterogeniczność, selekcję, braki i efekty przeniesienia. Wyniki posłużą do uzasadnienia liczebności i reguł analizy; nie są dowodem empirycznym. Wszystkie decyzje ostatecznego protokołu muszą być zamrożone przed dostępem do danych wynikowych.
 
 \section{Status dowodów i granice własności}
 

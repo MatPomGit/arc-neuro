@@ -7,13 +7,13 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P07 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Zdefiniować strategie regulacji, kontekst i efekt indywidualny; oddzielić wybór strategii od oceny skuteczności. | Zapisane definicje, estymand i plan analizy | T01 GO | READY |
+| T02 | Zdefiniować strategie regulacji, kontekst i efekt indywidualny; oddzielić wybór strategii od oceny skuteczności. | Zapisane definicje, estymand i plan analizy | T01 GO | REVIEW_PENDING |
 | T03 | Zbudować symulator polityk stałych i personalizowanych z kontrolą selekcji i carryover. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
 | T04 | Opracować warunkowy protokół porównań wewnątrzosobniczych, z bramką etyczną i bezpieczeństwem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02 (dokumentacja metodologiczna). Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: odbiór T02; T03 po odbiorze. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30/12-01)
 
@@ -48,6 +48,6 @@ Odrębność na [HEAD E3](https://github.com/MatPomGit/arc-neuro/tree/80c9f1877c
 
 Kandydacka luka: różnica efektów przydziału podpowiedzi zmiany działania względem pauzy na prawdopodobieństwo powrotu w 30 s między kontekstami naprawialnym i nienaprawialnym. Naprawialność przed alokacją, obie strategie wykonalne i powrót do wspólnego celu możliwy w obu kontekstach. Wspólne t0 i równe okna oceny; pauza nie może mechanicznie skracać czasu powrotu. Odróżnić brak powrotu, brak pomiaru i przerwanie bezpieczeństwa. Pauza nie jest reinterpretacją, recovery nie jest kliniczną regulacją emocji.
 
-T02: efekt przydziału A w stratach kontekstu C, nie przyczynowy efekt C bez jego randomizacji. Gdy C zależy od historii, określić referencyjny rozkład historii. Log dostępności, znane prawdopodobieństwa, dodatniość, brak nakładania podpowiedzi, zależność epizodów od wcześniejszych decyzji. Oddzielić moderację, efekty indywidualne (skurcz, niepewność, powtórzenia) i wartość polityki (stałe reguły, niezależna ocena poza próbką uczenia, carryover). Symulacja nie zastąpi badania. Nie deklarować nowości samej personalizacji.
+T02 (2 XII): [definicje](study.md), [plan formalny](study.yaml), [estymand i analiza](main.tex). MRT, p=0,5 proponowane; wspólne t0, 30 s; różnica ryzyka, bootstrap osób, braki, efekty indywidualne i niezależna ocena polityk. Kryterium powrotu i 5 s podpowiedzi robocze; T03 wymaga odbioru T02. Protokół niezamrożony, brak wyników empirycznych. T02 REVIEW_PENDING.
 
-E5 (2 XII): odbiór naukowy F01–F04 na HEAD E4; GO dla dokumentacyjnego T02. CI odrębna bramka PR. NO-GO dla badań z ludźmi, klinicznych wniosków, deklaracji pierwszeństwa, publikacji i wdrożenia. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. Historycznie checkout/audit-live UNAVAILABLE (DNS); w E4 nie uruchomiono walidatorów ani symulacji. T01 GO, T02 READY; IDEA/DEFER bez zmian.
+E5 (2 XII): odbiór naukowy F01–F04 na HEAD E4; GO dla dokumentacyjnego T02. CI odrębna bramka PR. NO-GO dla badań z ludźmi, klinicznych wniosków, deklaracji pierwszeństwa, publikacji i wdrożenia. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. Historycznie checkout/audit-live UNAVAILABLE (DNS); w E4 nie uruchomiono walidatorów ani symulacji. T01 GO; IDEA/DEFER bez zmian.

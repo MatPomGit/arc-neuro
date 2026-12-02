@@ -4,12 +4,26 @@
 
 ## Projekt badania
 
-**Przedmiot:** Indywidualny dobór strategii regulacji i skuteczność w kontekście.
+Prospektywny projekt mikrorandomizowany (MRT), właściciel naukowy Mateusz Pomianek. H1 pozostaje hipotezą roboczą z main.tex: większy efekt podpowiedzi zmiany działania w kontekście naprawialnym. Szczegóły estymandu i analizy: [manuskrypt](main.tex); [formalny plan](study.yaml). Populacja, liczebność i kryterium powrotu wymagają kwalifikacji przed badaniem. Odrębność: [T01](ROADMAP.md).
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** `MSC-ADHD-P01`.
+| Pole | Definicja proponowana, niezwalidowana |
+| --- | --- |
+| I | Dostępność epizodu przed alokacją: kwalifikowany błąd, obie strategie możliwe, brak trwającego okna i przerwania bezpieczeństwa. |
+| C=1 | Przed alokacją istnieje legalna możliwość naprawy skutku błędu. |
+| C=0 | Skutek błędu nieodwracalny; dalsze działanie do wspólnego celu nadal możliwe. |
+| A=1 | Podpowiedź wskazująca zmianę następnego działania, nie wymuszenie naprawy. |
+| A=0 | Podpowiedź krótkiej pauzy; bez instrukcji zmiany działania. |
+| p | Proponowana niezależna randomizacja Bernoulliego 0,5 w każdym dostępnym epizodzie; zapis faktycznego p. |
+| t0 | Chwila alokacji, wspólny początek dla obu ramion; taki sam czas prezentacji podpowiedzi i blokady odpowiedzi. |
+| Y | 1: pierwszy kwalifikowany powrót do wspólnego celu w 30 s od t0; 0: ważne kompletne okno bez powrotu; brak: pomiar niemożliwy lub niekompletny bez stwierdzonego powrotu. |
+
+Kandydat kryterium powrotu: trzy kolejne poprawne działania zgodne z regułą docelową w identycznym zadaniu oceny. Oba ramiona mają taką samą liczbę i dostępność okazji odpowiedzi; naprawa skutku nie jest warunkiem sukcesu. Proponowany wspólny czas podpowiedzi i blokady: 5 s; pozostałe 25 s na ocenę w obu ramionach. Progi i czas wymagają kalibracji, nie stanowią zamrożonego protokołu. Nie randomizować ponownie przed końcem 30 s i zakończeniem ewentualnej przerwy bezpieczeństwa. Nie usuwać epizodów według wykonania strategii lub wielkości późniejszego zakłócenia.
+
+Główny estymand: theta = Delta_1 - Delta_0, różnica efektów przydziału na skali prawdopodobieństwa między C=1 i C=0, w populacji dostępnych epizodów przy historii generowanej przez referencyjny MRT. H1 przewiduje theta > 0 i Delta_1 > 0; główny kontrast theta, Delta_1 wspierający. Raportować oba z niepewnością, bez utożsamiania różnicy kontekstów z efektem manipulacji C.
+
+Rejestrować pseudonim, sesję, kolejność i czas epizodu, historię przed alokacją, dostępność z powodem, C, A, p, faktyczne dostarczenie i wykonanie, wynik, status pomiaru, powód przerwania. Rozdzielić brak wyniku, brak powrotu, bezpieczeństwo oraz odstępstwo od przydziału. Szczegółowa analiza w main.tex; nie traktować predykcji, wyboru własnego ani przyjęcia podpowiedzi jako efektu randomizacji.
+
+T03 ma ocenić syntetycznie błąd, pokrycie CI, selekcję, carryover, brak danych, heterogeniczność i wartość polityk; nie ustala skuteczności klinicznej ani nie uruchamia badania. Powiązanie: MSC-ADHD-P01 (pomiar recovery niezweryfikowany); wspólna próba nie stanowi replikacji.
 
 ## Stanowisko badawcze
 

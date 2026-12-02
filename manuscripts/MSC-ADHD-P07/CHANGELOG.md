@@ -3,3 +3,7 @@
 ## 2026-11-29: punkt odniesienia dokumentacji
 
 Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ADHD-P07). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+## 2026-12-02: T02, szkic 0.2.0
+
+Zdefiniowano projekt MRT, kontekst, przydział, wynik 30 s, estymand różnicy ryzyka, braki danych, heterogeniczność i ocenę polityki. Oznaczenie 0.x odzwierciedla niezatwierdzony szkic zgodnie ze standardem ARC; historyczne oznaczenie 1.0.0 pozostaje w Git. Parametry robocze, brak zamrożenia i danych empirycznych; IDEA/DEFER bez zmian.

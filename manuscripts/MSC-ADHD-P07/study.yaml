@@ -1,9 +1,9 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Prospektywny plan T02, 2026-12-02; definicje w study.md, analiza w main.tex. Parametry niezatwierdzone; null oznacza brak ustalenia.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P07",
   "study_type": "empirical",
-  "research_question": null,
+  "research_question": "Czy efekt przydziału podpowiedzi zmiany działania względem pauzy na poprawny powrót w 30 s jest większy w kontekście naprawialnym niż nienaprawialnym?",
   "hypotheses": [
     {
       "id": "H1",
@@ -12,24 +12,26 @@
     }
   ],
   "design": {
-    "type": "W dostępnych momentach randomizacji należy przydzielić jedną z dwóch podpowiedzi i modelować interakcję przydziału z ustalonym przed randomizacją kontekstem. Zmienność efektów między osobami wymaga osobnej analizy ze skurczem oszacowań. Należy ustalić reguły kolejnej randomizacji i odstęp między podpowiedziami.",
-    "unit_of_analysis": null,
+    "type": "MRT, randomizacja Bernoulliego na dostępnym epizodzie; proponowane p=0,5, kontekst przed alokacją, wspólne t0 i równe okna 30 s, bez nakładania interwencji.",
+    "unit_of_analysis": "Dostępny zrandomizowany epizod, zagnieżdżony w uczestniku i sesji; główny cel ważony epizodami.",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
       "name": "różnica efektów przydziału strategii między kontekstami na skali prawdopodobieństwa poprawnego powrotu",
-      "unit": null,
-      "definition": "różnica efektów przydziału strategii między kontekstami na skali prawdopodobieństwa poprawnego powrotu; operacjonalizacja według manuskryptu."
+      "unit": "Różnica prawdopodobieństw (raport w punktach procentowych).",
+      "definition": "theta = Delta_1 - Delta_0; Delta_c = E[Y(1)-Y(0) | C=c,I=1] pod referencyjnym rozkładem historii MRT. Y=1 dla kwalifikowanego powrotu w 30 s od alokacji, 0 dla kompletnego ważnego okna bez powrotu, brak przy niepełnej obserwacji bez rozpoznanego powrotu. C=1 naprawialny, C=0 nienaprawialny; A=1 zmiana działania, A=0 pauza."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem."
+      "Główny kontrast theta: estymacja różnic ryzyka w stratach kontekstu z ważeniem odwrotnością znanego prawdopodobieństwa przydziału; 95% CI z bootstrapem uczestników, ocena pokrycia T03.",
+      "Delta_1 wspierający H1; nie interpretować jako efekt C ani efekt wykonania strategii. Analiza czułości na ważenie uczestnikami, braki, selekcję, carryover.",
+      "Eksploracyjny hierarchiczny model efektów indywidualnych ze skurczem i niepewnością; polityka oceniana poza próbą uczącą, względem stałych strategii, z odrębnym estymandem."
     ],
-    "validation": "Zakres: Indywidualny dobór strategii regulacji i skuteczność w kontekście. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "T03: syntetyczne scenariusze z prawdą referencyjną, błąd i pokrycie CI, brak danych, dodatniość, carryover, selekcja oraz ocena polityki. Parametry i kryterium powrotu są propozycją, protokół niezamrożony. Przed badaniem kwalifikacja pomiaru, populacja i N, zgody #45."
   },
   "evidence": {
     "empirical_results": "not_available",
