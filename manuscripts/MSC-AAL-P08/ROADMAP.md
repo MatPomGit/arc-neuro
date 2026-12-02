@@ -5,13 +5,13 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-AAL-P08 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Zdefiniować intencję prospektywną, przerwanie i okno wznowienia; wyrównać ekspozycję przypomnień. | Jawne definicje, estymand i protokół | T01 GO | NOT_VERIFIED |
-| T03 | Zbudować scenariusze przypomnień kontekstowych i czasowych z kontrolą opóźnienia. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
+| T02 | Zdefiniować intencję prospektywną, przerwanie i okno wznowienia; wyrównać ekspozycję przypomnień. | Jawne definicje, estymand i protokół | T01 GO | PASS |
+| T03 | Zbudować scenariusze przypomnień kontekstowych i czasowych z kontrolą opóźnienia. | Reprodukowalna procedura lub kod Python i testy | T02 | NOT_VERIFIED |
 | T04 | Przeprowadzić pilotaż kontrbalansowania i weryfikację bezpieczeństwa po wymaganych zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Oszacować prawdopodobieństwo i czas wznowienia, uwzględniając cenzorowanie. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-T02 E4 (03.12): F01–F07 po recenzji `53a1ddab1b771064816bde1999968f38a12d8669`; [study.md](study.md), [study.yaml](study.yaml), main.tex 0.9.3. Odbiór E5 otwarty. HOLD bez zmian.
+T02 E5 (03.12): F01–F07 odebrane zakresowo na `109e9ba7b8dc1ff2086bd4f2e19f67a815c2727e`; study.md, study.yaml, main.tex 0.9.3. T03 offline GO; CI osobno, HOLD.
 
 Historyczny przegląd 30.11–01.12: wstępna odrębność i warunkowa nowość; pierwotna macierz niedostępna. HOLD bez zmian.
 
