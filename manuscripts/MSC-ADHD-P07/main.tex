@@ -20,7 +20,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.3.1 | 2 grudnia 2026}
+\date{Szkic naukowy, wersja 0.3.2 | 2 grudnia 2026}
 
 \begin{document}
 
@@ -48,7 +48,7 @@ Projekt zakłada mikrorandomizację przy każdym dostępnym epizodzie błędu. D
 
 Przydział $A_{it}=1$ oznacza podpowiedź zmiany następnego działania, $A_{it}=0$ podpowiedź krótkiej pauzy. Obie są wykonalne w obu kontekstach. Proponuje się losowanie Bernoulliego z prawdopodobieństwem $p_{it}=0{,}5$ w każdym dostępnym epizodzie, z rejestracją faktycznej wartości $p_{it}$. Wspólny początek $t_0$ to chwila alokacji. Roboczo przyjmuje się jednakowy pięciosekundowy czas prezentacji i blokady odpowiedzi w obu ramionach oraz pozostałe 25 s na ocenę. Kolejny przydział nie może nastąpić przed zakończeniem 30 s i ewentualnej przerwy bezpieczeństwa. Parametry wymagają kalibracji. Podpowiedzi należy wyrównać pod względem czasu, obciążenia i informacji o regule. Kontrast dotyczy przydziału pakietu podpowiedzi, nie wyizolowanego mechanizmu emocjonalnego.
 
-Proponowany wynik $Y_{it}=1$ oznacza pierwszy kwalifikowany powrót w ciągu 30 s od $t_0$, roboczo trzy kolejne poprawne działania zgodne z regułą docelową; $Y_{it}=0$ oznacza pełne, ważne okno bez powrotu. Próby oceny, reguły i okazje odpowiedzi są jednakowe w obu kontekstach i ramionach. Naprawienie skutku wcześniejszego błędu nie jest warunkiem sukcesu. Okazje oceny mają wspólny, ustalany przed badaniem harmonogram po upływie 5 s i do 30 s włącznie. Błąd lub brak odpowiedzi w zaplanowanej okazji resetuje licznik; luka techniczna przerywa sekwencję i bez uprzednio stwierdzonego sukcesu oznacza niepełny pomiar. Nie łączy się poprawnych odpowiedzi przez lukę. Sukces następuje w chwili trzeciej kolejnej poprawnej odpowiedzi. Harmonogram i reguły ważności wymagają kalibracji. Niepełna obserwacja bez rozpoznanego powrotu oznacza MISSING tylko dla dobrze zdefiniowanego wyniku; klasyfikacja zatrzymania jest odrębna. Przerwania bezpieczeństwa i niedostarczenie podpowiedzi rejestruje się osobno; nie wyklucza się obserwacji ze względu na wykonanie strategii. Wynik jest miarą zachowania zadaniowego, nie bezpośrednim pomiarem regulacji emocji.
+Proponowany wynik $Y_{it}=1$ oznacza pierwszy kwalifikowany powrót w ciągu 30 s od $t_0$, roboczo trzy kolejne poprawne działania zgodne z regułą docelową; $Y_{it}=0$ oznacza pełne, ważne okno bez powrotu. Próby oceny, reguły i okazje odpowiedzi są jednakowe w obu kontekstach i ramionach. Naprawienie skutku wcześniejszego błędu nie jest warunkiem sukcesu. Okazje oceny mają wspólny, ustalany przed badaniem harmonogram po upływie 5 s i do 30 s włącznie. Błąd lub brak odpowiedzi w zaplanowanej okazji resetuje licznik; luka techniczna przerywa sekwencję i bez uprzednio stwierdzonego sukcesu wymaga odrębnej klasyfikacji według protokołu. Nie łączy się poprawnych odpowiedzi przez lukę. Sukces następuje w chwili trzeciej kolejnej poprawnej odpowiedzi. Harmonogram i reguły ważności wymagają kalibracji. Niepełna obserwacja bez rozpoznanego powrotu oznacza MISSING tylko dla dobrze zdefiniowanego wyniku; klasyfikacja zatrzymania jest odrębna. Przerwania bezpieczeństwa i niedostarczenie podpowiedzi rejestruje się osobno; nie wyklucza się obserwacji ze względu na wykonanie strategii. Wynik jest miarą zachowania zadaniowego, nie bezpośrednim pomiarem regulacji emocji.
 
 Rejestr epizodów obejmuje pseudonim uczestnika, sesję, czas, kolejność, historię przed przydziałem, dostępność i przyczyny niedostępności, kontekst, przydział, prawdopodobieństwo, dostarczenie podpowiedzi, wykonanie, wynik i status pomiaru. Populacja, liczebność, kwalifikacja aparatury i ostateczne kryterium powrotu pozostają nieustalone. Przed kontaktem z uczestnikami wymagane są odrębne zgody i kwalifikacja bezpieczeństwa.
 
@@ -58,7 +58,7 @@ Kandydacka populacja obejmuje pełnoletnie osoby z potwierdzonym ADHD, zdolne do
 
 Zatrzymanie na życzenie uczestnika, w razie dyskomfortu lub awarii ma pierwszeństwo przed badaniem. Nie wznawia się procedury bez dobrowolnej zgody i potwierdzenia bezpieczeństwa. Udokumentowany sukces przed zatrzymaniem zachowuje wartość $Y=1$, a przerwanie bezpieczeństwa jest rejestrowane osobno. Jeśli zatrzymanie uniemożliwia wykonanie zadania przed sukcesem, wynik oznacza się jako TRUNCATED, nie jako zwykły brak MAR. Proponowany odrębny kompozyt sukcesu bez przerwania bezpieczeństwa przyjmuje 1 dla sukcesu bez przerwania w całym oknie 30 s, 0 dla udokumentowanego STOP lub znanego $Y=0$, a brak w pozostałych nierozstrzygniętych przypadkach. Wcześniejsza luka i zatrzymanie uniemożliwiające rozstrzygnięcie sukcesu oznaczają TRUNCATED\_AMBIGUOUS. Nie zastępuje H1; zmiana głównego estymandu wymaga odrębnego zatwierdzenia i symulacji. Bez rozwiązania problemu TRUNCATED nie wolno rozpocząć badania.
 
-Szczegółowy protokół warunkowy i rejestr bramek G1--G7 znajdują się w \texttt{study.md}. Przed pilotażem wymagane są G1a, G2a i G3--G6 dla tej fazy oraz odrębna zgoda; po G7 wymagane G2b, G1b i ponowne potwierdzenie G3--G6 dla pełnego badania. Każda faza wymaga rzeczywistych decyzji; obecnie NO-GO. Dane pseudonimizowane nie są anonimowe; przyjęto zasadę minimalizacji, oddzielenia klucza, ograniczenia dostępu i zatwierdzenia retencji przez administratora. Nie potwierdzono żadnej formalnej zgody. Symulator jest reprodukowalny, ale nie potwierdza tolerancji zadania, trafności pomiaru ani mocy badania.
+Szczegółowy protokół warunkowy i rejestr bramek G1--G7 znajdują się w \texttt{study.md}. Przed pilotażem wymagane są G1a, G2a i G3--G6 dla tej fazy oraz odrębna zgoda; po G7 wymagane G2b, G1b i ponowne potwierdzenie G3--G6 dla pełnego badania. Pilotaż służy ocenie wykonalności i jakości, bez rozstrzygania H1; randomizowane epizody wymagają uprzednio zatwierdzonego postępowania przy TRUNCATED. Każda faza wymaga rzeczywistych decyzji; obecnie NO-GO. Dane pseudonimizowane nie są anonimowe; przyjęto zasadę minimalizacji, oddzielenia klucza, ograniczenia dostępu i zatwierdzenia retencji przez administratora. Nie potwierdzono żadnej formalnej zgody. Symulator jest reprodukowalny, ale nie potwierdza tolerancji zadania, trafności pomiaru ani mocy badania.
 
 \section{Plan analizy}
 
@@ -88,7 +88,7 @@ T03 oceni na danych syntetycznych błąd estymacji, pokrycie przedziałów, moc 
 
 \section{Status dowodów i granice własności}
 
-Koncepcja figuruje w katalogu programu ARC Neuro jako MSC-ADHD-P07 (IDEA/DEFER). Metadane \texttt{paper.json} wskazują właściciela repozytoryjnego lokalnego (MatPomGit/arc-neuro), przy nieustalonym identyfikatorze projektu. Właścicielem naukowym jest Mateusz Pomianek. Nie oznacza to zatwierdzenia protokołu, praw do danych ani publicznej rejestracji projektu.
+Koncepcja figuruje w katalogu programu ARC Neuro jako MSC-ADHD-P07 (IDEA/DEFER). Metadane \texttt{paper.json} wskazują lokalne repozytorium kanoniczne programu, przy nieustalonym identyfikatorze projektu. Właścicielem naukowym jest Mateusz Pomianek. Nie oznacza to zatwierdzenia protokołu, praw do danych ani publicznej rejestracji projektu.
 
 Zamrożenie estymandu i reguł analizy musi nastąpić przed dostępem do danych.
 

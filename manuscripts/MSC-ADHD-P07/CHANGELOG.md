@@ -23,3 +23,7 @@ Warunkowy protokół dorosłych z ADHD, robocze dwie sesje po 20 okazji, procedu
 ## 2026-12-02: T04, szkic 0.3.1
 
 F01–F06: rozdzielenie bramek przed i po pilotażu, konkret zadania i harmonogram, tabela zdarzeń i kompozyt, wymagania DGP, role, wycofanie i zawieszenie, spójność planu i własności. Parametry robocze, zgody niepotwierdzone, brak realizacji empirycznej.
+
+## 2026-12-02: T04, szkic 0.3.2
+
+Odbiór dokumentacyjny F01–F06; usunięto identyfikator repozytorium z LaTeX (regresja test_manuscript_tex), zachowano własność w paper.json. Uściślono pilotaż i klasyfikację luk. GO dokumentacyjne T04, T05 tylko syntetycznie, zgody NOT_VERIFIED; CI odrębnie.
