@@ -11,7 +11,7 @@ Plan prospektywny: [projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 | T05 | Porównać obciążenie, błędy i czas; kontrolować kompromis szybkość–dokładność. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: dokumentacyjny T02; odbiór zakresowy T01 GO. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: odbiór T02; projekt protokołu w study.md, study.yaml i main.tex 0.1.10. T03 po odbiorze. CI niezweryfikowane. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30 i 2026-12-01)
 
