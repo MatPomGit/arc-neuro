@@ -21,7 +21,7 @@ Rekonstrukcja PR #107: pomiar po 14 dniach; brak dowodów kwalifikacji i pierwot
 
 ## T01. Macierz dowodów i kwalifikacja (2026-12-02)
 
-Kwerenda celowana, nie systematyczna, 2.12.2026. Pełny log E2 nie zachowany. E4: wyszukiwarka i PubMed; identyfikatory 36331068, 36561637, 34539455, 25844638, 42199316, 39441503, 41260369; dodatkowo `Schultz 1605744 ADHD serious video games transfer 2005 2021`, `Westwood 2023 computerized cognitive training ADHD meta-analysis PMC10208955`, `Braingame Brian Dovis 2015 89 children placebo nonspecific effects training ADHD`, `The effectiveness of serious games for training of attention and executive functions follow-up 2026`, `RAGE Control anger control training 10 sessions two weeks final visit 34539455`. Bez formalnej oceny ryzyka błędu i niezależnej selekcji. PubMed 36331068: odczyt abstraktu. PubMed 25844638, 42199316, 34539455: niepełne strony; użyto indeksowanych abstraktów i fragmentów HTML PMC/wydawcy. Pozostałe źródła: rekordy i fragmenty, nie pełne teksty.
+Kwerenda celowana, nie systematyczna, 2.12.2026. Log E2 niepełny. E4: wyszukiwarka i PubMed; identyfikatory 36331068, 36561637, 34539455, 25844638, 42199316, 39441503, 41260369; dodatkowo `Schultz 1605744 ADHD serious video games transfer 2005 2021`, `Westwood 2023 computerized cognitive training ADHD meta-analysis PMC10208955`, `Braingame Brian Dovis 2015 89 children placebo nonspecific effects training ADHD`, `The effectiveness of serious games for training of attention and executive functions follow-up 2026`, `RAGE Control anger control training 10 sessions two weeks final visit 34539455`. Bez formalnej oceny ryzyka błędu i niezależnej selekcji. PubMed 36331068: odczyt abstraktu. PubMed 25844638, 42199316, 34539455: niepełne strony; użyto indeksowanych abstraktów i fragmentów HTML PMC/wydawcy. Pozostałe źródła: rekordy i fragmenty, nie pełne teksty.
 
 | Źródło | Dowód i ograniczenie |
 | --- | --- |
@@ -56,4 +56,4 @@ E5 (2.12.2026): F01–F04 odebrane, GO tylko dla T02; odrębność P01/P08 warun
 
 T02 E2/E4/E5 (2.12.2026): [projekt](study.md), [plan](study.yaml), [manuskrypt](main.tex), [F01–F05](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6145548795) odebrane koncepcyjnie, 0.2.1. GO dla T03 syntetycznego. [CI 46821854487](https://github.com/MatPomGit/arc-neuro/actions/runs/46821854487) dla `98bdd10a467e1dcda945771c58384c404c8c32ac`: kontrakt, budżety, unit tests i schema PASS; pełny CI IN_PROGRESS. Brak zgód, danych, N i zamrożenia. IDEA/DEFER.
 
-T03 E2: [kod i konfiguracja](analysis/README.md), [testy](tests/test_simulation.py), [stan obliczeń](results/T03.md). 11/11 testów, smoke 4/4 PASS; pełna siatka NOT_RUN. T04–T06 BLOCKED. Bez badań i merge.
+T03 E2/E4: [kod i konfiguracja](analysis/README.md), [testy](tests/test_simulation.py), [stan obliczeń](results/T03.md). 15/15 testów, screen 51/51, pilot 36/36; pełny grid NOT_RUN. F03/F05 PARTIAL. T04–T06 BLOCKED. Bez badań i merge.

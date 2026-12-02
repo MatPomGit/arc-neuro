@@ -1,14 +1,17 @@
 # T03: syntetyczna ocena wykonalności
 
-Kod Python, NumPy/SciPy/statsmodels, wersje wspólnego środowiska CI ARC. Wyłącznie dane syntetyczne. Z katalogu manuskryptu:
+Kod Python, NumPy/SciPy/statsmodels ze wspólnego środowiska CI ARC. Wyłącznie dane syntetyczne. Z katalogu manuskryptu:
 
-    python3 -m unittest discover -s tests -v
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+    python3 -B -m unittest discover -s tests -v
     bash analysis/run.sh --mode smoke --out /tmp/p08-smoke
-    bash analysis/run.sh --mode full --out /tmp/p08-full
-    bash analysis/run.sh --mode sensitivity --out /tmp/p08-mnar
+    bash analysis/run.sh --mode screen --method gee --out /tmp/p08-screen
+    bash analysis/run.sh --mode pilot --method gee --out /tmp/p08-pilot
 
-Tryb full jest kosztowny (500 replikacji, B=1000, M=20); nie jest wykonywany automatycznie w CI. Smoke nie stanowi oceny mocy ani pokrycia. Oddzielny kandydat GEE: --method gee (nie dobór na podstawie efektu). GLMM: 15-punktowa kwadratura Gaussa-Hermite'a, maksymalizacja marginalnej wiarygodności i standaryzacja; prawda DGP: niezależna 41-punktowa kwadratura, kalibracja marginalnych różnic ryzyka. Wszystkie sloty i formy mają wspólne wagi. Efekt praktyki zależny od ramienia i efekt retencji mogą być nierozróżnialne, kalibracja utrzymuje docelowy kontrast całkowity.
+Etapowe budżety: smoke 2 x 2 x 1 x 5; screen 17 x 3 x 1 x 5; pilot 3 x 12 x 2 x 19; targeted 3 x 100 x 5 x 99; sensitivity 2 x 9 x 20 x 3 x 39; full 17 x 500 x 20 x 1000 (scenariusze x R x M x B; sensitivity dodatkowo przesunięcia). Ostatnie trzy tryby kosztowne i niewykonywane automatycznie; full wymaga odrębnego budżetu. Testy nie stanowią wiarygodnej oceny mocy.
 
-Imputacja jest przybliżonym kandydatem hierarchicznym (model logistyczny z regularyzacją, przybliżenie Laplace'a i wspólny losowy intercept), nie zatwierdzonym MI. Bootstrap klastrowy w warstwach/ramionach, nowe ID przez indeksy wierszy, pełna ponowna imputacja, próg sukcesu 90%. Wrażliwość MNAR: 9 kombinacji przesunięć logitu. Nie imputuje się wyników niedefiniowalnych lub niedozwolonych. Wersje, seed, parametry i hasze źródeł w manifest.json. Progi 20/30/45 wynikają ze wspólnej historii. Wartość missing to bazowe ryzyko nieobecności na wizycie, nie gwarantowany odsetek utraconych uczestników; raportować uzyskane braki. Brak danych, zgód, klinicznego N, empirycznej walidacji zadań i dowodu skuteczności.
+GLMM: kwadratura GH 15 węzłów (kontrole 31/61), marginalna wiarygodność, kontrola gradientu i granic wariancji. GEE: working independence, bez deklaracji korekty małopróbkowej. Standaryzacja warunkowa względem formy bazowej, dwóch pozostałych dopuszczalnych sekwencji i 8 slotów. Prawda DGP: GH 41 i niezależne całkowanie w testach. Kalibracja całkowitego efektu utrzymuje docelowy kontrast mimo różnic praktyki, nie identyfikuje mechanizmu retencji.
 
-Do pełnego odbioru T03: wykonać i ocenić siatkę Monte Carlo, kontrolę numeryczną kwadratury i regułę GLMM/GEE, stabilność B/M oraz testy skrajnych scenariuszy i braków. Wyniki smoke nie mogą zastąpić tego odbioru.
+Imputacja pozostaje przybliżonym kandydatem hierarchicznym, nie zatwierdzonym MI. Wykorzystuje inne wizyty; wspólny RE jest przybliżeniem. Bootstrap osób w warstwach/ramionach, nowe ID, ponowna imputacja, próg sukcesu 90%. Niezależne strumienie danych i estymacji, sparowane scenariusze/metody/delta. Benchmark pełnych danych i oracle-IPW używa prawdy DGP wyłącznie w diagnostyce; nie jest estymatorem danych rzeczywistych. Raport pokrycia warunkowego i awarii oraz MCSE. Przesunięcia logitu i skrajne 0/1 wyłącznie dla definiowalnych dopuszczalnych braków. Wartość missing to bazowe ryzyko nieobecności na wizycie, nie odsetek utraconych uczestników. Wersje, seed, parametry i hasze w manifest.json. Progi z jednej historii; dodatkowy blok diagnostyczny nie wchodzi do głównego kontrastu.
+
+Wyniki i ograniczenia: [T03.md](../results/T03.md). Nie wybrano finalnego estymatora, nie zatwierdzono N, nie zamrożono protokołu, nie uzyskano zgód. Wymagana ocena docelowego M/B, właściwości MI/CI i empiryczna walidacja po odrębnych zgodach. Bez badań z ludźmi.

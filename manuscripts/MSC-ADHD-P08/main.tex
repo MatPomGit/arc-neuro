@@ -19,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.2.1 | 2 grudnia 2026}
+\date{Szkic naukowy, wersja 0.2.2 | 2 grudnia 2026}
 
 \begin{document}
 
@@ -49,11 +49,11 @@ Jedna rejestracja do 45 s (lub wcześniejszego rozstrzygnięcia wszystkich prog�
 
 \section{Plan analizy}
 
-Niech $S$ oznacza permutację form, $j$ zaplanowany slot, a $X$ cechy wyjściowe. Dla definiowalnych wyników $Y_j(a,t,S)$ docelowe prawdopodobieństwo przydziału wynosi
+Niech $S$ oznacza permutację form, $j$ zaplanowany slot, a $X$ cechy wyjściowe, w tym formę bazową $F_0$. Dla definiowalnych wyników $Y_j(a,t,S)$ docelowe prawdopodobieństwo przydziału wynosi
 \[
-p(a,t)=E_X\left[\frac{1}{6}\sum_S\frac{1}{8}\sum_{j=1}^8 E\{Y_j(a,t,S)\mid X\}\right].
+p(a,t)=E_X\left[\frac{1}{2}\sum_{S:F(S,0)=F_0}\frac{1}{8}\sum_{j=1}^8 E\{Y_j(a,t,S)\mid X\}\right].
 \]
-Główny kontrast ITT przy założeniu istnienia wyników:
+Warunkowo uśrednia się dwie sekwencje zgodne z formą bazową. Główny kontrast ITT przy założeniu istnienia wyników:
 \[
 \Delta_{14}=p(1,14)-p(0,14).
 \]
@@ -64,7 +64,7 @@ Drugorzędowo, eksploracyjnie:
 \]
 Ostatni kontrast opisuje zmianę efektu w czasie, nie indywidualną retencję mechanizmu ani różnicę istotności. Pomiar podczas gry jest odrębny.
 
-Proponuje się model Bernoulliego z łączem logitowym i losowym interceptem uczestnika, ze stałymi efektami ramienia, czasu, interakcji, wyniku wyjściowego, formy, slotu i czynników randomizacji. Marginalna standaryzacja obejmie całkowanie efektu losowego; przedziały 95\% zostaną oszacowane przez bootstrap osób w ramionach i warstwach z nowymi identyfikatorami klastrów i ponowną imputacją w każdej replikacji, po sprawdzeniu jego właściwości w symulacji. Główny kontrast będzie oceniany dwustronnie przy poziomie 0,05. Kontrasty drugorzędowe pozostaną eksploracyjne. Adherencja i zmiana leczenia nie zmieniają przydziału analitycznego, jeśli wynik istnieje. Nie imputuje się wyników, które nie mogą istnieć; ich wystąpienie uniemożliwia interpretację pełnego behawioralnego kontrastu ITT. Raportuje się odrębnie dostępność sensownej oceny i ograniczenie identyfikacji.
+Proponuje się model Bernoulliego z łączem logitowym i losowym interceptem uczestnika, ze stałymi efektami ramienia, czasu, interakcji, wyniku wyjściowego, formy bazowej i bieżącej, slotu i czynników randomizacji. Marginalna standaryzacja obejmie całkowanie efektu losowego; przedziały 95\% zostaną oszacowane przez bootstrap osób w ramionach i warstwach z nowymi identyfikatorami klastrów i ponowną imputacją w każdej replikacji, po sprawdzeniu jego właściwości w symulacji. Główny kontrast będzie oceniany dwustronnie przy poziomie 0,05. Kontrasty drugorzędowe pozostaną eksploracyjne. Adherencja i zmiana leczenia nie zmieniają przydziału analitycznego, jeśli wynik istnieje. Nie imputuje się wyników, które nie mogą istnieć; ich wystąpienie uniemożliwia interpretację pełnego behawioralnego kontrastu ITT. Raportuje się odrębnie dostępność sensownej oceny i ograniczenie identyfikacji.
 
 Braki będą raportowane według przyczyny, ramienia i czasu, z pełnymi mianownikami. Plan zakłada MAR warunkowo względem uwzględnionych predyktorów, wielopoziomową imputację definiowalnych braków na poziomie prób, także bazowych przed agregacją do ośmiu slotów oraz analizę MNAR z przesunięciem logitu brakujących odpowiedzi i skrajnymi scenariuszami. Reguła wyboru modelu w przypadku braku zbieżności, połączenie imputacji z bootstrapem, liczebność i właściwości zadań wymagają oceny syntetycznej przed zamrożeniem planu. Nie wolno rozpocząć badania bez wymaganych zgód etycznych, ochrony danych i kwalifikacji aparatury.
 
