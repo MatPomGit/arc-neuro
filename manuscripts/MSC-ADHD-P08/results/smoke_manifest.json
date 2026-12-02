@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "mode": "smoke",
+  "method": "glmm",
+  "seed": 20261202,
+  "config_sha256": "a8c6ff34eeb98d85459b5f8d2cd3658733e3756d1e0abd1b9c0f8b2135f7077b",
+  "sources": {
+    "tasks.py": "14930983e03edd692b4142449c83695bf729cb3f6facbf6fd30c99839c031f1a",
+    "simulate.py": "83b99f0a489176883706a02c020a19947e50178363c5f48d00864161aa4beba9",
+    "estimators.py": "bfca11713d8007a2f4875692d216d8afa2202748b58d6795161f2f6c506046ba"
+  },
+  "parameters": {
+    "cases": [
+      "null_complete",
+      "base"
+    ],
+    "rep": 2,
+    "m": 1,
+    "b": 5
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "statsmodels": "0.14.6",
+  "diagnostics": [
+    {
+      "scenario": "null_complete",
+      "observed_rates_20_30_45": [
+        0.321875,
+        0.4833333333333333,
+        0.60859375
+      ],
+      "delta": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scenario": "base",
+      "observed_rates_20_30_45": [
+        0.35200955011040647,
+        0.5381011998709857,
+        0.6549938641876585
+      ],
+      "delta": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

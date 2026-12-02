@@ -1,0 +1,140 @@
+{
+  "seed": 20261202,
+  "defaults": {
+    "n": 80,
+    "effect": 0.1,
+    "retention": 1,
+    "missing": 0.1,
+    "mechanism": "MAR",
+    "practice": 0.15,
+    "arm_practice": 0,
+    "form_time": 0,
+    "form_arm": 0,
+    "sd_person": 0.8,
+    "sd_visit": 0.35
+  },
+  "cases": [
+    {
+      "name": "null_complete",
+      "n": 80,
+      "effect": 0,
+      "missing": 0
+    },
+    {
+      "name": "base",
+      "n": 80
+    },
+    {
+      "name": "n40",
+      "n": 40
+    },
+    {
+      "name": "n160",
+      "n": 160
+    },
+    {
+      "name": "n320",
+      "n": 320
+    },
+    {
+      "name": "effect05",
+      "effect": 0.05
+    },
+    {
+      "name": "effect15",
+      "effect": 0.15
+    },
+    {
+      "name": "retention0",
+      "retention": 0
+    },
+    {
+      "name": "retention50",
+      "retention": 0.5
+    },
+    {
+      "name": "missing20",
+      "missing": 0.2
+    },
+    {
+      "name": "missing30",
+      "missing": 0.3
+    },
+    {
+      "name": "mcar",
+      "mechanism": "MCAR"
+    },
+    {
+      "name": "mnar",
+      "mechanism": "MNAR"
+    },
+    {
+      "name": "no_practice",
+      "practice": 0
+    },
+    {
+      "name": "differential_practice",
+      "arm_practice": 0.25
+    },
+    {
+      "name": "form_interaction",
+      "form_arm": 0.4,
+      "form_time": 0.25
+    },
+    {
+      "name": "null_mnar",
+      "effect": 0,
+      "mechanism": "MNAR"
+    }
+  ],
+  "smoke": {
+    "cases": [
+      "null_complete",
+      "base"
+    ],
+    "rep": 2,
+    "m": 1,
+    "b": 5
+  },
+  "full": {
+    "cases": [],
+    "rep": 500,
+    "m": 20,
+    "b": 1000
+  },
+  "sensitivity": {
+    "cases": [
+      "mnar",
+      "null_mnar"
+    ],
+    "rep": 20,
+    "m": 3,
+    "b": 39
+  },
+  "screen": {
+    "cases": [],
+    "rep": 3,
+    "m": 1,
+    "b": 5
+  },
+  "targeted": {
+    "cases": [
+      "null_complete",
+      "base",
+      "mnar"
+    ],
+    "rep": 100,
+    "m": 5,
+    "b": 99
+  },
+  "pilot": {
+    "cases": [
+      "null_complete",
+      "base",
+      "mnar"
+    ],
+    "rep": 12,
+    "m": 2,
+    "b": 19
+  }
+}

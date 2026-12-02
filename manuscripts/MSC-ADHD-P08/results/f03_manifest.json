@@ -1,0 +1,64 @@
+{
+  "synthetic": true,
+  "plan": {
+    "seed": 20261203,
+    "scenarios": [
+      "null_complete",
+      "base",
+      "mnar"
+    ],
+    "rep": 24,
+    "m": 2,
+    "b": 39,
+    "m_stability": 5,
+    "min_success": 0.9,
+    "bias_limit": 0.02,
+    "coverage_range": [
+      0.9,
+      0.98
+    ],
+    "type_I_limit": 0.1,
+    "mcse_limit": 0.02,
+    "mi_difference_limit": 0.01,
+    "methods": [
+      "glmm_re",
+      "gee_re",
+      "gee_no_re"
+    ]
+  },
+  "workers": 4,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "statsmodels": "0.14.6",
+  "sources": {
+    "tasks.py": "8cfedb58b93f5836437cd4e45a75ac1738a35d536dddb77b85baf141bafc22b2",
+    "simulate.py": "8e1dee06f59a0f14aeebdf07f61556c8c671af77c14171b2ed2147cc1619f022",
+    "estimators.py": "d82f760b8b7df36d6c2264d0378d12c983c8500febccad1577776744bc9684b6",
+    "validate_f03.py": "4c6e973a4e88131028572cb48f85fcc1645112c0312569e68ba4c1b1322a63b5",
+    "config.json": "35bcbce463870d0a2975a2ebd5ac52ccfb7a5d4c66a0e0c59fba8e483e4e593b"
+  },
+  "artifacts": {
+    "summary.json": "63da99bb93a4f4eb95845c1ef7588dfd8c8369be44f34cb40a3962fb54c149e7",
+    "replicates.json": "f51fafac1fe3cca99920a010e4ef4b7824c49f5bf2e64dab1485e2ef68cbf6f8"
+  },
+  "replication_ranges": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      12,
+      20
+    ],
+    [
+      20,
+      24
+    ]
+  ]
+}

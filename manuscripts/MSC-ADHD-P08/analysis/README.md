@@ -1,0 +1,37 @@
+# T03: syntetyczna ocena wykonalności
+
+Kod Python, NumPy/SciPy/statsmodels ze wspólnego środowiska CI ARC. Wyłącznie dane syntetyczne. Z katalogu manuskryptu:
+
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+    python3 -B -m unittest discover -s tests -v
+    bash analysis/run.sh --mode smoke --out /tmp/p08-smoke
+    bash analysis/run.sh --mode screen --method gee --out /tmp/p08-screen
+    bash analysis/run.sh --mode pilot --method gee --out /tmp/p08-pilot
+
+Etapowe budżety: smoke 2 x 2 x 1 x 5; screen 17 x 3 x 1 x 5; pilot 3 x 12 x 2 x 19; targeted 3 x 100 x 5 x 99; sensitivity 2 x 9 x 20 x 3 x 39; full 17 x 500 x 20 x 1000 (scenariusze x R x M x B; sensitivity dodatkowo przesunięcia). Ostatnie trzy tryby kosztowne i niewykonywane automatycznie; full wymaga odrębnego budżetu. Testy nie stanowią wiarygodnej oceny mocy.
+
+GLMM: kwadratura GH 15 węzłów (kontrole 31/61), marginalna wiarygodność, kontrola gradientu i granic wariancji. GEE: working independence, bez deklaracji korekty małopróbkowej. Standaryzacja warunkowa względem formy bazowej, dwóch pozostałych dopuszczalnych sekwencji i 8 slotów. Prawda DGP: GH 41 i niezależne całkowanie w testach. Kalibracja całkowitego efektu utrzymuje docelowy kontrast mimo różnic praktyki, nie identyfikuje mechanizmu retencji.
+
+Imputacja pozostaje przybliżonym kandydatem hierarchicznym, nie zatwierdzonym MI. Wykorzystuje inne wizyty; wspólny RE jest przybliżeniem. Bootstrap osób w warstwach/ramionach, nowe ID, ponowna imputacja, próg sukcesu 90%. Niezależne strumienie danych i estymacji, sparowane scenariusze/metody/delta. Benchmark pełnych danych i oracle-IPW używa prawdy DGP wyłącznie w diagnostyce; nie jest estymatorem danych rzeczywistych. Raport pokrycia warunkowego i awarii oraz MCSE. Przesunięcia logitu i skrajne 0/1 wyłącznie dla definiowalnych dopuszczalnych braków. Wartość missing to bazowe ryzyko nieobecności na wizycie, nie odsetek utraconych uczestników. Wersje, seed, parametry i hasze w manifest.json. Progi z jednej historii; dodatkowy blok diagnostyczny nie wchodzi do głównego kontrastu.
+
+Wyniki i ograniczenia: [T03.md](../results/T03.md). Nie wybrano finalnego estymatora, nie zatwierdzono N, nie zamrożono protokołu, nie uzyskano zgód. Wymagana ocena docelowego M/B, właściwości MI/CI i empiryczna walidacja po odrębnych zgodach. Bez badań z ludźmi.
+
+
+### Uzupełniające porównanie F03/U01–U04
+
+Historyczne R=24: [wyniki](../results/f03_summary.json), [manifest](../results/f03_manifest.json) i przypięty kod 00c7484758844466fde3114dff3a1ddef06d10ba. Nie nadpisywać tych plików. W historycznym polu coverage_precision brakowało czynnika z; nie interpretować go jako 95% półszerokości Wilsona.
+
+Nowy przesiew z niezależnym seedem 20261204: 6 scenariuszy, R=4, M=2, B=19; porównanie prefiksów M=2/5 oraz B=9/19. 24 zbiory, 72 replikacje metod, maks. 1368 replikacji bootstrapowych metod (2736 dopasowań dla M=2, dodatkowo 360 punktowych). MCAR/MAR/MNAR w rodzinach efektu zerowego lub dodatniego korzystają ze wspólnego strumienia DGP; estymatory i bootstrap sparowane w obrębie zbioru. Nie gwarantuje to pełnej kalibracji CI. Próg średniej maksymalnej zmiany krańców CI B=9/19: 2 p.p., wyłącznie przesiewowy. MCSE i półszerokość Wilsona 95% raportowane osobno, oba progi 2 p.p. R=4 nie wystarcza do ich potwierdzenia.
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_f03.py --out /tmp/p08-u03 --workers 2
+
+Opcjonalnie --start i --stop wyznaczają półotwarty zakres 0–4; pełna agregacja przez summarize wymaga każdego klucza scenario/rep/method dokładnie raz. Niepełna partia ma status PARTIAL. Zachować replicates.json, summary.json i manifest.json w odrębnym katalogu. Kryteria są diagnostyczne, nie wybierają automatycznie estymatora. Diagnostyka per metoda i faza obejmuje typ/treść ostrzeżenia i błędu, liczby nieudanych dopasowań. Wariant no-RE nie jest właściwym MI. Nowe obliczenia jeszcze NOT_RUN; pełny odbiór nie nastąpił.
+
+
+### Uzupełniający eksperyment IPW (F03)
+
+Plan: R=24/scenariusz, B=39, M=2 dla MI, seed 20261204. Odtworzenie dokładnego historycznego wyniku: w odrębnym katalogu pobrać źródła z bazy 7033a7d38e46d7e28d0218fe8a1024d6f4c9a9ab oraz nowe ipw.py i validate_ipw.py z tego PR; sprawdzić SHA-256 wszystkich plików z manifestem. W szczególności nie używać zmienionego współbieżnie validate_f03.py (U01–U05) do porównania bajtowego.
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_ipw.py --out /tmp/p08-ipw --workers 4
+
+Można wykonać sześć partii --start/--stop (0:4, 4:8, 8:12, 12:16, 16:20, 20:24); połączyć rekordy, sprawdzić pełny zbiór kluczy scenario/rep/method, sortować i użyć summarize. IPW dotyczy monotonicznego dropout MAR i slotów MCAR obecnego DGP; nie jest finalnym estymatorem danych rzeczywistych. [Raport](../results/T03.md), [podsumowanie](../results/ipw_summary.json), [manifest](../results/ipw_manifest.json). Zachowano wszystkie historyczne artefakty i współbieżne zmiany U01–U05.

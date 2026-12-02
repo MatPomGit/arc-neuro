@@ -1,35 +1,49 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Projekt prospektywny T02, wersja 0.2.2 (2026-12-02). Kanoniczna specyfikacja: study.md. Nie zamrożono protokołu.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P08",
   "study_type": "empirical",
-  "research_question": null,
+  "research_question": "Czy przydział treningu doboru strategii zwiększa prawdopodobieństwo samodzielnego poprawnego wznowienia nowej czynności 14 dni po planowym zakończeniu treningu względem aktywnej gry kontrolnej?",
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Dwa tygodnie po treningu udział poprawnie wznowionych prób w nowym zadaniu bez gry będzie większy po treningu doboru strategii niż po grze kontrolnej o tej samej długości i trudności.",
+      "statement": "Dwa tygodnie po planowym zakończeniu treningu marginalne prawdopodobieństwo poprawnego wznowienia nowej czynności bez gry i podpowiedzi będzie większe po przydziale treningu doboru strategii niż po przydziale aktywnej gry kontrolnej.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "Poprawne wznowienie oznacza wykonanie właściwej następnej czynności w 30 s po standaryzowanym zakłóceniu, bez podpowiedzi. Główny kontrast to różnica prawdopodobieństw z uwzględnieniem pomiaru wyjściowego. Wynik podczas gry i wynik bezpośrednio po treningu będą raportowane osobno.",
-    "unit_of_analysis": null,
-    "population": null,
+    "type": "Proponowane dwuramienne równoległe badanie randomizowane 1:1, T0 przed randomizacją, Tpost 0–2 dni i T14 12–16 dni po planowym końcu treningu. Formy A/B/C, po 8 głównych slotów; 6 sekwencji z wagami 1/6; dodatkowy blok 4 prób bez przerwania poza wynikiem głównym. Przerwanie 10 s; zapis do 45 s lub wcześniejszego rozstrzygnięcia wszystkich progów/stopu.",
+    "unit_of_analysis": "uczestnik; zaplanowane próby zagnieżdżone w osobie",
+    "population": "proponowane dzieci z ADHD w wieku 8–12 lat",
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "prawdopodobieństwo poprawnego wznowienia czynności w nowym zadaniu dwa tygodnie po treningu",
-      "unit": null,
-      "definition": "prawdopodobieństwo poprawnego wznowienia czynności w nowym zadaniu dwa tygodnie po treningu; operacjonalizacja według manuskryptu."
+      "name": "Delta14: marginalna różnica prawdopodobieństw poprawnego wznowienia po 14 dniach",
+      "unit": "różnica prawdopodobieństw (raportowana w punktach procentowych)",
+      "definition": "Y30=1: pierwsze celowe zatwierdzenie poprawnej karty w [0,30] s bez wcześniejszej podpowiedzi. Y30=0: pierwsza błędna akcja lub pełny zapis do 30 s bez akcji. Brak przed rozstrzygnięciem; wcześniejsze ważne 0/1 zachowane, z zastrzeżeniem prawa do danych i ważności zapisu. UNDEFINED odrębne od braku. Delta14=p(1,14)-p(0,14); wspólny rozkład X, warunkowo dwie sekwencje zgodne z formą T0 z wagą 1/2 i 8 slotów z wagą 1/8; marginalnie sześć sekwencji po 1/6."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Deltapost",
+        "unit": "różnica prawdopodobieństw",
+        "definition": "p(1,post)-p(0,post); transfer bezpośredni, eksploracyjny"
+      },
+      {
+        "name": "Deltaret",
+        "unit": "różnica różnic prawdopodobieństw",
+        "definition": "Delta14-Deltapost; trwałość względnego efektu, eksploracyjna"
+      }
+    ]
   },
   "analysis": {
     "methods": [
-      "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem."
+      "Bernoulli-logit GLMM: ramię, czas, interakcja, bazowy odsetek z 8 slotów po imputacji Y, forma bazowa i bieżąca, slot, czynniki randomizacji; losowy intercept osoby.",
+      "Marginalizacja efektu losowego oraz standaryzacja po osobach, dopuszczalnych sekwencjach i slotach. Bootstrap osób w ramionach/warstwach z nowymi ID, wewnątrz MI, kandydat B=1000/M=20; 95% CI percentylowe, T03 oceni stabilność i pokrycie.",
+      "Treatment policy dla nieadherencji i zmiany leczenia, jeśli Y istnieje. Braki definiowalnych Y: MAR z historią i predyktorami braków, MNAR logit -1/0/+1 osobno w ramionach, granice 0/1. Nie imputować UNDEFINED ani danych niedozwolonych; pełny kontrast ITT nie jest definiowalny przy zdarzeniach kończących istnienie Y.",
+      "Jeden główny kontrast, dwustronne alfa 0,05; wtórne eksploracyjne. Reguła GLMM/GEE i liczba replikacji do T03, niezależnie od wyniku."
     ],
-    "validation": "Zakres: Podłużny transfer uczenia regulacji poza grę. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "Kanoniczne reguły w study.md. T03: jawny DGP/prawda marginalna, MCAR/MAR/MNAR, praktyka, forma × ramię/czas, efekty osoby i osoba-wizyta, granice 20/30/45 s i awarie; nie jest to walidacja psychometryczna. T04: zgody, kwalifikacja, odrębność P01/P08."
   },
   "evidence": {
     "empirical_results": "not_available",

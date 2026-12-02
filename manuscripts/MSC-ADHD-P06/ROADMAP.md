@@ -25,3 +25,20 @@ Przed wykonaniem ustalić pierwsze nieukończone zadanie z dostępnych dowodów.
 Potencjalna odrębność od P05 wynika z predykcji wznowienia i wymaga wykazania dodatkowej wartości fuzji EEG, mimiki i telemetrii. Odrębność oceniono jedynie częściowo; wykonalność synchronizacji i kwalifikacja aparatury pozostają niepotwierdzone. Offset, dryf, jitter i artefakty ruchowe wymagają weryfikacji. T1 otwarte, T2–T5 niedostępne bez GO; IDEA/DEFER bez zmian.
 
 Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.
+
+
+## Ocena dokumentacyjna T1 (2026-12-02)
+
+Źródła odczytano na HEAD PR #112 3dfe60dab629603afcc13bfc032fc9441f5f587a, baza main 13a51a9e9018313f85d8d7fdb938a6e1acff3009. T1: PARTIAL; IDEA / DEFER utrzymane.
+
+| Projekt | Punkt końcowy i kontrast | Granica względem P06 |
+|---|---|---|
+| [P02](../MSC-ADHD-P02/sections/04_analysis.tex) | Samoopis nadmiernej trudności bloku przy zaplanowanym check-in; sparowany kontrast log-loss po dzieciach, model bez kamery wobec rozszerzenia kamerowego. | Inna etykieta, punkt predykcji i miara główna. |
+| [P05](../MSC-ADHD-P05/sections/02_measurement_model.tex) | Odległość widmowa EEG od referencji reguły docelowej i czas stabilnego powrotu; reguły jakości i cenzorowania. | Inny punkt końcowy, neurofizjologiczny, nie prognoza binarnego wznowienia zadania. |
+| [P06](main.tex) | Predykcja poprawnego wznowienia w [5,30] s na podstawie informacji z [0,5) s, w epizodach bez wcześniejszego wznowienia; kontrast Briera ważony jednakowo po osobach. | Odrębność koncepcyjna, lecz nie dowód zewnętrznej nowości ani empirycznej synergii. |
+
+Warunki dalszej kwalifikacji: (1) uzgodnić z protokołami P02/P05 definicje epizodu i początku monitorowania, populację oraz możliwość wykorzystania wspólnych danych bez podwójnego raportowania; (2) ocenić przyrost fuzji względem modeli telemetria + mimika i telemetria + EEG na identycznych epizodach, z kontrolą dostępności sygnałów; sam kontrast pełnego modelu z telemetrią nie dowodzi interakcji modalności; (3) przed GO potwierdzić autoryzowany dostęp do zegarów i strumieni EEG, kamery oraz telemetrii na ST-07.
+
+Proponowana kontrola synchronizacji bez uczestników po uzyskaniu dostępu do aparatury: niezależny wspólny znacznik rejestrowany na początku, w trakcie i na końcu sesji, oddzielne znaczniki dopasowania i walidacji; raport mediany, P95 i maksimum bezwzględnego błędu czasowego dla każdej modalności, offsetu, dryfu, jitteru, utraty pakietów/klatek i resetów zegara. Uwzględnić niepewność znaczników i sprawdzić, czy próbki lub okna przy granicy 5 s nie przenoszą informacji z okna wyniku; przypadki niejednoznaczne oznaczać jako niekwalifikujące się do predykcji. Próg dopuszczalnego błędu wymaga uzasadnienia względem cech i granic czasowych; nie przyjmować bez weryfikacji testowej tolerancji P05 jako progu dla P06. Zależność: [dowody syntetyczne P05](../MSC-ADHD-P05/ROADMAP.md) są częściowe i nie kwalifikują fizycznej synchronizacji trzech modalności. Ruch i EMG pozostają potencjalnymi wspólnymi źródłami sygnału pozornego.
+
+Kontrola dokumentacyjna: odczyt źródeł i zgodności punktów końcowych wykonany. Fizyczna synchronizacja, kwalifikacja ST-07 i empiryczna synergia: NOT_VERIFIED. Lokalny checkout i wymagany audit-live: UNAVAILABLE (DNS github.com); odczyt konektorem nie zastępuje audit-live ani CI. Ryzyko R1, wyłącznie dokumentacja; bez zmiany protokołu, statusu, danych, zgód lub workflow. Testy dokładnego SHA i bramka merge wymagane. T1 nadal otwarte; T2–T5 bez GO. Nie uruchamiano akwizycji ani pilotażu.
