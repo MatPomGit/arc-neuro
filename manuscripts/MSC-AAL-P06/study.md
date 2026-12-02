@@ -34,3 +34,22 @@
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+
+## T2: projekt procedury (E1, 2026-12-03)
+
+Projekt prospektywny do odbioru metodologicznego, bez zamrożenia protokołu. H1 i H2 pozostają odrębnymi kontrastami.
+
+### Populacje i warunki
+
+H1: pełnoletni opiekunowie nieformalni osób starszych mieszkających w domu, z doświadczeniem regularnej opieki; proponowane minimum trzy miesiące. H2: osoby w wieku co najmniej 65 lat mieszkające poza placówką całodobową, zdolne do świadomej zgody i wykonania zadania po dostępnościowym instruktażu. Nie wymagać wcześniejszego używania AAL. Rekrutacja, kryteria szczegółowe i liczebność pozostają do zatwierdzenia. Nie zastępować populacji studentami bez zmiany zakresu wnioskowania.
+
+H1: losowanie wersji komunikatu wewnątrz uczestnika, z równoważeniem scenariuszy między uczestnikami; ten sam scenariusz prezentowany danej osobie tylko raz. Priorytet, koszt przerwania i referencyjna potrzeba interwencji są osobnymi cechami. Planować zrównoważone kombinacje, o ile panel potwierdzi ich realizm; nie wymuszać klinicznie niewiarygodnych kombinacji. Jawne uzasadnienie łączy obserwacje z powodem alarmu, komunikat ogólny zachowuje te same obserwacje, priorytet i brak dodatkowej rekomendacji. Dopasować długość, czytelność, układ i czas ekspozycji. Decyzja: przekazać alarm opiekunowi dyżurnemu do sprawdzenia sytuacji lub nie przekazywać na tym etapie. Żadna akcja nie wywołuje realnego powiadomienia.
+
+H2: osobny blok niepilnych scenariuszy; losowy przydział uczestnika do automatycznego przekazania albo możliwości potwierdzenia/odmowy. Proponowany limit 60 s w symulacji; brak odpowiedzi oznacza brak przekazania i zapis odrębnego zdarzenia, nie odmowę. Symulowana procedura awaryjna dla sygnału pilnego identyczna w obu warunkach, poza kontrastem H2; nie testować faktycznego opóźniania pomocy. W obu warunkach identyczne dane, odbiorca, wygląd i informacja o skutkach. Kontrola dotyczy przekazania informacji, nie ogólnej autonomii.
+
+### Klucz i trafność treściowa
+
+Przygotować bank fikcyjnych scenariuszy H1 z metadanymi: ID, obserwacje, priorytet, koszt przerwania, wersje komunikatu, referencyjna potrzeba interwencji; H2 dodatkowo odbiorca, zakres ujawnienia i zdarzenia potwierdzenia. Proponowany niezależny panel 5–7 osób z doświadczeniem geriatrycznym, opiekuńczym i AAL/HCI; bez dostępu do przypisania wersji eksperymentalnych. Panel ocenia pełne fakty scenariusza, nie sam komunikat. Każdy ekspert niezależnie klasyfikuje potrzebę przekazania (tak/nie/niejednoznaczne) i ocenia realizm, istotność oraz jasność w skali 1–4. Proponowane kryterium: co najmniej 80% zgodności co do klucza, bez rozstrzygania niejednoznaczności na podstawie zachowania uczestników; dla każdej cechy co najmniej 80% ocen 3–4. Nieprzyjęte scenariusze poprawić i ponownie ocenić lub odrzucić przed badaniem. Raportować liczniki, mianowniki, rozbieżności oraz wersję banku. Oddzielna ocena równoważności wersji i zrozumiałości przez osoby nieznające klucza. Kryteria są propozycją operacyjną, nie wynikiem walidacji.
+
+Odbiór T2: bank scenariuszy, niezależny klucz, udokumentowana ocena treściowa i uzasadnienie doboru populacji. Na E1 nie przeprowadzono ocen eksperckich ani pilotażu. T3 pozostaje właścicielem doboru narzędzi, T4 estymandu i analizy liczebności, T5 zgód i akwizycji. Nie rekrutować panelu ani uczestników bez ustalenia wymaganych zgód.
