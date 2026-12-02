@@ -25,6 +25,17 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(track(c, 3000, anchor_error=150).status, "invalid")
         self.assertEqual(track(c, 3000, jitter=80), track(c, 3000, jitter=80))
 
+    def test_frequency_and_jitter_oracle(self):
+        c = self.cfg
+        for period in (125,500,1000):
+            with self.subTest(period=period):
+                self.assertEqual(track(c,3000,period=period), Result("observed",3000,5000))
+        class FixedJitter:
+            def uniform(self, low, high):
+                return high
+        # All timestamps are delayed 80 ms, so the first stable grid update is 4000.
+        self.assertEqual(track(c,3000,jitter=80,rng=FixedJitter()), Result("observed",4000,6000))
+
     def test_quality_and_stop(self):
         c = self.cfg
         self.assertEqual(track(c, 3000, period=1500).status, "invalid")
@@ -68,7 +79,7 @@ class ReplayTests(unittest.TestCase):
     def test_pairing_and_denominators(self):
         c = self.cfg
         a = Result("observed",1000,3000)
-        b = Result("observed",1500,3500)
+        b = Result("observed",2000,4000)
         pairs = [Pair("a","s","e",0,a,b),Pair("a","t","e",1,a,b),
                  Pair("b","s","e",0,None,None,"not_done"),
                  Pair("b","t","e",1,Result("missing"),a)]
@@ -83,17 +94,43 @@ class ReplayTests(unittest.TestCase):
         self.assertIsNone(summarize([],c)["contexts"]["0"]["availability"])
         self.assertFalse(summarize([],c)["contexts"]["0"]["quality_gate"])
 
+    def test_invalid_synthetic_results(self):
+        c = self.cfg
+        good = Result("observed",1000,3000)
+        for bad in (Result("observed",19000,19000), Result("observed",1500,3500),
+                    Result("observed",0,2000), Result("observed",1000,4000),
+                    Result("stop",stop=False)):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                summarize([Pair("a","s","e",0,good,bad)],c)
+        out = summarize([Pair("a","s","e",0,good,Result("stop",stop=True))],c)
+        self.assertEqual(out["contexts"]["0"]["counts"]["stop_flag"],1)
+
+    def test_zero_width_ci_without_constant_bootstrap(self):
+        c = dict(self.cfg, bootstrap=5000)
+        a = Result("observed",1000,3000)
+        pairs = [Pair(str(i),str(context),"e",context,a,
+                      Result("observed",2000,4000) if context and i else a)
+                 for i in range(8) for context in (0,1)]
+        out = summarize(pairs,c)
+        self.assertEqual(out["D_ms"],1000)
+        self.assertFalse(out["bootstrap_degenerate"])
+        self.assertTrue(out["ci95_zero_width"])
+        self.assertTrue(out["ci90_zero_width"])
+        self.assertIsNone(out["h1_supported"])
+        self.assertIsNone(out["stable"])
+        self.assertTrue(all(v is None for v in out["sensitivity_m_ci_only"].values()))
+
     def test_nondegenerate_paired_bootstrap(self):
         c = self.cfg
         a = Result("observed",1000,3000)
         pairs = []
         for i in range(5):
             for context in (0,1):
-                shift = i*100 if context else 0
+                shift = i*1000 if context else 0
                 b = Result("observed",1000+shift,3000+shift)
                 pairs.append(Pair(str(i),str(context),"e",context,a,b))
         out = summarize(pairs,c)
-        self.assertEqual(out["D_ms"],200)
+        self.assertEqual(out["D_ms"],2000)
         self.assertFalse(out["bootstrap_degenerate"])
         self.assertEqual(out["bootstrap_replicates"],100)
         self.assertFalse(out["stable"])
