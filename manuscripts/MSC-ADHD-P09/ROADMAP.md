@@ -9,11 +9,11 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [M
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P09 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować niezmienniczość recovery między urządzeniami i kontekstami oraz dopuszczalny błąd. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
 | T03 | Przygotować wspólny replay i testy perturbacji częstotliwości, jakości oraz synchronizacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
-| T04 | Oddzielnie kwalifikować każde urządzenie; po zgodach porównać sparowane warunki. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | NOT_VERIFIED |
+| T04 | Oddzielnie kwalifikować każde urządzenie; po zgodach porównać sparowane warunki. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | REVIEW_PENDING |
 | T05 | Ocenić zgodność i granice generalizacji, nie utożsamiać korelacji ze zgodnością. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T04, raport wykonalności i plan kwalifikacji. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: odbiór raportu T04. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: audyt wykonalności i odrębności (2026-12-02)
 
@@ -48,7 +48,7 @@ Wniosek: nie wykazano pierwszeństwa. Potencjalnie odrębny wkład to ilościowe
 | P04 | Wskazany w study.md, odczyt study.md i main.tex na HEAD zwrócił 404; brak wpisu P04 w katalogu i brak wyników wyszukiwania Issues dla MSC-ADHD-P04 w E4. Odrębność UNAVAILABLE, nie zakładać nieistnienia pracy. |
 | [S02](../MSC-ADHD-S02/main.tex), [P10](../MSC-ADHD-P10/main.tex), [R01](../MSC-ADHD-R01/main.tex) | Schemat i replay, estymacja przy cenzorowaniu oraz przegląd miar są komplementarne. Nie powielać tych wyników jako samodzielnej nowości P09. |
 | [P07](../MSC-ADHD-P07/study.md), [P08](../MSC-ADHD-P08/study.md) | Efekt podpowiedzi i odroczony transfer to inne pytania; wspólny materiał nie jest niezależną replikacją. |
-| [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex) | ST-07 NOT_VERIFIED; aplikacja i biblioteki planowane według karty, rzeczywistej integracji nie potwierdzono. Dwa urządzenia, ich wersje, dostęp do wspólnego epizodu i niezależnej referencji nieustalone. Brak danych, N, zamrożonego progu i protokołu. |
+| [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex) | ST-07 NOT_VERIFIED; aktualny stan komponentów w raporcie T04. Sprzęt, niezależna referencja, dane, N i zamrożony protokół niepotwierdzone. |
 | [#45](https://github.com/MatPomGit/arc-neuro/issues/45) | Otwarte; brak potwierdzenia etyki, zgód, ochrony danych i bezpieczeństwa. NO-GO dla rekrutacji i akwizycji. |
 
 ### Decyzja T01
@@ -67,4 +67,8 @@ E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestrev
 
 ## T03 (2026-12-02)
 
-[Replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), [dowody E2/E4](results/T03_REPLAY.md). E2: 8/8. E4: F01–F03, wersja 0.1.1, 11/11 testów, 13 scenariuszy, dwa identyczne raporty, 4/4 zgodne bloby. [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146613922): F01–F03 PASS, T03 GO syntetyczne, T04 NOT_VERIFIED. Bez walidacji fizycznej, R2.
+[Replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), [dowody E2/E4](results/T03_REPLAY.md). E2: 8/8. E4: F01–F03, wersja 0.1.1, 11/11 testów, 13 scenariuszy, dwa identyczne raporty, 4/4 zgodne bloby. [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146613922): F01–F03 PASS, T03 GO syntetyczne. Bez walidacji fizycznej, R2.
+
+## T04 (2026-12-02)
+
+[Raport wykonalności](results/T04_FEASIBILITY.md): audyt trzech komponentów, bramki G1–G6, plan osobnej kwalifikacji A/B i ograniczenie N. T04 REVIEW_PENDING (raport, nie walidacja); T05 BLOCKED bez kwalifikacji, zgód i danych. Bez pomiarów, R2.
