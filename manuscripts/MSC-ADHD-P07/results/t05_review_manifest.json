@@ -1,0 +1,90 @@
+{
+  "seed": 20261203,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "sd_min": 0.05,
+  "workers": 4,
+  "hashes": {
+    "heterogeneity_review_py": "f1681d9d3f33a3dbe34d91f2525c0acbe7ccd78173e33b137226299d4609dfa5",
+    "heterogeneity_py": "0ae3967133e452aedace83a7aa44a3dc7a714ce212b7744bbef11a386b669a4e",
+    "simulate_py": "ffbeb930ae43a39a45d042662f8a23678e2f5d48ec130dcb07d8e6dba24dfa69",
+    "quadrature_check_py": "dab1ede98cdd2276b50acc6750cdf36c50ce8bb9777bb1681196397b71ce29f5"
+  },
+  "runs": [
+    {
+      "file": "t05_review_key.json",
+      "order": 7,
+      "reps": 100,
+      "scenarios": [
+        "zero",
+        "small",
+        "reference",
+        "large"
+      ],
+      "sha256": "b0b5eb2f79de215496f5085b4c3677072c054add56821f013937b406d3d40ab3"
+    },
+    {
+      "file": "t05_review_sensitivity.json",
+      "order": 7,
+      "reps": 20,
+      "scenarios": [
+        "reset",
+        "carry",
+        "drop10",
+        "drop25",
+        "mcar",
+        "mar",
+        "mnar",
+        "n40",
+        "n120",
+        "n200",
+        "n400",
+        "selection_zero",
+        "selection_high",
+        "drop_informative",
+        "mar_profile"
+      ],
+      "sha256": "5a9b3faab2e573e8ebb2ffa779464c7e515a00a7e391f9fb9d901f3a00b0b141"
+    },
+    {
+      "file": "t05_review_high_order.json",
+      "order": 15,
+      "reps": 100,
+      "scenarios": [
+        "reference",
+        "large"
+      ],
+      "sha256": "fbcc0eaab9030d97dcd2dd2d1a486f2b4c812f006fe6ca017c077058d7eed74c"
+    },
+    {
+      "file": "t05_quadrature.csv",
+      "datasets": 20,
+      "settings": [
+        [
+          7,
+          0.05
+        ],
+        [
+          11,
+          0.05
+        ],
+        [
+          15,
+          0.05
+        ],
+        [
+          11,
+          0.005
+        ]
+      ],
+      "sha256": "3c6575f59dd94a9d2f1265e763761ca4e16e5de306c0a0051f8f965af38ed278"
+    }
+  ],
+  "replications": 700,
+  "additional_fit_runs": 280,
+  "optimizer_success": 980,
+  "tests_passed": 25,
+  "full_power_analysis": "NOT_RUN",
+  "note": "Full CLI files regenerated from commands; repository stores rounded selected summaries, not full per-rep files. JSON hashes are for local environment, may vary with numerical library/platform."
+}

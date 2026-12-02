@@ -20,7 +20,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.4.0 | 2 grudnia 2026}
+\date{Szkic naukowy, wersja 0.4.1 | 2 grudnia 2026}
 
 \begin{document}
 
@@ -96,9 +96,9 @@ Zamrożenie estymandu i reguł analizy musi nastąpić przed dostępem do danych
 
 Nie zebrano danych empirycznych dla tej koncepcji.
 
-W eksploracyjnej analizie syntetycznej T05 zastosowano logistyczny model z niezależnym normalnym losowym wyrazem wolnym i efektem strategii, dopasowany przez kwadraturę Gaussa--Hermite'a (7 na 7 węzłów), z rozdzieleniem osób uczących i ocenianych oraz pierwszej i drugiej sesji. Wygenerowano po 10 replikacji 15 scenariuszy (150 dopasowań, wszystkie zbieżne). Dla syntetycznego odchylenia standardowego losowego nachylenia 0,5 średnia przewaga indywidualnej aktualizacji nad stałą zmianą działania wyniosła 1,45 punktu procentowego (MCSE 0,36), a nad polityką kontekstową 0,04 (MCSE 0,16). Dla odchylenia 1,0 przewaga wyniosła odpowiednio 4,41 (MCSE 0,54) i 3,72 (MCSE 0,52). Retrospektywna zgodność decyzji w dwóch sesjach spadła z 88,4\% do 77,8\% między tymi scenariuszami. Są to wartości chwilowe obliczone z syntetycznych potencjalnych ryzyk, nie efekty empiryczne ani sekwencyjnego wdrożenia. Raport i odtwarzalne parametry w \texttt{results/T05.md}.
+W eksploracyjnej analizie syntetycznej T05 zastosowano logistyczny model z niezależnym normalnym losowym wyrazem wolnym i efektem strategii, dopasowany przez kwadraturę Gaussa--Hermite'a. Rozszerzony przebieg obejmował 700 replikacji w 19 scenariuszach, w tym 100 na każdy z czterech kluczowych poziomów heterogeniczności, oraz 280 dodatkowych dopasowań kontrolnych na powtarzanych zbiorach. Wartość chwilową indywidualnej aktualizacji porównano z tym samym modelem populacyjnym bez aktualizacji na wspólnych późnych historiach. Dla SD losowego nachylenia 0,5, przy rzędzie kwadratury 15, średnia różnica referencyjna wyniosła 0,253 punktu procentowego (95\% przedział średniej Monte Carlo [0,149; 0,358]), OPE 0,233 ([-0,156; 0,621]). Dla SD 1,0 odpowiednio 3,467 ([3,133; 3,800]) i 4,033 ([3,291; 4,775]). Wynik zależy od założeń DGP i nie jest efektem sekwencyjnego wdrożenia. Przedziały t dotyczą średniej replikacji, nie efektu empirycznego.
 
-Mała liczba replikacji, graniczne oszacowania wariancji, brak oceny wrażliwości kwadratury i potencjalna informatywność braków ograniczają interpretację. Nie określono mocy H1 ani liczebności badania; pełna analiza pozostaje niewykonana.
+Standaryzowane warunkowe przedziały EB dla indywidualnego efektu nie obejmują niepewności oszacowanych parametrów populacyjnych. Pokrycie syntetycznej prawdy wyniosło 77,15\% i 88,70\% w dwóch powyższych scenariuszach; przy brakach zależnych od profilu 51,63\%. Nie są zatem skalibrowane do decyzji indywidualnych. Analiza rzędu kwadratury ujawniła do 9,84\% niezgodności decyzji między 7 a 15 węzłami przy dużej heterogeniczności, mimo zachowania średniego kontrastu. Raport \texttt{results/T05\_REVIEW.md} zawiera wrażliwość na selekcję, rezygnację, reset, braki i liczebność syntetyczną. Zbieżność optymalizatora nie dowodzi identyfikowalności. Nie określono mocy H1 ani liczebności badania; bez walidacji i zgód empirycznych.
 
 \section{Dyskusja i ograniczenia}
 

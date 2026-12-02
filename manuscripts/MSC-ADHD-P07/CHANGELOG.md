@@ -31,3 +31,7 @@ Odbiór dokumentacyjny F01–F06; usunięto identyfikator repozytorium z LaTeX (
 ## 2026-12-02: T05, szkic 0.4.0
 
 Model logistyczny z losowym interceptem i nachyleniem, zrównoważone sesje, rezygnacja, reset, wstępna analiza 15×10 replikacji, 21 testów lokalnych. Wyniki syntetyczne, bez ustalenia N i walidacji klinicznej; REVIEW_PENDING.
+
+## 2026-12-02: T05, szkic 0.4.1
+
+F01–F06: 700 replikacji, 280 dodatkowych dopasowań, przedziały EB i pokrycie, wrażliwość, komparator populacyjny, diagnostyka i eksport. Niewystarczające pokrycie EB; brak walidacji klinicznej i mocy. T05 REVIEW_PENDING.

@@ -15,3 +15,7 @@ OPE raportuje wsparcie obserwowane w profilu i kontekście, liczbę zgodnych zao
 ## T05: model hierarchiczny
 
 `heterogeneity.py` wymaga NumPy i SciPy (lokalnie 2.3.5 i 1.17.0; zgodne z wspólnymi wymaganiami manuscript CI). Parametry 15 scenariuszy w funkcji `scenarios`, manifest i pełny JSON z CLI. Nie zmieniano DGP ani konfiguracji T03. Polecenia i wyniki: [T05](../results/T05.md). Wstępny przebieg 10 replikacji na scenariusz; pełny NOT_RUN.
+
+## E4 T05
+
+`heterogeneity_review.py` rozszerza DGP i model, eksportuje pełne per-replikacyjne JSON/CSV/SVG. `quadrature_check.py` porównuje sparowane zbiory i rzędy. Polecenia, wyniki i ograniczenia w [T05_REVIEW](../results/T05_REVIEW.md). E2 historyczne na wcześniejszej rewizji, E4 700+280 dopasowań; pełna analiza mocy NOT_RUN.

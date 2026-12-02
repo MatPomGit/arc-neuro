@@ -18,36 +18,47 @@ from simulate import evaluate, learn, rules
 HERE = Path(__file__).resolve().parent
 
 
-def generate(n, s, seed):
+def generate(n, s, seed, audit=False):
     """Two sessions, five 2+2 blocks each; dropout only between sessions."""
     rng = random.Random(seed)
-    people = []
+    people, latent, ledger = [], [], []
     for i in range(n):
         x = rng.choice((-1, 1))
         u, v = rng.gauss(0, .45), rng.gauss(0, s['sd'])
         la = ly = 0.
         rows = []
-        dropped = rng.random() < s['dropout']
+        drop_draw = rng.random()
+        dropped = drop_draw < s['dropout']
+        latent.append((x,u,v))
+        attended = available = 0
         for session in range(2):
             if session:
+                if s.get('informative_dropout'):
+                    dropped = drop_draw < float(expit(np.log(s['dropout']/(1-s['dropout'])) + 1.5*(.5-ly)))
                 la *= s['retention']; ly *= s['retention']
             for block in range(5):
                 cc = [0, 0, 1, 1]; rng.shuffle(cc)
                 for j, c in enumerate(cc):
                     t = 20*session+4*block+j
                     ui, ua, uy, ur = [rng.random() for _ in range(4)]
-                    if (session and dropped) or ui >= .65+.12*c+s['selection']*(ly-.5):
+                    if session and dropped:
                         continue
+                    attended += 1
+                    if ui >= .65+.12*c+s['selection']*(ly-.5):
+                        continue
+                    available += 1
                     eta = -.2+.3*x+.2*c+.4*la+u
                     p0 = float(expit(eta)); p1 = float(expit(eta-.15+.7*c+.15*x+v))
                     a = int(ua < .5); y = int(uy < (p1 if a else p0))
                     m = s['missing']
                     if s['mechanism']=='MAR': m *= .5+.5*c+.5*a
+                    if s['mechanism']=='MAR_H': m *= .5+.5*c+.5*a+.25*(x+1)
                     if s['mechanism']=='MNAR': m *= .5+y
                     rows.append((i,t,x,c,la,p0,p1,a,y if ur>=m else None,y))
                     la, ly = a, y
         people.append(rows)
-    return people
+        ledger.append((40,attended,available,int(dropped)))
+    return (people,latent,ledger) if audit else people
 
 
 def design(r, a):
@@ -65,7 +76,7 @@ def arrays(rows):
     return np.array([design(r,r[7]) for r in rr]).reshape(-1,7), np.array([r[8] for r in rr])
 
 
-def fit(people, order=7):
+def objective_for(people, order=7):
     """Marginal likelihood; independent Gaussian intercept and slope.
     Tiny fixed-effect ridge, bounded SDs; quadrature approximation, not MCMC.
     """
@@ -86,9 +97,20 @@ def fit(people, order=7):
         g=np.r_[np.einsum('ntk,nt->k',X,residual.sum(2)),
                 np.sum(residual*re[:,0]),np.sum(residual*X[...,1,None]*re[:,1])]
         return -ll.sum()+.005*np.dot(b[:7],b[:7]), -g+np.r_[.01*b[:7],0,0]
+    return objective
+
+
+def fit(people, order=7, sd_min=.05, details=False):
+    objective=objective_for(people,order)
     init=np.r_[np.zeros(7),np.log([.4,.4])]
-    res=minimize(objective,init,jac=True,method='L-BFGS-B',bounds=[(None,None)]*7+[(np.log(.05),np.log(2.5))]*2,options={'maxiter':100,'ftol':1e-8})
-    return res.x, bool(res.success), float(res.fun)
+    res=minimize(objective,init,jac=True,method='L-BFGS-B',bounds=[(None,None)]*7+[(np.log(sd_min),np.log(2.5))]*2,options={'maxiter':100,'ftol':1e-8})
+    answer=(res.x, bool(res.success), float(res.fun))
+    if not details: return answer
+    grad=objective(res.x)[1].copy()
+    for j in (7,8):
+        if res.x[j] <= np.log(sd_min)+1e-6 and grad[j]>0: grad[j]=0
+        if res.x[j] >= np.log(2.5)-1e-6 and grad[j]<0: grad[j]=0
+    return (*answer,float(np.max(np.abs(grad))))
 
 
 def posterior(rows,b,z,lw):
