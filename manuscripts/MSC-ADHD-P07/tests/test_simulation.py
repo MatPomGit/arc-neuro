@@ -38,4 +38,49 @@ class SimulationTests(unittest.TestCase):
         self.assertIn('within_person_ope',res['metrics'])
         self.assertIsNone(res['metrics']['oracle_ope']['mean'])
 
+    def test_partial_nulls(self):
+        for name,expected in [('partial_null_theta',(0.,.12)),('partial_null_delta1',(.12,0.))]:
+            c=next(c for c in json.loads(s.CONFIG.read_text())['scenarios'] if c['name']==name)
+            truth,_=s.truth(s.generate(100,30,c,11))
+            for a,b in zip(truth,expected): self.assertAlmostEqual(a,b)
+    def test_bounds_without_observation(self):
+        cts=[((2,0,0),)*4]
+        self.assertIsNone(s.estimate(cts))
+        self.assertEqual(s.bounds(s.aggregate(cts)),(-2.,2.))
+    def test_profile_mar(self):
+        cts=[((2,1,1),(2,2,2),(2,1,0),(2,2,2), (2,2,2),(2,1,1),(2,2,0),(2,1,1))]
+        self.assertEqual(s.estimate(cts)[:2],(1.,1.))
+        self.assertIsNone(s.estimate([((2,0,0),)+cts[0][1:]]))
+    def test_chronological_decisions(self):
+        people=s.generate(20,40,BASE,2)
+        _,prior=s.learn([r for p in people[:10] for r in p])
+        original=s.individual_decisions(people[10:],40,prior)
+        altered=[[r[:8]+(1-r[8],r[9]) if r[1]>=20 and r[8] is not None else r for r in p] for p in people[10:]]
+        self.assertEqual(original,s.individual_decisions(altered,40,prior))
+    def test_matched_rollout(self):
+        c=dict(BASE,selection=.45,carryover=.14)
+        a=s.generate(20,20,c,8,lambda r:0.)
+        b=s.generate(20,20,c,8,lambda r:1.)
+        self.assertNotEqual(a,b)
+        self.assertEqual(a,s.generate(20,20,c,8,lambda r:0.))
+        self.assertTrue(all(r[7]==1 for p in b for r in p))
+    def test_ope_support_and_weights(self):
+        rows=[(0,t,-1,0,0,.4,.6,a,y,y) for t,(a,y) in enumerate([(0,1),(1,1),(0,0),(1,1)])]
+        v=s.evaluate(rows,lambda r:1.)
+        self.assertEqual(v['ope'],1.)
+        self.assertEqual(v['ess'],2.)
+        self.assertEqual(v['matched'],2)
+        self.assertIsNone(s.evaluate(rows[:1],lambda r:1.)['ope'])
+    def test_matched_late_comparators(self):
+        p=s.generate(20,40,BASE,8)
+        v=s.policy_experiment(p,20,40,BASE,9)
+        for name in ('pause','action','random','context','personal'):
+            self.assertEqual(v['within_person']['n_eval'],v['late_'+name]['n_eval'])
+    def test_validation_wilson(self):
+        cfg=json.loads(s.CONFIG.read_text()); s.validate_config(cfg)
+        cfg['scenarios'].append(cfg['scenarios'][0])
+        with self.assertRaises(ValueError): s.validate_config(cfg)
+        self.assertGreater(s.summarize([0]*20,20,True)['wilson_high'],0.)
+        self.assertLess(s.summarize([1]*20,20,True)['wilson_low'],1.)
+
 if __name__=='__main__': unittest.main()

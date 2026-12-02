@@ -133,7 +133,7 @@
     },
     {
       "n": 20,
-      "t": 20,
+      "t": 40,
       "d0": 0.03,
       "d1": 0.15,
       "heterogeneity": 0.06,
@@ -145,7 +145,7 @@
     },
     {
       "n": 40,
-      "t": 20,
+      "t": 40,
       "d0": 0.03,
       "d1": 0.15,
       "heterogeneity": 0.06,
@@ -169,7 +169,7 @@
     },
     {
       "n": 200,
-      "t": 80,
+      "t": 40,
       "d0": 0.03,
       "d1": 0.15,
       "heterogeneity": 0.06,
@@ -181,7 +181,7 @@
     },
     {
       "n": 400,
-      "t": 80,
+      "t": 40,
       "d0": 0.03,
       "d1": 0.15,
       "heterogeneity": 0.06,
@@ -202,6 +202,90 @@
       "missing": 0.25,
       "mechanism": "MCAR",
       "name": "mcar25"
+    },
+    {
+      "n": 80,
+      "t": 20,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "t20"
+    },
+    {
+      "n": 80,
+      "t": 80,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "t80"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.45,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "selection_only"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.14,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "carryover_only"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.45,
+      "carryover": 0.14,
+      "missing": 0.25,
+      "mechanism": "MCAR",
+      "name": "matched_mcar"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.45,
+      "carryover": 0.14,
+      "missing": 0.25,
+      "mechanism": "MAR",
+      "name": "matched_mar"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.45,
+      "carryover": 0.14,
+      "missing": 0.25,
+      "mechanism": "MAR_H",
+      "name": "matched_mar_h"
     }
   ]
 }
