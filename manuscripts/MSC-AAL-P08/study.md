@@ -86,6 +86,14 @@ E4 ma poprawić F01–F06 i udokumentować komendę testów. W E5 wymagany jest 
 
 Jawny Observation(last_reliable, opportunity_confirmed): ostatnia wiarygodna milisekunda włącznie, None przy braku obserwacji. Awaria o tym samym czasie wyprzedza akcję; wiarygodna granica musi poprzedzać STOP. Priorytet równoczesnych STOP: log_loss, scenario_failure, withdrawal. Potwierdzony brak kontekstu wymaga obserwacji do 55000 ms włącznie. Brak sukcesu oznacza Y=0 wyłącznie przy potwierdzonej okazji i obserwacji do 59999 ms włącznie. Identyfikatory obiektu i operacji sprawdzane względem TARGETS dla A/B. Zegar wirtualny nie potwierdza fizycznej prezentacji. Testy: `python -m unittest discover -s tests -p test_msc_aal_p08.py -v`. F01–F06: kod i regresje przygotowane, odbiór po rzeczywistym wykonaniu. HOLD bez zmian.
 
+### T03 E5: odbiór częściowy (03.12.2026)
+
+Przegląd statyczny na bf66c1e37f5e4a35ee105385fc21e17a16d0a0a1: F01/F03/F05/F06 poprawione w kodzie; wykonanie testów niepotwierdzone. F02/F04 wymagają doprecyzowania:
+- F07: poprawna akcja w oknie przy opportunity_confirmed=False jest niespójnym śladem; jawnie odrzucić sprzeczność lub oznaczyć brak obserwowalności zamiast przypisywać Y=1. Zachować udokumentowany sukces po późniejszej utracie obserwacji.
+- F08: gdy last_reliable=None, resume_time nie może wynosić sztucznego 0; użyć None i osobnego statusu braku obserwacji. Rozróżnić od wiarygodnego zdarzenia w t=0.
+
+Lokalne pobranie przypiętego kodu nieudane: DNS raw.githubusercontent.com. CI 46997956807 było queued w pierwszym odczycie. E4 wymagane z przyczyn merytorycznych, nie z powodu oczekiwania na CI. T03 pozostaje NOT_VERIFIED, T04 BLOCKED, HOLD bez zmian.
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
