@@ -13,7 +13,7 @@ The core rule is that calibration is based on measurement behavior, task structu
 
 ## 1. Measurement objective
 
-For a controlled rule-switch challenge event \(e\), the recovery metric estimates how long it takes the participant to return to a stable, goal-directed performance state relative to that participant's own pre-challenge reference.
+For a controlled rule-switch challenge event \(e\), the recovery metric estimates how long it takes the participant to return to a stable, goal-directed performance state relative to that participant's own immutable target-rule calibration reference.
 
 The metric should be:
 
@@ -99,7 +99,7 @@ If timing qualification is unavailable, \(B\) remains computable while timing-en
 
 The current candidate engineering values are:
 
-- 12 valid pre-challenge reference trials;
+- 12 valid trials in each of the separate current-rule eligibility and target-rule calibration references;
 - 8 valid trials in the rolling recovery window;
 - update stride of one valid trial.
 
@@ -118,6 +118,8 @@ Current hard project gates are:
 - no more than 20% of terminal recovery classifications changed under the prespecified leave-one-trial perturbation analysis;
 - for timing-enriched models, at least 90% timing-qualified event coverage.
 
+Computability and timing coverage use all core-eligible events; additional comparisons use the common timing-qualified subset.
+
 Right-censoring fraction, median recovery latency, and mean \(q\) are reported as diagnostics but are not optimization targets for feature-set selection.
 
 ## 8. Parsimony rule
@@ -127,7 +129,7 @@ The post-Phase 0 model-selection rule is lexicographic.
 1. Reject any model that fails a hard gate.
 2. If \(B\) passes all hard gates, retain \(B\) unless a prespecified measurement failure specifically requires an enriched model and the enriched model resolves that failure.
 3. If \(B\) fails and multiple enriched models pass, prefer the lowest complexity rank.
-4. For equal complexity, prefer lower feature missingness and lower leave-one-trial instability.
+4. For equal complexity, prefer lower feature missingness, then lower worst-case leave-one-trial instability; resolve an exact B+S/B+V tie in favor of B+S because fewer correct GO observations are required. Mandatory B computability failure requires redesign.
 5. Report all four candidates in the freeze record.
 
 This prevents timing features from being retained merely because they make the score look more responsive.
@@ -153,7 +155,7 @@ For the selected candidate model, recovery occurs when
 q_e(t)\ge -\delta
 \]
 
-for \(w\) consecutive score updates. A single transient crossing is insufficient.
+for \(w\) consecutive score updates. A single transient crossing is insufficient. An uncomputable update breaks the consecutive run; confirmation must occur strictly before the monitoring horizon.
 
 The primary recovery clock begins on entry into `RECOVERY_MONITORING`, after the configured pause/orient/strategy sequence. Let \(T_{\mathrm{pre}}\) denote challenge-to-monitoring time and \(T_{\mathrm{rec}}\) denote monitoring-to-threshold-entry time. The complete challenge-to-return process is reported separately as
 
