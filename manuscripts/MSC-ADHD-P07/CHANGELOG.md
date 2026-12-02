@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-12-02: T02, szkic 0.2.0
 
 Zdefiniowano projekt MRT, kontekst, przydział, wynik 30 s, estymand różnicy ryzyka, braki danych, heterogeniczność i ocenę polityki. Oznaczenie 0.x odzwierciedla niezatwierdzony szkic zgodnie ze standardem ARC; historyczne oznaczenie 1.0.0 pozostaje w Git. Parametry robocze, brak zamrożenia i danych empirycznych; IDEA/DEFER bez zmian.
+
+## 2026-12-02: T02, szkic 0.2.1
+
+F01–F05: ilorazowy cel i estymacja, reguła koniunkcji H1, kryterium powrotu, obsługa braków, rozdzielona ocena polityk i wymagania symulacji. Parametry pozostają robocze.
