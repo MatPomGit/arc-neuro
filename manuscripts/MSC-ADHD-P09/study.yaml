@@ -1,4 +1,4 @@
-# Skrót projektu T02, wersja 0.2.0; kanoniczny opis: study.md. Null oznacza parametr nieustalony.
+# Skrót projektu T02, wersja 0.2.1; kanoniczny opis: study.md. Null oznacza parametr nieustalony.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P09",
@@ -37,17 +37,18 @@
       {
         "name": "Dostępność i rozbieżność statusów",
         "unit": "proporcja",
-        "definition": "Pełne mianowniki kwalifikowanych epizodów, statusy obu torów i udział ważnych par; osobno cenzorowanie, brak/nieważność i STOP."
+        "definition": "Pełne mianowniki kwalifikowanych epizodów, statusy obu torów i udział ważnych par; osobno cenzorowanie, brak/nieważność i STOP (niezależna flaga także po powrocie)."
       }
     ]
   },
   "analysis": {
     "methods": [
-      "Ważone mediany i różnica D; 5000 replikacji bootstrapu blokowego uczestników, ziarno 20261202, dwustronny 95% CI, H1 gdy dolna granica >0.",
-      "Ważona średnia różnic, empiryczne granice zgodności, wykres Bland–Altman; 95% CI udziału w e oraz 90% CI D dla roboczej tolerancji m.",
+      "Ważone kwantyle jako odwrotność ECDF; różnica D, 5000 replikacji bootstrapu blokowego uczestników, ziarno 20261202, dwustronny 95% CI; brak rozstrzygnięcia H1 i stabilności przy n<2 lub degeneracji rozkładu D.",
+      "Ważona średnia różnic, empiryczne granice zgodności, wykres Bland–Altman; udział w e jako średnia udziałów uczestników, 95% CI Hoeffdinga z r=sqrt(log(40)/(2*n)) przy n>=2 i niezależnych reprezentatywnych blokach; dolna granica >=0,95 w obu kontekstach.",
+      "Stabilność ważnych par: niezdegenerowany 90% CI D wewnątrz (-m,m), absolutna zgodność w obu kontekstach oraz bramki dostępności i klasyfikacji; nie jest to dowód wymienności całych systemów.",
       "Brak imputacji czasów; osobne statusy i pełne mianowniki; analiza wrażliwości zgodnie ze study.md."
     ],
-    "validation": "T03 syntetyczne replay i perturbacje; kandydackie e=500 ms, m=250 ms, udział w e >=0,95 i dostępność ważnych statusów >=0,90; niezamrożone. T04 kwalifikacja fizyczna i zgody. Kanoniczne szczegóły: study.md."
+    "validation": "T03: wspólny syntetyczny horyzont 20000 ms, siatka 1000 ms, 3 aktualizacje stabilności, ostatnie potwierdzalne wejście 18000 ms. Perturbacje próbkowania na wspólnej siatce; zmianę definicji badać oddzielnie. Kandydackie e=500 ms, m=250 ms, dostępność dwóch ważnych statusów >=0,90 kwalifikowanych epizodów i rozbieżność obserwowany/cenzorowany <=0,05 par z ważnymi statusami w każdym kontekście (zerowy mianownik nie spełnia bramki). T04: fizyczna kwalifikacja, uzasadnienie progów, N i zgody. Kanoniczne szczegóły: study.md."
   },
   "evidence": {
     "empirical_results": "not_available",
