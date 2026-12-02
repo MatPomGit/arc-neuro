@@ -11,7 +11,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 | T05 | Oszacować prawdopodobieństwo i czas wznowienia, uwzględniając cenzorowanie. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-T02 E2 (03.12): projekt [study.md](study.md) i [study.yaml](study.yaml), commit `d21593430dd3d5fae3ee5d074bea0a2e57e363a6`. Odbiór i synchronizacja main.tex otwarte. HOLD; zgody bez zmian.
+T02 E4 (03.12): F01–F07 po recenzji `53a1ddab1b771064816bde1999968f38a12d8669`; [study.md](study.md), [study.yaml](study.yaml), main.tex 0.9.3. Odbiór E5 otwarty. HOLD bez zmian.
 
 Historyczny przegląd 30.11–01.12: wstępna odrębność i warunkowa nowość; pierwotna macierz niedostępna. HOLD bez zmian.
 
