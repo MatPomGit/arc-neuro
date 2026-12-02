@@ -6,18 +6,18 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P08 | Macierz dowodów i GO/NO-GO | brak | REVIEW_PENDING |
-| T02 | Zdefiniować transfer poza grę, niezależne zadania i odroczone punkty pomiarowe. | Zapisane definicje, estymand i plan analizy | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P08 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Zdefiniować transfer poza grę, niezależne zadania i odroczone punkty pomiarowe. | Zapisane definicje, estymand i plan analizy | T01 GO | NOT_VERIFIED |
 | T03 | Przygotować równoważne zadania i symulację retencji, utraty obserwacji oraz efektów praktyki. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
 | T04 | Po wykonalności i zgodach zaplanować podłużne porównanie z kontrolą ekspozycji. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Oszacować transfer i trwałość z uwzględnieniem braków i powtarzanych pomiarów. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór macierzy T01; T02 po pozytywnym odbiorze. Brak potwierdzenia nie cofa prac. Badania i publikacja wymagają zgód.
+Następne zadanie: T02, projekt koncepcyjny. Brak potwierdzenia nie cofa prac. Badania i publikacja wymagają zgód.
 
-## Ustalenia wstępne T01 (2026-11-30/12-01)
+## Ustalenia wstępne T01 (30.11–1.12.2026)
 
-Rekonstrukcja z zachowanego streszczenia z 30 listopada, pominiętego w PR #107: kandydacki transfer behawioralny po 14 dniach; odrębność, infrastruktura, zgody i zadanie niepotwierdzone. Brak pierwotnego zapisu Git i pełnej macierzy. Nie zalicza T01 ani nie zamraża protokołu; IDEA/DEFER bez zmian.
+Rekonstrukcja streszczenia pominiętego w PR #107: kandydacki pomiar po 14 dniach, bez potwierdzenia infrastruktury, odrębności i zgód. Brak pierwotnego zapisu Git; nie zalicza T01.
 
 ## T01. Macierz dowodów i kwalifikacja (2026-12-02)
 
@@ -50,6 +50,6 @@ E3: `f3a396c1154ec2c7366be820abf2aab4b1eef1b4`, [recenzja](https://github.com/Ma
 
 ### Decyzja T01
 
-Warunkowe GO dla koncepcyjnego T02 po pozytywnym odbiorze T01, NO-GO dla badań i twierdzeń o pierwszeństwie lub skuteczności klinicznej. W T02 ustalić granicę P01/P08, populację, główny kontrast ITT na poziomie osoby (marginalna różnica prawdopodobieństw poprawnego wznowienia), nowa treść i kontekst, brak podpowiedzi, wspólne reguły oceny, równoważne formy z losową kolejnością; uzasadnić 14 dni i próg 30 s. Oddzielić natychmiastowy transfer poza grę, odroczony kontrast i zmianę kontrastu jako estymand trwałości, nie różnicę istotności; kontrolować ekspozycję, trudność, oczekiwania, leki, praktykę i braki obserwacji. Nie interpretować wyniku jako swoistej poprawy regulacji emocji bez dodatkowej walidacji. Brak pomiaru nie jest niepowodzeniem wznowienia. T02 niezamrożone.
+GO dla koncepcyjnego T02 po odbiorze T01, NO-GO dla badań i twierdzeń o pierwszeństwie lub skuteczności klinicznej. W T02 ustalić granicę P01/P08, populację, główny kontrast ITT na poziomie osoby (marginalna różnica prawdopodobieństw poprawnego wznowienia), nowa treść i kontekst, brak podpowiedzi, wspólne reguły oceny, równoważne formy z losową kolejnością; uzasadnić 14 dni i próg 30 s. Oddzielić natychmiastowy transfer poza grę, odroczony kontrast i zmianę kontrastu jako estymand trwałości, nie różnicę istotności; kontrolować ekspozycję, trudność, oczekiwania, leki, praktykę i braki obserwacji. Nie interpretować wyniku jako swoistej poprawy regulacji emocji bez dodatkowej walidacji. Brak pomiaru nie jest niepowodzeniem wznowienia. T02 niezamrożone.
 
-E4: F01–F04 uwzględnione; ryzyko R1, wycofanie przez revert. Lokalny checkout/audit-live wcześniej UNAVAILABLE (DNS), w E4 nie uruchomiono ponownie; walidatory lokalne NOT_RUN. T01 REVIEW_PENDING do E5, T02 BLOCKED; IDEA/DEFER bez zmian.
+E5 (2.12.2026): F01–F04 odebrane, GO tylko dla T02; odrębność P01/P08 warunkowa. [CI 46803700539](https://github.com/MatPomGit/arc-neuro/actions/runs/46803700539): HEAD `83ce2ac4df28fc9d0f0eb2b1d0b083a7e94cf586`, merge `cff64c7f730624b327dcbfcb396901a636dcd3c3`, oba PASS, SHA potwierdzone w logach. Nowy HEAD wymaga CI. Audit-live UNAVAILABLE (ponowny DNS, 128); lokalne walidatory NOT_RUN. R1, revert. IDEA/DEFER bez zmian; brak zgody na badania.
