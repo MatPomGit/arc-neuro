@@ -82,6 +82,10 @@ PARTIAL. Przegląd statyczny scenarios.py i 14 testów na 2cae25d0a67c184f79eda7
 
 E4 ma poprawić F01–F06 i udokumentować komendę testów. W E5 wymagany jest rzeczywisty wynik wykonania testów na przypiętej wersji. Brak zmiany H1, estymandu, HOLD i zgód. Audit-live nieuruchomiony; recenzja dotyczy wyłącznie lokalnych źródeł artykułu.
 
+### T03 E4: kontrakt obserwowalności i testy
+
+Jawny Observation(last_reliable, opportunity_confirmed): ostatnia wiarygodna milisekunda włącznie, None przy braku obserwacji. Awaria o tym samym czasie wyprzedza akcję; wiarygodna granica musi poprzedzać STOP. Priorytet równoczesnych STOP: log_loss, scenario_failure, withdrawal. Potwierdzony brak kontekstu wymaga obserwacji do 55000 ms włącznie. Brak sukcesu oznacza Y=0 wyłącznie przy potwierdzonej okazji i obserwacji do 59999 ms włącznie. Identyfikatory obiektu i operacji sprawdzane względem TARGETS dla A/B. Zegar wirtualny nie potwierdza fizycznej prezentacji. Testy: `python -m unittest discover -s tests -p test_msc_aal_p08.py -v`. F01–F06: kod i regresje przygotowane, odbiór po rzeczywistym wykonaniu. HOLD bez zmian.
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
