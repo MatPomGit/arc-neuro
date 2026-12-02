@@ -105,6 +105,7 @@ def track(cfg, onset, *, period=250, offset=0, ppm=0, jitter=0,
     if any(b[0] <= a[0] for a, b in zip(samples, samples[1:])):
         return Result("invalid", stop=stop_ms is not None)
     # Use last mapped sample at or before each grid point, within age budget.
+    # Physical time is a synthetic oracle, not available to the device algorithm.
     # No actual future sample is used in this synthetic experiment.
     values = []
     pos = 0
@@ -181,10 +182,15 @@ def summarize(pairs, cfg):
         for result in (pair.a, pair.b):
             if result.status not in VALID | {"invalid", "missing", "stop"}:
                 raise ValueError("invalid status")
+            if type(result.stop) is not bool or (result.status == "stop" and not result.stop):
+                raise ValueError("invalid STOP flag")
             if result.status == "observed":
                 if (result.time is None or result.confirmation is None
                     or not math.isfinite(result.time) or not math.isfinite(result.confirmation)
-                    or not 0 <= result.time <= result.confirmation <= cfg["horizon"]):
+                    or not cfg["grid"] <= result.time <= result.confirmation <= cfg["horizon"]
+                    or result.time % cfg["grid"] != 0
+                    or result.confirmation % cfg["grid"] != 0
+                    or result.confirmation - result.time != (cfg["count"]-1)*cfg["grid"]):
                     raise ValueError("invalid observed time")
             elif result.time is not None or result.confirmation is not None:
                 raise ValueError("nonobserved status has time")
@@ -228,9 +234,10 @@ def summarize(pairs, cfg):
             "bland_altman": ba[c]}
     report["sensitivity_e"] = {str(e0): {str(c): describe(blocks[c], e0) for c in (0,1)}
                                for e0 in cfg["e_sensitivity_ms"]}
-    report["sensitivity_m"] = {str(m0): None for m0 in cfg["m_sensitivity_ms"]}
+    report["sensitivity_m_ci_only"] = {str(m0): None for m0 in cfg["m_sensitivity_ms"]}
     report.update(D_ms=None, ci95=None, ci90=None, h1_supported=None, stable=None,
-                  bootstrap_degenerate=None, bootstrap_replicates=0)
+                  bootstrap_degenerate=None, ci95_zero_width=None, ci90_zero_width=None,
+                  bootstrap_replicates=0)
     if not common:
         return report
     def difference(indices):
@@ -246,9 +253,12 @@ def summarize(pairs, cfg):
     report["bootstrap_degenerate"] = min(samples) == max(samples)
     report["ci95"] = [percentile(samples, .025), percentile(samples, .975)]
     report["ci90"] = [percentile(samples, .05), percentile(samples, .95)]
-    if not report["bootstrap_degenerate"]:
+    report["ci95_zero_width"] = report["ci95"][0] == report["ci95"][1]
+    report["ci90_zero_width"] = report["ci90"][0] == report["ci90"][1]
+    if not report["bootstrap_degenerate"] and not report["ci95_zero_width"]:
         report["h1_supported"] = report["ci95"][0] > 0
-        report["sensitivity_m"] = {str(m0): report["ci90"][0] > -m0 and report["ci90"][1] < m0
+    if not report["bootstrap_degenerate"] and not report["ci90_zero_width"]:
+        report["sensitivity_m_ci_only"] = {str(m0): report["ci90"][0] > -m0 and report["ci90"][1] < m0
                                    for m0 in cfg["m_sensitivity_ms"]}
         report["stable"] = (report["ci90"][0] > -m and report["ci90"][1] < m
                             and all(x["quality_gate"] and
