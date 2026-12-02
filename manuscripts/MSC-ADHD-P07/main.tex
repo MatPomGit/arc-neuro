@@ -20,7 +20,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.2.1 | 2 grudnia 2026}
+\date{Szkic naukowy, wersja 0.2.2 | 2 grudnia 2026}
 
 \begin{document}
 
@@ -59,7 +59,7 @@ Niech $H_{it}$ oznacza historię przed decyzją, a $Y_{it}(a)$ potencjalny wynik
 \Delta_c=\frac{E[\sum_{t=1}^{T}D_{itc}\{Y_{it}(1)-Y_{it}(0)\}]}{E[\sum_{t=1}^{T}D_{itc}]},
 \qquad \theta=\Delta_1-\Delta_0.
 \]
-Oczekiwania dotyczą uczestników i historii generowanych przez referencyjny MRT, przy dodatnim oczekiwanym mianowniku. Definicja uwzględnia losową liczbę dostępnych epizodów. Metodologiczny punkt odniesienia stanowią Boruvka i in. (2018) oraz Qian (2023); niniejsza skala różnicy ryzyka nie jest tożsama ze skalą względną stosowaną w metodach dla wyników binarnych. Randomizacja identyfikuje efekt przydziału w stratach, nie przyczynowy efekt zmiany kontekstu bez jego randomizacji. Wnioskowanie wymaga spójności, dodatniości, sekwencyjnej randomizacji i braku interferencji między uczestnikami. Zależność od wcześniejszych interwencji wewnątrz osoby nie jest wykluczona. H1 przewiduje $\theta>0$ i $\Delta_1>0$. Główny kontrast to $\theta$; $\Delta_1$ jest koniecznym składnikiem H1. Pełne H1 uznaje się za wspierane tylko wtedy, gdy dolne końce obu dwustronnych przedziałów 95\% przekraczają zero. Jest to konserwatywna reguła koniunkcji, nie dwa niezależne twierdzenia o skuteczności. Jeśli spełniony jest tylko jeden warunek, nie stwierdza się potwierdzenia całej H1.
+Oczekiwania dotyczą uczestników i historii generowanych przez referencyjny MRT, przy dodatnim oczekiwanym mianowniku. Definicja uwzględnia losową liczbę dostępnych epizodów. Metodologiczny punkt odniesienia stanowią Boruvka i in. (2018) oraz Qian i in. (2021); niniejsza skala różnicy ryzyka nie jest tożsama ze skalą względną stosowaną w metodach dla wyników binarnych. Randomizacja identyfikuje efekt przydziału w stratach, nie przyczynowy efekt zmiany kontekstu bez jego randomizacji. Wnioskowanie wymaga spójności, dodatniości, sekwencyjnej randomizacji i braku interferencji między uczestnikami. Zależność od wcześniejszych interwencji wewnątrz osoby nie jest wykluczona. H1 przewiduje $\theta>0$ i $\Delta_1>0$. Główny kontrast to $\theta$; $\Delta_1$ jest koniecznym składnikiem H1. Pełne H1 uznaje się za wspierane tylko wtedy, gdy dolne końce obu dwustronnych przedziałów 95\% przekraczają zero. Jest to konserwatywna reguła koniunkcji, nie dwa niezależne twierdzenia o skuteczności. Jeśli spełniony jest tylko jeden warunek, nie stwierdza się potwierdzenia całej H1.
 
 Dla kompletnych wyników w dostępnym epizodzie proponuje się estymację opartą na znanym prawdopodobieństwie przydziału:
 \[
@@ -76,7 +76,7 @@ Heterogeniczność analizować eksploracyjnie przez hierarchiczny model logistyc
 
 Ocena personalizacji jest odrębnym celem. Dla polityki $\pi(a\mid H,C)$ proponuje się wartość chwilową w referencyjnym rozkładzie dostępnych epizodów, estymowaną na niezależnym zbiorze za pomocą wag $\pi(A\mid H,C)/P(A\mid H,C,I=1)$. Porównać polityki stałe, kontekstową i personalizowaną przy tym samym rozkładzie historii; odrębnie ocenić uogólnianie na nowych osobach (rozłączne zbiory uczestników) i personalizację u tych samych osób (chronologicznie wcześniejszy blok uczenia i późniejszy blok oceny, bez informacji z przyszłości). Oba cele mają odrębne wyniki i nie są łączone. Nie wykorzystywać wyników ocenianych epizodów do doboru polityki. Wartość chwilowa nie jest wartością wdrożenia w długim horyzoncie: zmiany dostępności, selekcja i efekty przeniesienia wymagają odrębnej symulacji scenariuszy sekwencyjnych. Raportować niepewność i wsparcie polityki, bez deklaracji jej przewagi klinicznej.
 
-T03 oceni na danych syntetycznych błąd estymacji, pokrycie przedziałów, moc reguły H1, scenariusze zerowe (w tym tylko jeden dodatni składnik H1), heterogeniczność, selekcję, MAR i MNAR oraz efekty przeniesienia. Raport obejmie liczbę replikacji, błędy standardowe Monte Carlo (MCSE), odsetek nieestymowalnych replikacji i wyniki warunkowe na estymowalności; bez arbitralnych progów klinicznych. Wyniki posłużą do uzasadnienia liczebności i reguł analizy; nie są dowodem empirycznym. Wszystkie decyzje ostatecznego protokołu muszą być zamrożone przed dostępem do danych wynikowych.
+T03 oceni na danych syntetycznych błąd estymacji, pokrycie przedziałów, moc reguły H1, scenariusze zerowe (w tym tylko jeden dodatni składnik H1), heterogeniczność, selekcję, MAR i MNAR oraz efekty przeniesienia. Raport obejmie liczbę replikacji, błędy standardowe Monte Carlo (MCSE), odsetek nieestymowalnych replikacji i wyniki warunkowe na estymowalności; bez arbitralnych progów klinicznych. Metody doboru liczebności dla binarnych wyników MRT opisali Cohn i in. (2023); ich wzoru dla efektu względnego nie przenosi się wprost na koniunkcję dwóch różnic ryzyka. Wyniki symulacji posłużą do uzasadnienia liczebności i reguł analizy; nie są dowodem empirycznym. Przed badaniem należy rozstrzygnąć, czy przerwanie bezpieczeństwa oznacza brak pomiaru dobrze zdefiniowanego wyniku, czy zdarzenie uniemożliwiające jego definicję. W drugim przypadku nie wolno stosować MAR automatycznie; potrzebny jest odrębny jawny estymand i przegląd etyczny w T04. W T03 analizuje się wyłącznie syntetyczne scenariusze z dobrze zdefiniowanym wynikiem. Wszystkie decyzje ostatecznego protokołu muszą być zamrożone przed dostępem do danych wynikowych.
 
 \section{Status dowodów i granice własności}
 
@@ -105,9 +105,11 @@ Bonanno, G. A., \& Burton, C. L. (2013). Regulatory flexibility: An individual d
 \hangindent=1.27cm
 Boruvka, A., Almirall, D., Witkiewitz, K., \& Murphy, S. A. (2018). Assessing time-varying causal effect moderation in mobile health. \textit{Journal of the American Statistical Association, 113}(523), 1112--1121. \url{https://doi.org/10.1080/01621459.2017.1305274}\par
 \hangindent=1.27cm
+Cohn, E. R., Qian, T., \& Murphy, S. A. (2023). Sample size considerations for micro-randomized trials with binary proximal outcomes. \textit{Statistics in Medicine, 42}(16), 2777--2796. \url{https://doi.org/10.1002/sim.9748}\par
+\hangindent=1.27cm
 Klasnja, P., Hekler, E. B., Shiffman, S., Boruvka, A., Almirall, D., Tewari, A., \& Murphy, S. A. (2015). Microrandomized trials: An experimental design for developing just-in-time adaptive interventions. \textit{Health Psychology, 34}(Suppl.), 1220--1228. \url{https://doi.org/10.1037/hea0000305}\par
 \hangindent=1.27cm
-Qian, T. (2023). Sample size considerations for micro-randomized trials with binary proximal outcomes. \url{https://pubmed.ncbi.nlm.nih.gov/37094566/}\par
+Qian, T., Yoo, H., Klasnja, P., Almirall, D., \& Murphy, S. A. (2021). Estimating time-varying causal excursion effects in mobile health with binary outcomes. \textit{Biometrika, 108}(3), 507--527. \url{https://doi.org/10.1093/biomet/asaa070}\par
 \hangindent=1.27cm
 Zhang, S., Dziak, J. J., Benson, L., Yap, J. R. T., Jones, D. R., Lam, C. Y., Potter, L. N., Wetter, D. W., \& Nahum-Shani, I. (2025). Missing data in microrandomized trials: Challenges and opportunities. \textit{Behavior Research Methods, 57}, Article 344. \url{https://doi.org/10.3758/s13428-025-02885-y}\par
 }

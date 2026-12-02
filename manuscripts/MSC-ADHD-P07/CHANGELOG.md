@@ -11,3 +11,7 @@ Zdefiniowano projekt MRT, kontekst, przydział, wynik 30 s, estymand różnicy r
 ## 2026-12-02: T02, szkic 0.2.1
 
 F01–F05: ilorazowy cel i estymacja, reguła koniunkcji H1, kryterium powrotu, obsługa braków, rozdzielona ocena polityk i wymagania symulacji. Parametry pozostają robocze.
+
+## 2026-12-02: T02, szkic 0.2.2
+
+Odbiór naukowy F01–F05. Poprawiono autorstwo i pełne metadane Cohn i in. (2023), dodano odrębną pracę Qian i in. (2021). Rozróżniono brak pomiaru od wyniku niezdefiniowanego po przerwaniu bezpieczeństwa. GO wyłącznie dla T03 syntetycznego, bez zamrożenia protokołu i bez zgód empirycznych.
