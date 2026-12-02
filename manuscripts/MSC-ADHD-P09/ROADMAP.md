@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [M
 | T05 | Ocenić zgodność i granice generalizacji, nie utożsamiać korelacji ze zgodnością. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór raportu T04. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: odbiór E5 raportu T04. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: audyt wykonalności i odrębności (2026-12-02)
 
@@ -71,4 +71,4 @@ E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestrev
 
 ## T04 (2026-12-02)
 
-[Raport wykonalności](results/T04_FEASIBILITY.md): audyt trzech komponentów, bramki G1–G6, plan osobnej kwalifikacji A/B i ograniczenie N. T04 REVIEW_PENDING (raport, nie walidacja); T05 BLOCKED bez kwalifikacji, zgód i danych. Bez pomiarów, R2.
+[Raport wykonalności](results/T04_FEASIBILITY.md) 0.1.1: F01–F02, [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146675372). Bramki G1–G6, kryteria A/B/R, 15+5 prób, warunki wznowienia. T04 REVIEW_PENDING; T05 BLOCKED bez kwalifikacji, zgód i danych. R2, bez pomiarów.
