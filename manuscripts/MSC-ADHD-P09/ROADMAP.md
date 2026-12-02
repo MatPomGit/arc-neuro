@@ -7,13 +7,13 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [M
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P09 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Zdefiniować niezmienniczość recovery między urządzeniami i kontekstami oraz dopuszczalny błąd. | Zapisane definicje, estymand i plan analizy | T01 GO | REVIEW_PENDING |
-| T03 | Przygotować wspólny replay i testy perturbacji częstotliwości, jakości oraz synchronizacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
+| T02 | Zdefiniować niezmienniczość recovery między urządzeniami i kontekstami oraz dopuszczalny błąd. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
+| T03 | Przygotować wspólny replay i testy perturbacji częstotliwości, jakości oraz synchronizacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | NOT_VERIFIED |
 | T04 | Oddzielnie kwalifikować każde urządzenie; po zgodach porównać sparowane warunki. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Ocenić zgodność i granice generalizacji, nie utożsamiać korelacji ze zgodnością. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór T02. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, syntetyczny replay i perturbacje. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: audyt wykonalności i odrębności (2026-12-02)
 
@@ -59,6 +59,8 @@ E4 F01–F04: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestre
 
 ## T02 (2026-12-02)
 
-Projekt 0.2.0: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Zachowano H1, określono ważone mediany, populację ważnych par, bootstrap, marginesy robocze 500/250 ms i statusy braków. T02 REVIEW_PENDING; T03 po odbiorze. Brak zatwierdzenia progów, sprzętu, N i zgód. Ryzyko R1 dokumentacyjne, R2 przyszłej analizy. Kontrola statyczna spójności; kompilacja, audit-live i CI wymagają weryfikacji. Bez akwizycji.
+Projekt T02: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). H1 bez zmian; ważone mediany, bootstrap, marginesy 500/250 ms i statusy braków. R1 dokumentacyjne, przyszła analiza R2. Brak zatwierdzenia progów, sprzętu, N i zgód. Kontrola statyczna PASS.
 
-E4 T02 (02.12.2026): [recenzja E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146425108). F01: CI Hoeffdinga dla udziału zgodnych par, bootstrap D zachowany. F02: horyzont 20000 ms, wspólna siatka, bramki dostępności 90% i rozbieżności statusów 5%, STOP jako osobna flaga. F03: spójne reguły w trzech plikach, wersja 0.2.1; brak rozstrzygnięcia przy degeneracji D. Progi pozostają robocze, T02 REVIEW_PENDING do E5. Testy T03, kompilacja i audit-live NOT_RUN; CI exact HEAD i merge wymagane. Bez akwizycji i publikacji.
+E4 T02: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146425108). F01–F03: Hoeffding, wspólny horyzont 20000 ms, bramki 90%/5%, flaga STOP, kontrola degeneracji D, wersja 0.2.1.
+
+E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146467386) na HEAD 26aa668a756cce434df5e576bf16d02a61590870. F01–F03 PASS dokumentacyjne; T02 GO, T03 NOT_VERIFIED. Hoeffding przy wszystkich sukcesach wymaga n>=738 dla dolnej granicy 0,95; wykonalność progu do T04, nie docelowe N. CI #46833431463 IN_PROGRESS przy odbiorze; kompilacja i audit-live NOT_RUN. T03 tylko syntetycznie. Bez akwizycji, publikacji i merge.
