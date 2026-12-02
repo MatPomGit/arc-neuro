@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-12-02: 0.2.0 (koncepcja T02)
 
 Doprecyzowano wynik behawioralny, pomiar odroczony i bezpośredni, plan ITT i obsługę braków. Zmieniono oznaczenie szkicu z historycznego 1.0.0 na serię 0.x zgodnie ze standardem wersjonowania niezatwierdzonych szkiców. Nie zamrożono protokołu, nie ustalono N, nie zebrano danych ani nie zmieniono IDEA/DEFER.
+
+## 2026-12-02: 0.2.1 (T02 E4)
+
+Wprowadzono poprawki F01–F05: niezależny blok diagnostyczny, jednoznaczne reguły Y, formalną standaryzację i obsługę wyników niedefiniowalnych, plan MI/bootstrap oraz wymagania DGP. Ujednolicono opis i bibliografię. Parametry kandydackie; N i zgody nieustalone.

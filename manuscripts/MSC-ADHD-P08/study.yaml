@@ -1,4 +1,4 @@
-# Projekt prospektywny T02, wersja 0.2.0 (2026-12-02). Definicje i ograniczenia: study.md. Nie zamrożono protokołu.
+# Projekt prospektywny T02, wersja 0.2.1 (2026-12-02). Kanoniczna specyfikacja: study.md. Nie zamrożono protokołu.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P08",
@@ -12,7 +12,7 @@
     }
   ],
   "design": {
-    "type": "Proponowane dwuramienne równoległe badanie randomizowane 1:1, T0 przed randomizacją, Tpost 0–2 dni i T14 12–16 dni po planowym końcu treningu.",
+    "type": "Proponowane dwuramienne równoległe badanie randomizowane 1:1, T0 przed randomizacją, Tpost 0–2 dni i T14 12–16 dni po planowym końcu treningu. Formy A/B/C, po 8 głównych slotów; 6 sekwencji z wagami 1/6; dodatkowy blok 4 prób bez przerwania poza wynikiem głównym. Przerwanie 10 s; zapis do 45 s lub wcześniejszego rozstrzygnięcia wszystkich progów/stopu.",
     "unit_of_analysis": "uczestnik; zaplanowane próby zagnieżdżone w osobie",
     "population": "proponowane dzieci z ADHD w wieku 8–12 lat",
     "sample_size": null
@@ -21,7 +21,7 @@
     "primary": {
       "name": "Delta14: marginalna różnica prawdopodobieństw poprawnego wznowienia po 14 dniach",
       "unit": "różnica prawdopodobieństw (raportowana w punktach procentowych)",
-      "definition": "Y=1 dla poprawnej pierwszej celowej czynności zakończonej do 30 s włącznie od odblokowania po przerwaniu, bez podpowiedzi; Y=0 dla rozstrzygniętego niepowodzenia; brak dla nierozstrzygniętego lub nieważnego pomiaru. Delta14=p(1,14)-p(0,14), ITT, równa waga osób i zaplanowanych slotów, wspólna standaryzacja."
+      "definition": "Y30=1: pierwsze celowe zatwierdzenie poprawnej karty w [0,30] s bez wcześniejszej podpowiedzi. Y30=0: pierwsza błędna akcja lub pełny zapis do 30 s bez akcji. Brak przed rozstrzygnięciem; wcześniejsze ważne 0/1 zachowane, z zastrzeżeniem prawa do danych i ważności zapisu. UNDEFINED odrębne od braku. Delta14=p(1,14)-p(0,14); wspólny rozkład X, 6 sekwencji z wagą 1/6 i 8 slotów z wagą 1/8."
     },
     "secondary": [
       {
@@ -38,12 +38,12 @@
   },
   "analysis": {
     "methods": [
-      "Bernoulli-logit GLMM: ramię, czas kategorialny, interakcja, wynik wyjściowy, forma, slot i czynniki randomizacji; intercept losowy uczestnika.",
-      "Marginalna standaryzacja przez całkowanie efektu losowego, wspólny rozkład zmiennych wyjściowych i form; równa waga osób i 8 zaplanowanych slotów na wizytę; bootstrap osób w ramionach, 95% CI.",
-      "ITT: treatment policy dla adherencji i zmian leczenia; MAR, wielokrotna imputacja brakujących zmiennych wyjściowych, MNAR pattern-mixture z przesunięciami logitu -1, 0, +1 oraz granice skrajne.",
-      "Jeden główny kontrast, dwustronne alfa 0,05; wtórne eksploracyjne; reguły zbieżności, pokrycie CI i łączenie imputacji z bootstrapem do T03."
+      "Bernoulli-logit GLMM: ramię, czas, interakcja, bazowy odsetek z 8 slotów po imputacji Y, forma, slot, czynniki randomizacji; losowy intercept osoby.",
+      "Marginalizacja efektu losowego oraz standaryzacja po osobach, dopuszczalnych sekwencjach i slotach. Bootstrap osób w ramionach/warstwach z nowymi ID, wewnątrz MI, kandydat B=1000/M=20; 95% CI percentylowe, T03 oceni stabilność i pokrycie.",
+      "Treatment policy dla nieadherencji i zmiany leczenia, jeśli Y istnieje. Braki definiowalnych Y: MAR z historią i predyktorami braków, MNAR logit -1/0/+1 osobno w ramionach, granice 0/1. Nie imputować UNDEFINED ani danych niedozwolonych; pełny kontrast ITT nie jest definiowalny przy zdarzeniach kończących istnienie Y.",
+      "Jeden główny kontrast, dwustronne alfa 0,05; wtórne eksploracyjne. Reguła GLMM/GEE i liczba replikacji do T03, niezależnie od wyniku."
     ],
-    "validation": "T03: formy A/B/C (8 prób każda), niezależne zrównoważenie permutacji, przerwanie 10 s, rejestracja do 45 s dla wrażliwości 20/30/45 s, praktyka i dropout; propozycje, nie zatwierdzony protokół. T04: bramki etyczne, bezpieczeństwo, kwalifikacja i odrębność P01/P08."
+    "validation": "Kanoniczne reguły w study.md. T03: jawny DGP/prawda marginalna, MCAR/MAR/MNAR, praktyka, forma × ramię/czas, efekty osoby i osoba-wizyta, granice 20/30/45 s i awarie; nie jest to walidacja psychometryczna. T04: zgody, kwalifikacja, odrębność P01/P08."
   },
   "evidence": {
     "empirical_results": "not_available",
