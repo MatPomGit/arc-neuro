@@ -69,6 +69,19 @@ Plik protocol/scenarios.py: czyste funkcje harmonogramu, generowania bloków prz
 
 UT01 pierwszy kwalifikujący kontekst C; UT02 niezmienny czas T mimo zmiany kontekstu; UT03 najwyżej jeden komunikat, identyczna długość i treść; UT04 brak kontekstu bez zastępstwa; UT05 granice okna intencji i wznowienia; UT06 pominięcie odróżnione od awarii pomiaru, scenariusza i prezentacji; UT07 potwierdzony sukces mimo późniejszej utraty logu; UT08 administracyjne i przedwczesne zakończenie obserwacji; UT09 pełny blok i brak powtórzenia scenariusza; UT10 identyczny multizbiór opóźnień referencyjnych; UT11 reprodukowalność z ustalonym ziarnem; UT12 niezależność klasyfikacji obu wyników, również sukces przed przypomnieniem. Dodatkowo odrzucanie niepoprawnych logów i parametrów. Testy unittest; uruchomienie lokalne przed E5 oraz CI według AGENTS.md. T04 pozostaje zablokowane do wymaganych zgód.
 
+### Recenzja techniczna T03 E3 (03.12.2026)
+
+PARTIAL. Przegląd statyczny scenarios.py i 14 testów na 2cae25d0a67c184f79eda75272256fb099839209. CI 46997539391 w toku w chwili odczytu; brak wykonanych lokalnie testów.
+
+- F01 (wysoki): reminder C wybiera kontekst także po zakończeniu wiarygodnej obserwacji, a przy jego braku zwraca no_context mimo wcześniejszej utraty obserwacji. Ograniczyć wyszukiwanie do obserwowalnych zdarzeń; odróżnić potwierdzony brak kontekstu w pełnym oknie kwalifikacji od nieobserwowalnego kontekstu po awarii. T ma zachować wcześniej przypisany harmonogram.
+- F02 (wysoki): classify([]) implikuje pełną obserwację bez niezależnego dowodu jej zakończenia i dostępności okazji. Wymagać jawnego końca wiarygodnego śladu oraz potwierdzenia udostępnienia okazji. Nieobserwowalny wynik nie może być pominięciem. Zachować wiarygodnie potwierdzony sukces mimo późniejszej utraty obserwacji.
+- F03 (średni): przy równoczesnych rodzajach STOP wynik stop_reason zależy od kolejności wejściowej. Ustalić deterministyczny priorytet albo zachować wszystkie przyczyny w kanonicznym porządku; awaria pomiaru ma pierwszeństwo przed akcją o tym samym czasie.
+- F04 (średni): czas wykrycia log_loss nie musi oznaczać czasu ostatniego wiarygodnego zdarzenia. Wymagać jawnej granicy wiarygodnej obserwacji; odróżnić administracyjne cenzorowanie od przedwczesnej utraty i zdarzenia wznowienia w R.
+- F05 (średni): opisy SCENARIOS nie służą jeszcze do weryfikacji poprawności działań. Wprowadzić minimalne identyfikatory obiektu i operacji docelowej oraz odrębnej operacji wznowienia dla A/B; deterministycznie walidować je w evaluate, zamiast polegać wyłącznie na correct. Nie rozbudowywać do GUI.
+- F06 (niski): rozszerzyć testy o niepełne logi, granice kwalifikacji C, równoczesne awarie, zdarzenia po STOP, integralność typu kind, zły obiekt/operację, awarię dokładnie na granicy okna i niezależność obu wyników. Odróżnić techniczny fixture od rzeczywistej walidacji ekspozycji.
+
+E4 ma poprawić F01–F06 i udokumentować komendę testów. W E5 wymagany jest rzeczywisty wynik wykonania testów na przypiętej wersji. Brak zmiany H1, estymandu, HOLD i zgód. Audit-live nieuruchomiony; recenzja dotyczy wyłącznie lokalnych źródeł artykułu.
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
