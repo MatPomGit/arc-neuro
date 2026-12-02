@@ -11,6 +11,17 @@
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
+## T02. Projekt konsolidacji pomiaru (E1, 2026-12-03)
+
+Projekt prospektywny, nie zamrożenie empiryczne. Źródłowe kontrakty pozostają podstawą definicji. Należy uzgodnić ich implementację przed T03.
+
+1. Kwalifikacja: jawne przełączenie A/B po kalibracji obu reguł; decyzja przed perturbacją, niezależna od późniejszego recovery. Okno gotowości bieżącej reguły jest odrębne od niezmiennej w sesji referencji kalibracyjnej reguły docelowej. Kandydackie minima i budżet czasu zgodnie z [kontraktem kwalifikacji](contracts/docs/challenge_event_operationalization.md); brak kwalifikacji czasowej nie wyklucza modelu B.
+2. Pomiar: zachować cztery modele i istniejące wagi oraz twarde bramki z [rekordu zamrożenia](contracts/docs/phase0_recovery_feature_freeze_template.md). Wybór bez dostępu do wyników zewnętrznych i kontrastów ramion. Konfiguracja syntetyczna nie jest decyzją kliniczną. Przed zamrożeniem rozstrzygnąć regułę potwierdzenia stabilności na granicy horyzontu i ewentualne remisy kandydatów.
+3. Estymand mechanistyczny: proponowany kontrast różnicy ograniczonego średniego czasu do recovery (RMST) w ustalonym wspólnym horyzoncie, interwencja minus kontrola; krótszy czas oznacza szybszy powrót zachowania do kryterium, nie dowód regulacji emocji. Wspólna sonda po interwencji, identyczna w obu ramionach, z pomiarem bazowym jako współzmienną. Docelowo równe wagi dzieci, następnie równy udział kwalifikowanych ważnych epizodów w obrębie dziecka; dokładna metoda estymacji, obsługa dzieci bez ważnych epizodów i identyfikowalność wymagają sprawdzenia przed zamrożeniem. Raportować liczbę i przyczyny braku sond oraz zdarzeń według ramienia; kontrast warunkowy nie jest automatycznie efektem ITT.
+4. T_rec liczony od RECOVERY_MONITORING do początku potwierdzonej serii stabilności; T_pre i T_total osobno. Brak potwierdzonego powrotu przy kompletnym ważnym pomiarze do limitu oznacza prawostronne cenzorowanie według istniejącego kontraktu. Utrata telemetrii i zmiana kontekstu pomiarowego to odrębne stany, nie odzyskanie ani administracyjne cenzorowanie. Każde przerwanie bezpieczeństwa raportować niezależnie od ważności pomiaru.
+5. Kliniczny estymand pilotażu: różnica między randomizowanymi ramionami w wyniku zewnętrznym po interwencji, z korektą bazową i zgodnie z polityką przypisania. EDI Reactivity pozostaje kandydatem; wersja, informant, scoring, polska trafność i responsywność oraz prawa nierozstrzygnięte. Nie zmieniać głównego wyniku badania potwierdzającego na podstawie pilotażu.
+6. Odbiór T02: uzgodnić definicje z sekcjami 05 i 07a oraz SAP, ustalić reguły analizy wrażliwości i sprawdzić spójność study.yaml. Kalibracja, prawa do narzędzia, etyka (#45) oraz kwalifikacja urządzeń pozostają otwarte. Nie wykonywać rekrutacji ani pomiarów.
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
