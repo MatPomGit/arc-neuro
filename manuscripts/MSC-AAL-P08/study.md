@@ -6,10 +6,35 @@
 
 **Przedmiot:** Pamięć prospektywna po przerwaniu zadania: przypomnienia kontekstowe wobec czasowych.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Proponowany wynik główny:** Poprawne wykonanie odroczonej intencji w oknie niezależnym od przypomnienia. Estymand: marginalna różnica ryzyk (kontekstowe minus czasowe), jednostka: zaplanowana okazja w obrębie uczestnika i scenariusza.
+- **Zakres i odrębność:** T01 GO dla dokumentacyjnego T02; warunkowy wkład i ograniczenia udokumentowano w ROADMAP.md. Własność przyszłego protokołu pozostaje niepotwierdzona.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AAL-P02`, `MSC-ADHD-P01`, `MSC-AAL-P06`.
+
+
+## T02. Roboczy protokół operacyjny (E1, 2026-12-03)
+
+Projekt do walidacji, nie zamrożony protokół ani zgoda na badanie. Właściciel naukowy: Mateusz Pomianek. Zachowuje H1 dwustronną oraz estymand ze study.yaml.
+
+### Definicje i zegar
+
+- Intencja: jedna odroczona czynność z określonym obiektem i poprawnym działaniem, niezależna od samego wznowienia zadania głównego.
+- Przerwanie: wymuszone zawieszenie zadania głównego i wykonanie jednakowego zadania zakłócającego. Zdarzenie zakończenia przerwania stanowi wspólne t=0, mierzone zegarem monotonicznym.
+- Okazja: zaplanowane przez scenariusz udostępnienie czynności docelowej niezależnie od przypomnienia; okno [a,b) względem t=0. Granice ustalane przed akwizycją, wspólne dla sparowanych scenariuszy.
+- Wznowienie: pierwsza poprawna operacja kontynuująca poprzedni cel, a nie kliknięcie komunikatu ani wykonanie intencji. Latencja od t=0; osobny horyzont R, administracyjne prawostronne cenzorowanie przy braku wznowienia do R, awarie i wycofanie osobno.
+- Wskaźnik Y=1: co najmniej jedno poprawne wykonanie w [a,b); Y=0: kompletna obserwacja ważnej okazji bez takiego wykonania. Przedwczesne, spóźnione, błędne i powtórzone działania rejestrować oddzielnie. Powtórzenie nie zmienia uprzednio ustalonego Y=1.
+
+### Interwencja i ekspozycja
+
+Układ wewnątrzosobniczy: każda osoba otrzymuje oba warunki w kontrbalansowanej kolejności, z różnymi równoważnymi scenariuszami i zrównoważonym przypisaniem scenariusza do warunku między osobami. Jedna zaplanowana prezentacja na okazję, bez ponawiania. Identyczny tekst, rozmiar, położenie, czas ekspozycji i modalność. Nie warunkować dostarczenia na wcześniejszym sukcesie intencji. Wariant C wyzwala pierwszy kwalifikujący kontekst w z góry ustalonym przedziale po t=0; wariant T używa opóźnienia przypisanego przed próbą, niezależnego od aktualnego zachowania. Rozkład opóźnień T dopasować do niezależnego zestawu scenariuszy referencyjnych C, bez używania wyników tej samej osoby. Kontekst nie jest tożsamy z otwarciem okna. Brak kwalifikującego kontekstu oznacza niedostarczenie w C, bez zastępczego komunikatu; zachować próbę w przypisanym warunku. Równość planowanej dawki nie gwarantuje równości rzeczywistej ekspozycji. Raportować liczbę wyświetleń, czas prezentacji, opóźnienie i niedostarczenia według warunku; nie selekcjonować prób według dostarczenia. Jeśli dopasowanie znosi różnicę strategii, zmienić scenariusze przed akwizycją, nie korygować efektu post hoc.
+
+### Estymand i obserwowalność
+
+Efekt przypisania reguły C względem T na prawdopodobieństwo Y=1, marginalizowany względem wspólnego rozkładu uczestników i scenariuszy. Zdarzenia niedostarczenia wynikające z reguły są częścią interwencji. Awaria prezentacji, awaria scenariusza (brak okazji) i utrata logu mają osobne kody; brak obserwowalnego Y nie jest automatycznie zerem. Raportować wszystkie randomizowane okazje, przyczyny braków według warunku oraz analizę wrażliwości z granicami skrajnych przypisań brakujących Y. Wyłączenie prób technicznych nie może opierać się na skuteczności ani na wystąpieniu kontekstu. Analiza główna zgodna z przypisaniem; model logistyczny z zależnością uczestnika i scenariusza oraz marginalną standaryzacją. Nie korygować o czas rzeczywistego przypomnienia jako zmienną po randomizacji.
+
+### Przebieg i odbiór
+
+Instrukcja, sprawdzenie rozumienia, trening, losowanie sekwencji, ustanowienie intencji, zadanie główne, przerwanie, powrót i obserwacja obu niezależnych wyników do odpowiednich horyzontów. Nie kończyć rejestracji wznowienia po sukcesie intencji ani odwrotnie. Log: warunek przypisany, scenariusz i wersja, kolejność, t=0, a, b, R, kontekst, zaplanowane i rzeczywiste wyzwolenie i wyświetlenie, działania i wznowienie, stan obserwowalności oraz powody awarii. T03 ma ustalić i przetestować konkretne wartości a, b, R, czas przerwania, długość ekspozycji oraz rozkład opóźnień na scenariuszach bez udziału ludzi; przed odbiorem T02 należy sprawdzić, czy parametry te nie pozostawiają niejednoznacznych reguł klasyfikacji. Pilotaż T04 dopiero po wymaganych zgodach. Brak wyników empirycznych i zmiany HOLD.
 
 ## Stanowisko badawcze
 
