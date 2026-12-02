@@ -8,16 +8,16 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P08 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować transfer poza grę, niezależne zadania i odroczone punkty pomiarowe. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
-| T03 | Przygotować równoważne zadania i symulację retencji, utraty obserwacji oraz efektów praktyki. | Reprodukowalny kod Python, konfiguracja i testy | T02 | NOT_VERIFIED |
+| T03 | Przygotować równoważne zadania i symulację retencji, utraty obserwacji oraz efektów praktyki. | Reprodukowalny kod Python, konfiguracja i testy | T02 | REVIEW_PENDING |
 | T04 | Po wykonalności i zgodach zaplanować podłużne porównanie z kontrolą ekspozycji. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Oszacować transfer i trwałość z uwzględnieniem braków i powtarzanych pomiarów. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03, wyłącznie syntetyczne. Brak potwierdzenia nie cofa prac. Badania i publikacja wymagają zgód.
+Następne zadanie: weryfikacja T03. Brak potwierdzenia nie cofa prac. Badania i publikacja wymagają zgód.
 
-## Ustalenia wstępne T01 (30.11–1.12.2026)
+## Ustalenia wstępne T01
 
-Rekonstrukcja streszczenia pominiętego w PR #107: kandydacki pomiar po 14 dniach, bez potwierdzenia infrastruktury, odrębności i zgód. Brak pierwotnego zapisu Git; nie zalicza T01.
+Rekonstrukcja PR #107: pomiar po 14 dniach; brak dowodów kwalifikacji i pierwotnego zapisu Git. Nie zalicza T01.
 
 ## T01. Macierz dowodów i kwalifikacja (2026-12-02)
 
@@ -54,4 +54,6 @@ GO dla koncepcyjnego T02 po odbiorze T01, NO-GO dla badań i twierdzeń o pierws
 
 E5 (2.12.2026): F01–F04 odebrane, GO tylko dla T02; odrębność P01/P08 warunkowa. [CI 46803700539](https://github.com/MatPomGit/arc-neuro/actions/runs/46803700539): HEAD `83ce2ac4df28fc9d0f0eb2b1d0b083a7e94cf586`, merge `cff64c7f730624b327dcbfcb396901a636dcd3c3`, oba PASS, SHA potwierdzone w logach. Nowy HEAD wymaga CI. Audit-live UNAVAILABLE (ponowny DNS, 128); lokalne walidatory NOT_RUN. R1, revert. IDEA/DEFER bez zmian; brak zgody na badania.
 
-T02 E2/E4/E5 (2.12.2026): [projekt](study.md), [plan](study.yaml), [manuskrypt](main.tex), [F01–F05](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6145548795) odebrane koncepcyjnie, 0.2.1. GO dla T03: zadania i symulacje syntetyczne, bez walidacji psychometrycznej. [CI 46821854487](https://github.com/MatPomGit/arc-neuro/actions/runs/46821854487) dla `98bdd10a467e1dcda945771c58384c404c8c32ac`: kontrakt, budżety, unit tests i schema PASS; pełny CI IN_PROGRESS. Nowy HEAD wymaga CI; brak merge. Audit-live NOT_RUN (wcześniejszy DNS). N, dane, zgody i zamrożenie: brak; IDEA/DEFER bez zmian.
+T02 E2/E4/E5 (2.12.2026): [projekt](study.md), [plan](study.yaml), [manuskrypt](main.tex), [F01–F05](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6145548795) odebrane koncepcyjnie, 0.2.1. GO dla T03 syntetycznego. [CI 46821854487](https://github.com/MatPomGit/arc-neuro/actions/runs/46821854487) dla `98bdd10a467e1dcda945771c58384c404c8c32ac`: kontrakt, budżety, unit tests i schema PASS; pełny CI IN_PROGRESS. Brak zgód, danych, N i zamrożenia. IDEA/DEFER.
+
+T03 E2: [kod i konfiguracja](analysis/README.md), [testy](tests/test_simulation.py), [stan obliczeń](results/T03.md). Implementacja częściowa; pełna siatka i CI do weryfikacji. T04–T06 BLOCKED. Bez badań i merge.
