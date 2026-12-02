@@ -25,6 +25,18 @@ Analiza H1: liniowy model mieszany z interakcją wariantu i złożoności, kolej
 
 Przed T04: uzasadnić minimalną różnicę praktyczną i liczebność na podstawie symulacji precyzji lub mocy z parametrami kalibracyjnymi, zatwierdzić język skali, liczbę prób, limity czasu, zasady uproszczenia modelu i zakres analizy braków. T03 może realizować techniczny scenariusz bez uczestników. Badania z uczestnikami wymagają odrębnych zgód.
 
+## T03. Reprodukcja techniczna
+
+Referencyjna maszyna stanów: [protocol/simulator.py](protocol/simulator.py). Cztery syntetyczne scenariusze obejmują po dwa warianty na poziom złożoności; w każdym wariancie S i A dostępne są te same kontrolki i przejścia stanów. Różni się jedynie pole highlight. Funkcja allocation(index) zwraca jedną z ośmiu zrównoważonych kombinacji kolejności i rotacji scenariuszy. Funkcja replay przyjmuje jawne względne czasy w milisekundach, odtwarza stan od początku, rozróżnia sukces, limit czasu, awarię i rezygnację oraz zwraca czas ekspozycji i czas do celu osobno. Zakazane działanie alarm jest rejestrowane jako błąd krytyczny.
+
+Z katalogu głównego repozytorium uruchomić:
+
+```sh
+python -m unittest discover -s manuscripts/MSC-AAL-P02/tests -v
+```
+
+Testy sprawdzają równoważność stanów i kontrolek, wyróżnienie kontekstowe, deterministyczność, błędy, reset, niepoprawne dane i kontrbalansowanie. Nie wymagają pakietów zewnętrznych. Wszystkie czasy i zdarzenia są syntetyczne. Prototyp nie ma GUI, nie realizuje pomiaru NASA-TLX i nie steruje urządzeniami; zgodność geometrii graficznej oraz równoważność psychometryczna wymagają dalszej walidacji. Przydział ośmiu slotów jest wzorcem technicznym, nie ustaloną liczebnością próby.
+
 ## Stanowisko badawcze
 
 **`ST-06`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
