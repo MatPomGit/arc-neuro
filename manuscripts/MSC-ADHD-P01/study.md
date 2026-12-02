@@ -22,6 +22,19 @@ Projekt prospektywny, nie zamrożenie empiryczne. Źródłowe kontrakty pozostaj
 5. Kliniczny estymand pilotażu: różnica między randomizowanymi ramionami w wyniku zewnętrznym po interwencji, z korektą bazową i zgodnie z polityką przypisania. EDI Reactivity pozostaje kandydatem; wersja, informant, scoring, polska trafność i responsywność oraz prawa nierozstrzygnięte. Nie zmieniać głównego wyniku badania potwierdzającego na podstawie pilotażu.
 6. Odbiór T02: uzgodnić definicje z sekcjami 05 i 07a oraz SAP, ustalić reguły analizy wrażliwości i sprawdzić spójność study.yaml. Kalibracja, prawa do narzędzia, etyka (#45) oraz kwalifikacja urządzeń pozostają otwarte. Nie wykonywać rekrutacji ani pomiarów.
 
+### T02. Weryfikacja kontraktów i ryzyka identyfikacji (E2, 2026-12-03)
+
+Porównano konfigurację recovery_feature_candidates.phase0.json, operacjonalizację challenge i recovery (obie części), plan kalibracji, schemat recovery_event 0.6.0 i sekcję 07a manuskryptu. Okna 12/8 i stride 1 oraz wagi są zgodne; plan kalibracji nieprecyzyjnie nazywa referencję pre-challenge. Źródłem normalizacji pozostaje wyłącznie RULE_CALIBRATION reguły docelowej. RMST ważony uczestnikami jest już proponowany w sekcji 07a; E1 go konsoliduje, nie ustanawia nowej hipotezy.
+
+Przed zamrożeniem wymagane są następujące rozstrzygnięcia projektowe:
+- Horyzont: zgodnie z kontraktem potwierdzenie następuje ściśle przed granicą c_e; aktualizacja dokładnie na granicy nie kwalifikuje. Nieobliczalna aktualizacja nie potwierdza stabilności; należy przerwać serię, nie pomijać jej w sposób skracający T_rec.
+- Początek serii jest obserwowalny retrospektywnie dopiero przy jej potwierdzeniu. Brak potwierdzenia do c_e nie oznacza, że latentny początek serii nastąpił po c_e. Dla analizy głównej proponuje się operacyjny czas do początku serii potwierdzonej w stałym horyzoncie: wartość ograniczona do tau=c_e, z wkładem tau wyłącznie dla w pełni obserwowanego ważnego epizodu bez potwierdzenia. Jest to wkład do ograniczonego czasu, nie zaobserwowany czas odzyskania. Nie stosować naiwnej analizy przeżycia latentnego czasu początku z cenzorowaniem na c_e. Analiza wrażliwości: czas do faktycznego potwierdzenia serii (bez wstecznego datowania), z administracyjnym cenzorowaniem przy tym samym horyzoncie. Wymaga synchronizacji SAP i sekcji 07a oraz odbioru metodologicznego.
+- Dla wszystkich modeli raportować computability i coverage z mianownikiem wszystkich core-eligible; dodatkowe porównanie cech czasowych na wspólnym podzbiorze timing-qualified. Brak danych nie zmniejsza mianownika twardej bramki. Dla remisu B+S/B+V proponowana kolejność: najpierw niższy odsetek braków, następnie mniejsza najgorsza niestabilność; pełny remis rozstrzygnąć przed danymi na korzyść B+S (mniej wymaganych poprawnych prób GO). Brak obliczalności konstruktu B nie może zostać naprawiony samą cechą czasową.
+- Schemat dopuszcza przyczyny cenzorowania związane z przerwaniem; samo dopuszczenie przez JSON Schema nie wystarcza do naukowej klasyfikacji. W podstawowej definicji tylko pełna obserwacja do limitu bez potwierdzenia kwalifikuje się jako administracyjnie cenzorowana. Przerwania z nieobserwowalną końcówką oznaczać jako brak/nieważność i raportować osobno, bez imputacji jako niepowodzenie.
+- Do T03 przekazać przypadki graniczne: potwierdzenie przed/na/po limicie, przerwa w serii, zmiana kontekstu, utrata telemetrii, brak kwalifikacji timing, brak ważnej sondy, nierówna liczba epizodów. Nie uruchomiono symulacji ani kalibracji w E2.
+
+Powyższe decyzje są propozycją operacyjną przed E3/E4, nie zmianą zamrożonego protokołu. EDI pozostaje niezależnym kandydatem z nierozstrzygniętą polską walidacją i prawami. Nie powtarzano audytu literatury T01.
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
