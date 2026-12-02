@@ -8,12 +8,12 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [M
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P09 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować niezmienniczość recovery między urządzeniami i kontekstami oraz dopuszczalny błąd. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
-| T03 | Przygotować wspólny replay i testy perturbacji częstotliwości, jakości oraz synchronizacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | NOT_VERIFIED |
+| T03 | Przygotować wspólny replay i testy perturbacji częstotliwości, jakości oraz synchronizacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | REVIEW_PENDING |
 | T04 | Oddzielnie kwalifikować każde urządzenie; po zgodach porównać sparowane warunki. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Ocenić zgodność i granice generalizacji, nie utożsamiać korelacji ze zgodnością. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03, wykonanie testów E2. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, odbiór E3. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: audyt wykonalności i odrębności (2026-12-02)
 
@@ -67,4 +67,4 @@ E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestrev
 
 ## T03 (2026-12-02)
 
-E1: [replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), instrukcja w study.md. Parametry P01 importowane, 13 scenariuszy, biblioteka standardowa Python. Testy NOT_RUN, T03 NOT_VERIFIED do E2. Bez fizycznej walidacji. R2 kod analityczny. Nie zmieniono bramek.
+E1: [replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), instrukcja w study.md. Parametry P01 importowane, 13 scenariuszy, biblioteka standardowa Python. E2: [dowody](results/T03_REPLAY.md), 8/8 testów, 13 scenariuszy, dwa identyczne raporty, 4/4 zgodne bloby HEAD. T03 REVIEW_PENDING. Bez fizycznej walidacji, R2.
