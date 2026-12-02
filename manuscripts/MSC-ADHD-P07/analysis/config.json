@@ -1,0 +1,207 @@
+{
+  "seed": 20261202,
+  "modes": {
+    "test": {
+      "reps": 20,
+      "bootstrap": 39,
+      "reference_n": 500
+    },
+    "preliminary": {
+      "reps": 500,
+      "bootstrap": 199,
+      "reference_n": 10000
+    },
+    "full": {
+      "reps": 5000,
+      "bootstrap": 399,
+      "reference_n": 50000
+    },
+    "custom": {
+      "reps": 20,
+      "bootstrap": 39,
+      "reference_n": 500
+    }
+  },
+  "scenarios": [
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0,
+      "d1": 0,
+      "heterogeneity": 0,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "null"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.12,
+      "d1": 0.12,
+      "heterogeneity": 0,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "partial_null_theta"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": -0.12,
+      "d1": 0,
+      "heterogeneity": 0,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "partial_null_delta1"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "reference"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": -0.12,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "negative"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.45,
+      "carryover": 0.14,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "selection_carryover"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.25,
+      "carryover": 0.08,
+      "missing": 0.1,
+      "mechanism": "MAR",
+      "name": "mar"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.45,
+      "carryover": 0.14,
+      "missing": 0.25,
+      "mechanism": "MNAR",
+      "name": "mnar"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.24,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "heterogeneous"
+    },
+    {
+      "n": 20,
+      "t": 20,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "n20"
+    },
+    {
+      "n": 40,
+      "t": 20,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "n40"
+    },
+    {
+      "n": 120,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "n120"
+    },
+    {
+      "n": 200,
+      "t": 80,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "n200"
+    },
+    {
+      "n": 400,
+      "t": 80,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.0,
+      "mechanism": "MCAR",
+      "name": "n400"
+    },
+    {
+      "n": 80,
+      "t": 40,
+      "d0": 0.03,
+      "d1": 0.15,
+      "heterogeneity": 0.06,
+      "selection": 0.0,
+      "carryover": 0.0,
+      "missing": 0.25,
+      "mechanism": "MCAR",
+      "name": "mcar25"
+    }
+  ]
+}

@@ -2,18 +2,18 @@
 
 Kanoniczny rejestr zadań i dowodów. Issues dla blokad, usterek i zależności; brak dowodu nie oznacza cofnięcia postępu.
 
-Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#45](https://github.com/MatPomGit/arc-neuro/issues/45), [MSC-ADHD-P01](../MSC-ADHD-P01/ROADMAP.md). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
+Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#45](https://github.com/MatPomGit/arc-neuro/issues/45), [MSC-ADHD-P01](../MSC-ADHD-P01/ROADMAP.md). Nie zmieniaj statusu naukowego ani zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P07 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować strategie regulacji, kontekst i efekt indywidualny; oddzielić wybór strategii od oceny skuteczności. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
-| T03 | Zbudować symulator polityk stałych i personalizowanych z kontrolą selekcji i carryover. | Reprodukowalny kod Python, konfiguracja i testy | T02 | READY |
+| T03 | Zbudować symulator polityk stałych i personalizowanych z kontrolą selekcji i carryover. | Reprodukowalny kod Python, konfiguracja i testy | T02 | REVIEW_PENDING |
 | T04 | Opracować warunkowy protokół porównań wewnątrzosobniczych, z bramką etyczną i bezpieczeństwem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03 (symulator syntetyczny). Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: odbiór T03. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30/12-01)
 
@@ -48,6 +48,8 @@ Odrębność na [HEAD E3](https://github.com/MatPomGit/arc-neuro/tree/80c9f1877c
 
 Kandydacka luka: różnica efektów przydziału podpowiedzi zmiany działania względem pauzy na prawdopodobieństwo powrotu w 30 s między kontekstami naprawialnym i nienaprawialnym. Naprawialność przed alokacją, obie strategie wykonalne i powrót do wspólnego celu możliwy w obu kontekstach. Wspólne t0 i równe okna oceny; pauza nie może mechanicznie skracać czasu powrotu. Odróżnić brak powrotu, brak pomiaru i przerwanie bezpieczeństwa. Pauza nie jest reinterpretacją, recovery nie jest kliniczną regulacją emocji.
 
-T02 (2 XII): [definicje](study.md), [plan formalny](study.yaml), [estymand i analiza](main.tex). MRT, p=0,5 proponowane; wspólne t0, 30 s; różnica ryzyka, bootstrap osób, braki, efekty indywidualne i niezależna ocena polityk. Kryterium powrotu i 5 s podpowiedzi robocze; T03 wymaga odbioru T02. Protokół niezamrożony, brak wyników empirycznych. E4: F01–F05, iloraz celu, koniunkcja H1, reset sekwencji, R/q i granice theta, osobne oceny polityki, MCSE. E5: odbiór naukowy T02 GO; T03 READY. Cohn 2023 i Qian 2021 poprawne rekordy; w T04 rozstrzygnąć definicję wyniku po przerwaniu bezpieczeństwa. CI odrębnie.
+T02 (2 XII): [definicje](study.md), [plan formalny](study.yaml), [estymand i analiza](main.tex). MRT, p=0,5 proponowane; wspólne t0, 30 s; różnica ryzyka, bootstrap osób, braki, efekty indywidualne i niezależna ocena polityk. Kryterium powrotu i 5 s podpowiedzi robocze; T03 wymaga odbioru T02. Protokół niezamrożony, brak wyników empirycznych. E4: F01–F05, iloraz celu, koniunkcja H1, reset sekwencji, R/q i granice theta, osobne oceny polityki, MCSE. E5: odbiór naukowy T02 GO; T03 odblokowano. W T04 rozstrzygnąć definicję wyniku po przerwaniu bezpieczeństwa.
 
-E5 (2 XII): odbiór naukowy F01–F04 na HEAD E4; GO dla dokumentacyjnego T02. CI odrębna bramka PR. NO-GO dla badań z ludźmi, klinicznych wniosków, deklaracji pierwszeństwa, publikacji i wdrożenia. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. Historycznie checkout/audit-live UNAVAILABLE (DNS); w E4 nie uruchomiono walidatorów ani symulacji. T01 GO; IDEA/DEFER bez zmian.
+E5 (2 XII): odbiór naukowy F01–F04 na HEAD E4; GO dla dokumentacyjnego T02. CI odrębna bramka PR. NO-GO dla badań z ludźmi, klinicznych wniosków, deklaracji pierwszeństwa, publikacji i wdrożenia. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. T01 GO; IDEA/DEFER bez zmian.
+
+T03 E2: [kod](analysis/simulate.py), [konfiguracja](analysis/config.json), [test](results/SMOKE.md). 8/8 lokalnie, 80 replikacji testowych; pełny tryb NOT_RUN. T03 REVIEW_PENDING; T04 BLOCKED; CI odrębnie.
