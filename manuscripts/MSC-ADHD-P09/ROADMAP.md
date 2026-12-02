@@ -8,12 +8,12 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [M
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P09 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować niezmienniczość recovery między urządzeniami i kontekstami oraz dopuszczalny błąd. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
-| T03 | Przygotować wspólny replay i testy perturbacji częstotliwości, jakości oraz synchronizacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | REVIEW_PENDING |
-| T04 | Oddzielnie kwalifikować każde urządzenie; po zgodach porównać sparowane warunki. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
+| T03 | Przygotować wspólny replay i testy perturbacji częstotliwości, jakości oraz synchronizacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
+| T04 | Oddzielnie kwalifikować każde urządzenie; po zgodach porównać sparowane warunki. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | NOT_VERIFIED |
 | T05 | Ocenić zgodność i granice generalizacji, nie utożsamiać korelacji ze zgodnością. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03, odbiór E5. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T04, raport wykonalności i plan kwalifikacji. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: audyt wykonalności i odrębności (2026-12-02)
 
@@ -53,7 +53,7 @@ Wniosek: nie wykazano pierwszeństwa. Potencjalnie odrębny wkład to ilościowe
 
 ### Decyzja T01
 
-GO dokumentacyjne T02 po E5; IDEA / DEFER bez zmian. NO-GO dla pomiarów i publikacji. Szczegóły estymandu, tolerancji, wspólnych par, braków, zgodności a trafności oraz warunków replay zachowano w [study.md](study.md). Nie deklarować odrębnej publikacji przed rozstrzygnięciem nakładania P01/P04.
+IDEA / DEFER; NO-GO dla pomiarów i publikacji. Metody: [study.md](study.md). Odrębność P01/P04 do rozstrzygnięcia przed publikacją.
 
 T01: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146295431), [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146334375). F01–F04 PASS dokumentacyjne na HEAD b6f27dea920e0f3730735532c35df7ce63c1de38. P04 UNAVAILABLE. audit-live NOT_RUN; CI HEAD i merge oraz odbiór PR wymagane.
 
@@ -63,8 +63,8 @@ Projekt T02: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex
 
 E4 T02: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146425108). F01–F03: Hoeffding, wspólny horyzont 20000 ms, bramki 90%/5%, flaga STOP, kontrola degeneracji D, wersja 0.2.1.
 
-E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146467386) na HEAD 26aa668a756cce434df5e576bf16d02a61590870. F01–F03 PASS dokumentacyjne; T02 GO, T03 NOT_VERIFIED. Hoeffding przy wszystkich sukcesach wymaga n>=738 dla dolnej granicy 0,95; wykonalność progu do T04, nie docelowe N. CI #46833431463 IN_PROGRESS przy odbiorze; kompilacja i audit-live NOT_RUN. T03 tylko syntetycznie. Bez akwizycji, publikacji i merge.
+E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146467386) na HEAD 26aa668a756cce434df5e576bf16d02a61590870. F01–F03 PASS dokumentacyjne; T02 GO. Hoeffding przy wszystkich sukcesach wymaga n>=738 dla dolnej granicy 0,95; wykonalność progu do T04, nie docelowe N. CI #46833431463 w toku przy odbiorze; audit-live NOT_RUN.
 
 ## T03 (2026-12-02)
 
-[Replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), [dowody E2/E4](results/T03_REPLAY.md). E2: 8/8. E4: F01–F03, wersja 0.1.1, 11/11 testów, 13 scenariuszy, dwa identyczne raporty, 4/4 zgodne bloby. T03 REVIEW_PENDING do E5. Bez fizycznej walidacji, R2.
+[Replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), [dowody E2/E4](results/T03_REPLAY.md). E2: 8/8. E4: F01–F03, wersja 0.1.1, 11/11 testów, 13 scenariuszy, dwa identyczne raporty, 4/4 zgodne bloby. [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146613922): F01–F03 PASS, T03 GO syntetyczne, T04 NOT_VERIFIED. Bez walidacji fizycznej, R2.
