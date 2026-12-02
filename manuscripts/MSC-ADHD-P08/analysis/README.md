@@ -26,3 +26,12 @@ Nowy przesiew z niezależnym seedem 20261204: 6 scenariuszy, R=4, M=2, B=19; por
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_f03.py --out /tmp/p08-u03 --workers 2
 
 Opcjonalnie --start i --stop wyznaczają półotwarty zakres 0–4; pełna agregacja przez summarize wymaga każdego klucza scenario/rep/method dokładnie raz. Niepełna partia ma status PARTIAL. Zachować replicates.json, summary.json i manifest.json w odrębnym katalogu. Kryteria są diagnostyczne, nie wybierają automatycznie estymatora. Diagnostyka per metoda i faza obejmuje typ/treść ostrzeżenia i błędu, liczby nieudanych dopasowań. Wariant no-RE nie jest właściwym MI. Nowe obliczenia jeszcze NOT_RUN; pełny odbiór nie nastąpił.
+
+
+### Uzupełniający eksperyment IPW (F03)
+
+Plan: R=24/scenariusz, B=39, M=2 dla MI, seed 20261204. Odtworzenie dokładnego historycznego wyniku: w odrębnym katalogu pobrać źródła z bazy 7033a7d38e46d7e28d0218fe8a1024d6f4c9a9ab oraz nowe ipw.py i validate_ipw.py z tego PR; sprawdzić SHA-256 wszystkich plików z manifestem. W szczególności nie używać zmienionego współbieżnie validate_f03.py (U01–U05) do porównania bajtowego.
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_ipw.py --out /tmp/p08-ipw --workers 4
+
+Można wykonać sześć partii --start/--stop (0:4, 4:8, 8:12, 12:16, 16:20, 20:24); połączyć rekordy, sprawdzić pełny zbiór kluczy scenario/rep/method, sortować i użyć summarize. IPW dotyczy monotonicznego dropout MAR i slotów MCAR obecnego DGP; nie jest finalnym estymatorem danych rzeczywistych. [Raport](../results/T03.md), [podsumowanie](../results/ipw_summary.json), [manifest](../results/ipw_manifest.json). Zachowano wszystkie historyczne artefakty i współbieżne zmiany U01–U05.
