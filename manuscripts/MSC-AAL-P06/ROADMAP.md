@@ -2,7 +2,7 @@
 
 Stan źródłowy: IDEA / NEW_UNVERIFIED_IDEA. Plan proponowany, nie stanowi zamrożenia protokołu ani autoryzacji akwizycji. Właściciel naukowy: Mateusz Pomianek.
 
-- [ ] T1: Potwierdzić nowość i odrębność wobec MSC-AAL-P02/P03; przegląd literatury i decyzja GO.
+- [x] T1: Potwierdzić nowość i odrębność wobec MSC-AAL-P02/P03; przegląd literatury i decyzja GO.
 - [ ] T2: Ustalić populacje, scenariusze i niezależny klucz poprawności; ocenić trafność treściową.
 - [ ] T3: Wybrać i uzasadnić narzędzia obciążenia i kontroli (polska wersja, licencja, trafność); odróżnić deklarowane zaufanie od polegania na alarmie.
 - [ ] T4: Zamrozić estymand H1, mianownik zbędnych eskalacji, plan modeli i braków; symulacja liczebności w Pythonie.
@@ -16,7 +16,7 @@ Wstępna ocena P02/P03 i H1/H2 dała warunkowe GO dla koncepcji. W tamtej iterac
 
 ## T1: nowość i wykonalność (2026-12-02)
 
-Stan: REVIEW_PENDING, po poprawkach E4. Właściciel: Mateusz Pomianek. R1. Baza: 13a51a9e9018313f85d8d7fdb938a6e1acff3009. [Recenzja E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6142111181), HEAD a7aa4f63001fab3f067dd844a377c336ced6389e. T1 pozostaje otwarte.
+Stan T1: GO dokumentacyjne (02.12.2026), F01–F04 odebrane zakresowo. R1. Baza: 13a51a9e9018313f85d8d7fdb938a6e1acff3009. [Recenzja E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6142111181).
 
 ### Kwerenda
 
@@ -57,8 +57,8 @@ F01: większy odsetek trafnych eskalacji może wynikać z liberalniejszego kryte
 
 F03: H2 dotyczy postrzeganej kontroli nad przekazaniem, nie autonomii ogólnej, obciążenia opiekuna ani bezpieczeństwa. Pozostałe cechy interfejsu równoważne; wyłącznie niepilne scenariusze. Reguła braku odpowiedzi, limit czasu i awaryjna eskalacja do ustalenia w T2, bez realnych powiadomień. Zaufanie deklarowane oddzielić od decyzji.
 
-Warunkowe GO dla T2 po odbiorze T1. Potencjalny wkład: kontrolowany kontrast uzasadnienia przy stałym priorytecie i niezależnym kluczu oraz osobny test kontroli przekazywania. F02: nie deklarować pierwszeństwa wyjaśniania, eskalacji ani autonomii. Po ujawnieniu równoważnego eksperymentu zawęzić wkład do replikacji lub ponownie ocenić GO. NO-GO dla akwizycji i wdrożeń do właściwych zgód. Bez zmiany hipotez, statusu naukowego, protokołu i zakresu T1–T5.
+GO dla dokumentacyjnego T2. Potencjalny wkład: kontrolowany kontrast uzasadnienia przy stałym priorytecie i niezależnym kluczu oraz osobny test kontroli przekazywania. F02: nie deklarować pierwszeństwa wyjaśniania, eskalacji ani autonomii. Po ujawnieniu równoważnego eksperymentu zawęzić wkład do replikacji lub ponownie ocenić GO. NO-GO dla akwizycji i wdrożeń do właściwych zgód. Bez zmiany hipotez, statusu naukowego, protokołu i zakresu T1–T5.
 
 ### Dowody techniczne
 
-F04: zachowano historię, przypięte źródła, zapytania E4 i ograniczenia dostępu. Zmiana tylko ROADMAP.md, PR #112. Audit-live i checkout UNAVAILABLE w poprzedniej iteracji (DNS); lokalnych testów na nowym HEAD nie wykonywano. E5 wymaga kontroli F01–F04 i CI dokładnego HEAD oraz rewizji merge. Nie prowadzono badań, nie zatwierdzono ST-06 ani zgód.
+F04: zachowano historię, przypięte źródła, zapytania E4 i ograniczenia dostępu. Zmiana tylko ROADMAP.md, PR #112. Audit-live i checkout UNAVAILABLE w poprzedniej iteracji (DNS); lokalnych testów na nowym HEAD nie wykonywano. Odbiór zbiorczy E5 i pełny CI HEAD/merge pozostają wymagane. Nie prowadzono badań, nie zatwierdzono ST-06 ani zgód.

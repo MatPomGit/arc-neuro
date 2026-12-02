@@ -6,14 +6,14 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P01 | Macierz dowodów i GO/NO-GO | brak | REVIEW_PENDING |
-| T02 | Zdefiniować kwalifikowane epizody wyzwania, okna referencyjne i recovery; zamrozić miarę i zasady cenzorowania. | Zapisane definicje, estymand i plan analizy | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P01 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Zdefiniować kwalifikowane epizody wyzwania, okna referencyjne i recovery; zamrozić miarę i zasady cenzorowania. | Zapisane definicje, estymand i plan analizy | T01 GO | NOT_VERIFIED |
 | T03 | Zbudować deterministyczny replay gry i testy zgodności pomiaru; oddzielić kalibrację od efektu interwencji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
 | T04 | Opracować protokół współprojektowania i wykonalności; po zgodach przeprowadzić pilotaż z randomizacją i komparatorem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Oszacować efekt według zamrożonego estymandu; oddzielić wynik pilotażu od ewentualnego badania potwierdzającego. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór macierzy T01; T02 po pozytywnym odbiorze. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: dokumentacyjny T02 po odbiorze T01. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30/12-01)
 
@@ -53,4 +53,4 @@ Kandydacka luka: prospektywna kwalifikacja przełączenia reguły, dopasowana re
 
 EDI: brak odnalezionej polskiej walidacji nie dowodzi jej nieistnienia. Joint Commission wskazuje domenę publiczną, lecz formularz EDI zawiera zastrzeżenie praw. U właściciela ustalić wersję, warunki tłumaczenia i scoring, bez domniemania zgody.
 
-Decyzja: warunkowe GO dla dokumentacyjnego T02 po odbiorze T01. Istniejące kontrakty porównać, nie powielać; oddzielić zamrożenie planu od empirycznego zamrożenia miary po kalibracji. NO-GO dla rekrutacji, akwizycji, zamrożenia niezwalidowanej miary, deklaracji klinicznych i publikacji. Issue #45 otwarte. ST-07 i zależności programowe niezweryfikowane według study.md. Historycznie checkout/audit-live UNAVAILABLE; E4 ich nie uruchamia, kalibracja NOT_RUN. CI osobno w PR. ACTIVE bez zmian; T01 REVIEW_PENDING, T02 BLOCKED.
+Decyzja: GO dla dokumentacyjnego T02. Istniejące kontrakty porównać, nie powielać; oddzielić zamrożenie planu od empirycznego zamrożenia miary po kalibracji. NO-GO dla rekrutacji, akwizycji, zamrożenia niezwalidowanej miary, deklaracji klinicznych i publikacji. Issue #45 otwarte. ST-07 i zależności programowe niezweryfikowane według study.md. Historycznie checkout/audit-live UNAVAILABLE; E4 ich nie uruchamia, kalibracja NOT_RUN. CI osobno w PR. ACTIVE bez zmian; F01–F04 odebrane zakresowo, T01 GO. E5 całego PR i pełny CI osobno.

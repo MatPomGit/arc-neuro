@@ -8,12 +8,12 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P08 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować transfer poza grę, niezależne zadania i odroczone punkty pomiarowe. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
-| T03 | Przygotować równoważne zadania i symulację retencji, utraty obserwacji oraz efektów praktyki. | Reprodukowalny kod Python, konfiguracja i testy | T02 | REVIEW_PENDING |
+| T03 | Przygotować równoważne zadania i symulację retencji, utraty obserwacji oraz efektów praktyki. | Reprodukowalny kod Python, konfiguracja i testy | T02 | PARTIAL |
 | T04 | Po wykonalności i zgodach zaplanować podłużne porównanie z kontrolą ekspozycji. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Oszacować transfer i trwałość z uwzględnieniem braków i powtarzanych pomiarów. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: weryfikacja T03. Brak potwierdzenia nie cofa prac. Badania i publikacja wymagają zgód.
+T03 PARTIAL; badania i publikacja wymagają zgód.
 
 ## Ustalenia wstępne T01
 
@@ -56,4 +56,4 @@ E5 (2.12.2026): F01–F04 odebrane, GO tylko dla T02; odrębność P01/P08 warun
 
 T02 E2/E4/E5 (2.12.2026): [projekt](study.md), [plan](study.yaml), [manuskrypt](main.tex), [F01–F05](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6145548795) odebrane koncepcyjnie, 0.2.1. GO dla T03 syntetycznego. [CI 46821854487](https://github.com/MatPomGit/arc-neuro/actions/runs/46821854487) dla `98bdd10a467e1dcda945771c58384c404c8c32ac`: kontrakt, budżety, unit tests i schema PASS; pełny CI IN_PROGRESS. Brak zgód, danych, N i zamrożenia. IDEA/DEFER.
 
-T03 E2/E4: [kod i konfiguracja](analysis/README.md), [testy](tests/test_simulation.py), [stan obliczeń](results/T03.md). IPW: 23/23 na bazie historycznej, 288/288 metod; F03/F05 PARTIAL. U01–U05: [dowody](results/T03.md), przesiew NOT_RUN. T04–T06 BLOCKED.
+T03: [kod](analysis/README.md), [wyniki](results/T03.md). IPW historycznie 23/23, 288/288 metod. [CI 46837601743](https://github.com/MatPomGit/arc-neuro/actions/runs/46837601743), f691f88: 26/26 PASS (F03/IPW). Kod odebrany; brak modelu spełniającego progi. F03/F05 PARTIAL, U03 NOT_RUN, T04–T06 BLOCKED.

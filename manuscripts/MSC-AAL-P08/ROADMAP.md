@@ -4,14 +4,14 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-AAL-P08 | Macierz dowodów i GO/NO-GO | brak | REVIEW_PENDING |
-| T02 | Zdefiniować intencję prospektywną, przerwanie i okno wznowienia; wyrównać ekspozycję przypomnień. | Jawne definicje, estymand i protokół | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-AAL-P08 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Zdefiniować intencję prospektywną, przerwanie i okno wznowienia; wyrównać ekspozycję przypomnień. | Jawne definicje, estymand i protokół | T01 GO | NOT_VERIFIED |
 | T03 | Zbudować scenariusze przypomnień kontekstowych i czasowych z kontrolą opóźnienia. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
 | T04 | Przeprowadzić pilotaż kontrbalansowania i weryfikację bezpieczeństwa po wymaganych zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Oszacować prawdopodobieństwo i czas wznowienia, uwzględniając cenzorowanie. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odebrać macierz T01 i decyzję GO/NO-GO w odbiorze E5; T02 dopiero po odbiorze. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: dokumentacyjny T02 po odbiorze zakresowym T01. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Historyczny przegląd 30.11–01.12: wstępna odrębność i warunkowa nowość; pierwotna macierz niedostępna. HOLD bez zmian.
 
@@ -37,6 +37,6 @@ Odrębność wewnętrzna na podstawie kart study.md oraz źródeł: MSC-AAL-P02 
 
 Wykonalność: [study.yaml](https://github.com/MatPomGit/arc-neuro/blob/193708f3566e72175a52221de4f27e88f0f10659/manuscripts/MSC-AAL-P08/study.yaml) i main.tex zawierają już roboczą hipotezę dwustronną, różnicę marginalnych ryzyk i jednostkę okazji; nie powielać tych prac w T02. ST-07 niezweryfikowane. Odczyty repozytoriów app-2d-desktop i app-carehome zwróciły 404 (UNAVAILABLE, nie dowód nieistnienia); integracja bibliotek niepotwierdzona. Prosta symulacja 2D z deterministycznym zegarem i zdarzeniami jest koncepcyjnie wykonalna bez specjalistycznej aparatury, lecz nie potwierdzono implementacji. Wcześniejszy checkout/audit-live UNAVAILABLE (DNS); konektor dostępny.
 
-Decyzja T01: NO-GO dla twierdzenia o nowości prostego porównania, GO warunkowe dla dokumentacyjnego T02 po odbiorze T01, NO-GO dla pilotażu i badań do czasu spełnienia warunków oraz zgód. Potencjalny wkład: efekt przypisania reguły dostarczenia komunikatu po wystandaryzowanym przerwaniu przy równoważnej treści, liczbie i widoczności komunikatów oraz kontrolowanym rozkładzie opóźnień. Gdy sygnały różnią się momentem, jest on częścią interwencji; nie usuwać go post hoc jako zwykłej kowariaty. Nie jest to interakcja przypomnienia z przerwaniem (wymagałaby warunku bez przerwania, poza zakresem). T02: wspólny początek zegara i okazja niezależna od sygnału, odrębne czasy intencji i wznowienia, reguła braku kwalifikującego kontekstu; niedostarczenie jako zdarzenie strategii bez selekcji postrandomizacyjnej; osobno awarie, nieobserwowalność i cenzorowanie. Rozważyć dopasowane czasowo scenariusze (yoking); jeżeli pełne wyrównanie znosi manipulację, interpretować efekt całej strategii, a nie izolowanego mechanizmu. Zachować dwustronną H1. Status naukowy i zgody bez zmian.
+Decyzja T01: NO-GO dla twierdzenia o nowości prostego porównania, GO dla dokumentacyjnego T02, NO-GO dla pilotażu i badań do czasu spełnienia warunków oraz zgód. Potencjalny wkład: efekt przypisania reguły dostarczenia komunikatu po wystandaryzowanym przerwaniu przy równoważnej treści, liczbie i widoczności komunikatów oraz kontrolowanym rozkładzie opóźnień. Gdy sygnały różnią się momentem, jest on częścią interwencji; nie usuwać go post hoc jako zwykłej kowariaty. Nie jest to interakcja przypomnienia z przerwaniem (wymagałaby warunku bez przerwania, poza zakresem). T02: wspólny początek zegara i okazja niezależna od sygnału, odrębne czasy intencji i wznowienia, reguła braku kwalifikującego kontekstu; niedostarczenie jako zdarzenie strategii bez selekcji postrandomizacyjnej; osobno awarie, nieobserwowalność i cenzorowanie. Rozważyć dopasowane czasowo scenariusze (yoking); jeżeli pełne wyrównanie znosi manipulację, interpretować efekt całej strategii, a nie izolowanego mechanizmu. Zachować dwustronną H1. Status naukowy i zgody bez zmian.
 
-E4: F01–F04 uwzględnione; odbiór E5 i CI wymagane. T01 REVIEW_PENDING; T02 BLOCKED. Bez badań i zmiany zakresu.
+02.12.2026: F01–F04 odebrane zakresowo; T01 GO. T02 dokumentacyjne. E5 całego PR i CI osobno. HOLD, bez badań.

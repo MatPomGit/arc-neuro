@@ -4,14 +4,14 @@ Plan prospektywny: [projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-AAL-P02 | Macierz dowodów i GO/NO-GO | brak | REVIEW_PENDING |
-| T02 | Zdefiniować obciążenie poznawcze oraz kontekstową adaptację Smart Home; ustalić komparator statyczny. | Jawne definicje, estymand i protokół | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-AAL-P02 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Zdefiniować obciążenie poznawcze oraz kontekstową adaptację Smart Home; ustalić komparator statyczny. | Jawne definicje, estymand i protokół | T01 GO | NOT_VERIFIED |
 | T03 | Zbudować minimalny scenariusz zadaniowy z deterministycznym replay i kontrolą treści interfejsu. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
 | T04 | Pilotaż wykonalności i równoważności zadań, następnie badanie po zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Porównać obciążenie, błędy i czas; kontrolować kompromis szybkość–dokładność. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór macierzy T01, następnie T02 po pozytywnej recenzji. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: dokumentacyjny T02; odbiór zakresowy T01 GO. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30 i 2026-12-01)
 
@@ -51,6 +51,8 @@ Publiczne README poniżej potwierdzają deklarowany zakres, nie działanie ani i
 
 Minimalny wariant: lokalne środowisko 2D, jawne reguły kontekstu, identyczne działania i treści, deterministyczny reset i odtwarzanie przebiegu. Bez płatnych usług, fizycznego IoT, VLM i biometrii. Implementacja niepotwierdzona; należy do T03. Zachować kontrast S/A przy stabilnych kontrolkach i dwóch poziomach złożoności; dodatkowe kontrasty zależą od wykonalności. W T02 ustalić skalę, estymand, wagi scenariuszy, kryteria błędów i przerwanych prób, kalibrację i precyzję. Nie zakładać reprezentatywności dla osób starszych.
 
-Decyzja T01 (do odbioru E5): **warunkowe GO dla dokumentacyjnego T02 po pozytywnym odbiorze T01**, **NO-GO dla rekrutacji, pomiarów i twierdzeń o skuteczności**. Przed T04: odbiór protokołu, testy T03, uzasadniona liczebność, ocena etyczna i organizacyjna oraz kwalifikacja stanowiska. Ograniczyć hipotezy, jeśli nie można zachować równoważnych działań lub rozdzielić trafności od zmiany układu. Status naukowy i zgody bez zmian.
+Decyzja T01: **GO dla dokumentacyjnego T02**, **NO-GO dla rekrutacji, pomiarów i twierdzeń o skuteczności**. Przed T04: odbiór protokołu, testy T03, uzasadniona liczebność, ocena etyczna i organizacyjna oraz kwalifikacja stanowiska. Ograniczyć hipotezy, jeśli nie można zachować równoważnych działań lub rozdzielić trafności od zmiany układu. Status naukowy i zgody bez zmian.
 
 Dowody: odczyt GitHub i źródeł publicznych. Pusty config/public-projects.json nie zastępuje walidacji zależności. Audit-live w uwierzytelnionym checkout: UNAVAILABLE. Nie przypisuje się CURRENT/STALE nieprzypiętym zależnościom. Bez danych uczestników i kodu wykonawczego. CI HEAD i merge wymagane przed integracją.
+
+Odbiór zakresowy 02.12.2026: macierz, odrębność robocza, ograniczenia i decyzja zgodne z kryteriami T01; wcześniejsze F01–F04 odebrane statycznie. T01 GO dokumentacyjne. Pełny CI i E5 całego PR osobno.
