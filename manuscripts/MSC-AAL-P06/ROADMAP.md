@@ -3,7 +3,7 @@
 Stan źródłowy: IDEA / NEW_UNVERIFIED_IDEA. Plan proponowany, nie stanowi zamrożenia protokołu ani autoryzacji akwizycji. Właściciel naukowy: Mateusz Pomianek.
 
 - [x] T1: Potwierdzić nowość i odrębność wobec MSC-AAL-P02/P03; przegląd literatury i decyzja GO.
-- [ ] T2: Ustalić populacje, scenariusze i niezależny klucz poprawności; ocenić trafność treściową.
+- [ ] T2: Ustalić populacje, scenariusze i niezależny klucz poprawności; ocenić trafność treściową. E1 (03.12): [projekt](study.md#t2-projekt-procedury-e1-2026-12-03), bank i ocena otwarte.
 - [ ] T3: Wybrać i uzasadnić narzędzia obciążenia i kontroli (polska wersja, licencja, trafność); odróżnić deklarowane zaufanie od polegania na alarmie.
 - [ ] T4: Zamrozić estymand H1, mianownik zbędnych eskalacji, plan modeli i braków; symulacja liczebności w Pythonie.
 - [ ] T5: Uzyskać wymagane zgody; pilotaż scenariuszy; dopiero po GO badanie główne i raport APA.
