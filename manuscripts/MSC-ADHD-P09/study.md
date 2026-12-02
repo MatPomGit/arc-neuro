@@ -1,4 +1,4 @@
-# MSC-ADHD-P09 — Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami
+# MSC-ADHD-P09: Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami
 
 **Program:** `arc-neuro` · **obszar:** `psychometrics` · **rodzaj:** `IDEA` · **etap źródłowy:** `DEFER`.
 
@@ -6,9 +6,9 @@
 
 **Przedmiot:** Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Proponowany wynik główny:** różnica median bezwzględnych rozbieżności dwóch pomiarów T_rec między kontekstami (ms), zgodnie z T02 poniżej.
+- **Zakres i odrębność:** audyt T01 GO dokumentacyjne, z ograniczeniami opisanymi w ROADMAP.md.
+- **Metodologia:** propozycja T02 poniżej; bez zamrożenia protokołu, potwierdzenia sprzętu i wyników.
 - **Powiązane MSC:** `MSC-ADHD-P01`, `MSC-ADHD-P04`.
 
 ## Stanowisko badawcze
@@ -29,3 +29,37 @@
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## T02. Specyfikacja pomiaru i plan analizy
+
+Wersja robocza 0.2.0, 2026-12-02. Właściciel naukowy: Mateusz Pomianek. Dokument jest propozycją metodologiczną, nie zamrożonym protokołem. Dowody i ograniczenia nowości: [ROADMAP.md](ROADMAP.md). Formalny skrót: [study.yaml](study.yaml); opis do manuskryptu: [main.tex](main.tex).
+
+### Projekt i operacjonalizacja
+
+Pytanie H1 pozostaje zgodne z manuskryptem: czy bezwzględna rozbieżność dwóch pomiarów czasu recovery jest większa w kontekście mobilnym z rozproszeniami niż w kontrolowanym? W obu warunkach A i B to te same dwa urządzenia lub tory pomiarowe, mierzące ten sam epizod i tę samą operacyjnie zdefiniowaną wielkość, a nie dwie oddzielne odpowiedzi uczestnika. Kontekst C=0: kontrolowana pozycja i oświetlenie, C=1: warunek mobilny z rozproszeniami; w T04 zdefiniować fizyczne warunki bez utożsamiania mobilności z samym typem sprzętu. Planowane dwa warunki u tych samych uczestników, z równoważoną kolejnością sesji i porównywalną liczbą zaplanowanych okazji, regułą zadania i obciążeniem. Nie interpretować kontrastu jako izolowanego efektu rozproszeń. Populacja, N, urządzenia, wersje i liczba prób do kwalifikacji T04; nie przesądzać ich na podstawie symulacji.
+
+Zgodnie z [kontraktem P01](../MSC-ADHD-P01/contracts/docs/telemetry_specification.md), T_rec = t_entry - t_monitor, w ms, gdzie t_monitor oznacza początek RECOVERY_MONITORING, t_entry pierwsze wejście w sekwencję spełniającą kryterium stabilnego powrotu, retrospektywnie potwierdzone. Czas potwierdzenia zapisywać oddzielnie. Wspólna definicja cech, referencji właściwej regule zadania, progu i liczby wymaganych aktualizacji; nie mieszać wejścia z potwierdzeniem ani T_rec z T_total. Oba tory stosują tę samą zamrożoną regułę, niekoniecznie te same dane wejściowe. W T03 można wykorzystać wyłącznie syntetyczne parametry P01 (aktualizacja 1000 ms, 20 obserwacji/20000 ms, trzy aktualizacje stabilności); nie są to zatwierdzone parametry badania. W rzeczywistym pomiarze wyrównać okno obserwacji i możliwość potwierdzenia wejścia przed jego końcem; nie dopuścić look-ahead poza wspólnym horyzontem.
+
+Identyfikator pary: uczestnik, sesja, epizod, kontekst; przypisanie obu torów jeden do jednego przed analizą, nie przez dopasowanie najbliższego wyniku. Monotoniczne zegary mapowane do wspólnej skali z niezależnych kotwic; kalibracja i walidacja na rozłącznych kotwicach. Nie korygować przesunięć na podstawie analizowanych czasów recovery. Odczyt zegara aplikacji nie dowodzi fizycznej dokładności. T03 bada model offsetu, dryfu, jitteru i luk; T04 kwalifikuje fizyczne tory. EEG i zachowanie nie są automatycznie wymiennymi konstruktami. Niezależna referencja zdarzeń potrzebna do oceny trafności, nie do obliczenia samej zgodności A/B.
+
+### Estymand i analiza
+
+Dla ważnej pary dwóch obserwowanych czasów w epizodzie j uczestnika i i kontekście c: d_ijc = T_B - T_A, a_ijc = |d_ijc|. Znaki zawsze B minus A. Populacja analityczna kontrastu obejmuje uczestników z co najmniej jedną ważną parą obserwowanych czasów w obu kontekstach. W każdym kontekście każdemu takiemu uczestnikowi przypisuje się równą masę, a jego ważnym parom równą część tej masy. Mediana M_c to najmniejsze a, dla którego ważona dystrybuanta osiąga 0,5. Estymand główny: D = M_1 - M_0 (ms), warunkowy względem wspólnej populacji z obserwowanymi ważnymi parami, a nie wszystkich epizodów ani pełnej populacji klinicznej. H1: D > 0. Estymator wprost z ważonych median; nie zastępować różnicą median czasów A i B ani medianą indywidualnych kontrastów.
+
+Przedział ufności 95% metodą percentylową bootstrapu uczestników (5000 replikacji, ziarno 20261202 jako ustawienie reprodukowalności); losować całe bloki uczestnika z obu kontekstów, wielokrotne wylosowanie liczyć jako osobne bloki. Raportować liczbę osób, par, replikacji nieestymowalnych i ograniczenia przy małej próbie; przy mniej niż dwóch osobach w populacji analitycznej nie raportować CI ani rozstrzygnięcia H1. H1 uzyskuje wsparcie, gdy dolna granica dwustronnego 95% CI D jest dodatnia; w przeciwnym razie brak rozstrzygającego wsparcia, a nie dowód braku efektu. Analizy dodatkowe opisowe, bez kolejnych testów potwierdzających. Analiza wrażliwości: nieważone pary (inny rozkład docelowy), osobno czas potwierdzenia, wspólny podzbiór o wysokiej jakości określonej przed analizą, straty par i wrażliwość na kolejność sesji.
+
+W każdym kontekście raportować także średnią podpisaną różnicę d (obciążenie kierunkowe), medianę a, empiryczne kwantyle 2,5% i 97,5% d jako nieparametryczne granice zgodności oraz wykres różnicy względem średniej obu czasów (Bland–Altman). Te same wagi i bootstrap blokowy; kwantyle opisują rozkład przyszłej pary w tej populacji, nie CI średniej. Sprawdzić zależność rozbieżności od wielkości czasu. Korelacja nie jest miarą wymienności. Dodatkowo pokazać wyniki wszystkich dostępnych ważnych par w każdym kontekście, jasno odróżniając tę populację od głównego kontrastu.
+
+### Robocza tolerancja i reguły decyzji
+
+Dla T03 przyjąć kandydacki margines bezwzględny e=500 ms (połowa syntetycznej aktualizacji P01 1000 ms) oraz kandydacki margines zmiany mediany m=250 ms (połowa e). To budżety projektowe do testów, nie wartości kliniczne ani zwalidowane progi. Ustalenie tolerancji dla właściwego badania wymaga uzasadnienia wobec zamrożonej rozdzielczości i skutków błędu dla decyzji pomiarowej, przed akwizycją danych wynikowych; nie przyjmować automatycznie 1000 ms jako fizycznej kadencji P01. W T03 sprawdzić wrażliwość dla e=250/500/1000 ms oraz m=125/250/500 ms.
+
+Operacyjna zgodność w kontekście: P(a <= e) co najmniej 0,95 w populacji ważnych par. Kandydackie kryterium dowodowe: dolna granica 95% CI tego udziału co najmniej 0,95, oddzielnie dla obu kontekstów. Stabilność między kontekstami: 90% CI D w całości wewnątrz (-m,m), przy spełnieniu absolutnej zgodności w obu. Kryteria te opisują różne aspekty od H1; brak rozstrzygnięcia H1 nie dowodzi stabilności. Przed badaniem zatwierdzić marginesy, kryteria dostępności i liczebność na podstawie kalibracji oraz precyzji; do tego czasu żadnej deklaracji niezmienniczości. To nie jest psychometryczna inwariancja modelu latentnego.
+
+### Braki, jakość i mianowniki
+
+Dla każdej zaplanowanej okazji rejestrować odrębnie: niewykonana, wykonana lecz niekwalifikowana, kwalifikowany epizod, status obu urządzeń (obserwowany ważny czas, prawidłowe cenzorowanie, nieważny/brak, przerwanie bezpieczeństwa). Pełny ważny wspólny horyzont bez potwierdzonego powrotu to cenzorowanie; luka mogąca ukryć wcześniejszy powrót, błędna synchronizacja, duplikat, niezgodna wersja reguły lub utrata telemetrii to brak/nieważność, nie cenzorowanie. STOP przed ustaleniem wyniku nie jest zwykłym brakiem MAR ani automatycznym niepowodzeniem; raportować odrębnie. Nie podstawiać horyzontu za cenzorowany czas.
+
+W obu kontekstach podać liczbę osób i okazji, kwalifikowanych epizodów, wszystkie kombinacje statusów A/B, odsetek jednostronnego i obustronnego braku, udział par z dwoma ważnymi statusami (obserwowane lub prawidłowo cenzorowane), udział par z dwoma obserwowanymi czasami i liczbę osób wyłączonych z głównego kontrastu. Dodatkowo rozbieżność klasyfikacji powrotu/cenzorowania przy wspólnym horyzoncie wśród par z ważnymi statusami. Nie traktować niewykonanych okazji jako braków urządzenia. Kandydacka dostępność dwóch ważnych statusów co najmniej 90% kwalifikowanych epizodów na kontekst, do zatwierdzenia przed badaniem; nie mylić z odsetkiem odzyskania. Gdy brak ważnych par lub wspólnej populacji, D nieestymowalne. Nie imputować czasów ani zakładać MAR w analizie głównej. Selektywne braki ograniczają zakres wniosków; w T03 perturbacje i jawny scenariusz selekcji, w T05 analiza wrażliwości względem rozkładu brakujących par, bez deklaracji identyfikacji pełnego efektu.
+
+T03 ma testować deterministyczne parowanie i wagi, znany efekt kontekstu i przypadek zerowy, odrębne marginesy, offset/dryf/jitter, zmianę częstotliwości aktualizacji, luki, cenzorowanie i braki jednostronne oraz brak wspólnej populacji. Wyłącznie syntetyczne dane. T04: fizyczna kwalifikacja obu torów, zamrożenie progów, protokół i wymagane zgody z [#45](https://github.com/MatPomGit/arc-neuro/issues/45). T05: analiza po właściwej bramce. Nie uruchamiać rekrutacji, pomiarów ani publikacji. P04 pozostaje UNAVAILABLE; nie deklarować samodzielności publikacji bez rozstrzygnięcia nakładania zakresów.
