@@ -9,11 +9,11 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [M
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P09 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować niezmienniczość recovery między urządzeniami i kontekstami oraz dopuszczalny błąd. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
 | T03 | Przygotować wspólny replay i testy perturbacji częstotliwości, jakości oraz synchronizacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
-| T04 | Oddzielnie kwalifikować każde urządzenie; po zgodach porównać sparowane warunki. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | REVIEW_PENDING |
+| T04 | Oddzielnie kwalifikować każde urządzenie; po zgodach porównać sparowane warunki. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | GO |
 | T05 | Ocenić zgodność i granice generalizacji, nie utożsamiać korelacji ze zgodnością. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór E5 raportu T04. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T05 po kwalifikacji, zgodach i danych; cykl zakończony. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: audyt wykonalności i odrębności (2026-12-02)
 
@@ -63,12 +63,12 @@ Projekt T02: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex
 
 E4 T02: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146425108). F01–F03: Hoeffding, wspólny horyzont 20000 ms, bramki 90%/5%, flaga STOP, kontrola degeneracji D, wersja 0.2.1.
 
-E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146467386) na HEAD 26aa668a756cce434df5e576bf16d02a61590870. F01–F03 PASS dokumentacyjne; T02 GO. Hoeffding przy wszystkich sukcesach wymaga n>=738 dla dolnej granicy 0,95; wykonalność progu do T04, nie docelowe N. CI #46833431463 w toku przy odbiorze; audit-live NOT_RUN.
+E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146467386) na HEAD 26aa668a756cce434df5e576bf16d02a61590870. F01–F03 PASS dokumentacyjne; T02 GO. Hoeffding przy wszystkich sukcesach wymaga n>=738 dla dolnej granicy 0,95; wykonalność progu do T04, nie docelowe N. CI #46833431463 w toku; audit-live NOT_RUN.
 
 ## T03 (2026-12-02)
 
-[Replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), [dowody E2/E4](results/T03_REPLAY.md). E2: 8/8. E4: F01–F03, wersja 0.1.1, 11/11 testów, 13 scenariuszy, dwa identyczne raporty, 4/4 zgodne bloby. [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146613922): F01–F03 PASS, T03 GO syntetyczne. Bez walidacji fizycznej, R2.
+[Replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), [dowody E2/E4](results/T03_REPLAY.md). E4: F01–F03, 0.1.1, 11/11 testów, 13 scenariuszy, 2 identyczne raporty, 4/4 bloby. [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146613922): F01–F03 PASS, T03 GO syntetyczne. Bez walidacji fizycznej, R2.
 
 ## T04 (2026-12-02)
 
-[Raport wykonalności](results/T04_FEASIBILITY.md) 0.1.1: F01–F02, [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146675372). Bramki G1–G6, kryteria A/B/R, 15+5 prób, warunki wznowienia. T04 REVIEW_PENDING; T05 BLOCKED bez kwalifikacji, zgód i danych. R2, bez pomiarów.
+[Raport wykonalności](results/T04_FEASIBILITY.md) 0.1.1: F01–F02, [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146675372). G1–G6, A/B/R, 15+5 prób. [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146708306): T04 GO tylko dla raportu; T05–T06 BLOCKED. #45 OPEN, bez sprzętowego PASS i danych. Zachowano PR #112; wznowienie wg sekcji 5 raportu.
