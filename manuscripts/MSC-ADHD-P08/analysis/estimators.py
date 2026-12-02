@@ -85,7 +85,7 @@ def _ridge_logistic(x, y, penalty=1.0):
     return fit.x, np.linalg.inv(hess)
 
 
-def impute(data, rng, delta=(0., 0.)):
+def impute(data, rng, delta=(0., 0.), *, shared_re=True):
     """Conditional predictive draws on defining, permitted missing trials.
     Includes observed history, visit counts and a shared posterior RE draw.
     No unobserved truth is available to this function.
@@ -128,7 +128,7 @@ def impute(data, rng, delta=(0., 0.)):
     loc = np.nansum(y-prob,axis=(1,2))/precision
     u = rng.normal(loc, 1/np.sqrt(precision))
     shift = np.asarray(delta)[data["arm"]][:,None,None]*(v>0)
-    pred = expit(eta+u[:,None,None]+shift)
+    pred = expit(eta+(u[:,None,None] if shared_re else 0)+shift)
     return np.where(observed, y, rng.binomial(1,pred))
 
 
