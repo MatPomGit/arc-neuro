@@ -33,6 +33,18 @@ class Event:
     action: str
 
 
+def presentation(scenario, variant, position=0):
+    """Return fixed control layout and context highlight before any action."""
+    if scenario not in SCENARIOS or variant not in ("S", "A"):
+        raise ValueError("unknown scenario or variant")
+    steps = SCENARIOS[scenario]
+    if type(position) is not int or not 0 <= position <= len(steps):
+        raise ValueError("invalid scenario position")
+    state = tuple((control, control in steps[:position]) for control in CONTROLS)
+    highlight = steps[position] if variant == "A" and position < len(steps) else None
+    return {"controls": CONTROLS, "state": state, "highlight": highlight}
+
+
 def replay(scenario, variant, events, end_ms, reason="timeout"):
     """Replay explicit relative timestamps, never the system clock.
 
@@ -59,7 +71,7 @@ def replay(scenario, variant, events, end_ms, reason="timeout"):
             raise ValueError("unknown control")
         previous = event.time_ms
         expected = steps[position]
-        highlight = expected if variant == "A" else None
+        highlight = presentation(scenario, variant, position)["highlight"]
         # Alarm is a prohibited action. Other out-of-order actions are
         # rejected by the same state machine in both variants.
         critical = event.action == "alarm"
@@ -77,6 +89,8 @@ def replay(scenario, variant, events, end_ms, reason="timeout"):
     if goal_ms is not None and end_ms != goal_ms:
         raise ValueError("successful trial must end at goal")
     return {"scenario": scenario, "variant": variant,
+            "initial_view": presentation(scenario, variant),
+            "final_view": presentation(scenario, variant, position),
             "trace": trace, "state": tuple(state.items()),
             "success": goal_ms is not None, "critical_errors": errors,
             "exposure_ms": end_ms, "goal_ms": goal_ms,
