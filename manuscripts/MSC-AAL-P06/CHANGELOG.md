@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-11-30: korekta spójności planu badania
 
 Ujednolicono opis wyniku głównego oraz proponowanych wyników drugorzędowych w `study.md` i `study.yaml` z `main.tex`. Nie zmieniono hipotez, estymandu głównego, statusu koncepcji ani dowodów empirycznych. Narzędzia pomiarowe i szczegółowe reguły pozostają do zatwierdzenia. Reprodukcja niespójności: pusta lista `outcomes.secondary` i nieaktualny opis wyniku głównego na SHA `68bfe472a48d84f1d6edd3c643874b611257c20e`.
+
+## 0.1.1 (2026-12-03): projekt T2
+
+Doprecyzowano populacje, schemat losowania, bank rozwojowy, kontrolę przesłanek i kosztu przerwania, stały czas przekazania H2 i kryteria panelu. Wersja 0.x oznacza szkic zgodnie ze standardem ARC; wcześniejszy nagłówek 1.0.0 nie stanowił zatwierdzenia protokołu. Recenzja E3: PR #113, 6160693019. Bez zmiany hipotez, estymandu, statusu naukowego, zgód lub wyników.
