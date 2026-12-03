@@ -49,3 +49,7 @@ W sections/02_methods.tex skorygowano zakres zamrożenia (pierwsze wyszukiwanie)
 ### E5: odbiór T01, 2026-12-03
 
 Na HEAD 2f735508419b7e9318938212147c558665683a55 potwierdzono macierz dowodów, korektę Methods i niezmienność obu plików protokołu. Kryterium T01 spełnione dokumentacyjnie: GO warunkowe dla odzyskania źródeł w T02, nie dla publikacji lub zatwierdzenia historycznych liczebności. Archiwum pozostaje UNAVAILABLE; odtworzenie wyszukiwania nie może udawać odzyskania tych samych rekordów. CI #792 in_progress na sprawdzonym HEAD; nowy commit wymaga własnego wyniku CI przed merge. Audit-live UNAVAILABLE, kompilacja lokalna NOT_RUN. T02 gotowe do pracy źródłowej; nie odblokowano T03–T06.
+
+## T02: E1, 2026-12-03
+
+[Audyt czterech rekordów DOI](research/T02_SOURCE_AUDIT.md): metadane i dowody abstraktowe dostępne, dwa rekordy kandydackie i dwa graniczne. Nie odzyskano pierwotnego eksportu ani identyfikatorów wierszy. Celowana kwerenda nie stanowi formalnej selekcji; T02 pozostaje otwarte do oceny pełnych tekstów i rozliczenia braków.
