@@ -58,4 +58,4 @@ T02 E2/E4/E5 (2.12.2026): [projekt](study.md), [plan](study.yaml), [manuskrypt](
 
 T03: [kod](analysis/README.md), [wyniki](results/T03.md). IPW historycznie 23/23, 288/288 metod. [CI 46837601743](https://github.com/MatPomGit/arc-neuro/actions/runs/46837601743), f691f88: 26/26 PASS (F03/IPW). Kod odebrany; brak modelu spełniającego progi. F03/F05 PARTIAL, U03 NOT_RUN, T04–T06 BLOCKED.
 
-E4 U06–U09 (2026-12-03): runner U03 zapisuje deklarowany pełny SHA źródeł i konfigurację środowiska wątków, agreguje diagnostykę wszystkich replikacji i chroni artefakty przed nadpisaniem. Dodano testy regresji. Testy bieżącej rewizji i U03: NOT_RUN; odbiór E5 wymagany. T03 PARTIAL, T04–T06 BLOCKED; bez zmiany progów i statusu naukowego.
+E5 U06–U09 (2026-12-03): [CI](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554), `0f233e6c86fc40b7ca2685b80d4e49c821415030`: 29/29 testów P08, PDF PASS. Diagnostyka, metadane i ochrona zapisu PASS. U03 NOT_RUN; F03/F05 i T03 PARTIAL; T04–T06 BLOCKED. Progi i status naukowy bez zmian.
