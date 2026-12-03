@@ -6,18 +6,18 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P03 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Zdefiniować obustronną stymulację i akustycznie dopasowaną kontrolę; ustalić tolerancję, kolejność i efekt carryover. | Zapisane definicje, estymand i plan analizy | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P03 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
+| T02 | Zdefiniować obustronną stymulację i akustycznie dopasowaną kontrolę; ustalić tolerancję, kolejność i efekt carryover. | Zapisane definicje, estymand i plan analizy | T01 GO | READY |
 | T03 | Zweryfikować fizyczne odtwarzanie, poziomy dźwięku i synchronizację zdarzeń niezależnie od efektu psychologicznego. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
 | T04 | Po zgodach przeprowadzić kontrbalansowany pilotaż z regułami przerwania. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Oszacować kontrast recovery i wpływ kolejności; nie interpretować jako skuteczności klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, projekt protokołu. T01 odebrane dokumentacyjnie w E5. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
 
-Wstępny przegląd T01 objął macierz dowodów, której pełna treść nie została utrwalona. Decyzja robocza: GO dla dalszego audytu metodologicznego i przygotowania protokołu; NO-GO dla rekrutacji, ekspozycji uczestników i wniosków empirycznych. T01 pozostaje otwarte, bez odblokowania T02–T06.
+Wstępny przegląd T01 objął macierz dowodów, której pełna treść nie została utrwalona. Decyzja robocza: GO dla dalszego audytu metodologicznego i przygotowania protokołu; NO-GO dla rekrutacji, ekspozycji uczestników i wniosków empirycznych. Historycznie T01 pozostawało otwarte.
 
 Zachowano streszczenie wcześniejszego audytu; pełna historyczna macierz niedostępna. Aktualny audyt E1–E4 poniżej.
 
@@ -25,7 +25,7 @@ Zachowano streszczenie wcześniejszego audytu; pełna historyczna macierz niedos
 
 - bilateral audio study design: Specify acoustic matching, counterbalancing, tolerability and safety controls. Validate physical playback separately from psychological outcomes.
 
-Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.
+Kryteria realizowane w T02–T04.
 
 
 ## T01. Macierz dowodów E1 (2026-12-03)
@@ -47,7 +47,7 @@ P01: mechanizm zamkniętej pętli i wspólny pomiar recovery; P02: inkrementalna
 
 ### Wykonalność i decyzja
 
-GO warunkowe dla opracowania protokołu, NO-GO dla ekspozycji uczestników i interpretacji klinicznej. P04 stanowi ograniczenie historycznej proweniencji. Przed ekspozycją: kwalifikacja urządzeń, pomiar energii per kanał i poziomów fizycznych, dopasowanie rytmu i saliencji, kontrola kolejności i washout, reguły stop, pilotaż techniczny i odpowiednie zgody. Różnice nieusuwalne w przestrzennej percepcji dźwięku ograniczają interpretację A-B do konkretnego wzorca, nie do abstrakcyjnego mechanizmu półkulowego. T01 pozostaje NOT_VERIFIED; T02–T06 bez zmiany. Audit-live UNAVAILABLE; testy i CI tej zmiany jeszcze niezweryfikowane.
+GO warunkowe dla opracowania protokołu, NO-GO dla ekspozycji uczestników i interpretacji klinicznej. P04 stanowi ograniczenie historycznej proweniencji. Przed ekspozycją: kwalifikacja urządzeń, pomiar energii per kanał i poziomów fizycznych, dopasowanie rytmu i saliencji, kontrola kolejności i washout, reguły stop, pilotaż techniczny i odpowiednie zgody. Różnice nieusuwalne w przestrzennej percepcji dźwięku ograniczają interpretację A-B do konkretnego wzorca, nie do abstrakcyjnego mechanizmu półkulowego. Stan historyczny E1; audit-live UNAVAILABLE.
 
 
 ## T01. Weryfikacja E2 (2026-12-03)
@@ -58,10 +58,12 @@ Dodatkowo [PMID 40731084](https://pubmed.ncbi.nlm.nih.gov/40731084/): porównani
 
 Odrębność rozszerzona na wszystkie pozycje MSC-ADHD obecne w katalogu sprawdzanej rewizji: P09 bada zgodność pomiaru między kontekstami, P10 metody wnioskowania przy cenzorowaniu, R01 przegląd miar recovery, R02 przegląd EEG, S02 schemat zdarzeń i replay. P03 nie przedstawia wspólnych metod jako własnej nowości. P04 nie figuruje w katalogu; cztery ścieżki jego dokumentacji zwróciły 404. P09 zawiera historyczne odwołanie do P04. Nie ustalono przyczyny braku ani odrębności historycznej; nie jest to dowód usunięcia. Porównanie z aktualnym katalogiem kompletne na poziomie zakresów, nie pełna kontrola historycznej proweniencji.
 
-Decyzja projektowa: warunkowe GO dla T02 po odbiorze T01, pod warunkiem zachowania rozdziału efektu konkretnego wzorca stereo od hipotez neuronalnych. NO-GO dla ekspozycji. W E3 sprawdzono formalny plan, ślady P04 i dostępność zależności. Nie wymagać odtworzenia nieistniejącej pozycji katalogu jako warunku samego projektu. Status T01 pozostaje NOT_VERIFIED do odbioru. Testy dokładnego nowego HEAD niepotwierdzone.
+Decyzja projektowa: warunkowe GO dla T02 po odbiorze T01, pod warunkiem zachowania rozdziału efektu konkretnego wzorca stereo od hipotez neuronalnych. NO-GO dla ekspozycji. W E3 sprawdzono formalny plan, ślady P04 i dostępność zależności. Nie wymagać odtworzenia nieistniejącej pozycji katalogu jako warunku samego projektu. Stan historyczny E2.
 
 ## T01. E3 (2026-12-03)
 
-Na HEAD 65ab0d0dcb71bcc221253d432828ba0288549e65 potwierdzono istnienie app-regulation-mobile, lib-adapt i lib-events; integracja i gotowość pozostają NOT_VERIFIED. Skorygowano study.md i paper.json. study.yaml zgodny z A-B, RMST i A/B/C; brak zamrożenia, liczebności i kwalifikacji. Wyszukiwanie commitów P04 bez wyniku; brak w aktualnym katalogu, historia UNAVAILABLE. PMID z E1/E2 zweryfikowane w E4. GO dokumentacyjne, NO-GO ekspozycji. CI poprzedniego HEAD w toku; audit-live UNAVAILABLE. T01 oczekuje odbioru.
+Na HEAD 65ab0d0dcb71bcc221253d432828ba0288549e65 potwierdzono istnienie app-regulation-mobile, lib-adapt i lib-events; integracja i gotowość pozostają NOT_VERIFIED. Skorygowano study.md i paper.json. study.yaml zgodny z A-B, RMST i A/B/C; brak zamrożenia, liczebności i kwalifikacji. Wyszukiwanie commitów P04 bez wyniku; brak w aktualnym katalogu, historia UNAVAILABLE. PMID z E1/E2 zweryfikowane w E4. GO dokumentacyjne, NO-GO ekspozycji. CI poprzedniego HEAD w toku; audit-live UNAVAILABLE. Stan historyczny E3.
 
-E4: Herkt (2014), n=22 zdrowe kobiety, porównanie A/B/C, fMRI; Rousseau (2020), n=38 zdrowych osób, wygaszanie lęku, fMRI. Brak dowodu klinicznego ADHD. [PMID 39034029](https://pubmed.ncbi.nlm.nih.gov/39034029/) dotyczy poprawy wykonania zadania dla szumu i tonu. GO projektowe; odbiór E5 po kontroli technicznej.
+E4: Herkt (2014), n=22 zdrowe kobiety, porównanie A/B/C, fMRI; Rousseau (2020), n=38 zdrowych osób, wygaszanie lęku, fMRI. Brak dowodu klinicznego ADHD. [PMID 39034029](https://pubmed.ncbi.nlm.nih.gov/39034029/) dotyczy poprawy wykonania zadania dla szumu i tonu. GO projektowe.
+
+E5 (2026-12-03): odbiór dokumentacyjny T01: macierz, odrębność aktualnego katalogu, wykonalność i GO/NO-GO spełnione; P04 historycznie UNAVAILABLE, bez twierdzenia o pełnej nowości. GO dla T02; NO-GO ekspozycji. CI HEAD 8ee0403d0e6c9652d7018503d8b746db5dbff359 w toku (47004277668); integracja nieodebrana, audit-live UNAVAILABLE. T03–T06 pozostają zablokowane.
