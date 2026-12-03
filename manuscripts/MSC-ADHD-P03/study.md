@@ -11,6 +11,23 @@
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
+
+## T02. Specyfikacja projektowa (E1, 2026-12-03)
+
+Projekt, nie zamrożony protokół ani zgoda na ekspozycję. Właściciel naukowy: Mateusz Pomianek. Uzupełnia istniejące sekcje 02–05 manuskryptu; T02 wymaga synchronizacji i odbioru.
+
+- A: parzysta liczba identycznych, niepokrywających się impulsów mono s(t), naprzemiennie L/R, z losowo zrównoważoną stroną początkową.
+- B: te same impulsy w tych samych chwilach w obu kanałach jednocześnie, amplituda s(t)/sqrt(2) na kanał. Przy jednakowej liczbie impulsów nominalna suma kwadratów próbek oraz energia skumulowana na kanał są równe A. Szczyt kanałowy różni się o 3,01 dB cyfrowo; nie jest to dowód równej głośności. Nie korygować niezależnie poziomów po obejrzeniu wyników.
+- C: identyczne instrukcje, słuchawki i planowane okno czasu bez eksperymentalnego dźwięku. W każdym warunku identyczny kontekst pomiarowy i brak adaptacji zależnej od przydziału.
+- A-B identyfikuje efekt konkretnego wzorca stereo względem B, nie izolowany mechanizm półkulowy. B-C jest kontrastem łącznym dźwięku/rytmu. Różnice lokalizacji, szczytu i saliencji należy zmierzyć oraz raportować; nie deklarować pełnego dopasowania bez T03.
+- T03: niezależny pomiar kanałów, przesłuchu, fizycznych poziomów średnich i szczytowych, energii, widma i znaczników czasu; wersjonowana konfiguracja. Częstotliwość próbkowania, przebieg, obwiednia, rytm, liczba impulsów, czas ekspozycji, limity poziomu i tolerancje wymagają kwalifikacji przed zamrożeniem; brak wartości zatwierdzonych.
+- Projekt crossover: sześć permutacji ABC, ACB, BAC, BCA, CAB, CBA, równomierny losowy przydział sekwencji na poziomie dziecka w blokach sześciu; generator z zapisanym seedem, ukrycie przyszłych warunków przed operatorem i uczestnikiem. Kwalifikacja epizodu przed ujawnieniem bieżącego warunku. Nie zastępować opuszczonych ekspozycji według wyniku; nie wymuszać następnej ekspozycji. Zapisywać wszystkie przydziały, dostarczenie, odmowę, stop, okres i poprzedni warunek. Przydział sekwencji i selekcja późniejszych epizodów mogą być zależne od wcześniejszej ekspozycji; nie utożsamiać analizy dostępnych epizodów z pełnym efektem strategii.
+- Washout: wspólny minimalny odstęp po zakończeniu poprzedniego epizodu oraz ponowna kwalifikacja behawioralna i komfortu. Czas i progi do zamrożenia po kwalifikacji; brak gotowości oznacza brak kolejnej ekspozycji, nie automatyczne skrócenie odstępu. Analiza kolejności i pierwszego okresu, bez wyboru korzystnego podzbioru.
+- Bezpieczeństwo: natychmiastowy stop na życzenie dziecka/opiekuna lub przy bólu, dyskomforcie, przeciążeniu, zawrotach głowy albo awarii bezpieczeństwa. Bez kary, wymogu dokończenia i samoczynnego wznowienia. Ocena komfortu przed i po ekspozycji, rejestr odmów i przerwań. Limity dawki i kryteria akceptowalności zatwierdzić przed badaniem.
+- Estymand: różnica uczestnikowo ważonego RMST A minus B, od wspólnej kotwicy monitorowania do tau. Planowane okno przed monitorowaniem identyczne w A/B/C; rzeczywiste przerwania i T_pre raportować. Przerwanie bezpieczeństwa przed kwalifikującym recovery oznacza brak kwalifikującego recovery do tau w złożonym punkcie końcowym. Brak recovery przy pełnym monitoringu oznacza prawostronne cenzorowanie na tau; brak telemetrii pozostaje nieznany. Nie mylić tych stanów.
+- Plan analizy: porównanie przypisanych warunków, nie tylko ukończonych ekspozycji; estymator RMST z równą wagą dziecka, przedział ufności z resamplingiem na poziomie dziecka, uwzględnienie okresu i sekwencji. Brakująca obserwacja: granice dla ograniczonego czasu w [0,tau], z uwzględnieniem ostatniego pewnego czasu bez recovery; przerwane sekwencje i różnicową dostępność raportować osobno. Analiza pierwszego przydzielonego okresu jako diagnostyka carryover; analiza as-delivered opisowa. B-C wtórny; A-C opisowy. Próg praktycznej użyteczności, dopuszczalna częstość stop, tau, reguła recovery oraz liczebność pozostają niezamrożone. Przed odbiorem doprecyzować identyfikację przy brakujących okresach i estymację niepewności.
+
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
