@@ -1,9 +1,12 @@
 """Deterministic checks of aggregation on hand-calculated fixtures."""
 import sys
+import json
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
-from summarize import summarize, paired_bias_contrast
+from summarize import summarize, paired_bias_contrast, main
 
 
 def row(rep, estimate, lower, upper, method="AJ", valid=True):
@@ -49,6 +52,15 @@ class SummaryTests(unittest.TestCase):
             summarize([a, a], 2)
         with self.assertRaises(ValueError):
             summarize([a], 2)
+
+    def test_partial_collection_rejected(self):
+        with TemporaryDirectory() as tmp:
+            src, dst = Path(tmp) / "in.json", Path(tmp) / "out.json"
+            src.write_text(json.dumps({"synthetic": True, "complete": False}))
+            with patch("sys.argv", ["summarize.py", str(src), str(dst)]):
+                with self.assertRaisesRegex(ValueError, "Incomplete checkpoint"):
+                    main()
+            self.assertFalse(dst.exists())
 
 
 if __name__ == "__main__":

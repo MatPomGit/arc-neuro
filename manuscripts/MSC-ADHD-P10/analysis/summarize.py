@@ -77,7 +77,7 @@ def paired_bias_contrast(rows, seed, bootstrap=999):
     return result
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
@@ -85,6 +85,8 @@ if __name__ == "__main__":
     data = json.loads(args.input.read_text())
     if data.get("synthetic") is not True:
         raise ValueError("Only synthetic benchmark data are supported")
+    if data.get("complete") is False:
+        raise ValueError("Incomplete checkpoint collection cannot produce final summary")
     cfg = data["config"]
     result = dict(synthetic=True, replications=data["replications"],
                   summary=summarize(data["rows"], data["replications"],
@@ -92,3 +94,7 @@ if __name__ == "__main__":
                   paired_contrasts=paired_bias_contrast(data["rows"], cfg["seed"]))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
+
+
+if __name__ == "__main__":
+    main()

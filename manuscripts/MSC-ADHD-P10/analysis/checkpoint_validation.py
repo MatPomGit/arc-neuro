@@ -71,7 +71,8 @@ def validate_checkpoint(cfg, batch, expected_range=None):
     start, stop = batch.get("start"), batch.get("stop")
     scenarios = {s["id"]: s for s in cfg["scenarios"]}
     if (batch.get("synthetic") is not True or batch.get("config_sha256") != digest(cfg)
-            or batch.get("source_sha256") not in compatible_source_digests()
+            or type(batch.get("source_sha256")) is not str
+            or batch["source_sha256"] not in compatible_source_digests()
             or type(batch.get("bootstrap")) is not int
             or batch["bootstrap"] != cfg["bootstrap"]
             or type(sid) is not str or sid not in scenarios

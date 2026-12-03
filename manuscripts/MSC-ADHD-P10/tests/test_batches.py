@@ -102,6 +102,11 @@ class BatchTests(unittest.TestCase):
         cfg = json.loads((ROOT / "analysis/config.json").read_text())
         b = json.loads((ROOT / "results/batches/S01-200-0-4.json").read_text())
         self.assertEqual(len(validate_checkpoint(cfg, b)), 12)
+        batches = [json.loads(p.read_text()) for p in
+                   sorted((ROOT / "results/batches").glob("*.json"))]
+        merged = collect(cfg, batches, require_complete=False)
+        self.assertEqual(merged["completed_trials"], sum(b["stop"] - b["start"] for b in batches))
+        self.assertEqual(merged["complete"], merged["completed_trials"] == merged["planned_trials"])
 
     def test_reuse_rejects_corruption(self):
         with TemporaryDirectory() as tmp:
