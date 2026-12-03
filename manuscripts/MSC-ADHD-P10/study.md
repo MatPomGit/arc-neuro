@@ -6,7 +6,7 @@
 
 **Przedmiot:** Wnioskowanie o czasie recovery przy cenzorowaniu i niepełnej obserwacji.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Bezwzględne obciążenie estymacji CIF poprawnego powrotu do 30 s; definicja i plan poniżej.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-ADHD-P01`, `MSC-ADHD-S02`.
@@ -29,3 +29,15 @@
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## T02. Projekt estymandu i plan analizy (2026-12-03)
+
+Projekt prospektywny, niezamrożony; wyłącznie symulacja. Jednostka: kwalifikowany epizod, z początkiem ryzyka w chwili rozpoczęcia fazy powrotu do celu (t=0), określonej przez kontrakt zdarzeń S02; kliniczny próg poprawności pozostaje poza zakresem. W generatorze jeden niezależny epizod na jednostkę; dla przyszłych powtarzanych epizodów bootstrap uczestników i jawne ważenie epizodów, bez założenia niezależności wewnątrz uczestnika.
+
+Pierwsze zdarzenie: J=1 poprawny powrót, J=2 definitywne porzucenie uniemożliwiające powrót w tym epizodzie. Przejściowa przerwa nie jest porzuceniem. Pełne okno bez zdarzenia kończy się administracyjnie w 30 s; utrata obserwacji jest osobnym mechanizmem, nie dowodem porzucenia. Zdarzenie udokumentowane dokładnie w 30 s wlicza się do wyniku. Przy nierozstrzygalnej kolejności nie przypisywać arbitralnie typu. Przedział (L,U] zachować bez imputacji punktowej w analizie głównej; znane pierwsze recovery z U<=30 rozstrzyga wynik horyzontowy, a przedział przecinający 30 s pozostaje niepewny. Brak typu zdarzenia także pozostaje niepewny.
+
+Estymand F_R(30)=P(T<=30,J=1). Wynik główny: |średnia estymat F_R(30) minus prawda generatora|, nie średnia bezwzględnych błędów. H1 pozostaje bez zmian. Raportować też bias ze znakiem, pokrycie nominalnego 95% CI, MCSE oraz liczbę nieudanych replikacji (osobny mianownik; nie ukrywać niepowodzeń).
+
+Minimalny generator: niezależne wykładnicze czasy ryzyk warunkowo względem binarnej kowariaty X; prawda warunkowa F_R(t|X)=lambda_R/(lambda_R+lambda_A)*(1-exp(-(lambda_R+lambda_A)*t)), marginalizacja po znanym rozkładzie X. Kandydaci parametrów do odbioru E5: P(X=1)=0.5, lambda_R=0.05 lub 0.025/s zależnie od X, lambda_A=0 lub 0.02/s; cenzorowanie wykładnicze o intensywności 0, 0.01/s lub 0.005/0.03/s zależnie od X. W scenariuszu nieobserwowanego stanu ukryć X przed estymatorem. Okna obserwacji co 5 s oraz luka obejmująca horyzont stanowią osobny scenariusz; typ i kolejność zdarzeń nie są automatycznie znane. N=200 i 500, M=1000, B=399 bootstrapów na replikację, seed=20261203; raportować MCSE, a przy niewystarczającej precyzji zwiększyć M przed interpretacją. Parametry są decyzjami projektowymi, nie danymi empirycznymi.
+
+Porównanie 1-KM (ryzyko netto przy cenzorowaniu porzucenia), AJ (dokładne czasy i niezależne cenzorowanie), IPCW-AJ (warunkowo niezależne cenzorowanie, dodatniość, poprawny model G(t|X)). W bootstrapie ponownie dopasować model wag; raportować ekstremalne wagi i efektywną liczebność. Nie stosować AJ do imputowanych dokładnych czasów jako analizy głównej dla danych przedziałowych. Dla niepełnej obserwacji podać proste granice horyzontowe: udział rozstrzygniętych recovery do 30 s oraz ten udział powiększony o wszystkie nierozstrzygnięte epizody; granice identyfikacyjne, nie CI. Przy MNAR nie deklarować identyfikacji punktowej. Analiza wrażliwości w T05. Kontrola bez konkurencji: AJ i 1-KM powinny być zgodne na tych samych dokładnych danych. T03 implementuje kod i testy, T04 ocenia bias i pokrycie; bez nowych estymatorów i bez badań ludzi.
