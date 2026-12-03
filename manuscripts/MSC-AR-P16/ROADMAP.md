@@ -12,3 +12,17 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01: wstępna macierz dowodów (2026-12-03, E1)
+
+| Źródło | Wniosek dla projektu | Ograniczenie |
+| --- | --- | --- |
+| Gross (1998), https://doi.org/10.1037/1089-2680.2.3.271 | Modyfikacja sytuacji jako regulacja emocji | Nie testuje transferu po wyłączeniu adaptacji |
+| Bonanno i Burton (2013), https://doi.org/10.1177/1745691613504116 | Skuteczność regulacji zależy od kontekstu | Ramy teoretyczne, nie dowód H2 |
+| Soderstrom i Bjork (2015), https://doi.org/10.1177/1745691615569000 | Bieżące wykonanie nie jest równoważne trwałemu uczeniu się | Analogia do transferu, nie bezpośredni dowód tolerancji frustracji |
+| Leyro i in. (2010), https://pubmed.ncbi.nlm.nih.gov/20565169/ | Rozróżnienie deklarowanej i behawioralnej tolerancji dyskomfortu | Wznowienie zadania wymaga walidacji konstruktu |
+| https://pubmed.ncbi.nlm.nih.gov/30475031/ | Behawioralny pomiar tolerancji frustracji jest możliwy | Nie waliduje proponowanego progu 30 s |
+| https://doi.org/10.1016/j.lindif.2024.102517 | Adaptacja trudności nie gwarantuje przewagi transferu funkcji wykonawczych | Nie bada postulowanego paradoksu emocjonalnego |
+| https://games.jmir.org/2026/1/e101438/ | Adaptacja emocjonalna i wykonaniowa może poprawiać doświadczenie podczas treningu | Nie potwierdza późniejszego kosztu po wyłączeniu adaptacji |
+
+Przegląd celowany, niesystematyczny, na podstawie dostępnych opisów i abstraktów; brak podstaw do twierdzenia o pełnej nowości. Odrębność proponowana: kontrast dwóch polityk adaptacyjnych i wspólna próba po wyłączeniu wsparcia, a nie sama adaptacja trudności. MSC-AR-P08: odczyt study.md i main.tex na gałęzi zwrócił 404; XR-IDEA-10: wyszukiwanie kodu bez trafień. Odrębność wewnętrzna niepotwierdzona. Audit-live UNAVAILABLE; ST-03 niezweryfikowane. Wykonalność koncepcyjna: prosty interfejs komputerowy, bez konieczności XR, z randomizacją, jednakowym zakłóceniem i pomiarem frustracji oraz wznowienia. Ryzyka: różna dawka treningu, kompetencje, motywacja, uczenie się, rezygnacja i arbitralny próg 30 s. Wymagane ograniczenie obciążenia, możliwość przerwania i zgoda przed rekrutacją. Wstępna decyzja: GO warunkowe wyłącznie dla dalszej oceny projektu; NO-GO dla akwizycji. T01 pozostaje nieodebrane do wyjaśnienia odrębności i weryfikacji E2–E5. Nie zmieniono statusu naukowego ani zgód.
