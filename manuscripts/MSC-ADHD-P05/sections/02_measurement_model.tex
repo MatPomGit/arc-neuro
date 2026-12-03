@@ -36,7 +36,7 @@ z_j(t)
 }{
 1.4826\,\operatorname{MAD}\!\left(\log P_{j,\mathrm{ref,target}}\right)
 +
-\epsilon_j
+\epsilon
 }.
 \]
 
@@ -45,20 +45,20 @@ Define the robust neural distance
 \[
 D_{\mathrm{EEG}}(t)
 =
-\operatorname{median}_{j\in Q(t)}
+\operatorname{median}_{j\in Q_e}
 \left|z_j(t)\right|,
 \]
 
-where \(Q(t)\) contains only features passing the frozen signal-quality rule.
+where \(Q_e\) is a fixed feature mask selected from target-rule calibration and held constant within the comparable series. A missing required feature invalidates the window. The candidate estimator uses a common positive \(\epsilon\).
 
-Let \(t_0\) be the \texttt{RECOVERY\_MONITORING} onset used by the core behavioral recovery endpoint, and let \(t_k\) denote the ordered, prespecified EEG window timestamps from that onset. Define the set of candidate stable-sequence starts as
+Let \(t_0\) be the \texttt{RECOVERY\_MONITORING} onset used by the core behavioral recovery endpoint, and let \(t_k=t_0+L+kS\), \(k=0,1,\ldots\), denote the ends of windows \([t_k-L,t_k)\), with candidate length \(L=2\)~s and stride \(S=1\)~s. Preliminary channel coverage must be at least 95\%; spectral estimation requires complete consecutive samples and independent artifact flags. For the proposed P01-aligned comparison, eligible ends satisfy \(t_k<t_0+H\), where \(H\) is the monitoring horizon. At least \(w_{\mathrm{EEG}}\) eligible windows are required. Define the set of candidate stable-sequence starts as
 \[
 \begin{aligned}
-\mathcal{K}_e=\{k:\;&t_k\ge t_0,\quad
+\mathcal{K}_e=\{k:\;&t_{k+w_{\mathrm{EEG}}-1}<t_0+H,\quad
 D_{\mathrm{EEG}}(t_{k+i})\le\delta_{\mathrm{EEG}}\\
 &\text{for all }i=0,\ldots,w_{\mathrm{EEG}}-1,\\
 &\text{with consecutive quality-passed windows}\}.
 \end{aligned}
 \]
 Missing or invalid windows interrupt the sequence; they cannot be skipped.
-For a nonempty \(\mathcal{K}_e\), let \(k_*=\min\mathcal{K}_e\). Two distinct candidate latencies are the stable-sequence onset \(t_{k_*}-t_0\) and its confirmation timestamp \(t_{k_*+w_{\mathrm{EEG}}-1}-t_0\). The proposed primary convention is confirmation, using the end timestamp of the last qualifying window; onset is a sensitivity measure. The definition of \(T_{\mathrm{EEG}}^{(e)}\) must select one of these conventions before analysis, aligned with the behavioral timing definition. Window timestamps refer to window ends; windows used for recovery must not include samples before monitoring onset. If no qualifying sequence is observed, apply the prespecified censoring and invalid-recording rules rather than assigning a recovery time. The EEG threshold, valid-feature requirement, stability count, and censoring rule are calibrated from measurement properties only. They cannot be selected to maximize association with behavioral \(T_{\mathrm{rec}}\), external symptoms, or treatment response.
+For a nonempty \(\mathcal{K}_e\), let \(k_*=\min\mathcal{K}_e\). Two distinct candidate latencies are the stable-sequence onset \(t_{k_*}-t_0\) and its confirmation timestamp \(t_{k_*+w_{\mathrm{EEG}}-1}-t_0\). The proposed primary convention for comparison with P01 is entry, using the end timestamp of the first qualifying window after retrospective confirmation; confirmation is a complementary measure. Confirmation exactly at the horizon is excluded in this candidate convention; the historical synthetic estimator retains an inclusive-horizon option. The definition of \(T_{\mathrm{EEG}}^{(e)}\) must select one of these conventions before analysis, aligned with the behavioral timing definition. Window timestamps refer to window ends; windows used for recovery must not include samples before monitoring onset. A detected candidate after any earlier invalid window is conservatively classified as invalid rather than as an identified first return. Missing required telemetry also invalidates the event. Without a candidate, incomplete observation is invalid; only a fully valid scheduled series without confirmation is censored. For the last eligible window end \(g\), report \(g-t_0\) as the last observable confirmation time and \(g-(w_{\mathrm{EEG}}-1)S-t_0\) as the last confirmable entry time, separately from the administrative horizon. A later EEG gap after an already identified return does not alter that return if required telemetry is complete. The EEG threshold, valid-feature requirement, stability count, and censoring rule are calibrated from measurement properties only. They cannot be selected to maximize association with behavioral \(T_{\mathrm{rec}}\), external symptoms, or treatment response.
