@@ -49,3 +49,15 @@ Stan na 2026-12-03: ogólne warunki reprodukcji, tłumaczenia, prezentacji i dys
 Wycofano niepotwierdzone liczby i deklaracje wykonania z commitu e9658373820678eb754defa080d76c4d7e6f4d2e: brak zachowanego wyniku procesu Python i weryfikacji lokalnych blobów. Nie używać tych wartości do decyzji naukowych. Plan pozostaje: audit_design.py --count 32, h1_power.py --recruited N --beta-ms 10 --seed 42 --repetitions 5 dla N=300,444,600, oraz testy H1. Status wykonania tych poleceń: NOT_VERIFIED.
 
 CI #47045576235 dla HEAD e9658373820678eb754defa080d76c4d7e6f4d2e: sprawdzenie SHA, kontrakt ARC, reguły Unicode/Pages/Issues i ogólne testy offline zakończone sukcesem w zadaniach head i merge; testy manuskryptów w toku w chwili odczytu. Nie jest to dowód wykonania zaplanowanych symulacji. T02 pozostaje IN_PROGRESS; T03 BLOCKED. Wymagany rzeczywisty raport obliczeń z wersjami środowiska i kodem wyjścia.
+
+### T02 — rzeczywiste wykonanie przybliżenia Fishera (2026-12-03)
+
+Odtworzono z API plik reference/power.py z HEAD 96b633c8095e6e8b959d666380f0f21a2ec7481f. Lokalny git hash-object: 942e06ab8fe3cb155634ccc0b9559bb101a14c38, zgodny z blob SHA API. Python 3.13.5 (GCC 14.2.0), wyłącznie biblioteka standardowa, izolowany katalog /tmp/anx-t02, tryb -I -B. Polecenia: python -I -B power.py --recruited N --r .15 --repetitions 5000 --seed 42, dla N=300,444,600; wszystkie trzy procesy exit=0. Założenia: k=8, alfa=0,05, utrata niezależna 20%, obserwowana korelacja częściowa 0,15.
+
+| N rekrutowane | Średnie N kompletne | Moc modelowa | MC SE | Niedostateczne N |
+| --- | --- | --- | --- | --- |
+| 300 | 240,0038 | 0,6182 | 0,006871 | 0/5000 |
+| 444 | 355,1884 | 0,8060 | 0,005592 | 0/5000 |
+| 600 | 479,8768 | 0,9074 | 0,004099 | 0/5000 |
+
+Dodatkowe obliczenie Python: SE Fisher-z = 1/sqrt(n-k-3), przedział planistyczny tanh(atanh(0,15) +/- 1,959964*SE). Dla n=240: SE 0,066082, CI [0,021619;0,273514]; n=355: SE 0,053916, CI [0,045435;0,251314]; n=480: SE 0,046176, CI [0,060563;0,237047]. Są to przybliżenia na skali korelacji częściowej, nie CI współczynnika w ms. Wykonanie kanonicznego power.py potwierdzone; pełny h1_power.py i audit_design.py nadal NOT_VERIFIED. Nie przeliczano arbitralnie r na ms. N=444 jest zgodne z planistycznym celem mocy 0,80 jedynie przy wymienionych założeniach. Nie zamrażać liczebności na tej podstawie; T02 pozostaje IN_PROGRESS.
