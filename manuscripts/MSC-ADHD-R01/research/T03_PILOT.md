@@ -26,3 +26,7 @@ Rewizja wejściowa 5f7513d09e170b7a35231fed5d71e0f5c0c91c5b. Przegląd dokumenta
 | Testy | PARTIAL | Testy sprawdzają kontrakt migawki czterech rekordów, nie prawdziwość twierdzeń ani ogólną poprawność ekstrakcji. Nazwa test_no_fabricated_terminal_rules sugeruje silniejszą gwarancję niż asercje; zmienić na test_unestablished_terminal_rule_codes. |
 
 Nie modyfikować kanonicznego schematu ani protokołu. E4: skorygować przypisanie osi i początku, ostrożnie zakodować populację, poprawić nazwę testu i uruchomić dokładny zapisany test na zweryfikowanych plikach. Pełne T03 BLOCKED, T02 PARTIAL. Brak podstaw do syntezy ilościowej lub odblokowania T04.
+
+## E4: korekta i test, 2026-12-03
+
+Skorygowano początek trajektorii i osobno regułę pomiaru RT, stan referencyjny i niezweryfikowane cechy populacji. Rozdzielczość zegara NOT_VERIFIED; zachowano osie obserwacji w opisie miary. Zmieniono nazwę testu kodów końca i dodano test rozdzielenia osi od rozdzielczości. Python 3.13.5: 7/7 PASS na trzech lokalnie odtworzonych plikach, których SHA blob potwierdzono: schemat 7289e5eeac7d3f9e1d6d9776eed6d06a3159baf5, macierz 716614d213625b57aa1e075bb0734c6fcd97a139, test 8ee7c88a0d96026d8e6fc25f1fcb63158a042aa0. Rewizja testu 07f15d4eefbaaff9d4d4880ae3952b6adb7e67ca. Uruchomiono dokładny zapisany test, bez zmiany ścieżek. Test strukturalny, nie niezależna weryfikacja publikacji. Protokół i schemat bez zmian. Pełne T03 BLOCKED, T02 PARTIAL; brak pełnego CI i audit-live.
