@@ -4,14 +4,14 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P16 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Zdefiniować paradoks ochrony przed dyskomfortem i tolerancję frustracji jako odrębne wyniki. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P16 | Macierz dowodów i GO/NO-GO | brak | PASS |
+| T02 | Zdefiniować paradoks ochrony przed dyskomfortem i tolerancję frustracji jako odrębne wyniki. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | NOT_VERIFIED |
 | T03 | Przygotować równoważne warunki adaptacji i kontroli; ustalić granice bezpieczeństwa. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Zaplanować pomiar transferu i odroczonej tolerancji bez celowego narażania na nadmierny stres. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Rozdzielić korzyść natychmiastową od kosztu późniejszego, z analizą niepewności. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, operacjonalizacja odrębnych wyników. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: wstępna macierz dowodów (2026-12-03, E1)
 
@@ -25,14 +25,18 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają 
 | https://doi.org/10.1016/j.lindif.2024.102517 | Adaptacja trudności nie gwarantuje przewagi transferu funkcji wykonawczych | Nie bada postulowanego paradoksu emocjonalnego |
 | https://games.jmir.org/2026/1/e101438/ | Adaptacja emocjonalna i wykonaniowa może poprawiać doświadczenie podczas treningu | Nie potwierdza późniejszego kosztu po wyłączeniu adaptacji |
 
-Przegląd celowany, niesystematyczny, na podstawie dostępnych opisów i abstraktów; brak podstaw do twierdzenia o pełnej nowości. Odrębność proponowana: kontrast dwóch polityk adaptacyjnych i wspólna próba po wyłączeniu wsparcia, a nie sama adaptacja trudności. Historyczne ograniczenie E1 dotyczące P08 i XR-IDEA-10 usunięto w E2; odrębność hipotez potwierdzono dokumentacyjnie. Audit-live UNAVAILABLE; ST-03 niezweryfikowane. Wykonalność koncepcyjna: prosty interfejs komputerowy, bez konieczności XR, z randomizacją, jednakowym zakłóceniem i pomiarem frustracji oraz wznowienia. Ryzyka: różna dawka treningu, kompetencje, motywacja, uczenie się, rezygnacja i arbitralny próg 30 s. Wymagane ograniczenie obciążenia, możliwość przerwania i zgoda przed rekrutacją. Wstępna decyzja: GO warunkowe wyłącznie dla dalszej oceny projektu; NO-GO dla akwizycji. T01 pozostaje nieodebrane do E5. Nie zmieniono statusu naukowego ani zgód.
+Przegląd celowany, niesystematyczny, na podstawie dostępnych opisów i abstraktów; brak podstaw do twierdzenia o pełnej nowości. Odrębność proponowana: kontrast dwóch polityk adaptacyjnych i wspólna próba po wyłączeniu wsparcia, a nie sama adaptacja trudności. Historyczne ograniczenie E1 dotyczące P08 i XR-IDEA-10 usunięto w E2; odrębność hipotez potwierdzono dokumentacyjnie. Audit-live UNAVAILABLE; ST-03 niezweryfikowane. Wykonalność koncepcyjna: prosty interfejs komputerowy, bez konieczności XR, z randomizacją, jednakowym zakłóceniem i pomiarem frustracji oraz wznowienia. Ryzyka: różna dawka treningu, kompetencje, motywacja, uczenie się, rezygnacja i arbitralny próg 30 s. Wymagane ograniczenie obciążenia, możliwość przerwania i zgoda przed rekrutacją. Wstępna decyzja: GO warunkowe wyłącznie dla dalszej oceny projektu; NO-GO dla akwizycji. T01 odebrano w E5. Nie zmieniono statusu naukowego ani zgód.
 
 ## T01: weryfikacja odrębności (E2, 2026-12-03)
 
 Korekta ograniczenia z E1: MSC-AR-P08 należy do arc-xr. Odczyt [main.tex MSC-AR-P08](https://github.com/MatPomGit/arc-xr/blob/9aafd33d065e755e75a92426c9a3ca64c6e22161/manuscripts/MSC-AR-P08/main.tex) (blob 10104a7811a5c7a7dc0970474f44870f5444ba44) potwierdza kontrast adaptacji trudności ze stałym treningiem i pierwszorzędową poprawność nowego zadania po odroczeniu. MSC-AR-P16 porównuje dwie polityki adaptacyjne, a głównym wynikiem jest wznowienie działania po standaryzowanym zakłóceniu. Odrębność hipotez potwierdzona na poziomie dokumentacji, nie niezależność przyszłych danych. [Pierwotna koncepcja, pozycja 10](https://github.com/MatPomGit/arc-xr/blob/9aafd33d065e755e75a92426c9a3ca64c6e22161/docs/pomysly.md) odnaleziona w wyniku wyszukiwania treści: zgodność pytania o ochronę przed dyskomfortem i tolerancję frustracji.
 
-Warunek rozróżnienia konstruktów: w T02 zdefiniować wznowienie jako zachowanie po zakłóceniu, osobno mierzyć poprawność wykonania i frustrację, uwzględnić kompetencje bazowe. Nie utożsamiać efektu polityki adaptacji z dowodem mechanizmu emocjonalnego; nie publikować tego samego wyniku jako niezależnych odkryć w P08 i P16. Wykonalność koncepcyjna PASS; gotowość sprzętu, audit-live i etyka niepotwierdzone. GO dla opracowania protokołu po odbiorze T01, NO-GO dla akwizycji. T01 pozostaje NOT_VERIFIED do odbioru E5; bez zmiany statusu naukowego.
+Warunek rozróżnienia konstruktów: w T02 zdefiniować wznowienie jako zachowanie po zakłóceniu, osobno mierzyć poprawność wykonania i frustrację, uwzględnić kompetencje bazowe. Nie utożsamiać efektu polityki adaptacji z dowodem mechanizmu emocjonalnego; nie publikować tego samego wyniku jako niezależnych odkryć w P08 i P16. Wykonalność koncepcyjna PASS; gotowość sprzętu, audit-live i etyka niepotwierdzone. GO dla opracowania protokołu po odbiorze T01, NO-GO dla akwizycji. T01 odebrano w E5; bez zmiany statusu naukowego.
 
 ## T01: odpowiedź na recenzję E3 (E4.1, 2026-12-03)
 
 Zsynchronizowano study.md z istniejącymi H1/H2 w main.tex i study.yaml. Macierz źródeł ma charakter celowany, niesystematyczny; identyfikatory i adekwatność wszystkich pozycji wymagają udokumentowanego odbioru E5. Żadne źródło nie dowodzi H2 bezpośrednio. GO wyłącznie dla opracowania protokołu po odbiorze T01: porównanie koncepcyjnie wykonalne, odrębność hipotez od P08 udokumentowana w E2. NO-GO dla rekrutacji, akwizycji i publikacji. Trafność konstruktu wymaga T02, bezpieczeństwo T03; gotowość sprzętu i audit-live niepotwierdzone. Nie zmieniono hipotez ani statusu naukowego.
+
+## T01: odbiór E5 (2026-12-03)
+
+Zweryfikowano siedem identyfikatorów macierzy w serwisach wydawców i PubMed; adekwatność pośrednia, brak dowodu H2. Przegląd celowany, nie systematyczny. Odczyt study.md, study.yaml i main.tex na SHA 7874d214168492368f9de3e9e72d10c813dbdb59 potwierdza zgodność proponowanego głównego wyniku i hipotez. Odrębność i proweniencja udokumentowane w E2. Kryterium T01 (macierz i decyzja) spełnione: PASS, GO wyłącznie dla T02; NO-GO dla akwizycji. Nie potwierdzono trafności konstruktu, aparatury, etyki ani pełnej nowości. Audit-live UNAVAILABLE. CI recenzowanej rewizji w toku, integracja nadal wymaga pozytywnych bramek dokładnego HEAD i merge oraz autoryzacji. Odbiór zadania dokumentacyjnego nie jest odbiorem integracji ani zmianą statusu naukowego.
