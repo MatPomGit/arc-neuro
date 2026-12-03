@@ -6,19 +6,40 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Zdefiniować konkurencyjne mechanizmy, parametry i warunki identyfikowalności strukturalnej. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
-| T02 | Implementować odzyskiwanie parametrów, misspecification, braki i niezależne holdouty z jawnymi seedami. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | BLOCKED |
+| T01 | Zdefiniować konkurencyjne mechanizmy, parametry i warunki identyfikowalności strukturalnej. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO dla T02; zob. macierz) |
+| T02 | Implementować odzyskiwanie parametrów, misspecification, braki i niezależne holdouty z jawnymi seedami. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (istniejące symulacje rozwojowe i kod kalibracji) |
 | T03 | Raportować obciążenie, pokrycie, przypadki nierozróżnialności i wyniki negatywne; bez twierdzeń o walidacji ludzkiej. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, wykonać brakujący pilot kalibracji bez powtarzania symulacji rozwojowych. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 
 ### Etap szczegółowy — [simulate] [P0] MSC-ATTACH-P02: M02 parameter recovery and competing mechanisms
-- [ ] Read M02 protocol and identify parameter aliasing, structural identifiability and nuisance assumptions.
+- [x] Read M02 protocol and identify parameter aliasing, structural identifiability and nuisance assumptions.
 - [ ] Implement seeded parameter-recovery benchmarks, model misspecification, missingness, and independent holdout checks.
 - [ ] Report null/negative findings, uncertainty and conditions where mechanisms cannot be distinguished.
 
 ### Definition of Done
 Versioned algorithm/seed/configuration, code and tests, complete simulation ledger, reproducibility note; synthetic ≠ human validation.
+
+## T01 — macierz identyfikowalności (2026-12-03)
+
+Zakres: standaryzowany generator M02, nie mechanizm psychologiczny. Źródła: [protokół](simulation_protocol.yaml), [równania](sections/04b_standardized_methods.tex), [definicje](sections/02c_formal_definitions.tex), [implementacja](analysis/controller_identifiability_suite.py). W tabeli `e` to błąd, `I` to leaky integral, `D` to różnica błędu, `a_prev` to poprzednia akcja; wszystkie modele regresyjne mają dodatkowy wyraz wolny.
+
+| Rodzina | Parametry generatora i regresory | Warunek rozróżnienia / alias |
+| --- | --- | --- |
+| Intercept | brak nachyleń; stała | model zerowych nachyleń; nie jest zmierzonym kontekstem |
+| AR | rho; a_prev | zmienność opóźnionej akcji; rho=0 redukuje do intercept |
+| P | kP; e | zmienność e; kP=0 redukuje do intercept |
+| PI | kP, kI; e, I | niezależność e i I po centrowaniu; kI=0 daje P |
+| PID | kP, kI, kD; e, I, D | pełny rząd po uwzględnieniu stałej; kD=0 daje PI, kI=kD=0 daje P |
+| ARX | kP, rho; e, a_prev | niezależność e i a_prev po centrowaniu; rho=0 daje P, kP=0 daje AR |
+| Nonlinear | amplituda; tanh(e/w), w=0.12 znane | zróżnicowane e poza lokalnie liniowym zakresem; amplituda=0 daje intercept; małe e sprzyja przybliżonemu aliasowi z P |
+| Switching | k+, k-; max(e,0), min(e,0) | obserwacje po obu stronach zera i pełny rząd; k+=k- daje P |
+
+Dla idealnego warunkowego modelu liniowego z obserwowaną pełną historią, znaną konstrukcją cech i poprawnym równaniem średniej, równość średnich Xθ=Xθ' implikuje θ=θ' wtedy i tylko wtedy, gdy X ma pełny rząd kolumnowy. Równoważność między rodzinami wynika z ich wspólnych podmodeli: przy takich samych stanach początkowych, parametrach plant, innowacjach i regule obserwacji identyczne akcje w każdym kroku dają przez indukcję identyczne trajektorie stanu i obserwacji. Nie można odzyskać unikatowej nominalnej etykiety w tych przypadkach. Pełny rząd macierzy cech obserwowanych nie jest dowodem globalnej identyfikowalności latentnego układu zamkniętego. Przy clippingu regresja OLS nie odtwarza automatycznie latentnych wzmocnień; szum błędu, MCAR, stride, nieobserwowana historia i korelacja cech zmieniają problem. Parametry plant, rozkłady innowacji, leak, szerokość tanh, granica switching i stan początkowy są ustalonymi warunkami generatora, nie estymowanymi parametrami człowieka.
+
+**Dowody:** [testy idealnego odzyskiwania i redukcji PID](analysis/test_identifiability_suite.py), [archiwum factorial](results/m02_factorial_development/metadata.json) (40 960 prób, development only), [archiwum robustness](results/m02_robustness_development/metadata.json) (8 960 triad, development only), [audyt inferencji](INFERENCE_AUDIT_2026-10-09.md). Odczytano źródła na SHA `f1c77abb66fc5e58d68aad7434ac130a6d1ffece`. Niezależny ilustracyjny test Python na deterministycznych syntetycznych cechach: 8/8 pełnych rzędów (1,2,2,3,4,3,2,3 w kolejności tabeli) i 3/3 redukcji PID→P, switching→P, ARX→P. Jest to kontrola algebraiczna, nie ponowne wykonanie testów repozytorium ani symulacji rozwojowych. Pełne surowe ledgery nie zostały ponownie odtworzone.
+
+**Decyzja T01: GO** dla syntetycznego T02 w ustalonym modelu warunkowym, z jawnym raportowaniem nieidentyfikowalnych podmodeli i niepewności. **DEFER** dla globalnej identyfikowalności latentnej, pokrycia przedziałów parametrów bez odpowiedniego modelu obserwacji i finalnego potwierdzenia przed zamrożeniem protokołu. **STOP** dla wniosków o mechanizmach ludzkich na podstawie tych symulacji. T02 ma istniejący kod, testy i archiwa rozwojowe; nie powtarzać sweepów. Brakująca praca: niezależny pilot kalibracji zgodnie z [protokołem](CLOSED_LOOP_CALIBRATION_PROTOCOL.md), rozliczenie pokrycia i niepewności oraz bramek [inferencji](PRECISION_AND_INFERENCE_GATES.md). Bez nowych zgód i bez zmiany statusu naukowego.
