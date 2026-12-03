@@ -4,11 +4,28 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P02 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Zdefiniować transfer samodzielnego osądu do zadań bez AI i horyzont odroczony. | Jawne definicje, estymand i protokół | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P02 | Macierz dowodów i GO/NO-GO | brak | PASS (GO projektowe) |
+| T02 | Zdefiniować transfer samodzielnego osądu do zadań bez AI i horyzont odroczony. | Jawne definicje, estymand i protokół | T01 GO | READY |
 | T03 | Opracować równoważne zestawy zadań, komparator ekspozycji i symulację efektów praktyki. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
 | T04 | Przygotować podłużny protokół z pomiarem wyjściowym, retencją i zgodami. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Oszacować różnicę zmian i wpływ rezygnacji; rozdzielić wydajność z AI od transferu. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, zdefiniować transfer i estymand; bez rozpoczęcia badania. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01. Macierz dowodów i decyzja (2026-12-03)
+
+Stan źródłowy: main `0f233e6c86fc40b7ca2685b80d4e49c821415030`, gałąź robocza przed zmianą `86e14e2767ad7d439b73ad76453be389ee0d614b`. Odczytano study.md, study.yaml, main.tex, references.bib, AGENTS.md i karty P01, P03, P10. W wyszukaniu Issues dla MSC-CR-P02 nie zwrócono zgłoszeń. Nie jest to dowód braku innych zależności.
+
+| Dowód | Znaczenie dla P02 | Ograniczenie |
+| --- | --- | --- |
+| [Barnett i Ceci (2002)](https://doi.org/10.1037/0033-2909.128.4.612), PMID 12081085 | Transfer trzeba określić względem treści, kontekstu i czasu; zadania testowe muszą różnić się od treningowych. | Ramy teoretyczne, nie dowód efektu AI. |
+| [Bastani i in. (2025)](https://doi.org/10.1073/pnas.2422633122), PMID 40560616 | Randomizowane badanie matematyki szkolnej rozróżnia wykonanie wspomagane i egzamin bez AI; uzasadnia osobny pomiar bez narzędzia. | Uczniowie i matematyka; nie wolno ekstrapolować efektu na samodzielny osąd dorosłych. |
+| [Buçinca i in. (2021)](https://doi.org/10.1145/3449287) | Praca nad ograniczaniem nadmiernego polegania na AI podczas decyzji uzasadnia kontrolę trybu ekspozycji. | Trafność decyzji podczas współpracy z AI nie jest miarą odroczonego transferu. |
+| [Experimental Evidence on the Learning Impact of Generative AI (2026)](https://iza.org/publications/dp/18792/experimental-evidence-on-the-learning-impact-of-generative-ai), IZA DP 18792 | Streszczenie indeksowane wskazuje na różnice między wspomaganiem rozumienia a automatyzacją oraz opóźnione efekty uczenia w szkolnictwie wyższym. | Working paper; pełny tekst UNAVAILABLE w tej kontroli. Nie ustalono tożsamości estymandu z P02; wymaga pełnej weryfikacji przed cytowaniem manuskryptu. |
+| study.md i study.yaml P02 | Dorośli, naturalne prompty, nowe zadania bez AI w dwóch terminach; brak danych i zamrożonego protokołu. | Brak potwierdzonej gotowości rekrutacyjnej, aparaturowej i liczebności. |
+| study.md P01, P03, P10 | P01: kontrast dowód–retoryka; P03: dyfuzja norm językowych; P10: potencjalna moderacja przez etap edukacji. P02: efekt ekspozycji na późniejszy samodzielny osąd dorosłych. | P10 nie może być uznany za odrębną publikację wyłącznie na podstawie zmiany wieku; odrębna hipoteza moderacji i moc wymagane. P02 nie rozstrzyga tych hipotez. |
+
+Decyzja: **GO dla dalszego projektowania T02–T03; NO-GO dla rekrutacji, akwizycji i publikacji bez osobnych bramek.** Uzasadnienie: pytanie o transfer w nowych zadaniach bez AI jest operacyjnie rozróżnialne od wydajności z AI i od kontrastu P01; wykonalny jest projekt z losowym przydziałem dorosłych do ekspozycji z AI lub bez AI i powtarzanymi pomiarami bez AI. Nie wymaga to specjalistycznego EEG ani budowy aplikacji; opcjonalne oprogramowanie nie jest warunkiem projektowania. Należy zapewnić porównywalną treść i czas uczenia, niezależne zestawy zadań, zaślepione punktowanie, pomiar wyjściowy, kontrolę praktyki i braków danych. Potwierdzenie praw do bodźców, ochrony danych, zgód, dostępności narzędzi oraz próby należy do T03–T04. Źródła niepubliczne, pełna proweniencja i audit-live: UNAVAILABLE; nie przypisano im żadnego wyniku. Nie stwierdza się absolutnej nowości ani gotowości empirycznej. Przegląd ukierunkowany, nie systematyczny.
+
+Kryterium T01: macierz i decyzja GO/NO-GO spełnione w zakresie dostępnych źródeł i projektowania; status naukowy PROSPECTIVE bez zmian. T02 odblokowane do opracowania protokołu, nie do rozpoczęcia badania.
