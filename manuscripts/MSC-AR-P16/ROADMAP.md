@@ -7,11 +7,11 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P16 | Macierz dowodów i GO/NO-GO | brak | PASS |
 | T02 | Zdefiniować paradoks ochrony przed dyskomfortem i tolerancję frustracji jako odrębne wyniki. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
 | T03 | Przygotować równoważne warunki adaptacji i kontroli; ustalić granice bezpieczeństwa. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | PASS |
-| T04 | Zaplanować pomiar transferu i odroczonej tolerancji bez celowego narażania na nadmierny stres. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | NOT_VERIFIED |
-| T05 | Rozdzielić korzyść natychmiastową od kosztu późniejszego, z analizą niepewności. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
+| T04 | Zaplanować pomiar transferu i odroczonej tolerancji bez celowego narażania na nadmierny stres. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | PASS |
+| T05 | Rozdzielić korzyść natychmiastową od kosztu późniejszego, z analizą niepewności. | Wyniki, niepewność i ograniczenia | T04 | NOT_VERIFIED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T04, projekt pomiaru transferu. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T05, projekt analizy; wyniki empiryczne zablokowane do autoryzacji i akwizycji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: wstępna macierz dowodów (2026-12-03, E1)
 
@@ -48,3 +48,5 @@ Pełne wpisy etapów, dowody i ograniczenia: [migawka przed konsolidacją](https
 E2: [klasyfikator](protocol/transfer.py), [9 testów](../../tests/test_msc_ar_p16_transfer.py), synchronizacja study.md i study.yaml. Wykonanie NOT_RUN; odbiór po recenzji.
 
 E4: poprawiono klasyfikator i 11 testów, doprecyzowano okno, kolejność i przerwania oraz zsynchronizowano manuskrypt 0.1.3. Wykonanie testów NOT_RUN, do odbioru E5.
+
+E5: 11/11 testów lokalnych PASS, dowody w [T04](protocol/T04.md). Odbiór projektu, nie walidacji empirycznej; T05 odblokowane tylko do projektowania analizy.
