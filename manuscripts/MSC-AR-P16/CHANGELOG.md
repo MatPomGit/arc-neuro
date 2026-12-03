@@ -15,3 +15,7 @@ T02/E4: rozdzielono latencję pierwszej próby od poprawności, doprecyzowano py
 ## 2026-12-03: 0.1.3 (szkic)
 
 T04/E4: doprecyzowano odroczony pomiar eksploracyjny, równoważenie kolejności, okno czasowe i pierwszeństwo przerwania. Bez zmiany H1/H2 i statusu naukowego.
+
+## 2026-12-03: 0.1.4 (szkic)
+
+Uzupełniono opis kontrastu R/W/S w main.tex zgodnie z protokołem T03, bez zmiany hipotez, estymandów, statusu naukowego ani zgód.

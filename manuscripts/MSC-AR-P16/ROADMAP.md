@@ -50,3 +50,5 @@ E2: [klasyfikator](protocol/transfer.py), [9 testów](../../tests/test_msc_ar_p1
 E4: poprawiono klasyfikator i 11 testów, doprecyzowano okno, kolejność i przerwania oraz zsynchronizowano manuskrypt 0.1.3. Wykonanie testów NOT_RUN, do odbioru E5.
 
 E5: 11/11 testów lokalnych PASS, dowody w [T04](protocol/T04.md). Odbiór projektu, nie walidacji empirycznej; T05 odblokowane tylko do projektowania analizy.
+
+E4.0, F10 (2026-12-03): manuskrypt 0.1.4 opisuje polityki R/W/S zgodnie z [T03](protocol/T03.md); nie zmieniono protokołu, hipotez ani statusów. Kompilacja nowej rewizji do odbioru.

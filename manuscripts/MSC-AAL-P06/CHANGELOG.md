@@ -15,3 +15,7 @@ Doprecyzowano populacje, schemat losowania, bank rozwojowy, kontrolę przesłane
 ## 0.1.2 (2026-12-03): projekt pomiaru T3
 
 Warunkowo wybrano RTLX, autorską SPKP-3 i eksploracyjną Z1. Doprecyzowano punktację, kryteria oceny treści i odrębność testu znajomości reguły. TIAS/S-TIAS odroczono. Recenzja E3: PR #113, 6160793743. Polska wersja RTLX i prawa do przekładu pozostają do sprawdzenia; nie przeprowadzono walidacji. Hipotezy, estymand główny i status naukowy bez zmian.
+
+## 0.1.3 (2026-12-03): korekta LaTeX
+
+Usunięto literalne sekwencje nowego wiersza i poprawiono zapis procentu w kryterium panelu. Bez zmian merytorycznych.
