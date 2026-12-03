@@ -11,6 +11,12 @@ def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def source_digest():
+    root = Path(__file__).resolve().parent
+    return digest({name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+                   for name in ("batch.py", "simulate.py", "recovery.py")})
+
+
 def run_batch(cfg, scenario_id, n, start, stop):
     if not 0 <= start < stop <= cfg["replications"] or n not in cfg["sample_sizes"]:
         raise ValueError("Invalid batch")
@@ -23,7 +29,7 @@ def run_batch(cfg, scenario_id, n, start, stop):
         local = dict(cfg, seed=seed, scenarios=[scenario], sample_sizes=[n])
         for row in run_benchmark(local, replications=1):
             rows.append(dict(row, replication=rep))
-    return dict(synthetic=True, config_sha256=digest(cfg), scenario=scenario_id,
+    return dict(synthetic=True, config_sha256=digest(cfg), source_sha256=source_digest(), scenario=scenario_id,
                 n=n, start=start, stop=stop, bootstrap=cfg["bootstrap"], rows=rows)
 
 
@@ -41,6 +47,8 @@ def main():
     path = a.directory / f"{a.scenario}-{a.n}-{a.start}-{a.stop}.json"
     if path.exists():
         old = json.loads(path.read_text())
+        if old.get("source_sha256") != source_digest():
+            raise ValueError("Incompatible source revision")
         if (old["config_sha256"], old["scenario"], old["n"], old["start"], old["stop"], old["bootstrap"]) != (digest(cfg), a.scenario, a.n, a.start, a.stop, cfg["bootstrap"]):
             raise ValueError("Incompatible checkpoint")
         methods = {"bounds"} if next(s for s in cfg["scenarios"] if s["id"] == a.scenario)["observation"] == "interval_gap" else ({"AJ", "1-KM", "IPCW-AJ"} if next(s for s in cfg["scenarios"] if s["id"] == a.scenario)["observe_x"] else {"AJ", "1-KM"})
