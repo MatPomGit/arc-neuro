@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | T05 | Uzgodnić rozbieżności selekcji i zaktualizować diagram przepływu; nie fabrykować abstraktów. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: kontynuacja T02 po odzyskaniu korpusu; dopuszczalny pilotaż metodologiczny T03 na czterech rozliczonych rekordach, bez odbioru pełnego T03 ani odblokowania T04–T06. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: kontynuacja T02 po odzyskaniu korpusu lub udokumentowanej nowej kwerendzie. Pilotaż metodologiczny T03 odebrany; pełne T03 i T04–T06 pozostają BLOCKED. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -46,3 +46,5 @@ E5: odbiór PARTIAL na HEAD 3891f00e1e5f00fd8ff714dae7e5b87e9003a364. Cztery rek
 E2: [walidacja pilotażu](research/T03_PILOT.md), 6/6 testów Python na kopiach zgodnych z SHA blob, test zapisany w repozytorium. Pełne T03 BLOCKED; CI i ponowna kontrola źródeł niepotwierdzone.
 
 E3–E4: [recenzja i korekta pilotażu](research/T03_PILOT.md). Poprawiono początek recovery, stan odniesienia, populację i rozdzielczość pomiaru. Python 3.13.5: 7/7 PASS, trzy zgodne SHA blob; test dokładnej zapisanej wersji. T02 PARTIAL, pełne T03 BLOCKED. CI i audit-live niepotwierdzone. Historia T01 zachowana bez zmian w osobnym pliku.
+
+E5: odbiór pilotażu PASS, pełne T03 BLOCKED. Na HEAD 41dcaab7fab569c14d09e231d5f428e399e3e2e8 potwierdzono niezmienione SHA macierzy, testu i schematu zgodne z zapisanym raportem E4 oraz niezmieniony protokół. Zapisany wynik 7/7 PASS dotyczy testów strukturalnych czterech rekordów, nie pełnej ekstrakcji. CI #806 in_progress na tej rewizji, audit-live UNAVAILABLE; nie wykonano ponownego lokalnego uruchomienia. Nie odblokowano T04–T06. Nie powtarzać pilotażu bez nowych dowodów. Przejść do E6 rozliczenia zapisu artykułu; przed merge wymagane kontrole dokładnego HEAD i autoryzacja.
