@@ -11,6 +11,18 @@
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AR-P08`.
 
+## Operacjonalizacja T02 (projekt prospektywny)
+
+Ochrona przed dyskomfortem oznacza politykę redukującą trudność w odpowiedzi na zdefiniowany sygnał frustracji, a nie cechę uczestnika. Komparator aktywny utrzymuje wyzwanie w bezpiecznych granicach; warunek statyczny jest dodatkowym punktem odniesienia. Szczegóły polityk i granice bezpieczeństwa należą do T03.
+
+H1: frustracja sytuacyjna oznacza deklarowane nasilenie frustracji związanej z treningiem. Kandydat miary: pojedyncza skala numeryczna 0–10 (0: brak frustracji, 10: maksymalna odczuwana frustracja), bezpośrednio po treningu, z identycznym pytaniem w każdej grupie. Nie jest to zwalidowana skala cechy. Kontrast: średnia w grupie redukcji trudności minus średnia w grupie utrzymania wyzwania; oczekiwany znak ujemny.
+
+H2: behawioralny wskaźnik tolerancji frustracji oznacza wznowienie działania po wspólnym zakłóceniu, bez adaptacji. Jednostka analizy: uczestnik, jedna uprzednio określona próba główna. Początek okna: moment ponownego udostępnienia działania po zakończeniu zakłócenia; zdarzenie: pierwsza poprawna odpowiedź zgodna z regułą zadania, do 30 s włącznie. Y=1 dla zdarzenia; Y=0 dla pełnego obserwowanego okna bez zdarzenia. Awaria, wycofanie zgody lub przerwanie ze względów bezpieczeństwa przed klasyfikacją oznaczają brak wyniku, nie automatycznie Y=0. Raportować przyczyny i liczebności według przydziału. Próg 30 s pochodzi z istniejącej H2, pozostaje roboczy; ocena wrażliwości i wykonalności przed zamrożeniem protokołu.
+
+Kandydat estymandu głównego: różnica marginalnych prawdopodobieństw Y=1 między przydziałem do utrzymania wyzwania a przydziałem do redukcji trudności, w populacji randomizowanej; oczekiwany znak dodatni. Analiza według przydziału; strategia braków wymaga dopracowania przed akwizycją. Wynik nie identyfikuje samodzielnie mechanizmu emocjonalnego. Kontrolować kompetencje bazowe przez pomiar przed randomizacją, rozdzielić poprawność od latencji i od deklarowanej frustracji; nie uzależniać głównego kontrastu od zmiennych potreningowych.
+
+Paradoks oznacza współwystępowanie oczekiwanych kierunków H1 i H2, a nie różnicę między wynikami o różnych jednostkach. Wniosek o paradoksie wymaga dowodów dla obu kontrastów; sam H2 nie wystarcza. Przed zamrożeniem ustalić regułę wnioskowania łącznego, niepewność, minimalne efekty i obsługę braków. Brak danych, zgody i walidacji pomiaru; projekt nie jest zatwierdzonym protokołem.
+
 ## Stanowisko badawcze
 
 **`ST-03`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
