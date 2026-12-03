@@ -8,7 +8,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R02 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
-| T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | NOT_VERIFIED |
+| T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | IN_PROGRESS |
 | T04 | Ocenić ryzyko błędu, porównywalność urządzeń i heterogeniczność miar; nie łączyć nieporównywalnych efektów. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Opracować syntezę i jawne ograniczenia dowodów klinicznych oraz technicznych. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
@@ -43,3 +43,7 @@ Decyzja GO dla wykonalności przeglądu, nie dla potwierdzenia globalnej nowośc
 ### Odbiór T02 (2026-12-03)
 
 PASS dla kryterium naukowego: jawne definicje i kryteria zapisano w protokole i uzgodniono z opisem metod; kontrola źródłowa na HEAD `eee7055f70de8d5cfd11d7a60ed20134fce0258c`. Zachowano pierwotne pola i datowano doprecyzowania po pierwszym wyszukiwaniu. PRISMA-ScR wskazano jako standard końcowego raportowania. Niejednoznaczne przypadki niskokanałowego EEG pozostają do rozstrzygnięcia podczas kwalifikacji; brak arbitralnego progu liczbowego. T03 odblokowane. Nie potwierdzono niezależnej kwalifikacji, kompletności źródeł ani wyników. CI na kontrolowanym HEAD w toku (run 47038099522), kompilacja LaTeX niezweryfikowana; odbiór naukowy nie jest odbiorem integracyjnym ani zgodą na merge.
+
+### Dowody T03 (2026-12-03)
+
+[Procedura](analysis/README.md), [pilotaż PubMed](analysis/pubmed_search.py) i [testy offline](tests/test_pubmed_search.py) dokumentują dwa warianty zapytania, kontrolę kompletności, proweniencję, deduplikację po PMID, niezależną kwalifikację i ekstrakcję z lokalizatorem dowodu. Testy i wyszukiwanie na żywo jeszcze NOT_RUN; dostęp do innych baz i niezależnej oceny niepotwierdzony. Nie przypisano żadnych rekordów do zbioru włączonego. T03 IN_PROGRESS; T04 BLOCKED.
