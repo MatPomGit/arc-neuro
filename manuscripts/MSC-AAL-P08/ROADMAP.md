@@ -6,14 +6,16 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-AAL-P08 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować intencję prospektywną, przerwanie i okno wznowienia; wyrównać ekspozycję przypomnień. | Jawne definicje, estymand i protokół | T01 GO | PASS |
-| T03 | Zbudować scenariusze przypomnień kontekstowych i czasowych z kontrolą opóźnienia. | Reprodukowalna procedura lub kod Python i testy | T02 | NOT_VERIFIED |
+| T03 | Zbudować scenariusze przypomnień kontekstowych i czasowych z kontrolą opóźnienia. | Reprodukowalna procedura lub kod Python i testy | T02 | PASS |
 | T04 | Przeprowadzić pilotaż kontrbalansowania i weryfikację bezpieczeństwa po wymaganych zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Oszacować prawdopodobieństwo i czas wznowienia, uwzględniając cenzorowanie. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-T02 E5 (03.12): F01–F07 odebrane zakresowo na `109e9ba7b8dc1ff2086bd4f2e19f67a815c2727e`; study.md, study.yaml, main.tex 0.9.3. T03 offline GO; CI osobno, HOLD.
+T02 E5 (03.12): F01–F07 PASS na `109e9ba7b8dc1ff2086bd4f2e19f67a815c2727e`; study.md, study.yaml, main.tex 0.9.3. HOLD.
 
-Historyczny przegląd 30.11–01.12: wstępna odrębność i warunkowa nowość; pierwotna macierz niedostępna. HOLD bez zmian.
+T03 E5 (03.12): 22/22 PASS, CI #47110148554, `0f233e6c86fc40b7ca2685b80d4e49c821415030` (kod i testy identyczne na PR #115); F01–F08 PASS. Wyłącznie offline, T04 BLOCKED.
+
+30.11–01.12: warunkowa nowość; pierwotna macierz niedostępna.
 
 ## T01: macierz dowodów (2026-12-02, E4)
 
@@ -39,4 +41,4 @@ Wykonalność: [study.yaml](https://github.com/MatPomGit/arc-neuro/blob/193708f3
 
 Decyzja T01: NO-GO dla twierdzenia o nowości prostego porównania, GO dla dokumentacyjnego T02, NO-GO dla pilotażu i badań do czasu spełnienia warunków oraz zgód. Potencjalny wkład: efekt przypisania reguły dostarczenia komunikatu po wystandaryzowanym przerwaniu przy równoważnej treści, liczbie i widoczności komunikatów oraz kontrolowanym rozkładzie opóźnień. Gdy sygnały różnią się momentem, jest on częścią interwencji; nie usuwać go post hoc jako zwykłej kowariaty. Nie jest to interakcja przypomnienia z przerwaniem (wymagałaby warunku bez przerwania, poza zakresem). T02: wspólny początek zegara i okazja niezależna od sygnału, odrębne czasy intencji i wznowienia, reguła braku kwalifikującego kontekstu; niedostarczenie jako zdarzenie strategii bez selekcji postrandomizacyjnej; osobno awarie, nieobserwowalność i cenzorowanie. Rozważyć dopasowane czasowo scenariusze (yoking); jeżeli pełne wyrównanie znosi manipulację, interpretować efekt całej strategii, a nie izolowanego mechanizmu. Zachować dwustronną H1. Status naukowy i zgody bez zmian.
 
-02.12.2026: F01–F04 odebrane zakresowo; T01 GO. T02 dokumentacyjne. E5 całego PR i CI osobno. HOLD, bez badań.
+02.12: T01 F01–F04 odebrane; T02 dokumentacyjne. HOLD.
