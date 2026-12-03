@@ -17,18 +17,18 @@
 
 ## Aplikacje
 
-- **`app-regulation-mobile`** (`APP-ARC-02`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; status repozytorium `PLANNED_NOT_CREATED`.
+- **`app-regulation-mobile`** (`APP-ARC-02`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; status repozytorium `EXISTS_NOT_VERIFIED`.
 
 ## Biblioteki
 
-- **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
-- **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+- **`lib-adapt`**: status `EXISTS_NOT_VERIFIED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+- **`lib-events`**: status `EXISTS_NOT_VERIFIED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
 
 ## Proweniencja i warunki realizacji
 
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
-Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Istnienie repozytoriów potwierdzono 2026-12-03; integracja, wersje wykonawcze i gotowość badawcza pozostają niezweryfikowane. Wpisy są planem zależności, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
 
 
 ## Imported manuscript and scientific contracts
