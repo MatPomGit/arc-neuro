@@ -4,13 +4,13 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Sprawdzić pilot-protocol.md, analysis-plan.md, preregistration.md i ethics-data.md; zachować estymand zmiany kosztu przełączania w ms na 5 punktów GAD-7. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | IN_PROGRESS |
+| T01 | Sprawdzić pilot-protocol.md, analysis-plan.md, preregistration.md i ethics-data.md; zachować estymand zmiany kosztu przełączania w ms na 5 punktów GAD-7. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | GO |
 | T02 | Zweryfikować prawa do narzędzi, jakość zadań i symulację precyzji modelu ze współzmiennymi. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | IN_PROGRESS |
 | T03 | Uzyskać decyzję etyczną i GO pilotażu przed rekrutacją; zamrozić reguły jakości i prerejestrację. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
 | T04 | Raportować warunkowy związek GAD-7 z kosztem przełączania; wybory przy ryzyku i niejednoznaczności jako drugorzędowe, bez przyczynowości. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: zweryfikować rozszerzenie symulacji H1 oraz pozostałe wymagania T02; odbiór techniczny T01 pozostaje zależny od CI. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, kalibracja precyzji H1 po QA na właściwym pipeline; potwierdzić źródłowe formularze, odbiór implementacji i timing sprzętowy. T01 GO dla przygotowania, nie dla rekrutacji. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01 — macierz dowodów i decyzja projektowa (2026-12-03)
 
@@ -30,7 +30,7 @@ Estymand H1: współczynnik beta1 przy GAD-7/5 w modelu OLS kosztu przełączani
 
 **Decyzja projektowa: GO** dla przygotowania T02 po odbiorze T01; **DEFER** dla pilotażu i rekrutacji. Nie stwierdzono podstaw do STOP na poziomie dokumentacji. T02 obejmuje weryfikację praw do narzędzi, jakości zadań oraz symulację precyzji. T03 wymaga rzeczywistych zgód, walidacji technicznej, decyzji pilotażowej i zamrożenia protokołu we właściwej kolejności. Nie zmieniono statusu naukowego ani uprawnień.
 
-Ograniczenia: audit-live UNAVAILABLE; testy repozytorium i CI nowego HEAD niezweryfikowane. Macierz jest dowodem przeglądu dokumentacji, nie walidacji empirycznej. Odbiór T01 pozostaje otwarty do E4–E5.
+Ograniczenia: audit-live UNAVAILABLE; testy repozytorium i CI nowego HEAD niezweryfikowane. Macierz jest dowodem przeglądu dokumentacji, nie walidacji empirycznej. Odbiór historyczny T01: [PR #113](https://github.com/MatPomGit/arc-neuro/pull/113) scalony 2026-12-03, [CI #47051058422](https://github.com/MatPomGit/arc-neuro/actions/runs/47051058422) na HEAD `9b9e2ff852485f9a65a40c5cad980ba210fd3a31`: oba zadania head i merge PASS, w tym testy manuskryptów i kompilacja. Kryterium dokumentacyjne T01 spełnione; decyzja GO wyłącznie dla T02.
 
 ## T02 — rozszerzenie symulacji precyzji H1 (2026-12-03)
 
@@ -77,3 +77,7 @@ Przy OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=MKL_NUM_THREADS=1 wykonano `python -B 
 | 600 | 5 | 478,0 | 12,0676 | 3,4010 | 13,3660 | 2,1459 | 2,8211 | 0/5 | 5/5 | 5/5 |
 
 Jednostka metryk efektu: ms/5 pkt GAD-7. Ten zapis zastępuje wcześniejszy brak dowodu wykonania audytu i HC3; liczby potwierdzono bezpośrednim wykonaniem w bieżącym etapie. Pięć replikacji nie wystarcza do kalibracji mocy lub pokrycia; nominalna beta nie musi odpowiadać estymandowi po QA. T02 IN_PROGRESS do odbioru E5; konkretne formularze, pełna kalibracja, timing i zgody nadal wymagają rozstrzygnięcia. Bez rekrutacji i bez scalenia.
+
+### T02 — dobór formularzy i kryterium błędu pomiarowego (2026-12-03)
+
+[Protokół v0.1.1](pilot-protocol.md), commit [3a6e9bf519a15751e1e467fe320f533861876e16](https://github.com/MatPomGit/arc-neuro/commit/3a6e9bf519a15751e1e467fe320f533861876e16): wskazano konkretne kopie polskich formularzy, zweryfikowano ich wygląd, punktację i deklarację praw, dodano wektory odbioru oraz warunki przed zamrożeniem. Opracowano dokładną zależność między błędem kosztu przełączania a obciążeniem beta H1; przykład syntetyczny Python/NumPy, trzy asercje PASS, exit 0. Nie jest to walidacja aplikacji ani urządzenia. T02 IN_PROGRESS: pełna kalibracja HC3, hash źródłowych formularzy, ich implementacja, timing i zgody nadal niepotwierdzone. T03 BLOCKED. Bez rekrutacji i bez zmiany IDEA_REVIEW.
