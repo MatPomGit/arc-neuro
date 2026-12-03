@@ -4,10 +4,30 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Sprawdzić pilot-protocol.md, analysis-plan.md, preregistration.md i ethics-data.md; zachować estymand zmiany kosztu przełączania w ms na 5 punktów GAD-7. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+| T01 | Sprawdzić pilot-protocol.md, analysis-plan.md, preregistration.md i ethics-data.md; zachować estymand zmiany kosztu przełączania w ms na 5 punktów GAD-7. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | IN_PROGRESS |
 | T02 | Zweryfikować prawa do narzędzi, jakość zadań i symulację precyzji modelu ze współzmiennymi. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | BLOCKED |
 | T03 | Uzyskać decyzję etyczną i GO pilotażu przed rekrutacją; zamrozić reguły jakości i prerejestrację. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
 | T04 | Raportować warunkowy związek GAD-7 z kosztem przełączania; wybory przy ryzyku i niejednoznaczności jako drugorzędowe, bez przyczynowości. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: odebrać macierz dowodów T01 w E4–E5; po odbiorze GO przejść do T02. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01 — macierz dowodów i decyzja projektowa (2026-12-03)
+
+Źródła odczytano z gałęzi roboczej przy HEAD `769e8c9b5f0e6c5b66610873383aadab0c7638e5`. PR [#113](https://github.com/MatPomGit/arc-neuro/pull/113); wyszukiwanie dedykowanego Issue nie zwróciło wyniku.
+
+| Dowód | Blob SHA | Ocena |
+| --- | --- | --- |
+| [study.md](study.md) | `a040d1623101277573b217731b7b4922cdb98107` | Zgodny cel i estymand |
+| [pilot-protocol.md](pilot-protocol.md) | `6e99f22e38033e06a48948f28717844d51329a94` | Projekt procedury i QA; brak przeprowadzonego pilotażu |
+| [analysis-plan.md](analysis-plan.md) | `5b062e25af555541302a53148ed415004a295919` | Zgodny estymand H1, HC3, oddzielne H2/H3; kalibracja wymaga weryfikacji |
+| [preregistration.md](preregistration.md) | `2ea46c40dd62f361fb6d648d3121bc3368afd5b0` | Projekt niezamrożony, bez potwierdzenia rejestracji |
+| [ethics-data.md](ethics-data.md) | `0343edb8fe02d3a50deb47ba07ab1e6836a316cd` | Projekt; prawa do skal i zatwierdzenie instytucjonalne niepotwierdzone |
+| [main.tex](main.tex) | `85b59ca3d90a2493e10131a9292fc4a68f1d917d` | IDEA_REVIEW, bez danych empirycznych |
+| [paper.json](paper.json) | `163435a7bd89ad686108d83a9dce0c519eb1726e` | planned/concept; zależności NOT_VERIFIED |
+
+Estymand H1: współczynnik beta1 przy GAD-7/5 w modelu OLS kosztu przełączania (mediana poprawnych RT switch minus mediana poprawnych RT repeat, ms), warunkowo względem określonych współzmiennych; HC3 i dwustronny 95% CI. Nie interpretować jako efektu przyczynowego. H2 i H3 pozostają odrębnymi analizami drugorzędowymi z korektą Holma.
+
+**Decyzja projektowa: GO** dla przygotowania T02 po odbiorze T01; **DEFER** dla pilotażu i rekrutacji. Nie stwierdzono podstaw do STOP na poziomie dokumentacji. T02 obejmuje weryfikację praw do narzędzi, jakości zadań oraz symulację precyzji. T03 wymaga rzeczywistych zgód, walidacji technicznej, decyzji pilotażowej i zamrożenia protokołu we właściwej kolejności. Nie zmieniono statusu naukowego ani uprawnień.
+
+Ograniczenia: audit-live UNAVAILABLE; testy repozytorium i CI nowego HEAD niezweryfikowane. Macierz jest dowodem przeglądu dokumentacji, nie walidacji empirycznej. Odbiór T01 pozostaje otwarty do E4–E5.
