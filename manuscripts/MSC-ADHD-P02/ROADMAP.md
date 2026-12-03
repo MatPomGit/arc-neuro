@@ -31,3 +31,18 @@ Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokument
 - facial behavior incremental validation: Specify privacy-preserving feature extraction, incremental validity, confounding and missingness analysis. No raw facial data publication; independent approval before participant measurement.
 
 Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.
+
+## T1 E1: projekt zgodności i harmonogramu (2026-12-03)
+
+Podstawa: [P01 study.md](../MSC-ADHD-P01/study.md), [P01 Phase 0](../MSC-ADHD-P01/contracts/docs/phase0_protocol.md), [P02 projekt](sections/03_study_design.tex), [P02 analiza](sections/04_analysis.tex), [P02 kontrakt kamery](contracts/docs/local_facial_feedback.md), study.yaml; odczyt na HEAD 80320270858bcc7ed03eca32490ca80b57d5c0b7.
+
+| Element | P01 | P02 |
+| --- | --- | --- |
+| Cel | Mechanizm powrotu do kryterium zachowania po przełączeniu reguły i późniejszy efekt interwencji | Przyrost trafności predykcji deklarowanej trudności |
+| Jednostka | Dziecko, kwalifikowane epizody recovery | Dziecko, sparowane okazje check-in |
+| Estymand | Proponowany ograniczony czas recovery, kontrast ramion | Średnia po dzieciach różnicy log-loss bazowy minus rozszerzony |
+| Kamera | Nie jest wymagana dla rdzenia | Opcjonalna, lokalna, obserwacyjna; brak wpływu na kontroler |
+
+Proponowany harmonogram: jedna zaplanowana okazja po każdym wyznaczonym stacjonarnym bloku pomiarowym, lista bloków ustalona przed sesją niezależnie od predyktorów, kamery i wyniku. Nie przerywać otwartego epizodu challenge/recovery pytaniem; bloki pomiarowe wyznaczyć tak, aby pytanie przypadało na naturalną przerwę poza aktywnym epizodem. Jeżeli bezpieczeństwo lub niezamknięty epizod uniemożliwia realizację, zarejestrować planowaną okazję jako niezrealizowaną z przyczyną, bez przesuwania jej na moment zależny od wyniku. Nie wymuszać odpowiedzi. Jednolita treść: „Czy ten blok był łatwy, w sam raz, czy za trudny?”; kolejność odpowiedzi stała, pozycje i rozumienie do sprawdzenia w Phase 0. Nie zastępuje to informacji zwrotnej ani przerwania na żądanie dziecka. Dodatkowe spontaniczne i bezpieczeństwa check-in nie należą do głównego zbioru predykcyjnego. Liczba i długość bloków, dokładne polskie brzmienie i obciążenie do uzgodnienia z P01 przed zamrożeniem; nie narzucać niezweryfikowanej długości sesji. Zapis planowanej okazji, czasu faktycznej prezentacji, przyczyny pominięcia i odpowiedzi; oba modele korzystają wyłącznie z informacji dostępnych przed prezentacją. T2 ma sprawdzić również czas dostępności obliczonej cechy, nie tylko czas próbki.
+
+Kontrakt kamery dopuszcza check-in wyzwalany zmianą twarzy oraz adaptację multimodalną; w fazie A P02 te opcje są wyłączone. Wspólna próba P01/P02 nie stanowi niezależnej replikacji; raportować współdzielenie uczestników i odrębne cele. P01 T02 nadal otwarte, więc zgodność jest dokumentacyjna i warunkowa, nie potwierdzeniem zamrożonej implementacji. T1 pozostaje otwarte do przeglądu zgodności szczegółowej i odbioru. Bez akwizycji, zgód, zmiany statusu lub publikacji. Testy NOT_RUN; audit-live UNAVAILABLE.
