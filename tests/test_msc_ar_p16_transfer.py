@@ -29,6 +29,21 @@ class TransferTest(unittest.TestCase):
     def test_event_before_interruption(self):
         self.assertEqual(model.classify(observed_ms=1000, correct_ms=900, interruption="safety").value, 1)
 
+    def test_interruption_ties(self):
+        for reason in ("safety", "technical"):
+            for t in (0, 1000, 30000):
+                d = model.classify(observed_ms=t, correct_ms=t, interruption=reason)
+                self.assertIsNone(d.value)
+                self.assertEqual(d.interruption, reason)
+            self.assertIsNone(model.classify(observed_ms=30000, interruption=reason).value)
+
+    def test_preserve_interruption(self):
+        for reason in ("safety", "technical"):
+            for observed, correct, expected in ((1000, 900, 1), (30001, None, 0), (999, None, None)):
+                d = model.classify(observed_ms=observed, correct_ms=correct, interruption=reason)
+                self.assertEqual(d.value, expected)
+                self.assertEqual(d.interruption, reason)
+
     def test_withdrawal(self):
         self.assertIsNone(model.classify(observed_ms=30000, correct_ms=500, interruption="withdrawal").value)
 
