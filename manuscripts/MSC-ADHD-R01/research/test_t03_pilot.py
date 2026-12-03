@@ -29,11 +29,19 @@ class PilotExtractionTests(unittest.TestCase):
             self.assertNotIn(None, row)
             self.assertTrue(all(isinstance(v, str) and v.strip() for v in row.values()))
 
-    def test_no_fabricated_terminal_rules(self):
+    def test_unestablished_terminal_rule_codes(self):
         for row in self.rows:
             for k in ('threshold', 'stability_rule', 'censoring_rule'):
                 self.assertEqual(row[k], 'NOT_ESTABLISHED')
             self.assertEqual(row['missingness_rule'], 'NOT_VERIFIED')
+
+    def test_axis_is_not_clock_resolution(self):
+        for row in self.rows:
+            self.assertEqual(row['sampling_resolution'], 'NOT_VERIFIED')
+        by_id = {r['study_id']: r for r in self.rows}
+        self.assertEqual(by_id['altmann2007timecourse']['temporal_origin'], 'End of interruption')
+        self.assertIn('previous response', by_id['altmann2007timecourse']['endpoint_formula_or_rule'])
+        self.assertIn('0.25/1/2/3 s', by_id['R01-SEED-002']['endpoint_formula_or_rule'])
 
     def test_families(self):
         self.assertEqual({r['study_id']: r['endpoint_family'] for r in self.rows}, {'altmann2007timecourse': 'trajectory_latency', 'altmann2014momentary': 'trajectory_error', 'R01-SEED-001': 'adjustment_latency', 'R01-SEED-002': 'adjustment_error'})
