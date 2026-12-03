@@ -1,9 +1,9 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Plan prospektywny zsynchronizowany z main.tex na da24f46ffbee8aee5d2a5fa2b3b43d931b41a0e0; study.md zawiera parametry.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P10",
   "study_type": "simulation",
-  "research_question": null,
+  "research_question": "Jak zdarzenia konkurencyjne, zależne cenzorowanie i niepełna obserwacja wpływają na estymację CIF recovery do 30 s?",
   "hypotheses": [
     {
       "id": "H1",
@@ -12,24 +12,26 @@
     }
   ],
   "design": {
-    "type": "W symulacji referencją jest prawdopodobieństwo zadane przez generator. Należy oddzielić administracyjny koniec okna, definitywne porzucenie i utratę pomiaru; zależną od niewidocznego stanu utratę obserwacji zbada analiza wrażliwości. Porównanie obejmie scenariusz kontrolny bez zdarzeń konkurencyjnych.",
-    "unit_of_analysis": null,
-    "population": null,
-    "sample_size": null
+    "type": "Prospektywna symulacja konkurencyjnych ryzyk z analityczną prawdą generatora; parametry w study.md.",
+    "unit_of_analysis": "Kwalifikowany niezależny epizod recovery",
+    "population": "Epizody syntetyczne",
+    "sample_size": "N=200 i 500; M=1000; B=399"
   },
   "outcomes": {
     "primary": {
       "name": "bezwzględne obciążenie oszacowania skumulowanej częstości poprawnego powrotu do 30 s",
-      "unit": null,
-      "definition": "bezwzględne obciążenie oszacowania skumulowanej częstości poprawnego powrotu do 30 s; operacjonalizacja według manuskryptu."
+      "unit": "prawdopodobieństwo (0–1)",
+      "definition": "|średnia estymat F_R(30) − prawda generatora|; F_R(30)=P(T<=30,J=1)."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem."
+      "1-KM jako komparator ryzyka netto; Aalen–Johansen dla dokładnych czasów; IPCW-AJ przy warunkowej niezależności cenzorowania i dodatniości.",
+      "Bootstrap z ponownym dopasowaniem wag; 95% CI, bias ze znakiem, pokrycie, MCSE i nieudane replikacje.",
+      "Granice horyzontowe dla nierozstrzygniętych zdarzeń; analiza wrażliwości dla MNAR. Bez imputacji dokładnego czasu w analizie głównej."
     ],
-    "validation": "Zakres: Wnioskowanie o czasie recovery przy cenzorowaniu i niepełnej obserwacji. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "Kontrola bez konkurencji AJ=1-KM; prawda analityczna marginalizowana po X; parametry prospektywne w study.md. Protokół niezamrożony."
   },
   "evidence": {
     "empirical_results": "not_available",
