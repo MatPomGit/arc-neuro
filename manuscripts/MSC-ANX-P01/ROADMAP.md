@@ -5,12 +5,12 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Sprawdzić pilot-protocol.md, analysis-plan.md, preregistration.md i ethics-data.md; zachować estymand zmiany kosztu przełączania w ms na 5 punktów GAD-7. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | IN_PROGRESS |
-| T02 | Zweryfikować prawa do narzędzi, jakość zadań i symulację precyzji modelu ze współzmiennymi. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | BLOCKED |
+| T02 | Zweryfikować prawa do narzędzi, jakość zadań i symulację precyzji modelu ze współzmiennymi. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | IN_PROGRESS |
 | T03 | Uzyskać decyzję etyczną i GO pilotażu przed rekrutacją; zamrozić reguły jakości i prerejestrację. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
 | T04 | Raportować warunkowy związek GAD-7 z kosztem przełączania; wybory przy ryzyku i niejednoznaczności jako drugorzędowe, bez przyczynowości. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: odebrać macierz dowodów T01 w E4–E5; po odbiorze GO przejść do T02. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: zweryfikować rozszerzenie symulacji H1 oraz pozostałe wymagania T02; odbiór techniczny T01 pozostaje zależny od CI. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01 — macierz dowodów i decyzja projektowa (2026-12-03)
 
@@ -31,3 +31,11 @@ Estymand H1: współczynnik beta1 przy GAD-7/5 w modelu OLS kosztu przełączani
 **Decyzja projektowa: GO** dla przygotowania T02 po odbiorze T01; **DEFER** dla pilotażu i rekrutacji. Nie stwierdzono podstaw do STOP na poziomie dokumentacji. T02 obejmuje weryfikację praw do narzędzi, jakości zadań oraz symulację precyzji. T03 wymaga rzeczywistych zgód, walidacji technicznej, decyzji pilotażowej i zamrożenia protokołu we właściwej kolejności. Nie zmieniono statusu naukowego ani uprawnień.
 
 Ograniczenia: audit-live UNAVAILABLE; testy repozytorium i CI nowego HEAD niezweryfikowane. Macierz jest dowodem przeglądu dokumentacji, nie walidacji empirycznej. Odbiór T01 pozostaje otwarty do E4–E5.
+
+## T02 — rozszerzenie symulacji precyzji H1 (2026-12-03)
+
+T01: odbiór merytoryczny GO dla przygotowania T02; nie oznacza odbioru technicznego ani zgody na rekrutację.
+
+W [h1_power.py](reference/h1_power.py) dodano medianę SE i szerokości 95% CI, empiryczne SD estymatora (co najmniej dwa dopasowania), nominalne RMSE oraz odsetek nieudanych dopasowań. Jednostka metryk: ms/5 pkt GAD-7, poza bezwymiarowym odsetkiem. RMSE względem parametru generatora ma charakter diagnostyczny, nie dowodzi kalibracji estymandu po QA. Brak dopasowań oznacza null dla metryk warunkowych. [Testy](reference/test_h1_power.py) rozszerzono o przypadek poprawnych i nieudanych dopasowań; wyniki wykonania jeszcze niezweryfikowane.
+
+Proponowane scenariusze: N rekrutowane 300/444/600, nominalna beta 0/5/10/15 ms, utrata 20%, ziarno 42. Najpierw krótkie scenariusze rozpoznawcze, następnie 2000 replikacji wybranych scenariuszy przed zamrożeniem; nie deklarować wyników bez wykonania. Zachować istniejący model HC3 i oddzielne H2/H3. Prawa do konkretnych polskich wersji skal, jakość zadań i sprzętowy timing nadal wymagają weryfikacji. Nie uruchomiono badań ani kampanii obliczeniowej.
