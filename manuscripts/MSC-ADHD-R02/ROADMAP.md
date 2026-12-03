@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | T05 | Opracować syntezę i jawne ograniczenia dowodów klinicznych oraz technicznych. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-T03: odbiór częściowy; wznowienie po uzyskaniu korpusu i niezależnej kwalifikacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+T03: odbiór częściowy; wznowienie po uzyskaniu korpusu i niezależnej kwalifikacji. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Dowody T01 (2026-12-03, audyt częściowy)
 
@@ -60,4 +60,4 @@ Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszuki
 
 [CSV](analysis/pilot_extraction.csv): 21 wierszy Chen 2022 (19 REPORTED, 2 NOT_ASSESSED), pojedyncza ekstrakcja AI. Nowi kandydaci: [PMID 38247413](https://pmc.ncbi.nlm.nih.gov/articles/PMC10811401/), [PMID 41368620](https://pmc.ncbi.nlm.nih.gov/articles/PMC12683163/) z rozpoznawczego wyszukiwania web, nie systematycznego. Sprawdzić nakładanie prób. T03 otwarte; CI 47039236128 w toku.
 
-**E5:** CSV 56/56 poprawnych strukturalnie (50 REPORTED, 6 NOT_ASSESSED), 3 raporty. T03 BLOCKED: korpus, niezależna ocena i nakładanie prób nierozstrzygnięte. T04 BLOCKED.
+**E5:** CSV 56/56 (50 REPORTED, 6 NOT_ASSESSED). [Zależność raportów](analysis/README.md#t03-zależność-raportów-neurofeedbacku-2026-12-03): POSSIBLE_OVERLAP. T03 BLOCKED: korpus, niezależna ocena, dokładne mapowanie prób. T04 BLOCKED.

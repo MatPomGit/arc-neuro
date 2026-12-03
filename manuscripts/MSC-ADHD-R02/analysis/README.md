@@ -19,3 +19,16 @@ Rejestr CSV w formacie długim: study_id, record_id, domain, value, unit, status
 Testy offline: `python -m unittest discover -s tests -p 'test_pubmed_search.py' -v`. Testy syntetyczne sprawdzają parser, limit i kompletność; nie są dowodem wykonania wyszukiwania ani kwalifikacji.
 
 Stan początkowy: wyszukiwanie wielobazowe, niezależna kwalifikacja i ekstrakcja NOT_RUN. Pierwotny eksport UNAVAILABLE w bieżącym wykonaniu. T03 pozostaje otwarte.
+
+
+## T03: zależność raportów neurofeedbacku (2026-12-03)
+
+Weryfikacja pojedynczego oceniającego na podstawie pełnych tekstów wydawców; dotyczy tożsamości prób, a nie niezależnej kwalifikacji do przeglądu.
+
+| Raport | Źródło i lokalizator | Znaczenie |
+| --- | --- | --- |
+| Kwon i wsp. (2024), [DOI](https://doi.org/10.9758/cpn.23.1054) | Methods/Participants, Abstract | 74 uczestników z ADHD, wiek 8–15 lat; Seoul National University Hospital, styczeń 2020–grudzień 2021; H-1905-145-1035; dwukanałowy MNF |
+| Kim i wsp. (2025), [DOI](https://doi.org/10.2147/NDT.S554756) | Methods/Participants, Trial Design, Intervention | trzy ośrodki, w tym ten sam szpital; 2019–2021; wiek 8–15 lat; ten sam identyfikator zgody lokalnej; NCT04469335; dwukanałowy MNF |
+| Kim i wsp. (2025), [DOI](https://doi.org/10.2147/NDT.S509094) | Methods, identyfikator rejestracji badania | ten sam NCT04469335 i trzy identyfikatory IRB; dodatkowy raport do kwalifikacji, nie niezależna próba |
+
+Decyzja robocza: oba raporty MNF oznaczyć jako potencjalnie zależne (POSSIBLE_OVERLAP), powiązać z roboczą rodziną raportów NCT04469335_candidate. Trzeci raport ma jawnie ten sam numer rejestracji co Kim (S554756), lecz jego kwalifikacja do zakresu R02 pozostaje NOT_ASSESSED. Nie przypisywać numeru rejestracji Kwon jako potwierdzonego i nie zmieniać dotychczasowych study_id w CSV. W tabeli cech aparatury zachować odrębne report_id; nie sumować N, nie liczyć niezależnych badań ani efektów na podstawie tych raportów bez rozstrzygnięcia. Wspólna zgoda, ośrodek i okres nie dowodzą tożsamości uczestników. Kim (S554756) dodatkowo podaje rozbieżne liczebności w Abstract i Results; zachować oba odczyty, bez imputacji. Weryfikacja oficjalnego rekordu [NCT04469335](https://clinicaltrials.gov/study/NCT04469335) przez stronę/API nie dostarczyła treści; dokładna liczba wspólnych uczestników UNAVAILABLE. Wymagane potwierdzenie mapowania prób (np. dokumentacja rekrutacji lub autorzy, bez samodzielnego kontaktu bez zgody). To rozstrzygnięcie operacyjne ogranicza ryzyko podwójnego liczenia, nie kończy T03.
