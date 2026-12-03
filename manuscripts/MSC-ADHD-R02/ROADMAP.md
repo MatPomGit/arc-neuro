@@ -8,12 +8,12 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R02 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
-| T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | IN_PROGRESS |
+| T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Ocenić ryzyko błędu, porównywalność urządzeń i heterogeniczność miar; nie łączyć nieporównywalnych efektów. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Opracować syntezę i jawne ograniczenia dowodów klinicznych oraz technicznych. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03, odtworzyć wyszukiwanie i udokumentować niezależną kwalifikację oraz ekstrakcję. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+T03: odbiór częściowy; wznowienie po uzyskaniu korpusu i niezależnej kwalifikacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Dowody T01 (2026-12-03, audyt częściowy)
 
@@ -59,3 +59,5 @@ Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszuki
 ### Odbiór pilotażu T03 (2026-12-03)
 
 [CSV](analysis/pilot_extraction.csv): 21 wierszy Chen 2022 (19 REPORTED, 2 NOT_ASSESSED), pojedyncza ekstrakcja AI. Nowi kandydaci: [PMID 38247413](https://pmc.ncbi.nlm.nih.gov/articles/PMC10811401/), [PMID 41368620](https://pmc.ncbi.nlm.nih.gov/articles/PMC12683163/) z rozpoznawczego wyszukiwania web, nie systematycznego. Sprawdzić nakładanie prób. T03 otwarte; CI 47039236128 w toku.
+
+**E5:** CSV 56/56 poprawnych strukturalnie (50 REPORTED, 6 NOT_ASSESSED), 3 raporty. T03 BLOCKED: korpus, niezależna ocena i nakładanie prób nierozstrzygnięte. T04 BLOCKED.
