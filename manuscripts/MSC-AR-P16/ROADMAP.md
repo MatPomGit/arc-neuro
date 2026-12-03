@@ -59,4 +59,4 @@ Na SHA 53a89f3d89814436ef4f4b53c71f49196a8f1e0b potwierdzono zgodność definicj
 
 ## T03: E1 (2026-12-03)
 
-[Projekt procedury i bezpieczeństwa](protocol/T03.md), commit `49caa1be482281284ba53bf6aab42cea09ed3487`. E2: [kod](protocol/policy.py), [testy](../../tests/test_msc_ar_p16_policy.py); wykonanie NOT_RUN. Bez zgody na akwizycję.
+[Projekt procedury i bezpieczeństwa](protocol/T03.md), commit `49caa1be482281284ba53bf6aab42cea09ed3487`. E2: [kod](protocol/policy.py), [testy](../../tests/test_msc_ar_p16_policy.py); E4: poprawiono stany końcowe i walidację, 14 testów; wykonanie NOT_RUN. Bez zgody na akwizycję.
