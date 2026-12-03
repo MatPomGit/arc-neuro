@@ -1,9 +1,12 @@
 import sys
 from pathlib import Path
 import unittest
+import tempfile
+from unittest.mock import patch
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'analysis'))
 from validate_f03 import PLAN, points, summarize, wilson_half_width, one, case_configs
+from validate_f03 import aggregate_diagnostics, run_metadata, reserve_output
 from simulate import generate, stream
 from estimators import impute
 
@@ -60,6 +63,39 @@ class F03Tests(unittest.TestCase):
             summarize([rows[0],rows[0]],plan=plan)
         missing = [dict(x,stable=None) for x in rows]
         self.assertEqual(summarize(missing,plan=plan)[0]['criteria']['mi_stability'],'NOT_VERIFIED')
+
+    def test_run_metadata(self):
+        with patch.dict('os.environ', {'OPENBLAS_NUM_THREADS': '1'}, clear=True):
+            result = run_metadata('a'*40)
+        self.assertEqual(result['source_commit'], 'a'*40)
+        self.assertEqual(result['thread_environment']['OPENBLAS_NUM_THREADS'], '1')
+        self.assertIsNone(result['thread_environment']['OMP_NUM_THREADS'])
+        with self.assertRaises(ValueError):
+            run_metadata('short')
+
+    def test_output_reservation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(reserve_output(root/'new'), root/'new')
+            with self.assertRaises(FileExistsError):
+                reserve_output(root/'new')
+            old = root/'old'
+            old.mkdir()
+            (old/'summary.json').write_text('historic')
+            with self.assertRaises(FileExistsError):
+                reserve_output(old)
+            self.assertEqual((old/'summary.json').read_text(), 'historic')
+
+    def test_diagnostic_aggregation(self):
+        rows = [dict(point_imputation_failures=1, bootstrap_failures=2,
+                     errors={'point: error': 1}, warnings={'bootstrap: warning': 2}),
+                dict(point_imputation_failures=3, bootstrap_failures=4,
+                     errors={'point: error': 2})]
+        result = aggregate_diagnostics(rows)
+        self.assertEqual(result['point_imputation_failures'], 4)
+        self.assertEqual(result['bootstrap_failures'], 6)
+        self.assertEqual(result['errors'], {'point: error': 3})
+        self.assertEqual(result['warnings'], {'bootstrap: warning': 2})
 
     def test_scenario_matrix(self):
         import json
