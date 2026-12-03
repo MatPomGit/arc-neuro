@@ -65,3 +65,5 @@ E5: odbiór PARTIAL na HEAD 3891f00e1e5f00fd8ff714dae7e5b87e9003a364. Cztery rek
 ## T03: pilotaż E1, 2026-12-03
 
 [Procedura i macierz](research/T03_PILOT.md): cztery rekordy, 28 pól istniejącego schematu. Rozdzielono trajektorie od adjustment i nieustalone reguły końca. Pełne T03 pozostaje BLOCKED; testy Python w E2.
+
+E2: [walidacja pilotażu](research/T03_PILOT.md), 6/6 testów Python na kopiach zgodnych z SHA blob, test zapisany w repozytorium. Pełne T03 BLOCKED; CI i ponowna kontrola źródeł niepotwierdzone.
