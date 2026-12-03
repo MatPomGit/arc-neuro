@@ -6,14 +6,14 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-S02 | Macierz dowodów i GO/NO-GO | brak | IN_PROGRESS |
-| T02 | Zdefiniować schemat zdarzeń recovery, zegar monotoniczny i semantykę braków. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-S02 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
+| T02 | Zdefiniować schemat zdarzeń recovery, zegar monotoniczny i semantykę braków. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | READY |
 | T03 | Zaimplementować deterministyczny replay i walidator schematu z testami regresji. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór T01 (E5), po przeglądzie poniższych dowodów. T02 pozostaje zablokowane do odbioru T01. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, jawne definicje i kryteria w protokole. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-03)
 
@@ -29,4 +29,4 @@ Rewizja audytu źródeł ARC: `cf58f834f1b6df32a973997a5668265eea562bb4`. Odczyt
 | Odrębność | P01: proces regulacji; P09: zgodność między urządzeniami; P10: cenzorowanie; R01: przegląd miar; S02: zgodność kontraktu i odtwarzalność decyzji | odrębność wewnątrz katalogu; nowość zewnętrzna niepotwierdzona |
 | Dostęp i wykonanie | historyczne źródło niedostępne (HTTP 404); audit-live UNAVAILABLE; testy NOT_RUN | ograniczenie jawne |
 
-Decyzja T01: GO dla dokumentacji i syntetycznych testów offline, bez badań z uczestnikami, walidacji klinicznej i publikacji. Odbiór E5 pozostaje otwarty. Procedura reprodukcji: [METHOD_VALIDATION_CHECKLIST.md](METHOD_VALIDATION_CHECKLIST.md).
+Decyzja T01: GO dla dokumentacji i syntetycznych testów offline, bez badań z uczestnikami, walidacji klinicznej i publikacji. Odbiór merytoryczny E5: PASS dla kryterium macierzy dowodów i decyzji GO, na podstawie odczytu dokumentacji w rewizji `da952731ae1362f8a05ca4f73e2d86c8d07584b3`. CI i integracja pozostają odrębnymi bramkami; nie wykonano testów metodologicznych. T02 może rozpocząć się w tym samym PR. Procedura reprodukcji: [METHOD_VALIDATION_CHECKLIST.md](METHOD_VALIDATION_CHECKLIST.md).
