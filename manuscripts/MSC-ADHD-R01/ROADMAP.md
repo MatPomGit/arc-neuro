@@ -7,13 +7,13 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R01 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Odzyskać brakujące abstrakty i metadane; niezależnie ponownie ocenić kwalifikację badań przerwania i regulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | READY |
+| T02 | Odzyskać brakujące abstrakty i metadane; niezależnie ponownie ocenić kwalifikację badań przerwania i regulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PARTIAL |
 | T03 | Zbudować macierz definicji początku, końca i cenzorowania recovery; rozdzielić wyniki empiryczne od metod. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Rozszerzyć syntetyczny benchmark dryfu, szumu, braków i cenzorowania; raportować mianowniki, bias i pokrycie. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Uzgodnić rozbieżności selekcji i zaktualizować diagram przepływu; nie fabrykować abstraktów. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, odzyskanie metadanych i ponowna ocena kwalifikacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: kontynuacja T02 po odzyskaniu korpusu; dopuszczalny pilotaż metodologiczny T03 na czterech rozliczonych rekordach, bez odbioru pełnego T03 ani odblokowania T04–T06. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -59,3 +59,5 @@ E2: [ponowna kwalifikacja](research/T02_SOURCE_AUDIT.md) daje 3 robocze INCLUDE 
 E3: [pełnotekstowe rozstrzygnięcie Altmann 2014](research/T02_SOURCE_AUDIT.md), 4 robocze INCLUDE, bez formalnej selekcji PRISMA. Pierwotny eksport UNAVAILABLE; indywidualne reguły czasu stabilizacji nieustalone. T02 oczekuje kontroli i odbioru.
 
 E4: [kontrola spójności i granice odbioru](research/T02_SOURCE_AUDIT.md). Cztery rekordy pilotażowe rozliczone; historyczne braki UNAVAILABLE. Nie zmieniono protokołu, formalnych liczebności ani zależności roadmapy. Pełny odbiór T02 nadal otwarty.
+
+E5: odbiór PARTIAL na HEAD 3891f00e1e5f00fd8ff714dae7e5b87e9003a364. Cztery rekordy z jawną kwalifikacją pilotażową; protokół niezmieniony. Brak korpusu źródłowego i podwójnej selekcji uniemożliwia pełny odbiór T02. CI #798 in_progress na tej rewizji, audit-live UNAVAILABLE. Zależność T03 od T02 pozostaje: dozwolone wyłącznie przygotowanie i sprawdzenie procedury ekstrakcji na dostępnych rekordach (bez końcowej syntezy i bez zmiany statusu BLOCKED). T02 wznowić po odzyskaniu identyfikatorów lub odtworzeniu udokumentowanej kwerendy; brakujące rekordy nie są wykluczeniami. Nowy commit wymaga CI przed merge.
