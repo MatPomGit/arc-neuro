@@ -1,0 +1,31 @@
+# MSC-ADHD-R01: historia audytu T01
+
+Przeniesiono bez zmian z ROADMAP.md, blob 07d2a58c0df814eadbaed521e300f15538119e44.
+
+## T01: audyt E1, 2026-12-03
+
+Źródła odczytane z HEAD 58270b6770a36b6a2c19707a930397d44e3f096e, PR #113. Ocena dokumentacyjna, nie zakończony przegląd.
+
+| Dowód | Ocena | Wniosek |
+| --- | --- | --- |
+| review_protocol.yaml, study.yaml | PASS | Pytanie, trzy warunki kwalifikacji, sześć baz, taksonomia i synteza narracyjna. Zamrożenie pierwszego wyszukiwania, nie całego protokołu. |
+| sections/02_methods.tex, sections/04_results.tex | PARTIAL | Deklarowany eksport 577 rekordów, 26 kandydatów i 23 automatycznie wybrane bez pełnych tekstów; nie są to zweryfikowane liczby PRISMA. |
+| sections/01_introduction.tex, sections/03_taxonomy.tex | PASS dokumentacyjne | Rozróżnienie reakcji i recovery, reguły końca oraz stabilności. Przykłady nie są dowodem kwalifikacji. |
+| research/r01_scispace_2026-10-28/README.md, prisma/README.md, research/deviation_log.yaml | UNAVAILABLE | Odczyty tych ścieżek zwróciły 404; nie przesądza to o braku całego katalogu. Odzyskać inwentarz i rzeczywiste pliki przed walidacją selekcji. |
+| P01, P08, P09, R02: study.md lub study.yaml | PASS dokumentacyjne | R01 mapuje operacjonalizacje, a nie skuteczność, transfer, zgodność urządzeń lub jakość EEG. P04 niedostępny; odrębność od całej literatury niepotwierdzona. |
+| audit-live | UNAVAILABLE | Nie wykonano skryptu; brak dowodu kwalifikacji zewnętrznych źródeł. |
+
+Decyzja robocza GO dla odzyskania źródeł i ponownej selekcji w T02 po odbiorze T01. Nie oznacza gotowości publikacyjnej. Przed odbiorem zweryfikować rzeczywiste pliki audytu, dostęp do baz i zakres nowości; rozbieżność opisu zamrożenia oraz raportowanie PRISMA-ScR rozliczyć bez niejawnej zmiany kryteriów kwalifikacji. Nie zmieniono statusów zadań przed odbiorem E5.
+
+### E2: inwentarz dowodów, 2026-12-03
+
+Na HEAD ebe61fa44c19ce74e6f9ff5784b99360a91c9cc2 oraz historycznym fe43fd9050995c0ca441392b437d5b5d4c82aef6 odczytano kompletne drzewa Git (truncated=false). Brak ścieżek audytu SciSpace i deviation_log; obecny figures/prisma_flow_preliminary.svg. W search_log.yaml lista searches jest pusta; extraction_schema.csv ma wyłącznie nagłówek. search_sensitivity_set.yaml zawiera dwa ziarna (DOI 10.3389/fnhum.2014.01072 i 10.1186/s41235-023-00512-y); ich obecność nie dowodzi czułości wyszukiwania. Diagram deklaruje 101 brakujących abstraktów w 551 automatycznych wykluczeniach oraz dwa przypadki Altmann z wcześniejszą inspekcją pełnego tekstu, bez niezależnej decyzji; nie potwierdzono tych deklaracji przez ponowne przeliczenie CSV. Arytmetyka 551+26=577 i 23+3=26 jest spójna, lecz nie waliduje proweniencji ani selekcji. Oryginalny plik wskazany w SVG: agent-artifacts-zip_cognitive(1).zip; odzyskanie wymaga potwierdzenia źródła i praw. Nie importować automatycznie cudzych pełnych tekstów. GO dokumentacyjne dla odzyskania materiału lub odtworzenia wyszukiwań; NO-GO dla raportowania formalnych liczebności włączenia. T01 nadal oczekuje odbioru; nie zmieniono zamrożonych kryteriów.
+
+### E4: korekta dokumentacji, 2026-12-03
+
+W sections/02_methods.tex skorygowano zakres zamrożenia (pierwsze wyszukiwanie), a historyczne liczby i niedostępność plików audytu opisano jawnie. Odczyt kontrolny potwierdził niezmienione review_protocol.yaml i study.yaml. Zmiany w Methods: 130fb4bc1f6ccdfde0c34a89d40e11b79b97a344; CHANGELOG zaktualizowany. Kompilacja, walidatory i audit-live nie zostały wykonane lokalnie. Odbiór E5 wymaga kontroli aktualnej rewizji; PRISMA-ScR pozostaje do rozliczenia w redakcji bez zmiany reguł kwalifikacji. Nie uznano historycznej selekcji za wyniki.
+
+### E5: odbiór T01, 2026-12-03
+
+Na HEAD 2f735508419b7e9318938212147c558665683a55 potwierdzono macierz dowodów, korektę Methods i niezmienność obu plików protokołu. Kryterium T01 spełnione dokumentacyjnie: GO warunkowe dla odzyskania źródeł w T02, nie dla publikacji lub zatwierdzenia historycznych liczebności. Archiwum pozostaje UNAVAILABLE; odtworzenie wyszukiwania nie może udawać odzyskania tych samych rekordów. CI #792 in_progress na sprawdzonym HEAD; nowy commit wymaga własnego wyniku CI przed merge. Audit-live UNAVAILABLE, kompilacja lokalna NOT_RUN. T02 gotowe do pracy źródłowej; nie odblokowano T03–T06.
+
