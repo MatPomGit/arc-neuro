@@ -54,3 +54,5 @@ T02 E2–E4: projekt SAP `da95c05a797b9c122dc699bf162c65272f31b638`, synchroniza
 T02 E5: GO metodologiczne dla syntetycznego T03 na podstawie `5dde4f1417ec894c3be2ccd35972c62119e6dd63`; definicje, estymand i SAP zapisane. CI run 47011322737 w toku przy odczycie; kompilacja NOT_VERIFIED. Bez zamrożenia empirycznego i zgody na merge. Skonsolidowano powtórzenia T01; wcześniejszy zapis zachowany w Git.
 
 T03 E5: GO. Na `8f6061cb72a66e3a45f38243fe5a458a9cac3051` odtworzono sześć plików analysis/tests z konektora, porównano wszystkie Git blob SHA (6/6 zgodne); Python 3.13.5, NumPy 2.3.5, unittest discover -s tests -v: 11/11 PASS, 0,030 s. [Kod i testy](https://github.com/MatPomGit/arc-neuro/tree/8f6061cb72a66e3a45f38243fe5a458a9cac3051/manuscripts/MSC-ADHD-P10). CI 47012328445 oczekuje; bez merge, pełna symulacja NOT_RUN. T04 odblokowane w zakresie syntetycznym.
+
+T04 PARTIAL: `02b7271cf8d3aa4c235de96b1180d9645dfce6aa`, 10/10 blob SHA zgodne, 19/19 testów PASS (0,249 s). [Checkpoint](results/batches/S01-200-0-4.json): 4/12000 prób, B=399, REUSED i agregacja częściowa PASS. Bez merge.
