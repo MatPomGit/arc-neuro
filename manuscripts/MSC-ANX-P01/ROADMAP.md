@@ -43,3 +43,19 @@ Proponowane scenariusze: N rekrutowane 300/444/600, nominalna beta 0/5/10/15 ms,
 ### T02 — weryfikacja uprawnień i podstaw psychometrycznych
 
 Stan na 2026-12-03: ogólne warunki reprodukcji, tłumaczenia, prezentacji i dystrybucji PHQ-9 i GAD-7 nie wymagają odrębnej zgody, zgodnie z informacją o PHQ Screeners przytoczoną przez [EMDRIA](https://www.emdria.org/resource/patient-health-questionnaire-phq-screeners-pfizer/) oraz [University of Washington AIMS Center](https://aims.uw.edu/audience/primary-care-provider/). Źródło dystrybucji: https://www.phqscreeners.com/. Dowody walidacji polskich wersji: https://doi.org/10.13075/ijomeh.1896.02104 oraz https://doi.org/10.1007/s12144-025-07646-w; dodatkowo PHQ-9: https://pubmed.ncbi.nlm.nih.gov/31559797/. Nie utożsamiać licencji artykułów z warunkami wykorzystania skal. Przed zamrożeniem sprawdzić zgodność konkretnych formularzy, punktacji i wersji językowych z walidacją; PHQ-9 wymaga zatwierdzonej procedury bezpieczeństwa. Nie stanowi to zgody etycznej ani zatwierdzenia materiałów uczestnika.
+
+### T02 — wykonana symulacja rozpoznawcza i audyt generatora (2026-12-03)
+
+Źródła: HEAD `b4f4cb427ec34e0bb2f54ba53274bb2fa2a18992`. Odtworzono osiem modułów w izolowanym katalogu i sprawdzono ich blob SHA względem GitHub: design.py 6a5e9a6ca2b7c8ade41b4ca8667a9874f71436b5, audit_design.py 3c00a11afe764d324682923c51cf423c1479f9a8, synthetic.py 5d52e314bb70a5df2c1bed027d8f192b05ed3b4d, statistical.py fa91e40a1de00d0d09b2f3978d78aeec28ecbf8c, h1_power.py 28ac5871bdccab0c5118ea9b5f7c2119bf29fc89, choice_power.py cef6cd43f967a9fdbe51513e63603ffc4ab5f2ef, mixed_models.py ab8cb41bf58b38c6d77b035baac29e397481b76f, test_h1_power.py b60d34caad847ba75a44190fdc5c4f10c3c17254. Linux x86_64, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3, statsmodels 0.14.6; wątki BLAS/OMP/MKL ograniczone do 1 w symulacji i testach H1.
+
+Uruchomiono w katalogu reference: `python -B audit_design.py --count 32`: PASS, 32/32 ziaren (0–31), brak naruszeń, wersja bodźców 0.4.2; po 94 przejścia i 12 powtórzeń bodźca w każdym warunku, kongruencja i powtórzenia odpowiedzi 46–48. `python -B -m unittest -v test_h1_power.H1PowerTests.test_trial_pipeline_reproducibility test_h1_power.H1PowerTests.test_no_valid_trials_counted`: 2/2 PASS, 0,657 s; test GLMM nie był częścią tego wykonania.
+
+Uruchomiono `python -B h1_power.py --recruited N --beta-ms 10 --seed 42 --repetitions 5` oddzielnie dla N=300, 444, 600. Domyślne parametry: utrata 20%, SD międzyosobnicze 35 ms, SD prób 90 ms, heteroskedastyczność 0,15, prawdopodobieństwo nieważnej próby 0,03, błędu 0,06, rzetelność GAD 1, alfa 0,05. Wyniki wyłącznie syntetyczne, jednostka estymaty, SE, szerokości CI, SD i RMSE: ms/5 pkt GAD-7.
+
+| N rekrutowane | Replikacje | Średnie N kwalifikowane | Średnia beta | Mediana SE | Mediana szerokości CI95 | Empiryczne SD | Nominalne RMSE | Nieudane dopasowania | Odrzucenia H0 | Pokrycie nominalnej beta |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 300 | 5 | 234,8 | 12,0529 | 4,6697 | 18,4074 | 6,2346 | 5,9423 | 0/5 | 3/5 | 4/5 |
+| 444 | 5 | 354,0 | 7,9504 | 3,8875 | 15,2941 | 8,4122 | 7,7982 | 0/5 | 2/5 | 3/5 |
+| 600 | 5 | 478,0 | 12,0676 | 3,4010 | 13,3660 | 2,1459 | 2,8211 | 0/5 | 5/5 | 5/5 |
+
+Mediana szerokości CI maleje wraz z N w tych scenariuszach; 5 replikacji nie pozwala na stabilne oszacowanie mocy, pokrycia ani ostateczne ustalenie N. Nominalna beta nie musi odpowiadać estymandowi po QA. Audyt generatora potwierdza jedynie sprawdzone tolerancje inżynieryjne, nie trafność psychometryczną ani timing sprzętowy. T02 wymaga odbioru i rozstrzygnięcia zgodności konkretnych polskich formularzy; pełna kalibracja przed zamrożeniem, etyka i walidacja sprzętowa pozostają otwarte. Nie uruchomiono badań z uczestnikami.
