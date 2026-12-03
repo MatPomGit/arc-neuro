@@ -55,3 +55,7 @@ Na HEAD `16189f0416dc0f874ebfef9b48574032d1039458` odtworzono lokalnie oba pliki
 ### Odbiór częściowy T03 (2026-12-03)
 
 Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszukiwanie systematyczne i niezależna kwalifikacja nieukończone. Pilotaż ręcznej ekstrakcji, nie wynik systematycznego wyszukiwania: [PMC10349902](https://pmc.ncbi.nlm.nih.gov/articles/PMC10349902/), sekcja metod rejestracji EEG: BioSemi ActiveTwo, siedem lokalizacji skalpowych Fz, FCz, Cz, Pz, Oz, F3, F4 oraz CMS/DRL i elektrody mastoidalne; referencja online CMS, zadanie Go/No-Go. Kwalifikacja UNCLEAR, nie potwierdzono kryterium niskokanałowości w pełnej ocenie ani kompletności ekstrakcji artefaktów; brak niezależnego recenzenta. Próba dostępu przez DOI 10.3390/jpm12050731 nie powiodła się w narzędziu przeglądania; nie oznacza braku publikacji. T03 pozostaje IN_PROGRESS, T04 BLOCKED. Kontynuować dostępne wyszukiwanie i ekstrakcję, bez deklarowania kompletności.
+
+### Odbiór pilotażu T03 (2026-12-03)
+
+[CSV](analysis/pilot_extraction.csv): 21 wierszy Chen 2022 (19 REPORTED, 2 NOT_ASSESSED), pojedyncza ekstrakcja AI. Nowi kandydaci: [PMID 38247413](https://pmc.ncbi.nlm.nih.gov/articles/PMC10811401/), [PMID 41368620](https://pmc.ncbi.nlm.nih.gov/articles/PMC12683163/) z rozpoznawczego wyszukiwania web, nie systematycznego. Sprawdzić nakładanie prób. T03 otwarte; CI 47039236128 w toku.
