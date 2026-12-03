@@ -61,7 +61,7 @@ E2: zgodność dokumentacyjna PASS warunkowo; szczegóły Phase 0 pozostają nie
 
 Zsynchronizowano study.md, study.yaml, sekcję 03 i CHANGELOG.md; składnia JSON sprawdzona. Bez zmiany statusu naukowego.
 
-E4 na 4025bbf105b2d6c67f43c75c632d79eb123df1b0: 6/8 kontroli statycznych PASS; sekcje 04 i 04a nie zawierały jawnego czasu dostępności cechy. Korekta E3 w obu sekcjach: koniec okna, najpóźniejsza próbka i dostępność cechy ściśle przed prezentacją; nieznany czas lub równość wykluczają cechę. Commity 0a775a640e07ff69c71b1d76fa7cfa9e633030b0 i 072aeb7abe4f1baca99e60032ccd207e7b03e251. Ponowna walidacja E4 wymagana; T1 otwarte.
+E4 na 4025bbf105b2d6c67f43c75c632d79eb123df1b0: 6/8 PASS; korekta E3 sekcji 04 i 04a: koniec okna, próbka i dostępność cechy ściśle przed prezentacją; nieznany czas lub równość wykluczają cechę. Commity 0a775a640e07ff69c71b1d76fa7cfa9e633030b0 i 072aeb7abe4f1baca99e60032ccd207e7b03e251. Ponowna walidacja E4 wymagana; T1 otwarte.
 
 E5 na 271a841f41012529f0d5dbf3b0611cc21c35fdc3: odbiór koncepcji T1 bez zasadniczych zastrzeżeń; CI run 47001707386 FAIL w obu rewizjach, test_p02_cutoff wymagał zachowania frazy kontraktowej (208 testów: 205 PASS, 1 FAIL, 2 SKIPPED). E3: przywrócono frazę bez osłabienia odcięcia dostępności cechy (0c57c8e2f7316daa0d3e1489d429aea1e7280cce), poprawiono polecenie enquote (ef5393b04a1f56868a412450f1d63b2b1f02bd03). Testów nie zmieniono. Ponowna walidacja E4 wymagana; T1 otwarte, bez zamrożenia i akwizycji.
 
@@ -69,4 +69,4 @@ T1: odbiór metodologiczny, testy jednostkowe HEAD i merge oraz metadane PASS (C
 
 ## T2 E3 (2026-12-03)
 
-[Kod](analysis/prediction_cutoff.py), [testy](tests/test_prediction_cutoff.py), [audyt](analysis/timing_audit.md), SHA 9f36747e864280fb2012deed119bea2c4785d228. E4: uruchomić testy; sprzęt NOT_VERIFIED; T2 otwarte.
+[Kod](analysis/prediction_cutoff.py), [testy](tests/test_prediction_cutoff.py), [audyt](analysis/timing_audit.md), SHA 9f36747e864280fb2012deed119bea2c4785d228. E5: PARTIAL (epoka zegara i czas predykcji); E3: poprawki kodu, 9 testów i audytu na b341ab746f2a8ca2238f6ac22703e756c3f20b44. E4 wymagane; sprzęt NOT_VERIFIED; T2 otwarte.
