@@ -111,3 +111,16 @@ temporal order even for a distinct annual question, record NO-GO and stop before
 data application. This costs no participant burden and does not change a frozen
 protocol.
 
+
+## Aktualizacja metadanych 2026-12-03 (bez pobierania rekordów)
+
+Weryfikacja publicznych opisów wydań, a nie danych uczestników. Rozszerzenie istniejącego screeningu o dwa badania ESM; poprzednie rozstrzygnięcia pozostają historyczne. GESIS potwierdza [pairfam 14.2.0](https://search.gesis.org/research_data/ZA5678), DOI [10.4232/pairfam.5678.14.2.0](https://doi.org/10.4232/pairfam.5678.14.2.0), datę wydania 2024-05-31. Roczna częstotliwość nadal wyklucza docelowy lag. Nie potwierdzono ponownie warunków dostępu do UKHLS i MIDUS.
+
+| Wydanie ESM / źródło | Próba i harmonogram | Dopasowanie konstruktów i czasu | Dostęp i decyzja |
+| --- | --- | --- | --- |
+| [Zygar et al., 2018, v2.1.0](https://rdc-psychology.org/en/zygar_2018), DOI [10.5160/psychdata.zrce16dy99_v20100](https://doi.org/10.5160/psychdata.zrce16dy99_v20100) | 152 osoby/77 par bazowo, 130 osób w ESM, 14 dni, 5 pomiarów/dzień | Motywy bazowe, chwilowa motywacja, zachowanie własne/partnera, kontekst; [Hilligloh et al. 2026](https://doi.org/10.1525/collabra.169365) wykorzystuje 68 par i pomiary rozbieżności bliskości. Nie potwierdzono w udostępnionym wydaniu dokładnego czasu końca/otwarcia oraz zgodności O1/Y1 i odrębnych A1/A2. | Scientific Use, level 1; H1 DEFER (weryfikacja zegara i konstruktów); M04 NO-GO dla zamrożonej M03, DEFER dla odrębnego, prospektywnie uzasadnionego benchmarku motywacyjnego. |
+| [Zygar et al., 2020, v2.0.0](https://rdc-psychology.org/en/zygar-hoffmann_2020), DOI [10.5160/psychdata.zrce18mo99_v20000](https://doi.org/10.5160/psychdata.zrce18mo99_v20000) | 576 osób/293 pary bazowo, 510 osób ESM, 28 dni, 4 pomiary w ciągu dnia i dzienniczek wieczorny | Publiczny codebook: participant_id i couple_id, eventIndex, eventName, eventState, eventDuration, answered; pingDate i eventStart jawnie ustawiono na NA. Rozbieżność bliskości tylko w dzienniczku wieczornym (Hilligloh et al., 2026). Nie można zastąpić rzeczywistego odstępu numerem pomiaru ani odtworzyć zamrożonego M03. | Scientific Use, level 1; H1 NO-GO dla 1–4 h, M04 NO-GO dla docelowego estymandu; DEFER dla odrębnego indeksowanego benchmarku motywacji/zachowania lub dziennej regulacji. |
+
+**Rozstrzygnięcie:** brak GO dla docelowego empirycznego M04; nie występować o dane na potrzeby obecnego estymandu. Najbardziej obiecujący jest S1, lecz wyłącznie warunkowo dla odrębnego pytania lub H1 po sprawdzeniu czasu, pozycji i praw. Nie utożsamiać motywacji z M03, natężenia zachowania z inicjacją ani kontaktu z okazją. Kodbook S2 dokumentuje usunięcie dat, nie dowodzi dostępności czasów w innym wydaniu. Brak uprawnień do importu danych. Wymogi #76 dla pozostałych kandydatów pozostają otwarte; żadne zgody nie zostały rozszerzone.
+
+**Minimalna ścieżka T02:** najpierw syntetyczny smoke test z istniejącego measurement_plan.md; niezależnie przejrzeć publiczny codebook S1 pod kątem A1/A2, okresu retrospekcji zachowania, O1/Y1, czasu końca i otwarcia, braków oraz par. Przy braku któregokolwiek niezbędnego pola utrzymać DEFER/NO-GO. Nie pobierać rekordów i nie projektować nowego badania empirycznego bez decyzji właściciela.
