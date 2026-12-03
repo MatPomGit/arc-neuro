@@ -59,3 +59,26 @@ synthesis:
     - neurofeedback_or_BCI
   meta_analysis: not_planned_initially
 deviation_rule: "Post-freeze eligibility/search/extraction changes must be logged and dated."
+
+# Dated clarification of the first-pass protocol; original fields above retained.
+clarifications:
+  date: "2026-12-03"
+  freeze_scope: first_pass_search_only
+  reporting_standard_for_final_review: PRISMA_ScR
+  reporting_reference: "10.7326/M18-0850"
+  rationale: "Scoping-review reporting and reproducible application of the existing eligibility rules; no retrospective claim of preregistration."
+  operational_definitions:
+    mobile_EEG: "Portable or wearable acquisition; wireless transmission is an independent eligible characteristic."
+    low_density_EEG: "Reduced-channel EEG described as such by the authors or supported by the reported montage; extract exact recorded and analysed channel counts and justification. No new numerical exclusion threshold; unclear cases remain pending adjudication."
+    cognitive_intervention: "Procedure intended to modify cognitive functioning; distinguish from assessment-only cognitive tasks."
+    task_state_monitoring: "Measurement during a cognitive task, controlled state transition or event-linked monitoring paradigm; therapeutic intent not required."
+    synchronization: "Documented temporal relationship between EEG samples and task/intervention events; distinguish stated alignment from measured timing error."
+    measurement_credibility: "Signal quality, temporal accuracy, artifact handling and repeatability; not equivalent to clinical efficacy."
+  screening:
+    population: "Under 19 or separately extractable pediatric subset; ADHD primary, other pediatric neurodevelopmental conditions contextual."
+    empirical_human_reports_only: true
+    conventional_high_density_wired_EEG: explicit_reference_comparator_only
+    missing_parameter: "Record not reported separately from not applicable; isolated missing timing or artifact metrics do not alone justify exclusion. If relevant methods cannot be established, seek full text or clarification and record a reason before exclusion."
+    ambiguous_cases: "Pending adjudication; record reviewer decision and evidence before inclusion."
+    resting_state_diagnostic_only: exclude_without_task_monitoring_relevance
+  change_log: "2026-12-03: reporting standard clarified and operational screening rules documented after first-pass freeze; retain original searches and decisions, apply clarification consistently in subsequent screening and document any changed decisions. No claim that these clarifications preceded preliminary screening."
