@@ -6,14 +6,14 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R01 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Odzyskać brakujące abstrakty i metadane; niezależnie ponownie ocenić kwalifikację badań przerwania i regulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R01 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Odzyskać brakujące abstrakty i metadane; niezależnie ponownie ocenić kwalifikację badań przerwania i regulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | READY |
 | T03 | Zbudować macierz definicji początku, końca i cenzorowania recovery; rozdzielić wyniki empiryczne od metod. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Rozszerzyć syntetyczny benchmark dryfu, szumu, braków i cenzorowania; raportować mianowniki, bias i pokrycie. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Uzgodnić rozbieżności selekcji i zaktualizować diagram przepływu; nie fabrykować abstraktów. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, odzyskanie metadanych i ponowna ocena kwalifikacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -45,3 +45,7 @@ Na HEAD ebe61fa44c19ce74e6f9ff5784b99360a91c9cc2 oraz historycznym fe43fd9050995
 ### E4: korekta dokumentacji, 2026-12-03
 
 W sections/02_methods.tex skorygowano zakres zamrożenia (pierwsze wyszukiwanie), a historyczne liczby i niedostępność plików audytu opisano jawnie. Odczyt kontrolny potwierdził niezmienione review_protocol.yaml i study.yaml. Zmiany w Methods: 130fb4bc1f6ccdfde0c34a89d40e11b79b97a344; CHANGELOG zaktualizowany. Kompilacja, walidatory i audit-live nie zostały wykonane lokalnie. Odbiór E5 wymaga kontroli aktualnej rewizji; PRISMA-ScR pozostaje do rozliczenia w redakcji bez zmiany reguł kwalifikacji. Nie uznano historycznej selekcji za wyniki.
+
+### E5: odbiór T01, 2026-12-03
+
+Na HEAD 2f735508419b7e9318938212147c558665683a55 potwierdzono macierz dowodów, korektę Methods i niezmienność obu plików protokołu. Kryterium T01 spełnione dokumentacyjnie: GO warunkowe dla odzyskania źródeł w T02, nie dla publikacji lub zatwierdzenia historycznych liczebności. Archiwum pozostaje UNAVAILABLE; odtworzenie wyszukiwania nie może udawać odzyskania tych samych rekordów. CI #792 in_progress na sprawdzonym HEAD; nowy commit wymaga własnego wyniku CI przed merge. Audit-live UNAVAILABLE, kompilacja lokalna NOT_RUN. T02 gotowe do pracy źródłowej; nie odblokowano T03–T06.
