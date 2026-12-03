@@ -25,6 +25,10 @@ Kandydat estymandu głównego: różnica marginalnych prawdopodobieństw Y=1 mi�
 
 Paradoks oznacza współwystępowanie oczekiwanych kierunków H1 i H2, a nie różnicę między wynikami o różnych jednostkach. Wniosek o paradoksie wymaga dowodów dla obu kontrastów; sam H2 nie wystarcza. Proponowana reguła koniunkcyjna (intersection-union test, IUT): oba jednostronne testy muszą odrzucić odpowiednio H0F: różnica średnich ≥ 0 i H0Y: różnica ryzyka ≤ 0 przy alfa=0,05 każdy. Globalne p to maksimum obu p; korekta Bonferroniego nie jest wymagana dla samej koniunkcji. Osobne twierdzenia potwierdzające poza koniunkcją wymagają odrębnej kontroli wielokrotności. Raportować oba efekty z przedziałami ufności i wrażliwość na braki; minimalne efekty praktyczne i plan mocy ustalić przed zamrożeniem. Brak danych, zgody i walidacji pomiaru; projekt nie jest zatwierdzonym protokołem.
 
+## Procedura T03
+
+[Projekt warunków i bezpieczeństwa](protocol/T03.md) oraz [model offline](protocol/policy.py). Parametry wymagają zatwierdzenia; model nie steruje ekspozycją ludzi.
+
 ## Stanowisko badawcze
 
 **`ST-03`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
