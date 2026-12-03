@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | T05 | Oszacować kontrast recovery i wpływ kolejności; nie interpretować jako skuteczności klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, projekt protokołu. T01 odebrane dokumentacyjnie w E5. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, odbiór projektu w [study.md](study.md), wersja 0.1.1. T01 odebrane w E5. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
 
@@ -66,4 +66,4 @@ Na HEAD 65ab0d0dcb71bcc221253d432828ba0288549e65 potwierdzono istnienie app-regu
 
 E4: Herkt (2014), n=22 zdrowe kobiety, porównanie A/B/C, fMRI; Rousseau (2020), n=38 zdrowych osób, wygaszanie lęku, fMRI. Brak dowodu klinicznego ADHD. [PMID 39034029](https://pubmed.ncbi.nlm.nih.gov/39034029/) dotyczy poprawy wykonania zadania dla szumu i tonu. GO projektowe.
 
-E5 (2026-12-03): odbiór dokumentacyjny T01: macierz, odrębność aktualnego katalogu, wykonalność i GO/NO-GO spełnione; P04 historycznie UNAVAILABLE, bez twierdzenia o pełnej nowości. GO dla T02; NO-GO ekspozycji. CI HEAD 8ee0403d0e6c9652d7018503d8b746db5dbff359 w toku (47004277668); integracja nieodebrana, audit-live UNAVAILABLE. T03–T06 pozostają zablokowane.
+E5 (2026-12-03): odbiór dokumentacyjny T01: macierz, odrębność aktualnego katalogu, wykonalność i GO/NO-GO spełnione; P04 historycznie UNAVAILABLE, bez twierdzenia o pełnej nowości. GO dla T02; NO-GO ekspozycji. CI nieodebrane; audit-live UNAVAILABLE. T03–T06 pozostają zablokowane.
