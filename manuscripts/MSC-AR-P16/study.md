@@ -29,6 +29,10 @@ Paradoks oznacza współwystępowanie oczekiwanych kierunków H1 i H2, a nie ró
 
 [Projekt warunków i bezpieczeństwa](protocol/T03.md) oraz [model offline](protocol/policy.py). Parametry wymagają zatwierdzenia; model nie steruje ekspozycją ludzi.
 
+## Pomiar odroczony T04
+
+[Projekt retencji i bliskiego transferu](protocol/T04.md): proponowany T1 po 7 dniach, okno 6–8 dni, dwie równoważone próby bez adaptacji. Wyniki eksploracyjne; H2 pozostaje pierwszorzędowy. [Klasyfikator offline](protocol/transfer.py) służy wyłącznie testom syntetycznym.
+
 ## Stanowisko badawcze
 
 **`ST-03`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
