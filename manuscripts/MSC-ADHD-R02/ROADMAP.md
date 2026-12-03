@@ -47,3 +47,7 @@ PASS dla kryterium naukowego: jawne definicje i kryteria zapisano w protokole i 
 ### Dowody T03 (2026-12-03)
 
 [Procedura](analysis/README.md), [pilotaż PubMed](analysis/pubmed_search.py) i [testy offline](tests/test_pubmed_search.py) dokumentują dwa warianty zapytania, kontrolę kompletności, proweniencję, deduplikację po PMID, niezależną kwalifikację i ekstrakcję z lokalizatorem dowodu. Testy i wyszukiwanie na żywo jeszcze NOT_RUN; dostęp do innych baz i niezależnej oceny niepotwierdzony. Nie przypisano żadnych rekordów do zbioru włączonego. T03 IN_PROGRESS; T04 BLOCKED.
+
+### Walidacja T03 (2026-12-03)
+
+Na HEAD `16189f0416dc0f874ebfef9b48574032d1039458` odtworzono lokalnie oba pliki Python, potwierdzając zgodność Git blob SHA (`8580a82967904e2df0d9f526c5ca207fdd8cddc5`, `6119df1d291dd33b1d36d60f27450099d105f514`). Python 3.13: `python -m unittest discover -s tests -v` w izolowanej kopii manuskryptu: 6/6 PASS. Próba pilotażu 04:56 UTC: błąd DNS NCBI (`URLError`, Errno -3), manifest FAILED, brak pobranych odpowiedzi i brak ustalonej liczebności. Dostęp do API w tym środowisku UNAVAILABLE; nie jest to zerowy wynik wyszukiwania. CI kontrolowanego HEAD w toku (47038726619). Niezależna kwalifikacja i ekstrakcja nadal niewykonane; T03 otwarte. Nie zmieniono protokołu ani statusu naukowego.
