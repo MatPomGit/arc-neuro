@@ -6,14 +6,14 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R02 | Macierz dowodów i GO/NO-GO | brak | IN_PROGRESS |
-| T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R02 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | NOT_VERIFIED |
 | T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Ocenić ryzyko błędu, porównywalność urządzeń i heterogeniczność miar; nie łączyć nieporównywalnych efektów. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Opracować syntezę i jawne ograniczenia dowodów klinicznych oraz technicznych. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: dokończyć weryfikację T01, w szczególności sprawdzić proweniencję eksportu i zakres konkurencyjnego przeglądu. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, zweryfikować istniejące definicje i kryteria zamrożonego protokołu. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Dowody T01 (2026-12-03, audyt częściowy)
 
@@ -31,3 +31,7 @@ Punkt odniesienia: HEAD `f3f625db3d73d110e232866bb1bd82c3b01022ce`, PR #113.
 | Synteza | [Results](sections/04_results.tex) nie zawiera wyników | NOT_RUN |
 
 **Decyzja robocza:** GO warunkowe dla dalszego audytu, nie dla zatwierdzenia T01 ani odblokowania T02. Potencjalny wkład: mapowanie proweniencji znaczników zdarzeń, walidacji synchronizacji, dryfu, artefaktów i powtarzalności w istniejącym zakresie protokołu. Nie deklarować potwierdzonej nowości ani skuteczności klinicznej. Należy zweryfikować dostępność korpusu, zakres konkurencyjnych syntez oraz bibliografię. Nie zmieniono protokołu, statusu naukowego ani zgód. `audit-live`: UNAVAILABLE; testy repozytorium: NOT_RUN na etapie zapisu.
+
+### Odbiór T01 (2026-12-03)
+
+Decyzja GO dla wykonalności przeglądu, nie dla potwierdzenia globalnej nowości ani gotowości publikacyjnej. Zweryfikowano źródła wydawców: [Park i wsp., 2026](https://doi.org/10.2196/84707) obejmują 64 badania, w tym 8 dotyczących oceny interwencji i 5 monitorowania zadania/stanu; pokrycie zakresu jest znaczne. [Badanie kontrolne z 2022 r.](https://doi.org/10.3390/jpm12050731) obejmuje 73 dzieci (42 ADHD i 31 kontroli) w warunkach zadania o różnych tempach. Jest kandydatem do kwalifikacji, nie zatwierdzonym rekordem ekstrakcji. Uzupełniający przegląd [Wearables in ADHD](https://doi.org/10.3390/diagnostics15182359) ma szerszy zakres modalności. R02 wymaga skoncentrowania syntezy na technicznej wiarygodności wnioskowania czasowego zgodnie z istniejącym pytaniem; nie deklaruje się pierwszeństwa. Odtworzenie korpusu oraz pełna kwalifikacja należą do T03. Brak dostępu do pierwotnego eksportu nie blokuje ponownego wyszukiwania. T02 odblokowane; protokół i status naukowy bez zmian. CI poprzedniego HEAD w toku, audit-live UNAVAILABLE; odbiór naukowy T01 nie stanowi zgody na merge.
