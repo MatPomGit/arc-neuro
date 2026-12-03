@@ -1,6 +1,4 @@
-# Summary of existing sections at ffeace87c2c8129682979bc534402c6920434bbf: 03_study_design, 04_analysis.
-# Hypothesis labels in this summary are local; source hypotheses and freezes remain authoritative.
-# Null means unresolved or not representable as a single endpoint in this summary.
+# Prospektywny projekt T02, 2026-12-03; szczegóły w study.md i sekcjach manuskryptu. Parametry niezamrożone.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P03",
@@ -14,7 +12,7 @@
     }
   ],
   "design": {
-    "type": "Randomizowany crossover lub mikrorandomizacja kwalifikowanych zdarzeń A/B/C, kontrola carryover i bezpieczeństwa.",
+    "type": "Crossover A/B/C: sześć losowo kontrbalansowanych sekwencji, jeden planowany okres na warunek; ograniczony dostęp do listy, trzeci okres przewidywalny; washout i stop.",
     "unit_of_analysis": "Uczestnik; zdarzenia zagnieżdżone",
     "population": "Dzieci po bramce bezpieczeństwa i technicznej",
     "sample_size": null
@@ -23,13 +21,15 @@
     "primary": {
       "name": "Różnica RMST A minus B",
       "unit": "s",
-      "definition": "Ograniczony średni czas recovery ważony na poziomie uczestnika; horyzont i reguła wymagają zamrożenia."
+      "definition": "Uczestnikowo ważona różnica ograniczonego czasu recovery A-B w planowanych sekwencjach; wspólny tau; bezpośrednia interpretacja warunkowa względem carryover i selekcji; tau i reguła niezamrożone."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Analiza przypisanych warunków, cenzorowania i przerwań; B-C wtórny; diagnostyka kolejności i ekspozycji."
+      "Przy pełnej obserwacji średnia różnic min(T,tau) A-B; przy brakach granice po wszystkich przydzielonych dzieciach i analiza scenariuszowa.",
+      "Stop po rozpoczęciu okresu i przed recovery (także przed kotwicą): tau jako wynik złożony; brak telemetrii: [t,tau]; nierozpoczęty okres: hipotetyczne [0,tau].",
+      "Konserwatywny zewnętrzny przedział Hoeffdinga dla granic, r=tau*sqrt(2*ln(40)/n), niezależność dzieci warunkowo względem alokacji; bootstrap eksploracyjny; diagnostyka pierwszego okresu; B-C wtórny, A-C i as-delivered opisowe."
     ],
     "validation": "Dopasowanie akustyczne i pomiary energii na kanał; niezależna kwalifikacja sprzętu, tolerancji, etyki, próg użyteczności."
   },

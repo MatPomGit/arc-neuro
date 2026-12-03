@@ -6,9 +6,9 @@
 
 **Przedmiot:** Kinematyka dłoni jako wskaźnik wymagań poznawczych ponad intensywność ruchu.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** różnica log-loss modelu ruchowego i rozszerzonego na tych samych odłożonych próbach; agregacja w sesjach i równoważnie między sesjami. Hipoteza: dodatnia różnica. Zmienna docelowa to przypisana instrukcja, nie latentne obciążenie.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Metodologia:** 1–3 osoby, randomizowane próby dopasowane ruchowo, powtarzane sesje. Regularyzowana regresja logistyczna, walidacja wewnątrzosobnicza z odłożeniem sesji, kontrola intensywności i jakości śledzenia. Definicje cech, progi jakości i liczba sesji pozostają do zamrożenia w M1. Brak danych i wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
 ## Stanowisko badawcze

@@ -1,9 +1,9 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Projekt prospektywny T02; definicje robocze zgodne z study.md. Protokół niezamrożony.
 {
   "schema_version": 1,
   "paper_id": "MSC-AR-P16",
   "study_type": "empirical",
-  "research_question": null,
+  "research_question": "Czy redukcja trudności ogranicza frustrację podczas treningu, lecz zmniejsza prawdopodobieństwo poprawnego wznowienia po wyłączeniu adaptacji?",
   "hypotheses": [
     {
       "id": "H1",
@@ -18,26 +18,48 @@
   ],
   "design": {
     "type": "H2 stanowi kontrast główny w randomizowanym porównaniu. Zakłócenie i poziom kolejnej trudności muszą być identyczne we wszystkich grupach. Interfejs statyczny jest dodatkowym punktem odniesienia. H1 oceni odrębna skala bezpośrednio po treningu.",
-    "unit_of_analysis": null,
+    "unit_of_analysis": "uczestnik; jedna uprzednio określona próba główna",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
       "name": "prawdopodobieństwo poprawnego wznowienia zadania po wyłączeniu adaptacji",
-      "unit": null,
-      "definition": "prawdopodobieństwo poprawnego wznowienia zadania po wyłączeniu adaptacji; operacjonalizacja według manuskryptu."
+      "unit": "wynik binarny 0/1 na uczestnika",
+      "definition": "Pierwsza poprawna odpowiedź do 30 s włącznie od ponownego udostępnienia działania po wspólnym zakłóceniu, bez adaptacji: 1; pełne okno bez poprawnej odpowiedzi: 0. Awaria, wycofanie zgody lub przerwanie bezpieczeństwa przed klasyfikacją: brak wyniku."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "deklarowana frustracja sytuacyjna podczas treningu (H1)",
+        "unit": "proponowana skala numeryczna 0–10",
+        "definition": "Identyczne pytanie bezpośrednio po treningu: „Jak silną frustrację odczuwałeś(-aś) podczas właśnie zakończonego treningu?”; 0 brak frustracji, 10 maksymalna odczuwana frustracja; miara robocza."
+      },
+      {
+        "name": "retencja T1 (eksploracyjna)",
+        "unit": "0/1 na uczestnika",
+        "definition": "Równoległa forma zadania bez adaptacji; poprawna odpowiedź do 30 s, T1 po 7 dniach (okno 6–8 dni)."
+      },
+      {
+        "name": "bliski transfer T1 (eksploracyjny)",
+        "unit": "0/1 na uczestnika",
+        "definition": "Nowe bodźce i konfiguracja, ta sama reguła odpowiedzi, bez adaptacji; poprawna odpowiedź do 30 s."
+      }
+    ]
   },
   "analysis": {
     "methods": [
-      "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem."
+      "H2: marginalna różnica prawdopodobieństw wznowienia (utrzymanie wyzwania minus redukcja trudności), według randomizowanego przydziału; oczekiwany znak dodatni.",
+      "H1: różnica średnich frustracji (redukcja trudności minus utrzymanie wyzwania); oczekiwany znak ujemny.",
+      "Paradoks wymaga dowodów dla obu kontrastów. Przed zamrożeniem ustalić regułę wnioskowania łącznego, minimalne efekty, niepewność, obsługę braków i analizę wrażliwości progu 30 s.",
+      "Osobno rejestrować latencję pierwszej próby niezależnie od poprawności, poprawność i latencję pierwszej poprawnej odpowiedzi. IUT: oba jednostronne testy w postulowanych kierunkach przy alfa 0,05; globalne p=max(pH1,pH2). Odrębne twierdzenia wymagają kontroli wielokrotności. Braki według grup i przyczyn; skrajne granice H2 przez przypisanie braków 0 lub 1, H1 przez 0 lub 10, z uwzględnieniem zasad zgody i retencji.",
+      "T1: kontrasty W minus R oddzielnie dla retencji i bliskiego transferu; kolejność prób równoważona, odnotować odstęp i braki. Wyniki eksploracyjne, bez wnioskowania o czystym zaniku.",
+      "T04: okno docelowe 144–192 h od końca T0 do początku T1, włącznie. Wizyty poza oknem jako brak w analizie docelowej; analiza wrażliwości wszystkich dostępnych wizyt z rzeczywistym odstępem. Kolejność prób losowana w zrównoważonych parach w obrębie grupy. Przerwanie ma pierwszeństwo przy remisie czasowym; przyczyna oddzielnie od wyniku, zgodnie ze zgodą."
     ],
     "validation": "Zakres: Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
   },
   "evidence": {
     "empirical_results": "not_available",
     "protocol_frozen": false
-  }
+  },
+  "scientific_owner": "Mateusz Pomianek"
 }

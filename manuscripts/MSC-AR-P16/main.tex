@@ -18,7 +18,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 0.1.4 | 3 grudnia 2026}
 
 \begin{document}
 
@@ -48,11 +48,23 @@ Pierwszorzędowy wskaźnik: prawdopodobieństwo poprawnego wznowienia zadania po
 
 H2 stanowi kontrast główny w randomizowanym porównaniu. Zakłócenie i poziom kolejnej trudności muszą być identyczne we wszystkich grupach. Interfejs statyczny jest dodatkowym punktem odniesienia. H1 oceni odrębna skala bezpośrednio po treningu.
 
+Po wspólnej kalibracji przed randomizacją uczestnicy zostaną przydzieleni do jednej z trzech polityk treningowych: redukcji trudności (R), utrzymania wyzwania (W) lub stałej trudności (S). R i W stosują tę samą bazową regułę aktualizacji trudności na podstawie poprawności po bloku. Przy sygnale frustracji R obniża trudność o jeden krok w granicach dopuszczalnego zakresu, natomiast W nie zwiększa trudności i może ją obniżyć tylko zgodnie z bazową regułą niskiej poprawności. W S trudność pozostaje stała. Wszystkie grupy podlegają nadrzędnym regułom bezpieczeństwa i wspólnemu harmonogramowi pomiarów. Rzeczywista dawka trudności jest rejestrowana jako skutek przydzielonej polityki, a nie wymuszana jako jednakowa. Kontrast R i W dotyczy efektu polityki adaptacji, nie izolowanego mechanizmu emocjonalnego. Progi i granice ekspozycji wymagają zatwierdzenia przed badaniem; model syntetyczny nie zastępuje monitorowania uczestnika.
+
+Frustracja sytuacyjna (H1) będzie oceniana bezpośrednio po treningu za pomocą proponowanej skali numerycznej od 0 (brak frustracji) do 10 (maksymalna odczuwana frustracja). Pytanie będzie identyczne we wszystkich grupach: „Jak silną frustrację odczuwałeś(-aś) podczas właśnie zakończonego treningu?”. Jest to miara robocza, nie zwalidowana skala cechy.
+
+Jednostką analizy H2 jest uczestnik i jedna uprzednio określona próba główna. Okno obserwacji rozpoczyna się w chwili ponownego udostępnienia działania po wspólnym zakłóceniu. Pierwsza poprawna odpowiedź do 30 s włącznie oznacza wynik 1, a pełne okno bez poprawnej odpowiedzi wynik 0. Awaria, wycofanie zgody lub przerwanie ze względów bezpieczeństwa przed klasyfikacją oznaczają brak wyniku. Próg wymaga oceny wykonalności i analizy wrażliwości. Osobno rejestrowane będą latencja pierwszej próby niezależnie od poprawności, poprawność i latencja pierwszej poprawnej odpowiedzi.
+
+Dodatkowe pomiary eksploracyjne po proponowanych siedmiu dniach (od 144 do 192 godzin od zakończenia sesji początkowej do rozpoczęcia sesji odroczonej) obejmują retencję w równoległej formie zadania oraz bliski transfer do nowych bodźców i konfiguracji przy zachowanej regule odpowiedzi. Obie próby przebiegają bez adaptacji, w kolejności losowanej w zrównoważonych parach w obrębie grupy. Stosuje się wspólne kryterium wznowienia w 30 s i nadrzędną kontrolę bezpieczeństwa. Przy jednoczesnym przerwaniu i odpowiedzi lub końcu okna pierwszeństwo ma przerwanie. Przyczynę zapisuje się niezależnie od wyniku, jeżeli zgoda dopuszcza retencję danych.
+
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+
+Proponowany estymand H2 stanowi marginalna różnica prawdopodobieństw wznowienia między grupą utrzymania wyzwania a grupą redukcji trudności, według randomizowanego przydziału. Dla H1 przewidziano różnicę średnich frustracji w odwrotnym porządku grup. Wniosek o paradoksie wymaga dowodów na dodatni kontrast H2 i ujemny kontrast H1. Proponowana reguła koniunkcyjna (intersection-union test, IUT) wymaga odrzucenia obu jednostronnych hipotez zerowych przy $\alpha=0{,}05$ dla każdego testu; globalne $p=\max(p_{H1},p_{H2})$. Odrębne twierdzenia wymagają kontroli wielokrotności. Braki mogą być informacyjne; raportowane będą według przydziału i przyczyny. Analiza wrażliwości obejmie skrajne granice kontrastów przy przypisaniu brakom odpowiednio 0 lub 1 dla H2 oraz 0 lub 10 dla H1, z zachowaniem zasad zgody i retencji danych. Minimalne efekty praktyczne, plan mocy i główna strategia braków wymagają ustalenia przed zamrożeniem protokołu. Kompetencje bazowe należy ocenić przed randomizacją; nie warunkować głównego kontrastu zmiennymi potreningowymi.
+
+Kontrasty grupowe w pomiarze odroczonym będą eksploracyjne i oddzielne dla retencji i transferu. Wizyty poza oknem oznaczają brak wyniku docelowego; analiza wrażliwości uwzględni wszystkie dostępne wizyty i rzeczywisty odstęp. Efekty powtórnego testowania, kolejności i niezweryfikowanej równoważności form ograniczają interpretację. H2 pozostaje jedynym wynikiem pierwszorzędowym.
 
 \section{Wyniki}
 
@@ -60,7 +72,7 @@ W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzep
 
 \section{Dyskusja i ograniczenia}
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Wznowienie zadania jest nieswoistym wskaźnikiem behawioralnym, a nie samodzielnym dowodem mechanizmu emocjonalnego. Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
 
 \section{Wnioski}
 

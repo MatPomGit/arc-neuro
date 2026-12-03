@@ -5,6 +5,8 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import platform
+import os
+import re
 import sys
 import warnings
 from collections import Counter
@@ -111,6 +113,40 @@ def wilson_half_width(p, n, z=1.959963984540054):
     return z*np.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n)
 
 
+def aggregate_diagnostics(rows):
+    result = dict(point_imputation_failures=0, bootstrap_failures=0,
+                  errors=Counter(), warnings=Counter())
+    for row in rows:
+        for key in ('point_imputation_failures', 'bootstrap_failures'):
+            result[key] += row.get(key, 0)
+        for key in ('errors', 'warnings'):
+            result[key].update(row.get(key, {}))
+    return {**result, 'errors': dict(result['errors']),
+            'warnings': dict(result['warnings'])}
+
+
+def run_metadata(source_commit):
+    if not re.fullmatch(r'[0-9a-f]{40}', source_commit):
+        raise ValueError('source_commit must be a full Git commit SHA')
+    return dict(source_commit=source_commit,
+                thread_environment={k: os.environ.get(k) for k in (
+                    'OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS',
+                    'BLIS_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'NUMEXPR_NUM_THREADS')})
+
+
+def reserve_output(path):
+    path = Path(path)
+    path.mkdir(parents=True, exist_ok=True)
+    # Exclusive reservation prevents cooperating runners from racing.
+    lock = path / '.u03-run'
+    with lock.open('x'):
+        pass
+    if any((path / name).exists() for name in
+           ('replicates.json', 'summary.json', 'manifest.json')):
+        raise FileExistsError('U03 output already exists; choose a fresh directory')
+    return path
+
+
 def summarize(rows, *, plan=None, start=0, stop=None):
     plan = PLAN if plan is None else plan
     stop = plan['rep'] if stop is None else stop
@@ -134,7 +170,8 @@ def summarize(rows, *, plan=None, start=0, stop=None):
             criteria = {'success_rate': verdict(n/total >= plan['min_success'])}
             if not n:
                 out.append(dict(scenario=case, method=method, success=0, total=total,
-                                complete_plan=full, criteria=criteria, decision='FAIL' if full else 'PARTIAL'))
+                                complete_plan=full, diagnostics=aggregate_diagnostics(allr),
+                                criteria=criteria, decision='FAIL' if full else 'PARTIAL'))
                 continue
             err = np.array([x['estimate']-x['truth'] for x in rs])
             cover = float(np.mean([x['lo']<=x['truth']<=x['hi'] for x in rs]))
@@ -167,25 +204,27 @@ def summarize(rows, *, plan=None, start=0, stop=None):
                             mi_valid=len(shift), bootstrap_shift=float(np.mean(bshift)) if bshift else None,
                             bootstrap_stability_valid=len(bshift),
                             bootstrap_ok=sum(x['bootstrap_ok'] for x in allr),
-                            bootstrap_total=total*plan['b'], criteria=criteria, decision=decision))
+                            bootstrap_total=total*plan['b'], diagnostics=aggregate_diagnostics(allr),
+                            criteria=criteria, decision=decision))
     return out
 
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--out',required=True); ap.add_argument('--workers',type=int,default=3); ap.add_argument('--start',type=int,default=0); ap.add_argument('--stop',type=int,default=PLAN['rep']); args=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument('--out',required=True); ap.add_argument('--workers',type=int,default=3); ap.add_argument('--start',type=int,default=0); ap.add_argument('--stop',type=int,default=PLAN['rep']); ap.add_argument('--source-commit',required=True); args=ap.parse_args()
     if not 0 <= args.start < args.stop <= PLAN['rep']: ap.error('invalid replication range')
     config=json.loads(Path(__file__).with_name('config.json').read_text())
     jobs=[(c,i) for c in case_configs(config) for i in range(args.start,args.stop)]
-    out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+    metadata=run_metadata(args.source_commit)
+    out=reserve_output(args.out)
     rows=[]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for rs in pool.map(one,jobs): rows.extend(rs)
-    (out/'replicates.json').write_text(json.dumps(rows,separators=(',',':'),allow_nan=False)+'\n')
+    with (out/'replicates.json').open('x', encoding='utf-8') as f: f.write(json.dumps(rows,separators=(',',':'),allow_nan=False)+'\n')
     summary=summarize(rows, start=args.start, stop=args.stop)
-    (out/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
+    with (out/'summary.json').open('x', encoding='utf-8') as f: f.write(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     files=['tasks.py','simulate.py','estimators.py','validate_f03.py','config.json']
-    manifest=dict(synthetic=True,plan=PLAN,replication_range=[args.start,args.stop],workers=args.workers,python=sys.version,platform=platform.platform(),numpy=np.__version__,scipy=scipy.__version__,statsmodels=statsmodels.__version__,sources={k:hashlib.sha256(Path(__file__).with_name(k).read_bytes()).hexdigest() for k in files},artifacts={k:hashlib.sha256((out/k).read_bytes()).hexdigest() for k in ['summary.json','replicates.json']})
-    (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    manifest=dict(**metadata,synthetic=True,plan=PLAN,replication_range=[args.start,args.stop],workers=args.workers,python=sys.version,platform=platform.platform(),numpy=np.__version__,scipy=scipy.__version__,statsmodels=statsmodels.__version__,sources={k:hashlib.sha256(Path(__file__).with_name(k).read_bytes()).hexdigest() for k in files},artifacts={k:hashlib.sha256((out/k).read_bytes()).hexdigest() for k in ['summary.json','replicates.json']})
+    with (out/'manifest.json').open('x', encoding='utf-8') as f: f.write(json.dumps(manifest,indent=2)+'\n')
     print(f'{len(rows)} method-replication rows')
 
 if __name__=='__main__':main()

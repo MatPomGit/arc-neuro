@@ -22,7 +22,7 @@ Incremental task-demand information above movement-only controls, cross-session 
 
 ## M0
 
-Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
+Stan: NOT_VERIFIED. Dowód częściowy: [audyt literatury i dostępu Leap](../../docs/literature/P05-evidence.md), commit `7c6a7c4683fe1d89c92c5a26f7534a4e9342bdf0`. E1–E2: PARTIAL; dodatkowy dowód `22aee207e0421ef4b2a7871f3ad296d15f1156f4`. Model LMC2 rozpoznany historycznie, integracja i prawa NOT_VERIFIED, brak GO dla pomiarów. E4: uzgodniono szkic manuskryptu 0.1.2 i plan badania; odbiór oraz testy wymagane.
 
 ### Paper milestone P05-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
@@ -34,7 +34,7 @@ Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
 ### Concrete tasks (each checkbox is an independent JRA work unit)
 - [ ] Review hand kinematics, dual task and workload proxy literature
 - [ ] Verify exact Leap hardware revision and compatible Ultraleap LeapC/Gemini software rights
-- [ ] Identify motion intensity, task familiarity, hand dominance and tracking occlusion as confounds
+- [x] Identify motion intensity, task familiarity, hand dominance and tracking occlusion as confounds
 - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
 
 ### Deliverable

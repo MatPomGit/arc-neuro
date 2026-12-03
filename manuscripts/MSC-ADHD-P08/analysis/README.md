@@ -23,7 +23,9 @@ Historyczne R=24: [wyniki](../results/f03_summary.json), [manifest](../results/f
 
 Nowy przesiew z niezależnym seedem 20261204: 6 scenariuszy, R=4, M=2, B=19; porównanie prefiksów M=2/5 oraz B=9/19. 24 zbiory, 72 replikacje metod, maks. 1368 replikacji bootstrapowych metod (2736 dopasowań dla M=2, dodatkowo 360 punktowych). MCAR/MAR/MNAR w rodzinach efektu zerowego lub dodatniego korzystają ze wspólnego strumienia DGP; estymatory i bootstrap sparowane w obrębie zbioru. Nie gwarantuje to pełnej kalibracji CI. Próg średniej maksymalnej zmiany krańców CI B=9/19: 2 p.p., wyłącznie przesiewowy. MCSE i półszerokość Wilsona 95% raportowane osobno, oba progi 2 p.p. R=4 nie wystarcza do ich potwierdzenia.
 
-    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_f03.py --out /tmp/p08-u03 --workers 2
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_f03.py --source-commit "$SOURCE_COMMIT" --out /tmp/p08-u03 --workers 2
+
+Ustaw SOURCE_COMMIT na pełny SHA rzeczywiście odtworzonej rewizji (w checkout: git rev-parse HEAD); zweryfikuj zgodność plików z tą rewizją przed uruchomieniem. Runner zapisuje deklarowany SHA i hasze źródeł, nie potwierdza samodzielnie ich zgodności z Git. Manifest zapisuje również zmienne środowiskowe wątków (nie rzeczywistą liczbę wątków bibliotek). Każdy przebieg wymaga świeżego katalogu; znacznik .u03-run pozostaje także po awarii. Podsumowanie agreguje liczniki błędów i ostrzeżeń z wszystkich replikacji, również nieudanych, według scenariusza i metody z fazą w kluczu.
 
 Opcjonalnie --start i --stop wyznaczają półotwarty zakres 0–4; pełna agregacja przez summarize wymaga każdego klucza scenario/rep/method dokładnie raz. Niepełna partia ma status PARTIAL. Zachować replicates.json, summary.json i manifest.json w odrębnym katalogu. Kryteria są diagnostyczne, nie wybierają automatycznie estymatora. Diagnostyka per metoda i faza obejmuje typ/treść ostrzeżenia i błędu, liczby nieudanych dopasowań. Wariant no-RE nie jest właściwym MI. Nowe obliczenia jeszcze NOT_RUN; pełny odbiór nie nastąpił.
 

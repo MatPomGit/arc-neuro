@@ -4,11 +4,51 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P16 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Zdefiniować paradoks ochrony przed dyskomfortem i tolerancję frustracji jako odrębne wyniki. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
-| T03 | Przygotować równoważne warunki adaptacji i kontroli; ustalić granice bezpieczeństwa. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
-| T04 | Zaplanować pomiar transferu i odroczonej tolerancji bez celowego narażania na nadmierny stres. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
-| T05 | Rozdzielić korzyść natychmiastową od kosztu późniejszego, z analizą niepewności. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P16 | Macierz dowodów i GO/NO-GO | brak | PASS |
+| T02 | Zdefiniować paradoks ochrony przed dyskomfortem i tolerancję frustracji jako odrębne wyniki. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
+| T03 | Przygotować równoważne warunki adaptacji i kontroli; ustalić granice bezpieczeństwa. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | PASS |
+| T04 | Zaplanować pomiar transferu i odroczonej tolerancji bez celowego narażania na nadmierny stres. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | PASS |
+| T05 | Rozdzielić korzyść natychmiastową od kosztu późniejszego, z analizą niepewności. | Wyniki, niepewność i ograniczenia | T04 | NOT_VERIFIED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T05, projekt analizy; wyniki empiryczne zablokowane do autoryzacji i akwizycji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01: wstępna macierz dowodów (2026-12-03, E1)
+
+| Źródło | Wniosek dla projektu | Ograniczenie |
+| --- | --- | --- |
+| Gross (1998), https://doi.org/10.1037/1089-2680.2.3.271 | Modyfikacja sytuacji jako regulacja emocji | Nie testuje transferu po wyłączeniu adaptacji |
+| Bonanno i Burton (2013), https://doi.org/10.1177/1745691613504116 | Skuteczność regulacji zależy od kontekstu | Ramy teoretyczne, nie dowód H2 |
+| Soderstrom i Bjork (2015), https://doi.org/10.1177/1745691615569000 | Bieżące wykonanie nie jest równoważne trwałemu uczeniu się | Analogia do transferu, nie bezpośredni dowód tolerancji frustracji |
+| Leyro i in. (2010), https://pubmed.ncbi.nlm.nih.gov/20565169/ | Rozróżnienie deklarowanej i behawioralnej tolerancji dyskomfortu | Wznowienie zadania wymaga walidacji konstruktu |
+| https://pubmed.ncbi.nlm.nih.gov/30475031/ | Behawioralny pomiar tolerancji frustracji jest możliwy | Nie waliduje proponowanego progu 30 s |
+| https://doi.org/10.1016/j.lindif.2024.102517 | Adaptacja trudności nie gwarantuje przewagi transferu funkcji wykonawczych | Nie bada postulowanego paradoksu emocjonalnego |
+| https://games.jmir.org/2026/1/e101438/ | Adaptacja emocjonalna i wykonaniowa może poprawiać doświadczenie podczas treningu | Nie potwierdza późniejszego kosztu po wyłączeniu adaptacji |
+
+Przegląd celowany, niesystematyczny, na podstawie dostępnych opisów i abstraktów; brak podstaw do twierdzenia o pełnej nowości. Odrębność proponowana: kontrast dwóch polityk adaptacyjnych i wspólna próba po wyłączeniu wsparcia, a nie sama adaptacja trudności. Historyczne ograniczenie E1 dotyczące P08 i XR-IDEA-10 usunięto w E2; odrębność hipotez potwierdzono dokumentacyjnie. Audit-live UNAVAILABLE; ST-03 niezweryfikowane. Wykonalność koncepcyjna: prosty interfejs komputerowy, bez konieczności XR, z randomizacją, jednakowym zakłóceniem i pomiarem frustracji oraz wznowienia. Ryzyka: różna dawka treningu, kompetencje, motywacja, uczenie się, rezygnacja i arbitralny próg 30 s. Wymagane ograniczenie obciążenia, możliwość przerwania i zgoda przed rekrutacją. Wstępna decyzja: GO warunkowe wyłącznie dla dalszej oceny projektu; NO-GO dla akwizycji. T01 odebrano w E5. Nie zmieniono statusu naukowego ani zgód.
+
+## T01: weryfikacja odrębności (E2, 2026-12-03)
+
+Korekta ograniczenia z E1: MSC-AR-P08 należy do arc-xr. Odczyt [main.tex MSC-AR-P08](https://github.com/MatPomGit/arc-xr/blob/9aafd33d065e755e75a92426c9a3ca64c6e22161/manuscripts/MSC-AR-P08/main.tex) (blob 10104a7811a5c7a7dc0970474f44870f5444ba44) potwierdza kontrast adaptacji trudności ze stałym treningiem i pierwszorzędową poprawność nowego zadania po odroczeniu. MSC-AR-P16 porównuje dwie polityki adaptacyjne, a głównym wynikiem jest wznowienie działania po standaryzowanym zakłóceniu. Odrębność hipotez potwierdzona na poziomie dokumentacji, nie niezależność przyszłych danych. [Pierwotna koncepcja, pozycja 10](https://github.com/MatPomGit/arc-xr/blob/9aafd33d065e755e75a92426c9a3ca64c6e22161/docs/pomysly.md) odnaleziona w wyniku wyszukiwania treści: zgodność pytania o ochronę przed dyskomfortem i tolerancję frustracji.
+
+Warunek rozróżnienia konstruktów: w T02 zdefiniować wznowienie jako zachowanie po zakłóceniu, osobno mierzyć poprawność wykonania i frustrację, uwzględnić kompetencje bazowe. Nie utożsamiać efektu polityki adaptacji z dowodem mechanizmu emocjonalnego; nie publikować tego samego wyniku jako niezależnych odkryć w P08 i P16. Wykonalność koncepcyjna PASS; gotowość sprzętu, audit-live i etyka niepotwierdzone. GO dla opracowania protokołu po odbiorze T01, NO-GO dla akwizycji. T01 odebrano w E5; bez zmiany statusu naukowego.
+
+## T01–T02: odbiór i historia
+
+Pełne wpisy etapów, dowody i ograniczenia: [migawka przed konsolidacją](https://github.com/MatPomGit/arc-neuro/blob/a9378dd1aa1e20f4c83546dfa2e75d276e40cca8/manuscripts/MSC-AR-P16/ROADMAP.md). T01 PASS wyłącznie dla projektu, T02 PASS dla definicji H1/H2, estymandów, IUT i granic braków w study.md, study.yaml i main.tex. Bez potwierdzenia trafności empirycznej, aparatury, etyki, audit-live i integracji.
+
+## T03: E1 (2026-12-03)
+
+[Projekt procedury i bezpieczeństwa](protocol/T03.md), commit `49caa1be482281284ba53bf6aab42cea09ed3487`. E2: [kod](protocol/policy.py), [testy](../../tests/test_msc_ar_p16_policy.py); E4: poprawiono stany końcowe i walidację, E5: 14/14 PASS lokalnie; odbiór T03, dowody w protokole. Bez zgody na akwizycję.
+
+## T04: E1 (2026-12-03)
+
+[Projekt pomiaru transferu i odroczenia](protocol/T04.md), commit `e334cb8d70b36eef8e1c474913944b2811836808`. H2 bez zmian; T1 po 7 dniach (roboczo), retencja i bliski transfer eksploracyjne. Testy syntetyczne NOT_RUN; zgody NOT_VERIFIED.
+
+E2: [klasyfikator](protocol/transfer.py), [9 testów](../../tests/test_msc_ar_p16_transfer.py), synchronizacja study.md i study.yaml. Wykonanie NOT_RUN; odbiór po recenzji.
+
+E4: poprawiono klasyfikator i 11 testów, doprecyzowano okno, kolejność i przerwania oraz zsynchronizowano manuskrypt 0.1.3. Wykonanie testów NOT_RUN, do odbioru E5.
+
+E5: 11/11 testów lokalnych PASS, dowody w [T04](protocol/T04.md). Odbiór projektu, nie walidacji empirycznej; T05 odblokowane tylko do projektowania analizy.
+
+E4.0, F10 (2026-12-03): manuskrypt 0.1.4 opisuje polityki R/W/S zgodnie z [T03](protocol/T03.md); nie zmieniono protokołu, hipotez ani statusów. Kompilacja nowej rewizji do odbioru.

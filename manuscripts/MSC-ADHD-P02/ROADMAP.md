@@ -31,3 +31,42 @@ Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokument
 - facial behavior incremental validation: Specify privacy-preserving feature extraction, incremental validity, confounding and missingness analysis. No raw facial data publication; independent approval before participant measurement.
 
 Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.
+
+## T1 E1: projekt zgodności i harmonogramu (2026-12-03)
+
+Podstawa: [P01 study.md](../MSC-ADHD-P01/study.md), [P01 Phase 0](../MSC-ADHD-P01/contracts/docs/phase0_protocol.md), [P02 projekt](sections/03_study_design.tex), [P02 analiza](sections/04_analysis.tex), [P02 kontrakt kamery](contracts/docs/local_facial_feedback.md), study.yaml; odczyt na HEAD 80320270858bcc7ed03eca32490ca80b57d5c0b7.
+
+| Element | P01 | P02 |
+| --- | --- | --- |
+| Cel | Mechanizm powrotu do kryterium zachowania po przełączeniu reguły i późniejszy efekt interwencji | Przyrost trafności predykcji deklarowanej trudności |
+| Jednostka | Dziecko, kwalifikowane epizody recovery | Dziecko, sparowane okazje check-in |
+| Estymand | Proponowany ograniczony czas recovery, kontrast ramion | Średnia po dzieciach różnicy log-loss bazowy minus rozszerzony |
+| Kamera | Nie jest wymagana dla rdzenia | Opcjonalna, lokalna, obserwacyjna; brak wpływu na kontroler |
+
+Proponowany harmonogram: jedna zaplanowana okazja po każdym wyznaczonym stacjonarnym bloku pomiarowym, lista bloków ustalona przed sesją niezależnie od predyktorów, kamery i wyniku. Nie przerywać otwartego epizodu challenge/recovery pytaniem; bloki pomiarowe wyznaczyć tak, aby pytanie przypadało na naturalną przerwę poza aktywnym epizodem. Jeżeli bezpieczeństwo lub niezamknięty epizod uniemożliwia realizację, zarejestrować planowaną okazję jako niezrealizowaną z przyczyną, bez przesuwania jej na moment zależny od wyniku. Nie wymuszać odpowiedzi. Jednolita treść: „Czy ten blok był łatwy, w sam raz, czy za trudny?”; kolejność odpowiedzi stała, pozycje i rozumienie do sprawdzenia w Phase 0. Nie zastępuje to informacji zwrotnej ani przerwania na żądanie dziecka. Dodatkowe spontaniczne i bezpieczeństwa check-in nie należą do głównego zbioru predykcyjnego. Liczba i długość bloków, dokładne polskie brzmienie i obciążenie do uzgodnienia z P01 przed zamrożeniem; nie narzucać niezweryfikowanej długości sesji. Zapis planowanej okazji, czasu faktycznej prezentacji, przyczyny pominięcia i odpowiedzi; oba modele korzystają wyłącznie z informacji dostępnych przed prezentacją. T2 ma sprawdzić również czas dostępności obliczonej cechy, nie tylko czas próbki.
+
+Kontrakt kamery dopuszcza check-in wyzwalany zmianą twarzy oraz adaptację multimodalną; w fazie A P02 te opcje są wyłączone. Wspólna próba P01/P02 nie stanowi niezależnej replikacji; raportować współdzielenie uczestników i odrębne cele. P01 T02 nadal otwarte, więc zgodność jest dokumentacyjna i warunkowa, nie potwierdzeniem zamrożonej implementacji. T1 pozostaje otwarte do przeglądu zgodności szczegółowej i odbioru. Bez akwizycji, zgód, zmiany statusu lub publikacji. Testy NOT_RUN; audit-live UNAVAILABLE.
+
+## T1 E2: audyt kontraktów (2026-12-03)
+
+Odczyt na 6c4095da7a8b8d90593261b5ad99a7dc3d5e6348: P01 Phase 0 (obie części), P02 local_facial_feedback (obie części), safety_interaction_rules, core_statistical_analysis_plan i telemetry_specification. Zgodność warunkowa: Phase 0 przewiduje feedback dziecka, lecz nie wymaga kamery; P02 nie może uzależniać kwalifikacji rdzenia od zgody na kamerę. Wspólny SAP rozdziela pytania manuskryptów. Historyczny SAP P02 nie zastępuje aktualizowanej definicji recovery P01.
+
+Rozstrzygnięcia do implementacji E3: (1) utrzymać plan okazji niezależny od kamery, odróżniać zaplanowany blok od faktycznej prezentacji, pominięcie od braku odpowiedzi; nie tworzyć okazji zastępczej po safety stop; (2) check-in wyłącznie poza otwartym recovery, bez zmiany kontekstu pomiarowego; zwykła adaptacja P01 i odpowiedź dziecka pozostają dozwolone po predykcji, nie zaś sygnał kamery; (3) używać monotonicznego czasu sesji w ms, osobno końca okna, najpóźniejszej próbki i dostępności obliczonej cechy; nie uznawać samego timestampu próbki za dowód dostępności; (4) uwzględnić obciążenie kamery jako potencjalne zakłócenie timing BYOD, kwalifikować urządzenie z aktywnym ekstraktorem oraz bez niego w T2, bez wykluczenia dziecka z P01 z powodu kamery; (5) rejestrować odmowę, wyłączenie, użycie tylnej kamery, brak śledzenia i referencji osobno; bez surowych klatek i identyfikacji. Wznowienie po zmianie profilu urządzenia wymaga ponownej kwalifikacji i sprawdzenia referencji.
+
+Ryzyko selekcji: pominięcie check-in z powodu trwającego recovery może zależeć od trudności; raportować mianownik wszystkich planowanych okazji, osobno prezentowane, etykietowane i kwalifikowane do porównania. Estymand główny pozostaje warunkowy; nie imputować pominięć jako łatwych bloków. Dostępność kamery nie może różnicować informacji wspólnych obu modelom. Nie twierdzić, że obserwacyjny design eliminuje wszystkie zakłócenia.
+
+E2: zgodność dokumentacyjna PASS warunkowo; szczegóły Phase 0 pozostają niezamrożone. Audit-live UNAVAILABLE; bez zgody na akwizycję.
+
+## T1 E3 (2026-12-03)
+
+Zsynchronizowano study.md, study.yaml, sekcję 03 i CHANGELOG.md; składnia JSON sprawdzona. Bez zmiany statusu naukowego.
+
+E4 na 4025bbf105b2d6c67f43c75c632d79eb123df1b0: 6/8 PASS; korekta E3 sekcji 04 i 04a: koniec okna, próbka i dostępność cechy ściśle przed prezentacją; nieznany czas lub równość wykluczają cechę. Commity 0a775a640e07ff69c71b1d76fa7cfa9e633030b0 i 072aeb7abe4f1baca99e60032ccd207e7b03e251. Ponowna walidacja E4 wymagana; T1 otwarte.
+
+E5 na 271a841f41012529f0d5dbf3b0611cc21c35fdc3: odbiór koncepcji T1 bez zasadniczych zastrzeżeń; CI run 47001707386 FAIL w obu rewizjach, test_p02_cutoff wymagał zachowania frazy kontraktowej (208 testów: 205 PASS, 1 FAIL, 2 SKIPPED). E3: przywrócono frazę bez osłabienia odcięcia dostępności cechy (0c57c8e2f7316daa0d3e1489d429aea1e7280cce), poprawiono polecenie enquote (ef5393b04a1f56868a412450f1d63b2b1f02bd03). Testów nie zmieniono. Ponowna walidacja E4 wymagana; T1 otwarte, bez zamrożenia i akwizycji.
+
+T1: odbiór metodologiczny, testy jednostkowe HEAD i merge oraz metadane PASS (CI 47002018964, f3f0517d7934273cfd0a2a8cac026aef28985492); integracja otwarta.
+
+## T2 E3 (2026-12-03)
+
+[Kod](analysis/prediction_cutoff.py), [testy](tests/test_prediction_cutoff.py), [audyt](analysis/timing_audit.md), SHA 9f36747e864280fb2012deed119bea2c4785d228. E5: PARTIAL (epoka zegara i czas predykcji); E3: poprawki kodu, 9 testów i audytu na b341ab746f2a8ca2238f6ac22703e756c3f20b44. E4 wymagane; sprzęt NOT_VERIFIED; T2 otwarte.

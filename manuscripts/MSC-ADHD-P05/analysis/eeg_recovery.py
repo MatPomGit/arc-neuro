@@ -122,16 +122,22 @@ class Recovery:
 
 
 def recovery(ends_ms, distance, *, monitoring_ms, duration_ms, stride_ms,
-             horizon_ms, threshold, consecutive, telemetry_complete=True):
-    """Conservative candidate rule; empty window series is incomplete, not censored."""
+             horizon_ms, threshold, consecutive, telemetry_complete=True,
+             strict_horizon=False):
+    """Conservative candidate rule; empty series is incomplete, not censored.
+
+    strict_horizon=True excludes ends equal to the horizon (candidate P01 convention).
+    Default False preserves the historical inclusive grid. Off-grid inputs are rejected.
+    """
     t, d = np.asarray(ends_ms), np.asarray(distance,float)
     if (not all(map(_int,(monitoring_ms,duration_ms,stride_ms,horizon_ms,consecutive)))
+            or not isinstance(strict_horizon,(bool,np.bool_))
             or not isinstance(telemetry_complete,(bool,np.bool_)) or t.ndim != 1 or t.shape != d.shape
             or (t.size > 0 and not np.issubdtype(t.dtype,np.integer)) or duration_ms <= 0 or stride_ms <= 0
             or stride_ms > duration_ms or horizon_ms < duration_ms or consecutive < 1 or not _finite(threshold) or threshold < 0
             or np.any(t[1:] <= t[:-1]) or np.any(d[np.isfinite(d)]<0)):
         raise ValueError('invalid recovery input')
-    grid = range(int(monitoring_ms)+int(duration_ms),int(monitoring_ms)+int(horizon_ms)+1,int(stride_ms))
+    grid = range(int(monitoring_ms)+int(duration_ms),int(monitoring_ms)+int(horizon_ms)+(0 if strict_horizon else 1),int(stride_ms))
     if consecutive > len(grid) or any(int(v) not in grid for v in t):
         raise ValueError('off-grid window or impossible qualifying sequence')
     if not telemetry_complete:

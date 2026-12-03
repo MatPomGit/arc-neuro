@@ -2,7 +2,7 @@
 
 \subsection{Primary incremental validity}
 
-Let \(Y_{ik}\) indicate whether child \(i\) reports that the preceding block was \enquote{too hard} at scheduled occasion \(k\). Let \(p_{0,ik}\) and \(p_{1,ik}\) be predictions from otherwise matched non-camera and camera-extended models, respectively, made strictly before presentation of the scheduled check-in, using only predictors timestamped before that presentation. A feature window must end strictly before check-in presentation, including its latest contributing sample; a window crossing or touching the cutoff is excluded. On identical labeled, camera-eligible occasions, define
+Let \(Y_{ik}\) indicate whether child \(i\) reports that the preceding block was \enquote{too hard} at scheduled occasion \(k\). Let \(p_{0,ik}\) and \(p_{1,ik}\) be predictions from otherwise matched non-camera and camera-extended models, respectively, made strictly before presentation of the scheduled check-in, using only predictors timestamped before that presentation. On the monotonic session clock, the window end, latest contributing sample, and feature availability time must each strictly precede question presentation. A window crossing or touching the cutoff is excluded. Features with unknown timing, or features computed or made available at or after presentation, are also excluded. On identical labeled, camera-eligible occasions, define
 \[
 L_{m,i}=\frac{1}{n_i}\sum_{k=1}^{n_i}
 \{-Y_{ik}\log p_{m,ik}-(1-Y_{ik})\log(1-p_{m,ik})\},

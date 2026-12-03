@@ -6,14 +6,14 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R01 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Odzyskać brakujące abstrakty i metadane; niezależnie ponownie ocenić kwalifikację badań przerwania i regulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R01 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Odzyskać brakujące abstrakty i metadane; niezależnie ponownie ocenić kwalifikację badań przerwania i regulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PARTIAL |
 | T03 | Zbudować macierz definicji początku, końca i cenzorowania recovery; rozdzielić wyniki empiryczne od metod. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Rozszerzyć syntetyczny benchmark dryfu, szumu, braków i cenzorowania; raportować mianowniki, bias i pokrycie. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Uzgodnić rozbieżności selekcji i zaktualizować diagram przepływu; nie fabrykować abstraktów. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: kontynuacja T02 po odzyskaniu korpusu lub udokumentowanej nowej kwerendzie. Pilotaż metodologiczny T03 odebrany; pełne T03 i T04–T06 pozostają BLOCKED. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -22,3 +22,29 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają 
 - missing abstract recovery: Recover bibliographic metadata and abstracts for records with incomplete evidence, independently adjudicate eligibility and document unresolved records without fabricating abstracts.
 
 Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.
+
+## T01: GO dokumentacyjne
+
+[Pełna historia i macierz dowodów T01](research/T01_AUDIT_HISTORY.md). E5: GO warunkowe dla odzyskania źródeł; brak oryginalnego eksportu, pełnych wyszukiwań i audit-live. Historyczne liczebności nie są formalnymi wynikami PRISMA. Metody skorygowane w 130fb4bc1f6ccdfde0c34a89d40e11b79b97a344; protokół bez zmian. PRISMA-ScR do rozliczenia przy redakcji.
+
+## T02: E1, 2026-12-03
+
+[Audyt czterech rekordów DOI](research/T02_SOURCE_AUDIT.md): metadane i dowody abstraktowe dostępne, dwa rekordy kandydackie i dwa graniczne. Nie odzyskano pierwotnego eksportu ani identyfikatorów wierszy. Celowana kwerenda nie stanowi formalnej selekcji; T02 pozostaje otwarte do oceny pełnych tekstów i rozliczenia braków.
+
+E2: [ponowna kwalifikacja](research/T02_SOURCE_AUDIT.md) daje 3 robocze INCLUDE i 1 PENDING; nie są to liczebności PRISMA. Skorygowano interpretację dynamiki PES i odnotowano rok Soshi 2015 według wydawcy. Pierwotne identyfikatory brakujących abstraktów UNAVAILABLE. T02 nadal otwarte.
+
+E3: [pełnotekstowe rozstrzygnięcie Altmann 2014](research/T02_SOURCE_AUDIT.md), 4 robocze INCLUDE, bez formalnej selekcji PRISMA. Pierwotny eksport UNAVAILABLE; indywidualne reguły czasu stabilizacji nieustalone. T02 oczekuje kontroli i odbioru.
+
+E4: [kontrola spójności i granice odbioru](research/T02_SOURCE_AUDIT.md). Cztery rekordy pilotażowe rozliczone; historyczne braki UNAVAILABLE. Nie zmieniono protokołu, formalnych liczebności ani zależności roadmapy. Pełny odbiór T02 nadal otwarty.
+
+E5: odbiór PARTIAL na HEAD 3891f00e1e5f00fd8ff714dae7e5b87e9003a364. Cztery rekordy z jawną kwalifikacją pilotażową; protokół niezmieniony. Brak korpusu źródłowego i podwójnej selekcji uniemożliwia pełny odbiór T02. CI #798 in_progress na tej rewizji, audit-live UNAVAILABLE. Zależność T03 od T02 pozostaje: dozwolone wyłącznie przygotowanie i sprawdzenie procedury ekstrakcji na dostępnych rekordach (bez końcowej syntezy i bez zmiany statusu BLOCKED). T02 wznowić po odzyskaniu identyfikatorów lub odtworzeniu udokumentowanej kwerendy; brakujące rekordy nie są wykluczeniami. Nowy commit wymaga CI przed merge.
+
+## T03: pilotaż E1, 2026-12-03
+
+[Procedura i macierz](research/T03_PILOT.md): cztery rekordy, 28 pól istniejącego schematu. Rozdzielono trajektorie od adjustment i nieustalone reguły końca. Pełne T03 pozostaje BLOCKED; testy Python w E2.
+
+E2: [walidacja pilotażu](research/T03_PILOT.md), 6/6 testów Python na kopiach zgodnych z SHA blob, test zapisany w repozytorium. Pełne T03 BLOCKED; CI i ponowna kontrola źródeł niepotwierdzone.
+
+E3–E4: [recenzja i korekta pilotażu](research/T03_PILOT.md). Poprawiono początek recovery, stan odniesienia, populację i rozdzielczość pomiaru. Python 3.13.5: 7/7 PASS, trzy zgodne SHA blob; test dokładnej zapisanej wersji. T02 PARTIAL, pełne T03 BLOCKED. CI i audit-live niepotwierdzone. Historia T01 zachowana bez zmian w osobnym pliku.
+
+E5: odbiór pilotażu PASS, pełne T03 BLOCKED. Na HEAD 41dcaab7fab569c14d09e231d5f428e399e3e2e8 potwierdzono niezmienione SHA macierzy, testu i schematu zgodne z zapisanym raportem E4 oraz niezmieniony protokół. Zapisany wynik 7/7 PASS dotyczy testów strukturalnych czterech rekordów, nie pełnej ekstrakcji. CI #806 in_progress na tej rewizji, audit-live UNAVAILABLE; nie wykonano ponownego lokalnego uruchomienia. Nie odblokowano T04–T06. Nie powtarzać pilotażu bez nowych dowodów. Przejść do E6 rozliczenia zapisu artykułu; przed merge wymagane kontrole dokładnego HEAD i autoryzacja.

@@ -1,5 +1,4 @@
-# Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
-# Source protocol remains authoritative; null is not an approved value.
+# Prospective summary; protocol not frozen. Detailed materials: protocol/scenarios.md and protocol/measurement.md.
 {
   "schema_version": 1,
   "paper_id": "MSC-AAL-P06",
@@ -18,9 +17,9 @@
     }
   ],
   "design": {
-    "type": "Losowane scenariusze alarmowe z niezależnym różnicowaniem priorytetu i kosztu przerwania czynności; osobny blok oceny potwierdzenia przekazania z perspektywy użytkownika.",
+    "type": "H1: wewnątrzuczestnikowe losowanie wersji komunikatu, komplementarne listy i losowa kolejność; priorytet i opisany koszt przerwania różnicowane niezależnie w banku rozwojowym. H2: odrębna randomizacja międzygrupowa, niepilne scenariusze i symulowane przekazanie po 60 s.",
     "unit_of_analysis": "Próba alarmowa z efektami uczestnika i scenariusza.",
-    "population": "Opiekunowie w części oceniającej eskalację; perspektywa użytkownika w odrębnym bloku.",
+    "population": "H1: pełnoletni opiekunowie nieformalni osób starszych mieszkających w domu, proponowane minimum trzy miesiące regularnej opieki. H2: osoby 65+ mieszkające poza placówką całodobową, zdolne do świadomej zgody i wykonania zadania po instruktażu.",
     "sample_size": null
   },
   "outcomes": {
@@ -32,8 +31,8 @@
     "secondary": [
       {
         "name": "Deklarowane obciążenie opiekuna",
-        "unit": null,
-        "definition": "Ocena deklarowanego obciążenia opiekuna po bloku alarmów; narzędzie pomiarowe pozostaje nieustalone."
+        "unit": "0–100",
+        "definition": "Proponowany Raw NASA-TLX: nieważona średnia sześciu kompletnych ocen po całym mieszanym bloku H1; chwilowe obciążenie opisowe, nie kontrast wersji. Polska wersja i prawa do przekładu wymagają weryfikacji."
       },
       {
         "name": "Zbędne eskalacje",
@@ -42,8 +41,8 @@
       },
       {
         "name": "Ocena kontroli użytkownika",
-        "unit": null,
-        "definition": "Ocena kontroli nad udostępnieniem informacji w odrębnym bloku H2; narzędzie pomiarowe pozostaje nieustalone."
+        "unit": "1–5",
+        "definition": "Proponowana autorska SPKP-3: średnia trzech kompletnych ocen po bloku H2, postrzegana kontrola przekazania. Niezwalidowana; test wiedzy o regule odrębny."
       }
     ]
   },
@@ -52,7 +51,7 @@
       "Model logistyczny z efektami uczestnika i scenariusza; oszacowanie kontrastu z przedziałem niepewności.",
       "Zamrozić reguły jakości, obsługę braków i kontrolę wielokrotności; raportować pełne mianowniki."
     ],
-    "validation": "Klucz poprawności ustalony przez niezależny panel przed badaniem; wymagana zgoda i ocena etyczna."
+    "validation": "Niezależny panel przed badaniem: minimum pięć kompletnych ocen, co najmniej 80% zgodności tak/nie z niejednoznacznością w mianowniku; ocena treści, równoważności i niepilności. Publiczny bank rozwojowy nie jest finalnym materiałem. Szczegóły: protocol/scenarios.md. Wymagane zgody; ocen nie przeprowadzono. Pomiar: protocol/measurement.md; prawa i polski formularz RTLX do sprawdzenia, autorskie pozycje SPKP-3 i Z1 do oceny treści i wywiadów poznawczych. Z1 (1–5) wyłącznie eksploracyjny, osobno H1/H2; TIAS/S-TIAS odroczone."
   },
   "evidence": {
     "empirical_results": "not_available",

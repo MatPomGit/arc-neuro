@@ -23,9 +23,10 @@
   },
   "analysis": {
     "methods": [
-      "Walidacja JSON Schema i semantyki, oddzielny test specyficzności diagnostyk, raport JSON/CSV z każdą porażką."
+      "Walidacja JSON Schema i semantyki, oddzielny test specyficzności diagnostyk, raport JSON/CSV z każdą porażką.",
+      "Kontrola niezmienników I01–I08 zgodnie z protokołem T02 w study.md: tożsamość, deduplikacja, porządek, kompletność zakresu, monotoniczność, wersje, replay i braki. Osobne mianowniki dla testów sekwencji."
     ],
-    "validation": "Archiwizacja SHA, poleceń, środowiska, raportu i testów replay/kolejki. Brak deklarowanego wyniku wykonania."
+    "validation": "Archiwizacja SHA, poleceń, środowiska, raportu i testów replay/kolejki. Brak deklarowanego wyniku wykonania. Odtwarzanie pełnej sesji wymaga wiarygodnych granic, ciągłości i zgodności czasu; rozróżnić od replay pojedynczej decyzji. Nie przypisywać limitu obserwacji jako rzeczywistego czasu przedwczesnego cenzorowania."
   },
   "evidence": {
     "empirical_results": "not_available",

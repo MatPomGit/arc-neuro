@@ -1,0 +1,59 @@
+[
+  {
+    "id": "observed",
+    "source": "examples/recovery_event.observed.json",
+    "accept": true
+  },
+  {
+    "id": "censored",
+    "source": "examples/recovery_event.censored.json",
+    "accept": true
+  },
+  {
+    "id": "invalid_context",
+    "source": "examples/recovery_event.invalid_context.json",
+    "accept": true
+  },
+  {
+    "id": "required_field",
+    "accept": false,
+    "location": "$",
+    "reason": "missing required fields ['schema_version']"
+  },
+  {
+    "id": "terminal_state_exclusivity",
+    "accept": false,
+    "location": "$",
+    "reason": "recovery_observed and right_censored cannot both be true"
+  },
+  {
+    "id": "challenge_eligibility",
+    "accept": false,
+    "location": "$.challenge_eligibility.core_eligible",
+    "reason": "expected constant True"
+  },
+  {
+    "id": "reference_context_identity",
+    "accept": false,
+    "location": "$.target_rule_recovery_reference.rule_id",
+    "reason": "must match recovery target rule"
+  },
+  {
+    "id": "score_domain",
+    "accept": false,
+    "location": "$.recovery_score_q",
+    "reason": "non-compensatory q cannot exceed zero"
+  },
+  {
+    "id": "timing_invariant",
+    "accept": false,
+    "location": "$.recovery_latency_ms",
+    "reason": "must equal threshold entry minus recovery-monitoring onset"
+  },
+  {
+    "id": "timing_qualification",
+    "accept": false,
+    "location": "$.target_rule_recovery_reference.correct_go_rt_trials",
+    "reason": "requires at least 4"
+  }
+]

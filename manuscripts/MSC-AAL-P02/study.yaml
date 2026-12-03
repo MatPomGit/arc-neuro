@@ -1,5 +1,4 @@
-# Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
-# Source protocol remains authoritative; null is not an approved value.
+# Prospective T02 protocol summary; not frozen or approved.
 {
   "schema_version": 1,
   "paper_id": "MSC-AAL-P02",
@@ -23,16 +22,16 @@
     }
   ],
   "design": {
-    "type": "Kontrolowane porównanie wariantów interfejsu 2D w porównywalnych scenariuszach; trafność adaptacji, stabilność układu i poziom złożoności muszą zostać określone przed pomiarem.",
+    "type": "Schemat wewnątrzosobniczy 2 × 2 (S/A × proste/złożone); A wyróżnia funkcję według jawnej reguły kontekstu bez zmiany geometrii, treści, dostępnych działań lub ścieżki; S prezentuje funkcje neutralnie. Kolejność: zrównoważony kwadrat Williamsa, rotacja scenariuszy, trening i reset. Każdy scenariusz występuje w S i A u różnych uczestników bez powtórzenia u tej samej osoby.",
     "unit_of_analysis": "Oceny po scenariuszu z zależnością obserwacji pochodzących od uczestników i scenariuszy.",
-    "population": null,
+    "population": "Proponowana próba dogodnościowa pełnoletnich osób zdolnych do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami.",
     "sample_size": null
   },
   "outcomes": {
     "primary": {
       "name": "Deklarowane wymagania umysłowe",
       "unit": "punkty skali",
-      "definition": "Średnia różnica oceny po scenariuszu: poprawna adaptacja o stabilnym układzie minus interfejs statyczny; przykładowo mental demand NASA-TLX. Wagi scenariuszy i obsługa prób przerwanych do zamrożenia."
+      "definition": "Mental Demand NASA-TLX, 0–100; ocena bezpośrednio po każdej rozpoczętej próbie, także nieukończonej, jeżeli uczestnik chce i może odpowiedzieć. Estymand: A minus S, równe wagi poziomów złożoności, scenariuszy w poziomie i uczestników. Brak odpowiedzi nie jest zerem."
     },
     "secondary": [
       {
@@ -43,12 +42,12 @@
       {
         "name": "Liczba błędów krytycznych",
         "unit": "liczba na scenariusz",
-        "definition": "Liczba błędów zdefiniowanych uprzednio w specyfikacji scenariusza."
+        "definition": "Liczba zdarzeń naruszających jawny zakaz bezpieczeństwa scenariusza; ponowne naruszenie liczone osobno."
       },
       {
         "name": "Czas do ukończenia zadania",
         "unit": "czas",
-        "definition": "Czas od udostępnienia interaktywnego ekranu do osiągnięcia celu; strategia obsługi prób nieukończonych do ustalenia przed badaniem."
+        "definition": "Czas do celu obserwowany przy sukcesie; osobny monotoniczny czas ekspozycji od udostępnienia do końca próby. Limit administracyjny to cenzurowanie prawostronne; awaria i rezygnacja to odrębne zdarzenia."
       },
       {
         "name": "Ocena użyteczności",
@@ -59,10 +58,11 @@
   },
   "analysis": {
     "methods": [
-      "Oszacować średni kontrast adaptacja minus statyczny dla wcześniej zdefiniowanego rozkładu scenariuszy, z przedziałem niepewności i analizą braków.",
-      "H2 dotyczy interakcji; H3a i H3b odrębnych kontrastów trafności i stabilności. Status drugorzędowy zależy od kontroli wielokrotności."
+      "H1: liniowy model mieszany z interakcją wariantu i złożoności, kolejnością, numerem próby, doświadczeniem oraz losowymi efektami uczestnika i scenariusza; nachylenie wariantu dla uczestnika, jeśli identyfikowalne. Dwustronne alfa 0,05, 95% CI.",
+      "H2 drugorzędowa: różnica kontrastów A minus S między poziomami złożoności; nominalne 95% CI bez odrębnej deklaracji potwierdzenia. H3a i H3b poza podstawowym eksperymentem.",
+      "Analiza wrażliwości: model porządkowy i odchylenia od MAR. Raportować ukończenie, błędy i czas łącznie; czas wśród ukończonych prób jest opisem warunkowym."
     ],
-    "validation": "Wybór skali i populacji, kalibracja scenariuszy, pilotaż, analiza precyzji i zatwierdzenie etyczne przed akwizycją."
+    "validation": "Przed T04: kalibracja scenariuszy i limitów czasu, weryfikacja języka i kotwic skali, uzasadnienie minimalnego efektu i liczebności poprzez symulację precyzji lub mocy, ustalenie liczby prób, reguły uproszczenia modelu i zakresu analizy braków; wymagane zgody. T03 bez uczestników. Przed akwizycją sprawdzić pełny rząd macierzy efektów stałych, nie dublować okresu i numeru próby oraz zweryfikować krzyżowanie scenariuszy z wariantem; usunąć konfuzję przez zmianę przydziału."
   },
   "evidence": {
     "empirical_results": "not_available",

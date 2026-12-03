@@ -1,0 +1,86 @@
+{
+  "horizon": 30,
+  "sample_sizes": [
+    200,
+    500
+  ],
+  "replications": 1000,
+  "bootstrap": 399,
+  "seed": 20261203,
+  "alpha": 0.05,
+  "min_bootstrap_success": 0.95,
+  "mcse_coverage_max": 0.01,
+  "mcse_bias_max": 0.005,
+  "p_x": 0.5,
+  "recovery_rates": [
+    0.05,
+    0.025
+  ],
+  "observation_interval": 5,
+  "gap": [
+    25,
+    35
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "abandonment_rate": 0,
+      "censor_rates": [
+        0,
+        0
+      ],
+      "observe_x": true,
+      "observation": "exact"
+    },
+    {
+      "id": "S02",
+      "abandonment_rate": 0.02,
+      "censor_rates": [
+        0,
+        0
+      ],
+      "observe_x": true,
+      "observation": "exact"
+    },
+    {
+      "id": "S03",
+      "abandonment_rate": 0.02,
+      "censor_rates": [
+        0.01,
+        0.01
+      ],
+      "observe_x": true,
+      "observation": "exact"
+    },
+    {
+      "id": "S04",
+      "abandonment_rate": 0.02,
+      "censor_rates": [
+        0.005,
+        0.03
+      ],
+      "observe_x": true,
+      "observation": "exact"
+    },
+    {
+      "id": "S05",
+      "abandonment_rate": 0.02,
+      "censor_rates": [
+        0.005,
+        0.03
+      ],
+      "observe_x": false,
+      "observation": "exact"
+    },
+    {
+      "id": "S06",
+      "abandonment_rate": 0.02,
+      "censor_rates": [
+        0,
+        0
+      ],
+      "observe_x": true,
+      "observation": "interval_gap"
+    }
+  ]
+}

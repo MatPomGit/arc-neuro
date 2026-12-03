@@ -1,18 +1,18 @@
 # Roadmap MSC-AAL-P06
 
-Stan źródłowy: IDEA / NEW_UNVERIFIED_IDEA. Plan proponowany, nie stanowi zamrożenia protokołu ani autoryzacji akwizycji. Właściciel naukowy: Mateusz Pomianek.
+Stan: IDEA / NEW_UNVERIFIED_IDEA. Plan nie zamraża protokołu ani nie autoryzuje akwizycji. Właściciel naukowy: Mateusz Pomianek.
 
 - [x] T1: Potwierdzić nowość i odrębność wobec MSC-AAL-P02/P03; przegląd literatury i decyzja GO.
-- [ ] T2: Ustalić populacje, scenariusze i niezależny klucz poprawności; ocenić trafność treściową.
-- [ ] T3: Wybrać i uzasadnić narzędzia obciążenia i kontroli (polska wersja, licencja, trafność); odróżnić deklarowane zaufanie od polegania na alarmie.
-- [ ] T4: Zamrozić estymand H1, mianownik zbędnych eskalacji, plan modeli i braków; symulacja liczebności w Pythonie.
+- [ ] T2: Ustalić populacje, scenariusze i niezależny klucz poprawności; ocenić trafność treściową. [Projekt](study.md), [bank](protocol/scenarios.md); panel otwarty.
+- [ ] T3: Wybrać i uzasadnić narzędzia obciążenia i kontroli (polska wersja, licencja, trafność); odróżnić deklarowane zaufanie od polegania na alarmie. [E4](protocol/measurement.md).
+- [ ] T4: Zamrozić estymand H1, mianownik zbędnych eskalacji, plan modeli i braków; symulacja liczebności w Pythonie. [E4](protocol/analysis.md).
 - [ ] T5: Uzyskać wymagane zgody; pilotaż scenariuszy; dopiero po GO badanie główne i raport APA.
 
 Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodologiczna i decyzja właściciela. Statusy naukowe nie zmieniają się automatycznie.
 
 ## Historia T1 (2026-11-30/12-01)
 
-Wstępna ocena P02/P03 i H1/H2 dała warunkowe GO dla koncepcji. W tamtej iteracji nie zachowano pełnej macierzy dowodów. Poniższa kwerenda uzupełnia ten brak.
+Wstępna ocena P02/P03 i H1/H2 dała warunkowe GO dla koncepcji. Nie zachowano wtedy pełnej macierzy dowodów. 
 
 ## T1: nowość i wykonalność (2026-12-02)
 

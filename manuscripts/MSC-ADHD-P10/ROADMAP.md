@@ -7,13 +7,13 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [M
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P10 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Zdefiniować czas do recovery, początek ryzyka, cenzorowanie i zdarzenia konkurencyjne. | Zapisane definicje, estymand i plan analizy | T01 GO | NOT_VERIFIED |
-| T03 | Zaimplementować estymatory czasu do zdarzenia oraz symulację informacyjnego cenzorowania i niepełnej obserwacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
-| T04 | Porównać obciążenie i pokrycie przedziałów względem znanej prawdy; ustalić scenariusze nieidentyfikowalne. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
+| T02 | Zdefiniować czas do recovery, początek ryzyka, cenzorowanie i zdarzenia konkurencyjne. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
+| T03 | Zaimplementować estymatory czasu do zdarzenia oraz symulację informacyjnego cenzorowania i niepełnej obserwacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
+| T04 | Porównać obciążenie i pokrycie przedziałów względem znanej prawdy; ustalić scenariusze nieidentyfikowalne. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | NOT_VERIFIED |
 | T05 | Opracować analizę wrażliwości i warunki zastosowania do danych empirycznych. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02 (syntetyczne).  Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T04 (syntetyczne).  Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i wykonalność (2026-12-02)
 
@@ -45,8 +45,16 @@ Podstawa: main `13a51a9e9018313f85d8d7fdb938a6e1acff3009`, E1 `72ca1eab31ddb9a0c
 
 GO dla T02: wyłącznie badanie metodologiczne na danych syntetycznych. Nowość aplikacyjna potencjalna, nie wykazana jako pierwszeństwo. H1 dotyczy bezwzględnego bias względem CIF w określonych scenariuszach, nie przewagi w każdej próbie. 1−KM przy cenzorowaniu konkurencji estymuje ryzyko netto, nie CIF. AJ/IPCW i ich porównanie mają bezpośredni precedens Zabor/Eaton. Wartość dodana: warunki wiarygodnego wnioskowania o recovery przy terminalnym porzuceniu i lukach obserwacji. Nie rozbudowywać katalogu estymatorów bez potrzeby.
 
-Kandydat do T02: F_R(30)=P(T≤30,J=R) dla kwalifikowanych epizodów od ustalonego początku ryzyka. Rozróżnić poprawny powrót, definitywne porzucenie uniemożliwiające dalszy powrót w tym epizodzie, pełne okno bez zdarzenia, utratę obserwacji i przedział niepewności czasu. Brak zapisu nie jest dowodem porzucenia ani braku powrotu. Przy możliwości wznowienia doprecyzować terminalność. W T02 ustalić pierwszeństwo zdarzeń, horyzont i jednostkę analizy oraz obsługę powtarzanych epizodów.
+Zakres T02–T04: definicje zdarzeń, CIF do 30 s, 1−KM, AJ, IPCW, MNAR i obserwacja przedziałowa. Szczegółowy plan i reguły niepewności: [study.md](study.md). Brak obserwacji nie oznacza porzucenia. IPCW nie identyfikuje MNAR; nie imputować pozornej dokładności czasu. Raportować bias, pokrycie, MCSE i niepowodzenia.
 
-Minimalny benchmark T03–T04: znana prawda generatora, 1−KM jako komparator, Aalen–Johansen dla dokładnych czasów i niezależnego cenzorowania, kontrola bez zdarzeń konkurencyjnych, cenzorowanie zależne od obserwowanej zmiennej (IPCW przy dodatniości i adekwatnym modelu), scenariusz zależności od nieobserwowanej zmiennej oraz luki/przedziały. IPCW wymaga warunkowej niezależności cenzorowania i dodatniości; nie rozwiązuje MNAR. W T02 zaplanować wariancję z ponownym dopasowaniem wag w bootstrapie. Rozdzielić brak rodzaju zdarzenia, utratę obserwacji i niepewność czasu: znany pierwszy powrót w przedziale całkowicie do 30 s rozstrzyga wynik dla horyzontu, choć czas jest nieznany. Przedział przecinający horyzont lub nieustalony typ mogą wymagać granic i analizy wrażliwości; nie przypisywać pozornej dokładności. Ustalić warunki identyfikacji w T02. Raportować bezwzględne obciążenie |średnia estymat − prawda|, znak bias, pokrycie, MCSE i nieudane replikacje. Parametry i metody przedziałów określi T02; nie zamrożono ich tutaj.
+Wykonalność syntetyczna: Python na CPU, bez sprzętu, aplikacji, danych osobowych i wydatków. NO-GO dla danych empirycznych, kwalifikacji klinicznej, rekrutacji, publikacji i samodzielnego artykułu o powielonym wyniku. [#45](https://github.com/MatPomGit/arc-neuro/issues/45) OPEN. Zależności P01/R01 nieukończone; nie blokują abstrakcyjnego generatora, blokują twierdzenia o walidacji pomiaru. Prywatne źródła UNAVAILABLE w zakresie audytu; nie sprawdzano ponownie ich dostępności. Audit-live/bootstrap NOT_RUN; odczyt GitHub działa. T01 GO (E5); T02 NOT_VERIFIED. IDEA/DEFER bez zmian.
 
-Wykonalność syntetyczna: Python na CPU, bez sprzętu, aplikacji, danych osobowych i wydatków. NO-GO dla danych empirycznych, kwalifikacji klinicznej, rekrutacji, publikacji i samodzielnego artykułu o powielonym wyniku. [#45](https://github.com/MatPomGit/arc-neuro/issues/45) OPEN. Zależności P01/R01 nieukończone; nie blokują abstrakcyjnego generatora, blokują twierdzenia o walidacji pomiaru. Prywatne źródła UNAVAILABLE w zakresie audytu; nie sprawdzano ponownie ich dostępności. Historyczna deklaracja DNS exit 128 niepotwierdzona w tej rewizji. Audit-live/bootstrap NOT_RUN; odczyt GitHub działa. Weryfikacja dokumentacyjna, nie pełne CI; ryzyko R1. T01 GO (E5); T02 NOT_VERIFIED. IDEA/DEFER bez zmian.
+T02 E2–E4: projekt SAP `da95c05a797b9c122dc699bf162c65272f31b638`, synchronizacja dokumentacji `93f1e7083473609813e044849ccd16531a312c9f`, reguły CI/MCSE `db6a1a960234a0005cc11d8de043868a3a8ed5ab`. Szczegóły w Git i study.md.
+
+T02 E5: GO metodologiczne dla syntetycznego T03 na podstawie `5dde4f1417ec894c3be2ccd35972c62119e6dd63`; definicje, estymand i SAP zapisane. CI run 47011322737 w toku przy odczycie; kompilacja NOT_VERIFIED. Bez zamrożenia empirycznego i zgody na merge. Skonsolidowano powtórzenia T01; wcześniejszy zapis zachowany w Git.
+
+T03 E5: GO na `8f6061cb72a66e3a45f38243fe5a458a9cac3051`; zapis 11/11 testów, 6/6 blob SHA. Szczegóły w historii Git, bez merge.
+
+T04 PARTIAL: [pilotaż](results/T04-pilot.md), [partie](results/batches), 5500/12000 prób (B=399); S01/S06 komplet, S02 N=200 komplet, N=500 połowa. Pozostało 6500. [Historyczne dowody](https://github.com/MatPomGit/arc-neuro/blob/2b16de31b97909f2553dfeb98e564040584c41ee/manuscripts/MSC-ADHD-P10/ROADMAP.md).
+
+F04: commity `f78a2b28d1831f32081444401316302ae1368ba5`, `48521694a310d33b48d27fa1819f0651a722b88b`: walidacja checkpointów, zgodność generatora v1/v2, blokada niepełnej agregacji. [CI 888](https://github.com/MatPomGit/arc-neuro/actions/runs/47049904312) dla `2b16de31b97909f2553dfeb98e564040584c41ee`: testy manuskryptów HEAD/merge PASS; nie odtworzenie benchmarku. T04 otwarte.

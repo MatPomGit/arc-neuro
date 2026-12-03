@@ -2,14 +2,36 @@
 
 **Program:** `arc-neuro` · **obszar:** `affect` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
 
+Właściciel naukowy (`scientific_owner`): Mateusz Pomianek.
+
 ## Projekt badania
 
 **Przedmiot:** Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Proponowany wynik główny:** Prawdopodobieństwo poprawnego wznowienia zadania po wyłączeniu adaptacji, w ciągu 30 s od standardowego zakłócenia (H2, zgodnie z [manuskryptem](main.tex) i [planem](study.yaml)). H1 dotyczy deklarowanej frustracji podczas treningu, ocenianej odrębnie po treningu. Estymand, kryteria poprawności, jednostka analizy i zasadność progu wymagają doprecyzowania przed akwizycją.
+- **Zakres i odrębność:** Wstępny audyt [T01](ROADMAP.md) potwierdza odrębność hipotez od MSC-AR-P08: wznowienie po zakłóceniu wobec poprawności nowego zadania po odroczeniu. Wznowienie nie jest swoistą miarą tolerancji frustracji. Pełna nowość i trafność konstruktu pozostają niepotwierdzone.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AR-P08`.
+
+## Operacjonalizacja T02 (projekt prospektywny)
+
+Ochrona przed dyskomfortem oznacza politykę redukującą trudność w odpowiedzi na zdefiniowany sygnał frustracji, a nie cechę uczestnika. Komparator aktywny utrzymuje wyzwanie w bezpiecznych granicach; warunek statyczny jest dodatkowym punktem odniesienia. Szczegóły polityk i granice bezpieczeństwa należą do T03.
+
+H1: frustracja sytuacyjna oznacza deklarowane nasilenie frustracji związanej z treningiem. Kandydat miary: pojedyncza skala numeryczna 0–10 (0: brak frustracji, 10: maksymalna odczuwana frustracja), bezpośrednio po treningu, z identycznym pytaniem w każdej grupie: „Jak silną frustrację odczuwałeś(-aś) podczas właśnie zakończonego treningu?” Nie jest to zwalidowana skala cechy. Kontrast: średnia w grupie redukcji trudności minus średnia w grupie utrzymania wyzwania; oczekiwany znak ujemny.
+
+H2: behawioralny wskaźnik tolerancji frustracji oznacza wznowienie działania po wspólnym zakłóceniu, bez adaptacji. Jednostka analizy: uczestnik, jedna uprzednio określona próba główna. Początek okna: moment ponownego udostępnienia działania po zakończeniu zakłócenia; zdarzenie: pierwsza poprawna odpowiedź zgodna z regułą zadania, do 30 s włącznie. Y=1 dla zdarzenia; Y=0 dla pełnego obserwowanego okna bez zdarzenia. Awaria, wycofanie zgody lub przerwanie ze względów bezpieczeństwa przed klasyfikacją oznaczają brak wyniku, nie automatycznie Y=0. Raportować przyczyny i liczebności według przydziału. Próg 30 s pochodzi z istniejącej H2, pozostaje roboczy; ocena wrażliwości i wykonalności przed zamrożeniem protokołu.
+
+Kandydat estymandu głównego: różnica marginalnych prawdopodobieństw Y=1 między przydziałem do utrzymania wyzwania a przydziałem do redukcji trudności, w populacji randomizowanej; oczekiwany znak dodatni. Analiza według przydziału; braki mogą być informacyjne, zwłaszcza przerwania bezpieczeństwa. Raportować je według przydziału i przyczyny; dla binarnego H2 przedstawić granice skrajne różnicy ryzyka, przypisując brakom w każdej grupie kolejno 0 lub 1. Nie zastępować tych granic analizą kompletnych przypadków. Dla H1 analogiczne granice wykorzystują zakres 0–10. Analizę główną i założenia identyfikacyjne ustalić przed akwizycją z uwzględnieniem zasad zgody i retencji danych. Wynik nie identyfikuje samodzielnie mechanizmu emocjonalnego. Kontrolować kompetencje bazowe przez pomiar przed randomizacją, rejestrować osobno latencję pierwszej próby działania (niezależnie od poprawności), poprawność i latencję pierwszej poprawnej odpowiedzi oraz deklarowaną frustrację; nie uzależniać głównego kontrastu od zmiennych potreningowych.
+
+Paradoks oznacza współwystępowanie oczekiwanych kierunków H1 i H2, a nie różnicę między wynikami o różnych jednostkach. Wniosek o paradoksie wymaga dowodów dla obu kontrastów; sam H2 nie wystarcza. Proponowana reguła koniunkcyjna (intersection-union test, IUT): oba jednostronne testy muszą odrzucić odpowiednio H0F: różnica średnich ≥ 0 i H0Y: różnica ryzyka ≤ 0 przy alfa=0,05 każdy. Globalne p to maksimum obu p; korekta Bonferroniego nie jest wymagana dla samej koniunkcji. Osobne twierdzenia potwierdzające poza koniunkcją wymagają odrębnej kontroli wielokrotności. Raportować oba efekty z przedziałami ufności i wrażliwość na braki; minimalne efekty praktyczne i plan mocy ustalić przed zamrożeniem. Brak danych, zgody i walidacji pomiaru; projekt nie jest zatwierdzonym protokołem.
+
+## Procedura T03
+
+[Projekt warunków i bezpieczeństwa](protocol/T03.md) oraz [model offline](protocol/policy.py). Parametry wymagają zatwierdzenia; model nie steruje ekspozycją ludzi.
+
+## Pomiar odroczony T04
+
+[Projekt retencji i bliskiego transferu](protocol/T04.md): proponowany T1 po 7 dniach, okno 6–8 dni, dwie równoważone próby bez adaptacji. Wyniki eksploracyjne; H2 pozostaje pierwszorzędowy. Okno T1: 144–192 godzin od zakończenia T0 do rozpoczęcia T1; poza oknem brak w analizie docelowej i osobna analiza wrażliwości. Kolejność losowana w zrównoważonych parach w obrębie grupy. Przy równoczesnym przerwaniu i odpowiedzi lub końcu okna pierwszeństwo ma przerwanie; przyczynę rejestrować odrębnie zgodnie ze zgodą. [Klasyfikator offline](protocol/transfer.py) służy wyłącznie testom syntetycznym.
 
 ## Stanowisko badawcze
 

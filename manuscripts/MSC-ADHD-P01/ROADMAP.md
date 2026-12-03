@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 | T05 | Oszacować efekt według zamrożonego estymandu; oddzielić wynik pilotażu od ewentualnego badania potwierdzającego. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: dokumentacyjny T02 po odbiorze T01. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+T02 E1–E3: [projekt i audyt](study.md), SAP, manuskrypt 0.1.1 i kontrakty na `287747d1f81f8dabb740e88a50ba47ec3820821d`; testy, odbiór i zamrożenie otwarte.
 
 ## Ustalenia historyczne (2026-11-30/12-01)
 

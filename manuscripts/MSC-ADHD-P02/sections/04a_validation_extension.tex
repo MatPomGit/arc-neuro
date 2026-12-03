@@ -1,6 +1,6 @@
 \section{Prospective Validation Extension}
 \subsection{Leakage prevention}
-The target is the scheduled child report that the preceding task block was too difficult. Predictor timestamps must precede the presentation of that check-in. The current response, subsequent task performance, and subsequent controller actions are prohibited as inputs. Both models use identical eligible prediction occasions.
+The target is the scheduled child report that the preceding task block was too difficult. The feature-window end, latest contributing sample, and feature availability time must each strictly precede presentation of that check-in on the monotonic session clock. Unknown timing or equality with the cutoff makes the feature ineligible, as specified in the primary analysis. The current response, subsequent task performance, and subsequent controller actions are prohibited as inputs. Both models use identical eligible prediction occasions.
 
 \subsection{Participant-level evaluation}
 A non-camera baseline model will be compared with an otherwise identical model augmented by local facial movement summaries. Outer evaluation splits are grouped by child. All scaling, feature selection, hyperparameter optimization, and calibration occur inside training participants. The primary comparison remains the equal-child-weighted paired log-loss difference defined earlier. Coverage and missing reports will be tabulated against all scheduled check-ins.

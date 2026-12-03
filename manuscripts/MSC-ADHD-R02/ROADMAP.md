@@ -6,11 +6,58 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R02 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R02 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
 | T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Ocenić ryzyko błędu, porównywalność urządzeń i heterogeniczność miar; nie łączyć nieporównywalnych efektów. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Opracować syntezę i jawne ograniczenia dowodów klinicznych oraz technicznych. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+T03: odbiór częściowy; wznowienie po uzyskaniu korpusu i niezależnej kwalifikacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## Dowody T01 (2026-12-03, audyt częściowy)
+
+Punkt odniesienia: HEAD `f3f625db3d73d110e232866bb1bd82c3b01022ce`, PR #113.
+
+| Obszar | Dowód | Ocena |
+| --- | --- | --- |
+| Pytanie i zakres | [review_protocol.yaml](review_protocol.yaml): pediatryczne ADHD/NDD, pomiar związany z zadaniem lub zdarzeniem; deklarowane zamrożenie 2026-10-01 | PASS dla istnienia definicji, nie dla niezależnego potwierdzenia daty |
+| Proweniencja wyszukiwania | [Methods](sections/02_methods.tex): deklarowane 828 rekordów, 30 kandydatów, 21 bez pełnego tekstu; nie odtworzono eksportu | PARTIAL |
+| Czułość wyszukiwania | Methods wskazuje brak pozytywnego rekordu kontrolnego DOI 10.3390/jpm12050731 oraz błędną kwalifikację przeglądu DOI 10.2196/84707 | PARTIAL; wymaga kontroli źródeł |
+| Bibliografia | [references.bib](references.bib) pusty w odczytanej rewizji | FAIL |
+| Odrębność wewnętrzna | [R01](../MSC-ADHD-R01/study.md) dotyczy miar czasowych powrotu do regulacji; [P05](../MSC-ADHD-P05/study.md) dotyczy walidacji pomiarów EEG. R02 mapuje warunki wiarygodności pomiaru na podstawie literatury | PARTIAL; nie jest dowodem nowości globalnej |
+| Odrębność zewnętrzna | DOI 10.2196/84707 jest kandydatem do porównania zakresu; wymagana weryfikacja pełnego tekstu i ekstrakcji domen | PARTIAL |
+| Raportowanie | Protokół wskazuje PRISMA 2020, Methods wskazuje PRISMA-ScR; uzgodnienie wymaga udokumentowanej decyzji bez nadpisywania zamrożonej wersji | PARTIAL |
+| Synteza | [Results](sections/04_results.tex) nie zawiera wyników | NOT_RUN |
+
+**Decyzja robocza:** GO warunkowe dla dalszego audytu, nie dla zatwierdzenia T01 ani odblokowania T02. Potencjalny wkład: mapowanie proweniencji znaczników zdarzeń, walidacji synchronizacji, dryfu, artefaktów i powtarzalności w istniejącym zakresie protokołu. Nie deklarować potwierdzonej nowości ani skuteczności klinicznej. Należy zweryfikować dostępność korpusu, zakres konkurencyjnych syntez oraz bibliografię. Nie zmieniono protokołu, statusu naukowego ani zgód. `audit-live`: UNAVAILABLE; testy repozytorium: NOT_RUN na etapie zapisu.
+
+### Odbiór T01 (2026-12-03)
+
+Decyzja GO dla wykonalności przeglądu, nie dla potwierdzenia globalnej nowości ani gotowości publikacyjnej. Zweryfikowano źródła wydawców: [Park i wsp., 2026](https://doi.org/10.2196/84707) obejmują 64 badania, w tym 8 dotyczących oceny interwencji i 5 monitorowania zadania/stanu; pokrycie zakresu jest znaczne. [Badanie kontrolne z 2022 r.](https://doi.org/10.3390/jpm12050731) obejmuje 73 dzieci (42 ADHD i 31 kontroli) w warunkach zadania o różnych tempach. Jest kandydatem do kwalifikacji, nie zatwierdzonym rekordem ekstrakcji. Uzupełniający przegląd [Wearables in ADHD](https://doi.org/10.3390/diagnostics15182359) ma szerszy zakres modalności. R02 wymaga skoncentrowania syntezy na technicznej wiarygodności wnioskowania czasowego zgodnie z istniejącym pytaniem; nie deklaruje się pierwszeństwa. Odtworzenie korpusu oraz pełna kwalifikacja należą do T03. Brak dostępu do pierwotnego eksportu nie blokuje ponownego wyszukiwania. T02 odblokowane; protokół i status naukowy bez zmian. CI poprzedniego HEAD w toku, audit-live UNAVAILABLE; odbiór naukowy T01 nie stanowi zgody na merge.
+
+### Dowody T02 (2026-12-03)
+
+[Protokół](review_protocol.yaml) zawiera datowane doprecyzowania definicji, populacji i kwalifikacji, zachowujące historyczne pola pierwszej fazy wyszukiwania. [Methods](sections/02_methods.tex) i [study.yaml](study.yaml) uzgodniono z zakresem zamrożenia oraz raportowaniem PRISMA-ScR (DOI 10.7326/M18-0850). Brak nowego liczbowego progu kanałów; niejednoznaczne przypadki wymagają rozstrzygnięcia. Bibliografia była niepusta przy ponownym odczycie, więc wcześniejszy zapis FAIL nie opisuje aktualnej zawartości. Odbiór E5 i testy pozostają otwarte; T03 nadal BLOCKED.
+
+### Odbiór T02 (2026-12-03)
+
+PASS dla kryterium naukowego: jawne definicje i kryteria zapisano w protokole i uzgodniono z opisem metod; kontrola źródłowa na HEAD `eee7055f70de8d5cfd11d7a60ed20134fce0258c`. Zachowano pierwotne pola i datowano doprecyzowania po pierwszym wyszukiwaniu. PRISMA-ScR wskazano jako standard końcowego raportowania. Niejednoznaczne przypadki niskokanałowego EEG pozostają do rozstrzygnięcia podczas kwalifikacji; brak arbitralnego progu liczbowego. T03 odblokowane. Nie potwierdzono niezależnej kwalifikacji, kompletności źródeł ani wyników. CI na kontrolowanym HEAD w toku (run 47038099522), kompilacja LaTeX niezweryfikowana; odbiór naukowy nie jest odbiorem integracyjnym ani zgodą na merge.
+
+### Dowody T03 (2026-12-03)
+
+[Procedura](analysis/README.md), [pilotaż PubMed](analysis/pubmed_search.py) i [testy offline](tests/test_pubmed_search.py) dokumentują dwa warianty zapytania, kontrolę kompletności, proweniencję, deduplikację po PMID, niezależną kwalifikację i ekstrakcję z lokalizatorem dowodu. Testy i wyszukiwanie na żywo jeszcze NOT_RUN; dostęp do innych baz i niezależnej oceny niepotwierdzony. Nie przypisano żadnych rekordów do zbioru włączonego. T03 IN_PROGRESS; T04 BLOCKED.
+
+### Walidacja T03 (2026-12-03)
+
+Na HEAD `16189f0416dc0f874ebfef9b48574032d1039458` odtworzono lokalnie oba pliki Python, potwierdzając zgodność Git blob SHA (`8580a82967904e2df0d9f526c5ca207fdd8cddc5`, `6119df1d291dd33b1d36d60f27450099d105f514`). Python 3.13: `python -m unittest discover -s tests -v` w izolowanej kopii manuskryptu: 6/6 PASS. Próba pilotażu 04:56 UTC: błąd DNS NCBI (`URLError`, Errno -3), manifest FAILED, brak pobranych odpowiedzi i brak ustalonej liczebności. Dostęp do API w tym środowisku UNAVAILABLE; nie jest to zerowy wynik wyszukiwania. CI kontrolowanego HEAD w toku (47038726619). Niezależna kwalifikacja i ekstrakcja nadal niewykonane; T03 otwarte. Nie zmieniono protokołu ani statusu naukowego.
+
+### Odbiór częściowy T03 (2026-12-03)
+
+Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszukiwanie systematyczne i niezależna kwalifikacja nieukończone. Pilotaż ręcznej ekstrakcji, nie wynik systematycznego wyszukiwania: [PMC10349902](https://pmc.ncbi.nlm.nih.gov/articles/PMC10349902/), sekcja metod rejestracji EEG: BioSemi ActiveTwo, siedem lokalizacji skalpowych Fz, FCz, Cz, Pz, Oz, F3, F4 oraz CMS/DRL i elektrody mastoidalne; referencja online CMS, zadanie Go/No-Go. Kwalifikacja UNCLEAR, nie potwierdzono kryterium niskokanałowości w pełnej ocenie ani kompletności ekstrakcji artefaktów; brak niezależnego recenzenta. Próba dostępu przez DOI 10.3390/jpm12050731 nie powiodła się w narzędziu przeglądania; nie oznacza braku publikacji. T03 pozostaje IN_PROGRESS, T04 BLOCKED. Kontynuować dostępne wyszukiwanie i ekstrakcję, bez deklarowania kompletności.
+
+### Odbiór pilotażu T03 (2026-12-03)
+
+[CSV](analysis/pilot_extraction.csv): 21 wierszy Chen 2022 (19 REPORTED, 2 NOT_ASSESSED), pojedyncza ekstrakcja AI. Nowi kandydaci: [PMID 38247413](https://pmc.ncbi.nlm.nih.gov/articles/PMC10811401/), [PMID 41368620](https://pmc.ncbi.nlm.nih.gov/articles/PMC12683163/) z rozpoznawczego wyszukiwania web, nie systematycznego. Sprawdzić nakładanie prób. T03 otwarte; CI 47039236128 w toku.
+
+**E5:** CSV 56/56 poprawnych strukturalnie (50 REPORTED, 6 NOT_ASSESSED), 3 raporty. T03 BLOCKED: korpus, niezależna ocena i nakładanie prób nierozstrzygnięte. T04 BLOCKED.

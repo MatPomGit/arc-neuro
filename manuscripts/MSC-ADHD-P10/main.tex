@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 0.1.1 | 3 grudnia 2026}
 
 \begin{document}
 
@@ -48,13 +49,24 @@ Koncepcja ma status IDEA i DEFER. Nie wskazano zatwierdzonego protokołu, kanoni
 
 Pierwszorzędowy wskaźnik: bezwzględne obciążenie oszacowania skumulowanej częstości poprawnego powrotu do 30 s.
 
-W symulacji referencją jest prawdopodobieństwo zadane przez generator. Należy oddzielić administracyjny koniec okna, definitywne porzucenie i utratę pomiaru; zależną od niewidocznego stanu utratę obserwacji zbada analiza wrażliwości. Porównanie obejmie scenariusz kontrolny bez zdarzeń konkurencyjnych.
+Jednostką analizy jest kwalifikowany epizod, a początek ryzyka ($t=0$) stanowi rozpoczęcie fazy powrotu do celu. W symulacji epizody są niezależne. Pierwsze zdarzenie ma typ $J=1$ dla poprawnego powrotu lub $J=2$ dla definitywnego porzucenia uniemożliwiającego powrót w tym epizodzie. Przejściowa przerwa nie jest porzuceniem. Pełne okno bez zdarzenia kończy się administracyjnie w 30 s; zdarzenie dokładnie w 30 s jest wliczane. Utrata obserwacji nie stanowi dowodu porzucenia. Nierozstrzygnięte typy i kolejność zdarzeń pozostają nieznane.
+
+Estymand to $F_R(30)=P(T\leq 30,J=1)$. W generatorze czasy ryzyk są niezależne warunkowo względem binarnej kowariaty $X$. Prawda warunkowa wynosi
+\[
+F_R(t\mid X)=\frac{\lambda_R}{\lambda_R+\lambda_A}
+(1-\exp[-(\lambda_R+\lambda_A)t]).
+\]
+Prawdę marginalną wyznacza średnia po rozkładzie $X$. Planowane scenariusze obejmują brak konkurencji, porzucenie, niezależne cenzorowanie, cenzorowanie zależne od obserwowanej i ukrytej kowariaty oraz luki obserwacji. Szczegółowe parametry prospektywne podano w \texttt{study.md}.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
 \section{Plan analizy}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+Porównanie obejmuje dopełnienie estymatora Kaplana i Meiera (ryzyko netto), estymator Aalena i Johansena (CIF przy niezależnym cenzorowaniu) oraz jego wariant IPCW przy warunkowej niezależności cenzorowania, dodatniości i adekwatnym modelu wag. Model wag będzie ponownie dopasowywany w każdej próbie bootstrapowej. W scenariuszu bez konkurencji pierwsze dwa estymatory powinny być zgodne na tych samych dokładnych danych.
+
+Główną miarą jest $|\overline{\widehat F_R(30)}-F_R(30)|$, a nie średni błąd bezwzględny. Raportowane będą także obciążenie ze znakiem, pokrycie nominalnego przedziału 95\%, błąd Monte Carlo i mianowniki wraz z nieudanymi replikacjami. Plan zakłada $N=200$ i $500$, 1000 replikacji oraz 399 prób bootstrapowych na replikację; adekwatność precyzji podlega ocenie.
+
+Przedział czasu $(L,U]$ zachowuje się bez imputacji punktowej w analizie głównej. Znany pierwszy powrót z $U\leq30$ rozstrzyga wynik horyzontowy; nierozstrzygnięty wynik uwzględnia się przez granice udziału potwierdzonych powrotów i udziału potwierdzonych powrotów powiększonego o wszystkie nierozstrzygnięte epizody. Są to granice identyfikacyjne, nie przedziały ufności. Przy cenzorowaniu zależnym od nieobserwowanego stanu nie zakłada się identyfikacji punktowej. Plan nie jest jeszcze zamrożony.
 
 \section{Wyniki}
 
