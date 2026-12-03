@@ -6,11 +6,13 @@ from dataclasses import dataclass
 class Outcome:
     value: int | None
     reason: str
+    interruption: str | None = None
 
 
 def classify(*, observed_ms, correct_ms=None, interruption=None):
     """Times are integer milliseconds relative to availability of action.
-    interruption denotes loss of observation before classification.
+    interruption occurs at observed_ms; ties favor interruption.
+    Withdrawal suppresses the outcome regardless of timing.
     """
     if type(observed_ms) is not int or observed_ms < 0:
         raise ValueError("invalid observation duration")
@@ -20,12 +22,13 @@ def classify(*, observed_ms, correct_ms=None, interruption=None):
     if interruption not in (None, "safety", "withdrawal", "technical"):
         raise ValueError("invalid interruption")
     if interruption == "withdrawal":
-        return Outcome(None, "withdrawal")
-    if correct_ms is not None and correct_ms <= 30000:
-        return Outcome(1, "correct")
-    if observed_ms >= 30000:
-        return Outcome(0, "window_complete")
-    return Outcome(None, interruption or "incomplete")
+        return Outcome(None, "withdrawal", interruption)
+    if (correct_ms is not None and correct_ms <= 30000
+            and (interruption is None or correct_ms < observed_ms)):
+        return Outcome(1, "correct", interruption)
+    if observed_ms > 30000 or (observed_ms == 30000 and interruption is None):
+        return Outcome(0, "window_complete", interruption)
+    return Outcome(None, interruption or "incomplete", interruption)
 
 
 def visit_window(elapsed_ms):
