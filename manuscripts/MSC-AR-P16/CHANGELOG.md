@@ -11,3 +11,7 @@ T02: doprecyzowano robocze definicje H1/H2, jednostkę analizy, estymandy oraz k
 ## 2026-12-03: 0.1.2 (szkic)
 
 T02/E4: rozdzielono latencję pierwszej próby od poprawności, doprecyzowano pytanie H1, dodano roboczą regułę IUT i granice wrażliwości na braki. W study.md i study.yaml jawnie wskazano właściciela naukowego. Bez zmiany hipotez, zgód i statusu naukowego.
+
+## 2026-12-03: 0.1.3 (szkic)
+
+T04/E4: doprecyzowano odroczony pomiar eksploracyjny, równoważenie kolejności, okno czasowe i pierwszeństwo przerwania. Bez zmiany H1/H2 i statusu naukowego.
