@@ -2,6 +2,8 @@
 
 **Program:** `arc-neuro` · **obszar:** `affect` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
 
+Właściciel naukowy (`scientific_owner`): Mateusz Pomianek.
+
 ## Projekt badania
 
 **Przedmiot:** Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji.
@@ -15,13 +17,13 @@
 
 Ochrona przed dyskomfortem oznacza politykę redukującą trudność w odpowiedzi na zdefiniowany sygnał frustracji, a nie cechę uczestnika. Komparator aktywny utrzymuje wyzwanie w bezpiecznych granicach; warunek statyczny jest dodatkowym punktem odniesienia. Szczegóły polityk i granice bezpieczeństwa należą do T03.
 
-H1: frustracja sytuacyjna oznacza deklarowane nasilenie frustracji związanej z treningiem. Kandydat miary: pojedyncza skala numeryczna 0–10 (0: brak frustracji, 10: maksymalna odczuwana frustracja), bezpośrednio po treningu, z identycznym pytaniem w każdej grupie. Nie jest to zwalidowana skala cechy. Kontrast: średnia w grupie redukcji trudności minus średnia w grupie utrzymania wyzwania; oczekiwany znak ujemny.
+H1: frustracja sytuacyjna oznacza deklarowane nasilenie frustracji związanej z treningiem. Kandydat miary: pojedyncza skala numeryczna 0–10 (0: brak frustracji, 10: maksymalna odczuwana frustracja), bezpośrednio po treningu, z identycznym pytaniem w każdej grupie: „Jak silną frustrację odczuwałeś(-aś) podczas właśnie zakończonego treningu?” Nie jest to zwalidowana skala cechy. Kontrast: średnia w grupie redukcji trudności minus średnia w grupie utrzymania wyzwania; oczekiwany znak ujemny.
 
 H2: behawioralny wskaźnik tolerancji frustracji oznacza wznowienie działania po wspólnym zakłóceniu, bez adaptacji. Jednostka analizy: uczestnik, jedna uprzednio określona próba główna. Początek okna: moment ponownego udostępnienia działania po zakończeniu zakłócenia; zdarzenie: pierwsza poprawna odpowiedź zgodna z regułą zadania, do 30 s włącznie. Y=1 dla zdarzenia; Y=0 dla pełnego obserwowanego okna bez zdarzenia. Awaria, wycofanie zgody lub przerwanie ze względów bezpieczeństwa przed klasyfikacją oznaczają brak wyniku, nie automatycznie Y=0. Raportować przyczyny i liczebności według przydziału. Próg 30 s pochodzi z istniejącej H2, pozostaje roboczy; ocena wrażliwości i wykonalności przed zamrożeniem protokołu.
 
-Kandydat estymandu głównego: różnica marginalnych prawdopodobieństw Y=1 między przydziałem do utrzymania wyzwania a przydziałem do redukcji trudności, w populacji randomizowanej; oczekiwany znak dodatni. Analiza według przydziału; strategia braków wymaga dopracowania przed akwizycją. Wynik nie identyfikuje samodzielnie mechanizmu emocjonalnego. Kontrolować kompetencje bazowe przez pomiar przed randomizacją, rozdzielić poprawność od latencji i od deklarowanej frustracji; nie uzależniać głównego kontrastu od zmiennych potreningowych.
+Kandydat estymandu głównego: różnica marginalnych prawdopodobieństw Y=1 między przydziałem do utrzymania wyzwania a przydziałem do redukcji trudności, w populacji randomizowanej; oczekiwany znak dodatni. Analiza według przydziału; braki mogą być informacyjne, zwłaszcza przerwania bezpieczeństwa. Raportować je według przydziału i przyczyny; dla binarnego H2 przedstawić granice skrajne różnicy ryzyka, przypisując brakom w każdej grupie kolejno 0 lub 1. Nie zastępować tych granic analizą kompletnych przypadków. Dla H1 analogiczne granice wykorzystują zakres 0–10. Analizę główną i założenia identyfikacyjne ustalić przed akwizycją z uwzględnieniem zasad zgody i retencji danych. Wynik nie identyfikuje samodzielnie mechanizmu emocjonalnego. Kontrolować kompetencje bazowe przez pomiar przed randomizacją, rejestrować osobno latencję pierwszej próby działania (niezależnie od poprawności), poprawność i latencję pierwszej poprawnej odpowiedzi oraz deklarowaną frustrację; nie uzależniać głównego kontrastu od zmiennych potreningowych.
 
-Paradoks oznacza współwystępowanie oczekiwanych kierunków H1 i H2, a nie różnicę między wynikami o różnych jednostkach. Wniosek o paradoksie wymaga dowodów dla obu kontrastów; sam H2 nie wystarcza. Przed zamrożeniem ustalić regułę wnioskowania łącznego, niepewność, minimalne efekty i obsługę braków. Brak danych, zgody i walidacji pomiaru; projekt nie jest zatwierdzonym protokołem.
+Paradoks oznacza współwystępowanie oczekiwanych kierunków H1 i H2, a nie różnicę między wynikami o różnych jednostkach. Wniosek o paradoksie wymaga dowodów dla obu kontrastów; sam H2 nie wystarcza. Proponowana reguła koniunkcyjna (intersection-union test, IUT): oba jednostronne testy muszą odrzucić odpowiednio H0F: różnica średnich ≥ 0 i H0Y: różnica ryzyka ≤ 0 przy alfa=0,05 każdy. Globalne p to maksimum obu p; korekta Bonferroniego nie jest wymagana dla samej koniunkcji. Osobne twierdzenia potwierdzające poza koniunkcją wymagają odrębnej kontroli wielokrotności. Raportować oba efekty z przedziałami ufności i wrażliwość na braki; minimalne efekty praktyczne i plan mocy ustalić przed zamrożeniem. Brak danych, zgody i walidacji pomiaru; projekt nie jest zatwierdzonym protokołem.
 
 ## Stanowisko badawcze
 
