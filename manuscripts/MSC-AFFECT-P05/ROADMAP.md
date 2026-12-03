@@ -22,7 +22,7 @@ Incremental task-demand information above movement-only controls, cross-session 
 
 ## M0
 
-Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
+Stan: NOT_VERIFIED. Dowód częściowy: [audyt literatury i dostępu Leap](../../docs/literature/P05-evidence.md), commit `7c6a7c4683fe1d89c92c5a26f7534a4e9342bdf0`. E1: PARTIAL; przegląd ukierunkowany, aparatura i prawa NOT_VERIFIED, brak odbioru GO dla pomiarów.
 
 ### Paper milestone P05-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
