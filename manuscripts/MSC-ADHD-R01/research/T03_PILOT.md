@@ -11,3 +11,18 @@ Kontrola przy tworzeniu: zgodność liczby pól i unikalność czterech ID. Test
 ## E2: walidacja, 2026-12-03
 
 Na podstawie HEAD fcb8edc7241c1bd61612e91fb0e6426e290128be odtworzono lokalnie dwa pliki, sprawdzając zgodność SHA blob: schemat 7289e5eeac7d3f9e1d6d9776eed6d06a3159baf5 i macierz 9820daa4543308972c3e8b82d81c3ebfe50475fc. Python 3.13.5: 6/6 testów PASS (schemat, rekordy, komórki, kody nieustalonych reguł, rodziny miar, proweniencja). Wersję testu z dostosowanymi ścieżkami zapisano w test_t03_pilot.py (commit d71d7d534773b5fa41f554f5cfe078004050acea). Uruchomienie z katalogu repozytorium: `python manuscripts/MSC-ADHD-R01/research/test_t03_pilot.py -v`. Lokalny test wykonano na kopiach o identycznych SHA blob, przed dostosowaniem ścieżek do repozytorium. Nie jest to dowód CI ani niezależna weryfikacja pełnych tekstów. Nie zmieniono protokołu, zależności T03 ani formalnych liczebności PRISMA. Pełne T03 BLOCKED.
+
+## E3: przegląd krytyczny, 2026-12-03
+
+Rewizja wejściowa 5f7513d09e170b7a35231fed5d71e0f5c0c91c5b. Przegląd dokumentacyjny macierzy, kodu testu i protokołu, nie nowa niezależna ekstrakcja pełnych tekstów.
+
+| Problem | Ocena | Korekta do E4 |
+| --- | --- | --- |
+| Początek recovery a początek pojedynczego RT | PARTIAL | Altmann 2007: koniec przerwania jest początkiem trajektorii; kolejne RT są odstępami między odpowiedziami, nie nowymi początkami recovery. |
+| Rozdzielczość pomiaru a oś obserwacji | PARTIAL | Indeks prób i cztery opóźnienia eksperymentalne nie ustalają rozdzielczości zegara. Pole sampling_resolution kodować NOT_VERIFIED, opis osi zachować w notes lub endpoint_formula_or_rule. |
+| Stan referencyjny | PARTIAL | Rozróżnić późniejsze pozycje i warunki porównawcze od indywidualnego poziomu sprzed perturbacji. Nie wyprowadzać stabilizacji z nieistotności kontrastu. |
+| Populacja | PARTIAL | Określenie University students dla dwóch rekordów Altmann nie ma jawnego uzasadnienia w audycie T02. Do weryfikacji źródłowej; bez dowodu zastąpić Humans i oznaczyć szczegóły NOT_VERIFIED. |
+| Reguły końca i cenzorowanie | PASS pilotażowe | NOT_ESTABLISHED nie oznacza braku reguły w całej publikacji ani zaobserwowanego zdarzenia powrotu. |
+| Testy | PARTIAL | Testy sprawdzają kontrakt migawki czterech rekordów, nie prawdziwość twierdzeń ani ogólną poprawność ekstrakcji. Nazwa test_no_fabricated_terminal_rules sugeruje silniejszą gwarancję niż asercje; zmienić na test_unestablished_terminal_rule_codes. |
+
+Nie modyfikować kanonicznego schematu ani protokołu. E4: skorygować przypisanie osi i początku, ostrożnie zakodować populację, poprawić nazwę testu i uruchomić dokładny zapisany test na zweryfikowanych plikach. Pełne T03 BLOCKED, T02 PARTIAL. Brak podstaw do syntezy ilościowej lub odblokowania T04.
