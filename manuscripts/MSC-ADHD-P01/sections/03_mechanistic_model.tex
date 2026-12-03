@@ -214,7 +214,7 @@ r=k,\ldots,k+w-1
 \right\},
 \]
 
-where \(w\) is the required number of consecutive qualifying score updates and the complete confirming run must be observed before the censoring boundary.
+where \(w\) is the required number of consecutive qualifying score updates. An uncomputable update breaks the run, and confirmation must occur strictly before the monitoring boundary.
 
 The primary performance-recovery latency is
 
@@ -244,7 +244,7 @@ T_{\mathrm{pre}}^{(e)}+T_{\mathrm{rec}}^{(e)}.
 
 Thus \(T_{\mathrm{rec}}\) is anchored to the onset of measurable post-regulation task performance rather than challenge onset. \(T_{\mathrm{pre}}\) captures the challenge-to-monitoring interval, including the pause/orient/strategy sequence, while \(T_{\mathrm{total}}\) describes the complete challenge-to-stable-return cycle. This decomposition prevents a longer strategy from mechanically appearing as slower post-regulation performance recovery.
 
-If no complete qualifying stability run is confirmed before \(t_m^{(e)}+c_e\), the primary \(T_{\mathrm{rec}}^{(e)}\) observation is right-censored at \(c_e\). Censoring is therefore anchored to recovery-monitoring onset, not challenge onset.
+If no complete qualifying stability run is confirmed before \(t_m^{(e)}+c_e\), a fully observed valid event is administratively unconfirmed. Its bounded operational endpoint is \(Y_e=c_e\), not an observed recovery latency. A run may have begun before the boundary without being confirmed; hence latent threshold entry is not right-censored at \(c_e\) in the usual survival-analysis sense. Time to actual confirmation can be administratively right-censored at \(c_e\) in a sensitivity analysis. Missing or scientifically invalid events have no observed \(Y_e\). The horizon is anchored to recovery-monitoring onset, not challenge onset.
 
 The initial candidate implementation uses two distinct 12-valid-trial references with different roles: an immediate current-rule eligibility window before a candidate challenge and a stable target-rule recovery reference collected during \texttt{RULE\_CALIBRATION}. Only the latter normalizes \(B\), \(S\), and \(V\). Recovery itself is evaluated with an 8-valid-trial rolling postchallenge window updated every valid trial. The 12/8 counts are explicit Phase 0 measurement hypotheses rather than established psychometric constants. The final feature model, \(\delta\), \(w\), \(c_e\), and window definitions are frozen before Phase 1 inferential use.
 
