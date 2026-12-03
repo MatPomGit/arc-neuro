@@ -44,3 +44,7 @@ Zweryfikowano siedem identyfikatorów macierzy w serwisach wydawców i PubMed; a
 ## T02: projekt operacjonalizacji (E1, 2026-12-03)
 
 W [study.md](study.md) zapisano kandydatów definicji H1 i H2, jednostkę analizy, kontrasty, klasyfikację zdarzenia w oknie 30 s oraz rozróżnienie niepowodzenia od braku obserwacji. Dowód zapisu: [commit f2d300e](https://github.com/MatPomGit/arc-neuro/commit/f2d300e788e242b4d80be96e4ee16ab6064965c0). Skala 0–10 jest propozycją, nie zwalidowanym instrumentem. T02 pozostaje NOT_VERIFIED: wymaga synchronizacji planu formalnego i manuskryptu oraz odbioru. Bez zamrożenia protokołu, akwizycji i zmiany statusu naukowego.
+
+## T02: synchronizacja (E2, 2026-12-03)
+
+Uzupełniono [study.yaml](study.yaml) i [main.tex](main.tex) zgodnie z projektem T02 w study.md. Dowody: [plan formalny](https://github.com/MatPomGit/arc-neuro/commit/43dfb31c135d9d56c64d7cb17bd5c0edfdb4c0a0), [manuskrypt](https://github.com/MatPomGit/arc-neuro/commit/129545a0e171ec7e6d9f979b52e6dcb60774d40c). Zachowano hipotezy; populacja i liczebność pozostają nieustalone, protokół niezamrożony. T02 NOT_VERIFIED do recenzji i odbioru. Kompilacja i CI niepotwierdzone.
