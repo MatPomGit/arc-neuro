@@ -2,13 +2,8 @@
 import argparse
 import json
 from pathlib import Path
-from batch import digest, source_digest
-
-
-def expected_methods(scenario):
-    if scenario["observation"] == "interval_gap":
-        return {"bounds"}
-    return {"AJ", "1-KM", "IPCW-AJ"} if scenario["observe_x"] else {"AJ", "1-KM"}
+from batch_generator import digest, source_digest
+from checkpoint_validation import expected_methods, validate_checkpoint
 
 
 def collect(cfg, batches, require_complete=True):
@@ -19,27 +14,14 @@ def collect(cfg, batches, require_complete=True):
                 for rep in range(cfg["replications"])
                 for method in expected_methods(scenario)}
     rows = {}
-    config_hash, source_hash = digest(cfg), source_digest()
+    config_hash = digest(cfg)
+    sources = set()
     for b in batches:
-        sid, n = b["scenario"], b["n"]
-        start, stop = b["start"], b["stop"]
-        if (b.get("synthetic") is not True or b["config_sha256"] != config_hash
-                or b.get("source_sha256") != source_hash
-                or b["bootstrap"] != cfg["bootstrap"]
-                or sid not in scenarios or n not in cfg["sample_sizes"]
-                or not 0 <= start < stop <= cfg["replications"]):
-            raise ValueError("Incompatible checkpoint")
-        keys = {(sid, n, i, m) for i in range(start, stop)
-                for m in expected_methods(scenarios[sid])}
-        seen = set()
-        for row in b["rows"]:
-            key = (row["scenario"], row["n"], row["replication"], row["method"])
-            if key not in keys or key in seen or key in rows:
-                raise ValueError("Unexpected, duplicate or overlapping checkpoint row")
-            seen.add(key)
-            rows[key] = row
-        if seen != keys:
-            raise ValueError("Incomplete checkpoint")
+        checked = validate_checkpoint(cfg, b)
+        if rows.keys() & checked.keys():
+            raise ValueError("Overlapping checkpoint row")
+        rows.update(checked)
+        sources.add(b["source_sha256"])
     completed = sum(all((sid, n, i, m) in rows for m in expected_methods(s))
                     for sid, s in scenarios.items() for n in cfg["sample_sizes"]
                     for i in range(cfg["replications"]))
@@ -47,7 +29,9 @@ def collect(cfg, batches, require_complete=True):
     if require_complete and not complete:
         raise ValueError(f"Incomplete benchmark: {len(rows)}/{len(expected)} rows")
     return dict(synthetic=True, complete=complete, config=cfg,
-                config_sha256=config_hash, source_sha256=source_hash,
+                config_sha256=config_hash,
+                source_sha256=next(iter(sources)) if len(sources) == 1 else None,
+                source_sha256s=sorted(sources), generator_sha256=source_digest(),
                 replications=cfg["replications"], bootstrap=cfg["bootstrap"],
                 completed_trials=completed,
                 planned_trials=len(scenarios)*len(cfg["sample_sizes"])*cfg["replications"],
