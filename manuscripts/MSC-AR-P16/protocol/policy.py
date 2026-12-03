@@ -1,10 +1,9 @@
 """Offline synthetic policy model. Not a participant-facing safety system."""
 from dataclasses import dataclass
-from math import isfinite
 
 
 def number(value, low, high):
-    return type(value) in (int, float) and isfinite(value) and low <= value <= high
+    return type(value) in (int, float) and low <= value <= high
 
 
 @dataclass(frozen=True)
@@ -35,6 +34,7 @@ class State:
     level: int
     blocks: int = 0
     stopped: bool = False
+    completed: bool = False
 
 
 @dataclass(frozen=True)
@@ -46,26 +46,34 @@ class Decision:
 def step(config, state, group, *, accuracy, frustration, safety_ok,
          stop_requested=False, adverse_event=False):
     """Pure transition at block boundary; all input is synthetic."""
-    if state.stopped:
-        return Decision(state, "already_stopped")
     if (type(state.level) is not int or
             not config.minimum <= state.level <= config.maximum or
-            type(state.blocks) is not int or state.blocks < 0):
+            type(state.blocks) is not int or not 0 <= state.blocks <= config.max_blocks
+            or type(state.stopped) is not bool
+            or type(state.completed) is not bool
+            or (state.stopped and state.completed)
+            or (state.completed and state.blocks != config.max_blocks)
+            or (not state.completed and not state.stopped and state.blocks == config.max_blocks)):
         raise ValueError("invalid state")
+    if state.stopped:
+        return Decision(state, "already_stopped")
+    if state.completed:
+        return Decision(state, "already_completed")
+    blocks = state.blocks + 1
     def stop(reason):
-        return Decision(State(state.level, state.blocks, True), reason)
+        return Decision(State(state.level, blocks, stopped=True), reason)
     if (safety_ok is not True or stop_requested is not False
             or adverse_event is not False
             or not number(frustration, 0, 10)):
         return stop("safety")
     if frustration >= config.stop_threshold:
         return stop("threshold")
-    if state.blocks + 1 >= config.max_blocks:
-        return stop("block_limit")
     if group not in ("R", "W", "S"):
         return stop("invalid_group")
     if not number(accuracy, 0, 1):
         return stop("invalid_accuracy")
+    if blocks == config.max_blocks:
+        return Decision(State(state.level, blocks, completed=True), "block_limit")
     delta = 0
     reason = "static"
     if group != "S":
@@ -76,4 +84,4 @@ def step(config, state, group, *, accuracy, frustration, safety_ok,
             delta = -1 if group == "R" else min(delta, 0)
             reason = "frustration"
     level = max(config.minimum, min(config.maximum, state.level + delta))
-    return Decision(State(level, state.blocks + 1), reason)
+    return Decision(State(level, blocks), reason)
