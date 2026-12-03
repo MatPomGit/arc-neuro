@@ -26,3 +26,25 @@ Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokument
 - bilateral audio study design: Specify acoustic matching, counterbalancing, tolerability and safety controls. Validate physical playback separately from psychological outcomes.
 
 Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.
+
+
+## T01. Macierz dowodów E1 (2026-12-03)
+
+Audyt celowany, nie przegląd systematyczny. Rewizja źródłowa: `c32fa6785acf5377c427fc3b22c6372d684db2e4`. Wyszukiwanie publiczne: ADHD + auditory stimulation/white noise; alternating bilateral auditory stimulation + working memory/EMDR; WHO/ITU safe listening. Odczyt streszczeń i dokumentacji, bez formalnej oceny ryzyka bias.
+
+| Dowód | Wniosek i granica przenoszenia |
+| --- | --- |
+| [PMID 38428577](https://pubmed.ncbi.nlm.nih.gov/38428577/) | Metaanaliza 13 badań, 335 uczestników: niewielki efekt szumu białego/różowego na wykonanie zadań w ADHD lub przy problemach uwagowych; nie testuje naprzemienności ani recovery. |
+| [PMID 21147478](https://pubmed.ncbi.nlm.nih.gov/21147478/), [PMID 23174428](https://pubmed.ncbi.nlm.nih.gov/23174428/) | Wyniki nie uzasadniają równoważności bodźców słuchowych i ruchów oczu; mechanizm pamięci roboczej pozostaje hipotezą. |
+| [PMID 25165974](https://pubmed.ncbi.nlm.nih.gov/25165974/), [PMID 32271126](https://pubmed.ncbi.nlm.nih.gov/32271126/) | Badania mechanizmów emocjonalnych i neuronalnych związanych z naprzemiennym dźwiękiem; pośrednie względem dzieci z ADHD, bez dowodu skuteczności klinicznej P03. |
+| [ITU H.870](https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=14953), [H.872](https://www.itu.int/epublications/publication/itu-t-h-872-2024-10-safe-listening-for-video-gameplay-and-esports) | Ramy bezpieczeństwa odsłuchu i dozymetrii; nie zastępują kwalifikacji słuchawek, tolerancji indywidualnej i zgody etycznej. |
+| [Model](sections/02_experimental_model.tex), [analiza](sections/04_analysis.tex), [randomizacja](sections/04a_randomization_sensitivity.tex) | A-B: kontrast naprzemienności; B-C: dźwięk/rytm łącznie. Estymand RMST ważony uczestnikiem; stop bezpieczeństwa jako zdarzenie złożone, brak telemetrii odrębnie. Wymaga zamrożenia definicji, horyzontu i planu analizy. |
+| [Kontrola](contracts/docs/active_control_specification.md), [telemetria](contracts/docs/telemetry_specification.md), [bezpieczeństwo](contracts/docs/safety_interaction_rules.md) | Kontrakty wspólne nie potwierdzają fizycznej gotowości ani izolacji kontrastu A-B. Kontrola P01 nie jest kontrolą akustyczną P03. |
+
+### Odrębność wewnętrzna
+
+P01: mechanizm zamkniętej pętli i wspólny pomiar recovery; P02: inkrementalna predykcja z mimiki; P05: synchronizacja EEG; P06: przyrost predykcji multimodalnej; P07: dobór strategii zależnie od kontekstu; P08: transfer poza grę. P03 izoluje manipulację akustyczną, nie waliduje predyktora ani transferu. Wspólne zdarzenia i uczestnicy nie stanowią niezależnej replikacji. P04: study.md niedostępny w sprawdzanej rewizji (404); odrębność względem P04 wymaga uzupełnienia. Nowość globalna niepotwierdzona; w celowanym wyszukiwaniu nie zidentyfikowano bezpośredniego badania identycznego kontrastu i populacji, co nie dowodzi jego nieistnienia.
+
+### Wykonalność i decyzja
+
+GO warunkowe dla opracowania protokołu, NO-GO dla ekspozycji uczestników i interpretacji klinicznej. Przed odbiorem T01 należy uzupełnić P04 i weryfikację źródeł. Przed ekspozycją: kwalifikacja urządzeń, pomiar energii per kanał i poziomów fizycznych, dopasowanie rytmu i saliencji, kontrola kolejności i washout, reguły stop, pilotaż techniczny i odpowiednie zgody. Różnice nieusuwalne w przestrzennej percepcji dźwięku ograniczają interpretację A-B do konkretnego wzorca, nie do abstrakcyjnego mechanizmu półkulowego. T01 pozostaje NOT_VERIFIED; T02–T06 bez zmiany. Audit-live UNAVAILABLE; testy i CI tej zmiany jeszcze niezweryfikowane.
