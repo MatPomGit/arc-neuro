@@ -15,3 +15,13 @@ Projekt referencyjny, nie dowód kwalifikacji sprzętu. Obowiązuje faza A bez s
 Kod: [prediction_cutoff.py](prediction_cutoff.py). Testy: [test_prediction_cutoff.py](../tests/test_prediction_cutoff.py). Uruchomienie lokalne z katalogu repozytorium: `python -m unittest discover -s manuscripts/MSC-ADHD-P02/tests -v`.
 
 Progi urządzeń, rzeczywiste czasy, dostępność kamery oraz kwalifikacja sprzętu: NOT_VERIFIED. Nie przeprowadzono akwizycji. Odbiór E4/E5 dotyczy osobno implementacji referencyjnej i pomiaru sprzętowego.
+
+## Odbiór referencji i plan odbioru urządzeń (2026-12-03)
+
+[CI 47110148554](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554), commit `0f233e6c86fc40b7ca2685b80d4e49c821415030`, zadanie contract (head) 144266442445: 9/9 testów syntetycznych PASS; kompilacja manuskryptu PASS. Testy obejmują reset epoki, brak czasu, niepoprawne typy i kolejność, granicę prezentacji, inną sesję oraz stany kamery. Odbiór referencji PASS; źródłowa proweniencja czasów i rzeczywista aparatura NOT_VERIFIED.
+
+Uzupełnienie [benchmarku P01](../../MSC-ADHD-P01/contracts/docs/byod_cross_device_benchmark_protocol.md) i jego [części 2](../../MSC-ADHD-P01/contracts/docs/byod_cross_device_benchmark_protocol-part-2.md):
+
+- Jednostka porównania inżynierskiego: para przebiegów na tym samym profilu urządzenia i buildzie, z identycznym deterministycznym scenariuszem wejściowym, z ekstraktorem wyłączonym i włączonym. Kolejność AB/BA zrównoważona. Raportować różnicę w parach dla p95 czasu klatki i p95 bezwzględnego odchylenia harmonogramu (ms), a osobno pokrycie i opóźnienie dostępności cech; nie traktować klatek jako niezależnych urządzeń.
+- Dla każdej planowanej okazji rejestrować czasy i powód odrzucenia; nieznana epoka, błąd kolejności, predykcja po granicy oraz brak wymaganych danych wykluczają daną predykcję. Twarde błędy P01 (m.in. utrata/duplikacja zdarzeń, awaria zapisu, błąd replay lub ścieżki stop) dyskwalifikują przebieg. Gdy problem występuje wyłącznie przy włączonym ekstraktorze, profil można dopuścić do rdzenia P01 tylko po niezależnym zaliczeniu jego kwalifikacji bez kamery; P02 pozostaje niedopuszczone na tym profilu.
+- Liczbę powtórzeń, długość sesji, numeryczne limity pogorszenia czasu i pokrycia ustalić według P01 na danych inżynierskich przed analizą wyników dzieci; obecnie UNSET. Nie interpretować samych testów syntetycznych jako empirycznej kwalifikacji. Odbiór T2 wymaga raportu z rzeczywistych przebiegów i potwierdzenia pochodzenia znaczników w aplikacji; brak takich dowodów oznacza PARTIAL.
