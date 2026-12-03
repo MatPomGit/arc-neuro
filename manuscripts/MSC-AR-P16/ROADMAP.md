@@ -33,30 +33,14 @@ Korekta ograniczenia z E1: MSC-AR-P08 należy do arc-xr. Odczyt [main.tex MSC-AR
 
 Warunek rozróżnienia konstruktów: w T02 zdefiniować wznowienie jako zachowanie po zakłóceniu, osobno mierzyć poprawność wykonania i frustrację, uwzględnić kompetencje bazowe. Nie utożsamiać efektu polityki adaptacji z dowodem mechanizmu emocjonalnego; nie publikować tego samego wyniku jako niezależnych odkryć w P08 i P16. Wykonalność koncepcyjna PASS; gotowość sprzętu, audit-live i etyka niepotwierdzone. GO dla opracowania protokołu po odbiorze T01, NO-GO dla akwizycji. T01 odebrano w E5; bez zmiany statusu naukowego.
 
-## T01: odpowiedź na recenzję E3 (E4.1, 2026-12-03)
+## T01–T02: odbiór i historia
 
-Zsynchronizowano study.md z istniejącymi H1/H2 w main.tex i study.yaml. Macierz źródeł ma charakter celowany, niesystematyczny; identyfikatory i adekwatność wszystkich pozycji wymagają udokumentowanego odbioru E5. Żadne źródło nie dowodzi H2 bezpośrednio. GO wyłącznie dla opracowania protokołu po odbiorze T01: porównanie koncepcyjnie wykonalne, odrębność hipotez od P08 udokumentowana w E2. NO-GO dla rekrutacji, akwizycji i publikacji. Trafność konstruktu wymaga T02, bezpieczeństwo T03; gotowość sprzętu i audit-live niepotwierdzone. Nie zmieniono hipotez ani statusu naukowego.
-
-## T01: odbiór E5 (2026-12-03)
-
-Zweryfikowano siedem identyfikatorów macierzy w serwisach wydawców i PubMed; adekwatność pośrednia, brak dowodu H2. Przegląd celowany, nie systematyczny. Odczyt study.md, study.yaml i main.tex na SHA 7874d214168492368f9de3e9e72d10c813dbdb59 potwierdza zgodność proponowanego głównego wyniku i hipotez. Odrębność i proweniencja udokumentowane w E2. Kryterium T01 (macierz i decyzja) spełnione: PASS, GO wyłącznie dla T02; NO-GO dla akwizycji. Nie potwierdzono trafności konstruktu, aparatury, etyki ani pełnej nowości. Audit-live UNAVAILABLE. CI recenzowanej rewizji w toku, integracja nadal wymaga pozytywnych bramek dokładnego HEAD i merge oraz autoryzacji. Odbiór zadania dokumentacyjnego nie jest odbiorem integracji ani zmianą statusu naukowego.
-
-## T02: projekt operacjonalizacji (E1, 2026-12-03)
-
-W [study.md](study.md) zapisano kandydatów definicji H1 i H2, jednostkę analizy, kontrasty, klasyfikację zdarzenia w oknie 30 s oraz rozróżnienie niepowodzenia od braku obserwacji. Dowód zapisu: [commit f2d300e](https://github.com/MatPomGit/arc-neuro/commit/f2d300e788e242b4d80be96e4ee16ab6064965c0). Skala 0–10 jest propozycją, nie zwalidowanym instrumentem. T02 odebrano w E5. Bez zamrożenia protokołu, akwizycji i zmiany statusu naukowego.
-
-## T02: synchronizacja (E2, 2026-12-03)
-
-Uzupełniono [study.yaml](study.yaml) i [main.tex](main.tex) zgodnie z projektem T02 w study.md. Dowody: [plan formalny](https://github.com/MatPomGit/arc-neuro/commit/43dfb31c135d9d56c64d7cb17bd5c0edfdb4c0a0), [manuskrypt](https://github.com/MatPomGit/arc-neuro/commit/129545a0e171ec7e6d9f979b52e6dcb60774d40c). Zachowano hipotezy; populacja i liczebność pozostają nieustalone, protokół niezamrożony. T02 odebrano w E5. Kompilacja i CI niepotwierdzone.
-
-## T02: odpowiedź na recenzję (E4, 2026-12-03)
-
-Zsynchronizowano study.md, study.yaml i main.tex (0.1.2): rozdzielenie latencji i poprawności, pytanie H1, IUT oraz granice wrażliwości na braki. Właściciel naukowy jawny w study.md i study.yaml, autor zachowany w main.tex. Dowody: [opis](https://github.com/MatPomGit/arc-neuro/commit/d0c0ad2c08b1ca56b111635ca1b00ee29e8be497), [plan](https://github.com/MatPomGit/arc-neuro/commit/b61accc17ea3469537a6a1a25aa44afa7e2a985c), [manuskrypt](https://github.com/MatPomGit/arc-neuro/commit/f9f9b2c0f1b7c76618ca3549dc794419382b389e). T02 odebrano w E5; kompilacja, CI i audit-live niepotwierdzone. Bez zamrożenia protokołu i akwizycji.
-
-## T02: odbiór E5 (2026-12-03)
-
-Na SHA 53a89f3d89814436ef4f4b53c71f49196a8f1e0b potwierdzono zgodność definicji, kryteriów, estymandów, IUT i braków w study.md, study.yaml i main.tex. PASS dla projektu T02; odblokowano T03. Nie potwierdzono trafności empirycznej, zgód, kompilacji ani audit-live. CI recenzowanej rewizji w toku; integracja wymaga odrębnych bramek i autoryzacji.
+Pełne wpisy etapów, dowody i ograniczenia: [migawka przed konsolidacją](https://github.com/MatPomGit/arc-neuro/blob/a9378dd1aa1e20f4c83546dfa2e75d276e40cca8/manuscripts/MSC-AR-P16/ROADMAP.md). T01 PASS wyłącznie dla projektu, T02 PASS dla definicji H1/H2, estymandów, IUT i granic braków w study.md, study.yaml i main.tex. Bez potwierdzenia trafności empirycznej, aparatury, etyki, audit-live i integracji.
 
 ## T03: E1 (2026-12-03)
 
 [Projekt procedury i bezpieczeństwa](protocol/T03.md), commit `49caa1be482281284ba53bf6aab42cea09ed3487`. E2: [kod](protocol/policy.py), [testy](../../tests/test_msc_ar_p16_policy.py); E4: poprawiono stany końcowe i walidację, E5: 14/14 PASS lokalnie; odbiór T03, dowody w protokole. Bez zgody na akwizycję.
+
+## T04: E1 (2026-12-03)
+
+[Projekt pomiaru transferu i odroczenia](protocol/T04.md), commit `e334cb8d70b36eef8e1c474913944b2811836808`. H2 bez zmian; T1 po 7 dniach (roboczo), retencja i bliski transfer eksploracyjne. Testy syntetyczne NOT_RUN; zgody NOT_VERIFIED.
