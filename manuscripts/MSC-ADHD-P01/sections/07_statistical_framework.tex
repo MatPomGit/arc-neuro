@@ -30,7 +30,7 @@ Analysis & Unit / denominator & Inclusion rule \\
 \bottomrule
 \endlastfoot
 Challenge scheduling & Challenge candidate & Every candidate evaluated by the versioned eligibility rule, including suppressed candidates \\
-Behavior-only recovery candidate \(B\) & Core-eligible rule-switch event & Every core-eligible event with scientifically valid behavioral recovery data; observed recovery and right-censored events remain in the time-to-event risk set \\
+Behavior-only recovery candidate \(B\) & Core-eligible rule-switch event & Every core-eligible event with scientifically valid behavioral recovery data; confirmed and fully observed unconfirmed events contribute to the bounded endpoint \\
 Timing-enriched recovery candidates & Timing-qualified core-eligible event & Prespecified subset of core-eligible events satisfying the frozen timing-profile and target-rule RT-reference requirements \\
 Recovery-model validity & All core-eligible events & Computability and timing coverage use the full denominator; additional comparisons use the common timing-qualified subset \\
 Safety / tolerability & Participant and initiated session/event & All participants or sessions exposed to the relevant intervention component, regardless of recovery-data validity \\
@@ -38,7 +38,7 @@ Clinical / transfer outcomes & Randomized participant & Intention-to-treat popul
 \end{longtable}
 \endgroup
 
-A scientifically invalid recovery event is not ordinary right-censoring and does not remain in the primary recovery risk set after the invalidating context change. A telemetry-missing event is also distinct from a valid unrecovered event. Timing-unqualified events remain informative for the behavior-only candidate when its own requirements are satisfied; they must not be silently deleted from the behavioral denominator merely because \(S\) or \(V\) cannot be computed.
+A scientifically invalid recovery event does not supply an observed bounded endpoint and is not ordinary right-censoring. Report its reason separately. A telemetry-missing event is also distinct from a valid unrecovered event. Timing-unqualified events remain informative for the behavior-only candidate when its own requirements are satisfied; they must not be silently deleted from the behavioral denominator merely because \(S\) or \(V\) cannot be computed.
 
 The hard computability and timing-coverage gates use all core-eligible events. Additional timing-feature comparisons use the common timing-qualified subset. State the numerator, denominator, and reasons for unavailability explicitly.
 
@@ -78,7 +78,7 @@ Missingness is reported by arm, time point, event type, and reason. If missing e
 
 \subsection{Telemetry specification}
 
-The telemetry model is event based and versioned. At minimum, it records participant pseudonym, intervention version, schema version, session identifier, task/trial identifier, challenge-event identifier, challenge type, cognitive difficulty, sensory configuration, challenge onset, pre-challenge reference window, regulation actions, recovery parameters, recovery-monitoring onset, threshold-entry and confirmation timestamps, \(T_{\mathrm{pre}}\), \(T_{\mathrm{rec}}\), \(T_{\mathrm{total}}\) when observed, censoring status and reason, safety override, controller reason code, and missingness flags.
+The telemetry model is event based and versioned. At minimum, it records participant pseudonym, intervention version, schema version, session identifier, task/trial identifier, challenge-event identifier, challenge type, cognitive difficulty, sensory configuration, challenge onset, current-rule eligibility reference and target-rule calibration reference, regulation actions, recovery parameters, recovery-monitoring onset, threshold-entry and confirmation timestamps, \(T_{\mathrm{pre}}\), \(T_{\mathrm{rec}}\), \(T_{\mathrm{total}}\) when observed, censoring status and reason, safety override, controller reason code, and missingness flags.
 
 Within-session scientific timing uses a monotonic clock. Right-censoring and missingness have separate codes. Derived interpretable features are preferred over raw streams when raw data are not required by the scientific question.
 
