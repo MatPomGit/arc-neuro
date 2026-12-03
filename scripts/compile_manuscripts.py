@@ -1,7 +1,7 @@
 """Compile all ARC Neuro LaTeX drafts using an isolated temporary directory.
 
 Smoke test only: successful PDF creation is not scientific peer review.
-Runs on GitHub-hosted CI, never on persistent research runners.
+Used by GitHub-hosted CI and manual local builds of trusted sources.
 """
 from __future__ import annotations
 import argparse
@@ -14,8 +14,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = None) -> list[str]:
+def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = None, *, in_place: bool = False) -> list[str]:
     root = root.resolve()
+    if in_place and pdf_dir is not None:
+        return ['Choose either in-place output or PDF export, not both']
+    if in_place and (root / 'manuscripts').is_symlink():
+        return ['Symlinked manuscript directory denied']
     if pdf_dir is not None:
         build = root / 'build'
         pdf_dir = pdf_dir.absolute()
@@ -33,6 +37,13 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
         actual = {src.parent.name for src in files}
         if actual != expected or len(expected) != len(catalog["papers"]):
             errors.append(f"Catalog mismatch: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}")
+        if in_place:
+            for src in files:
+                output = src.parent / (src.parent.name + '.pdf')
+                if output.is_symlink() or (output.exists() and not output.is_file()):
+                    errors.append(f'{output.relative_to(root)}: unsafe output path')
+            if errors:
+                return errors
         staging = Path(tmp) / "export"
         staging.mkdir()
         for src in files:
@@ -80,21 +91,37 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 ):
                     errors.append(f"{rel}: bibliography/reference validation failed")
                 else:
-                    if pdf_dir is not None:
+                    if pdf_dir is not None or in_place:
                         shutil.copyfile(pdf, staging / (src.parent.name + ".pdf"))
                     print(f"PASS PDF: {rel}")
             except (subprocess.TimeoutExpired, OSError) as exc:
                 errors.append(f"{rel}: {type(exc).__name__}")
         if not errors and pdf_dir is not None:
             shutil.copytree(staging, pdf_dir)
+        if not errors and in_place:
+            for src in files:
+                output = src.parent / (src.parent.name + '.pdf')
+                try:
+                    if src.parent.is_symlink() or output.is_symlink():
+                        raise OSError('Unsafe output path')
+                    # Stage on the destination filesystem for an atomic replacement.
+                    with tempfile.TemporaryDirectory(prefix='.arc-pdf-', dir=src.parent) as local:
+                        candidate = Path(local) / output.name
+                        shutil.copyfile(staging / output.name, candidate)
+                        candidate.replace(output)
+                    print(f'SAVED PDF: {output.relative_to(root)}')
+                except OSError as exc:
+                    errors.append(f'{output.relative_to(root)}: {exc}')
     return errors
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--pdf-dir", type=Path, help="Export candidates outside public site after successful compilation")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--pdf-dir", type=Path, help="Export candidates outside public site after successful compilation")
+    output.add_argument("--in-place", action="store_true", help="Save ID.pdf beside each main.tex after successful compilation")
     args = parser.parse_args()
-    errors = compile_all(args.root, pdf_dir=args.pdf_dir)
+    errors = compile_all(args.root, pdf_dir=args.pdf_dir, in_place=args.in_place)
     for err in errors:
         print("FAIL:", err)
     print("arc-neuro-latex:", "FAIL" if errors else "PASS")
