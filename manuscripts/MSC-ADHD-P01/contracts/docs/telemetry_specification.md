@@ -178,7 +178,7 @@ Scientific recovery time uses three explicitly separated quantities:
 
 The primary performance-recovery clock starts only when `RECOVERY_MONITORING` begins. The stability-confirmation timestamp is stored separately because the application can identify the beginning of a qualifying run only after the required future score updates confirm it.
 
-Right-censoring is applied to the monitoring-anchored `T_rec` window. A longer pause/orient/strategy sequence therefore changes `T_pre` and `T_total`, but does not mechanically lengthen `T_rec`.
+A longer pause/orient/strategy sequence changes `T_pre` and `T_total`, but does not mechanically lengthen `T_rec`. The bounded operational endpoint uses the monitoring horizon only for fully observed valid events without confirmation; the legacy `right_censored` flag denotes administrative censoring of time to confirmation, not latent threshold entry.
 
 ## Time semantics
 
@@ -201,7 +201,16 @@ Suggested codes:
 - session_terminated;
 - unknown.
 
-A recovery event with incomplete data is not automatically censored. Censoring describes failure to observe the recovery criterion within the prespecified observation window while the event remains otherwise analyzable.
+For prospective Signal Gate replay and analysis, use the following terminal mapping of existing schema 0.6.0 fields. No new fields or retrospective relabeling are required.
+
+| State | recovery_data_valid | telemetry_complete | recovery_observed | right_censored | invalid_reason | censor_reason | Derived Y |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Confirmed before horizon | true | true | true | false | null | null or absent | T_rec |
+| Fully observed without confirmation | true | true | false | true | null | event_window_end | censor_limit_ms |
+| Scientifically invalid context | false | either | false | false | specific reason | null or absent | missing |
+| Incomplete required telemetry | false | false | false | false | technical_missingness or specific interruption | null or absent | missing |
+
+If invalidity and missingness coexist, retain the specific scientific invalidity reason and missingness codes; report both. Optional unavailable timing does not imply incomplete required telemetry for B. A premature participant or safety stop is not administrative nonconfirmation; use the corresponding invalid reason and preserve safety reporting. For the unconfirmed or invalid states, threshold entry, confirmation, recovery latency and total return latency are null; pre-monitoring latency may be retained when known. A confirmed event requires challenge onset <= monitoring onset <= threshold entry <= confirmation < monitoring onset + censor_limit_ms and the exact latency identities. A missing score update breaks the stability run; distinguish a legitimate uncomputable window from loss of required telemetry. Do not assign a bounded endpoint to a record with unresolved validity. The broader legacy schema permits combinations that do not satisfy these prospective semantics; T03 must enforce them through a deterministic semantic validator and replay tests. No empirical validity is implied.
 
 ## Controller reason codes
 
