@@ -27,27 +27,42 @@ def _estimate(time, event, horizon, net=False, censor_rates=None):
     t, e = time[order], event[order]
     rates = None if censor_rates is None else np.asarray(censor_rates)[order]
     unique, starts = np.unique(t, return_index=True)
-    stops = np.r_[starts[1:], len(t)]
-    survival, cif = 1., 0.
+    keep = unique <= horizon
+    if not np.any(keep):
+        return 0., {"max_weight": 1., "min_risk_set_ess": float(len(t))}
+    u = unique[keep]
     max_weight, min_ess = 1., float(len(t))
-    for u, i, j in zip(unique, starts, stops):
-        if u > horizon:
-            break
-        if rates is None:
-            risk = len(t)-i
-            d1 = np.count_nonzero(e[i:j] == 1)
-            d2 = np.count_nonzero(e[i:j] == 2)
-        else:
-            w = np.exp(rates[i:] * u)
+    if rates is None:
+        risk = (len(t)-starts)[keep]
+        d1 = np.add.reduceat((e == 1).astype(float), starts)[keep]
+        d2 = np.add.reduceat((e == 2).astype(float), starts)[keep]
+    else:
+        risk = np.zeros(len(u))
+        d1 = np.zeros(len(u))
+        d2 = np.zeros(len(u))
+        sumsq = np.zeros(len(u))
+        for rate in np.unique(rates):
+            mask = rates == rate
+            counts = np.cumsum(mask[::-1])[::-1][starts][keep]
+            active = counts > 0
+            w = np.exp(rate*u[active])
             if not np.all(np.isfinite(w)):
                 raise ValueError("Nonfinite IPCW")
-            risk = w.sum()
-            d1 = w[:j-i][e[i:j] == 1].sum()
-            d2 = w[:j-i][e[i:j] == 2].sum()
-            max_weight = max(max_weight, float(w.max()))
-            min_ess = min(min_ess, float(risk**2 / (w @ w)))
-        cif += survival*d1/risk
-        survival *= 1-(d1+(0 if net else d2))/risk
+            risk[active] += counts[active]*w
+            sumsq[active] += counts[active]*w*w
+            d1[active] += np.add.reduceat((mask & (e == 1)).astype(float),
+                                         starts)[keep][active]*w
+            d2[active] += np.add.reduceat((mask & (e == 2)).astype(float),
+                                         starts)[keep][active]*w
+            if len(w):
+                max_weight = max(max_weight, float(w.max()))
+        if not np.all(np.isfinite(sumsq)):
+            raise ValueError("Nonfinite IPCW squared weights")
+        min_ess = min(min_ess, float(np.min(risk**2/sumsq)))
+    h1 = d1/risk
+    htotal = (d1+(0 if net else d2))/risk
+    survival_before = np.r_[1., np.cumprod(1-htotal)[:-1]]
+    cif = np.sum(survival_before*h1)
     return float(np.clip(cif, 0, 1)), {"max_weight": max_weight,
                                        "min_risk_set_ess": min_ess}
 
