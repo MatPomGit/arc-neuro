@@ -22,3 +22,18 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają 
 - missing abstract recovery: Recover bibliographic metadata and abstracts for records with incomplete evidence, independently adjudicate eligibility and document unresolved records without fabricating abstracts.
 
 Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.
+
+## T01: audyt E1, 2026-12-03
+
+Źródła odczytane z HEAD 58270b6770a36b6a2c19707a930397d44e3f096e, PR #113. Ocena dokumentacyjna, nie zakończony przegląd.
+
+| Dowód | Ocena | Wniosek |
+| --- | --- | --- |
+| review_protocol.yaml, study.yaml | PASS | Pytanie, trzy warunki kwalifikacji, sześć baz, taksonomia i synteza narracyjna. Zamrożenie pierwszego wyszukiwania, nie całego protokołu. |
+| sections/02_methods.tex, sections/04_results.tex | PARTIAL | Deklarowany eksport 577 rekordów, 26 kandydatów i 23 automatycznie wybrane bez pełnych tekstów; nie są to zweryfikowane liczby PRISMA. |
+| sections/01_introduction.tex, sections/03_taxonomy.tex | PASS dokumentacyjne | Rozróżnienie reakcji i recovery, reguły końca oraz stabilności. Przykłady nie są dowodem kwalifikacji. |
+| research/r01_scispace_2026-10-28/README.md, prisma/README.md, research/deviation_log.yaml | UNAVAILABLE | Odczyty tych ścieżek zwróciły 404; nie przesądza to o braku całego katalogu. Odzyskać inwentarz i rzeczywiste pliki przed walidacją selekcji. |
+| P01, P08, P09, R02: study.md lub study.yaml | PASS dokumentacyjne | R01 mapuje operacjonalizacje, a nie skuteczność, transfer, zgodność urządzeń lub jakość EEG. P04 niedostępny; odrębność od całej literatury niepotwierdzona. |
+| audit-live | UNAVAILABLE | Nie wykonano skryptu; brak dowodu kwalifikacji zewnętrznych źródeł. |
+
+Decyzja robocza GO dla odzyskania źródeł i ponownej selekcji w T02 po odbiorze T01. Nie oznacza gotowości publikacyjnej. Przed odbiorem zweryfikować rzeczywiste pliki audytu, dostęp do baz i zakres nowości; rozbieżność opisu zamrożenia oraz raportowanie PRISMA-ScR rozliczyć bez niejawnej zmiany kryteriów kwalifikacji. Nie zmieniono statusów zadań przed odbiorem E5.
