@@ -6,12 +6,12 @@ Plan prospektywny: [projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-AAL-P02 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować obciążenie poznawcze oraz kontekstową adaptację Smart Home; ustalić komparator statyczny. | Jawne definicje, estymand i protokół | T01 GO | PASS |
-| T03 | Zbudować minimalny scenariusz zadaniowy z deterministycznym replay i kontrolą treści interfejsu. | Reprodukowalna procedura lub kod Python i testy | T02 | NOT_VERIFIED |
+| T03 | Zbudować minimalny scenariusz zadaniowy z deterministycznym replay i kontrolą treści interfejsu. | Reprodukowalna procedura lub kod Python i testy | T02 | PASS |
 | T04 | Pilotaż wykonalności i równoważności zadań, następnie badanie po zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Porównać obciążenie, błędy i czas; kontrolować kompromis szybkość–dokładność. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór T03 ([kod](protocol/simulator.py), [testy](tests/test_simulator.py)); wykonanie testów niepotwierdzone. T02 PASS dokumentacyjne: study.md, study.yaml, main.tex 0.1.11; przegląd E5 [SHA](https://github.com/MatPomGit/arc-neuro/commit/ff0a4e3f4a56cfac8167378e6a372c0268ebf0c9). CI osobno. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T04, po spełnieniu warunków protokołu i wymaganych zgodach. T03 PASS techniczne: [kod](protocol/simulator.py), [testy](tests/test_simulator.py). T02 PASS dokumentacyjne: study.md, study.yaml, main.tex 0.1.11; przegląd E5 [SHA](https://github.com/MatPomGit/arc-neuro/commit/ff0a4e3f4a56cfac8167378e6a372c0268ebf0c9). CI osobno. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30 i 2026-12-01)
 
@@ -56,3 +56,7 @@ Decyzja T01: **GO dla dokumentacyjnego T02**, **NO-GO dla rekrutacji, pomiarów 
 Dowody: odczyt GitHub i źródeł publicznych. Pusty config/public-projects.json nie zastępuje walidacji zależności. Audit-live w uwierzytelnionym checkout: UNAVAILABLE. Nie przypisuje się CURRENT/STALE nieprzypiętym zależnościom. Bez danych uczestników i kodu wykonawczego. CI HEAD i merge wymagane przed integracją.
 
 Odbiór zakresowy 02.12.2026: macierz, odrębność robocza, ograniczenia i decyzja zgodne z kryteriami T01; wcześniejsze F01–F04 odebrane statycznie. T01 GO dokumentacyjne. Pełny CI i E5 całego PR osobno.
+
+## T03. Odbiór techniczny (2026-12-03)
+
+[CI #47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445), dokładny SHA `0f233e6c86fc40b7ca2685b80d4e49c821415030`, Python 3.12.3: siedem testów symulatora PASS, kompilacja PDF PASS. Log potwierdza zgodność oczekiwanego i rzeczywistego SHA. Odbiór dotyczy deterministycznego modelu referencyjnego, nie GUI, równoważności psychometrycznej ani wyników empirycznych. T04 pozostaje BLOCKED dla badań z uczestnikami; przygotowanie kalibracji bez uczestników jest dopuszczalne. Zgody i status naukowy bez zmian.
