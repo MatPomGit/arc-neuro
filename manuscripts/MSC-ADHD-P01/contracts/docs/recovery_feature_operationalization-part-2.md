@@ -130,6 +130,8 @@ The current project thresholds are:
 - no more than 20% of terminal recovery classifications changed by the prespecified leave-one-trial perturbation analysis;
 - for timing-enriched models, at least 90% of otherwise eligible events must come from timing-qualified execution contexts.
 
+Computability and timing coverage use all core-eligible events; additional comparisons use the common timing-qualified subset.
+
 These are project progression thresholds, not published universal norms. They must be locked before inspecting Phase 0 recovery results.
 
 Censoring fraction, mean \(q\), and median \(T_{\mathrm{rec}}\) are reported as diagnostics. They are not optimization targets for selecting the feature set, because a feature definition could appear attractive merely by making recovery artificially easy.
@@ -141,7 +143,7 @@ Selection after Phase 0 is lexicographic.
 1. Reject every model that fails any hard gate.
 2. If \(B\) passes all gates, retain \(B\) unless a prespecified measurement failure specifically requires an enriched model and that enriched model resolves it.
 3. If \(B\) fails and more than one enriched model passes, prefer the lowest complexity rank.
-4. For equal complexity, prefer lower feature missingness and lower leave-one-trial instability.
+4. For equal complexity, prefer lower feature missingness, then lower worst-case leave-one-trial instability; resolve an exact B+S/B+V tie in favor of B+S because it requires fewer correct GO observations. Mandatory B computability failure requires redesign.
 5. Never use EDI, caregiver report, teacher report, functional outcome, treatment-group difference, or correlation with a later clinical outcome to choose among the four models.
 6. Report the results for all four candidates, including rejected models, in the Phase 0 freeze record.
 
@@ -167,7 +169,7 @@ q_{e,r}\ge-\delta,
 r=k,\ldots,k+w-1.
 \]
 
-The complete run must be confirmed before the censor boundary.
+The complete run must be confirmed strictly before the monitoring boundary; an uncomputable update breaks the run.
 
 The primary performance-recovery latency is
 
@@ -203,7 +205,7 @@ The stability window \(w\) is defined in **consecutive score updates**, not an a
 t_m^{(e)}+c_e,
 \]
 
-the otherwise valid \(T_{\mathrm{rec}}\) observation is right-censored at \(c_e\).
+a fully observed valid event is administratively unconfirmed and contributes \(c_e\) to the bounded operational endpoint, not an observed recovery latency. Latent threshold entry may precede the boundary and is not ordinarily right-censored at \(c_e\). For a survival sensitivity analysis, time to actual confirmation is administratively right-censored there. Missing or scientifically invalid events have no observed bounded endpoint.
 
 Phase 0 may evaluate the prespecified small grid for \(\delta\), \(w\), and \(c_e\), but feature models cannot be selected because a particular model-threshold combination produces a favorable clinical association.
 
