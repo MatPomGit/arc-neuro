@@ -4,11 +4,31 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P04 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Zdefiniować nieuprawnione założenia i manipulację ramowaniem oraz brakującym kontekstem. | Jawne definicje, estymand i protokół | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P04 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Zdefiniować nieuprawnione założenia i manipulację ramowaniem oraz brakującym kontekstem. | Jawne definicje, estymand i protokół | T01 GO | READY |
 | T03 | Przygotować sparowane porady, niezależny klucz założeń i ocenę zgodności koderów. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
 | T04 | Pilotaż zrozumiałości i randomizowane porównanie po zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Ocenić trafność rozpoznawania założeń, fałszywe alarmy i wpływ ramowania. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, definicje, estymand i protokół. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+
+## T01. Macierz dowodów i decyzja, 2026-12-04
+
+Uwierzytelniony odczyt GitHub: main `0f233e6c86fc40b7ca2685b80d4e49c821415030`, wejściowy HEAD PR #115 `12c1822eade77e74d9a58b33a596cb94050957de`. Właściciel naukowy: Mateusz Pomianek. R0: dokumentacja, bez akwizycji danych.
+
+| Dowód | Ustalenie | Granica wnioskowania |
+| --- | --- | --- |
+| [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex), [paper.json](paper.json), [README](README.md) | Kanoniczny lokalny szkic; projekt czynnikowy ramowania i kompletności przesłanek, autor i właściciel potwierdzeni. | Brak zamrożonego protokołu, dostępnych danych, potwierdzonych zgód i prerejestracji. |
+| [P01](../MSC-CR-P01/study.md), [P07](../MSC-CR-P07/study.md) | P01: jakość dowodu i retoryka a trafność osądu; P07: ton pewności pierwszej odpowiedzi a akceptacja. P04: rozpoznanie nieuprawnionych przesłanek w zależności od ramowania i dostępności kontekstu. | Odrębność koncepcyjna, nie dowód światowego pierwszeństwa ani niezależności przyszłych próbek. |
+| Tversky i Kahneman (1981), [DOI](https://doi.org/10.1126/science.7455683) | Sposób sformułowania problemu może zmieniać wybór przy równoważnych konsekwencjach. | Klasyczne ramowanie decyzji nie jest bezpośrednim dowodem efektu ramowania porad LLM. |
+| Buçinca, Malaya i Gajos (2021), [DOI](https://doi.org/10.1145/3449287) | Badanie nad nadmiernym poleganiem na AI uzasadnia osobny pomiar krytycznej oceny i akceptacji porady. | Nie testuje rozpoznawania brakujących przesłanek; nie przenosić wielkości efektu do mocy P04. |
+| Modeling Future Conversation Turns to Teach LLMs to Ask Clarifying Questions (2024 preprint, [arXiv](https://arxiv.org/abs/2410.13788), ICLR 2025) | Niejednoznaczne zapytania stanowią problem dla odpowiedzi LLM; pytania doprecyzowujące są alternatywą wobec zgadywania intencji. | Wyniki dotyczą zachowania modeli, nie zdolności użytkownika do rozpoznania ukrytych założeń. |
+| Habernal i Gurevych (2016), [ACL](https://aclanthology.org/D16-1129/) | Zweryfikowana pozycja bibliograficzna o przekonującym charakterze argumentacji, s. 1214–1223. | Uzasadnienie tła, nie bezpośredni dowód mechanizmu P04; w tej iteracji sprawdzono metadane. |
+| Salvi i in. (2025), [DOI](https://doi.org/10.1038/s41562-025-02194-6), [korekta 2026](https://doi.org/10.1038/s41562-026-02588-0) | Eksperymentalne badanie perswazji GPT-4; po korekcie bezpośrednia przewaga personalizacji nad niepersonalizowanym GPT-4 nie jest statystycznie rozstrzygnięta. | Perswazja nie jest trafnością epistemiczną ani dowodem rozpoznania założeń. |
+| ST-07 i opcjonalne app-study-web (study.md) | Możliwe zadania tekstowe z zamrożonymi poradami, bez specjalistycznej aparatury i płatnego API. | Gotowość platformy i stanowiska NOT_VERIFIED; przed T04 potrzebne prawa do bodźców, zgody i testy. |
+
+**GO dla T02:** wykonalny projekt 2 × 2 (ramowanie rekomendacji przy stałym tonie pewności × kompletność dostępnego kontekstu). Proponowane ramowanie: nacisk na korzyści versus koszty, z tymi samymi faktami, konsekwencjami i rekomendacją w obrębie poziomu kontekstu. Nieuprawnione założenie to przesłanka istotna dla rekomendacji, której dostępny kontekst nie uzasadnia; nie musi być fałszywa. Dla każdej sytuacji przygotować parę z przesłanką ujawnioną i pominiętą, przy stałej poradzie, oraz niezależny klucz statusu przesłanek. Odsetek trafnych wskazań oceniać w warunku z rzeczywiście nieuprawnioną przesłanką, a fałszywe alarmy na przesłankach uzasadnionych; nie liczyć trafień przy zerowym mianowniku. W obu warunkach można oceniać poprawność klasyfikacji tych samych kandydackich przesłanek, ale estymand interakcji wymaga sprawdzenia porównywalności trudności i bazowej liczby celów. Zmianę decyzji traktować odrębnie od rozpoznania założeń. Kontrola zrozumiałości, równoważności treści, tonu i manipulacji w T03/T04. Bez twierdzenia o skuteczności przed danymi.
+
+**NO-GO dla rekrutacji, pilotażu z ludźmi i pomiarów** do T03, wymaganych zgód, przygotowania platformy i manifestu. Celowany przegląd identyfikatorów i dostępnych opisów, nie przegląd systematyczny ani pełna ocena ryzyka błędu. Prywatna proweniencja UNAVAILABLE; nie wykonano uwierzytelnionego `bootstrap.py --mode audit-live` (brak takiej powłoki); nie deklaruje się pełnego audytu programu. Odczyt aktualnej gałęzi, PR i dokumentów: PASS. Brak wyniku wyszukiwania dedykowanego Issue nie dowodzi jego nieistnienia. Definicje numerowanych E0–E8 w AGENTS.md i roadmapie: UNAVAILABLE. Weryfikacja dokumentu: jawna macierz, decyzja i zależności, brak wyników empirycznych; CI dokładnego HEAD osobno. Bez zmian statusu naukowego, uprawnień, manuskryptu i zgód.
