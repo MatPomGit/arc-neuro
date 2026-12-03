@@ -6,8 +6,8 @@
 
 **Przedmiot:** Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Proponowany wynik główny:** Prawdopodobieństwo poprawnego wznowienia zadania po wyłączeniu adaptacji, w ciągu 30 s od standardowego zakłócenia (H2, zgodnie z [manuskryptem](main.tex) i [planem](study.yaml)). H1 dotyczy deklarowanej frustracji podczas treningu, ocenianej odrębnie po treningu. Estymand, kryteria poprawności, jednostka analizy i zasadność progu wymagają doprecyzowania przed akwizycją.
+- **Zakres i odrębność:** Wstępny audyt [T01](ROADMAP.md) potwierdza odrębność hipotez od MSC-AR-P08: wznowienie po zakłóceniu wobec poprawności nowego zadania po odroczeniu. Wznowienie nie jest swoistą miarą tolerancji frustracji. Pełna nowość i trafność konstruktu pozostają niepotwierdzone.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AR-P08`.
 
