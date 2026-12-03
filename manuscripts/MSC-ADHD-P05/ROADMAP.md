@@ -83,3 +83,7 @@ Ujednolicono sekcję modelu pomiarowego z kandydackim kontraktem E2: stała mask
 
 
 E4 F05 (2026-12-03): zsynchronizowano study.yaml z kandydackim modelem pomiarowym (wejście, potwierdzenie, ścisły horyzont, stała maska i brak danych). Walidacja JSON i zachowania protocol_frozen=false oraz outcomes.primary=null PASS przed zapisem. Commit a3adbe667cd5a23c6438d39e16865f8ae4e91755. CI dokładnego HEAD nadal wymagane; T2 PARTIAL.
+
+### T2/T3: odbiór techniczny istniejącego CI (2026-12-03)
+
+[CI 47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445): push na main, oczekiwany i rzeczywisty SHA 0f233e6c86fc40b7ca2685b80d4e49c821415030, Python 3.12.3, job SUCCESS. Testy P05: 7/7 kontraktowych (w tym wywołania estymatora strict_horizon dla granicy H, siatki, luk i telemetrii), 48/48 syntetycznych (w tym niezależny benchmark jako podproces); kompilacja main.tex PASS. Porównanie main z HEAD PR #115 b28aae189e39022dc6891d4283cd041fa85faa19 nie wykazało zmian plików P05. Odczyt logu, bez ponownego uruchomienia. PASS dotyczy technicznie sprawdzonej wersji na main, nie CI nowego HEAD PR. T2 PARTIAL: brak decyzji o zamrożeniu i fizycznej kwalifikacji T1. T3 pozostaje GO syntetyczne. T4/T5 bez GO, brak danych empirycznych i zgód. Wstrzymać powtarzanie syntetycznej walidacji przy niezmienionym kodzie; następny merytoryczny warunek to dowody stanowiskowe T1 według device_verification.md.
