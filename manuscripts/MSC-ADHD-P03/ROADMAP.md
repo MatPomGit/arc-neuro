@@ -7,17 +7,17 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P03 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
-| T02 | Zdefiniować obustronną stymulację i akustycznie dopasowaną kontrolę; ustalić tolerancję, kolejność i efekt carryover. | Zapisane definicje, estymand i plan analizy | T01 GO | READY |
-| T03 | Zweryfikować fizyczne odtwarzanie, poziomy dźwięku i synchronizację zdarzeń niezależnie od efektu psychologicznego. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
+| T02 | Zdefiniować obustronną stymulację i akustycznie dopasowaną kontrolę; ustalić tolerancję, kolejność i efekt carryover. | Zapisane definicje, estymand i plan analizy | T01 GO | COMPLETED |
+| T03 | Zweryfikować fizyczne odtwarzanie, poziomy dźwięku i synchronizację zdarzeń niezależnie od efektu psychologicznego. | Reprodukowalny kod Python, konfiguracja i testy | T02 | READY |
 | T04 | Po zgodach przeprowadzić kontrbalansowany pilotaż z regułami przerwania. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Oszacować kontrast recovery i wpływ kolejności; nie interpretować jako skuteczności klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, odbiór projektu w [study.md](study.md), wersja 0.1.1. T01 odebrane w E5. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, walidacja techniczna. T01/T02 odebrane projektowo. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
 
-Wstępny przegląd T01 objął macierz dowodów, której pełna treść nie została utrwalona. Decyzja robocza: GO dla dalszego audytu metodologicznego i przygotowania protokołu; NO-GO dla rekrutacji, ekspozycji uczestników i wniosków empirycznych. Historycznie T01 pozostawało otwarte.
+Wstępne T01: GO dokumentacyjne, NO-GO ekspozycji; pełna historyczna macierz niedostępna.
 
 Zachowano streszczenie wcześniejszego audytu; pełna historyczna macierz niedostępna. Aktualny audyt E1–E4 poniżej.
 
@@ -66,4 +66,6 @@ Na HEAD 65ab0d0dcb71bcc221253d432828ba0288549e65 potwierdzono istnienie app-regu
 
 E4: Herkt (2014), n=22 zdrowe kobiety, porównanie A/B/C, fMRI; Rousseau (2020), n=38 zdrowych osób, wygaszanie lęku, fMRI. Brak dowodu klinicznego ADHD. [PMID 39034029](https://pubmed.ncbi.nlm.nih.gov/39034029/) dotyczy poprawy wykonania zadania dla szumu i tonu. GO projektowe.
 
-E5 (2026-12-03): odbiór dokumentacyjny T01: macierz, odrębność aktualnego katalogu, wykonalność i GO/NO-GO spełnione; P04 historycznie UNAVAILABLE, bez twierdzenia o pełnej nowości. GO dla T02; NO-GO ekspozycji. CI nieodebrane; audit-live UNAVAILABLE. T03–T06 pozostają zablokowane.
+E5 (2026-12-03): odbiór dokumentacyjny T01: macierz, odrębność aktualnego katalogu, wykonalność i GO/NO-GO spełnione; P04 historycznie UNAVAILABLE, bez twierdzenia o pełnej nowości. GO dla T02; NO-GO ekspozycji. CI nieodebrane; audit-live UNAVAILABLE. Historycznie T03–T06 zablokowane.
+
+T02 E5: [symulacja](analysis/t02_bounds_simulation.py), 4500 prób, 499 bootstrap; pokrycie pełnych danych 91,6–93,2%, braki 100%; granice prób 4500/4500. Bootstrap eksploracyjny, konserwatywna bramka Hoeffdinga w planie. Odbiór projektu, nie zamrożenie. T03 GO techniczne; ekspozycja NO-GO. CI nieodebrane.
