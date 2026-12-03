@@ -57,3 +57,5 @@ Na HEAD 2f735508419b7e9318938212147c558665683a55 potwierdzono macierz dowodów, 
 E2: [ponowna kwalifikacja](research/T02_SOURCE_AUDIT.md) daje 3 robocze INCLUDE i 1 PENDING; nie są to liczebności PRISMA. Skorygowano interpretację dynamiki PES i odnotowano rok Soshi 2015 według wydawcy. Pierwotne identyfikatory brakujących abstraktów UNAVAILABLE. T02 nadal otwarte.
 
 E3: [pełnotekstowe rozstrzygnięcie Altmann 2014](research/T02_SOURCE_AUDIT.md), 4 robocze INCLUDE, bez formalnej selekcji PRISMA. Pierwotny eksport UNAVAILABLE; indywidualne reguły czasu stabilizacji nieustalone. T02 oczekuje kontroli i odbioru.
+
+E4: [kontrola spójności i granice odbioru](research/T02_SOURCE_AUDIT.md). Cztery rekordy pilotażowe rozliczone; historyczne braki UNAVAILABLE. Nie zmieniono protokołu, formalnych liczebności ani zależności roadmapy. Pełny odbiór T02 nadal otwarty.
