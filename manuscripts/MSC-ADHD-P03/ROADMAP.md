@@ -19,7 +19,7 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają 
 
 Wstępny przegląd T01 objął macierz dowodów, której pełna treść nie została utrwalona. Decyzja robocza: GO dla dalszego audytu metodologicznego i przygotowania protokołu; NO-GO dla rekrutacji, ekspozycji uczestników i wniosków empirycznych. T01 pozostaje otwarte, bez odblokowania T02–T06.
 
-Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.
+Zachowano streszczenie wcześniejszego audytu; pełna historyczna macierz niedostępna. Aktualny audyt E1–E4 poniżej.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -37,7 +37,7 @@ Audyt celowany, nie przegląd systematyczny. Rewizja źródłowa: `c32fa6785acf5
 | [PMID 38428577](https://pubmed.ncbi.nlm.nih.gov/38428577/) | Metaanaliza 13 badań, 335 uczestników: niewielki efekt szumu białego/różowego na wykonanie zadań w ADHD lub przy problemach uwagowych; nie testuje naprzemienności ani recovery. |
 | [PMID 21147478](https://pubmed.ncbi.nlm.nih.gov/21147478/), [PMID 23174428](https://pubmed.ncbi.nlm.nih.gov/23174428/) | Wyniki nie uzasadniają równoważności bodźców słuchowych i ruchów oczu; mechanizm pamięci roboczej pozostaje hipotezą. |
 | [PMID 25165974](https://pubmed.ncbi.nlm.nih.gov/25165974/), [PMID 32271126](https://pubmed.ncbi.nlm.nih.gov/32271126/) | Badania mechanizmów emocjonalnych i neuronalnych związanych z naprzemiennym dźwiękiem; pośrednie względem dzieci z ADHD, bez dowodu skuteczności klinicznej P03. |
-| [ITU H.870](https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=14953), [H.872](https://www.itu.int/epublications/publication/itu-t-h-872-2024-10-safe-listening-for-video-gameplay-and-esports) | Ramy bezpieczeństwa odsłuchu i dozymetrii; nie zastępują kwalifikacji słuchawek, tolerancji indywidualnej i zgody etycznej. |
+| [ITU H.870](https://www.itu.int/rec/T-REC-H.870-202203-I/en), [H.872](https://www.itu.int/epublications/publication/itu-t-h-872-2024-10-safe-listening-for-video-gameplay-and-esports) | Ramy bezpieczeństwa odsłuchu i dozymetrii; nie zastępują kwalifikacji słuchawek, tolerancji indywidualnej i zgody etycznej. |
 | [Model](sections/02_experimental_model.tex), [analiza](sections/04_analysis.tex), [randomizacja](sections/04a_randomization_sensitivity.tex) | A-B: kontrast naprzemienności; B-C: dźwięk/rytm łącznie. Estymand RMST ważony uczestnikiem; stop bezpieczeństwa jako zdarzenie złożone, brak telemetrii odrębnie. Wymaga zamrożenia definicji, horyzontu i planu analizy. |
 | [Kontrola](contracts/docs/active_control_specification.md), [telemetria](contracts/docs/telemetry_specification.md), [bezpieczeństwo](contracts/docs/safety_interaction_rules.md) | Kontrakty wspólne nie potwierdzają fizycznej gotowości ani izolacji kontrastu A-B. Kontrola P01 nie jest kontrolą akustyczną P03. |
 
@@ -47,19 +47,21 @@ P01: mechanizm zamkniętej pętli i wspólny pomiar recovery; P02: inkrementalna
 
 ### Wykonalność i decyzja
 
-GO warunkowe dla opracowania protokołu, NO-GO dla ekspozycji uczestników i interpretacji klinicznej. Przed odbiorem T01 należy uzupełnić P04 i weryfikację źródeł. Przed ekspozycją: kwalifikacja urządzeń, pomiar energii per kanał i poziomów fizycznych, dopasowanie rytmu i saliencji, kontrola kolejności i washout, reguły stop, pilotaż techniczny i odpowiednie zgody. Różnice nieusuwalne w przestrzennej percepcji dźwięku ograniczają interpretację A-B do konkretnego wzorca, nie do abstrakcyjnego mechanizmu półkulowego. T01 pozostaje NOT_VERIFIED; T02–T06 bez zmiany. Audit-live UNAVAILABLE; testy i CI tej zmiany jeszcze niezweryfikowane.
+GO warunkowe dla opracowania protokołu, NO-GO dla ekspozycji uczestników i interpretacji klinicznej. P04 stanowi ograniczenie historycznej proweniencji. Przed ekspozycją: kwalifikacja urządzeń, pomiar energii per kanał i poziomów fizycznych, dopasowanie rytmu i saliencji, kontrola kolejności i washout, reguły stop, pilotaż techniczny i odpowiednie zgody. Różnice nieusuwalne w przestrzennej percepcji dźwięku ograniczają interpretację A-B do konkretnego wzorca, nie do abstrakcyjnego mechanizmu półkulowego. T01 pozostaje NOT_VERIFIED; T02–T06 bez zmiany. Audit-live UNAVAILABLE; testy i CI tej zmiany jeszcze niezweryfikowane.
 
 
 ## T01. Weryfikacja E2 (2026-12-03)
 
 Weryfikacja publicznych rekordów PubMed: wszystkie pięć PMID z E1 odpowiada opisanej tematyce. PMID 38428577 dotyczy wykonania zadań, 21147478 porównania obciążenia pamięci roboczej, 23174428 wydobywania wspomnień, 25165974 aktywacji neuronalnej, 32271126 łączności funkcjonalnej. Wnioski ograniczono do streszczeń; żadna z tych prac nie potwierdza skuteczności klinicznej P03. Oficjalne standardy: [H.870 (2022)](https://www.itu.int/rec/T-REC-H.870-202203-I/en), [H.872 (2024)](https://www.itu.int/rec/T-REC-H.872-202410-I/en).
 
-Dodatkowo [PMID 40731084](https://pubmed.ncbi.nlm.nih.gov/40731084/): porównanie różowego szumu i czystego tonu u dorosłych z cechami ADHD uzasadnia kontrolę alternatywnych mechanizmów akustycznych, nie potwierdza efektu recovery u dzieci. [PMID 16899965](https://pubmed.ncbi.nlm.nih.gov/16899965/): pilotaż porównania typów stymulacji w PTSD, złożona manipulacja słuchowo-kinestetyczna; ograniczona przenoszalność.
+Dodatkowo [PMID 40731084](https://pubmed.ncbi.nlm.nih.gov/40731084/): porównanie szumu i tonu dotyczy neuronalnego szumu 1/f; uzasadnia kontrolę alternatywnych mechanizmów, nie potwierdza efektu recovery u dzieci. [PMID 16899965](https://pubmed.ncbi.nlm.nih.gov/16899965/): pilotaż porównania typów stymulacji w PTSD, złożona manipulacja słuchowo-kinestetyczna; ograniczona przenoszalność.
 
 Odrębność rozszerzona na wszystkie pozycje MSC-ADHD obecne w katalogu sprawdzanej rewizji: P09 bada zgodność pomiaru między kontekstami, P10 metody wnioskowania przy cenzorowaniu, R01 przegląd miar recovery, R02 przegląd EEG, S02 schemat zdarzeń i replay. P03 nie przedstawia wspólnych metod jako własnej nowości. P04 nie figuruje w katalogu; cztery ścieżki jego dokumentacji zwróciły 404. P09 zawiera historyczne odwołanie do P04. Nie ustalono przyczyny braku ani odrębności historycznej; nie jest to dowód usunięcia. Porównanie z aktualnym katalogiem kompletne na poziomie zakresów, nie pełna kontrola historycznej proweniencji.
 
-Decyzja projektowa: warunkowe GO dla T02 po odbiorze T01, pod warunkiem zachowania rozdziału efektu konkretnego wzorca stereo od hipotez neuronalnych. NO-GO dla ekspozycji. W E3 sprawdzić spójność macierzy z formalnym planem, dostępne ślady P04 oraz dowody kwalifikacji zależności. Nie wymagać odtworzenia nieistniejącej pozycji katalogu jako warunku samego projektu. Status T01 pozostaje NOT_VERIFIED do odbioru. Testy dokładnego nowego HEAD niepotwierdzone.
+Decyzja projektowa: warunkowe GO dla T02 po odbiorze T01, pod warunkiem zachowania rozdziału efektu konkretnego wzorca stereo od hipotez neuronalnych. NO-GO dla ekspozycji. W E3 sprawdzono formalny plan, ślady P04 i dostępność zależności. Nie wymagać odtworzenia nieistniejącej pozycji katalogu jako warunku samego projektu. Status T01 pozostaje NOT_VERIFIED do odbioru. Testy dokładnego nowego HEAD niepotwierdzone.
 
 ## T01. E3 (2026-12-03)
 
-Na HEAD 65ab0d0dcb71bcc221253d432828ba0288549e65 potwierdzono istnienie app-regulation-mobile, lib-adapt i lib-events; integracja i gotowość pozostają NOT_VERIFIED. Skorygowano study.md i paper.json. study.yaml zgodny z A-B, RMST i A/B/C; brak zamrożenia, liczebności i kwalifikacji. Wyszukiwanie commitów P04 bez wyniku; brak w aktualnym katalogu, historia UNAVAILABLE. PMID z E1/E2 ponownie potwierdzone w PubMed. GO dokumentacyjne, NO-GO ekspozycji. CI poprzedniego HEAD w toku; audit-live UNAVAILABLE. T01 oczekuje odbioru.
+Na HEAD 65ab0d0dcb71bcc221253d432828ba0288549e65 potwierdzono istnienie app-regulation-mobile, lib-adapt i lib-events; integracja i gotowość pozostają NOT_VERIFIED. Skorygowano study.md i paper.json. study.yaml zgodny z A-B, RMST i A/B/C; brak zamrożenia, liczebności i kwalifikacji. Wyszukiwanie commitów P04 bez wyniku; brak w aktualnym katalogu, historia UNAVAILABLE. PMID z E1/E2 zweryfikowane w E4. GO dokumentacyjne, NO-GO ekspozycji. CI poprzedniego HEAD w toku; audit-live UNAVAILABLE. T01 oczekuje odbioru.
+
+E4: Herkt (2014), n=22 zdrowe kobiety, porównanie A/B/C, fMRI; Rousseau (2020), n=38 zdrowych osób, wygaszanie lęku, fMRI. Brak dowodu klinicznego ADHD. [PMID 39034029](https://pubmed.ncbi.nlm.nih.gov/39034029/) dotyczy poprawy wykonania zadania dla szumu i tonu. GO projektowe; odbiór E5 po kontroli technicznej.
