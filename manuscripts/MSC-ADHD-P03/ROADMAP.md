@@ -8,18 +8,16 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P03 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
 | T02 | Zdefiniować obustronną stymulację i akustycznie dopasowaną kontrolę; ustalić tolerancję, kolejność i efekt carryover. | Zapisane definicje, estymand i plan analizy | T01 GO | COMPLETED |
-| T03 | Zweryfikować fizyczne odtwarzanie, poziomy dźwięku i synchronizację zdarzeń niezależnie od efektu psychologicznego. | Reprodukowalny kod Python, konfiguracja i testy | T02 | READY |
+| T03 | Zweryfikować fizyczne odtwarzanie, poziomy dźwięku i synchronizację zdarzeń niezależnie od efektu psychologicznego. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
 | T04 | Po zgodach przeprowadzić kontrbalansowany pilotaż z regułami przerwania. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
 | T05 | Oszacować kontrast recovery i wpływ kolejności; nie interpretować jako skuteczności klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03, walidacja techniczna. T01/T02 odebrane projektowo. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, pomiary fizyczne po autoryzacji. T01/T02 odebrane projektowo. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
 
-Wstępne T01: GO dokumentacyjne, NO-GO ekspozycji; pełna historyczna macierz niedostępna.
-
-Zachowano streszczenie wcześniejszego audytu; pełna historyczna macierz niedostępna. Aktualny audyt E1–E4 poniżej.
+Wstępne T01: GO dokumentacyjne, NO-GO ekspozycji; pełna historyczna macierz niedostępna. Audyt poniżej.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -30,7 +28,7 @@ Kryteria realizowane w T02–T04.
 
 ## T01. Macierz dowodów E1 (2026-12-03)
 
-Audyt celowany, nie przegląd systematyczny. Rewizja źródłowa: `c32fa6785acf5377c427fc3b22c6372d684db2e4`. Wyszukiwanie publiczne: ADHD + auditory stimulation/white noise; alternating bilateral auditory stimulation + working memory/EMDR; WHO/ITU safe listening. Odczyt streszczeń i dokumentacji, bez formalnej oceny ryzyka bias.
+Audyt celowany, nie przegląd systematyczny. Rewizja źródłowa: `c32fa6785acf5377c427fc3b22c6372d684db2e4`. Wyszukiwanie: ADHD/szum, BLS/EMDR/pamięć robocza, WHO/ITU. Odczyt streszczeń i dokumentacji, bez formalnej oceny ryzyka bias.
 
 | Dowód | Wniosek i granica przenoszenia |
 | --- | --- |
@@ -68,4 +66,6 @@ E4: Herkt (2014), n=22 zdrowe kobiety, porównanie A/B/C, fMRI; Rousseau (2020),
 
 E5 (2026-12-03): odbiór dokumentacyjny T01: macierz, odrębność aktualnego katalogu, wykonalność i GO/NO-GO spełnione; P04 historycznie UNAVAILABLE, bez twierdzenia o pełnej nowości. GO dla T02; NO-GO ekspozycji. CI nieodebrane; audit-live UNAVAILABLE. Historycznie T03–T06 zablokowane.
 
-T02 E5: [symulacja](analysis/t02_bounds_simulation.py), 4500 prób, 499 bootstrap; pokrycie pełnych danych 91,6–93,2%, braki 100%; granice prób 4500/4500. Bootstrap eksploracyjny, konserwatywna bramka Hoeffdinga w planie. Odbiór projektu, nie zamrożenie. T03 GO techniczne; ekspozycja NO-GO. CI nieodebrane.
+T02 E5: [symulacja](analysis/t02_bounds_simulation.py), 4500 prób, 499 bootstrap; pokrycie pełnych danych 91,6–93,2%, braki 100%; granice prób 4500/4500. Bootstrap eksploracyjny, konserwatywna bramka Hoeffdinga w planie. Odbiór projektu, nie zamrożenie. T03 GO techniczne; ekspozycja NO-GO.
+
+T03 E5: [walidacja](analysis/t03_validation.md), zapis E4 10/10 testów cyfrowych, zgodne blob SHA. PARTIAL; brak fizycznego SPL, przesłuchu i synchronizacji. T03 BLOCKED do pomiarów, T04–T06 BLOCKED. CI 47006254051 w toku; NO-GO ekspozycji.
