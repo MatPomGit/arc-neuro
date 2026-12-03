@@ -61,3 +61,19 @@ Odtworzono z API plik reference/power.py z HEAD 96b633c8095e6e8b959d666380f0f21a
 | 600 | 479,8768 | 0,9074 | 0,004099 | 0/5000 |
 
 Dodatkowe obliczenie Python: SE Fisher-z = 1/sqrt(n-k-3), przedział planistyczny tanh(atanh(0,15) +/- 1,959964*SE). Dla n=240: SE 0,066082, CI [0,021619;0,273514]; n=355: SE 0,053916, CI [0,045435;0,251314]; n=480: SE 0,046176, CI [0,060563;0,237047]. Są to przybliżenia na skali korelacji częściowej, nie CI współczynnika w ms. Wykonanie kanonicznego power.py potwierdzone; pełny h1_power.py i audit_design.py nadal NOT_VERIFIED. Nie przeliczano arbitralnie r na ms. N=444 jest zgodne z planistycznym celem mocy 0,80 jedynie przy wymienionych założeniach. Nie zamrażać liczebności na tej podstawie; T02 pozostaje IN_PROGRESS.
+
+### T02 — potwierdzone wykonanie audytu i HC3 (2026-12-03)
+
+W istniejącym izolowanym katalogu sprawdzono lokalne git hash-object: design.py 6a5e9a6ca2b7c8ade41b4ca8667a9874f71436b5, audit_design.py 3c00a11afe764d324682923c51cf423c1479f9a8 (zgodne z API dla HEAD 2699bab4af840febd007a2895a3edc6cb25a434f); ponadto h1_power.py 28ac5871bdccab0c5118ea9b5f7c2119bf29fc89, choice_power.py cef6cd43f967a9fdbe51513e63603ffc4ab5f2ef, statistical.py fa91e40a1de00d0d09b2f3978d78aeec28ecbf8c, synthetic.py 5d52e314bb70a5df2c1bed027d8f192b05ed3b4d, mixed_models.py ab8cb41bf58b38c6d77b035baac29e397481b76f, test_h1_power.py b60d34caad847ba75a44190fdc5c4f10c3c17254 (zgodne z wcześniej odczytanymi blobami). Python 3.13.5; NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3, statsmodels 0.14.6.
+
+Rzeczywisty proces `python -B audit_design.py --count 32`: exit 0, passed 32/32, failures [], ziarna 0–31, wersja bodźców 0.4.2. Switch/repeat: liczba przejść 94/94, powtórzenia bodźca 12/12, kongruencja 46–48/46–48, powtórzenia odpowiedzi 46–48/46–48, bodźce 11–14/10–14, wskazówki 15–31/17–30, klawisze 46–48/45–49, reguły 46–48/38–56. To kontrola tolerancji generatora, nie walidacja psychometryczna.
+
+Przy OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=MKL_NUM_THREADS=1 wykonano `python -B -m unittest -v test_h1_power.H1PowerTests.test_trial_pipeline_reproducibility test_h1_power.H1PowerTests.test_no_valid_trials_counted`: 2/2 OK, 0,771 s, exit 0. GLMM nie uruchamiano. Następnie `python -B h1_power.py --recruited N --beta-ms 10 --seed 42 --repetitions 5` dla N=300,444,600, każdy exit 0. Rzeczywisty stdout JSON: data_origin=synthetic, attrition=.2, between_sd=35, trial_sd=90, heteroskedasticity=.15, invalid_probability=.03, error_probability=.06, gad_reliability=1, alpha=.05.
+
+| N | Replikacje | Średnie N kwalifikowane | Średnia beta | Mediana SE | Mediana szerokości CI95 | Empiryczne SD | Nominalne RMSE | Nieudane dopasowania | Odrzucenia H0 | Pokrycie nominalnej beta |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 300 | 5 | 234,8 | 12,0529 | 4,6697 | 18,4074 | 6,2346 | 5,9423 | 0/5 | 3/5 | 4/5 |
+| 444 | 5 | 354,0 | 7,9504 | 3,8875 | 15,2941 | 8,4122 | 7,7982 | 0/5 | 2/5 | 3/5 |
+| 600 | 5 | 478,0 | 12,0676 | 3,4010 | 13,3660 | 2,1459 | 2,8211 | 0/5 | 5/5 | 5/5 |
+
+Jednostka metryk efektu: ms/5 pkt GAD-7. Ten zapis zastępuje wcześniejszy brak dowodu wykonania audytu i HC3; liczby potwierdzono bezpośrednim wykonaniem w bieżącym etapie. Pięć replikacji nie wystarcza do kalibracji mocy lub pokrycia; nominalna beta nie musi odpowiadać estymandowi po QA. T02 IN_PROGRESS do odbioru E5; konkretne formularze, pełna kalibracja, timing i zgody nadal wymagają rozstrzygnięcia. Bez rekrutacji i bez scalenia.
