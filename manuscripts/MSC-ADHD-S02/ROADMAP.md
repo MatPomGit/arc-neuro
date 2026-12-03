@@ -8,12 +8,12 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-S02 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
 | T02 | Zdefiniować schemat zdarzeń recovery, zegar monotoniczny i semantykę braków. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | COMPLETED |
-| T03 | Zaimplementować deterministyczny replay i walidator schematu z testami regresji. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | READY |
+| T03 | Zaimplementować deterministyczny replay i walidator schematu z testami regresji. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | IN_PROGRESS |
 | T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03, reprodukowalna procedura walidacji i replay z testami regresji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: odbiór T03 (E5), wykonanie i weryfikacja procedury. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-03)
 
@@ -34,3 +34,7 @@ Decyzja T01: GO dla dokumentacji i syntetycznych testów offline, bez badań z u
 ## T02. Dowód realizacji dokumentacyjnej (2026-12-03)
 
 [study.md](study.md#t02-protokół-zgodności-zdarzeń-i-sekwencji) zawiera definicje czasu, stanów końcowych i niezmienniki I01–I08; [study.yaml](study.yaml) zachowuje kryteria 3/7/7 i odrębne testy sekwencji. Schematy pozostają bez zmian. Rewizja bazowa: `45ee8007c0eb25ea221d4ed72e723992308e223b`. Odbiór E5: PASS dla jawnych definicji i kryteriów w protokole, odczyt rewizji `84233256705ce1059443b2c02a3c28aef74bc3b8`; identyczne bloby obu schematów; zgodność study.md i study.yaml. CI tej rewizji w toku w chwili odczytu, integracja odrębna. Wykonanie testów NOT_RUN; T03–T04 obejmują brakujący harness i testy sekwencji. Bez zmiany stanu naukowego i zgód.
+
+## T03. Implementacja integracyjna (2026-12-03)
+
+[analysis/conformance.py](analysis/conformance.py), [analysis/replay.py](analysis/replay.py), [conformance/expectations.json](conformance/expectations.json) oraz testy lokalne odtwarzają korpus i wywołują przypięte źródła bez kopiowania bibliotek. Rewizja bazowa: `4f1dbdb843556c0e9598d68404a1e12bf234df88`. Oczekiwania diagnostyczne ustalono z inspekcji kodu przed wykonaniem. Kontrola pełnej sekwencji kwalifikuje koperty, nie rekonstruuje całej logiki aplikacji; replay dotyczy referencyjnych decyzji. Testy NOT_RUN, odbiór otwarty. T04 obejmuje perturbacje sekwencji. Bez danych uczestników.

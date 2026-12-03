@@ -15,7 +15,7 @@ reference_cases:
     expected_validator_outcome: accept
     scientific_state: invalid_recovery_data_correctly_represented
 negative_mutations:
-  generated_by: scripts/generate_s02_conformance_report.py
+  generated_by: analysis/conformance.py
   expected_validator_outcome: reject
   invariants:
     - required_field
@@ -26,9 +26,14 @@ negative_mutations:
     - timing_invariant
     - timing_qualification
 ci_artifact:
-  workflow: .github/workflows/research-contracts.yml
+  workflow: null # local isolated execution; no workflow claim
   artifact_name: s02-conformance-report
   files:
     - conformance_report.json
     - conformance_cases.csv
 interpretation: "Conformance establishes structural and semantic auditability only; it does not validate the clinical or psychological meaning of recovery."
+
+expectations: conformance/expectations.json
+source_repository: MatPomGit/lib-events
+source_revision: 786335535e7362626505e3dfe3a498d9ffd629ad
+source_prefix: migration/arc-adhd

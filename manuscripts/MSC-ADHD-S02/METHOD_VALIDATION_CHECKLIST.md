@@ -86,3 +86,15 @@ python scripts/replay_controller.py examples/controller_replay_cases.json --stri
 ```
 
 Run the replay twice and compare semantic outputs. Generator, table-drift script and diagnostic-specificity regression are not present in the inspected trees; their historical commands above are NOT_RUN and blocked until the missing S02-specific harness is located or restored in T03. The corpus manifest paths refer to lib-events migration examples; its historical workflow reference is not an active ARC workflow. No conformance artifact or test result is asserted. Do not copy library implementations into ARC.
+
+## S02 integration harness (T03, 2026-12-03)
+
+From the S02 directory in an isolated checkout, with clean dependency repositories at the pinned revisions in ROADMAP.md, set S02_EVENTS and S02_ADAPT to their absolute repository roots. Run:
+
+```bash
+python analysis/conformance.py --events "$S02_EVENTS" --output /tmp/s02-conformance
+python analysis/replay.py --adapt "$S02_ADAPT"
+python -m unittest discover -s tests -v
+````
+
+The harness compares all reference decisions across two calls and tests the declared diagnostic location and reason. For independent process reproducibility run twice and compare outputs. Sequence qualification is separate from reconstructing application state; no full-session controller reconstruction is claimed. Historical missing generator and diagnostic test are superseded by this harness; table-drift check remains open. No execution result is claimed at this revision.
