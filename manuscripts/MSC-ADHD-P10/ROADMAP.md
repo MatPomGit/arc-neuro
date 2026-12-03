@@ -55,4 +55,4 @@ T02 E5: GO metodologiczne dla syntetycznego T03 na podstawie `5dde4f1417ec894c3b
 
 T03 E5: GO na `8f6061cb72a66e3a45f38243fe5a458a9cac3051`; zapis 11/11 testów, 6/6 blob SHA. Szczegóły w historii Git, bez merge.
 
-T04 PARTIAL: 19/19 testów PASS (0,279 s), 10/10 blob SHA zgodne. [Pilotaż](results/T04-pilot.md). [Partie](results/batches): S01 N=200 0–12, S06 N=200 i 500 po 1000; 2012/12000 prób, B=399. Nowe 3 pliki zgodne z lokalnym blob SHA. S06 średnia szerokość .064255/.063818, zawieranie prawdy .633/.835 (nie CI). Agregacja częściowa PASS. Pozostało 9988 prób; DNS blokuje Git, zapis przez konektor. Bez merge.
+T04 PARTIAL: 19/19 testów PASS (0,234 s). [Pilotaż](results/T04-pilot.md). [Partie](results/batches): S01 N=200 0–62, S06 N=200 i 500 po 1000; 2062/12000 prób, B=399. Nowa partia 12–62: 50 prób, 7,738 s, 59850 bootstrapów bez błędów; blob 27709c3bb9ee9dc00948c28a1a9c2c90204ec54f zgodny. Najstarszy checkpoint różni się formatowaniem; lokalnie odtworzony deterministycznie. S06 średnia szerokość .064255/.063818, zawieranie prawdy .633/.835 (nie CI). Agregacja częściowa PASS. Pozostało 9938 prób; DNS blokuje Git, zapis przez konektor. Bez merge.
