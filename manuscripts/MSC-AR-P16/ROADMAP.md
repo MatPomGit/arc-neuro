@@ -40,3 +40,7 @@ Zsynchronizowano study.md z istniejącymi H1/H2 w main.tex i study.yaml. Macierz
 ## T01: odbiór E5 (2026-12-03)
 
 Zweryfikowano siedem identyfikatorów macierzy w serwisach wydawców i PubMed; adekwatność pośrednia, brak dowodu H2. Przegląd celowany, nie systematyczny. Odczyt study.md, study.yaml i main.tex na SHA 7874d214168492368f9de3e9e72d10c813dbdb59 potwierdza zgodność proponowanego głównego wyniku i hipotez. Odrębność i proweniencja udokumentowane w E2. Kryterium T01 (macierz i decyzja) spełnione: PASS, GO wyłącznie dla T02; NO-GO dla akwizycji. Nie potwierdzono trafności konstruktu, aparatury, etyki ani pełnej nowości. Audit-live UNAVAILABLE. CI recenzowanej rewizji w toku, integracja nadal wymaga pozytywnych bramek dokładnego HEAD i merge oraz autoryzacji. Odbiór zadania dokumentacyjnego nie jest odbiorem integracji ani zmianą statusu naukowego.
+
+## T02: projekt operacjonalizacji (E1, 2026-12-03)
+
+W [study.md](study.md) zapisano kandydatów definicji H1 i H2, jednostkę analizy, kontrasty, klasyfikację zdarzenia w oknie 30 s oraz rozróżnienie niepowodzenia od braku obserwacji. Dowód zapisu: [commit f2d300e](https://github.com/MatPomGit/arc-neuro/commit/f2d300e788e242b4d80be96e4ee16ab6064965c0). Skala 0–10 jest propozycją, nie zwalidowanym instrumentem. T02 pozostaje NOT_VERIFIED: wymaga synchronizacji planu formalnego i manuskryptu oraz odbioru. Bez zamrożenia protokołu, akwizycji i zmiany statusu naukowego.
