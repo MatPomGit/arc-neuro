@@ -31,7 +31,7 @@ Paradoks oznacza współwystępowanie oczekiwanych kierunków H1 i H2, a nie ró
 
 ## Pomiar odroczony T04
 
-[Projekt retencji i bliskiego transferu](protocol/T04.md): proponowany T1 po 7 dniach, okno 6–8 dni, dwie równoważone próby bez adaptacji. Wyniki eksploracyjne; H2 pozostaje pierwszorzędowy. [Klasyfikator offline](protocol/transfer.py) służy wyłącznie testom syntetycznym.
+[Projekt retencji i bliskiego transferu](protocol/T04.md): proponowany T1 po 7 dniach, okno 6–8 dni, dwie równoważone próby bez adaptacji. Wyniki eksploracyjne; H2 pozostaje pierwszorzędowy. Okno T1: 144–192 godzin od zakończenia T0 do rozpoczęcia T1; poza oknem brak w analizie docelowej i osobna analiza wrażliwości. Kolejność losowana w zrównoważonych parach w obrębie grupy. Przy równoczesnym przerwaniu i odpowiedzi lub końcu okna pierwszeństwo ma przerwanie; przyczynę rejestrować odrębnie zgodnie ze zgodą. [Klasyfikator offline](protocol/transfer.py) służy wyłącznie testom syntetycznym.
 
 ## Stanowisko badawcze
 
