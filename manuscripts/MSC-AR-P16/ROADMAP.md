@@ -48,3 +48,7 @@ W [study.md](study.md) zapisano kandydatów definicji H1 i H2, jednostkę analiz
 ## T02: synchronizacja (E2, 2026-12-03)
 
 Uzupełniono [study.yaml](study.yaml) i [main.tex](main.tex) zgodnie z projektem T02 w study.md. Dowody: [plan formalny](https://github.com/MatPomGit/arc-neuro/commit/43dfb31c135d9d56c64d7cb17bd5c0edfdb4c0a0), [manuskrypt](https://github.com/MatPomGit/arc-neuro/commit/129545a0e171ec7e6d9f979b52e6dcb60774d40c). Zachowano hipotezy; populacja i liczebność pozostają nieustalone, protokół niezamrożony. T02 NOT_VERIFIED do recenzji i odbioru. Kompilacja i CI niepotwierdzone.
+
+## T02: odpowiedź na recenzję (E4, 2026-12-03)
+
+Zsynchronizowano study.md, study.yaml i main.tex (0.1.2): rozdzielenie latencji i poprawności, pytanie H1, IUT oraz granice wrażliwości na braki. Właściciel naukowy jawny w study.md i study.yaml, autor zachowany w main.tex. Dowody: [opis](https://github.com/MatPomGit/arc-neuro/commit/d0c0ad2c08b1ca56b111635ca1b00ee29e8be497), [plan](https://github.com/MatPomGit/arc-neuro/commit/b61accc17ea3469537a6a1a25aa44afa7e2a985c), [manuskrypt](https://github.com/MatPomGit/arc-neuro/commit/f9f9b2c0f1b7c76618ca3549dc794419382b389e). T02 do odbioru E5; kompilacja, CI i audit-live niepotwierdzone. Bez zamrożenia protokołu i akwizycji.
