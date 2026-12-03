@@ -76,5 +76,23 @@ class FixtureTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generate(self.c,start)
 
+    def test_missing_and_non_mapping(self):
+        for key in self.c:
+            c = dict(self.c)
+            del c[key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                generate(c)
+        for c in (None, [], "invalid", 1):
+            with self.assertRaises(ValueError):
+                generate(c)
+
+    def test_extreme_and_degenerate_inputs(self):
+        for key, value in [("schema_version", True), ("sample_rate_hz", 10**400),
+                           ("period_ms", 10**400), ("tone_hz", float("inf")),
+                           ("amplitude_fs", 1e-300), ("tone_hz", 1e-300),
+                           ("pulse_ms", 1000/24000)]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                generate(dict(self.c, **{key: value}))
+
 if __name__ == "__main__":
     unittest.main()
