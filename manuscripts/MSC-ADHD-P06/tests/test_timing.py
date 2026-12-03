@@ -6,7 +6,7 @@ from itertools import product
 def eligible(start, end, last, available, u, *, t0=0, valid=True):
     """Integer milliseconds on reference clock; u is a supplied bound."""
     vals = (start, end, last, available, u, t0)
-    if any(type(x) is not int for x in vals) or u < 0 or not valid:
+    if any(type(x) is not int for x in vals) or u < 0 or valid is not True:
         return False
     return (start <= last < end <= available and start-u >= t0
             and max(end, last, available)+u < t0+5000)
@@ -29,7 +29,8 @@ class TimingTests(unittest.TestCase):
         self.assertFalse(eligible(100, 4700, 4699, 4950, 50))
 
     def test_invalid_segment(self):
-        self.assertFalse(eligible(100, 4700, 4699, 4800, 100, valid=False))
+        for flag in (False, None, 1, "false", "unknown"):
+            self.assertFalse(eligible(100, 4700, 4699, 4800, 100, valid=flag))
 
     def test_bad_inputs(self):
         for args in [(100,4700,4700,4800,100), (100,4700,4699,4600,100),
