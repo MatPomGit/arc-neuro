@@ -4,11 +4,31 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P24 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Zdefiniować korzystanie z agenta jako regulatora oraz niezależne strategie samoregulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P24 | Macierz dowodów i GO/NO-GO | brak | PASS |
+| T02 | Zdefiniować korzystanie z agenta jako regulatora oraz niezależne strategie samoregulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | NOT_VERIFIED |
 | T03 | Zaprojektować pomiary podłużne, kontrolę wyjściowych różnic i symulację braków. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Opracować bezpieczny protokół obserwacyjny lub warunkowy eksperyment bez wymuszania zależności. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Oszacować zmiany strategii i alternatywne wyjaśnienia; nie wyciągać wniosków przyczynowych z samej korelacji. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, operacjonalizacja ekspozycji i samodzielnych strategii; GO dotyczy wyłącznie opracowania protokołu. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01: macierz dowodów i decyzja (2026-12-03)
+
+Przegląd celowany, niesystematyczny (zapytania: AI chatbot emotional dependence longitudinal; chatbot emotion regulation strategies; regulatory flexibility; cognitive offloading). Odczyt opisów i abstraktów, nie pełna ekstrakcja wszystkich badań.
+
+| Źródło | Znaczenie dla P24 | Granica wnioskowania |
+| --- | --- | --- |
+| [Risko i Gilbert (2016)](https://doi.org/10.1016/j.tics.2016.07.002) | Odciążanie poznawcze jako analogia teoretyczna | Nie dowodzi odciążania emocjonalnego ani jego szkodliwości |
+| [Bonanno i Burton (2013)](https://doi.org/10.1177/1745691613504116) | Repertuar strategii jest jednym z komponentów elastyczności regulacji | Liczba strategii nie mierzy adekwatności kontekstowej ani skuteczności |
+| [Fang i in. (2025), preprint](https://arxiv.org/abs/2503.17473) | Czterotygodniowe badanie kontrolowane, N=981; większe dobrowolne użycie wiązało się z gorszymi wskaźnikami psychospołecznymi | Intensywność użycia nie była randomizowana; wynik nie jest dowodem H1 P24 |
+| [Badanie stylów odpowiedzi AI (2026), PMID 42774417](https://pubmed.ncbi.nlm.nih.gov/42774417/) | Randomizowane porównanie stylów odpowiedzi, N=380; odrębne pomiary samoskuteczności, jakości strategii i regulacji bez AI | Krótkoterminowy eksperyment, nie dowód zmiany repertuaru w życiu codziennym |
+| [Dai i in. (2026)](https://doi.org/10.2196/98450) | Metaanaliza opublikowana 2 grudnia 2026: w podzbiorze randomizowanym g=0,22, 95% CI od -0,14 do 0,58; niewielka pewność i rzadkie długie obserwacje | Bardzo niska pewność GRADE; brak podstaw do przyjęcia szkodliwości lub korzyści a priori |
+
+Proweniencja: [arc-xr, koncepcja 18](https://github.com/MatPomGit/arc-xr/blob/b4ce48ab1761801457fb9e8b343d141bf4a1e754/docs/pomysly.md) potwierdza pytanie o zmianę własnych strategii wskutek długotrwałego używania agenta. To koncepcja, nie zamrożony protokół.
+
+Odrębność: [MSC-AR-P16](https://github.com/MatPomGit/arc-neuro/blob/0f233e6c86fc40b7ca2685b80d4e49c821415030/manuscripts/MSC-AR-P16/main.tex) bada randomizowane polityki adaptacji trudności oraz wznowienie zadania po wyłączeniu adaptacji. P24 bada naturalną zmienność użycia agenta i repertuar samodzielnie stosowanych strategii w kolejnym tygodniu. Katalog sprawdzono również pod kątem prac o regulacji przywiązania i kalibracji polegania na AI. Odrębność pytań i wyników głównych jest dokumentacyjna; niezależności przyszłych prób nie potwierdzono. Nie deklaruje się bezwzględnej nowości.
+
+Wykonalność: prospektywny dzienniczek zdarzeń i tygodniowa agregacja, bez budowy aplikacji XR lub zależności od niezweryfikowanej aparatury ST-03. Rejestrować wszystkie kwalifikujące się sytuacje, także bez AI, aby ustalić mianowniki. Ryzyka: selekcja użycia przez nasilenie stresu i wcześniejszą samoregulację, współwystępujące wsparcie ludzi, różna liczba okazji do strategii, nierejestrowane zdarzenia, rezygnacja i zmiany modelu AI. Nie utożsamiać braku wpisu z brakiem strategii. Zależność czasowa i kontrola poprzedniego wyniku nie identyfikują efektu przyczynowego.
+
+Decyzja T01: GO dla dalszego projektu obserwacyjnego, NO-GO dla rekrutacji, akwizycji i eksperymentalnego wymuszania polegania na AI. T02 powinno zdefiniować ekspozycję w tygodniu t, samodzielność i klasy strategii w tygodniu t+1, regułę kodowania oraz rozróżnienie tygodni bez zdarzeń i braków. Zgody, dane i status naukowy bez zmian. Audit-live NOT_RUN; pełne definicje E0–E8 w AGENTS.md i roadmapie UNAVAILABLE. Kontrola dokumentacyjna obejmuje źródła, zgodność H1 z main.tex i zależności T01/T02; pełne testy repozytorium i CI nowego SHA niepotwierdzone.
