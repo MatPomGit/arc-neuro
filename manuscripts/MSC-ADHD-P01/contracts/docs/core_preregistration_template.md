@@ -148,16 +148,17 @@ Freeze:
 - q_e(t) component features;
 - feature direction signs;
 - feature weights;
-- reference-window duration;
+- separate current-rule eligibility window and immutable target-rule calibration reference (RULE_CALIBRATION);
+- rolling recovery window, trial counts and update stride;
 - standardization rule;
 - epsilon or numerical guard;
 - delta;
-- stability window w in consecutive score updates;
+- stability window w in consecutive score updates; an uncomputable update breaks the run;
 - recovery time origin = entry into RECOVERY_MONITORING;
-- censor limit c_e measured from recovery-monitoring onset;
+- common horizon tau = c_e measured from recovery-monitoring onset; confirmation strictly before the boundary;
 - definitions of T_pre, T_rec and T_total;
 - missing-feature policy;
-- right-censoring reasons.
+- terminal-state mapping according to [telemetry specification](telemetry_specification.md), including administrative nonconfirmation, invalid context and incomplete required telemetry.
 
 ## 9. Outcomes
 
@@ -172,7 +173,8 @@ Freeze:
 
 ### Mechanistic outcome
 
-- T_rec as the primary monitoring-anchored performance-recovery latency;
+- bounded operational endpoint Y: T_rec if confirmed strictly before tau, tau only for fully observed valid unconfirmed probes, missing otherwise;
+- T_rec as the observed monitoring-anchored performance-recovery latency, never imputed as an observed horizon value;
 - T_pre as challenge-to-monitoring process duration;
 - T_total = T_pre + T_rec as total challenge-to-stable-return time;
 - unrecovered-event proportion;
@@ -234,7 +236,7 @@ Specify formula, baseline adjustment, time structure and covariance.
 
 ### Recovery model
 
-Specify time-to-event model, participant/session structure and censoring treatment.
+Prespecify a common scheduled assessment probe in both randomized arms, the participant-weighted contrast of bounded Y (intervention minus control), baseline adjustment and participant-level uncertainty. State the scheduled-probe target, handling of incomplete schedules and the separate observed-probe contrast. For sensitivity analysis, specify participant-weighted time-to-confirmation analysis with administrative right-censoring at tau, without backdating. Prespecify missing-probe assumptions and sensitivity analyses within [0, tau]. Do not assign children without valid probes zero or tau.
 
 ### Cue experiment
 
@@ -273,7 +275,8 @@ Predefine:
 - impossible timestamps;
 - duplicate events;
 - incomplete telemetry;
-- events that remain analyzable as censored rather than excluded.
+- fully observed valid unconfirmed probes contributing tau to Y, with time to actual confirmation administratively censored in the sensitivity analysis;
+- premature stops and invalid or incomplete observations with missing Y, reported separately.
 
 No exclusion may depend on whether the outcome is favorable.
 
