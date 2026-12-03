@@ -1,25 +1,27 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Draft methodological alignment, P05-M0, 2026-12-03; protocol not frozen.
 {
   "schema_version": 1,
   "paper_id": "MSC-AFFECT-P05",
   "study_type": "empirical",
-  "research_question": null,
-  "hypotheses": [],
+  "research_question": "Czy cechy kinematyczne poprawiają predykcję przypisanych wymagań poznawczych ponad parametry ruchu?",
+  "hypotheses": [
+    "Dodatnia różnica log-loss modelu bazowego i rozszerzonego na odłożonych próbach."
+  ],
   "design": {
-    "type": "Zestawić zadanie poznawcze z dopasowanym zadaniem ruchowym i rejestrować trajektorie dłoni.",
-    "unit_of_analysis": null,
-    "population": null,
-    "sample_size": null
+    "type": "Randomizowane próby dopasowane ruchowo, powtarzane sesje wewnątrzosobnicze",
+    "unit_of_analysis": "Próba; sesja jako jednostka walidacji; osoba jako jednostka interpretacji",
+    "population": "Lokalni pracownicy, bez uogólnienia populacyjnego",
+    "sample_size": "Planowane 1–3 osoby"
   },
   "outcomes": {
-    "primary": null,
+    "primary": "Różnica log-loss na identycznych odłożonych próbach; agregacja w sesjach i równoważnie między sesjami",
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Proponowany plan analityczny: model mieszany oraz walidacja na nowych osobach po ablacji parametrów motorycznych."
+      "Regularyzowana regresja logistyczna: model ruchowy oraz rozszerzony o cechy kinematyczne"
     ],
-    "validation": "Zakres: Kinematyka dłoni jako wskaźnik wymagań poznawczych ponad intensywność ruchu. Kandydacki punkt końcowy: Wariancja obciążenia wyjaśniana przez kinematykę ponad prędkość i amplitudę ruchu. Hierarchia nieuzgodniona w źródle. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "Wewnątrzosobnicze odłożenie całych sesji; dodatkowy test między zadaniami, jeśli oba warunki występują w każdym typie; przetwarzanie tylko na treningu. Definicje cech i progi jakości niezamrożone."
   },
   "evidence": {
     "empirical_results": "not_available",
