@@ -8,12 +8,12 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [M
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P10 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować czas do recovery, początek ryzyka, cenzorowanie i zdarzenia konkurencyjne. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
-| T03 | Zaimplementować estymatory czasu do zdarzenia oraz symulację informacyjnego cenzorowania i niepełnej obserwacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | NOT_VERIFIED |
-| T04 | Porównać obciążenie i pokrycie przedziałów względem znanej prawdy; ustalić scenariusze nieidentyfikowalne. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
+| T03 | Zaimplementować estymatory czasu do zdarzenia oraz symulację informacyjnego cenzorowania i niepełnej obserwacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
+| T04 | Porównać obciążenie i pokrycie przedziałów względem znanej prawdy; ustalić scenariusze nieidentyfikowalne. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | NOT_VERIFIED |
 | T05 | Opracować analizę wrażliwości i warunki zastosowania do danych empirycznych. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03 (syntetyczne).  Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T04 (syntetyczne).  Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i wykonalność (2026-12-02)
 
@@ -49,10 +49,8 @@ Zakres T02–T04: definicje zdarzeń, CIF do 30 s, 1−KM, AJ, IPCW, MNAR i obse
 
 Wykonalność syntetyczna: Python na CPU, bez sprzętu, aplikacji, danych osobowych i wydatków. NO-GO dla danych empirycznych, kwalifikacji klinicznej, rekrutacji, publikacji i samodzielnego artykułu o powielonym wyniku. [#45](https://github.com/MatPomGit/arc-neuro/issues/45) OPEN. Zależności P01/R01 nieukończone; nie blokują abstrakcyjnego generatora, blokują twierdzenia o walidacji pomiaru. Prywatne źródła UNAVAILABLE w zakresie audytu; nie sprawdzano ponownie ich dostępności. Historyczna deklaracja DNS exit 128 niepotwierdzona w tej rewizji. Audit-live/bootstrap NOT_RUN; odczyt GitHub działa. Weryfikacja dokumentacyjna, nie pełne CI; ryzyko R1. T01 GO (E5); T02 NOT_VERIFIED. IDEA/DEFER bez zmian.
 
-T02 E2 (2026-12-03): [projekt estymandu i SAP](study.md#t02-projekt-estymandu-i-plan-analizy-2026-12-03), commit `da95c05a797b9c122dc699bf162c65272f31b638`. Definicje, generator i parametry prospektywne; synchronizacja main.tex/study.yaml, testy i odbiór E5 pozostają otwarte. T02 NOT_VERIFIED; IDEA/DEFER bez zmian.
-
-T02 E3 (2026-12-03): zsynchronizowano main.tex, study.yaml i CHANGELOG.md (wersja szkicu 0.1.1), zapis `93f1e7083473609813e044849ccd16531a312c9f`. H1 bez zmian; kompilacja, walidacja i odbiór E5 otwarte. T02 NOT_VERIFIED.
-
-T02 E4 (2026-12-03): audyt dokumentacji na `ec6a552ae05055f508eb439116f3a4a537824b1d`; doprecyzowano CI, MCSE i obsługę nieudanych replikacji w study.md (`db6a1a960234a0005cc11d8de043868a3a8ed5ab`). CI poprzedniego HEAD w toku przy odczycie (run 47011192913), kompilacja lokalna NOT_RUN. T02 NOT_VERIFIED do odbioru E5.
+T02 E2–E4: projekt SAP `da95c05a797b9c122dc699bf162c65272f31b638`, synchronizacja dokumentacji `93f1e7083473609813e044849ccd16531a312c9f`, reguły CI/MCSE `db6a1a960234a0005cc11d8de043868a3a8ed5ab`. Szczegóły w Git i study.md.
 
 T02 E5: GO metodologiczne dla syntetycznego T03 na podstawie `5dde4f1417ec894c3be2ccd35972c62119e6dd63`; definicje, estymand i SAP zapisane. CI run 47011322737 w toku przy odczycie; kompilacja NOT_VERIFIED. Bez zamrożenia empirycznego i zgody na merge. Skonsolidowano powtórzenia T01; wcześniejszy zapis zachowany w Git.
+
+T03 E5: GO. Na `8f6061cb72a66e3a45f38243fe5a458a9cac3051` odtworzono sześć plików analysis/tests z konektora, porównano wszystkie Git blob SHA (6/6 zgodne); Python 3.13.5, NumPy 2.3.5, unittest discover -s tests -v: 11/11 PASS, 0,030 s. [Kod i testy](https://github.com/MatPomGit/arc-neuro/tree/8f6061cb72a66e3a45f38243fe5a458a9cac3051/manuscripts/MSC-ADHD-P10). CI 47012328445 oczekuje; bez merge, pełna symulacja NOT_RUN. T04 odblokowane w zakresie syntetycznym.
