@@ -48,3 +48,14 @@ P01: mechanizm zamkniętej pętli i wspólny pomiar recovery; P02: inkrementalna
 ### Wykonalność i decyzja
 
 GO warunkowe dla opracowania protokołu, NO-GO dla ekspozycji uczestników i interpretacji klinicznej. Przed odbiorem T01 należy uzupełnić P04 i weryfikację źródeł. Przed ekspozycją: kwalifikacja urządzeń, pomiar energii per kanał i poziomów fizycznych, dopasowanie rytmu i saliencji, kontrola kolejności i washout, reguły stop, pilotaż techniczny i odpowiednie zgody. Różnice nieusuwalne w przestrzennej percepcji dźwięku ograniczają interpretację A-B do konkretnego wzorca, nie do abstrakcyjnego mechanizmu półkulowego. T01 pozostaje NOT_VERIFIED; T02–T06 bez zmiany. Audit-live UNAVAILABLE; testy i CI tej zmiany jeszcze niezweryfikowane.
+
+
+## T01. Weryfikacja E2 (2026-12-03)
+
+Weryfikacja publicznych rekordów PubMed: wszystkie pięć PMID z E1 odpowiada opisanej tematyce. PMID 38428577 dotyczy wykonania zadań, 21147478 porównania obciążenia pamięci roboczej, 23174428 wydobywania wspomnień, 25165974 aktywacji neuronalnej, 32271126 łączności funkcjonalnej. Wnioski ograniczono do streszczeń; żadna z tych prac nie potwierdza skuteczności klinicznej P03. Oficjalne standardy: [H.870 (2022)](https://www.itu.int/rec/T-REC-H.870-202203-I/en), [H.872 (2024)](https://www.itu.int/rec/T-REC-H.872-202410-I/en).
+
+Dodatkowo [PMID 40731084](https://pubmed.ncbi.nlm.nih.gov/40731084/): porównanie różowego szumu i czystego tonu u dorosłych z cechami ADHD uzasadnia kontrolę alternatywnych mechanizmów akustycznych, nie potwierdza efektu recovery u dzieci. [PMID 16899965](https://pubmed.ncbi.nlm.nih.gov/16899965/): pilotaż porównania typów stymulacji w PTSD, złożona manipulacja słuchowo-kinestetyczna; ograniczona przenoszalność.
+
+Odrębność rozszerzona na wszystkie pozycje MSC-ADHD obecne w katalogu sprawdzanej rewizji: P09 bada zgodność pomiaru między kontekstami, P10 metody wnioskowania przy cenzorowaniu, R01 przegląd miar recovery, R02 przegląd EEG, S02 schemat zdarzeń i replay. P03 nie przedstawia wspólnych metod jako własnej nowości. P04 nie figuruje w katalogu; cztery ścieżki jego dokumentacji zwróciły 404. P09 zawiera historyczne odwołanie do P04. Nie ustalono przyczyny braku ani odrębności historycznej; nie jest to dowód usunięcia. Porównanie z aktualnym katalogiem kompletne na poziomie zakresów, nie pełna kontrola historycznej proweniencji.
+
+Decyzja projektowa: warunkowe GO dla T02 po odbiorze T01, pod warunkiem zachowania rozdziału efektu konkretnego wzorca stereo od hipotez neuronalnych. NO-GO dla ekspozycji. W E3 sprawdzić spójność macierzy z formalnym planem, dostępne ślady P04 oraz dowody kwalifikacji zależności. Nie wymagać odtworzenia nieistniejącej pozycji katalogu jako warunku samego projektu. Status T01 pozostaje NOT_VERIFIED do odbioru. Testy dokładnego nowego HEAD niepotwierdzone.
