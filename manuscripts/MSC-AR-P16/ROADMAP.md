@@ -46,3 +46,5 @@ Pełne wpisy etapów, dowody i ograniczenia: [migawka przed konsolidacją](https
 [Projekt pomiaru transferu i odroczenia](protocol/T04.md), commit `e334cb8d70b36eef8e1c474913944b2811836808`. H2 bez zmian; T1 po 7 dniach (roboczo), retencja i bliski transfer eksploracyjne. Testy syntetyczne NOT_RUN; zgody NOT_VERIFIED.
 
 E2: [klasyfikator](protocol/transfer.py), [9 testów](../../tests/test_msc_ar_p16_transfer.py), synchronizacja study.md i study.yaml. Wykonanie NOT_RUN; odbiór po recenzji.
+
+E4: poprawiono klasyfikator i 11 testów, doprecyzowano okno, kolejność i przerwania oraz zsynchronizowano manuskrypt 0.1.3. Wykonanie testów NOT_RUN, do odbioru E5.
