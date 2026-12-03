@@ -53,3 +53,5 @@ Na HEAD 2f735508419b7e9318938212147c558665683a55 potwierdzono macierz dowodów, 
 ## T02: E1, 2026-12-03
 
 [Audyt czterech rekordów DOI](research/T02_SOURCE_AUDIT.md): metadane i dowody abstraktowe dostępne, dwa rekordy kandydackie i dwa graniczne. Nie odzyskano pierwotnego eksportu ani identyfikatorów wierszy. Celowana kwerenda nie stanowi formalnej selekcji; T02 pozostaje otwarte do oceny pełnych tekstów i rozliczenia braków.
+
+E2: [ponowna kwalifikacja](research/T02_SOURCE_AUDIT.md) daje 3 robocze INCLUDE i 1 PENDING; nie są to liczebności PRISMA. Skorygowano interpretację dynamiki PES i odnotowano rok Soshi 2015 według wydawcy. Pierwotne identyfikatory brakujących abstraktów UNAVAILABLE. T02 nadal otwarte.
