@@ -4,13 +4,17 @@ from pathlib import Path
 import numpy as np
 
 def generate(c, start=0):
-    if c.get("purpose") != "SYNTHETIC_OFFLINE_ONLY" or c.get("participant_ready") is not False:
+    if (c.get("schema_version") != 1 or c.get("purpose") != "SYNTHETIC_OFFLINE_ONLY"
+            or c.get("participant_ready") is not False or c.get("physical_qualification") is not None):
         raise ValueError("offline fixtures only")
     fs, n = c["sample_rate_hz"], c["pulse_count"]
     if type(fs) is not int or fs <= 0 or type(n) is not int or n <= 0 or n % 2:
         raise ValueError("invalid sample rate or pulse count")
-    if start not in (0, 1):
+    if type(start) is not int or start not in (0, 1):
         raise ValueError("invalid starting channel")
+    for key in ("pulse_ms", "period_ms", "tone_hz", "amplitude_fs"):
+        if type(c.get(key)) not in (int, float):
+            raise ValueError("invalid numeric fixture parameter")
     dur = fs * c["pulse_ms"] / 1000
     period = fs * c["period_ms"] / 1000
     freq, amp = c["tone_hz"], c["amplitude_fs"]
@@ -19,8 +23,12 @@ def generate(c, start=0):
             0 < freq < fs / 2 and 0 < amp < 1):
         raise ValueError("invalid digital fixture parameters")
     dur, period = int(dur), int(period)
+    if n * period > 2_000_000:
+        raise ValueError("offline fixture exceeds sample budget")
     t = np.arange(dur) / fs
     pulse = amp * np.sin(2*np.pi*freq*t) * np.hanning(dur)
+    if not np.any(pulse):
+        raise ValueError("degenerate pulse")
     a = np.zeros((n*period, 2))
     b, quiet = a.copy(), a.copy()
     markers = []
