@@ -1,5 +1,7 @@
 """Regression tests for local PDF export; no TeX installation required."""
 import json
+import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -30,9 +32,10 @@ class LocalPDFTests(unittest.TestCase):
 
     def fake_build(self, command, **kwargs):
         out = Path(next(a.split("=", 1)[1] for a in command
-                        if a.startswith("-output-directory=")))
+                        if a.startswith("-outdir=")))
         (out / "main.pdf").write_bytes(b"%PDF-1.4\n" + b"x" * 400)
         (out / "main.aux").write_text("temporary")
+        (out / "main.log").write_text("complete")
         return subprocess.CompletedProcess(command, 0, "")
 
     def test_build_replaces_only_id_pdfs_and_cleans_temporary_files(self):
@@ -63,6 +66,31 @@ class LocalPDFTests(unittest.TestCase):
         self.assertEqual(old.read_bytes(), b"previous")
         self.assertFalse((second / (second.name + ".pdf")).exists())
 
+    def test_one_success_one_failure_preserves_both_old_pdfs(self):
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"previous")
+        def build(command, **kwargs):
+            if kwargs["cwd"] == self.papers[0]:
+                return self.fake_build(command, **kwargs)
+            return subprocess.CompletedProcess(command, 1, "! Error.")
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=build):
+            self.assertTrue(compile_all(self.root, in_place=True))
+        for p in self.papers:
+            self.assertEqual((p / (p.name + ".pdf")).read_bytes(), b"previous")
+
+    def test_unresolved_reference_in_log_is_rejected(self):
+        def build(command, **kwargs):
+            result = self.fake_build(command, **kwargs)
+            out = Path(next(a.split("=", 1)[1] for a in command
+                            if a.startswith("-outdir=")))
+            (out / "main.log").write_text("LaTeX Warning: There were undefined references.")
+            return result
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=build):
+            self.assertTrue(compile_all(self.root, in_place=True))
+        self.assertFalse(any((p / (p.name + ".pdf")).exists() for p in self.papers))
+
     def test_output_symlink_rejected_before_compilation(self):
         p = self.papers[0]
         target = self.root / "external.pdf"
@@ -78,6 +106,90 @@ class LocalPDFTests(unittest.TestCase):
         launcher = ROOT / "build-pdfs.sh"
         self.assertTrue(launcher.stat().st_mode & 0o111)
         subprocess.run(["sh", "-n", str(launcher)], check=True)
+
+
+
+class LauncherTests(unittest.TestCase):
+    def test_headless_terminal_failure_and_explicit_terminal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            marker = directory / "called"
+            notice = directory / "notice"
+            scripts = {
+                "x-terminal-emulator": "#!/bin/sh\nexit 42\n",
+                "python3": '#!/bin/sh\nprintf called > "$MARKER"\n',
+                "notify-send": '#!/bin/sh\nprintf notified > "$NOTICE"\n',
+            }
+            for name, source in scripts.items():
+                path = directory / name
+                path.write_text(source)
+                path.chmod(0o755)
+            env = dict(os.environ, PATH=f"{directory}{os.pathsep}{os.environ['PATH']}",
+                       DISPLAY=":synthetic", MARKER=str(marker), NOTICE=str(notice))
+            launcher = str(ROOT / "build-pdfs.sh")
+            result = subprocess.run([launcher], env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 42)
+            self.assertIn("exit 42", result.stderr)
+            self.assertTrue(notice.exists())
+            self.assertFalse(marker.exists())
+            result = subprocess.run([launcher, "--terminal"], env=env,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(marker.exists())
+            marker.unlink()
+            env["DISPLAY"] = env["WAYLAND_DISPLAY"] = ""
+            result = subprocess.run([launcher], env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(marker.exists())
+
+
+@unittest.skipUnless(os.environ.get("ARC_REQUIRE_TEX") == "1",
+                     "Real TeX integration runs explicitly after TeX installation")
+class RealTeXExportTests(unittest.TestCase):
+    def test_real_bibliography_crossrefs_export_and_failure_cleanup(self):
+        for tool in ("latexmk", "pdflatex", "biber"):
+            self.assertIsNotNone(shutil.which(tool), f"Required TeX tool missing: {tool}")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plain = root / "manuscripts/MSC-TEST-P01"
+            cited = root / "manuscripts/MSC-TEST-P02"
+            for p in (plain, cited):
+                p.mkdir(parents=True)
+                (p / (p.name + ".pdf")).write_bytes(b"old")
+                (p / (p.name + "-v1.0.0.pdf")).write_bytes(b"historical")
+            (root / "manuscripts/catalog.json").write_text(json.dumps({
+                "papers": [{"id": p.name} for p in (plain, cited)]}))
+            (plain / "main.tex").write_text(
+                r"\documentclass{article}\begin{document}"
+                r"See Section \ref{sec:test}.\section{Test}\label{sec:test}"
+                r"\end{document}")
+            (cited / "main.tex").write_text(
+                r"\documentclass{article}\usepackage[backend=biber]{biblatex}"
+                r"\addbibresource{references.bib}\begin{document}"
+                r"\cite{sample}\printbibliography\end{document}")
+            (cited / "references.bib").write_text(
+                "@article{sample,author={Doe, Jane},title={Test},"
+                "journal={Example},year={2026}}")
+            before = {p: {f.name: f.read_bytes() for f in p.iterdir()}
+                      for p in (plain, cited)}
+            self.assertEqual(compile_all(root, in_place=True), [])
+            after = {}
+            for p in (plain, cited):
+                pdf = p / (p.name + ".pdf")
+                after[p] = pdf.read_bytes()
+                self.assertTrue(after[p].startswith(b"%PDF-"))
+                self.assertEqual(set(before[p]), {f.name for f in p.iterdir()})
+                for name, data in before[p].items():
+                    if name != pdf.name:
+                        self.assertEqual((p / name).read_bytes(), data)
+            (cited / "main.tex").write_text(
+                r"\documentclass{article}\begin{document}"
+                r"\ref{missing}\end{document}")
+            errors = compile_all(root, in_place=True)
+            self.assertTrue(any(cited.name in error for error in errors), errors)
+            for p in (plain, cited):
+                self.assertEqual((p / (p.name + ".pdf")).read_bytes(), after[p])
+                self.assertEqual(set(before[p]), {f.name for f in p.iterdir()})
 
 
 if __name__ == "__main__":

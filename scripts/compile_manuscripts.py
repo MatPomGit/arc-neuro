@@ -27,9 +27,9 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 or pdf_dir.name == 'site' or pdf_dir.exists() or pdf_dir.is_symlink()):
             return ['PDF export requires a new non-symlink direct child of build/, except build/site']
     errors: list[str] = []
-    latex = shutil.which("pdflatex")
-    if latex is None:
-        return ["pdflatex is unavailable; compilation NOT_RUN"]
+    latexmk = shutil.which("latexmk")
+    if shutil.which("pdflatex") is None or latexmk is None:
+        return ["pdflatex or latexmk is unavailable; compilation NOT_RUN"]
     with tempfile.TemporaryDirectory(prefix="arc-neuro-pdf-") as tmp:
         catalog = json.loads((root / "manuscripts/catalog.json").read_text(encoding="utf-8"))
         expected = {p["id"] for p in catalog["papers"]}
@@ -57,22 +57,18 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 source = src.read_text(encoding="utf-8")
                 apa = bool(re.search(r"\\documentclass\s*(?:\[[^\]]*\])?\s*\{apa7\}", source))
                 bibliography = apa or r"\bibliography{" in source or r"\addbibresource{" in source
-                if bibliography:
-                    latexmk = shutil.which("latexmk")
-                    if latexmk is None or (apa and shutil.which("biber") is None):
-                        errors.append(f"{rel}: latexmk or biber unavailable")
-                        continue
-                    command = [latexmk, "-norc", "-pdf", "-halt-on-error",
-                               "-interaction=nonstopmode",
-                               "-pdflatex=pdflatex -no-shell-escape -file-line-error %O %S",
-                               f"-outdir={dest}", "main.tex"]
-                else:
-                    command = [latex, "-halt-on-error", "-interaction=nonstopmode",
-                               "-no-shell-escape", f"-output-directory={dest}", "main.tex"]
+                if apa and shutil.which("biber") is None:
+                    errors.append(f"{rel}: biber unavailable")
+                    continue
+                # latexmk resolves cross-references even without a bibliography.
+                command = [latexmk, "-norc", "-pdf", "-halt-on-error",
+                           "-interaction=nonstopmode", "-Werror",
+                           "-pdflatex=pdflatex -no-shell-escape -file-line-error %O %S",
+                           f"-outdir={dest}", "main.tex"]
                 result = subprocess.run(
                     command,
                     cwd=src.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                    text=True, errors="replace", timeout=max(timeout, 180) if bibliography else timeout, check=False,
+                    text=True, errors="replace", timeout=max(timeout, 180), check=False,
                 )
                 pdf = dest / "main.pdf"
                 if result.returncode != 0 or not pdf.is_file() or pdf.stat().st_size < 300:
@@ -81,13 +77,17 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                     if not detail:
                         detail = "\n".join(lines[-25:])
                     errors.append(f"{rel}: LaTeX FAIL exit={result.returncode} {detail}")
-                elif bibliography and (
-                    not (dest / "main.blg").is_file()
-                    or (apa and "ERROR -" in (dest / "main.blg").read_text(errors="replace"))
+                elif (
+                    not (dest / "main.log").is_file()
                     or re.search(
-                        r"(?:Citation .* undefined|There were undefined (?:references|citations))",
+                        r"(?:Citation .* undefined|Reference .* undefined|There were undefined (?:references|citations))",
                         (dest / "main.log").read_text(errors="replace"),
+                        re.IGNORECASE,
                     )
+                    or (bibliography and (
+                        not (dest / "main.blg").is_file()
+                        or "ERROR -" in (dest / "main.blg").read_text(errors="replace")
+                    ))
                 ):
                     errors.append(f"{rel}: bibliography/reference validation failed")
                 else:
