@@ -54,3 +54,5 @@ Wykonalność syntetyczna: Python na CPU, bez sprzętu, aplikacji, danych osobow
 T02 E2 (2026-12-03): [projekt estymandu i SAP](study.md#t02-projekt-estymandu-i-plan-analizy-2026-12-03), commit `da95c05a797b9c122dc699bf162c65272f31b638`. Definicje, generator i parametry prospektywne; synchronizacja main.tex/study.yaml, testy i odbiór E5 pozostają otwarte. T02 NOT_VERIFIED; IDEA/DEFER bez zmian.
 
 T02 E3 (2026-12-03): zsynchronizowano main.tex, study.yaml i CHANGELOG.md (wersja szkicu 0.1.1), zapis `93f1e7083473609813e044849ccd16531a312c9f`. H1 bez zmian; kompilacja, walidacja i odbiór E5 otwarte. T02 NOT_VERIFIED.
+
+T02 E4 (2026-12-03): audyt dokumentacji na `ec6a552ae05055f508eb439116f3a4a537824b1d`; doprecyzowano CI, MCSE i obsługę nieudanych replikacji w study.md (`db6a1a960234a0005cc11d8de043868a3a8ed5ab`). CI poprzedniego HEAD w toku przy odczycie (run 47011192913), kompilacja lokalna NOT_RUN. T02 NOT_VERIFIED do odbioru E5.
