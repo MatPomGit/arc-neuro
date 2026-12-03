@@ -86,6 +86,8 @@ def simulate(s,repetitions=100,seed=42):
     failures=Counter()
     estimates=[]
     ns=[]
+    ses=[]
+    widths=[]
     for _ in range(repetitions):
         rows=list(generate(s,rng,schedules))
         try:
@@ -96,6 +98,8 @@ def simulate(s,repetitions=100,seed=42):
         e=fit["gad5"]
         estimates.append(e["estimate"])
         ns.append(fit["n"])
+        ses.append(e["se"])
+        widths.append(e["ci95"][1]-e["ci95"][0])
         counts["fit"]+=1
         counts["reject"]+=e["p"]<=s.alpha
         counts["directional"]+=e["p"]<=s.alpha and e["estimate"]*s.beta_ms>0
@@ -105,6 +109,11 @@ def simulate(s,repetitions=100,seed=42):
                 directional_power=interval(counts["directional"],repetitions) if s.beta_ms else None,
                 nominal_coverage_given_fit=interval(counts["nominal_coverage"],counts["fit"]),
                 mean_estimate_given_fit=float(np.mean(estimates)) if estimates else None,
+                median_se_ms_given_fit=float(np.median(ses)) if ses else None,
+                median_ci95_width_ms_given_fit=float(np.median(widths)) if widths else None,
+                empirical_sd_ms_given_fit=float(np.std(estimates,ddof=1)) if len(estimates)>1 else None,
+                nominal_rmse_ms_given_fit=float(np.sqrt(np.mean((np.asarray(estimates)-s.beta_ms)**2))) if estimates else None,
+                failure_rate=interval(repetitions-counts["fit"],repetitions),
                 mean_eligible_given_fit=float(np.mean(ns)) if ns else None,failures=dict(failures),
                 note="Nominal shift is not necessarily the post-QA observed estimand.")
 
