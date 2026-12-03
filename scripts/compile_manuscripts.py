@@ -1,7 +1,7 @@
 """Compile all ARC Neuro LaTeX drafts using an isolated temporary directory.
 
 Smoke test only: successful PDF creation is not scientific peer review.
-Runs on GitHub-hosted CI, never on persistent research runners.
+Used by GitHub-hosted CI and manual local builds of trusted sources.
 """
 from __future__ import annotations
 import argparse
@@ -14,8 +14,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = None) -> list[str]:
+def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = None, *, in_place: bool = False) -> list[str]:
     root = root.resolve()
+    if in_place and pdf_dir is not None:
+        return ['Choose either in-place output or PDF export, not both']
+    if in_place and (root / 'manuscripts').is_symlink():
+        return ['Symlinked manuscript directory denied']
     if pdf_dir is not None:
         build = root / 'build'
         pdf_dir = pdf_dir.absolute()
@@ -23,9 +27,9 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 or pdf_dir.name == 'site' or pdf_dir.exists() or pdf_dir.is_symlink()):
             return ['PDF export requires a new non-symlink direct child of build/, except build/site']
     errors: list[str] = []
-    latex = shutil.which("pdflatex")
-    if latex is None:
-        return ["pdflatex is unavailable; compilation NOT_RUN"]
+    latexmk = shutil.which("latexmk")
+    if shutil.which("pdflatex") is None or latexmk is None:
+        return ["pdflatex or latexmk is unavailable; compilation NOT_RUN"]
     with tempfile.TemporaryDirectory(prefix="arc-neuro-pdf-") as tmp:
         catalog = json.loads((root / "manuscripts/catalog.json").read_text(encoding="utf-8"))
         expected = {p["id"] for p in catalog["papers"]}
@@ -33,6 +37,13 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
         actual = {src.parent.name for src in files}
         if actual != expected or len(expected) != len(catalog["papers"]):
             errors.append(f"Catalog mismatch: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}")
+        if in_place:
+            for src in files:
+                output = src.parent / (src.parent.name + '.pdf')
+                if output.is_symlink() or (output.exists() and not output.is_file()):
+                    errors.append(f'{output.relative_to(root)}: unsafe output path')
+            if errors:
+                return errors
         staging = Path(tmp) / "export"
         staging.mkdir()
         for src in files:
@@ -46,22 +57,18 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 source = src.read_text(encoding="utf-8")
                 apa = bool(re.search(r"\\documentclass\s*(?:\[[^\]]*\])?\s*\{apa7\}", source))
                 bibliography = apa or r"\bibliography{" in source or r"\addbibresource{" in source
-                if bibliography:
-                    latexmk = shutil.which("latexmk")
-                    if latexmk is None or (apa and shutil.which("biber") is None):
-                        errors.append(f"{rel}: latexmk or biber unavailable")
-                        continue
-                    command = [latexmk, "-norc", "-pdf", "-halt-on-error",
-                               "-interaction=nonstopmode",
-                               "-pdflatex=pdflatex -no-shell-escape -file-line-error %O %S",
-                               f"-outdir={dest}", "main.tex"]
-                else:
-                    command = [latex, "-halt-on-error", "-interaction=nonstopmode",
-                               "-no-shell-escape", f"-output-directory={dest}", "main.tex"]
+                if apa and shutil.which("biber") is None:
+                    errors.append(f"{rel}: biber unavailable")
+                    continue
+                # latexmk resolves cross-references even without a bibliography.
+                command = [latexmk, "-norc", "-pdf", "-halt-on-error",
+                           "-interaction=nonstopmode", "-Werror",
+                           "-pdflatex=pdflatex -no-shell-escape -file-line-error %O %S",
+                           f"-outdir={dest}", "main.tex"]
                 result = subprocess.run(
                     command,
                     cwd=src.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                    text=True, errors="replace", timeout=max(timeout, 180) if bibliography else timeout, check=False,
+                    text=True, errors="replace", timeout=max(timeout, 180), check=False,
                 )
                 pdf = dest / "main.pdf"
                 if result.returncode != 0 or not pdf.is_file() or pdf.stat().st_size < 300:
@@ -70,31 +77,51 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                     if not detail:
                         detail = "\n".join(lines[-25:])
                     errors.append(f"{rel}: LaTeX FAIL exit={result.returncode} {detail}")
-                elif bibliography and (
-                    not (dest / "main.blg").is_file()
-                    or (apa and "ERROR -" in (dest / "main.blg").read_text(errors="replace"))
+                elif (
+                    not (dest / "main.log").is_file()
                     or re.search(
-                        r"(?:Citation .* undefined|There were undefined (?:references|citations))",
+                        r"(?:Citation .* undefined|Reference .* undefined|There were undefined (?:references|citations))",
                         (dest / "main.log").read_text(errors="replace"),
+                        re.IGNORECASE,
                     )
+                    or (bibliography and (
+                        not (dest / "main.blg").is_file()
+                        or "ERROR -" in (dest / "main.blg").read_text(errors="replace")
+                    ))
                 ):
                     errors.append(f"{rel}: bibliography/reference validation failed")
                 else:
-                    if pdf_dir is not None:
+                    if pdf_dir is not None or in_place:
                         shutil.copyfile(pdf, staging / (src.parent.name + ".pdf"))
                     print(f"PASS PDF: {rel}")
             except (subprocess.TimeoutExpired, OSError) as exc:
                 errors.append(f"{rel}: {type(exc).__name__}")
         if not errors and pdf_dir is not None:
             shutil.copytree(staging, pdf_dir)
+        if not errors and in_place:
+            for src in files:
+                output = src.parent / (src.parent.name + '.pdf')
+                try:
+                    if src.parent.is_symlink() or output.is_symlink():
+                        raise OSError('Unsafe output path')
+                    # Stage on the destination filesystem for an atomic replacement.
+                    with tempfile.TemporaryDirectory(prefix='.arc-pdf-', dir=src.parent) as local:
+                        candidate = Path(local) / output.name
+                        shutil.copyfile(staging / output.name, candidate)
+                        candidate.replace(output)
+                    print(f'SAVED PDF: {output.relative_to(root)}')
+                except OSError as exc:
+                    errors.append(f'{output.relative_to(root)}: {exc}')
     return errors
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--pdf-dir", type=Path, help="Export candidates outside public site after successful compilation")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--pdf-dir", type=Path, help="Export candidates outside public site after successful compilation")
+    output.add_argument("--in-place", action="store_true", help="Save ID.pdf beside each main.tex after successful compilation")
     args = parser.parse_args()
-    errors = compile_all(args.root, pdf_dir=args.pdf_dir)
+    errors = compile_all(args.root, pdf_dir=args.pdf_dir, in_place=args.in_place)
     for err in errors:
         print("FAIL:", err)
     print("arc-neuro-latex:", "FAIL" if errors else "PASS")
