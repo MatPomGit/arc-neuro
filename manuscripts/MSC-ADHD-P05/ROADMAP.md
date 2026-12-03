@@ -80,3 +80,6 @@ T2 PARTIAL; kwalifikacja aparatury T1 i decyzja o zamrożeniu nadal wymagane. Be
 ### T2: korekta E4 (2026-12-03)
 
 Ujednolicono sekcję modelu pomiarowego z kandydackim kontraktem E2: stała maska, wspólne epsilon, siatka okien, wejście do potwierdzonej sekwencji, konserwatywna klasyfikacja luk i odrębne granice cenzorowania. Estymator udostępnia jawny parametr strict_horizon=True dla proponowanej konwencji P01; domyślny False zachowuje historyczne zachowanie. Dane spoza wybranej siatki są odrzucane. Dodano regresje dla granicy H, horyzontu poza siatką, minimalnej liczby okien, luk i priorytetu telemetrii. Test detekcji kandydata pozostaje bez zmian. Commity 9bb4e32fa9fe5df2768ba802a08d4ed88cdb2b4f, 2a8b21ad70b858602c2cc15c54d25a79a57fd5cf, 643d7ae0e790ebe5c63d732a56a6ac77b4d010f1. T2 PARTIAL; testy nowej rewizji i kompilacja oczekują weryfikacji, brak zamrożenia i pomiarów sprzętowych.
+
+
+E4 F05 (2026-12-03): zsynchronizowano study.yaml z kandydackim modelem pomiarowym (wejście, potwierdzenie, ścisły horyzont, stała maska i brak danych). Walidacja JSON i zachowania protocol_frozen=false oraz outcomes.primary=null PASS przed zapisem. Commit a3adbe667cd5a23c6438d39e16865f8ae4e91755. CI dokładnego HEAD nadal wymagane; T2 PARTIAL.
