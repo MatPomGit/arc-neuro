@@ -4,9 +4,31 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Zdefiniować dyfuzję norm językowych, ekspozycję na AI i jednostkę sieciową; odróżnić wpływ od homofilii. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
-| T02 | Zbudować symulację sieci z kontrolowanym wpływem i wspólną ekspozycją; porównać modele zerowe. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | BLOCKED |
+| T01 | Zdefiniować dyfuzję norm językowych, ekspozycję na AI i jednostkę sieciową; odróżnić wpływ od homofilii. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO dla symulacji) |
+| T02 | Zbudować symulację sieci z kontrolowanym wpływem i wspólną ekspozycją; porównać modele zerowe. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | READY |
 | T03 | Po GO ocenić legalne dane lub zatwierdzony eksperyment; raportować wrażliwość na topologię, zależność i alternatywne mechanizmy. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, protokół i symulacja syntetyczna. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01. Operacjonalizacja i macierz dowodów (2026-12-03)
+
+Źródła projektu: study.md i main.tex (main 0f233e6c86fc40b7ca2685b80d4e49c821415030; przed zmianą HEAD gałęzi f81bce646c9ae6c0ef4b1456dd08081c1cade471). Przegląd ukierunkowany, nie systematyczny. W wyszukaniu Issues dla MSC-CR-P03 nie zwrócono zgłoszeń.
+
+**Konstrukt.** Norma językowa oznacza tutaj obserwowalną konwencję opisową, np. wybór jednego z dwóch równoważnych semantycznie sposobów sformułowania wypowiedzi. Przyjęcie oznacza użycie wariantu docelowego w porównywalnym kontekście, nie internalizację norm moralnych, aprobatę ani zmianę przekonań. W symulacji stan binarny Y(i,t) jest jawny; empiryczny pomiar wymaga zamrożonego słownika, jednostki wypowiedzi, kryteriów kwalifikacji i walidacji kodowania.
+
+**Jednostka i ekspozycja.** Węzeł to syntetyczny użytkownik; obserwacja to węzeł w iteracji; niezależną jednostką replikacji jest cała sieć z niezależnym seedem. Krawędź określa możliwość ekspozycji na poprzednią wypowiedź sąsiada. Bezpośrednia ekspozycja A(i,t) na docelowy wariant AI (przydział, nie detektor pochodzenia tekstu) jest osobna od udziału sąsiadów używających wariantu w poprzedniej iteracji S(i,t). Homofilia oznacza zależność tworzenia krawędzi i preferencji wyjściowych od wspólnej cechy; wspólna ekspozycja oznacza skorelowane bodźce AI lub kontekst w tej samej grupie/czasie bez transmisji przez krawędzie. Aktualizacje synchroniczne, topologia stała w obrębie przebiegu, ekspozycja przed wynikiem.
+
+**Estymand projektowy:** średnia różnica częstości użycia wariantu docelowego w ustalonym końcowym kroku między parami symulacji z włączonym i wyłączonym wpływem sąsiadów, przy identycznej topologii, stanie początkowym, ekspozycji AI i porównywalnych losowaniach. Częstość p(t) = suma Y(i,t)/N; trajektoria p(t) i zróżnicowanie między uprzednio określonymi grupami (bezwzględna różnica częstości) są miarami wtórnymi. Sama częstość nie mierzy polaryzacji; różnica grup to wskaźnik segregacji użycia, nie polaryzacji postaw. Oczekiwany kierunek efektu zależy od stanu początkowego i bodźca; nie zakłada się uniwersalnego wzrostu adopcji. Kontrast identyfikuje efekt w zadanym modelu, nie efekt empiryczny.
+
+| Dowód | Znaczenie dla P03 | Granica wnioskowania |
+| --- | --- | --- |
+| [Shalizi i Thomas (2011)](https://doi.org/10.1177/0049124111404820) | Niezmierzona homofilia i transmisja są zasadniczo nierozróżnialne z samych obserwacji sieciowych; konieczny model zerowy bez wpływu. | Nie dowodzi braku wpływu ani nie identyfikuje go przez samą korektę obserwowanych cech. |
+| [Centola (2010)](https://doi.org/10.1126/science.1185231) | Eksperymentalna manipulacja strukturą sieci wskazuje na znaczenie lokalnego wzmocnienia dla dyfuzji zachowań. | Zachowanie zdrowotne, nie konwencja językowa ani ekspozycja na AI. |
+| [Hohenstein i in. (2023)](https://doi.org/10.1038/s41598-023-30938-9) | Eksperymentalna komunikacja wspomagana AI uzasadnia osobny mechanizm bezpośredniej ekspozycji. | Interakcje rozmówców nie ustanawiają wieloetapowej transmisji sieciowej. |
+| [Agarwal, Naaman i Vashistha (2025)](https://doi.org/10.1145/3706598.3713564) | Kontrolowane zadania pisania wskazują, że sugestie AI mogą homogenizować styl. | Nie rozdzielają transmisji między sąsiadami od wspólnej ekspozycji sieciowej. |
+| study.md, main.tex | Kanoniczny zakres obejmuje symulację sieci, częstość przyjęcia i topologię; brak zweryfikowanych danych empirycznych. | Parametry modelu nie są oszacowaniami empirycznymi; źródłowa proweniencja niepubliczna UNAVAILABLE. |
+
+**Decyzja GO dla T02:** najprostszy model binarny z oddzielnymi parametrami bezpośredniej ekspozycji i wpływu sąsiadów. W T02 porównać co najmniej brak wpływu i brak AI, samą ekspozycję AI (w tym wspólną), sam wpływ i oba mechanizmy; homofilię kontrolować poprzez cechę wyjściową i dobór krawędzi. Zachować te same warunki w kontrastach, nie traktować węzłów ani iteracji jako niezależnych replikacji. Nie potrzeba generowania tekstów LLM, usług płatnych ani aplikacji. Brak dowodu absolutnej nowości; różnica wobec badań nad bezpośrednim wspomaganiem pisania polega na testowaniu mechanizmów transmisji w sieci, a nie na kolejnym pomiarze homogenizacji indywidualnej. DEFER dla T03 w zakresie danych ludzkich do potwierdzenia praw, protokołu, ochrony danych i wymaganych zgód. Żadna akwizycja ani publikacja nie została autoryzowana przez tę decyzję.
+
+Odbiór T01: definicje, macierz dowodów i decyzja spełnione w zakresie projektowania syntetycznego. Status PROSPECTIVE pozostaje bez zmian. Nie wykonano audit-live ani testów repozytorium w tym środowisku; wymagane kontrole dokładnego SHA przed integracją.
