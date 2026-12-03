@@ -163,7 +163,7 @@ The primary recovery clock begins on entry into `RECOVERY_MONITORING`, after the
 T_{\mathrm{total}}=T_{\mathrm{pre}}+T_{\mathrm{rec}}.
 \]
 
-If a complete qualifying run is not confirmed before \(c_e\) milliseconds after recovery-monitoring onset, an otherwise valid \(T_{\mathrm{rec}}\) observation is right-censored.
+If a complete qualifying run is not confirmed before \(c_e\) milliseconds after recovery-monitoring onset, a fully observed valid event contributes the horizon to the bounded operational endpoint, not an observed recovery latency. Only time to actual confirmation is administratively right-censored in the survival sensitivity analysis.
 
 ## 11. Separate calibration dimensions
 
@@ -177,7 +177,7 @@ The Phase 0 freeze procedure should avoid unrestricted joint optimization across
 
 ## 12. Scientific invalidity versus censoring
 
-An event is right-censored only when:
+An event is administratively unconfirmed (and time to actual confirmation is right-censored) only when:
 
 - the recovery process remains observable;
 - the recovery measurement context remains unchanged;
