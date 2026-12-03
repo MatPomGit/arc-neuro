@@ -98,3 +98,7 @@ python -m unittest discover -s tests -v
 ````
 
 The harness compares all reference decisions across two calls and tests the declared diagnostic location and reason. For independent process reproducibility run twice and compare outputs. Sequence qualification is separate from reconstructing application state; no full-session controller reconstruction is claimed. Historical missing generator and diagnostic test are superseded by this harness; table-drift check remains open. No execution result is claimed at this revision.
+
+## Existing contract CI integration (T03, 2026-12-03)
+
+The existing public GitHub-hosted contract matrix prepares detached clean checkouts of the two public pinned dependencies under RUNNER_TEMP, without credentials or dependency installation. The S02 step runs conformance and replay in separate Python processes, compares JSON/CSV outputs byte-for-byte, and prints synthetic evidence in the job log. The existing manuscript discovery step runs S02 unittest tests with the same dependency roots. No new runner, workflow, secret, paid service or publication is introduced. Both HEAD and merge jobs must pass; configuration is not execution evidence. Inspect the exact SHA and step logs before acceptance.

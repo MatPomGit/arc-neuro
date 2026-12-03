@@ -38,3 +38,5 @@ Decyzja T01: GO dla dokumentacji i syntetycznych testów offline, bez badań z u
 ## T03. Implementacja integracyjna (2026-12-03)
 
 [analysis/conformance.py](analysis/conformance.py), [analysis/replay.py](analysis/replay.py), [conformance/expectations.json](conformance/expectations.json) oraz testy lokalne odtwarzają korpus i wywołują przypięte źródła bez kopiowania bibliotek. Rewizja bazowa: `4f1dbdb843556c0e9598d68404a1e12bf234df88`. Oczekiwania diagnostyczne ustalono z inspekcji kodu przed wykonaniem. Kontrola pełnej sekwencji kwalifikuje koperty, nie rekonstruuje całej logiki aplikacji; replay dotyczy referencyjnych decyzji. Testy NOT_RUN, odbiór otwarty. T04 obejmuje perturbacje sekwencji. Bez danych uczestników.
+
+T03 E4 CI integration: existing arc-contract-tests.yml HEAD/merge matrix uses clean pinned public dependency checkouts in runner temporary storage; compares two independent process outputs and exposes synthetic reports in CI logs, then runs the existing manuscript unittest discovery. No separate workflow or privileged runner. Base `5f43546cf0ea922a121c9c6bc1c6dacc4dadefa8`; execution pending. No PASS claimed.

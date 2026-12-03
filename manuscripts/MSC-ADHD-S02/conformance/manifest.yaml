@@ -26,8 +26,8 @@ negative_mutations:
     - timing_invariant
     - timing_qualification
 ci_artifact:
-  workflow: null # local isolated execution; no workflow claim
-  artifact_name: s02-conformance-report
+  workflow: .github/workflows/arc-contract-tests.yml
+  artifact_name: null # synthetic report emitted in existing CI job log
   files:
     - conformance_report.json
     - conformance_cases.csv

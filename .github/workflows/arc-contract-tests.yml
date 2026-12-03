@@ -66,6 +66,42 @@ jobs:
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -m pip check
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -B scripts/validate_v3_metadata.py
           "${RUNNER_TEMP}/arc-v3-schema/bin/python" -B -m unittest discover -s tests -p test_v3_metadata.py -v
+      - name: Prepare pinned public S02 dependencies
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          deps="$(mktemp -d "$RUNNER_TEMP/s02-deps.XXXXXX")"
+          checkout_pin() {
+            local name="$1" sha="$2" dest="$deps/$1"
+            git init -q "$dest"
+            git -C "$dest" -c credential.helper= fetch --no-tags --depth=1 "https://github.com/MatPomGit/$name.git" "$sha"
+            git -C "$dest" checkout -q --detach FETCH_HEAD
+            test "$(git -C "$dest" rev-parse HEAD)" = "$sha"
+            test -z "$(git -C "$dest" status --porcelain --untracked-files=all)"
+          }
+          checkout_pin lib-events 786335535e7362626505e3dfe3a498d9ffd629ad
+          checkout_pin lib-adapt f35f59264a1ebadb63d6b699d3fe86c5e4476225
+          printf 'S02_EVENTS=%s\nS02_ADAPT=%s\n' "$deps/lib-events" "$deps/lib-adapt" >> "$GITHUB_ENV"
+      - name: Verify S02 conformance and independent replay
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd manuscripts/MSC-ADHD-S02
+          out="$(mktemp -d "$RUNNER_TEMP/s02-evidence.XXXXXX")"
+          printf 'S02 ARC revision: %s\n' "$(git rev-parse HEAD)"
+          printf 'lib-events: %s\nlib-adapt: %s\n' "$(git -C "$S02_EVENTS" rev-parse HEAD)" "$(git -C "$S02_ADAPT" rev-parse HEAD)"
+          python3 -B analysis/conformance.py --events "$S02_EVENTS" --output "$out/first"
+          python3 -B analysis/conformance.py --events "$S02_EVENTS" --output "$out/second"
+          cmp "$out/first/conformance_report.json" "$out/second/conformance_report.json"
+          cmp "$out/first/conformance_cases.csv" "$out/second/conformance_cases.csv"
+          python3 -B analysis/replay.py --adapt "$S02_ADAPT" > "$out/replay-first.json"
+          python3 -B analysis/replay.py --adapt "$S02_ADAPT" > "$out/replay-second.json"
+          cmp "$out/replay-first.json" "$out/replay-second.json"
+          cat "$out/first/conformance_report.json" "$out/first/conformance_cases.csv" "$out/replay-first.json"
       - name: Discover and run manuscript tests and reference checks
         env:
           ARC_PYMC_SMOKE: "1"
