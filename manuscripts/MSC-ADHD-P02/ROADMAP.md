@@ -56,3 +56,7 @@ Rozstrzygnięcia do implementacji E3: (1) utrzymać plan okazji niezależny od k
 Ryzyko selekcji: pominięcie check-in z powodu trwającego recovery może zależeć od trudności; raportować mianownik wszystkich planowanych okazji, osobno prezentowane, etykietowane i kwalifikowane do porównania. Estymand główny pozostaje warunkowy; nie imputować pominięć jako łatwych bloków. Dostępność kamery nie może różnicować informacji wspólnych obu modelom. Nie twierdzić, że obserwacyjny design eliminuje wszystkie zakłócenia.
 
 E2: zgodność dokumentacyjna PASS warunkowo; T1 otwarte. E3 zsynchronizować study.md i sekcję 03 z ustaleniami, zachować historyczne kontrakty. Dokładna liczba/długość bloków, pozycje odpowiedzi i obciążenie wymagają Phase 0; nie ustalono ich arbitralnie. Testy wykonawcze NOT_RUN; audit-live UNAVAILABLE; brak zgody na akwizycję.
+
+## T1 E3 (2026-12-03)
+
+Zsynchronizowano study.md, study.yaml, sekcję 03 i CHANGELOG.md z ustaleniami E1–E2. Składnia JSON podsumowania study.yaml sprawdzona przed zapisem. T1 pozostaje otwarte do kontroli spójności i odbioru E4–E5. Testy wykonawcze NOT_RUN; audit-live UNAVAILABLE. Bez zmiany statusu naukowego.
