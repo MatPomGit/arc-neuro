@@ -49,7 +49,7 @@ class PolicyTest(unittest.TestCase):
         self.assertEqual(self.step("W", stopped).state, stopped)
 
     def test_invalid_inputs(self):
-        for value in (None, float("inf"), True, -1, 2):
+        for value in (None, float("inf"), True, -1, 2, 10**400):
             self.assertTrue(self.step("R", accuracy=value).state.stopped)
         self.assertTrue(self.step("X").state.stopped)
 
@@ -57,7 +57,28 @@ class PolicyTest(unittest.TestCase):
         self.assertEqual(self.step("R"), self.step("R"))
 
     def test_block_limit(self):
-        self.assertTrue(self.step("R", policy.State(3, 5)).state.stopped)
+        d = self.step("R", policy.State(3, 5))
+        self.assertTrue(d.state.completed)
+        self.assertFalse(d.state.stopped)
+        self.assertEqual(d.state.blocks, 6)
+        self.assertEqual(self.step("R", d.state).reason, "already_completed")
+
+    def test_last_block_safety_priority(self):
+        for group in ("R", "W", "S"):
+            d = self.step(group, policy.State(3, 5), stop_requested=True)
+            self.assertTrue(d.state.stopped)
+            self.assertFalse(d.state.completed)
+            self.assertEqual(d.reason, "safety")
+
+    def test_invalid_state(self):
+        for state in (policy.State(3, stopped=1), policy.State(3, 6),
+                      policy.State(3, completed=True), policy.State(3, 7)):
+            with self.assertRaises(ValueError):
+                self.step("R", state)
+
+    def test_low_accuracy_with_frustration(self):
+        for group in ("R", "W"):
+            self.assertEqual(self.step(group, accuracy=.1, frustration=4).state.level, 2)
 
     def test_invalid_configuration(self):
         with self.assertRaises(ValueError):
