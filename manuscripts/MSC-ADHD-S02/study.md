@@ -17,12 +17,12 @@
 
 ## Aplikacje
 
-- **`app-regulation-mobile`** (`APP-ARC-02`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; status repozytorium `PLANNED_NOT_CREATED`.
+- **`app-regulation-mobile`** (`APP-ARC-02`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; repozytorium istnieje; źródła prototypu potwierdzone, gotowość badawcza niepotwierdzona.
 
 ## Biblioteki
 
-- **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
-- **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+- **`lib-adapt`**: repozytorium istnieje, zawiera migrowane źródła referencyjne; brak potwierdzonej integracji.
+- **`lib-events`**: repozytorium istnieje, zawiera migrowane źródła referencyjne; brak potwierdzonej integracji.
 
 ## Proweniencja i warunki realizacji
 
@@ -45,3 +45,5 @@ The complete source is [main.tex](main.tex). Methods manuscript; independent exe
 - [contracts/docs/telemetry_specification.md](contracts/docs/telemetry_specification.md)
 - [contracts/schemas/recovery_event.schema.json](contracts/schemas/recovery_event.schema.json)
 - [contracts/schemas/telemetry_queue_record.schema.json](contracts/schemas/telemetry_queue_record.schema.json)
+
+Rewizje zależności i ograniczenia audytu T01: [ROADMAP.md](ROADMAP.md). Procedura wykonania: [METHOD_VALIDATION_CHECKLIST.md](METHOD_VALIDATION_CHECKLIST.md). Migrowane skrypty nie stanowią potwierdzonego API bibliotek.

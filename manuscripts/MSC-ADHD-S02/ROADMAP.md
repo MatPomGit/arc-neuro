@@ -6,11 +6,27 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-S02 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-S02 | Macierz dowodów i GO/NO-GO | brak | IN_PROGRESS |
 | T02 | Zdefiniować schemat zdarzeń recovery, zegar monotoniczny i semantykę braków. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
 | T03 | Zaimplementować deterministyczny replay i walidator schematu z testami regresji. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: odbiór T01 (E5), po przeglądzie poniższych dowodów. T02 pozostaje zablokowane do odbioru T01. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01. Macierz dowodów i decyzja (2026-12-03)
+
+Rewizja audytu źródeł ARC: `cf58f834f1b6df32a973997a5668265eea562bb4`. Odczyt GitHub: PR [#113](https://github.com/MatPomGit/arc-neuro/pull/113), otwarty. Poniższe dowody dotyczą obecności i zgodności źródeł, nie wykonania testów.
+
+| Obszar | Dowód | Ocena |
+| --- | --- | --- |
+| Schemat recovery i kolejki | [lib-events @ 7863355](https://github.com/MatPomGit/lib-events/tree/786335535e7362626505e3dfe3a498d9ffd629ad/migration/arc-adhd); identyczne bloby schematów: `0a7ee0a3c7e8db771d64c2aa188692fbe0f6c751`, `bcd8f39cb0261be8e671ab68da52e77d1305ef5d` | zgodność źródeł |
+| Walidator, kolejka i przykłady | lib-events, migration/arc-adhd/{scripts,tests,examples} | źródła obecne; NOT_RUN |
+| Replay | [lib-adapt @ f35f592](https://github.com/MatPomGit/lib-adapt/tree/f35f59264a1ebadb63d6b699d3fe86c5e4476225/migration/arc-adhd); skrypt, przypadki i testy obecne | konfiguracja domyślna nieobecna; użyć przypiętej konfiguracji ARC |
+| Aplikacja | [app-regulation-mobile @ 4023bec](https://github.com/MatPomGit/app-regulation-mobile/tree/4023becd6dac1ea7c0a5413c25f171266f1c22fb) | źródła istnieją; integracja niepotwierdzona |
+| Korpus i raport | conformance/manifest.yaml; generator i test specyficzności diagnostyk nieodnalezione w sprawdzonych drzewach | odtworzenie w T03, bez deklaracji wyniku |
+| Odrębność | P01: proces regulacji; P09: zgodność między urządzeniami; P10: cenzorowanie; R01: przegląd miar; S02: zgodność kontraktu i odtwarzalność decyzji | odrębność wewnątrz katalogu; nowość zewnętrzna niepotwierdzona |
+| Dostęp i wykonanie | historyczne źródło niedostępne (HTTP 404); audit-live UNAVAILABLE; testy NOT_RUN | ograniczenie jawne |
+
+Decyzja T01: GO dla dokumentacji i syntetycznych testów offline, bez badań z uczestnikami, walidacji klinicznej i publikacji. Odbiór E5 pozostaje otwarty. Procedura reprodukcji: [METHOD_VALIDATION_CHECKLIST.md](METHOD_VALIDATION_CHECKLIST.md).

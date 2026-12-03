@@ -16,7 +16,9 @@
 - [ ] Freeze manuscript claims in research/claim_ledger.yaml.
 - [ ] Reverify target journal and article type before submission.
 
-## Reproduction commands (repository root)
+## Historical reproduction commands (original repository root; not executable as written in ARC)
+
+The following inventory is retained for provenance, not as the current execution procedure. See the migration mapping below.
 
 ```bash
 python -m unittest discover -s tests -p 'test_recovery_event_validator.py'
@@ -61,8 +63,26 @@ The evidence manifest must distinguish **declared fixtures**, **executed test ca
 
 ## Machine-readable evidence record contract (proposed, not executed)
 
-For each command, retain one immutable record with `source_sha`, `schema_blob_sha`, `command`, `working_directory`, `runtime_versions`, `started_utc`, `exit_code`, `stdout_sha256`, `stderr_sha256`, `output_artifacts` (path and SHA-256), and `status`. The `source_sha` must equal the PR head used for the complete run; a new documentation commit invalidates any claim that an earlier SHA is the tested submission revision. Record the operating system, locale, timezone and dependency-lock identifier when relevant. Keep raw logs outside Git if they contain sensitive information; store only non-sensitive checksums and authorized references in the PR.
+For each command, retain one immutable record with `source_sha`, `schema_blob_sha`, `command`, `working_directory`, `runtime_versions`, `started_utc`, `exit_code`, `stdout_sha256`, `stderr_sha256`, `output_artifacts` (path and SHA-256), and `status`. The evidence record must identify the ARC PR head and the exact source SHA of each dependency used for the run; a new documentation commit invalidates any claim that an earlier SHA is the tested submission revision. Record the operating system, locale, timezone and dependency-lock identifier when relevant. Keep raw logs outside Git if they contain sensitive information; store only non-sensitive checksums and authorized references in the PR.
 
 Use only `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED_TOOL_UNAVAILABLE`, `BLOCKED_PERMISSION` or `INCONCLUSIVE` for individual execution records. `PASS` requires a zero exit code and verified expected outputs, not merely successful process termination. `INCONCLUSIVE` covers a completed run whose diagnostic or comparator is insufficient to adjudicate the claim. A blocked command must include the unavailable capability or denied permission, not a fabricated exit code. An overall gate passes only when every required constituent record passes and the independent reviewer signs off on the evidence mapping.
 
 Before running the corpus, freeze a machine-readable mapping from each fixture/mutation ID to its expected acceptance verdict, diagnostic JSON path and semantic reason. The reviewer must compare observed diagnostics to this mapping without changing expectations after observing outcomes. Any subsequent correction requires a versioned deviation and a fresh run; the synthetic fixtures must not be presented as external validation data.
+
+## Current migration mapping (T01, 2026-12-03)
+
+See [ROADMAP.md](ROADMAP.md) for immutable source revisions. In separate isolated checkouts of lib-events and lib-adapt at those revisions, use the working directory `migration/arc-adhd`. Preserve the source tree unchanged and disable participant data collection. In lib-events the following commands resolve to existing files:
+
+```bash
+python -m unittest discover -s tests -p 'test_recovery_event_validator.py'
+python -m unittest discover -s tests -p 'test_telemetry_queue.py'
+```
+
+In lib-adapt, the replay script and test exist, but the default configuration path is absent. In a disposable checkout only, copy the exact ARC S02 configuration `contracts/config/controller_rules.example.json` (blob `9e612a85535d2d9786f17916ee2ba328e9a47134`) to `migration/arc-adhd/config/controller_rules.example.json` after verifying its blob. Record this explicit overlay, its digest and all three source revisions; never modify the pinned dependency repository. Then from the migration directory run:
+
+```bash
+python -m unittest discover -s tests -p 'test_controller_replay.py'
+python scripts/replay_controller.py examples/controller_replay_cases.json --strict
+```
+
+Run the replay twice and compare semantic outputs. Generator, table-drift script and diagnostic-specificity regression are not present in the inspected trees; their historical commands above are NOT_RUN and blocked until the missing S02-specific harness is located or restored in T03. The corpus manifest paths refer to lib-events migration examples; its historical workflow reference is not an active ARC workflow. No conformance artifact or test result is asserted. Do not copy library implementations into ARC.
