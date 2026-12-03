@@ -12,7 +12,7 @@
     }
   ],
   "design": {
-    "type": "Crossover A/B/C: sześć losowo kontrbalansowanych sekwencji, jeden planowany okres na warunek; kwalifikacja przed ujawnieniem, washout i stop.",
+    "type": "Crossover A/B/C: sześć losowo kontrbalansowanych sekwencji, jeden planowany okres na warunek; ograniczony dostęp do listy, trzeci okres przewidywalny; washout i stop.",
     "unit_of_analysis": "Uczestnik; zdarzenia zagnieżdżone",
     "population": "Dzieci po bramce bezpieczeństwa i technicznej",
     "sample_size": null
@@ -21,15 +21,15 @@
     "primary": {
       "name": "Różnica RMST A minus B",
       "unit": "s",
-      "definition": "Uczestnikowo ważona różnica ograniczonego czasu recovery A-B w planowanych sekwencjach; bezpośrednia interpretacja warunkowa względem carryover i selekcji; tau i reguła niezamrożone."
+      "definition": "Uczestnikowo ważona różnica ograniczonego czasu recovery A-B w planowanych sekwencjach; wspólny tau; bezpośrednia interpretacja warunkowa względem carryover i selekcji; tau i reguła niezamrożone."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
       "Przy pełnej obserwacji średnia różnic min(T,tau) A-B; przy brakach granice po wszystkich przydzielonych dzieciach i analiza scenariuszowa.",
-      "Stop przed recovery: tau jako wynik złożony; brak telemetrii: [t,tau]; niedostarczony okres: hipotetyczne [0,tau].",
-      "Bootstrap uczestników z całą sekwencją; diagnostyka okresu i pierwszego przydziału; B-C wtórny, A-C i as-delivered opisowe."
+      "Stop po rozpoczęciu okresu i przed recovery (także przed kotwicą): tau jako wynik złożony; brak telemetrii: [t,tau]; nierozpoczęty okres: hipotetyczne [0,tau].",
+      "Bootstrap całych uczestników, zewnętrzny przedział percentylowy granic do walidacji; diagnostyka okresu i pierwszego przydziału; B-C wtórny, A-C i as-delivered opisowe."
     ],
     "validation": "Dopasowanie akustyczne i pomiary energii na kanał; niezależna kwalifikacja sprzętu, tolerancji, etyki, próg użyteczności."
   },
