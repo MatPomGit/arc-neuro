@@ -55,6 +55,8 @@ T02 E5: GO metodologiczne dla syntetycznego T03 na podstawie `5dde4f1417ec894c3b
 
 T03 E5: GO na `8f6061cb72a66e3a45f38243fe5a458a9cac3051`; zapis 11/11 testów, 6/6 blob SHA. Szczegóły w historii Git, bez merge.
 
-T04 PARTIAL: [pilotaż](results/T04-pilot.md), [partie](results/batches), 5500/12000 prób (B=399); S01/S06 komplet, S02 N=200 komplet, N=500 połowa. Pozostało 6500. [Historyczne dowody](https://github.com/MatPomGit/arc-neuro/blob/2b16de31b97909f2553dfeb98e564040584c41ee/manuscripts/MSC-ADHD-P10/ROADMAP.md).
+T04 PARTIAL: [pilotaż](results/T04-pilot.md), [partie](results/batches), 5505/12000 prób (B=399); S01/S06 komplet, S02 N=200 komplet, N=500: 505/1000. Pozostało 6495. [Historyczne dowody](https://github.com/MatPomGit/arc-neuro/blob/2b16de31b97909f2553dfeb98e564040584c41ee/manuscripts/MSC-ADHD-P10/ROADMAP.md).
 
 F04: commity `f78a2b28d1831f32081444401316302ae1368ba5`, `48521694a310d33b48d27fa1819f0651a722b88b`: walidacja checkpointów, zgodność generatora v1/v2, blokada niepełnej agregacji. [CI 888](https://github.com/MatPomGit/arc-neuro/actions/runs/47049904312) dla `2b16de31b97909f2553dfeb98e564040584c41ee`: testy manuskryptów HEAD/merge PASS; nie odtworzenie benchmarku. T04 otwarte.
+
+T04 (2026-12-03): [S02 N=500, replikacje 500–504](results/batches/S02-500-500-505.json), zapis `09ba3054859f51ce53567519f8bf824022ce830e`, blob `497da9b96c91badb3c38fb1ef1cdc211417f252c` zgodny z lokalnym plikiem, SHA256 `425d5f6f5d9c67c07bc0fb44befa877284abedb31d4df6c97e5967633abd0d2e`. Python 3.13.5, NumPy 2.3.5; 4/4 zgodne blob SHA generatora i konfiguracji z przypiętym HEAD 8706969d36fd8a204af3ab5ec18ebf83e5e6dc8e; kontrola kompletności kluczy, zakresów CI i 399/399 bootstrapów dla wszystkich 15 rekordów PASS. Pełny walidator checkpointów NOT_RUN; CI nowego HEAD NOT_VERIFIED. Dane wyłącznie syntetyczne, bez interpretacji H1. Następny zakres S02 N=500 [505,1000); następnie S03–S05. T04 PARTIAL.
