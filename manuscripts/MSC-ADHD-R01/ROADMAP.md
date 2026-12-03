@@ -61,3 +61,7 @@ E3: [pełnotekstowe rozstrzygnięcie Altmann 2014](research/T02_SOURCE_AUDIT.md)
 E4: [kontrola spójności i granice odbioru](research/T02_SOURCE_AUDIT.md). Cztery rekordy pilotażowe rozliczone; historyczne braki UNAVAILABLE. Nie zmieniono protokołu, formalnych liczebności ani zależności roadmapy. Pełny odbiór T02 nadal otwarty.
 
 E5: odbiór PARTIAL na HEAD 3891f00e1e5f00fd8ff714dae7e5b87e9003a364. Cztery rekordy z jawną kwalifikacją pilotażową; protokół niezmieniony. Brak korpusu źródłowego i podwójnej selekcji uniemożliwia pełny odbiór T02. CI #798 in_progress na tej rewizji, audit-live UNAVAILABLE. Zależność T03 od T02 pozostaje: dozwolone wyłącznie przygotowanie i sprawdzenie procedury ekstrakcji na dostępnych rekordach (bez końcowej syntezy i bez zmiany statusu BLOCKED). T02 wznowić po odzyskaniu identyfikatorów lub odtworzeniu udokumentowanej kwerendy; brakujące rekordy nie są wykluczeniami. Nowy commit wymaga CI przed merge.
+
+## T03: pilotaż E1, 2026-12-03
+
+[Procedura i macierz](research/T03_PILOT.md): cztery rekordy, 28 pól istniejącego schematu. Rozdzielono trajektorie od adjustment i nieustalone reguły końca. Pełne T03 pozostaje BLOCKED; testy Python w E2.
