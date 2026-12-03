@@ -7,7 +7,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R02 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | NOT_VERIFIED |
+| T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | IN_PROGRESS |
 | T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Ocenić ryzyko błędu, porównywalność urządzeń i heterogeniczność miar; nie łączyć nieporównywalnych efektów. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Opracować syntezę i jawne ograniczenia dowodów klinicznych oraz technicznych. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
@@ -35,3 +35,7 @@ Punkt odniesienia: HEAD `f3f625db3d73d110e232866bb1bd82c3b01022ce`, PR #113.
 ### Odbiór T01 (2026-12-03)
 
 Decyzja GO dla wykonalności przeglądu, nie dla potwierdzenia globalnej nowości ani gotowości publikacyjnej. Zweryfikowano źródła wydawców: [Park i wsp., 2026](https://doi.org/10.2196/84707) obejmują 64 badania, w tym 8 dotyczących oceny interwencji i 5 monitorowania zadania/stanu; pokrycie zakresu jest znaczne. [Badanie kontrolne z 2022 r.](https://doi.org/10.3390/jpm12050731) obejmuje 73 dzieci (42 ADHD i 31 kontroli) w warunkach zadania o różnych tempach. Jest kandydatem do kwalifikacji, nie zatwierdzonym rekordem ekstrakcji. Uzupełniający przegląd [Wearables in ADHD](https://doi.org/10.3390/diagnostics15182359) ma szerszy zakres modalności. R02 wymaga skoncentrowania syntezy na technicznej wiarygodności wnioskowania czasowego zgodnie z istniejącym pytaniem; nie deklaruje się pierwszeństwa. Odtworzenie korpusu oraz pełna kwalifikacja należą do T03. Brak dostępu do pierwotnego eksportu nie blokuje ponownego wyszukiwania. T02 odblokowane; protokół i status naukowy bez zmian. CI poprzedniego HEAD w toku, audit-live UNAVAILABLE; odbiór naukowy T01 nie stanowi zgody na merge.
+
+### Dowody T02 (2026-12-03)
+
+[Protokół](review_protocol.yaml) zawiera datowane doprecyzowania definicji, populacji i kwalifikacji, zachowujące historyczne pola pierwszej fazy wyszukiwania. [Methods](sections/02_methods.tex) i [study.yaml](study.yaml) uzgodniono z zakresem zamrożenia oraz raportowaniem PRISMA-ScR (DOI 10.7326/M18-0850). Brak nowego liczbowego progu kanałów; niejednoznaczne przypadki wymagają rozstrzygnięcia. Bibliografia była niepusta przy ponownym odczycie, więc wcześniejszy zapis FAIL nie opisuje aktualnej zawartości. Odbiór E5 i testy pozostają otwarte; T03 nadal BLOCKED.
