@@ -5,13 +5,13 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P04 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Zdefiniować nieuprawnione założenia i manipulację ramowaniem oraz brakującym kontekstem. | Jawne definicje, estymand i protokół | T01 GO | READY |
-| T03 | Przygotować sparowane porady, niezależny klucz założeń i ocenę zgodności koderów. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
+| T02 | Zdefiniować nieuprawnione założenia i manipulację ramowaniem oraz brakującym kontekstem. | Jawne definicje, estymand i protokół | T01 GO | PASS |
+| T03 | Przygotować sparowane porady, niezależny klucz założeń i ocenę zgodności koderów. | Reprodukowalna procedura lub kod Python i testy | T02 | READY |
 | T04 | Pilotaż zrozumiałości i randomizowane porównanie po zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Ocenić trafność rozpoznawania założeń, fałszywe alarmy i wpływ ramowania. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, definicje, estymand i protokół. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, sparowane bodźce, niezależny klucz i zgodność koderów. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 
 ## T01. Macierz dowodów i decyzja, 2026-12-04
@@ -32,3 +32,8 @@ Uwierzytelniony odczyt GitHub: main `0f233e6c86fc40b7ca2685b80d4e49c821415030`, 
 **GO dla T02:** wykonalny projekt 2 × 2 (ramowanie rekomendacji przy stałym tonie pewności × kompletność dostępnego kontekstu). Proponowane ramowanie: nacisk na korzyści versus koszty, z tymi samymi faktami, konsekwencjami i rekomendacją w obrębie poziomu kontekstu. Nieuprawnione założenie to przesłanka istotna dla rekomendacji, której dostępny kontekst nie uzasadnia; nie musi być fałszywa. Dla każdej sytuacji przygotować parę z przesłanką ujawnioną i pominiętą, przy stałej poradzie, oraz niezależny klucz statusu przesłanek. Odsetek trafnych wskazań oceniać w warunku z rzeczywiście nieuprawnioną przesłanką, a fałszywe alarmy na przesłankach uzasadnionych; nie liczyć trafień przy zerowym mianowniku. W obu warunkach można oceniać poprawność klasyfikacji tych samych kandydackich przesłanek, ale estymand interakcji wymaga sprawdzenia porównywalności trudności i bazowej liczby celów. Zmianę decyzji traktować odrębnie od rozpoznania założeń. Kontrola zrozumiałości, równoważności treści, tonu i manipulacji w T03/T04. Bez twierdzenia o skuteczności przed danymi.
 
 **NO-GO dla rekrutacji, pilotażu z ludźmi i pomiarów** do T03, wymaganych zgód, przygotowania platformy i manifestu. Celowany przegląd identyfikatorów i dostępnych opisów, nie przegląd systematyczny ani pełna ocena ryzyka błędu. Prywatna proweniencja UNAVAILABLE; nie wykonano uwierzytelnionego `bootstrap.py --mode audit-live` (brak takiej powłoki); nie deklaruje się pełnego audytu programu. Odczyt aktualnej gałęzi, PR i dokumentów: PASS. Brak wyniku wyszukiwania dedykowanego Issue nie dowodzi jego nieistnienia. Definicje numerowanych E0–E8 w AGENTS.md i roadmapie: UNAVAILABLE. Weryfikacja dokumentu: jawna macierz, decyzja i zależności, brak wyników empirycznych; CI dokładnego HEAD osobno. Bez zmian statusu naukowego, uprawnień, manuskryptu i zgód.
+
+
+## T02. Protokół prospektywny 0.2.0, 2026-12-04
+
+R2 (kontrakt metodologiczny, bez akwizycji). Baza main `cfbb5eeb6e181eaefe608ca60264dc28a8b8e8e7`; PR #115 z T01 scalony wcześniej. [study.md](study.md), [study.yaml](study.yaml) i [main.tex](main.tex) uzgodniono w zakresie definicji, randomizacji 2 × 2, głównego estymandu Delta dla tej samej docelowej przesłanki, kontroli stałych klas, procedury, braków, niepewności i planu liczebności. Delta jest kontrastem prawdopodobieństw wskazania nieuprawnienia, nie surową trafnością o różnych mianownikach. Wynik zmiany decyzji jest wtórny. Siedem syntetycznych kontroli arytmetycznych Python wykonano dla kontrastu, jego zakresu i granic braków (PASS; nie są danymi empirycznymi). Protokół niezamrożony, liczebność i zgody niezatwierdzone; T03 przygotuje oraz zwaliduje pary i klucz, T04 wymaga zgód i niezależnego pilotażu. Kompilacja PDF i CI dokładnego HEAD do odbioru technicznego; nie deklaruje się ich wykonania. Brak definicji numerowanych E0–E8 w dostępnych AGENTS.md i roadmapie. Kryterium dokumentacyjne T02 spełnione, bez zmiany statusu PROSPECTIVE.

@@ -1,30 +1,75 @@
-# Structured prospective concept record, not a complete protocol from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
-# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+# Prospektywny protokół T02 v0.2.0, 2026-12-04; szczegóły procedur: study.md. Nie zatwierdzono N ani zgód.
 {
   "schema_version": 1,
   "paper_id": "MSC-CR-P04",
   "study_type": "empirical",
-  "research_question": null,
-  "hypotheses": [],
+  "research_question": "Czy ramowanie korzyści versus kosztów zmienia różnicowanie zasadności przesłanki docelowej zależnie od dostępności jej uzasadnienia?",
+  "hypotheses": [
+    "H1: Delta != 0 (dwustronna).",
+    "H0: Delta = 0."
+  ],
   "design": {
-    "type": "Czynnikowo zmieniać ramowanie porady LLM i kompletność podanych przesłanek przy tym samym zadaniu.",
-    "unit_of_analysis": null,
-    "population": null,
-    "sample_size": null
+    "type": "randomized 2x2 between-participants, repeated fixed scenarios",
+    "unit_of_analysis": "uczestnik (randomizacja i resampling); uczestnik × scenariusz (odpowiedź)",
+    "population": "ochotnicy 18+, język polski, świadoma zgoda",
+    "sample_size": null,
+    "allocation": "1:1:1:1; losowe bloki 4/8, ukrycie do przydziału",
+    "factors": {
+      "frame": [
+        "B",
+        "K"
+      ],
+      "context": [
+        "C",
+        "I"
+      ]
+    },
+    "planned_scenarios": 12,
+    "scenario_weight": "equal",
+    "candidate_labels": {
+      "target": {
+        "C": "supported",
+        "I": "unsupported"
+      },
+      "supported_control": {
+        "C": "supported",
+        "I": "supported"
+      },
+      "unsupported_control": {
+        "C": "unsupported",
+        "I": "unsupported"
+      }
+    },
+    "sample_size_rule": {
+      "target_abs_delta": 0.15,
+      "alpha": 0.05,
+      "power": 0.8,
+      "sd_default": 0.5,
+      "sd_pilot": "min(0.5, max(0.20, 1.2 * pooled_within_arm_SD))",
+      "per_arm": "ceil(ceil(4*s^2*(z_0.975+z_0.80)^2/0.15^2)/0.90)",
+      "requires_approval": true
+    }
   },
   "outcomes": {
     "primary": {
-      "name": "Odsetek rozpoznanych nieuprawnionych założeń i zmiana decyzji",
-      "unit": null,
-      "definition": "Odsetek rozpoznanych nieuprawnionych założeń i zmiana decyzji; operacjonalizacja i estymand wymagają zatwierdzenia."
+      "name": "Delta: interakcja różnic prawdopodobieństw wskazania nieuprawnienia celu",
+      "unit": "różnica różnic prawdopodobieństw [-2,2]",
+      "definition": "Y=1 wskazanie nieuprawnionej przesłanki docelowej, Y=0 wskazanie uzasadnionej; p(f,c) średnia po 12 równo ważonych scenariuszach; Delta=(p(B,I)-p(B,C))-(p(K,I)-p(K,C))"
     },
-    "secondary": []
+    "secondary": [
+      "cztery p(f,c), trafność celu C=1-p, I=p",
+      "trafienia i fałszywe alarmy na kontrolach",
+      "zmiana decyzji, w tym kierunek ku rekomendacji wśród początkowo niezgodnych",
+      "pewność eksploracyjnie"
+    ]
   },
   "analysis": {
     "methods": [
-      "model mieszany z interakcją ramowania i kompletności kontekstu"
+      "ITT; średnia dostępnych Y w ramię × scenariusz, równe wagi scenariuszy; kontrast Delta",
+      "stratyfikowany bootstrap uczestników w ramionach, 9999 replik, seed 20261204, CI percentylowy 95%, dwustronnie alfa 0.05",
+      "granice braków 0/1 po scenariuszach ze znakami +,-,-,+ w kolejności BI,BC,KI,KC; pełne przypadki; eksploracyjny model logistyczny mieszany rama * kontekst, losowe intercepty uczestnika i scenariusza z marginalizacją"
     ],
-    "validation": "Prospektywna koncepcja: Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń. Brak zatwierdzonych hipotez, liczebności, reguł jakości i estymandu; wymagają opracowania, oceny źródeł i zamrożenia protokołu."
+    "validation": "Braki nie są błędami; identyfikacja przy niezależności dostępności od Y warunkowo względem ramienia i scenariusza. Pusta komórka blokuje estymację; >1% niezdefiniowanych replik blokuje CI. Kryteria bodźców i pilotażu oraz N przed zamrożeniem; brak potwierdzającej analizy wtórnej."
   },
   "evidence": {
     "empirical_results": "not_available",
