@@ -18,7 +18,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.1}
+\date{Szkic naukowy, wersja 0.2.0, 2026-12-04}
 
 \begin{document}
 
@@ -26,7 +26,7 @@
 
 \begin{abstract}
 
-Tematem pracy jest Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wskaźnik: Odsetek rozpoznanych brakujących przesłanek i zmiana osądu przy zmianie ramowania. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+Przedstawiono prospektywny projekt randomizowanego badania czynnikowego 2 $\times$ 2 nad ramowaniem porad LLM i kompletnością kontekstu. Główny kontrast dotyczy wpływu ramowania na różnicę prawdopodobieństw oznaczenia tej samej przesłanki jako nieuprawnionej w dwóch warunkach kontekstu. Przesłanki kontrolne pozwalają monitorować skłonność do podważania porad. Nie zebrano danych.
 
 \end{abstract}
 
@@ -36,15 +36,23 @@ Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz 
 
 \section{Cel i pytania badawcze}
 
-Celem pracy jest rozstrzygnięcie zagadnienia: Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń. Proponowany wskaźnik: Odsetek rozpoznanych brakujących przesłanek i zmiana osądu przy zmianie ramowania. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Czy ramowanie korzyści lub kosztów zmienia różnicowanie zasadności przesłanki docelowej zależnie od dostępności jej uzasadnienia? Przesłanka nieuprawniona jest istotna dla uzasadnienia rekomendacji, lecz nie wynika z dostępnych informacji ani jawnej reguły wnioskowania. Nie musi być fałszywa. Hipoteza dwustronna zakłada niezerową interakcję na skali różnic prawdopodobieństw.
 
 \section{Materiał i metody}
 
-Czynnikowo zmieniać ramowanie porady LLM i kompletność podanych przesłanek przy tym samym zadaniu. Pierwszorzędowy wskaźnik: Odsetek rozpoznanych nieuprawnionych założeń i zmiana decyzji. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
+Planowane badanie ma schemat międzyosobniczy 2 $\times$ 2: rama korzyści (B) lub kosztów (K) oraz kontekst kompletny (C) lub niekompletny (I) względem przesłanki docelowej. Dorośli ochotnicy znający język polski zostaną losowo przydzieleni w proporcji 1:1:1:1 po uzyskaniu wymaganych zgód. Każdy uczestnik otrzyma 12 odrębnych scenariuszy w losowej kolejności, bez ponownej ekspozycji na inne warianty. Rekomendacja, fakty, konsekwencje i ton pewności pozostają stałe przy zmianie ramowania. Kontekst I pomija uzasadnienie przesłanki docelowej. W każdym scenariuszu trzy kandydackie przesłanki obejmują cel o zmiennym statusie oraz dwie kontrole, jedną zawsze uzasadnioną i jedną zawsze nieuprawnioną. Klucz ustalą niezależni koderzy przed badaniem. Kompletność dotyczy tylko celu.
+
+Uczestnik podejmie decyzję przed poradą i po niej, następnie zaklasyfikuje przesłanki. Wstępny pilotaż niezależny od próby głównej oceni zrozumiałość, ramowanie i równoważność tonu; nie stanowi dowodu skuteczności. Plan liczebności zostanie zatwierdzony przed badaniem głównym, przy projektowych założeniach minimalnego interesującego kontrastu 0,15, mocy 0,80 i poziomu alfa 0,05, z rezerwą na braki. Brak zatwierdzonych zgód, banku bodźców i liczebności uniemożliwia rozpoczęcie badania.
 
 \section{Plan analizy}
 
-Proponowany plan analityczny: model mieszany z interakcją ramowania i kompletności kontekstu. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
+Niech $p_{f,c}$ oznacza prawdopodobieństwo wskazania docelowej przesłanki jako nieuprawnionej, uśrednione z równą wagą po ustalonych scenariuszach. Główny estymand:
+\[
+\Delta=(p_{B,I}-p_{B,C})-(p_{K,I}-p_{K,C}).
+\]
+Zakres kontrastu to od $-2$ do $2$. Dodatnia wartość oznacza większe różnicowanie statusu docelowej przesłanki w ramie korzyści, nie ogólną większą trafność ani czystą zdolność latentną. Trafność celu w C wynosi $1-p_{f,C}$, a w I wynosi $p_{f,I}$. Stały zestaw celów eliminuje różne mianowniki. Wyniki kontroli oraz zmiana decyzji są wtórne i opisowe.
+
+Analiza zgodna z przydziałem wykorzysta średnie dostępnych odpowiedzi w komórkach ramię $\times$ scenariusz, następnie średnie o równych wagach scenariuszy. Przy brakach identyfikacja wymaga niezależności dostępności od odpowiedzi warunkowo względem ramienia i scenariusza. Przedział percentylowy 95\% zostanie wyznaczony ze stratyfikowanego bootstrapu uczestników (9999 replik, ziarno 20261204); dwustronne kryterium wykluczenia zera przy alfa 0,05. Pusta komórka uniemożliwia estymację, a ponad 1\% niezdefiniowanych replik uniemożliwia wyznaczenie przedziału. Analizy wrażliwości obejmą granice braków przy przypisaniu wartości 0 lub 1 z uwzględnieniem znaków kontrastu, analizę pełnych przypadków oraz eksploracyjny logistyczny model mieszany z interakcją i losowymi interceptami uczestnika oraz scenariusza, jeśli zbieżny. W modelu mieszanym raportowany będzie marginalny kontrast prawdopodobieństw, nie współczynnik logitowy. Nie zakłada się reprezentatywności ochotników ani generalizacji na wszystkie porady LLM.
 
 \section{Wyniki}
 
