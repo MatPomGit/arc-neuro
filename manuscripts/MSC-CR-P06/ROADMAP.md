@@ -4,11 +4,27 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P06 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Zdefiniować krótką interwencję edukacyjną o AI, aktywną kontrolę i niezależny test. | Jawne definicje, estymand i protokół | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P06 | Macierz dowodów i GO/NO-GO | brak | PASS (GO do T02) |
+| T02 | Zdefiniować krótką interwencję edukacyjną o AI, aktywną kontrolę i niezależny test. | Jawne definicje, estymand i protokół | T01 GO | READY |
 | T03 | Przygotować materiały o wyrównanym czasie, ocenę wierności interwencji i symulację mocy. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
 | T04 | Po zgodach przeprowadzić randomizację z odroczonym pomiarem transferu. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Oszacować efekt edukacji na samodzielny osąd i kalibrację polegania na AI. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02. Wykorzystać istniejące definicje i projekt prerejestracji; uzupełnić wyłącznie luki protokołu. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01. Macierz dowodów i decyzja, 2026-12-04
+
+Rewizja źródeł: `59e83d8b729e53931060f8678d70f183a674a112` (gałąź robocza); bazowy main: `0f233e6c86fc40b7ca2685b80d4e49c821415030`. Ryzyko R0 dla audytu dokumentacji; akwizycja pozostaje odrębną decyzją.
+
+| Obszar | Dowód i ocena |
+| --- | --- |
+| Własność i pytanie | [paper.json](paper.json), [study.md](study.md), [main.tex](main.tex): lokalny manuskrypt MSC-CR-P06, status planned/draft; efekt przydziału do krótkiej lekcji względem aktywnej kontroli na trafność bez AI, u dorosłych. |
+| Odrębność w ARC | [P01](../MSC-CR-P01/study.md): siła dowodu i retoryka rekomendacji; [P02](../MSC-CR-P02/study.md): podłużny efekt korzystania z AI; [P10](../MSC-CR-P10/study.md): moderacja transferu przez etap edukacji. P06 manipuluje edukacją i mierzy niezależny osąd bez rekomendacji, nie duplikuje tych kontrastów. |
+| Dowody zewnętrzne | [Buçinca i in. (2021)](https://doi.org/10.1145/3449287): wymuszenie namysłu w decyzji wspomaganej; [Puppart i Aru](https://arxiv.org/abs/2503.10556) (aktualizacja odnotowana w [SCALE, IX 2026](https://scale.stanford.edu/ai/repository/brief-ai-literacy-intervention-does-not-significantly-reduce-over-reliance-and-increases-under-reliance-chatgpt-randomized-study)): krótka lekcja nie zmniejszyła istotnie nadmiernego polegania, zwiększyła niedostateczne poleganie podczas zadań z AI; [Bastani i in. (2025)](https://doi.org/10.1073/pnas.2422633122): oddzielenie praktyki wspomaganej od egzaminu bez AI w matematyce. |
+| Bliskie projekty zewnętrzne | [CHI 2025](https://doi.org/10.1145/3706598.3713254): krótkie filmy AI literacy u dorosłych (odczyt rekordu, pełny tekst niedostępny w tej kontroli); [IJETHE 2026](https://doi.org/10.1186/s41239-026-00614-9): porównanie trybów informacji zwrotnej w edukacji wyższej z odroczonym transferem bez AI. Nie twierdzić, że P06 jest pierwszym badaniem transferu; wkład to konkretny kontrast lekcji, aktywnej kontroli i behawioralnej trafności. Przegląd ukierunkowany, niesystematyczny. |
+| Materiały i pomiar | [Bank](materials/pilot-bank.json) i [lekcje](materials/lessons.json) odczytane na wskazanym SHA: 3 × 24 pozycje, po 8 kluczy U/S/N na formę, 72 unikatowe ID, 6 uzasadnień na formę; 2 × 10 ekranów, planowany czas 900 s. Kontrola struktury PASS, nie walidacja psychometryczna ani równoważność obciążenia. Bank publiczny z kluczem nie nadaje się bez zmian do badania głównego. |
+| Protokół i analiza | [Projekt prerejestracji](preregistration.md), [plan analizy](materials/analysis-plan.md) i istniejące moduły Python: główny estymand ANCOVA, plan braków, Brier i ocena argumentacji. Brak zamrożenia, ostatecznej liczebności, potwierdzenia pilotażu i nowych testów kodu w T01. |
+| Wykonalność i ograniczenia | Eksperyment internetowy bez specjalistycznej aparatury jest koncepcyjnie wykonalny; aplikacja opcjonalna, gotowość infrastruktury niezweryfikowana. Wymagane: niezależna ocena pozycji, pilot, zabezpieczone nowe formy, uzasadnienie efektu minimalnego, etyka i ochrona danych. Brak potwierdzenia zgód lub rejestracji. Nie przeprowadzono uwierzytelnionego bootstrap audit-live całego programu; proweniencja niepubliczna UNAVAILABLE. |
+
+**Decyzja: GO do T02**, nie GO do rekrutacji. Nie ma podstaw do tezy o skuteczności, dalekim transferze ani specyficznym efekcie AI względem ogólnego treningu rozumowania. T02 powinno doprecyzować procedurę przydziału i niezależności testu oraz spójność estymandu z miarami; nie tworzyć ponownie materiałów ani nie uznawać protokołu za zatwierdzony. T03 i dalsze pozostają zgodnie z zależnościami zablokowane. Definicje E0–E8 w odczytanym AGENTS.md i roadmapie: UNAVAILABLE; odbiór według kryterium T01. Bez zmiany statusu naukowego, publikacji, danych lub uprawnień.

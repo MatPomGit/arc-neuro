@@ -22,7 +22,7 @@ Incremental task-demand information above movement-only controls, cross-session 
 
 ## M0
 
-Stan: NOT_VERIFIED. Dowód częściowy: [audyt literatury i dostępu Leap](../../docs/literature/P05-evidence.md), commit `7c6a7c4683fe1d89c92c5a26f7534a4e9342bdf0`. E1–E2: PARTIAL; dodatkowy dowód `22aee207e0421ef4b2a7871f3ad296d15f1156f4`. Model LMC2 rozpoznany historycznie, integracja i prawa NOT_VERIFIED, brak GO dla pomiarów. E4: uzgodniono szkic manuskryptu 0.1.2 i plan badania; odbiór oraz testy wymagane.
+Stan: NOT_VERIFIED. Dowód częściowy: [audyt literatury i dostępu Leap](../../docs/literature/P05-evidence.md), commit `7c6a7c4683fe1d89c92c5a26f7534a4e9342bdf0`. E1–E2: PARTIAL; dodatkowy dowód `22aee207e0421ef4b2a7871f3ad296d15f1156f4`. Model LMC2 rozpoznany historycznie, integracja i prawa NOT_VERIFIED, brak GO dla pomiarów. E4: uzgodniono szkic manuskryptu 0.1.2 i plan badania; odbiór oraz testy wymagane. Uzupełniono przegląd metod konkurencyjnych (Cognitive Circles, 2025) i dokumentację identyfikatora LMC2; zawężono nowość do wartości inkrementalnej. Dowód: `edab4bdb874505dbb7806d8926b747bdbfc3b190`. Przegląd częściowy; lokalna zgodność i prawa nadal NOT_VERIFIED.
 
 ### Paper milestone P05-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)

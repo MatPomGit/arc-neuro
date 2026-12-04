@@ -4,7 +4,7 @@ ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłą
 
 Stan źródłowy: MANUSCRIPT / ACTIVE. Plan proponowany, nie stanowi zamrożenia protokołu ani autoryzacji akwizycji. Właściciel naukowy: Mateusz Pomianek.
 
-- [ ] T1: Potwierdzić zgodność z protokołem P01 i odrębność wkładu; ustalić harmonogram check-in.
+- [x] T1: Potwierdzić zgodność z protokołem P01 i odrębność wkładu; ustalić harmonogram check-in.
 - [ ] T2: Zaimplementować i testować odcięcie predyktorów przed prezentacją pytania; audyt czasu i dostępności kamery.
 - [ ] T3: Zamrozić cechy, clipping, podziały grupowane, próg użyteczności i regułę GO; symulacja liczebności w Pythonie.
 - [ ] T4: Po wymaganych zgodach pilotaż jakości i pokrycia; faza A bez sterowania kamerą.
@@ -18,13 +18,13 @@ Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodolog
 
 W T2–T3 uwzględnić kontrolę ruchu, brak obserwacji, testy syntetyczne, porównanie telemetrii z modelem rozszerzonym o mimikę i ochronę prywatności. W T5 zachować również wynik negatywny i analizę wrażliwości.
 
-Przed wykonaniem ustalić pierwsze nieukończone zadanie z dostępnych dowodów. Zachować bramki i kolejność T1–T5; nie powielać kolejki Issues. Przed zgłoszeniem artykułu przeprowadzić audyt redakcyjny, kompilację i weryfikację zgodności wniosków z dowodami. Zgłoszenie wymaga odrębnej decyzji.
+Zachować kolejność T1–T5. Przed zgłoszeniem: audyt redakcyjny, kompilacja, zgodność wniosków z dowodami i odrębna zgoda.
 
 ## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
 
 Ustalenia wstępne T1: check-in powinien być niezależny od predyktorów; kamera w fazie obserwacyjnej nie steruje adaptacją, a zachowanie twarzy nie jest bezpośrednią miarą emocji. Wymaga potwierdzenia zgodności z P01 oraz harmonogramu check-in. T1 nieukończone; nie potwierdzono warunków rozpoczęcia kolejnego zadania.
 
-Zachowano wyłącznie dostępne streszczenie wcześniejszego przeglądu dokumentacyjnego. Pełna macierz dowodów i pierwotne materiały nie są dostępne; aktualny audyt źródeł i testy nie zostały wykonane. Notatka nie zmienia kryteriów odbioru, statusu naukowego ani zgód.
+Historyczne streszczenie bez pełnej macierzy dowodów; aktualne dowody poniżej.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -65,8 +65,8 @@ E4 na 4025bbf105b2d6c67f43c75c632d79eb123df1b0: 6/8 PASS; korekta E3 sekcji 04 i
 
 E5 na 271a841f41012529f0d5dbf3b0611cc21c35fdc3: odbiór koncepcji T1 bez zasadniczych zastrzeżeń; CI run 47001707386 FAIL w obu rewizjach, test_p02_cutoff wymagał zachowania frazy kontraktowej (208 testów: 205 PASS, 1 FAIL, 2 SKIPPED). E3: przywrócono frazę bez osłabienia odcięcia dostępności cechy (0c57c8e2f7316daa0d3e1489d429aea1e7280cce), poprawiono polecenie enquote (ef5393b04a1f56868a412450f1d63b2b1f02bd03). Testów nie zmieniono. Ponowna walidacja E4 wymagana; T1 otwarte, bez zamrożenia i akwizycji.
 
-T1: odbiór metodologiczny, testy jednostkowe HEAD i merge oraz metadane PASS (CI 47002018964, f3f0517d7934273cfd0a2a8cac026aef28985492); integracja otwarta.
+T1: odbiór dokumentacyjny PASS (CI 47002018964, f3f0517d7934273cfd0a2a8cac026aef28985492), integracja PR #113 zweryfikowana. Parametry bloków do walidacji Phase 0; bez zamrożenia.
 
 ## T2 E3 (2026-12-03)
 
-[Kod](analysis/prediction_cutoff.py), [testy](tests/test_prediction_cutoff.py), [audyt](analysis/timing_audit.md), SHA 9f36747e864280fb2012deed119bea2c4785d228. E5: PARTIAL (epoka zegara i czas predykcji); E3: poprawki kodu, 9 testów i audytu na b341ab746f2a8ca2238f6ac22703e756c3f20b44. E4 wymagane; sprzęt NOT_VERIFIED; T2 otwarte.
+[Kod](analysis/prediction_cutoff.py), [testy](tests/test_prediction_cutoff.py), [audyt](analysis/timing_audit.md), SHA 9f36747e864280fb2012deed119bea2c4785d228. E5: PARTIAL (epoka zegara i czas predykcji); E3: poprawki kodu, 9 testów i audytu na b341ab746f2a8ca2238f6ac22703e756c3f20b44. E4/E5: 9/9 PASS, PDF PASS na 0f233e6c86fc40b7ca2685b80d4e49c821415030 (CI 47110148554); odbiór referencji PASS, sprzęt NOT_VERIFIED. Uściślono kryteria audytu sprzętowego. T2 PARTIAL; brak pomiarów i zamrożenia progów.

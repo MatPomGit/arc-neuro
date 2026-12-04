@@ -4,11 +4,30 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P01 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Manipulować jakością dowodów i retoryką niezależnie; przygotować odpowiedzi o kontrolowanej poprawności. | Jawne definicje, estymand i protokół | T01 GO | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P01 | Macierz dowodów i GO/NO-GO | brak | GO |
+| T02 | Manipulować jakością dowodów i retoryką niezależnie; przygotować odpowiedzi o kontrolowanej poprawności. | Jawne definicje, estymand i protokół | T01 GO | READY |
 | T03 | Walidować bodźce przez niezależne oceny jakości i perswazyjności; symulować model wielopoziomowy. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
 | T04 | Po zgodach przeprowadzić randomizowane zadania osądu z niezależnym kluczem odpowiedzi. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Oszacować efekty główne i interakcję jakości z retoryką oraz kalibrację pewności. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, opracowanie definicji, estymandu i protokołu. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01. Macierz dowodów i decyzja, 2026-12-03
+
+Odczyt uwierzytelniony GitHub: baza main `0f233e6c86fc40b7ca2685b80d4e49c821415030`, stan wejściowy PR #115 `ace5865adf147393382d6f019a02aa6e40f69ada`. Zakres R0: dokumentacja; właściciel naukowy Mateusz Pomianek.
+
+| Dowód | Ustalenie | Granica wnioskowania |
+| --- | --- | --- |
+| [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex), [paper.json](paper.json) | Kanoniczny lokalny szkic, właściciel potwierdzony w README i autorstwie manuskryptu; koncepcja czynnikowa. | Nie ma zamrożonego protokołu ani dostępnych wyników, zgód lub prerejestracji. |
+| [P04](../MSC-CR-P04/study.md), [P07](../MSC-CR-P07/study.md), [katalog](../catalog.json) | P04 bada rozpoznanie brakujących przesłanek przy ramowaniu, P07 akceptację rekomendacji przy zmianie tonu pierwszej odpowiedzi. P01 krzyżuje diagnostyczność dowodu i formę retoryczną, mierząc trafność osądu. | Odrębność koncepcji w katalogu, nie dowód niepowtarzalności wszystkich przyszłych danych ani globalnej nowości. |
+| Petty i Cacioppo (1986), [DOI](https://doi.org/10.1016/S0065-2601%2808%2960214-2) | ELM uzasadnia rozdzielenie oceny argumentów i wskazówek perswazyjnych. | Nie dowodzi efektu LLM ani identyczności jakości argumentu i obiektywnej siły dowodu. |
+| Habernal i Gurevych (2016), [DOI](https://doi.org/10.18653/v1/D16-1129) | Empiryczna ocena przekonującego charakteru argumentów i ich własności. | Ocena przekonującego charakteru nie zastępuje niezależnego klucza trafności. |
+| Buçinca, Malaya i Gajos (2021), [DOI](https://doi.org/10.1145/3449287) | Przesłanka do rozróżnienia akceptacji porady AI i poprawności decyzji. | Nie jest testem manipulacji P01. |
+| Salvi i in. (2025), [DOI](https://doi.org/10.1038/s41562-025-02194-6), [korekta 2026-09-03](https://doi.org/10.1038/s41562-026-02588-0) | Randomizowane debaty z GPT-4 dostarczają podstaw do badania perswazji. Korekta usuwa podstawę do wniosku o istotnej przewadze personalizacji nad niepersonalizowanym GPT-4 w bezpośrednim porównaniu. | Zmiana opinii nie jest trafnością epistemiczną; nie przenosić wielkości efektu do obliczeń mocy P01. |
+| Hackenburg i in. (2025), [DOI](https://doi.org/10.1126/science.aea3884), [PubMed](https://pubmed.ncbi.nlm.nih.gov/41343633/), [preprint](https://arxiv.org/abs/2507.13919) | Perswazyjność i poprawność faktograficzna mogą się rozchodzić; ważny bliski precedens. | Nie uzasadnia twierdzenia o pierwszeństwie P01. P01 powinien badać poprawność osądu odbiorcy przy eksperymentalnie skrzyżowanych czynnikach, nie optymalizację perswazji. |
+| ST-07, app-study-web i biblioteki (study.md) | Zadanie tekstowe z zamrożonymi odpowiedziami może być zaprojektowane bez specjalistycznego sprzętu, generacji na żywo ani płatnego API. | Integracja aplikacji i gotowość stanowiska NOT_VERIFIED; przed T04 konieczna weryfikacja rzeczywistej platformy, praw i zgód. |
+
+Decyzja **GO dla T02**: wykonalny projekt 2 × 2 z losowaniem jakości dowodu oraz retorycznej formy odpowiedzi. Prawdziwość twierdzenia, siła wsparcia i perswazyjność to trzy różne własności; nie wolno utożsamiać słabego dowodu z fałszywym twierdzeniem. Przy zmianie retoryki zachować to samo twierdzenie, przesłanki i poprawność; przy zmianie jakości zmieniać diagnostyczność przesłanek, nie potajemnie prawdziwość twierdzenia. Klucz oceny ustalić niezależnie od LLM. Oddzielić trafność, akceptację i pewność; zrównoważyć poprawne i błędne rekomendacje lub jawnie wybrać inny klucz trafności. Przed zamrożeniem protokołu sprawdzić, czy oba czynniki dają się oddzielić w ocenach niezależnych i czy nie zmieniają zrozumiałości. To decyzja projektowa, nie wynik empiryczny.
+
+**NO-GO dla rekrutacji i pomiarów** do czasu T03, właściwych zgód, przygotowania platformy i manifestu. Brak danych nie jest efektem zerowym. Przegląd celowany, nie systematyczny: zweryfikowano identyfikatory i dostępne opisy sześciu publikacji (w tym korekty), nie wykonano pełnej oceny ryzyka błędu wszystkich badań. Odczyt bieżącego repozytorium i PR: PASS; rejestr publicznych projektów pusty, prywatna proweniencja UNAVAILABLE; skrypt audit-live nieuruchomiony w uwierzytelnionej powłoce, więc nie deklaruje się pełnego audytu programu. Definicje numerowanych E0–E8 w AGENTS.md i tej roadmapie: UNAVAILABLE. Weryfikacja dokumentu: zgodność kryterium T01, zależności T02 i brak twierdzeń o uzyskanych danych; testy CI dokładnego HEAD osobno. Bez zmian manuskryptu, kodu, statusu naukowego, uprawnień lub zgód.

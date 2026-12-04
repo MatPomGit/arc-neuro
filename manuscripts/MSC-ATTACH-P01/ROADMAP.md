@@ -6,12 +6,12 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt teorii i źródeł, matryca twierdzeń, porównanie konkurencyjnych modeli regulacji przywiązania. Zachować zamrożoną wersję zgłoszeniową; potwierdzić stan redakcyjny. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+| T01 | Audyt teorii i źródeł, matryca twierdzeń, porównanie konkurencyjnych modeli regulacji przywiązania. Zachować zamrożoną wersję zgłoszeniową; potwierdzić stan redakcyjny. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PARTIAL |
 | T02 | Opracować propozycje falsyfikowalnych przewidywań i mapę dowodów; analiza danych wtórnych tylko przy potwierdzonych prawach. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | BLOCKED |
 | T03 | Przygotować wersjonowany rejestr uwag i odpowiedzi recenzenckich; nie zmieniać zgłoszonej wersji bez decyzji autora. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: domknąć T01 na podstawie [macierzy dowodów 0.1.0](T01-evidence-review.md) (GO dla przygotowania teoretycznego, DEFER dla odbioru T01). Zweryfikować pełne teksty oznaczone A oraz status i rewizję zgłoszenia; zachować manuskrypt zamrożony. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 

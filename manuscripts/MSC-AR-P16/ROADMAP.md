@@ -8,10 +8,10 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 | T02 | Zdefiniować paradoks ochrony przed dyskomfortem i tolerancję frustracji jako odrębne wyniki. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
 | T03 | Przygotować równoważne warunki adaptacji i kontroli; ustalić granice bezpieczeństwa. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | PASS |
 | T04 | Zaplanować pomiar transferu i odroczonej tolerancji bez celowego narażania na nadmierny stres. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | PASS |
-| T05 | Rozdzielić korzyść natychmiastową od kosztu późniejszego, z analizą niepewności. | Wyniki, niepewność i ograniczenia | T04 | NOT_VERIFIED |
+| T05 | Rozdzielić korzyść natychmiastową od kosztu późniejszego, z analizą niepewności. | Wyniki, niepewność i ograniczenia | T04 | PARTIAL |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T05, projekt analizy; wyniki empiryczne zablokowane do autoryzacji i akwizycji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T05, zatwierdzenie i zamrożenie planu po ustaleniu wykonalności; wyniki empiryczne zablokowane do autoryzacji i akwizycji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01: wstępna macierz dowodów (2026-12-03, E1)
 
@@ -52,3 +52,7 @@ E4: poprawiono klasyfikator i 11 testów, doprecyzowano okno, kolejność i prze
 E5: 11/11 testów lokalnych PASS, dowody w [T04](protocol/T04.md). Odbiór projektu, nie walidacji empirycznej; T05 odblokowane tylko do projektowania analizy.
 
 E4.0, F10 (2026-12-03): manuskrypt 0.1.4 opisuje polityki R/W/S zgodnie z [T03](protocol/T03.md); nie zmieniono protokołu, hipotez ani statusów. Kompilacja nowej rewizji do odbioru.
+
+## T05: projekt analizy (2026-12-03)
+
+[Plan prospektywny](protocol/T05.md), commit `c2dd029c546b7d676429a8889fc58e902495a30d`. Rozdzielono estymatory H1/H2, przedziały niepewności, IUT, założenia identyfikacyjne braków i granice skrajne. Python: wykonano sześć deterministycznych obliczeń orientacyjnej liczebności (bez danych empirycznych), zgodnych z tabelą. Przy założonych różnicach H2 0,10/0,15/0,20: 429/191/108 osób na ramię R/W. Wymagane ustalenie minimalnych efektów, populacji, parametrów mocy i strategii braków przed zamrożeniem; brak zgód i akwizycji. T05 PARTIAL, T06 BLOCKED. Pełne definicje E0–E8 w AGENTS.md i tej roadmapie UNAVAILABLE; audit-live i pełne testy repozytorium NOT_RUN. Bez zmiany statusu naukowego.

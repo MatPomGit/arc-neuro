@@ -8,12 +8,12 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-S02 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
 | T02 | Zdefiniować schemat zdarzeń recovery, zegar monotoniczny i semantykę braków. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | COMPLETED |
-| T03 | Zaimplementować deterministyczny replay i walidator schematu z testami regresji. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | IN_PROGRESS |
-| T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
+| T03 | Zaimplementować deterministyczny replay i walidator schematu z testami regresji. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | COMPLETED |
+| T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | IN_PROGRESS |
 | T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: odbiór T03 (E5), wykonanie i weryfikacja procedury. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T04, syntetyczne perturbacje sekwencji z oddzielnym raportem i dowodami. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-03)
 
@@ -39,4 +39,8 @@ Decyzja T01: GO dla dokumentacji i syntetycznych testów offline, bez badań z u
 
 [analysis/conformance.py](analysis/conformance.py), [analysis/replay.py](analysis/replay.py), [conformance/expectations.json](conformance/expectations.json) oraz testy lokalne odtwarzają korpus i wywołują przypięte źródła bez kopiowania bibliotek. Rewizja bazowa: `4f1dbdb843556c0e9598d68404a1e12bf234df88`. Oczekiwania diagnostyczne ustalono z inspekcji kodu przed wykonaniem. Kontrola pełnej sekwencji kwalifikuje koperty, nie rekonstruuje całej logiki aplikacji; replay dotyczy referencyjnych decyzji. Testy NOT_RUN, odbiór otwarty. T04 obejmuje perturbacje sekwencji. Bez danych uczestników.
 
-T03 E4 CI integration: existing arc-contract-tests.yml HEAD/merge matrix uses clean pinned public dependency checkouts in runner temporary storage; compares two independent process outputs and exposes synthetic reports in CI logs, then runs the existing manuscript unittest discovery. No separate workflow or privileged runner. Base `5f43546cf0ea922a121c9c6bc1c6dacc4dadefa8`; execution pending. No PASS claimed.
+T03 E4 CI integration: existing arc-contract-tests.yml HEAD/merge matrix uses clean pinned public dependency checkouts in runner temporary storage; compares two independent process outputs and exposes synthetic reports in CI logs, then runs the existing manuscript unittest discovery. No separate workflow or privileged runner. Base `5f43546cf0ea922a121c9c6bc1c6dacc4dadefa8`; execution was pending at implementation; subsequent evidence below.
+
+### T03. Odbiór techniczny (2026-12-03)
+
+PASS dla kryterium T03 na podstawie [CI 47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445), zakończonego sukcesem na ARC `0f233e6c86fc40b7ca2685b80d4e49c821415030` (potwierdzony checkout w logu). Przypięte zależności zgodne z T01. Odczytane JSON/CSV: 3/3 referencje przyjęte, 7/7 mutacji odrzuconych, 7/7 diagnostyk zgodnych z oczekiwaniami; 9/9 decyzji kontrolera zgodnych z referencją. Dwa odrębne procesy generowania korpusu oraz replay: porównania `cmp` wszystkich trzech plików zakończone sukcesem. Trzy lokalne testy S02 (`test_exact_corpus_and_diagnostics`, `test_bounded_session`, `test_reference`) PASS. Weryfikacja na roboczym HEAD `0c3c627e3b024745798e19774cf8d8a042a3f5ba`: identyczne bloby obu skryptów analizy, obu testów, oczekiwań, konfiguracji kontrolera, obu schematów i workflow; wcześniejszy wynik pozostaje dowodem dla niezmienionego zakresu, nie zastępuje CI nowego HEAD. Wyniki syntetyczne, determinizm wewnątrz jednej implementacji; brak walidacji pomiaru, pełnego replay aplikacji i dowodu interoperacyjności. T04 wymaga osobnego sprawdzenia perturbacji sekwencji I01–I08; pełny pakiet publikacyjny i niezależny odbiór pozostałych bramek checklisty nie są rozliczone. Bez zmiany statusu naukowego ani zgód.

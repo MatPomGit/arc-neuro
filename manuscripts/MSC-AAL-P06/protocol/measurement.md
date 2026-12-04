@@ -65,3 +65,27 @@ Przed akwizycją: 5–7 niezależnych ekspertów ocenia każdą autorską pozycj
 ## E4: decyzja dokumentacyjna
 
 F03–F06, F08–F09 z recenzji PR #113 (6160793743): skorygowano opis dostępności przekładu, treść SPKP-3, regułę kontroli zrozumienia, wybór Z1 i kryteria oceny. RTLX pozostaje warunkowy: przed użyciem należy pozyskać i sprawdzić formularz oraz prawa albo przygotować własny przekład zgodnie z warunkami NASA. SPKP-3 i Z1 wymagają przeglądu oraz wywiadów poznawczych. Nie uzyskano zgód, ocen ani danych. T3 pozostaje otwarte. Wersja autorskich pozycji: 0.1.1.
+
+
+## T3: niezależny roboczy przekład RTLX (0.1.0, 2026-12-03)
+
+Biblioteka Narodowa potwierdza pełny rekord: Zieliński, P., i Biernacki, M. (2010). Analiza psychometryczna polskiego przekładu narzędzia do subiektywnej oceny obciążenia zadaniowego NASA-TLX. Polski Przegląd Medycyny Lotniczej, 16(3), 219–239. https://polona2.pl/item/analiza-psychometryczna-polskiego-przekladu-narzedzia-do-subiektywnej-oceny-obciazenia,Mzg1MTAwMzk/ . Cyfrowa reprodukcja publikacji chronionej prawem autorskim jest dostępna w czytelniach BN oraz na terminalach Academiki. Pełnego tekstu i formularza nie odczytano; prawa do konkretnego przekładu nadal nieustalone.
+
+NASA jawnie dopuszcza użycie i tłumaczenie własnego narzędzia bez dodatkowej zgody: https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/ (Paper and Pencil Version). Sprawdzono oryginalny podręcznik NASA-TLX v1.0, s. 13 i 17 (dodatki A i C, https://www.nasa.gov/wp-content/uploads/2026/03/nasa-tlx-v1-0-searchable-text-and-forms.pdf), w tym obrazy obu stron. Kierunek PE: dobre wykonanie po lewej, słabe po prawej. Pozostałe skale mają kierunek od niskiego do wysokiego nasilenia.
+
+Poniższy autorski roboczy przekład/adaptacja instrukcji powstał wyłącznie na podstawie angielskiego oryginału NASA; nie jest przekładem Zielińskiego i Biernackiego ani zwalidowaną wersją polską. Jest wariantem rezerwowym do dalszej oceny, a nie wyborem finalnego formularza.
+
+Instrukcja: Proszę ocenić całe zakończone przed chwilą zadanie związane z podejmowaniem decyzji o alarmach. Dla każdego z sześciu aspektów proszę wybrać jedną wartość od 0 do 100 co 5 punktów. Nie ma odpowiedzi poprawnych ani błędnych. Można pominąć dowolną ocenę.
+
+| Kod | Wymiar | Robocze pytanie | Kotwica 0 | Kotwica 100 |
+| --- | --- | --- | --- | --- |
+| MD | Wymagania umysłowe | Jak dużej aktywności umysłowej i percepcyjnej wymagało zadanie, np. myślenia, podejmowania decyzji, zapamiętywania i wyszukiwania informacji? | małe | duże |
+| PD | Wymagania fizyczne | Jak dużej aktywności fizycznej wymagało wykonanie zadania, np. posługiwania się elementami sterującymi? | małe | duże |
+| TD | Wymagania czasowe | Jak silną presję czasu odczuwał(a) Pan(i) z powodu tempa wykonywania kolejnych czynności? | mała | duża |
+| PE | Własne wykonanie | Jak ocenia Pan(i) stopień osiągnięcia celów zadania i własne zadowolenie z wykonania? | dobre | słabe |
+| EF | Wysiłek | Jak dużego wysiłku umysłowego i fizycznego wymagało osiągnięcie uzyskanego poziomu wykonania? | mały | duży |
+| FR | Frustracja | Jak silne były niepewność, zniechęcenie, irytacja i napięcie w porównaniu ze spokojem oraz zadowoleniem podczas zadania? | mała | duża |
+
+Punktacja pozostaje identyczna z wcześniejszą specyfikacją RTLX: nieważona średnia sześciu kompletnych ocen; nie odwracać PE ponownie. Nie wyświetlać domyślnej odpowiedzi. Przed badaniem: (1) niezależny bilingwalny przegląd zgodności znaczeniowej z dodatkiem A, w szczególności PE i FR; (2) uzgodnienie rozbieżności i kontrola kotwic; (3) po wymaganych zgodach wywiady poznawcze z opiekunami i udokumentowanie zrozumienia instrukcji oraz skali; (4) pilotaż i zamrożenie wybranej wersji. Nie deklarować równoważności psychometrycznej z istniejącą adaptacją bez dowodów. Priorytet: pozyskanie i ocena opublikowanego przekładu, jeśli dostęp i prawa zostaną ustalone przed zamrożeniem; w przeciwnym razie można ocenić wariant niezależny. Nie prowadzić dwóch równoległych walidacji bez potrzeby.
+
+Odbiór dokumentacyjny: sześć wymiarów i kierunek kotwic zgodne zakresowo z podręcznikiem; szczegółowa równoważność językowa, trafność w populacji opiekunów, oceny ekspertów i pilotaż NOT_RUN. T3 pozostaje PARTIAL; brak zmiany statusu naukowego, hipotez lub estymandu.
