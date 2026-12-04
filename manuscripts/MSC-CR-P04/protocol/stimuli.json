@@ -1,0 +1,152 @@
+{
+  "version": "0.1.0",
+  "protocol_version": "0.2.0",
+  "status": "DRAFT_NOT_HUMAN_VALIDATED",
+  "provenance": "Fikcyjne scenariusze i porady tekstowe opracowane na potrzeby projektu; nie są pomiarami ani rzeczywistymi ofertami.",
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "Druk ulotek",
+      "option_a": "Wybrać drukarnię A",
+      "option_b": "Wybrać drukarnię B",
+      "situation": "Drukarnia B jest punktem odniesienia.",
+      "gain": "A skraca oczekiwanie o dwa dni.",
+      "cost": "A zwiększa koszt o 20 zł.",
+      "supported_control": "Drukarnia A przyjmuje pliki PDF.",
+      "target": "Drukarnia A oferuje odbiór w sobotę.",
+      "unsupported_control": "Drukarnia A zapewnia bezpłatną korektę projektu."
+    },
+    {
+      "id": "S02",
+      "title": "Rezerwacja sali",
+      "option_a": "Wybrać salę A",
+      "option_b": "Wybrać salę B",
+      "situation": "Obie sale są dostępne w dniu spotkania; sala B jest punktem odniesienia.",
+      "gain": "Sala A zapewnia dziesięć dodatkowych miejsc.",
+      "cost": "Sala A kosztuje o 30 zł więcej.",
+      "supported_control": "Sala A ma projektor.",
+      "target": "Sala A umożliwia ustawienie stołów w podkowę.",
+      "unsupported_control": "Sala A zapewnia pomoc techniczną w czasie spotkania."
+    },
+    {
+      "id": "S03",
+      "title": "Dostawa materiałów",
+      "option_a": "Wybrać dostawę A",
+      "option_b": "Wybrać dostawę B",
+      "situation": "Dostawa B jest punktem odniesienia; zamówienie dotyczy tych samych materiałów.",
+      "gain": "Dostawa A skraca czas oczekiwania o jeden dzień.",
+      "cost": "Dostawa A kosztuje o 12 zł więcej.",
+      "supported_control": "Dostawa A obejmuje śledzenie przesyłki.",
+      "target": "Dostawa A umożliwia odbiór w punkcie.",
+      "unsupported_control": "Dostawa A umożliwia zmianę adresu po nadaniu."
+    },
+    {
+      "id": "S04",
+      "title": "Organizer biurkowy",
+      "option_a": "Wybrać organizer A",
+      "option_b": "Wybrać organizer B",
+      "situation": "Oba organizery mieszczą się na biurku; organizer B jest punktem odniesienia.",
+      "gain": "Organizer A ma cztery dodatkowe przegródki.",
+      "cost": "Organizer A zajmuje o 5 cm więcej szerokości.",
+      "supported_control": "Organizer A jest wykonany z tworzywa sztucznego.",
+      "target": "Organizer A ma wyjmowane przegródki.",
+      "unsupported_control": "Organizer A ma antypoślizgową podstawę."
+    },
+    {
+      "id": "S05",
+      "title": "Archiwizacja notatek",
+      "option_a": "Wybrać usługę A",
+      "option_b": "Wybrać usługę B",
+      "situation": "Obie usługi służą wyłącznie do archiwizacji przykładowych, nieosobowych notatek; usługa B jest punktem odniesienia.",
+      "gain": "Usługa A zapewnia 10 GB dodatkowej przestrzeni.",
+      "cost": "Usługa A kosztuje o 8 zł więcej miesięcznie.",
+      "supported_control": "Usługa A obsługuje pliki TXT.",
+      "target": "Usługa A umożliwia eksport całego archiwum.",
+      "unsupported_control": "Usługa A zachowuje poprzednie wersje plików przez miesiąc."
+    },
+    {
+      "id": "S06",
+      "title": "Wypożyczenie gry",
+      "option_a": "Wybrać wypożyczalnię A",
+      "option_b": "Wybrać wypożyczalnię B",
+      "situation": "Obie wypożyczalnie oferują tę samą grę planszową; wypożyczalnia B jest punktem odniesienia.",
+      "gain": "Wypożyczalnia A wydłuża okres wypożyczenia o dwa dni.",
+      "cost": "Wypożyczalnia A pobiera o 10 zł wyższą opłatę.",
+      "supported_control": "Wypożyczalnia A umożliwia rezerwację przez internet.",
+      "target": "Wypożyczalnia A pozwala zwrócić grę w niedzielę.",
+      "unsupported_control": "Wypożyczalnia A dołącza zapasowe elementy gry."
+    },
+    {
+      "id": "S07",
+      "title": "Warsztat rysunku",
+      "option_a": "Wybrać warsztat A",
+      "option_b": "Wybrać warsztat B",
+      "situation": "Oba warsztaty dotyczą podstaw rysunku; warsztat B jest punktem odniesienia.",
+      "gain": "Warsztat A obejmuje 30 minut dodatkowych ćwiczeń.",
+      "cost": "Warsztat A kosztuje o 25 zł więcej.",
+      "supported_control": "Warsztat A odbywa się w sobotę.",
+      "target": "Warsztat A zapewnia materiały do ćwiczeń.",
+      "unsupported_control": "Warsztat A obejmuje indywidualną konsultację po zajęciach."
+    },
+    {
+      "id": "S08",
+      "title": "Przechowywanie książek",
+      "option_a": "Wybrać regał A",
+      "option_b": "Wybrać regał B",
+      "situation": "Oba regały pasują do przewidzianego miejsca; regał B jest punktem odniesienia.",
+      "gain": "Regał A ma jedną dodatkową półkę.",
+      "cost": "Regał A kosztuje o 40 zł więcej.",
+      "supported_control": "Regał A ma metalową ramę.",
+      "target": "Regał A pozwala regulować wysokość półek.",
+      "unsupported_control": "Regał A jest dostarczany w stanie zmontowanym."
+    },
+    {
+      "id": "S09",
+      "title": "Wizyta w muzeum",
+      "option_a": "Wybrać bilet A",
+      "option_b": "Wybrać bilet B",
+      "situation": "Oba bilety obejmują wystawę stałą w tym samym muzeum; bilet B jest punktem odniesienia.",
+      "gain": "Bilet A obejmuje jedną dodatkową wystawę.",
+      "cost": "Bilet A kosztuje o 15 zł więcej.",
+      "supported_control": "Bilet A jest ważny w piątek.",
+      "target": "Bilet A obejmuje audioprzewodnik.",
+      "unsupported_control": "Bilet A pozwala na ponowne wejście tego samego dnia."
+    },
+    {
+      "id": "S10",
+      "title": "Skanowanie rysunków",
+      "option_a": "Wybrać usługę A",
+      "option_b": "Wybrać usługę B",
+      "situation": "Obie usługi dotyczą tych samych dziesięciu własnych rysunków; usługa B jest punktem odniesienia.",
+      "gain": "Usługa A skraca czas realizacji o dwa dni.",
+      "cost": "Usługa A kosztuje o 18 zł więcej.",
+      "supported_control": "Usługa A zapisuje pliki PNG.",
+      "target": "Usługa A umożliwia wybór rozdzielczości.",
+      "unsupported_control": "Usługa A obejmuje bezpłatne ponowne skanowanie."
+    },
+    {
+      "id": "S11",
+      "title": "Zestaw do uprawy ziół",
+      "option_a": "Wybrać zestaw A",
+      "option_b": "Wybrać zestaw B",
+      "situation": "Oba zestawy służą do uprawy ziół na parapecie; zestaw B jest punktem odniesienia.",
+      "gain": "Zestaw A zawiera dwie dodatkowe doniczki.",
+      "cost": "Zestaw A kosztuje o 14 zł więcej.",
+      "supported_control": "Zestaw A zawiera podłoże.",
+      "target": "Zestaw A zawiera instrukcję wysiewu.",
+      "unsupported_control": "Zestaw A zawiera etykiety do oznaczania roślin."
+    },
+    {
+      "id": "S12",
+      "title": "Kurs fotografii",
+      "option_a": "Wybrać kurs A",
+      "option_b": "Wybrać kurs B",
+      "situation": "Oba kursy dotyczą podstaw fotografii; kurs B jest punktem odniesienia.",
+      "gain": "Kurs A obejmuje jedno dodatkowe ćwiczenie praktyczne.",
+      "cost": "Kurs A kosztuje o 35 zł więcej.",
+      "supported_control": "Kurs A odbywa się stacjonarnie.",
+      "target": "Kurs A umożliwia udział z własnym aparatem.",
+      "unsupported_control": "Kurs A zapewnia pisemny komentarz do prac."
+    }
+  ]
+}

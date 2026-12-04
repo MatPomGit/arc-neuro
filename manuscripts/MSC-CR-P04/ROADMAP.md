@@ -6,12 +6,12 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P04 | Macierz dowodów i GO/NO-GO | brak | GO |
 | T02 | Zdefiniować nieuprawnione założenia i manipulację ramowaniem oraz brakującym kontekstem. | Jawne definicje, estymand i protokół | T01 GO | PASS |
-| T03 | Przygotować sparowane porady, niezależny klucz założeń i ocenę zgodności koderów. | Reprodukowalna procedura lub kod Python i testy | T02 | READY |
+| T03 | Przygotować sparowane porady, niezależny klucz założeń i ocenę zgodności koderów. | Reprodukowalna procedura lub kod Python i testy | T02 | PARTIAL |
 | T04 | Pilotaż zrozumiałości i randomizowane porównanie po zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Ocenić trafność rozpoznawania założeń, fałszywe alarmy i wpływ ramowania. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T03, sparowane bodźce, niezależny klucz i zgodność koderów. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, niezależne kodowanie i odbiór techniczny przygotowanego banku. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 
 ## T01. Macierz dowodów i decyzja, 2026-12-04
@@ -37,3 +37,8 @@ Uwierzytelniony odczyt GitHub: main `0f233e6c86fc40b7ca2685b80d4e49c821415030`, 
 ## T02. Protokół prospektywny 0.2.0, 2026-12-04
 
 R2 (kontrakt metodologiczny, bez akwizycji). Baza main `cfbb5eeb6e181eaefe608ca60264dc28a8b8e8e7`; PR #115 z T01 scalony wcześniej. [study.md](study.md), [study.yaml](study.yaml) i [main.tex](main.tex) uzgodniono w zakresie definicji, randomizacji 2 × 2, głównego estymandu Delta dla tej samej docelowej przesłanki, kontroli stałych klas, procedury, braków, niepewności i planu liczebności. Delta jest kontrastem prawdopodobieństw wskazania nieuprawnienia, nie surową trafnością o różnych mianownikach. Wynik zmiany decyzji jest wtórny. Siedem syntetycznych kontroli arytmetycznych Python wykonano dla kontrastu, jego zakresu i granic braków (PASS; nie są danymi empirycznymi). Protokół niezamrożony, liczebność i zgody niezatwierdzone; T03 przygotuje oraz zwaliduje pary i klucz, T04 wymaga zgód i niezależnego pilotażu. Kompilacja PDF i CI dokładnego HEAD do odbioru technicznego; nie deklaruje się ich wykonania. Brak definicji numerowanych E0–E8 w dostępnych AGENTS.md i roadmapie. Kryterium dokumentacyjne T02 spełnione, bez zmiany statusu PROSPECTIVE.
+
+
+## T03. Bank roboczy 0.1.0, 2026-12-04
+
+[Scenariusze](protocol/stimuli.json), [generator i zgodność](protocol/stimuli.py), [procedura](protocol/README.md), [testy](../../tests/test_msc_cr_p04_stimuli.py). 12 fikcyjnych scenariuszy, cztery warianty na każdy, 144 etykiety referencyjne autora, ślepe pakiety i puste formularze. Rama B/K manipuluje kolejnością identycznych informacji, C/I obecnością uzasadnienia celu. Plan niezależnego kodowania, adjudykacji i progów pilotażu opisany; faktyczne oceny i walidacja semantyczna NOT_RUN. Kod i testy zapisane, wynik CI dokładnego HEAD do potwierdzenia. Manuskrypt niezmieniony; kompilacja do sprawdzenia. T03 PARTIAL; T04 BLOCKED do niezależnego odbioru i wymaganych zgód. Nie ma danych empirycznych ani zamrożonego banku.
