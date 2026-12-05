@@ -1,25 +1,29 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Uzgodnione z main.tex, protokołem/roadmapą i PROGRAM.md; null oznacza brak zatwierdzonej wartości.
 {
   "schema_version": 1,
   "paper_id": "MSC-PAIN-P02",
-  "study_type": "empirical",
-  "research_question": null,
+  "study_type": "simulation",
+  "research_question": "W jakich kontrastach można rozróżnić cztery generatory wyboru: niepewność, antycypowaną stratę po szczęściu, moralne zasługiwanie i niemoralną wartość wysiłku?",
   "hypotheses": [],
   "design": {
-    "type": "Kwestionariusze lęku przed szczęściem i przyszłością połączyć z zadaniami wyboru o osobistym koszcie.",
-    "unit_of_analysis": null,
+    "type": "Symulacje syntetycznych wyborów z krzyżowaniem nagrody, kosztu, niepewności, straty i zasługiwania; cztery generatory i model zerowy.",
+    "unit_of_analysis": "Syntetyczny scenariusz i niezależnie inicjalizowana replikacja",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
-    "primary": null,
+    "primary": {
+      "name": "Odzyskiwanie i pomyłki modeli",
+      "unit": null,
+      "definition": "Macierz odzyskiwania generatorów, log loss w odłożonych scenariuszach, błędy parametrów i niepewność."
+    },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Proponowany plan analityczny: model latentny i kontrola wspólnej wariancji negatywnego afektu."
+      "Porównanie modeli obliczeniowych, odzyskiwanie parametrów, swobodna temperatura, korelacja i błąd cech, błędna specyfikacja i predykcja poza próbą."
     ],
-    "validation": "Zakres: Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu. Kandydacki punkt końcowy: Związek wymiarów lęku z zachowaniami unikowymi, nie tylko deklaracjami. Hierarchia nieuzgodniona w źródle. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "Protokół P02 jest nieempiryczny; istnieją eksploracyjne prototypy i audyty. P07 odpowiada za odrębny eksperyment koszt × obserwowalność × korzyść; nie jest walidacją wszystkich czterech generatorów. Brak zamrożenia i ludzkich danych."
   },
   "evidence": {
     "empirical_results": "not_available",
