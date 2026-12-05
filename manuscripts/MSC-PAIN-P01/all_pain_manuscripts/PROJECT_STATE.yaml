@@ -1,7 +1,12 @@
 schema_version: 1
 project: ARC-PAIN
 updated: 2026-10-19
-purpose: "Machine-readable research and publication state for the ARC-PAIN six-paper programme."
+purpose: "Machine-readable evidence and publication state for the legacy P01–P06 subprogramme (historical M01–M06 identifiers)."
+portfolio_scope: legacy_P01_P06_only
+current_programme: ../PROGRAM.md
+current_programme_paper_count: 10
+# The empirical_human_data and publication_count fields below apply only to P01–P06.
+# P07–P10 have prospective separate study plans; none is approved for recruitment.
 repository:
   canonical_branch: main
   documentation_index: docs/README.md
@@ -193,6 +198,6 @@ ai_handoff:
 portfolio_dashboard:
   url: "https://docs.google.com/spreadsheets/d/1wpRTxGKL-0tPHn-dCzZLkTDNBkF4q2juCe5S9-YUZsM/edit"
   role: "Central derivative view for cross-repository publication and research management."
-  source_of_truth: "PROJECT_STATE.yaml and the repository sources referenced from it"
+  source_of_truth: "PROJECT_STATE.yaml for legacy P01–P06 evidence only; ../PROGRAM.md and individual paper files for the ten-paper programme"
   update_rule: "Update repository state first; refresh the central dashboard after material changes."
   last_synced: 2026-10-08

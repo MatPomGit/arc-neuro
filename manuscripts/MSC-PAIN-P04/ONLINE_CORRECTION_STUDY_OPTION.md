@@ -1,6 +1,8 @@
-# M04 optional online correction experiment: factual versus moral updating
+# Historical M04 online correction option — transferred to P08
 
-**2026-10-09 · CONDITIONAL SEPARATE PRIMARY EXPERIMENT.** Canonical M04 remains a **conditional secondary-data paired-effect synthesis** (`protocols/M04/protocol.yaml`). A new web experiment is **not** the planned meta-analysis and cannot contribute fabricated published effect sizes. No new participant experiment is presently authorized under repository governance.
+**Disposition (2026-12-05):** [MSC-PAIN-P08](../MSC-PAIN-P08/study.md) owns the prospective primary correction experiment. The material below is retained as design input, not a second research plan. P04 remains secondary evidence only; P08 adopts the scale-comparability safeguards and its own prospectively frozen estimand.
+
+**2026-10-09 · CONDITIONAL SEPARATE PRIMARY EXPERIMENT.** Canonical M04 remains a **conditional secondary-data paired-effect synthesis** (`protocol.yaml`). A new web experiment is **not** the planned meta-analysis and cannot contribute fabricated published effect sizes. No new participant experiment is presently authorized under repository governance.
 
 ## Scientific question
 When the strength of factual evidence increases, does factual accuracy updating exceed updating of the participant’s normative judgment about the same scenario? Distinguish substantive moral position from generic emotional reaction and avoid interpreting null attitude change as irrationality.

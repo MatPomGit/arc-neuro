@@ -1,5 +1,7 @@
 # DEC-0001: Paper ownership and conditional publication gates
 
+**Scope clarification (2026-12-05):** this dated decision governs the historical M01–M06 subset only. The [current ten-paper programme](../../../PROGRAM.md) assigns distinct primary contributions to P07–P10 and supersedes any implication that the portfolio is restricted to six submissions. Existing evidence and conditional gates remain intact.
+
 Date: 2026-10-08
 Status: accepted_as_planning_policy
 Affected manuscripts: M01-M06

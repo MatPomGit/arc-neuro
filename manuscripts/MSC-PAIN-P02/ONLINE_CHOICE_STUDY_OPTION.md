@@ -1,6 +1,8 @@
-# M02 optional online choice experiment: identification against human choices
+# Historical M02 online choice option — input to P07
 
-**2026-10-09 · CONDITIONAL ADD-ON, NOT A CURRENT HUMAN RESEARCH PROTOCOL.** M02 remains a **nonempirical computational identifiability paper** (see `protocols/M02/protocol.yaml`). This option must **not** be treated as an authorized experiment, a completed human validation, or a prerequisite to releasing the original simulation. Separate ethics decision, preregistration, manuscript scope and evidence registration would be required.
+**Disposition (2026-12-05):** the active human-choice plan is [MSC-PAIN-P07](../MSC-PAIN-P07/study.md), with its own [draft preregistration](../MSC-PAIN-P07/preregistration.md). This historical option is retained for rationale, not a second executable study. P07 tests cost × visibility × beneficiary benefit; it does not identify all four M02 generator families. Uncovered generator contrasts remain deferred, not additional P07 requirements.
+
+**2026-10-09 · CONDITIONAL ADD-ON, NOT A CURRENT HUMAN RESEARCH PROTOCOL.** M02 remains a **nonempirical computational identifiability paper** (see `protocol.yaml`). This option must **not** be treated as an authorized experiment, a completed human validation, or a prerequisite to releasing the original simulation. Separate ethics decision, preregistration, manuscript scope and evidence registration would be required.
 
 ## Question
 Can actual choices between otherwise comparable options distinguish four candidate explanations for accepting avoidable personal cost: uncertainty aversion, anticipated loss following positive outcomes, moral deservingness, and general effort/cost valuation? The published simulation’s parameter-recovery behavior alone cannot answer this human question.

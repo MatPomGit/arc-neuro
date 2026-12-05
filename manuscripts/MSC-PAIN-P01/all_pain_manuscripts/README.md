@@ -1,8 +1,10 @@
-# ARC-PAIN
+# ARC-PAIN — wspólne zasoby P01–P06
+
+**Zakres:** zachowana dokumentacja starszego podprogramu M01–M06 (= P01–P06), nie aktualna lista wszystkich artykułów. [Kanoniczny program P01–P10](../PROGRAM.md) uwzględnia P07–P10. Brak nowych uczestników odnosi się do P01–P06; plany P07–P10 pozostają prospektywne i wymagają zgód.
 
 **Stan na 09.10.2026:** M01 ma pełny szkic teoretyczny po wewnętrznych audytach. M02 i M06 mają prototypy symulacyjne; M03–M05 wymagają przeglądów lub oceny wykonalności. Żaden artykuł nie jest zgłoszony ani gotowy do wysłania.
 
-**Zacznij tutaj:** [stan projektu](PROJECT_STATE.yaml) · [artykuły i TODO](manuscripts/README.md) · [indeks dokumentacji](docs/README.md).
+**Zacznij tutaj:** [stan projektu](PROJECT_STATE.yaml) · [artykuły i TODO](../../README.md) · [indeks dokumentacji](docs/README.md).
 
 **Working title (APA 7):** *From Deserved Suffering to Imposed Suffering: A Psychological Model of Self-Punishment and Interpersonal Suffering Norms*
 
@@ -14,16 +16,16 @@ Projekt dotyczy hipotezy, że uwewnętrznione przekonanie „zasługuję na cier
 
 Przyjmujemy interdyscyplinarne ramy psychologii osobowości, poznania społecznego, psychologii moralności i psychologii relacji. Odróżniamy niejawne przekonania od świadomie deklarowanych poglądów, wyjaśnianie cierpienia od jego pochwalania oraz wymaganie wysiłku od wyrządzania szkody.
 
-## Program sześciu artykułów
+## Historyczny podprogram sześciu artykułów
 
 **Po krytycznym przeglądzie literatury (08.10.2026): 5 prac nieempirycznych i 1 planowana empiryczna metaanaliza wyłącznie na danych zastanych. Bez rekrutacji nowych uczestników.**
 
 - [Wyniki przeglądu SciSpace i korekta hipotez](docs/LITERATURE_REVIEW_2026-10-08.md)
 - [Rejestr 12 zapytań SciSpace i protokół dalszej selekcji](docs/SEARCH_LOG_2026-10-08.md)
 
-- [Mapa programu ARC-PAIN, sześć manuskryptów LaTeX i status prac](manuscripts/PROGRAM.md)
-- [M01: rozbudowany pełny manuskrypt teoretyczny (LaTeX)](manuscripts/01_core_model/main.tex), [dokumentacja literatury SciSpace](docs/M01_SCISPACE_LITERATURE_2026-10-08.md), [bramki gotowości](manuscripts/01_core_model/READINESS.md)
-- [Bibliografia APA 7 w BibLaTeX](manuscripts/references.bib)
+- [Mapa programu ARC-PAIN, sześć manuskryptów LaTeX i status prac](../PROGRAM.md)
+- [M01: rozbudowany pełny manuskrypt teoretyczny (LaTeX)](../main.tex), [dokumentacja literatury SciSpace](docs/M01_SCISPACE_LITERATURE_2026-10-08.md), [bramki gotowości](../READINESS.md)
+- [Bibliografia APA 7 w BibLaTeX](../../references.bib)
 
 ## Jakość i odtwarzalność badań
 
@@ -42,7 +44,7 @@ Przyjmujemy interdyscyplinarne ramy psychologii osobowości, poznania społeczne
 
 - [Wybór czasopism dla M01–M06, warianty rezerwowe i wymagania przed zgłoszeniem](docs/JOURNAL_TARGETS_2026-10-08.md)
 
-Każdy artykuł ma też czasopismo główne i rezerwowe zapisane w `PROJECT_STATE.yaml`; wszystkie wybory pozostają propozycjami, bez wysłanych zgłoszeń.
+Każdy z P01–P06 ma też czasopismo główne i rezerwowe zapisane w `PROJECT_STATE.yaml`; wszystkie wybory pozostają propozycjami, bez wysłanych zgłoszeń.
 
 ## Statystyki literaturowe (2026-10-08)
 
@@ -83,7 +85,7 @@ python -m pip install 'PyYAML>=6,<7'
 make check
 ```
 
-Polecenie uruchamia audyt, testy, porównanie zapisanych wyników syntetycznych i kontrolę struktury LaTeX. Kompilacja M01: `make -C manuscripts/01_core_model` (wymaga LaTeX, klasy apa7, BibLaTeX i Biber). Przejście testów nie potwierdza nowości ani gotowości naukowej.
+Polecenie uruchamia audyt, testy, porównanie zapisanych wyników syntetycznych i kontrolę struktury LaTeX. Kompilacja M01: `make -C ..` (wymaga LaTeX, klasy apa7, BibLaTeX i Biber). Przejście testów nie potwierdza nowości ani gotowości naukowej.
 
 _Updated: 2026-10-09._
 
