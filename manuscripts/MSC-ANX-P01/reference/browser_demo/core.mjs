@@ -122,8 +122,8 @@ export function checkComprehension(answers){
 }
 
 export const EVENT_GRACE_MS=50;
-export function eventTimeStatus(stamp,now,onset){
-  if(!finite(stamp)||!finite(now)||!finite(onset)||stamp<0||stamp>now+5||now-stamp>EVENT_GRACE_MS)return "invalid";
+export function eventTimeStatus(stamp,now,onset,timed=true){
+  if(!finite(stamp)||!finite(now)||!finite(onset)||stamp<0||stamp>now+5||(timed&&now-stamp>EVENT_GRACE_MS))return "invalid";
   return stamp<onset?"early":"valid";
 }
 export function skipTask(rows,index){

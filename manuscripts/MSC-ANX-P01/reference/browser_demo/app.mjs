@@ -182,7 +182,9 @@ window.addEventListener("keydown",e=>{
     // Event time may be relative to a different clock on older browsers.
     const stamp=e.timeStamp;
     if(active.phase==="response"){
-      const status=eventTimeStatus(stamp,now,active.onset);
+      // The queue grace protects deadline-bound switching trials only.
+      // Untimed choices retain the original event timestamp for RT.
+      const status=eventTimeStatus(stamp,now,active.onset,active.row.task==="switching");
       if(status==="early")return;
       if(status==="invalid"){record(active.technicalFailure(),true);return;}
     }

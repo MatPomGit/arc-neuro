@@ -79,7 +79,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(result["completed_trials"],1)
         self.assertTrue(result["comprehension_passed"])
         self.assertEqual(result["comprehension_attempts"],2)
-        self.assertEqual(result["trials"][0]["response"],"left")
+        self.assertEqual(result["trials"][0]["response"],"left",result["trials"][0])
 
     def test_failed_comprehension_skips_decisions(self):
         self.start(42)
