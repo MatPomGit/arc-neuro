@@ -1,0 +1,47 @@
+schema_version: 1
+project: ARC-PAIN
+updated: 2026-10-19
+status: active_with_open_gates
+artifacts:
+  project_state: {path: PROJECT_STATE.yaml, status: active}
+  m01_scispace_source_audit: {path: docs/M01_SCISPACE_LITERATURE_2026-10-08.md, status: targeted_not_systematic}
+  m01_claim_evidence_matrix: {path: manuscripts/01_core_model/claim_evidence_matrix.csv, status: authored_under_review}
+  m01_readiness: {path: manuscripts/01_core_model/READINESS.md, status: full_draft_not_submitted}
+  m01_second_pass_novelty: {path: docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md, status: assistant_desk_review_not_external_human}
+  m01_source_claim_audit: {path: manuscripts/01_core_model/SOURCE_CLAIM_AUDIT_2026-10-09.csv, status: all_citations_scoped_fulltext_incomplete}
+  m01_followup_audit: {path: docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md, status: targeted_ai_assisted_not_external_peer_review}
+  m01_current_source_recheck: {path: manuscripts/01_core_model/SOURCE_RECHECK_2026-10-09.csv, status: partial_fulltext_recheck_with_explicit_access_limits}
+  m01_internal_review: {path: manuscripts/01_core_model/PEER_REVIEW_PREP.md, status: internal_major_revisions}
+  m01_review_response: {path: manuscripts/01_core_model/REVIEW_RESPONSE_R1_R7.md, status: text_responses_complete_independent_review_pending}
+  publication_matrix: {path: manuscripts/publication_matrix.yaml, status: provisional}
+  claim_ledger: {path: research/claim_ledger.yaml, status: provisional_claims}
+  evidence_registry: {path: research/evidence_registry.yaml, status: illustrative_synthetic_only}
+  risk_register: {path: research/risk_register.yaml, status: active}
+  protocol_index: {path: protocols/README.md, status: draft}
+  literature_search_log: {path: research/literature_search_log.yaml, status: partial_historical_map}
+  citation_verification: {path: research/citation_verification.csv, status: mixed_metadata_verification_fulltext_and_retraction_checks_incomplete}
+  citation_audit_procedure: {path: research/CITATION_AUDIT.md, status: documented}
+  data_management: {path: docs/data_management_plan.md, status: policy}
+  reproducibility: {path: docs/reproducibility.md, status: policy}
+  statistical_reporting: {path: docs/statistical_reporting_policy.md, status: policy}
+  publication_release: {path: docs/publication_release_checklist.md, status: checklist_not_completed}
+  decisions: {path: research/decisions, status: active}
+  deviations: {path: research/deviations, status: empty_log}
+  negative_results: {path: research/negative_results.md, status: synthetic_failures_registered_no_empirical_nulls}
+  m03_screening: {path: protocols/M03/search_log.csv, status: not_executed}
+  m04_extraction: {path: protocols/M04/extraction_schema.csv, status: not_executed}
+  m05_task_matrix: {path: protocols/M05/evidence_matrix.csv, status: not_executed}
+  m06_odd: {path: protocols/M06/ODD.md, status: partial_model_description}
+  automated_audit: {path: scripts/audit_research.py, status: source}
+  synthetic_baseline_check: {path: scripts/verify_synthetic_baselines.py, status: executable_software_control}
+  local_manifest_generator: {path: scripts/create_evidence_manifest.py, status: executable_provenance_utility}
+  m02_covariate_stress: {path: docs/M02_COVARIATE_STRESS_2026-10-19.md, status: exploratory_synthetic_reproduced_not_confirmatory}
+  arc_portfolio_review: {path: docs/ARC_PORTFOLIO_REVIEW_2026-10-19.md, status: repository_metadata_review}
+  result_pipeline: {path: docs/result_artifact_pipeline.md, status: documented_workflow}
+quality_rules:
+  - "No claim may be upgraded above its actual evidence class."
+  - "Do not label an unexecuted protocol as preregistered or a targeted map as a completed systematic review."
+  - "Distinguish synthetic outputs from measured human behavior."
+  - "Preserve deviations and negative findings, including simulation recovery failures."
+  - "Each primary research contribution has one owning manuscript."
+  - "Release only after programmatic and human scientific checks."

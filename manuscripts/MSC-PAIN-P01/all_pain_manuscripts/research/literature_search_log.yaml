@@ -1,0 +1,114 @@
+schema_version: 1
+status: historical_import_not_a_systematic_search_log
+updated: 2026-10-08
+records:
+  - id: LIT-20261008-TARGETED
+    source: docs/SEARCH_LOG_2026-10-08.md
+    search_class: targeted_mapping
+    reported_query_count: 12
+    database_specific_results_exported: false
+    exact_query_strings_and_dates_independently_audited: false
+    duplicate_screening_completed: false
+    full_text_eligibility_completed: false
+    prisma_claim_permitted: false
+    note: "Historical source summary, not a substitute for executed logged database queries. See source for original details."
+  - id: LIT-M01-20261008-SCISPACE
+    source: docs/M01_SCISPACE_LITERATURE_2026-10-08.md
+    search_class: targeted_semantic_conceptual_discovery
+    search_date: 2026-10-08
+    platform: SciSpace
+    exact_question_count: 8
+    exact_questions_preserved_in_source: true
+    result_count: null
+    database_specific_results_exported: false
+    systematic_search_claim_permitted: false
+    full_text_eligibility_completed: false
+    independent_dual_screening: false
+    source_crosschecks: targeted_official_publisher_or_index
+    note: "Eight question-led discovery searches; five additional publisher-checked citations recorded in the M01 BibLaTeX bibliography and citation-verification ledger."
+  - id: LIT-M01-20261009-RECHECK
+    source: docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md
+    query_log: manuscripts/01_core_model/NOVELTY_SEARCH_2026-10-09.csv
+    search_class: targeted_web_primary_source_recheck
+    search_date: 2026-10-09
+    timezone: UTC
+    platform: general_web_retrieval_systems_1_and_2
+    exact_query_count: 20
+    result_count: null
+    database_specific_results_exported: false
+    systematic_search_claim_permitted: false
+    full_text_eligibility_completed: false
+    independent_dual_screening: false
+    note: "26 current citations; 27 recheck rows including one excluded historical citation; access limits explicitly recorded."
+  - id: LIT-M03-20261028-SEMANTIC-PUBLISHER
+    source: docs/M03_EXTERNAL_EVIDENCE_AND_GAPS_2026-10-28.md
+    candidate_source_map: protocols/M03/candidate_sources_2026-10-28.csv
+    search_class: targeted_semantic_discovery_then_individual_publisher_verification
+    search_date: 2026-10-28
+    platform: SciSpace_semantic_search_and_web_publisher_verification
+    exact_questions:
+      - "Which primary experiments or replications directly test whether activating religious concepts increases costly second-party or third-party punishment, including null results and moderators of religiosity?"
+      - "Which empirical studies test whether belief in supernatural punishment or divine control reduces human sanctioning, and what alternative explanations, boundary conditions, or replication failures have been documented?"
+    exact_question_count: 2
+    result_count: null
+    database_specific_results_exported: false
+    systematic_search_claim_permitted: false
+    full_text_eligibility_completed: false
+    independent_dual_screening: false
+    crosscheck: publisher_or_PubMed_record_for_new_candidate_DOIs
+    note: "Semantic discovery is not a protocol-defined database search. No search hit-count or PRISMA records claimed; five publisher-checked candidate additions, including context-only comparators. OSF karma preprint and published 2025 paper are one lineage."
+  - id: LIT-M03-20261028-KARMA-HELPING-VICTIM-BLAME
+    search_class: targeted_web_discovery_publisher_primary_text_extraction
+    search_date: 2026-10-28
+    platform: web_search_and_SAGE_Wiley_publisher_fulltext
+    example_exact_queries:
+      - "White Willard How karma harms and helps generosity towards those in need 6049 published journal doi"
+      - "\"How karma harms and helps generosity towards those in need\" DOI published"
+      - "White Willard 2024 \"Victim blaming and belief in karma\" 10.1111/ajsp.12654 results sample experiments"
+    primary_dois: [10.1177/01461672251313829, 10.1111/ajsp.12654]
+    source_reports:
+      - docs/M03_KARMA_HELPING_FULLTEXT_AUDIT_2026-10-28.md
+      - docs/M03_VICTIM_BLAME_2024_AUDIT_2026-10-28.md
+    source_charts:
+      - protocols/M03/karma_helping_2026_study_units.csv
+      - protocols/M03/karma_victim_blame_2024_study_unit.csv
+    result_count: null
+    exact_complete_query_export_available: false
+    database_specific_results_exported: false
+    systematic_search_claim_permitted: false
+    full_text_eligibility_completed: false
+    independent_dual_screening: false
+    osf_preregistration_content_verified: false
+    note: "Targeted source checks; not a protocol-defined database retrieval. Fulltexts inspected; SAGE Study2 Singapore table-vs-prose N conflict unresolved. Wiley abstract N831 is believers-analysis subset, unlike overall recruited N1416. No PRISMA counts."
+  - id: LIT-M03-20261028-REVENGE-AFTERLIFE
+    search_class: targeted_web_publisher_abstract_discovery
+    search_date: 2026-10-28
+    platform: public_web_search_and_publisher_abstract
+    exact_queries:
+      - "Goyal Miller 2023 karma reduces revenge experiment DOI 2023"
+      - "site:pmc.ncbi.nlm.nih.gov \"karma\" \"revenge\" Goyal Miller"
+      - "\"Rewarding the good and punishing the bad\" karma afterlife beliefs shaping moral norms 2020 study doi findings"
+    new_candidate_ids: [M03-C013, M03-C014]
+    primary_dois: [10.1002/ejsp.2933, 10.1016/j.evolhumbehav.2020.07.001]
+    source_map: protocols/M03/candidate_sources_2026-10-28.csv
+    model_map: docs/M03_COMPETING_MECHANISMS_2026-10-28.md
+    result_count: null
+    database_specific_results_exported: false
+    independent_full_text_extraction: false
+    systematic_search_claim_permitted: false
+    independent_dual_screening: false
+    note: "Publisher abstracts verified only. Study outcomes are revenge intention/expectations/hypothetical giving, not identical to third-party costly punishment. No PRISMA count."
+future_record_required_fields:
+  - search_id
+  - exact_database_platform
+  - exact_query_string
+  - date_executed_with_timezone
+  - fields_and_filters
+  - result_count
+  - export_filename_and_sha256
+  - deduplication_method
+  - screener_identifier
+  - protocol_version
+
+# Follow-up scientific question (2026-10-09): What experimental evidence links being wronged or experiencing undeserved suffering to moral entitlement or license to treat other uninvolved people selfishly?
+# Evidence candidate: Zitek et al. 2010 (10.1037/a0017168), verified bibliographic metadata; systematic screening not performed.

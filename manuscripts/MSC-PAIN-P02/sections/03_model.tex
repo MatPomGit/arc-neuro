@@ -1,0 +1,26 @@
+\section{Proposed Model}
+
+The uncertainty-regulation hypothesis proposes that unpredictable situations may increase reliance on rigid, familiar normative rules. A hardship rule could then appear to offer predictive structure even when it is not practically useful. The proposed sequence is intolerance of uncertainty to preference for certainty to moralized hardship to avoidable self-cost.
+
+Alternative models are equally plausible: SSD may heighten negative future expectancy, persistent adversity may increase both constructs, or uncertainty may produce constructive planning rather than punitive behavior. The model should therefore not impose an inevitable direction, and any mediation claim must be supported by temporal or experimental evidence.
+
+\subsection{Explicit Rival Choice Models and Identifiability}
+Let an option $a$ have expected reward $\mu_a$, uncertainty $v_a$, ordinary cost $c_a\geq 0$, expected happiness-contingent loss $h_a\geq 0$, and moral deservingness appraisal $d_a\in[0,1]$. Three candidate utilities are
+\begin{align}
+U_A(a)&=\mu_a-c_a-\lambda v_a,\\
+U_B(a)&=\mu_a-c_a-\theta h_a,\\
+U_C(a)&=\mu_a-c_a+\kappa d_a c_a-\eta d_a\max(0,\mu_a).
+\end{align}
+Model A is uncertainty aversion, B anticipatory backlash, and C moralized self-cost. They are hypothetical formalizations, not measured psychological mechanisms. Cost and reward are bounded by a common finite action set. For simulated choice, $P(a)=\exp\{\tau U(a)\}/\sum_b\exp\{\tau U(b)\}$ with inverse-temperature $\tau>0$.
+
+Parameter recovery is impossible if only an undifferentiated avoidant decision is recorded and $v_a$, $h_a$ and $d_ac_a$ covary across all choices. Test \emph{synthetic} orthogonal conditions: variable outcome variance holding expected loss fixed; happiness-related expected loss holding variance fixed; and deservingness cues when objective prospective loss is zero. Report confusion between generating models rather than interpreting similar choices as evidence of self-punishment.
+
+
+\subsection{A Fourth Rival: Nonmoral Effort Valuation}
+Effort can add subjective value even while requiring work. The effort paradox literature therefore challenges an inference from accepting high cost to morally deserving deprivation \parencite{inzlicht2018}. The martyrdom effect further shows that anticipated exertion or pain can raise willingness to contribute to a prosocial cause in some decision contexts \parencite{olivola2013}. Neither literature implies a preference for harming others, and both motivate a new control model:
+\[
+U_D(a)=\mu_a-c_a+\omega c_a,
+\]
+where $\omega \geq 0$ captures intrinsic, instrumental or learned positive value of exertion, independently of deservingness $d_a$. Unlike the moral-desert model, this account predicts the same effort premium when the deservingness cue is absent. Observing costly choices alone is unable to identify whether they reflect normative self-punishment, effort value, reputation, anticipated consequences or ordinary goals. Orthogonally varying deservingness and effort becomes a necessary discriminating contrast.
+
+The companion code now includes this nonmoral effort-value generator. As with the first three policies, any recovery result is conditional on a predefined synthetic generator and does not establish a uniquely identifiable motive in real people.

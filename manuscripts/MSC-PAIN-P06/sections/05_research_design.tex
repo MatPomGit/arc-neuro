@@ -1,0 +1,28 @@
+\section{Method: Agent-Based Generative Modeling (Non-Empirical, In Silico)}
+
+\subsection{Rationale and Agents}
+New dyadic surveys and partner conflict experiments are deferred. The primary method is a transparent computational model of *synthetic agents*, not data collection from relationships. Each agent has separable variables for anticipated adversity, self-directed deservingness, moralized cost, compassion toward a victim, willingness to punish a culpable target, sensitivity to unfair advantage, authority, and scarce shared resources.
+
+\subsection{Action and Target Space}
+For each interaction, explicitly label a target as culpable offender, innocent bystander, partner or vulnerable victim. Available actions are: proportionate accountability, costly punishment, restorative compensation, impartial workload-sharing, helping, or imposing an avoidable burden on an innocent target. Disallow conflating justified task allocation with an arbitrary punitive cost.
+
+Implement rival policies: (1) generalized suffering norm transfer, (2) retributive sanctioning only culpable offenders, (3) compensatory restitution, (4) compassion-driven protection of the victim, and (5) mixed policy where compassion for a victim increases punishment of an offender. The last two are motivated by divergent findings \parencite{weng2015,pfattheicher2019}. Include a pathway from adversity to prosocial concern \parencite{lim2016}.
+
+\subsection{Planned Synthetic Tests}
+Specify transition and utility functions in versioned Python, document initialization and stochastic seeds, and compare models on a common parameter grid. Analyze sensitivity to culpability, resource constraint, power, publicity, perceived norm violation, duty assignment and compassion target. Report whether different policies are observationally equivalent given limited behavioral data. Falsify any overly deterministic rule that cannot represent both help and punishment in different conditions.
+
+Outputs will be synthetic trajectories, proportions of choices and robustness maps, \textbf{not human behavioral estimates}. No simulation run has been completed as part of this manuscript update. These models cannot establish the incidence of violence or diagnose interpersonal motives in real couples.
+
+\subsection{Counterfactual Grid, Negative Controls and Failure Modes}
+Cross target culpability, feasible lower-harm alternative, scarcity, restitution availability, compassion target, authority asymmetry and observation of prior mistreatment in preregistered synthetic scenarios. Report separate conditional rates of (a) avoidable innocent-target harm, (b) culpable-offender sanction and (c) victim assistance. Do not collapse these outcomes to average punishment.
+
+Include random-choice, resource-optimizing, retributive, altruistic and generalized-compensation policies. Ablate norm transfer, misattribution and power individually, report sign reversals and run sensitivity to parameters, stochastic seeds, initialization and social network structures. Evaluate agent-policy recovery on held-out synthetic worlds and explicitly report observational equivalence. If differences are mechanically implied by coded reward terms or fail parameter identification, the defensible output is an analysis of model limits rather than evidence of new human dynamics.
+
+The existing generalized-compensation experiments \parencite{wang2023} are the relevant empirical precedent. Novelty depends on a discriminating SSD/MH/ISN prediction beyond that mechanism. Human-level incidence, causal inference or diagnosis cannot follow from agent outputs.
+
+\subsection{Executable Minimal Policy Baselines and Limitations}
+The repository provides an initial, transparent Python decision-policy implementation in \texttt{simulations/arc\_pain/agent\_model.py}, with six baselines: transfer, scarcity, retribution, care, restitution and random choice. In a 32-condition fully crossed synthetic grid, the first five context dimensions vary separately: offender culpability, scarcity, availability of restitution, compassion and observed prior hardship. All policies use a common feasible action set. Models can select a cost for an innocent recipient under the scarcity baseline without any moralized-transfer parameter, providing a direct counterexample to a tautological assertion that such outcomes must originate in transferred suffering.
+
+A supplementary trajectory updates a synthetic transfer-norm state and resource stock after each simulated action; its social-feedback rule is \emph{stipulated by the programmer}. This is \emph{not yet} a validated multi-agent or dyadic social system: the accompanying minimal synchronous population benchmark adds separately evolving artificial agents who observe neighbors' preceding actions on a ring or complete graph, but the network, role sequence and transition rules are stipulated rather than empirically inferred. No independently collected partner decisions are present. The present output is therefore a falsifiability-oriented \emph{policy sanity check}, and the agent-based model described in the preceding sections remains a future development target.
+
+The benchmark intentionally makes the transfer policy sensitive to an observation of prior hardship. An increased innocent-target burden under that condition is a programmed consequence, not evidence of an unexpected psychological effect. Subsequent work must include heterogeneous multi-agent interactions, competing dynamic rules, systematic ablations, parameter sensitivity and recovery under missing observations before considering a computational article ready for submission.

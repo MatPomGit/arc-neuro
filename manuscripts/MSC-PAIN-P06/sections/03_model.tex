@@ -1,0 +1,18 @@
+\section{Agent-Based Model and Competing Decisions}
+
+Each synthetic agent has variables for prior adversity, expectations, perceived deservingness, moral rigidity, compassion toward a victim, perceived fairness, authority, and available resources. These are model parameters, not clinical diagnoses or estimated traits in actual individuals.
+
+Available actions must distinguish neutral division of burdens, justified accountability directed at a culpable person, restorative help, altruistic assistance, sanction of a wrongdoer, and an avoidable cost imposed on a non-culpable other. A feasible fair alternative is required before labeling a cost avoidable.
+
+Compare competing generative policies: generalized suffering-transfer; offender-targeted retribution; deterrence; restoring victim welfare; compassion-driven assistance; and compassion that additionally increases punishment of the offending agent. The target's role and the availability of restoration determine how morally similar-looking actions are classified.
+
+Analyze synthetic action matrices conditional on culpability, rather than collapsing decisions into a scalar aggression score. Distinct policies might generate the same average punishment but opposite patterns of victim helping, innocent-person sanctions, and fairness sensitivity. Such equivalence is an identifiability problem for the proposed theory.
+
+\subsection{Explicit Rival Agent Policies}
+Let the finite set of actions include helping, restoration, proportionate sanction, neutral fair allocation and avoidable burden on an innocent target. For agent $i$ and act $a$, define a candidate score
+\[
+V_i(a)=w_HH_i(a)+w_RR_i(a)+w_DD_i(a)+w_TT_i(a)-w_KK_i(a)-w_II_i(a),
+\]
+where $H$ is victim benefit, $R$ restitution, $D$ instrumental deterrence, $T$ norm-based suffering transfer, $K$ resource cost and $I$ innocent-target harm. All terms must be normalized and evaluated on \emph{the same feasible actions} across competing agents. Synthetic choices follow a softmax over $V_i(a)$ with a fixed or independently estimated temperature.
+
+Include models where innocent-target harm arises from scarcity, incorrect culpability attribution or self-interested incentives \emph{without} a transfer norm. Otherwise the claim that only norm-transfer agents harm innocents would be true by construction. State transitions must specify how agents update resources, observations of others, culpability attribution and normative beliefs. Any apparent emergence of punitive norms is meaningful only after comparison with these nontrivial baselines.

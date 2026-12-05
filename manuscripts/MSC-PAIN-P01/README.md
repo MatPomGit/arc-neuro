@@ -1,9 +1,63 @@
-# MSC-PAIN-P01 — Od zasługiwania na cierpienie do narzucania wyrzeczeń innym: teoria
+# M01: Deserved Suffering and Imposed Hardship: A Competing-Pathways Conceptual Framework
 
-**Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+**Publication classification:** **NON-EMPIRICAL — integrative conceptual theory**.  
+**Current stage:** full theoretical draft prepared, awaiting external source audit, independent novelty review and PDF inspection. NOT submitted.  
+**Human participant recruitment:** **NO**.  
+**ARC-PAIN new empirical results:** **NONE**.
 
-**Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `ACTIVE`.
+## Target journal and submission gate
 
-[Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+**Primary:** [New Ideas in Psychology](https://shop.elsevier.com/journals/new-ideas-in-psychology/0732-118X).  
+**Alternative:** [Theory & Psychology](https://journals.sagepub.com/author-instructions/tap).  
+**Article format:** Original conceptual / integrative theoretical article.  
+**Status:** target_selected_not_submitted; no submission has been made.
 
-Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+**Rationale:** Invites original theoretical papers and critical conceptual contributions in psychology. Conditional SSD-to-MH-to-ISN transfer belongs to this genre only after sharply distinguishing it from generalized compensation, just-world beliefs, restitution and nonmoral effort valuation.
+
+**Submission gate:** Complete a sustained nonredundant theory with competing causal graphs, measurable construct definitions, discriminating predictions, source audit and prospective falsification criteria. If this collapses to a familiar theory, reframe as an integrative review instead.
+
+Full six-paper [journal selection and publisher sources](../../docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+
+## Full manuscript and publication-readiness records
+
+- [Ten-section LaTeX theory manuscript](main.tex)
+- [Conceptual pathway figure](figures/conditional_paths.tex)
+- [Source-specific SciSpace audit and research questions](../../docs/M01_SCISPACE_LITERATURE_2026-10-08.md)
+- [Scientific claim and bibliography evidence map](claim_evidence_matrix.csv)
+- [Bibliographic metadata ledger with M01's 26 currently cited references with verified bibliographic metadata](../../research/citation_verification.csv)
+- [Readiness checklist and unresolved gates](READINESS.md)
+- [Internal adversarial peer-review preparation, R1–R7](PEER_REVIEW_PREP.md)
+- [Point-by-point responses, with remaining scientific gates](REVIEW_RESPONSE_R1_R7.md)
+- [Second-pass novelty assessment](../../docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md)
+- [Follow-up novelty/source audit](../../docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md)
+- [Current source recheck, including access limits](SOURCE_RECHECK_2026-10-09.csv)
+- [Historical 25-source claim-boundary audit](SOURCE_CLAIM_AUDIT_2026-10-09.csv)
+- [Editorial PDF and journal preflight](EDITORIAL_PREFLIGHT_2026-10-09.md)
+- [Construct-discrimination and causal-identification supplements](sections/09_construct_operationalization.tex)
+
+The manuscript is now substantially drafted but its new causal bridge remains untested. Passing software or LaTeX checks cannot establish psychological validity.
+
+## Protocol and scientific traceability
+
+- [M01 manuscript-specific draft protocol](../../protocols/M01/protocol.yaml)
+- [Evidence and claim ownership registry](../../research/claim_ledger.yaml)
+- [Research governance and publication gates](../../docs/research_quality_readme.md)
+- [Paper submission checklist](../../docs/publication_release_checklist.md)
+
+The protocol is not externally preregistered and the article is not submission-ready.
+
+## Unique research question
+
+Which competing processes could transfer self-punitive beliefs to unnecessary demands on innocent others, while often promoting legitimate restitution or compassion?
+
+## Revised methods
+
+Critical integrative theory, construct differentiation, competing DAGs and explicit falsification criteria. No recruitment, participant experiments or simulated empirical claims.
+
+## Novelty and boundaries
+
+Primary contribution is conditional theorizing; a literature map is not a completed systematic review.
+
+See [comprehensive critical evidence map](../../docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../PROGRAM.md), [LaTeX entrypoint](main.tex), [ten separate TeX sections](sections/), and [shared bibliography](../references.bib).
+
+**Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.

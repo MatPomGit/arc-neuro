@@ -1,9 +1,60 @@
-# MSC-PAIN-P02 — Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu
+# M02: Fear of Happiness, Anticipatory Anxiety, and Deserved Suffering: Competing Models of Avoidable Self-Cost
 
-**Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+**Publication classification:** **NON-EMPIRICAL — critical theoretical synthesis and planned in-silico modeling**.  
+**Current stage:** executable synthetic prototype and 2026-10-10 structural-identifiability audit; NOT a complete submitted paper.  
+**Human participant recruitment:** **NO**.  
+**ARC-PAIN new empirical results:** **NONE**.
 
-**Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `SYNTHETIC_ONLY`.
+## Target journal and submission gate
 
-[Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+**Primary:** [Journal of Mathematical Psychology](https://shop.elsevier.com/journals/journal-of-mathematical-psychology/0022-2496).  
+**Alternative:** [Computational Brain & Behavior](https://link.springer.com/journal/42113/aims-and-scope).  
+**Article format:** Formal mathematical / computational psychology article.  
+**Status:** target_selected_not_submitted; no submission has been made.
 
-Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+**Rationale:** Explicit focus on formal psychological models, quantitative predictions, and rigorous theoretical/methodological advances. Identifiability and observational equivalence across four choice mechanisms are the real paper, not generic correlations between FoH and anxiety.
+
+**Submission gate:** Derive identification/equivalence results with unknown temperature, noise, covariate measurement error and alternative parameterizations; robust out-of-family generator checks, multi-seed coverage, clear novelty over existing choice/effort models, fully reproducible simulations. Never describe programmatic recovery as human validation.
+
+Full six-paper [journal selection and publisher sources](../../docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+
+## Protocol and scientific traceability
+
+- [M02 manuscript-specific draft protocol](../../protocols/M02/protocol.yaml)
+- [Evidence and claim ownership registry](../../research/claim_ledger.yaml)
+- [Research governance and publication gates](../../docs/research_quality_readme.md)
+- [Paper submission checklist](../../docs/publication_release_checklist.md)
+
+The protocol is not externally preregistered and the article is not submission-ready.
+
+## Unique research question
+
+Can fear of losing happiness or uncertainty avoidance mimic what appears to be moral self-punishment?
+
+## Revised methods
+
+Focused critical synthesis and reproducible comparison of mathematical choice models on synthetic examples; no new human data.
+
+## Novelty and boundaries
+
+Do not present a simulation as confirmation of a psychological mechanism; examine cultural variance in aversion to happiness.
+
+See [comprehensive critical evidence map](../../docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
+
+**Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
+
+## Reproducible computational prototype
+
+- [Competing choice models and unit tests](../../simulations/README.md)
+- [Synthetic, non-human benchmark report](../../docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md)
+- [Deterministic design-rank and observational-equivalence audit (2026-10-10)](../../docs/M02_AUDIT_NOTE_2026-10-10.md)
+- [Executable audit source](../../simulations/m02_identifiability_audit.py)
+
+This is an executable model-identifiability control, not validation of psychological causation.
+
+## Weryfikacja liczbowa
+
+- [Przegląd FoH, lęku i nietolerancji niepewności](../../docs/statistics/FOH_ANXIETY_DEEP_DIVE.md)
+- [Dane źródłowe do sześciu manuskryptów](../../docs/statistics/EVIDENCE_STATISTICS.csv)
+
+**Ostrożność:** FoH ≠ niezasługiwanie na szczęście; korelacje przekrojowe nie ustalają kierunku. Wynik g=.999 pochodzi z preprintu, I²=97.13%, po korekcie efektów małych prób nieistotny. Nastolatkowie w Kock et al. (2023) nie wykazali niezależnej prospektywnej predykcji depresji.

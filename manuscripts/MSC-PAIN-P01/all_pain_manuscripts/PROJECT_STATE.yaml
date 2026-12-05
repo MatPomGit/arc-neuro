@@ -1,0 +1,198 @@
+schema_version: 1
+project: ARC-PAIN
+updated: 2026-10-19
+purpose: "Machine-readable research and publication state for the ARC-PAIN six-paper programme."
+repository:
+  canonical_branch: main
+  documentation_index: docs/README.md
+  manuscript_index: manuscripts/README.md
+  local_check_command: make check
+  architecture: six_manuscript_research_programme
+  manuscript_root: manuscripts
+  literature_review: docs/LITERATURE_REVIEW_2026-10-08.md
+  search_log: docs/SEARCH_LOG_2026-10-08.md
+  evidence_statistics: docs/statistics/EVIDENCE_STATISTICS.csv
+  reviewer_risk_audit: docs/REVIEWER_READINESS_2026-10-08.md
+  synthetic_report: docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md
+  code_root: simulations
+  journal_targets: docs/JOURNAL_TARGETS_2026-10-08.md
+  research_governance: research/quality_manifest.yaml
+  protocol_root: protocols
+  publication_matrix: manuscripts/publication_matrix.yaml
+  quality_audit_script: scripts/audit_research.py
+  m01_full_draft: manuscripts/01_core_model/main.tex
+  m01_source_audit: docs/M01_SCISPACE_LITERATURE_2026-10-08.md
+  m01_readiness: manuscripts/01_core_model/READINESS.md
+  m01_second_pass_novelty: docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md
+  m01_source_claim_audit: manuscripts/01_core_model/SOURCE_CLAIM_AUDIT_2026-10-09.csv
+  m01_followup_audit: docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md
+  m01_current_source_recheck: manuscripts/01_core_model/SOURCE_RECHECK_2026-10-09.csv
+  m01_review_response: manuscripts/01_core_model/REVIEW_RESPONSE_R1_R7.md
+research_phase: theory_expansion_and_computational_prototyping
+evidence_state:
+  literature_mapping: available
+  critical_targeted_review: available_not_systematic
+  empirical_human_data: not_planned
+  secondary_meta_analysis_m04: feasibility_pending
+  computational_models_m02_m06: executable_synthetic_prototypes_not_human_validated
+  m02_covariate_stress: exploratory_1728_fits_32_seeds_not_confirmatory
+  m02_covariate_report: docs/M02_COVARIATE_STRESS_2026-10-19.md
+  publication_length_manuscripts: incomplete
+  research_quality_artifacts: governance_and_six_draft_protocols_created
+  scientific_provenance_approval: pending
+current_blockers:
+  - id: REPRODUCIBLE_SEARCH_AND_SCREENING
+    priority: P0
+    status: pending
+    source: manuscripts/PROGRAM.md
+    exit_condition: "Complete reproducible database search, deduplication, screening and full-text review for the evidence-synthesis papers."
+  - id: BIBLIOGRAPHY_VERIFICATION
+    priority: P0
+    status: pending
+    source: manuscripts/PROGRAM.md
+    exit_condition: "All bibliography entries used for submission-facing claims are verified against official metadata and corrigenda."
+  - id: DISTINCT_PAPER_CONTRIBUTION
+    priority: P0
+    status: pending
+    source: docs/REVIEWER_READINESS_2026-10-08.md
+    exit_condition: "Each intended submission passes documented novelty, nonoverlap, and falsification gates; merge or move papers that fail."
+  - id: MANUSCRIPT_COMPLETION
+    priority: P0
+    status: pending
+    source: manuscripts/PROGRAM.md
+    exit_condition: "Publication-length original prose, figures and manuscript-specific audits are complete."
+next_actions:
+  - order: 1
+    id: REVIEW_M01_THEORY
+    action: "Obtain independent human M01 novelty critique; complete remaining full-text and notice checks after AI-assisted framework recheck; finish PDF/APA7 and disclosure verification."
+    requires_participants: false
+  - order: 2
+    id: RUN_M03_SCOPING_REVIEW
+    action: "Execute a reproducible scoping review for M03 with explicit eligibility, deduplication and screening records."
+    requires_participants: false
+  - order: 3
+    id: TEST_M02_ROBUSTNESS
+    action: "Review the executed M02 scale-aliasing and covariate stress evidence (#17); freeze any further simulation prospectively and complete independent novelty/full-text review. Broader coverage and nuisance sensitivity remain open."
+    requires_participants: false
+  - order: 4
+    id: ASSESS_M04_META_ANALYSIS
+    action: "Assess effect-size comparability for M04; preregister and execute a secondary-data meta-analysis only if the evidence base supports it."
+    requires_participants: false
+  - order: 5
+    id: COMPLETE_M05_NEURO_SYNTHESIS
+    action: "Complete the critical neuroscience synthesis and reverse-inference audit for M05."
+    requires_participants: false
+  - order: 6
+    id: RUN_M06_AGENT_MODEL
+    action: "Extend M06 single-state policy prototype to independently interacting agents, then preregister transition rules and run robustness/ablation analyses."
+    requires_participants: false
+portfolio_control:
+  schema_version: 1
+  manager: "ChatGPT Project: Publikacje na GitHubie"
+  last_reviewed: 2026-10-09
+  overall_stage: theory_expansion_and_executable_synthetic_prototypes
+  health: active_no_human_recruitment_required
+  primary_next_action: REVIEW_M01_THEORY
+  reviewer_readiness: revisions_recorded_not_submission_ready
+  research_governance: protocols_draft_and_evidence_control_initialized
+  quality_gates: structural_checks_only_not_scientific_verification
+  publication_count:
+    active: 6
+  papers:
+    - id: M01
+      label: deserved_suffering_imposed_hardship
+      stage: comparative_framework_source_recheck_external_validation_pending
+      manuscript_path: manuscripts/01_core_model
+      todo_path: manuscripts/01_core_model/TODO.md
+      target_venue: "New Ideas in Psychology"
+      alternate_venue: "Theory & Psychology"
+      target_venue_status: target_selected_not_submitted
+      journal_decision_source: docs/JOURNAL_TARGETS_2026-10-08.md
+      article_type_target: "Original conceptual / integrative theoretical article"
+      next_gate: external_human_novelty_fulltext_author_and_journal_approval
+    - id: M02
+      label: fear_happiness_future_anxiety
+      stage: executable_synthetic_prototype
+      manuscript_path: manuscripts/02_future_anxiety
+      todo_path: manuscripts/02_future_anxiety/TODO.md
+      target_venue: "Journal of Mathematical Psychology"
+      alternate_venue: "Computational Brain & Behavior"
+      target_venue_status: target_selected_not_submitted
+      journal_decision_source: docs/JOURNAL_TARGETS_2026-10-08.md
+      article_type_target: "Formal mathematical / computational psychology article"
+      next_gate: competing_model_formalization_and_simulation
+    - id: M03
+      label: morality_religiosity_punishment_care
+      stage: scoping_review_planning
+      manuscript_path: manuscripts/03_morality_religiosity
+      todo_path: manuscripts/03_morality_religiosity/TODO.md
+      target_venue: "Psychology of Religion and Spirituality"
+      alternate_venue: "The International Journal for the Psychology of Religion"
+      target_venue_status: target_selected_not_submitted
+      journal_decision_source: docs/JOURNAL_TARGETS_2026-10-08.md
+      article_type_target: "Completed critical or systematic/scoping literature review, subject to editorial confirmation of scoping review article type"
+      next_gate: reproducible_search_screening_and_synthesis
+    - id: M04
+      label: fact_correction_defensive_moral_conviction
+      stage: meta_analysis_feasibility
+      manuscript_path: manuscripts/04_defensive_beliefs
+      todo_path: manuscripts/04_defensive_beliefs/TODO.md
+      target_venue: "Human Communication Research"
+      alternate_venue: "Communication Monographs"
+      target_venue_status: conditional_target_selected_not_submitted
+      journal_decision_source: docs/JOURNAL_TARGETS_2026-10-08.md
+      article_type_target: "Secondary empirical systematic review / meta-analysis (only if extractable)"
+      next_gate: effect_size_comparability_and_preregistration
+    - id: M05
+      label: neurocognitive_inference_limits
+      stage: critical_synthesis
+      manuscript_path: manuscripts/05_neurocognitive
+      todo_path: manuscripts/05_neurocognitive/TODO.md
+      target_venue: "Neuroscience & Biobehavioral Reviews"
+      alternate_venue: "Brain and Cognition"
+      target_venue_status: ambitious_conditional_target_not_submitted
+      journal_decision_source: docs/JOURNAL_TARGETS_2026-10-08.md
+      article_type_target: "Original high-value critical neuroscience review / methodological synthesis"
+      next_gate: meta_analytic_evidence_integration_and_inference_audit
+    - id: M06
+      label: punishment_compassion_social_dynamics
+      stage: synthetic_networked_agent_toy_not_calibrated
+      manuscript_path: manuscripts/06_dyadic_dynamics
+      todo_path: manuscripts/06_dyadic_dynamics/TODO.md
+      target_venue: "Journal of Artificial Societies and Social Simulation"
+      alternate_venue: "Journal of Computational Social Science"
+      target_venue_status: target_selected_not_submitted
+      journal_decision_source: docs/JOURNAL_TARGETS_2026-10-08.md
+      article_type_target: "Computational social simulation / original agent-based modelling research"
+      next_gate: simulation_preregistration_and_robustness_analysis
+  update_triggers:
+    - literature_search_completion
+    - screening_completion
+    - computational_model_execution
+    - meta_analysis_feasibility_change
+    - manuscript_stage_change
+    - submission_status_change
+ai_handoff:
+  read_first:
+    - PROJECT_STATE.yaml
+    - research/quality_manifest.yaml
+    - research/claim_ledger.yaml
+    - research/evidence_registry.yaml
+    - manuscripts/publication_matrix.yaml
+    - protocols/README.md
+    - README.md
+    - manuscripts/PROGRAM.md
+    - docs/LITERATURE_REVIEW_2026-10-08.md
+    - docs/SEARCH_LOG_2026-10-08.md
+    - docs/statistics/STATISTICS_BY_MANUSCRIPT.md
+  do_not_infer:
+    - causal effects from cross-sectional correlations
+    - completed systematic review from targeted literature mapping
+    - human empirical evidence from simulations
+    - completed meta-analysis before effect extraction and preregistration
+portfolio_dashboard:
+  url: "https://docs.google.com/spreadsheets/d/1wpRTxGKL-0tPHn-dCzZLkTDNBkF4q2juCe5S9-YUZsM/edit"
+  role: "Central derivative view for cross-repository publication and research management."
+  source_of_truth: "PROJECT_STATE.yaml and the repository sources referenced from it"
+  update_rule: "Update repository state first; refresh the central dashboard after material changes."
+  last_synced: 2026-10-08

@@ -1,0 +1,1179 @@
+{
+  "base_source_sha": "cbcdcc79b09b5200a249d966876311bf109ef68f",
+  "candidate_inverse_temperatures": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "candidate_weights": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "classification": "exploratory_synthetic_not_human_validation",
+  "limitations": [
+    "Full-factorial latent design only; old confounded designs remain in prior audit.",
+    "Finite-grid MLE with fixed base coefficients, not continuous parameter identification.",
+    "Gaussian context-level cue error; shared across repeats, no clipping, not a validated instrument model.",
+    "Independent test outcomes and scenario-disjoint split; no held-out people.",
+    "Monte Carlo Wilson intervals assume independent seeds, not independent within-seed choices.",
+    "Out-of-family mixture recovery is undefined; choosing a family never recovers a mixture.",
+    "Parameter errors condition on the known generator family; no confidence coverage claims.",
+    "Exploratory, not frozen, preregistered, empirical or submission-ready."
+  ],
+  "noise_sd": [
+    0.0,
+    0.4,
+    0.8
+  ],
+  "repeats": [
+    4,
+    16,
+    64
+  ],
+  "scale_identity": "sigmoid(beta*s*U) = sigmoid((beta/c)*(c*s)*U), c > 0",
+  "seed_registry": [
+    2026101901,
+    2026101902,
+    2026101903,
+    2026101904,
+    2026101905,
+    2026101906,
+    2026101907,
+    2026101908,
+    2026101909,
+    2026101910,
+    2026101911,
+    2026101912,
+    2026101913,
+    2026101914,
+    2026101915,
+    2026101916,
+    2026101917,
+    2026101918,
+    2026101919,
+    2026101920,
+    2026101921,
+    2026101922,
+    2026101923,
+    2026101924,
+    2026101925,
+    2026101926,
+    2026101927,
+    2026101928,
+    2026101929,
+    2026101930,
+    2026101931,
+    2026101932
+  ],
+  "source_sha256": {
+    "m02_covariate_stress.py": "6bea064a02fe088ce2f244ec77e04b3edc32dc7b8f22602826b0695e886a6847",
+    "m02_multiseed_recovery.py": "4c915277b8fdad8c5a0452fd565e74a90963df5850da60afb28d3f2719cf615d"
+  },
+  "summary": [
+    {
+      "generator": "backlash",
+      "mean_family_oracle_temperature_abs_error": 0.1875,
+      "mean_family_oracle_weight_abs_error": 0.171875,
+      "mean_heldout_brier": 0.18440762337061808,
+      "mean_heldout_log_loss": 0.5516224388210768,
+      "mean_heldout_null_log_loss": 0.6623523268751116,
+      "mean_heldout_truth_probability_rmse": 0.04505894857726676,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 32
+      }
+    },
+    {
+      "generator": "backlash",
+      "mean_family_oracle_temperature_abs_error": 0.109375,
+      "mean_family_oracle_weight_abs_error": 0.0625,
+      "mean_heldout_brier": 0.17846183527679232,
+      "mean_heldout_log_loss": 0.5342538711740435,
+      "mean_heldout_null_log_loss": 0.6523390241316138,
+      "mean_heldout_truth_probability_rmse": 0.023274460448819773,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 32
+      }
+    },
+    {
+      "generator": "backlash",
+      "mean_family_oracle_temperature_abs_error": 0.0078125,
+      "mean_family_oracle_weight_abs_error": 0.0,
+      "mean_heldout_brier": 0.18150075488996995,
+      "mean_heldout_log_loss": 0.5411889594343848,
+      "mean_heldout_null_log_loss": 0.6497367192125855,
+      "mean_heldout_truth_probability_rmse": 0.0011251573664083363,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 32
+      }
+    },
+    {
+      "generator": "backlash",
+      "mean_family_oracle_temperature_abs_error": 0.2578125,
+      "mean_family_oracle_weight_abs_error": 0.359375,
+      "mean_heldout_brier": 0.21016259557861355,
+      "mean_heldout_log_loss": 0.6146439405064789,
+      "mean_heldout_null_log_loss": 0.6623523268751116,
+      "mean_heldout_truth_probability_rmse": 0.15411238866806226,
+      "noise_sd": 0.4,
+      "recovery_rate": 0.96875,
+      "recovery_wilson95": [
+        0.842557,
+        0.994462
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 31,
+        "desert": 1
+      }
+    },
+    {
+      "generator": "backlash",
+      "mean_family_oracle_temperature_abs_error": 0.3046875,
+      "mean_family_oracle_weight_abs_error": 0.1875,
+      "mean_heldout_brier": 0.194863073580709,
+      "mean_heldout_log_loss": 0.5737110138279111,
+      "mean_heldout_null_log_loss": 0.6523390241316138,
+      "mean_heldout_truth_probability_rmse": 0.13957430953371652,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 32
+      }
+    },
+    {
+      "generator": "backlash",
+      "mean_family_oracle_temperature_abs_error": 0.2578125,
+      "mean_family_oracle_weight_abs_error": 0.1875,
+      "mean_heldout_brier": 0.2009739867954168,
+      "mean_heldout_log_loss": 0.5892085729726849,
+      "mean_heldout_null_log_loss": 0.6497367192125855,
+      "mean_heldout_truth_probability_rmse": 0.13517680557624298,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 32
+      }
+    },
+    {
+      "generator": "backlash",
+      "mean_family_oracle_temperature_abs_error": 0.5078125,
+      "mean_family_oracle_weight_abs_error": 0.59375,
+      "mean_heldout_brier": 0.23063311497132338,
+      "mean_heldout_log_loss": 0.658665634150802,
+      "mean_heldout_null_log_loss": 0.6623523268751116,
+      "mean_heldout_truth_probability_rmse": 0.20993727264943052,
+      "noise_sd": 0.8,
+      "recovery_rate": 0.90625,
+      "recovery_wilson95": [
+        0.757818,
+        0.967598
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 29,
+        "desert": 3
+      }
+    },
+    {
+      "generator": "backlash",
+      "mean_family_oracle_temperature_abs_error": 0.515625,
+      "mean_family_oracle_weight_abs_error": 0.59375,
+      "mean_heldout_brier": 0.21569962420002142,
+      "mean_heldout_log_loss": 0.6215699315198813,
+      "mean_heldout_null_log_loss": 0.6523390241316138,
+      "mean_heldout_truth_probability_rmse": 0.19532898506619426,
+      "noise_sd": 0.8,
+      "recovery_rate": 0.96875,
+      "recovery_wilson95": [
+        0.842557,
+        0.994462
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 31,
+        "null": 1
+      }
+    },
+    {
+      "generator": "backlash",
+      "mean_family_oracle_temperature_abs_error": 0.5,
+      "mean_family_oracle_weight_abs_error": 0.609375,
+      "mean_heldout_brier": 0.21915387446909473,
+      "mean_heldout_log_loss": 0.6290146909350481,
+      "mean_heldout_null_log_loss": 0.6497367192125855,
+      "mean_heldout_truth_probability_rmse": 0.19029882063200404,
+      "noise_sd": 0.8,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 32
+      }
+    },
+    {
+      "generator": "desert",
+      "mean_family_oracle_temperature_abs_error": 0.234375,
+      "mean_family_oracle_weight_abs_error": 0.203125,
+      "mean_heldout_brier": 0.1544201745431068,
+      "mean_heldout_log_loss": 0.48227308524230506,
+      "mean_heldout_null_log_loss": 0.7428458500719605,
+      "mean_heldout_truth_probability_rmse": 0.04479047732360262,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 32
+      }
+    },
+    {
+      "generator": "desert",
+      "mean_family_oracle_temperature_abs_error": 0.0703125,
+      "mean_family_oracle_weight_abs_error": 0.03125,
+      "mean_heldout_brier": 0.15251734874706774,
+      "mean_heldout_log_loss": 0.4774398023392319,
+      "mean_heldout_null_log_loss": 0.7393058110094605,
+      "mean_heldout_truth_probability_rmse": 0.009918289934817836,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 32
+      }
+    },
+    {
+      "generator": "desert",
+      "mean_family_oracle_temperature_abs_error": 0.0,
+      "mean_family_oracle_weight_abs_error": 0.0,
+      "mean_heldout_brier": 0.1519706777592719,
+      "mean_heldout_log_loss": 0.4756716958634864,
+      "mean_heldout_null_log_loss": 0.7355216313219605,
+      "mean_heldout_truth_probability_rmse": 1.0617765545165206e-17,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 32
+      }
+    },
+    {
+      "generator": "desert",
+      "mean_family_oracle_temperature_abs_error": 0.234375,
+      "mean_family_oracle_weight_abs_error": 0.203125,
+      "mean_heldout_brier": 0.1544201745431068,
+      "mean_heldout_log_loss": 0.48227308524230506,
+      "mean_heldout_null_log_loss": 0.7428458500719605,
+      "mean_heldout_truth_probability_rmse": 0.04479047732360262,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 32
+      }
+    },
+    {
+      "generator": "desert",
+      "mean_family_oracle_temperature_abs_error": 0.0703125,
+      "mean_family_oracle_weight_abs_error": 0.03125,
+      "mean_heldout_brier": 0.15251734874706774,
+      "mean_heldout_log_loss": 0.4774398023392319,
+      "mean_heldout_null_log_loss": 0.7393058110094605,
+      "mean_heldout_truth_probability_rmse": 0.009918289934817836,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 32
+      }
+    },
+    {
+      "generator": "desert",
+      "mean_family_oracle_temperature_abs_error": 0.0,
+      "mean_family_oracle_weight_abs_error": 0.0,
+      "mean_heldout_brier": 0.1519706777592719,
+      "mean_heldout_log_loss": 0.4756716958634864,
+      "mean_heldout_null_log_loss": 0.7355216313219605,
+      "mean_heldout_truth_probability_rmse": 1.0617765545165206e-17,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 32
+      }
+    },
+    {
+      "generator": "desert",
+      "mean_family_oracle_temperature_abs_error": 0.234375,
+      "mean_family_oracle_weight_abs_error": 0.203125,
+      "mean_heldout_brier": 0.1544201745431068,
+      "mean_heldout_log_loss": 0.48227308524230506,
+      "mean_heldout_null_log_loss": 0.7428458500719605,
+      "mean_heldout_truth_probability_rmse": 0.04479047732360262,
+      "noise_sd": 0.8,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 32
+      }
+    },
+    {
+      "generator": "desert",
+      "mean_family_oracle_temperature_abs_error": 0.0703125,
+      "mean_family_oracle_weight_abs_error": 0.03125,
+      "mean_heldout_brier": 0.15251734874706774,
+      "mean_heldout_log_loss": 0.4774398023392319,
+      "mean_heldout_null_log_loss": 0.7393058110094605,
+      "mean_heldout_truth_probability_rmse": 0.009918289934817836,
+      "noise_sd": 0.8,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 32
+      }
+    },
+    {
+      "generator": "desert",
+      "mean_family_oracle_temperature_abs_error": 0.0,
+      "mean_family_oracle_weight_abs_error": 0.0,
+      "mean_heldout_brier": 0.1519706777592719,
+      "mean_heldout_log_loss": 0.4756716958634864,
+      "mean_heldout_null_log_loss": 0.7355216313219605,
+      "mean_heldout_truth_probability_rmse": 1.0617765545165206e-17,
+      "noise_sd": 0.8,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 32
+      }
+    },
+    {
+      "generator": "effort",
+      "mean_family_oracle_temperature_abs_error": 0.2734375,
+      "mean_family_oracle_weight_abs_error": 0.75,
+      "mean_heldout_brier": 0.0412323981562413,
+      "mean_heldout_log_loss": 0.17837356012348346,
+      "mean_heldout_null_log_loss": 0.32094669443347373,
+      "mean_heldout_truth_probability_rmse": 0.030129447270616512,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "effort": 32
+      }
+    },
+    {
+      "generator": "effort",
+      "mean_family_oracle_temperature_abs_error": 0.1953125,
+      "mean_family_oracle_weight_abs_error": 0.46875,
+      "mean_heldout_brier": 0.05004713998838121,
+      "mean_heldout_log_loss": 0.2001199405350609,
+      "mean_heldout_null_log_loss": 0.33657169443347373,
+      "mean_heldout_truth_probability_rmse": 0.01727806437694684,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "effort": 32
+      }
+    },
+    {
+      "generator": "effort",
+      "mean_family_oracle_temperature_abs_error": 0.0546875,
+      "mean_family_oracle_weight_abs_error": 0.09375,
+      "mean_heldout_brier": 0.04993715279526114,
+      "mean_heldout_log_loss": 0.19825502635753656,
+      "mean_heldout_null_log_loss": 0.33681583505847373,
+      "mean_heldout_truth_probability_rmse": 0.004052597506668639,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "effort": 32
+      }
+    },
+    {
+      "generator": "effort",
+      "mean_family_oracle_temperature_abs_error": 0.2734375,
+      "mean_family_oracle_weight_abs_error": 0.75,
+      "mean_heldout_brier": 0.0412323981562413,
+      "mean_heldout_log_loss": 0.17837356012348346,
+      "mean_heldout_null_log_loss": 0.32094669443347373,
+      "mean_heldout_truth_probability_rmse": 0.030129447270616512,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "effort": 32
+      }
+    },
+    {
+      "generator": "effort",
+      "mean_family_oracle_temperature_abs_error": 0.1953125,
+      "mean_family_oracle_weight_abs_error": 0.46875,
+      "mean_heldout_brier": 0.05004713998838121,
+      "mean_heldout_log_loss": 0.2001199405350609,
+      "mean_heldout_null_log_loss": 0.33657169443347373,
+      "mean_heldout_truth_probability_rmse": 0.01727806437694684,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "effort": 32
+      }
+    },
+    {
+      "generator": "effort",
+      "mean_family_oracle_temperature_abs_error": 0.0546875,
+      "mean_family_oracle_weight_abs_error": 0.09375,
+      "mean_heldout_brier": 0.04993715279526114,
+      "mean_heldout_log_loss": 0.19825502635753656,
+      "mean_heldout_null_log_loss": 0.33681583505847373,
+      "mean_heldout_truth_probability_rmse": 0.004052597506668639,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "effort": 32
+      }
+    },
+    {
+      "generator": "effort",
+      "mean_family_oracle_temperature_abs_error": 0.2734375,
+      "mean_family_oracle_weight_abs_error": 0.75,
+      "mean_heldout_brier": 0.0412323981562413,
+      "mean_heldout_log_loss": 0.17837356012348346,
+      "mean_heldout_null_log_loss": 0.32094669443347373,
+      "mean_heldout_truth_probability_rmse": 0.030129447270616512,
+      "noise_sd": 0.8,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "effort": 32
+      }
+    },
+    {
+      "generator": "effort",
+      "mean_family_oracle_temperature_abs_error": 0.1953125,
+      "mean_family_oracle_weight_abs_error": 0.46875,
+      "mean_heldout_brier": 0.05004713998838121,
+      "mean_heldout_log_loss": 0.2001199405350609,
+      "mean_heldout_null_log_loss": 0.33657169443347373,
+      "mean_heldout_truth_probability_rmse": 0.01727806437694684,
+      "noise_sd": 0.8,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "effort": 32
+      }
+    },
+    {
+      "generator": "effort",
+      "mean_family_oracle_temperature_abs_error": 0.0546875,
+      "mean_family_oracle_weight_abs_error": 0.09375,
+      "mean_heldout_brier": 0.04993715279526114,
+      "mean_heldout_log_loss": 0.19825502635753656,
+      "mean_heldout_null_log_loss": 0.33681583505847373,
+      "mean_heldout_truth_probability_rmse": 0.004052597506668639,
+      "noise_sd": 0.8,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "effort": 32
+      }
+    },
+    {
+      "generator": "mixture",
+      "mean_family_oracle_temperature_abs_error": null,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.2162792615529734,
+      "mean_heldout_log_loss": 0.6232689509678714,
+      "mean_heldout_null_log_loss": 0.6613055177179685,
+      "mean_heldout_truth_probability_rmse": 0.13133165620811124,
+      "noise_sd": 0.0,
+      "recovery_rate": null,
+      "recovery_wilson95": null,
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 15,
+        "desert": 1,
+        "uncertainty": 16
+      }
+    },
+    {
+      "generator": "mixture",
+      "mean_family_oracle_temperature_abs_error": null,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.21921889653341967,
+      "mean_heldout_log_loss": 0.6291973895037242,
+      "mean_heldout_null_log_loss": 0.6537582370972757,
+      "mean_heldout_truth_probability_rmse": 0.12185719549116644,
+      "noise_sd": 0.0,
+      "recovery_rate": null,
+      "recovery_wilson95": null,
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 14,
+        "uncertainty": 18
+      }
+    },
+    {
+      "generator": "mixture",
+      "mean_family_oracle_temperature_abs_error": null,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.2180074266999565,
+      "mean_heldout_log_loss": 0.6258580326192791,
+      "mean_heldout_null_log_loss": 0.6509574223375855,
+      "mean_heldout_truth_probability_rmse": 0.1195048798513916,
+      "noise_sd": 0.0,
+      "recovery_rate": null,
+      "recovery_wilson95": null,
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 15,
+        "uncertainty": 17
+      }
+    },
+    {
+      "generator": "mixture",
+      "mean_family_oracle_temperature_abs_error": null,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.2260687121172971,
+      "mean_heldout_log_loss": 0.6413526328144018,
+      "mean_heldout_null_log_loss": 0.6613055177179685,
+      "mean_heldout_truth_probability_rmse": 0.1513558096295544,
+      "noise_sd": 0.4,
+      "recovery_rate": null,
+      "recovery_wilson95": null,
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 16,
+        "desert": 1,
+        "uncertainty": 15
+      }
+    },
+    {
+      "generator": "mixture",
+      "mean_family_oracle_temperature_abs_error": null,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.22446783969686157,
+      "mean_heldout_log_loss": 0.6401738853345509,
+      "mean_heldout_null_log_loss": 0.6537582370972757,
+      "mean_heldout_truth_probability_rmse": 0.1416664472503063,
+      "noise_sd": 0.4,
+      "recovery_rate": null,
+      "recovery_wilson95": null,
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 12,
+        "uncertainty": 20
+      }
+    },
+    {
+      "generator": "mixture",
+      "mean_family_oracle_temperature_abs_error": null,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.22113510876586562,
+      "mean_heldout_log_loss": 0.6327540045908876,
+      "mean_heldout_null_log_loss": 0.6509574223375855,
+      "mean_heldout_truth_probability_rmse": 0.1346690508209908,
+      "noise_sd": 0.4,
+      "recovery_rate": null,
+      "recovery_wilson95": null,
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 17,
+        "uncertainty": 15
+      }
+    },
+    {
+      "generator": "mixture",
+      "mean_family_oracle_temperature_abs_error": null,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.23060562444802707,
+      "mean_heldout_log_loss": 0.6520868506493597,
+      "mean_heldout_null_log_loss": 0.6613055177179685,
+      "mean_heldout_truth_probability_rmse": 0.16281393761024732,
+      "noise_sd": 0.8,
+      "recovery_rate": null,
+      "recovery_wilson95": null,
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 18,
+        "desert": 1,
+        "uncertainty": 13
+      }
+    },
+    {
+      "generator": "mixture",
+      "mean_family_oracle_temperature_abs_error": null,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.23098263055906076,
+      "mean_heldout_log_loss": 0.6542088268469523,
+      "mean_heldout_null_log_loss": 0.6537582370972757,
+      "mean_heldout_truth_probability_rmse": 0.1650233917046417,
+      "noise_sd": 0.8,
+      "recovery_rate": null,
+      "recovery_wilson95": null,
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 11,
+        "null": 1,
+        "uncertainty": 20
+      }
+    },
+    {
+      "generator": "mixture",
+      "mean_family_oracle_temperature_abs_error": null,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.2285533426782425,
+      "mean_heldout_log_loss": 0.6488552666241145,
+      "mean_heldout_null_log_loss": 0.6509574223375855,
+      "mean_heldout_truth_probability_rmse": 0.1593984565737553,
+      "noise_sd": 0.8,
+      "recovery_rate": null,
+      "recovery_wilson95": null,
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 19,
+        "uncertainty": 13
+      }
+    },
+    {
+      "generator": "null",
+      "mean_family_oracle_temperature_abs_error": 0.21875,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.17011454371114115,
+      "mean_heldout_log_loss": 0.5200426210396436,
+      "mean_heldout_null_log_loss": 0.5014848262666318,
+      "mean_heldout_truth_probability_rmse": 0.06785336796530059,
+      "noise_sd": 0.0,
+      "recovery_rate": 0.0,
+      "recovery_wilson95": [
+        0.0,
+        0.107179
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 5,
+        "desert": 6,
+        "effort": 4,
+        "null": 11,
+        "uncertainty": 6
+      }
+    },
+    {
+      "generator": "null",
+      "mean_family_oracle_temperature_abs_error": 0.078125,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.16894020187544126,
+      "mean_heldout_log_loss": 0.5122415916168102,
+      "mean_heldout_null_log_loss": 0.5098469478617564,
+      "mean_heldout_truth_probability_rmse": 0.019093946157857974,
+      "noise_sd": 0.0,
+      "recovery_rate": 0.0,
+      "recovery_wilson95": [
+        0.0,
+        0.107179
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 2,
+        "effort": 1,
+        "null": 28,
+        "uncertainty": 1
+      }
+    },
+    {
+      "generator": "null",
+      "mean_family_oracle_temperature_abs_error": 0.015625,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.166649985028855,
+      "mean_heldout_log_loss": 0.5054020191660071,
+      "mean_heldout_null_log_loss": 0.5054020191660071,
+      "mean_heldout_truth_probability_rmse": 0.0020743059678821904,
+      "noise_sd": 0.0,
+      "recovery_rate": 0.0,
+      "recovery_wilson95": [
+        0.0,
+        0.107179
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "null": 32
+      }
+    },
+    {
+      "generator": "null",
+      "mean_family_oracle_temperature_abs_error": 0.21875,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.16985003090927334,
+      "mean_heldout_log_loss": 0.5185145567800171,
+      "mean_heldout_null_log_loss": 0.5014848262666318,
+      "mean_heldout_truth_probability_rmse": 0.06649473235528876,
+      "noise_sd": 0.4,
+      "recovery_rate": 0.0,
+      "recovery_wilson95": [
+        0.0,
+        0.107179
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 2,
+        "desert": 6,
+        "effort": 4,
+        "null": 15,
+        "uncertainty": 5
+      }
+    },
+    {
+      "generator": "null",
+      "mean_family_oracle_temperature_abs_error": 0.078125,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.16896884629618714,
+      "mean_heldout_log_loss": 0.5123695331193401,
+      "mean_heldout_null_log_loss": 0.5098469478617564,
+      "mean_heldout_truth_probability_rmse": 0.019395054669048603,
+      "noise_sd": 0.4,
+      "recovery_rate": 0.0,
+      "recovery_wilson95": [
+        0.0,
+        0.107179
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 2,
+        "effort": 1,
+        "null": 28,
+        "uncertainty": 1
+      }
+    },
+    {
+      "generator": "null",
+      "mean_family_oracle_temperature_abs_error": 0.015625,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.166649985028855,
+      "mean_heldout_log_loss": 0.5054020191660071,
+      "mean_heldout_null_log_loss": 0.5054020191660071,
+      "mean_heldout_truth_probability_rmse": 0.0020743059678821904,
+      "noise_sd": 0.4,
+      "recovery_rate": 0.0,
+      "recovery_wilson95": [
+        0.0,
+        0.107179
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "null": 32
+      }
+    },
+    {
+      "generator": "null",
+      "mean_family_oracle_temperature_abs_error": 0.21875,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.16958484021989925,
+      "mean_heldout_log_loss": 0.517443179670283,
+      "mean_heldout_null_log_loss": 0.5014848262666318,
+      "mean_heldout_truth_probability_rmse": 0.060190733621502686,
+      "noise_sd": 0.8,
+      "recovery_rate": 0.0,
+      "recovery_wilson95": [
+        0.0,
+        0.107179
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 1,
+        "desert": 6,
+        "effort": 4,
+        "null": 19,
+        "uncertainty": 2
+      }
+    },
+    {
+      "generator": "null",
+      "mean_family_oracle_temperature_abs_error": 0.078125,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.1685738718174771,
+      "mean_heldout_log_loss": 0.5114204690403611,
+      "mean_heldout_null_log_loss": 0.5098469478617564,
+      "mean_heldout_truth_probability_rmse": 0.017199874952923803,
+      "noise_sd": 0.8,
+      "recovery_rate": 0.0,
+      "recovery_wilson95": [
+        0.0,
+        0.107179
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "desert": 2,
+        "effort": 1,
+        "null": 29
+      }
+    },
+    {
+      "generator": "null",
+      "mean_family_oracle_temperature_abs_error": 0.015625,
+      "mean_family_oracle_weight_abs_error": null,
+      "mean_heldout_brier": 0.166649985028855,
+      "mean_heldout_log_loss": 0.5054020191660071,
+      "mean_heldout_null_log_loss": 0.5054020191660071,
+      "mean_heldout_truth_probability_rmse": 0.0020743059678821904,
+      "noise_sd": 0.8,
+      "recovery_rate": 0.0,
+      "recovery_wilson95": [
+        0.0,
+        0.107179
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "null": 32
+      }
+    },
+    {
+      "generator": "uncertainty",
+      "mean_family_oracle_temperature_abs_error": 0.2265625,
+      "mean_family_oracle_weight_abs_error": 0.203125,
+      "mean_heldout_brier": 0.19131883965796315,
+      "mean_heldout_log_loss": 0.5692853646352267,
+      "mean_heldout_null_log_loss": 0.6681384682232099,
+      "mean_heldout_truth_probability_rmse": 0.055145297773184984,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "uncertainty": 32
+      }
+    },
+    {
+      "generator": "uncertainty",
+      "mean_family_oracle_temperature_abs_error": 0.0859375,
+      "mean_family_oracle_weight_abs_error": 0.046875,
+      "mean_heldout_brier": 0.1846676305676223,
+      "mean_heldout_log_loss": 0.548785627388923,
+      "mean_heldout_null_log_loss": 0.656837629200175,
+      "mean_heldout_truth_probability_rmse": 0.015862498305568122,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "uncertainty": 32
+      }
+    },
+    {
+      "generator": "uncertainty",
+      "mean_family_oracle_temperature_abs_error": 0.015625,
+      "mean_family_oracle_weight_abs_error": 0.0,
+      "mean_heldout_brier": 0.18518474591882106,
+      "mean_heldout_log_loss": 0.5487056348323105,
+      "mean_heldout_null_log_loss": 0.653619872143355,
+      "mean_heldout_truth_probability_rmse": 0.0020019911342801294,
+      "noise_sd": 0.0,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "uncertainty": 32
+      }
+    },
+    {
+      "generator": "uncertainty",
+      "mean_family_oracle_temperature_abs_error": 0.1953125,
+      "mean_family_oracle_weight_abs_error": 0.4375,
+      "mean_heldout_brier": 0.20233468406351185,
+      "mean_heldout_log_loss": 0.590651694428971,
+      "mean_heldout_null_log_loss": 0.6681384682232099,
+      "mean_heldout_truth_probability_rmse": 0.1374277878864889,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "uncertainty": 32
+      }
+    },
+    {
+      "generator": "uncertainty",
+      "mean_family_oracle_temperature_abs_error": 0.171875,
+      "mean_family_oracle_weight_abs_error": 0.328125,
+      "mean_heldout_brier": 0.20171835174204708,
+      "mean_heldout_log_loss": 0.5894564904950362,
+      "mean_heldout_null_log_loss": 0.656837629200175,
+      "mean_heldout_truth_probability_rmse": 0.1298469303349776,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "uncertainty": 32
+      }
+    },
+    {
+      "generator": "uncertainty",
+      "mean_family_oracle_temperature_abs_error": 0.2109375,
+      "mean_family_oracle_weight_abs_error": 0.28125,
+      "mean_heldout_brier": 0.20045353797196638,
+      "mean_heldout_log_loss": 0.5857517841474745,
+      "mean_heldout_null_log_loss": 0.653619872143355,
+      "mean_heldout_truth_probability_rmse": 0.12648352933950222,
+      "noise_sd": 0.4,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "uncertainty": 32
+      }
+    },
+    {
+      "generator": "uncertainty",
+      "mean_family_oracle_temperature_abs_error": 0.390625,
+      "mean_family_oracle_weight_abs_error": 0.75,
+      "mean_heldout_brier": 0.22162070357559133,
+      "mean_heldout_log_loss": 0.6369884579654861,
+      "mean_heldout_null_log_loss": 0.6681384682232099,
+      "mean_heldout_truth_probability_rmse": 0.1948055036667407,
+      "noise_sd": 0.8,
+      "recovery_rate": 0.875,
+      "recovery_wilson95": [
+        0.719317,
+        0.950299
+      ],
+      "repeats_per_context": 4,
+      "runs": 32,
+      "selection_counts": {
+        "backlash": 1,
+        "desert": 2,
+        "null": 1,
+        "uncertainty": 28
+      }
+    },
+    {
+      "generator": "uncertainty",
+      "mean_family_oracle_temperature_abs_error": 0.4375,
+      "mean_family_oracle_weight_abs_error": 0.6875,
+      "mean_heldout_brier": 0.21787408411722492,
+      "mean_heldout_log_loss": 0.6259828452250238,
+      "mean_heldout_null_log_loss": 0.656837629200175,
+      "mean_heldout_truth_probability_rmse": 0.17926791937815367,
+      "noise_sd": 0.8,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 16,
+      "runs": 32,
+      "selection_counts": {
+        "uncertainty": 32
+      }
+    },
+    {
+      "generator": "uncertainty",
+      "mean_family_oracle_temperature_abs_error": 0.5078125,
+      "mean_family_oracle_weight_abs_error": 0.71875,
+      "mean_heldout_brier": 0.21720180566792568,
+      "mean_heldout_log_loss": 0.624736456291806,
+      "mean_heldout_null_log_loss": 0.653619872143355,
+      "mean_heldout_truth_probability_rmse": 0.17910747328155882,
+      "noise_sd": 0.8,
+      "recovery_rate": 1.0,
+      "recovery_wilson95": [
+        0.892821,
+        1.0
+      ],
+      "repeats_per_context": 64,
+      "runs": 32,
+      "selection_counts": {
+        "uncertainty": 32
+      }
+    }
+  ],
+  "train_test_contexts": [
+    24,
+    8
+  ],
+  "uncertainty_loss_error_correlation": 0.8
+}

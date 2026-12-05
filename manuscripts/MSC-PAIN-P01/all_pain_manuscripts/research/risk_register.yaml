@@ -1,0 +1,76 @@
+schema_version: 1
+status: active
+updated: 2026-10-08
+risks:
+  - id: RSK-01
+    owner: M01
+    category: novelty
+    severity: high
+    status: open
+    problem: "Generalized compensation and just-world explanations could subsume the proposed mechanism."
+    mitigation: "Competing DAGs, discriminating counterfactuals and nonredundant measurable predictions."
+    exit_gate: "Signed novelty comparison documents incremental claim and limits."
+  - id: RSK-02
+    owner: M02
+    category: identifiability
+    severity: high
+    status: open
+    problem: "Models are easy to recover only because true covariates and inverse temperature are known."
+    mitigation: "Free-temperature recovery, noisy predictors, alternative generators, multi-seed sensitivity and failure cases."
+    exit_gate: "Recovery matrix and held-out model comparison include underpowered and misspecified cases."
+  - id: RSK-03
+    owner: M03
+    category: evidence_selection
+    severity: high
+    status: open
+    problem: "Targeted narrative mapping may masquerade as completed PRISMA-ScR synthesis."
+    mitigation: "Execute structured search, deduplication, dual screening or justification, exclusions and charting."
+    exit_gate: "Reproducible database export and screening decisions with completed PRISMA-ScR checklist."
+  - id: RSK-04
+    owner: M04
+    category: synthesis_feasibility
+    severity: high
+    status: open
+    problem: "Accuracy versus norms/outcomes contrasts may lack paired published effects or valid dependence handling."
+    mitigation: "Prospective study-level feasibility audit and covariance bounds before effect directions are examined."
+    exit_gate: "Prespecified comparable studies and valid outcome contrast or explicit no-go."
+  - id: RSK-05
+    owner: M05
+    category: reverse_inference
+    severity: high
+    status: open
+    problem: "Brain-region overlap cannot prove shared latent motive; standalone review may be redundant."
+    mitigation: "Task taxonomy, base-rate calibration, cross-domain contrasts and alternative explanations."
+    exit_gate: "Novel inference framework and sufficient directly relevant studies, otherwise consolidate into M01."
+  - id: RSK-06
+    owner: M06
+    category: simulation
+    severity: high
+    status: open
+    problem: "Observed synthetic social learning is encoded in the policy rather than independently predicted."
+    mitigation: "ODD specification, null-policy controls, multi-agent robustness and preregistered ablations."
+    exit_gate: "Explicitly compared nontransfer generative worlds and sensitivity showing real discriminability."
+  - id: RSK-07
+    owner: ALL
+    category: traceability
+    severity: high
+    status: open
+    problem: "Source claims, numerical tables and references may become detached from reproducible provenance."
+    mitigation: "Claim and evidence IDs, citation audit, release checksums and generated table provenance."
+    exit_gate: "No publication-facing numeric fact lacks source or immutable reproducibility record."
+  - id: RSK-08
+    owner: ALL
+    category: publication_ethics
+    severity: high
+    status: open
+    problem: "Six overlapping papers create salami-slicing and misleading impression of confirmed evidence."
+    mitigation: "Unique primary contribution owner, distinct venues, documented no-go/merge gates and AI disclosure."
+    exit_gate: "Each submission has an independent research question and discloses shared materials appropriately."
+  - id: RSK-09
+    owner: ALL
+    category: privacy
+    severity: medium
+    status: open
+    problem: "Downloaded literature, private correspondence or participant data could be committed without rights or consent."
+    mitigation: "Store metadata and permissibly shared excerpts only; restrict raw personal/third-party files."
+    exit_gate: "Release-specific license/privacy screening and data access decisions."

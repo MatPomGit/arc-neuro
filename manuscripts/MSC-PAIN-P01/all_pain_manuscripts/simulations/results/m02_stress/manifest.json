@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "project": "ARC-PAIN",
+  "classification": "synthetic_software_control",
+  "created_utc": "2026-10-19T13:57:56.057364+00:00",
+  "source_git_revision": "9732b2edd99011a53fc4e4b126cde6a3c25b6702",
+  "python_version": "3.12.14",
+  "experimental_or_human_validation": false,
+  "external_preregistration": false,
+  "generated_run_performed_by_this_script": false,
+  "files": [
+    {
+      "path": "simulations/m02_covariate_stress.py",
+      "bytes": 10451,
+      "sha256": "6bea064a02fe088ce2f244ec77e04b3edc32dc7b8f22602826b0695e886a6847"
+    },
+    {
+      "path": "simulations/m02_multiseed_recovery.py",
+      "bytes": 12574,
+      "sha256": "4c915277b8fdad8c5a0452fd565e74a90963df5850da60afb28d3f2719cf615d"
+    },
+    {
+      "path": "simulations/plot_m02_covariate_stress.py",
+      "bytes": 2740,
+      "sha256": "88bc985dd1c8aed719eea845327369d2597fc7f20203b7690b1d9e10488941ef"
+    },
+    {
+      "path": "simulations/tests/test_m02_covariate_stress.py",
+      "bytes": 2793,
+      "sha256": "85a9209b12f9540f4afc7cec8a47137822b160fde232a43003c90ff25104e419"
+    },
+    {
+      "path": "protocols/M02/protocol.yaml",
+      "bytes": 1899,
+      "sha256": "c6d6a9629480aa010d639776477158e7af0c4504fda213464516b331a2deb5ab"
+    },
+    {
+      "path": "docs/M02_COVARIATE_STRESS_2026-10-19.md",
+      "bytes": 5315,
+      "sha256": "47071eebced418092b386f6e5afbaaf627861e18ebea63302d1584a35e843a0d"
+    },
+    {
+      "path": "simulations/results/m02_stress/calibration.csv",
+      "bytes": 29537,
+      "sha256": "a0edbfe79f7f9eed87b89d2867b0b7f8241dc0fde03abda2ac7ae3643f80f082"
+    },
+    {
+      "path": "simulations/results/m02_stress/calibration.svg",
+      "bytes": 42672,
+      "sha256": "084049250af848a089f5208c945d8c8ed4fe4d2dc2d4fd1132a1711e65358169"
+    },
+    {
+      "path": "simulations/results/m02_stress/error_recovery.svg",
+      "bytes": 81879,
+      "sha256": "2e93960b9d35fc32302736c12c6c7921aeadf1e0341f8f84fb25c10ea89b789c"
+    },
+    {
+      "path": "simulations/results/m02_stress/interpretive_limits.csv",
+      "bytes": 559,
+      "sha256": "ba26cef4dca2f9e040f2bf3a57a52d3e5f745f9f4006635f12a8c8408ddb5524"
+    },
+    {
+      "path": "simulations/results/m02_stress/ledger.csv",
+      "bytes": 255729,
+      "sha256": "5b440bada19d4850198929585221119cbbc46642327dc0af7bfebbe53720846d"
+    },
+    {
+      "path": "simulations/results/m02_stress/summary.json",
+      "bytes": 35411,
+      "sha256": "817bad455fa9f4aa15f597eb65b14b674dc106147bec23f785b28d2be3fd8499"
+    }
+  ],
+  "revision_scope": "Analysis generator, plotter and regression tests; output hashes independently recorded below. Parent base revision is recorded in summary.json.",
+  "verification": "33 tests and make check passed; two complete analysis runs byte-identical; exact source blobs read back from GitHub and matched local files."
+}

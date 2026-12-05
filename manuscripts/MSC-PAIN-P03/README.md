@@ -1,9 +1,44 @@
-# MSC-PAIN-P03 — Religijność, normy moralne, karanie i współczucie
+# M03: Punitive Morality, Compassion, and Religious Agency: Why Deserved Suffering Does Not Imply Human Punishment
 
-**Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+**Publication classification:** **NON-EMPIRICAL — structured scoping evidence synthesis (planned)**.  
+**Current stage:** literature-reviewed research specification, NOT a complete submitted paper.  
+**Human participant recruitment:** **NO**.  
+**ARC-PAIN new empirical results:** **NONE**.
 
-**Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PLAN`.
+## Target journal and submission gate
 
-[Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+**Primary:** [Psychology of Religion and Spirituality](https://www.apa.org/pubs/journals/rel).  
+**Alternative:** [The International Journal for the Psychology of Religion](https://www.tandfonline.com/journals/hjpr20/about-this-journal).  
+**Article format:** Completed critical or systematic/scoping literature review, subject to editorial confirmation of scoping review article type.  
+**Status:** target_selected_not_submitted; no submission has been made.
 
-Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+**Rationale:** APA journal explicitly publishes reviews of the psychological literature on religion and spirituality. A careful religious-versus-secular moral content and divine-delegation synthesis fits better than general claims about religiosity and aggression.
+
+**Submission gate:** Conduct actual reproducible searches, duplicate screening, PRISMA-ScR flow/evidence-charting, cross-cultural scope checks and structured negative evidence. Check editor acceptance of the scoping-review format. APA journal submission guidance currently specifies Word (.doc), APA 7, approximately 30-page maximum for manuscripts and a transparency/openness subsection; prepare venue-specific export.
+
+Full six-paper [journal selection and publisher sources](../../docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+
+## Protocol and scientific traceability
+
+- [M03 manuscript-specific draft protocol](../../protocols/M03/protocol.yaml)
+- [Evidence and claim ownership registry](../../research/claim_ledger.yaml)
+- [Research governance and publication gates](../../docs/research_quality_readme.md)
+- [Paper submission checklist](../../docs/publication_release_checklist.md)
+
+The protocol is not externally preregistered and the article is not submission-ready.
+
+## Unique research question
+
+How can different moral and religious contents predict opposite forms of punishment and compassion?
+
+## Revised methods
+
+Predefined scoping search, extraction of measures and contexts, and qualitative evidence synthesis; meta-analysis only if independently justified.
+
+## Novelty and boundaries
+
+Religiosity must never be treated as inherently aggressive; moral conviction and religious conviction differ.
+
+See [comprehensive critical evidence map](../../docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
+
+**Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.

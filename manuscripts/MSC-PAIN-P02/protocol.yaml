@@ -1,0 +1,23 @@
+schema_version: 1
+id: M02
+protocol_version: 0.1-draft
+authored: 2026-10-08
+status: draft_not_preregistered
+externally_registered: false
+registration_identifier: null
+article_type: nonempirical_formal_simulation
+title: "Choice-model identification among four accounts of avoidable self-cost"
+human_participant_recruitment: false
+confirmatory_results_eligible: false
+research_question: "Under which contrasts can one distinguish uncertainty, anticipated happiness-related loss, moral desert and nonmoral effort valuation?"
+hypothesis_or_guiding_expectation: "Four generator families may be distinguishable in crossed designs but may become observationally equivalent with nuisance parameters."
+primary_contribution_or_estimand: "Model confusion/recovery matrix, held-out log loss, parameter error and intervals across many independently seeded simulations; include null and nearest rival."
+analysis_plan: "Vary reward, cost, uncertainty, contingent loss, deservingness. Explore fixed/free inverse temperature, correlated features, omitted-generator worlds, alternative weight grids, noise, sample size, and out-of-sample scenario-disjoint prediction. Use common policy action sets."
+negative_and_no_go_rules: "Declare failure or non-identifiability if confounding or free temperature makes models observationally equivalent; do not interpret a correct generator recovery as psychological evidence."
+go_gates: "Executable Python model, simulation design freeze for any confirmatory numerical claims, seed and code registry, multi-seed robustness, sensitivity maps."
+reproducibility_plan: "Standard-library code in simulations/arc_pain/choice_models.py; initial toy benchmark is exploratory and predates this protocol."
+protocol_deviation_log: research/deviations/
+claim_ledger: research/claim_ledger.yaml
+evidence_registry: research/evidence_registry.yaml
+freeze_commit: null
+last_reviewed: 2026-10-08

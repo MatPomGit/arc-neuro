@@ -1,0 +1,76 @@
+schema_version: 1
+updated: 2026-10-28
+status: candidates_not_frozen
+rule: "Source presence is not independent result verification. Unknown commits and SHA-256 hashes remain null until an archived regeneration is performed."
+evidence:
+  - id: SYN-M02-20261008-01
+    class: synthetic
+    title: "Toy choice-model recovery illustrative output"
+    owner: M02
+    artifact: simulations/results/m02_recovery.json
+    generator: simulations/run_benchmarks.py
+    code: simulations/arc_pain/choice_models.py
+    settings: "Known fixed inverse temperature, 32 factorial contexts; seed 104 and successive generator seeds."
+    version_commit: null
+    artifact_sha256: null
+    status: illustrative_not_independently_regenerated
+    can_support: [software_control_demonstration]
+    cannot_support: [human_effect, psychological_causation, clinical_validity]
+  - id: SYN-M06-20261008-01
+    class: synthetic
+    title: "Toy agent-policy factorial illustrative output"
+    owner: M06
+    artifact: simulations/results/m06_policy_grid.csv
+    generator: simulations/run_benchmarks.py
+    code: simulations/arc_pain/agent_model.py
+    settings: "32 factorial contexts with policy-specific seeds; 80 samples per context."
+    version_commit: null
+    artifact_sha256: null
+    status: illustrative_not_independently_regenerated
+    can_support: [software_control_demonstration]
+    cannot_support: [human_aggression, prevalence_estimate, social_contagion_validation]
+
+  - id: SYN-M02-20261019-STRESS
+    class: synthetic
+    title: "Exploratory scale-aliasing and correlated-covariate stress audit"
+    owner: M02
+    artifact: simulations/results/m02_stress/summary.json
+    generator: simulations/m02_covariate_stress.py
+    code: simulations/m02_covariate_stress.py
+    version_commit: 9732b2edd99011a53fc4e4b126cde6a3c25b6702
+    artifact_sha256: 817bad455fa9f4aa15f597eb65b14b674dc106147bec23f785b28d2be3fd8499
+    status: locally_reproduced_exploratory_not_frozen
+    settings: "32 seeds; 6 generators; repeats 4/16/64; error SD 0/0.4/0.8, correlation 0.8; 24/8 context split; finite-grid MLE"
+    report: docs/M02_COVARIATE_STRESS_2026-10-19.md
+    manifest: simulations/results/m02_stress/manifest.json
+    can_support: [bounded_synthetic_sensitivity, analytic_scale_counterexample]
+    cannot_support: [human_effect, psychological_causation, clinical_validity, continuous_parameter_identification, publication_readiness]
+
+# Literature audit metadata are not entries in the synthetic evidence array.
+literature_audits:
+  - id: LIT-M01-20261009-RECHECK
+    owner: M01
+    class: external_literature_audit_not_original_evidence
+    artifact: docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md
+    source_claim_map: manuscripts/01_core_model/claim_evidence_matrix.csv
+    source_recheck: manuscripts/01_core_model/SOURCE_RECHECK_2026-10-09.csv
+    status: targeted_partial_ai_assisted_independent_review_pending
+    supports: source_boundaries_and_competing_accounts
+    cannot_support: [human_effect, psychological_causation, validated_construct, systematic_review]
+  - id: LIT-M03-20261028-PUBLISHER-CANDIDATES
+    owner: M03
+    class: external_literature_audit_not_original_evidence
+    artifact: docs/M03_EXTERNAL_EVIDENCE_AND_GAPS_2026-10-28.md
+    candidate_source_map: protocols/M03/candidate_sources_2026-10-28.csv
+    status: targeted_publisher_verification_C006_C007_fulltext_charted_no_systematic_screening
+    fulltext_audit: docs/M03_2025_FULLTEXT_AUDIT_2026-10-28.md
+    fulltext_study_chart: protocols/M03/fulltext_2025_study_units.csv
+    karma_helping_audit: docs/M03_KARMA_HELPING_FULLTEXT_AUDIT_2026-10-28.md
+    karma_helping_study_chart: protocols/M03/karma_helping_2026_study_units.csv
+    victim_blame_2024_audit: docs/M03_VICTIM_BLAME_2024_AUDIT_2026-10-28.md
+    victim_blame_2024_chart: protocols/M03/karma_victim_blame_2024_study_unit.csv
+    source_discrepancy_ledger: protocols/M03/source_discrepancy_ledger.csv
+    competing_mechanisms: docs/M03_COMPETING_MECHANISMS_2026-10-28.md
+    structural_validator: scripts/validate_m03_evidence_map.py
+    supports: [candidate_identity, provisional_report_level_effect_extraction, stated_null_results, proposed_construct_discrimination, future_screening_priority]
+    cannot_support: [human_effect, psychological_causation, completed_systematic_review, meta_analysis, publication_readiness]
