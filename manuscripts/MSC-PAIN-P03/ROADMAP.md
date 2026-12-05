@@ -1,6 +1,6 @@
 # ROADMAP — MSC-PAIN-P03
 
-Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: PLAN; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
+Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan katalogowy: ACTIVE (częściowa ekstrakcja); bez zatwierdzenia GO ani zmiany zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |

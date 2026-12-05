@@ -10,15 +10,17 @@ Compare rival pathways: trauma/adversity -> empathy and help; perceived injustic
 
 ## Dziesięć artykułów i wyłączność wkładu
 
+Stan odczytany po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117), [main d43f2e3](https://github.com/MatPomGit/arc-neuro/commit/d43f2e3aef192fab60da59d99630e2cfd22632e6). CI HEAD i merge, w tym testy manuskryptów i kompilacja, PASS. P01/P02/P03/P06/P07 mają `research_state: active` z uwagi na rzeczywiście opracowane artefakty; nie oznacza to rozpoczęcia rekrutacji. P07 ma etap `protocol` (projekt, nie zarejestrowany protokół); P01–P06 `draft`, P08–P10 `concept`. P03: ACTIVE z częściową ekstrakcją. Każdy ROADMAP rozlicza konkretne dowody i pozostałe kryteria. Zachowane PDF-y wymagają odrębnego sprawdzenia zgodności ze źródłami.
+
 | ID | Rodzaj | Własny wkład | Stan dowodów |
 | --- | --- | --- | --- |
 | [P01](./study.md) | Integracyjna teoria | Konkurencyjne DAG, warunki przenoszenia norm cierpienia na niewinnych | Pełny szkic; nowość i audyt źródeł otwarte |
-| [P02](../MSC-PAIN-P02/study.md) | Symulacja modeli wyboru | Identyfikowalność czterech generatorów i modelu zerowego | Prototypy i eksploracyjne audyty; zamrożenie i walidacja otwarte |
-| [P03](../MSC-PAIN-P03/study.md) | Przegląd zakresowy PCC | Religijność, treść norm, delegowanie sankcji i role celu | Częściowa ekstrakcja; pełne wyszukiwanie i selekcja otwarte |
-| [P04](../MSC-PAIN-P04/study.md) | Warunkowa metaanaliza danych zastanych | Sparowane efekty korekty na fakty i normy | Wykonalność nierozstrzygnięta; synteza jakościowa przy NO-GO |
-| [P05](../MSC-PAIN-P05/study.md) | Krytyczna synteza neuronaukowa | Macierz kontrast × konstrukt, granice dowodów o mechanizmach P01 | Synteza do wykonania; bez nowych EEG/fMRI |
-| [P06](../MSC-PAIN-P06/study.md) | Symulacja agentowa | Dynamika sieci i rozróżnianie polityk sankcji, pomocy i naprawy | Prototyp sieciowy; odporność i zamrożenie otwarte |
-| [P07](../MSC-PAIN-P07/study.md) | Planowany eksperyment wyboru | Interakcja koszt × obserwowalność, uśredniona po korzyści; 24 próby 2×2×2 | PROSPECTIVE / REVISE; projekt prerejestracji i symulacja mocy |
+| [P02](../MSC-PAIN-P02/study.md) | Symulacja modeli wyboru | Identyfikowalność czterech generatorów i modelu zerowego | 2304 wiersze ledgeru, 1728 dopasowań stresowych; zamrożenie i pełna reprodukcja otwarte |
+| [P03](../MSC-PAIN-P03/study.md) | Przegląd zakresowy PCC | Religijność, treść norm, delegowanie sankcji i role celu | Częściowa ekstrakcja; formalne logi wyszukiwania i selekcji puste |
+| [P04](../MSC-PAIN-P04/study.md) | Warunkowa metaanaliza danych zastanych | Sparowane efekty korekty na fakty i normy | Protokół i pusty schemat ekstrakcji; wykonalność nierozstrzygnięta |
+| [P05](../MSC-PAIN-P05/study.md) | Krytyczna synteza neuronaukowa | Macierz kontrast × konstrukt, granice dowodów o mechanizmach P01 | Krytyczny szkic; macierz dowodowa pusta, bez nowych EEG/fMRI |
+| [P06](../MSC-PAIN-P06/study.md) | Symulacja agentowa | Dynamika sieci i rozróżnianie polityk sankcji, pomocy i naprawy | Sześć polityk, 32 konteksty, sieć 12 agentów/40 rund; odporność otwarta |
+| [P07](../MSC-PAIN-P07/study.md) | Planowany eksperyment wyboru | Interakcja koszt × obserwowalność, uśredniona po korzyści; 24 próby 2×2×2 | PROSPECTIVE / REVISE; projekt prerejestracji i 9000 replikacji mocy; N niezatwierdzone |
 | [P08](../MSC-PAIN-P08/study.md) | Planowany eksperyment korekty | Interakcja warunek × czas × rodzaj oceny | IDEA_REVIEW; przed GO |
 | [P09](../MSC-PAIN-P09/study.md) | Planowany eksperyment winietowy z etapem symulacyjnym | Kontrast intencji przy kontrolowanej szkodzie; możliwość naprawy | IDEA_REVIEW; przed GO |
 | [P10](../MSC-PAIN-P10/study.md) | Planowana walidacja metodologiczna | Różnica alf Krippendorffa dla dwóch instrukcji; trafność na przypadkach kontrolnych | IDEA_REVIEW; przed GO |
@@ -33,7 +35,7 @@ P01–P06 zachowują wcześniejsze protokoły i dowody. P07–P10 są pełnopraw
 - P04 wykorzystuje wyłącznie wyniki opublikowanych badań. P08 przejmuje historyczną opcję eksperymentu online P04. Jeżeli metaanaliza jest niewykonalna, P04 przechodzi do jakościowej syntezy albo NO-GO, nie do duplikowania P08. P08 musi uzasadnić porównywalność skal, nie tylko jednakowy zakres.
 - P05 syntetyzuje dowody neuronaukowe; P10 przejmuje formalną walidację rubryki audytu. Macierz P05 może pomóc zdefiniować rubrykę, ale nie jest niezależnym zbiorem walidacyjnym P10.
 - P06 bada dynamikę syntetycznych sieci; P09 wykorzystuje reguły jako punkt odniesienia do kontrastów winietowych. Wstępne symulacje P09 są etapem wykonalności, nie powtórną publikacją wyników P06.
-- Wspólne konstrukty i źródła należy cytować z identyfikacją właściciela, a ewentualne ponowne wykorzystanie danych i kodu jawnie dokumentować. Roadmapy są rejestrem zadań; żaden status naukowy nie jest podnoszony przez tę konsolidację.
+- Wspólne konstrukty i źródła należy cytować z identyfikacją właściciela, a ewentualne ponowne wykorzystanie danych i kodu jawnie dokumentować. Roadmapy są kanonicznym rejestrem zadań. Aktualizacja statusu PARTIAL odzwierciedla istniejący artefakt, nie decyzję GO ani ukończone badanie.
 
 ## Historyczne cele czasopism P01–P06 (2026-10-08)
 
