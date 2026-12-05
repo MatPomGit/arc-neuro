@@ -11,3 +11,9 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## Integracja przeniesionych materiałów (2026-12-05)
+
+[Protokół](protocol.yaml), [plan wyszukiwania](SEARCH_PLAN.md), [macierz badań](fulltext_study_level_2026-10-28.csv) i [rejestr rozbieżności](source_discrepancy_ledger.csv) dokumentują częściowy audyt literatury. Przegląd ukierunkowany nie zastępuje pełnego PRISMA-ScR. Przed T01 należy uzgodnić zakres planu z przeniesionym przeglądem; udział ludzi wymaga osobnego GO.
+
+Wspólna bibliografia LaTeX: [references.bib](../references.bib). Stan T01–T05 pozostaje bez zmian do odbioru na aktualnych dowodach. Kompilację i aktualizację PDF należy zweryfikować odrębnie.
