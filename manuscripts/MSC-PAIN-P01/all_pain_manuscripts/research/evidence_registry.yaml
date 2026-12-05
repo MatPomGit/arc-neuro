@@ -1,5 +1,5 @@
 schema_version: 1
-updated: 2026-10-28
+updated: 2026-12-05
 status: candidates_not_frozen
 rule: "Source presence is not independent result verification. Unknown commits and SHA-256 hashes remain null until an archived regeneration is performed."
 evidence:
@@ -74,3 +74,11 @@ literature_audits:
     structural_validator: scripts/validate_m03_evidence_map.py
     supports: [candidate_identity, provisional_report_level_effect_extraction, stated_null_results, proposed_construct_discrimination, future_screening_priority]
     cannot_support: [human_effect, psychological_causation, completed_systematic_review, meta_analysis, publication_readiness]
+  - id: LIT-M01-20261205-NOVELTY
+    owner: M01
+    class: external_literature_audit_not_original_evidence
+    artifact: docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05.md
+    source_claim_map: manuscripts/01_core_model/claim_evidence_matrix.csv
+    status: targeted_ai_assisted_revise_defer_independent_review_pending
+    supports: candidate_rival_accounts_and_discriminant_requirements
+    cannot_support: [human_effect, psychological_causation, validated_construct, systematic_review, independent_novelty_approval]
