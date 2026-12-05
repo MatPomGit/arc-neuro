@@ -1,17 +1,25 @@
 # Czasopisma docelowe MSC-PAIN-P05
 
-Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+Wersja 0.2.0, 2026-12-05. Aktualizacja dokumentacji istniejących propozycji, nie decyzja o zgłoszeniu ani ponowna weryfikacja wydawców.
 
 ## Kryterium dopasowania
 
 Neuronaukowe wyjaśnianie krzywdy i ograniczenia wnioskowania odwrotnego; typ artykułu zgodny z rzeczywistą syntezą. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](study.md).
 
-## Kandydaci w kolejności tematycznej
+## Kandydaci z dedykowanej analizy zakresu
 
-1. [Neuroscience & Biobehavioral Reviews](https://shop.elsevier.com/journals/neuroscience-and-biobehavioral-reviews/0149-7634). Warunek: nowatorska synteza zależności mózg–zachowanie; odpowiedni typ przeglądu.
-2. [Psychological Methods](https://www.apa.org/pubs/journals/met/about). Warunek: istotny i generalizowalny wkład metodologiczny, wykraczający poza pojedyncze zastosowanie.
-3. [European Journal of Social Psychology](https://onlinelibrary.wiley.com/page/journal/10990992/homepage/productinformation.html). Warunek: wyraźny wkład w mechanizmy poznania i zachowania społecznego.
+1. [Neuroscience & Biobehavioral Reviews](https://shop.elsevier.com/journals/neuroscience-and-biobehavioral-reviews/0149-7634). Warunek: Istotna integracja neurokognitywna, pełna macierz i niezależna nowość.
+2. [Brain and Cognition](https://shop.elsevier.com/journals/brain-and-cognition/0278-2626). Warunek: Odrębna krytyczna synteza związków mózg–zachowanie.
+
+Źródło: [historyczny audyt P01–P06](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+
+## Dodatkowe propozycje rezerwowe
+
+1. [Psychological Methods](https://www.apa.org/pubs/journals/met/about). Warunek: istotny i generalizowalny wkład metodologiczny, wykraczający poza pojedyncze zastosowanie.
+2. [European Journal of Social Psychology](https://onlinelibrary.wiley.com/page/journal/10990992/homepage/productinformation.html). Warunek: wyraźny wkład w mechanizmy poznania i zachowania społecznego.
 
 ## Warunki zgłoszenia
 
 Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+**Bramka według stanu artefaktów:** Wypełnienie macierzy dowodowej i niezależny odbiór nowości. Aktualny odbiór: [ROADMAP](ROADMAP.md). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.
