@@ -1,4 +1,11 @@
-# M02: Fear of Happiness, Anticipatory Anxiety, and Deserved Suffering: Competing Models of Avoidable Self-Cost
+# MSC-PAIN-P02 | Fear of Happiness, Anticipatory Anxiety, and Deserved Suffering: Competing Models of Avoidable Self-Cost
+
+**Tytuł katalogowy:** Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu
+
+**Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+**Etap katalogowy:** SYNTHETIC_ONLY. **Rodzaj:** MANUSCRIPT.
+
 
 **Publication classification:** **NON-EMPIRICAL — critical theoretical synthesis and planned in-silico modeling**.  
 **Current stage:** executable synthetic prototype and 2026-10-10 structural-identifiability audit; NOT a complete submitted paper.  
@@ -16,14 +23,14 @@
 
 **Submission gate:** Derive identification/equivalence results with unknown temperature, noise, covariate measurement error and alternative parameterizations; robust out-of-family generator checks, multi-seed coverage, clear novelty over existing choice/effort models, fully reproducible simulations. Never describe programmatic recovery as human validation.
 
-Full six-paper [journal selection and publisher sources](../../docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Full six-paper [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Protocol and scientific traceability
 
-- [M02 manuscript-specific draft protocol](../../protocols/M02/protocol.yaml)
-- [Evidence and claim ownership registry](../../research/claim_ledger.yaml)
-- [Research governance and publication gates](../../docs/research_quality_readme.md)
-- [Paper submission checklist](../../docs/publication_release_checklist.md)
+- [M02 manuscript-specific draft protocol](protocol.yaml)
+- [Evidence and claim ownership registry](../MSC-PAIN-P01/all_pain_manuscripts/research/claim_ledger.yaml)
+- [Research governance and publication gates](../MSC-PAIN-P01/all_pain_manuscripts/docs/research_quality_readme.md)
+- [Paper submission checklist](../MSC-PAIN-P01/all_pain_manuscripts/docs/publication_release_checklist.md)
 
 The protocol is not externally preregistered and the article is not submission-ready.
 
@@ -39,22 +46,22 @@ Focused critical synthesis and reproducible comparison of mathematical choice mo
 
 Do not present a simulation as confirmation of a psychological mechanism; examine cultural variance in aversion to happiness.
 
-See [comprehensive critical evidence map](../../docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
+See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../MSC-PAIN-P01/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
 
 ## Reproducible computational prototype
 
-- [Competing choice models and unit tests](../../simulations/README.md)
-- [Synthetic, non-human benchmark report](../../docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md)
-- [Deterministic design-rank and observational-equivalence audit (2026-10-10)](../../docs/M02_AUDIT_NOTE_2026-10-10.md)
-- [Executable audit source](../../simulations/m02_identifiability_audit.py)
+- [Competing choice models and unit tests](../MSC-PAIN-P01/all_pain_manuscripts/simulations/README.md)
+- [Synthetic, non-human benchmark report](../MSC-PAIN-P01/all_pain_manuscripts/docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md)
+- [Deterministic design-rank and observational-equivalence audit (2026-10-10)](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_AUDIT_NOTE_2026-10-10.md)
+- [Executable audit source](../MSC-PAIN-P01/all_pain_manuscripts/simulations/m02_identifiability_audit.py)
 
 This is an executable model-identifiability control, not validation of psychological causation.
 
 ## Weryfikacja liczbowa
 
-- [Przegląd FoH, lęku i nietolerancji niepewności](../../docs/statistics/FOH_ANXIETY_DEEP_DIVE.md)
-- [Dane źródłowe do sześciu manuskryptów](../../docs/statistics/EVIDENCE_STATISTICS.csv)
+- [Przegląd FoH, lęku i nietolerancji niepewności](../MSC-PAIN-P01/all_pain_manuscripts/docs/statistics/FOH_ANXIETY_DEEP_DIVE.md)
+- [Dane źródłowe do sześciu manuskryptów](../MSC-PAIN-P01/all_pain_manuscripts/docs/statistics/EVIDENCE_STATISTICS.csv)
 
 **Ostrożność:** FoH ≠ niezasługiwanie na szczęście; korelacje przekrojowe nie ustalają kierunku. Wynik g=.999 pochodzi z preprintu, I²=97.13%, po korekcie efektów małych prób nieistotny. Nastolatkowie w Kock et al. (2023) nie wykazali niezależnej prospektywnej predykcji depresji.
