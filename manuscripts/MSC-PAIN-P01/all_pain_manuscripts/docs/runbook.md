@@ -1,16 +1,18 @@
-# Runbook msc-pain
+# Runbook PAIN — historyczne artefakty P01–P06
 
 ## Przygotowanie
-Sprawdź `git rev-parse HEAD`, `git status --short`, [AGENTS.md](../AGENTS.md), uprawnienia, protokół i dostępne zasoby. Używaj izolowanego środowiska; wersje zależności zgodnie z [CI](../.github/workflows/research-quality.yml). Nie uruchamiaj niezaufanych PR na stałym runnerze.
+Sprawdź `git rev-parse HEAD`, `git status --short`, [AGENTS.md](../AGENTS.md), uprawnienia, protokół i dostępne zasoby. Używaj izolowanego środowiska; wersje zależności zgodnie z [CI ARC Neuro](../../../../.github/workflows/arc-contract-tests.yml). Nie uruchamiaj niezaufanych PR na stałym runnerze.
 
 ## Weryfikacja i odtwarzanie
 ```bash
-python -m pip install 'PyYAML>=6,<7'
-make check
-make -C manuscripts/01_core_model
+ # Z katalogu głównego arc-neuro, w izolowanym venv:
+python -m pip install -r manuscripts/MSC-PAIN-P01/all_pain_manuscripts/scripts/requirements-ci.txt
+python manuscripts/MSC-PAIN-P01/all_pain_manuscripts/scripts/audit_research.py
+python manuscripts/MSC-PAIN-P01/all_pain_manuscripts/scripts/verify_synthetic_baselines.py
+make -C manuscripts/MSC-PAIN-P01
 ```
 
-Kompilacja wymaga LaTeX, apa7, BibLaTeX i Biber. Audyt i syntetyczne prototypy nie dowodzą trafności empirycznej. Przed analizą lub rekrutacją zweryfikuj protokół i zgodę etyczną.
+Aktualny program: [P01–P10](../../PROGRAM.md). Pełny zestaw kontroli zgodnie z nadrzędną polityką CI; polecenia powyżej nie zastępują bramek HEAD i merge. Kompilacja wymaga LaTeX, apa7, BibLaTeX i Biber. Audyt i syntetyczne prototypy nie dowodzą trafności empirycznej. Przed analizą lub rekrutacją zweryfikuj protokół i zgodę etyczną.
 
 ## Diagnostyka i zatrzymanie
 Przy FAIL zapisz pierwszy błąd, dokładny SHA, polecenie i wersje narzędzi. Napraw przyczynę i powtórz właściwy test. Zatrzymuj tylko własne procesy, zachowaj wyniki częściowe. Brak danych lub środowiska oznacz NOT_RUN/UNAVAILABLE.

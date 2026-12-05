@@ -1,13 +1,15 @@
-# Research agent working agreement
+# Research agent working agreement — legacy P01–P06 evidence
+
+**Scope (2026-12-05):** this agreement preserves scientific safeguards for the former six-paper programme M01–M06 (= P01–P06). The [repository AGENTS.md](../../../AGENTS.md), [current ten-paper PROGRAM.md](../PROGRAM.md) and each article's ROADMAP.md govern ongoing work. Legacy operating policies are superseded by current repository policy; this file grants no additional authorization.
 
 ## Submission-first editorial directive (2026-11-07)
 
 Follow [RESEARCH.md](RESEARCH.md#submission-first-publication-policy-author-directive-2026-11-07): prioritize author-approved submission of a scientifically defensible, completed manuscript over indefinite polishing driven by fear of rejection. An achievable publication even at 20 verified Polish evaluation points is preferable to an unpublished manuscript, but points and acceptance are not guaranteed. Prepare a journal shortlist, requirements, submission package and author decision; after rejection, propose revision and resubmission. Never bypass evidence, ethics, consent, novelty, safety or author-approval gates; do not submit, contact publishers or incur APC without explicit author approval.
 
 
-Project: ARC-PAIN. Read PROJECT_STATE.yaml, research/README.md, manuscripts/publication_matrix.yaml, protocols/README.md and docs/research_workflow.md first.
+Project: ARC-PAIN legacy evidence. Read the [current programme](../PROGRAM.md), [legacy state](PROJECT_STATE.yaml), [research records](research/README.md), [historical ownership matrix](manuscripts/publication_matrix.yaml), [protocol index](protocols/README.md) and [research workflow](docs/research_workflow.md).
 
-- No new human participant experiments are authorized or planned. Prefer nonharmful computational research and legitimate published/secondary evidence.
+- P01–P06 retain their non-recruiting protocols. P07–P09 are prospective human-study plans and P10 is a prospective coder-validation plan. None authorizes recruitment, participant contact or data collection; required scientific, ethical and privacy approvals remain separate.
 - Never invent papers, DOIs, PRISMA counts, data, effects, p-values, preregistrations, ethical approvals or journal acceptance.
 - Distinguish reported literature, conceptual speculation, programmable toy outcomes and independently verified observations.
 - Protocol DRAFT means not preregistered. Existing toy results predate the protocol templates; do not retroactively upgrade them.
@@ -20,34 +22,17 @@ Project: ARC-PAIN. Read PROJECT_STATE.yaml, research/README.md, manuscripts/publ
 - Before working on a manuscript, read its protocol and journal target; do not claim submission readiness until the human-reviewed release checklist is complete.
 - Avoid AI Scan, automatic publication or automatic participant interaction. No secrets, personal information or unlicensed PDFs in Git.
 
-## Reguły GitHub Actions (AI)
+## GitHub Actions policy
 
-- Wszystkie workflow działają **ręcznie** przez `workflow_dispatch`, wyłącznie na `main`. Nie wywołuj działań na gałęziach badawczych ani dla PR.
-- Każdy job ma ochronę `github.ref == 'refs/heads/main'`. Celowo wyłączone eksperymenty (`if: false`) pozostaw wyłączone; nie znoszą ich potwierdzenia ani automatyczne akcje.
-- Ciężkie kompilacje, testy naukowe, obliczenia i publikacje wymagają świadomej decyzji oraz kontroli zasobów. Automatyczne wyjątki mogą dotyczyć wyłącznie dobrze uzasadnionych `push.branches: [main]` z wąskimi filtrami `paths`.
-- Zabronione obejścia: `pull_request`, `pull_request_target`, `workflow_run`, tag, push na inne gałęzie, `repository_dispatch`. Testy zmian wykonuj lokalnie, nie raportuj niesprawdzonych wyników.
-- Zawsze wybieraj `main` w formularzu, ponieważ historyczne definicje na gałęziach mogą nie mieć ograniczeń.
-
-## GitHub Actions execution policy (mandatory for AI agents)
-
-1. **Manual by default.** Use `workflow_dispatch` for costly CI, model training, publications, Android builds, manuscript compilation, GPU jobs, benchmarks and research experiments. Do not add automatic runs unless explicitly justified.
-2. Automatic workflows, where necessary, may run only on `push` to `main`, with `branches: [main]` and narrow `paths` filters where possible. Never use `pull_request`, `pull_request_target`, `merge_group`, or feature-branch push triggers.
-3. Every job must have an effective `github.ref == 'refs/heads/main'` condition, including manual jobs. Retain all current approval inputs, disabled gates, permissions, runner labels, concurrency and secrets.
-4. Preserve essential scheduled backups, critical service monitoring and scheduled maintenance after checking their purpose. They operate on the default `main` branch; do not silently disable them.
-5. Run tests locally on development branches; GitHub Actions verification happens on `main`. Agents must not trigger Actions on feature branches. GitHub may record a skipped manual run, and old branch copies of workflows may not carry the new guards.
-6. Before introducing or changing a workflow, inventory existing YAML files, verify triggers and job guards, and document any automatic-run exception. Check branch protection requirements when removing PR checks. Never claim successful CI without inspecting the real run.
-
-## Repository GitHub Actions policy
-
-AI agents **must** follow [`.github/ACTIONS_POLICY.md`](.github/ACTIONS_POLICY.md): private, manual-first workflows, automatic exceptions only on `main`, no PR or feature-branch CI, and no weakening of existing safety/approval gates.
+Use the current [ARC Neuro CI and publication policy](../../../.github/ACTIONS_POLICY.md) and [repository AGENTS.md](../../../AGENTS.md): isolated, read-only public contract checks on exact PR HEAD and merge revisions; no privileged execution of untrusted code, disclosure of private data, extra cost or publication without authorization. The old manual-only policy from the standalone repository does not govern ARC Neuro PRs.
 
 ## Complete delivery before starting new work
 
-Follow the [shared delivery pipeline](https://github.com/MatPomGit/research-autopilot/blob/41ddb950a363df2ef78850ac9766c130880b2fd9/docs/architecture/DELIVERY_PIPELINE.md). Research Autopilot remains the sole controller.
+Follow the current [repository workflow](../../../.github/AGENT_WORKFLOW.md). The historic standalone delivery pipeline is not a separate active controller or task queue.
 
 Before starting a feature, read the complete current PR inventory and existing task ownership. Finish the repository's existing PR first. Reuse its branch for repairs.
 
-Limit autonomous feature work to one active PR per repository and five across the managed portfolio. Count drafts, testing, review and repair as active work. A blocked PR does not free a feature slot.
+Apply the current ARC-specific PR and branch limits in the repository AGENTS.md; retain existing PRs for repairs and do not start a parallel queue.
 
 Prioritize repairs, validation, review, authorized merge and branch cleanup before new features. Handle security and dependency blockers first. Do not create a separate report-only PR for each validation run.
 
@@ -58,8 +43,8 @@ After the applicable checks, reviews and current GitHub rules pass, merge within
 For blocked work, record the reason, required exit condition and next safe action. Continue unrelated authorized repairs without starting another feature in the blocked repository. Report completed merges, remaining PR age and blockers; do not use PR creation count as the progress metric.
 
 ## Dodatkowy kontrakt operacyjny (2026-10-31)
-- Przed nowym zadaniem, rezerwacją Issue, użyciem skilli, zmianą kodu, testami i PR czytaj [procedurę autonomiczną](docs/development/agent-workflow.md). Wszystkie powyższe reguły projektu nadal obowiązują.
+- Przed nowym zadaniem, rezerwacją Issue, użyciem skilli, zmianą kodu, testami i PR czytaj [procedurę autonomiczną](docs/development/agent-workflow.md). Stosuj ją wyłącznie w zakresie zgodnym z nadrzędnymi regułami ARC Neuro.
 - Weryfikuj exact SHA, pochodzenie danych, wymagane zatwierdzenia GitHub i różnicę między merge, badaniem a wdrożeniem.
 
 ## Runbook (obowiązkowy)
-Utrzymuj [runbook](docs/runbook.md) jako kanoniczną instrukcję operacyjną. Aktualizuj go w tym samym PR co zmiana poleceń, środowiska lub procedur awaryjnych; nie usuwaj ani nie duplikuj.
+Utrzymuj [runbook](docs/runbook.md) jako instrukcję odtwarzania historycznych artefaktów P01–P06. Aktualizuj go w tym samym PR co zmiana poleceń, środowiska lub procedur awaryjnych; nie usuwaj ani nie duplikuj.

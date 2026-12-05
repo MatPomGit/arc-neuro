@@ -1,14 +1,14 @@
 # Autonomiczna praca agentów i rygor badawczy
 
-Wersja 1.0.0 (2026-10-31). Uzupełnienie `AGENTS.md` w katalogu głównym, nie zastępuje szczególnych kontraktów projektu.
+Wersja 1.0.0 (2026-10-31). Historyczna procedura P01–P06. Aktualne reguły [ARC Neuro](../../../../../AGENTS.md) i [program P01–P10](../../../PROGRAM.md) mają pierwszeństwo.
 
 ## Rozpoznaj, wybierz, zarezerwuj
 
-Przeczytaj aktualny `main`, Issues, PR, zadania innych agentów, dokumentację projektu i dotychczasowe dowody. Najpierw dokończ istniejące PR, naprawy i blokady. Wybierz jeden mierzalny JUMP z określonym DoR: cel, wejście, zależności, wynik, kryteria i prawo do wykonania. Rezerwuj pracę w istniejącym mechanizmie Autopilota, nie twórz drugiego schedulera, kolejki ani rejestru. Limit: jeden aktywny feature PR w repozytorium i pięć w zarządzanym portfelu. Sprawdź pochodzenie, wersję, uprawnienia i wykluczenia skilli. Nie uruchamiaj niezaufanych narzędzi.
+Przeczytaj aktualny `main`, Issues, PR, zadania innych agentów, dokumentację projektu i dotychczasowe dowody. Najpierw dokończ istniejące PR, naprawy i blokady. Wybierz jeden mierzalny JUMP z określonym DoR: cel, wejście, zależności, wynik, kryteria i prawo do wykonania. Nie twórz dodatkowej kolejki ani rejestru. Stosuj aktualny limit PR i gałęzi programu ARC Neuro zgodnie z nadrzędnym AGENTS.md. Sprawdź pochodzenie, wersję, uprawnienia i wykluczenia skilli. Nie uruchamiaj niezaufanych narzędzi.
 
 ## Implementuj i dokumentuj
 
-Przed zmianą czytaj PROJECT_STATE.yaml, research/README.md i bieżące protokoły/manuskrypty. Żadne nowe badanie uczestników nie jest zatwierdzone. Nie wymyślaj liczebności PRISMA, efektów, DOI ani badań. Rejestry twierdzeń i dowodów nie zastępują przeglądu systematycznego; protokół DRAFT nie jest prerejestracją.
+Przed zmianą czytaj aktualny PROGRAM.md, właściwą ROADMAP.md i protokół/manuskrypt; PROJECT_STATE.yaml oraz research/README.md dokumentują historyczny podprogram P01–P06. Żadne nowe badanie uczestników nie jest zatwierdzone. Nie wymyślaj liczebności PRISMA, efektów, DOI ani badań. Rejestry twierdzeń i dowodów nie zastępują przeglądu systematycznego; protokół DRAFT nie jest prerejestracją.
 
 KISS, DRY, YAGNI, separation of concerns, istniejące interfejsy i najmniejsze uprawnienia mają pierwszeństwo przed nowymi abstrakcjami. W Pythonie stosuj odpowiednie PEP 8, 20, 257 i 484 oraz PEP pakietowania tylko przy rzeczywistym pakietowaniu. Nie dodawaj zbędnych zależności ani plików konfiguracji. Rozróżniaj hipotezę, symulację, syntetyczne fixture, dane empiryczne i wynik potwierdzony. Rejestruj źródło danych, warunki, wersje, SHA, seedy, podziały danych, ryzyko leakage, niepewność, wyniki negatywne i ograniczenia. Nie fabrykuj DOI, cytowań, wyników ani zatwierdzeń etycznych. Nie przesyłaj prywatnych danych do Issues, logów ani publicznego CI.
 
