@@ -6,14 +6,14 @@
 
 **Przedmiot:** Neuronaukowe wyjaśnianie krzywdy i granice wnioskowania odwrotnego.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Wynik główny:** macierz kontrast × konstrukt, rozdzielająca lokalizację, predykcję, swoistość i dowody przyczynowe dla mechanizmów P01.
+- **Zakres i odrębność:** krytyczna synteza neuronaukowa zgodnie z [protokołem](protocol.yaml); P10 jest właścicielem formalnej walidacji rubryki audytu. Częstość błędów i różnica zgodności koderów nie są głównym wynikiem P05.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+- **Powiązane MSC:** [P01](../MSC-PAIN-P01/study.md), [P10](../MSC-PAIN-P10/study.md).
 
 ## Stanowisko badawcze
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+Przegląd źródeł, bez nowych pomiarów EEG/fMRI; historyczne ST-07 nie jest wymaganiem.
 
 ## Aplikacje
 

@@ -11,3 +11,9 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## Integracja przeniesionych materiałów (2026-12-05)
+
+[Protokół](protocol.yaml), [opis ODD](ODD.md) i [wyniki siatki polityk](../MSC-PAIN-P01/all_pain_manuscripts/simulations/results/m06_policy_grid.csv) dokumentują eksploracyjny prototyp modelu. Przed zaliczeniem zadań należy odtworzyć wyniki i wykazać odrębność wkładu od P09; prototyp nie stanowi walidacji zachowania ludzi.
+
+Wspólna bibliografia LaTeX: [references.bib](../references.bib). Stan T01–T05 pozostaje bez zmian do odbioru na aktualnych dowodach. Kompilację i aktualizację PDF należy zweryfikować odrębnie.

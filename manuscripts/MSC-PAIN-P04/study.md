@@ -6,14 +6,14 @@
 
 **Przedmiot:** Korekta faktów a normy moralne: warunkowa metaanaliza.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Wynik główny:** sparowana różnica efektów korekty na trafność faktów i oceny normatywne w tym samym opublikowanym eksperymencie.
+- **Zakres i odrębność:** wyłącznie dane zastane zgodnie z [protokołem](protocol.yaml); P08 przejmuje własny eksperyment. Metaanaliza warunkowa, przy braku wykonalności synteza jakościowa lub NO-GO.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-PAIN-P08`.
 
 ## Stanowisko badawcze
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+Przegląd źródeł, bez rekrutacji; historyczne ST-07 nie jest wymaganiem.
 
 ## Aplikacje
 

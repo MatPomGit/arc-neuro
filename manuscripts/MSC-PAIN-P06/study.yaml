@@ -1,25 +1,29 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
+# Uzgodnione z main.tex, protokołem/roadmapą i PROGRAM.md; null oznacza brak zatwierdzonej wartości.
 {
   "schema_version": 1,
   "paper_id": "MSC-PAIN-P06",
   "study_type": "simulation",
-  "research_question": null,
+  "research_question": "Które reguły agentowe generują szkodę niewinnych, proporcjonalną sankcję, zadośćuczynienie i pomoc?",
   "hypotheses": [],
   "design": {
     "type": "Model agentowy wpływu karania i współczucia z jawnie zdefiniowanymi regułami sieciowymi.",
-    "unit_of_analysis": null,
+    "unit_of_analysis": "Syntetyczna sieć agentów, scenariusz i replikacja",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
-    "primary": null,
+    "primary": {
+      "name": "Mapa różnic polityk",
+      "unit": null,
+      "definition": "Warunkowe częstości odrębnych decyzji w syntetycznych scenariuszach i sieciach."
+    },
     "secondary": []
   },
   "analysis": {
     "methods": [
       "Proponowany plan analityczny: powtarzane symulacje z ziarnami losowymi i globalną analizą wrażliwości."
     ],
-    "validation": "Zakres: Model agentowy karania i współczucia w sieciach społecznych. Kandydacki punkt końcowy: Wrażliwość częstości sankcji i współczucia na sieć oraz koszt decyzji. Hierarchia nieuzgodniona w źródle. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "Istnieją prototypy polityk i prosta sieć syntetyczna; pełna analiza odporności i zamrożenie pozostają otwarte. P09 bada decyzje ludzi zależne od intencji, szkody i naprawy, bez utożsamiania ich z walidacją całej dynamiki sieci."
   },
   "evidence": {
     "empirical_results": "not_available",

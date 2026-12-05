@@ -11,3 +11,9 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## Integracja przeniesionych materiałów (2026-12-05)
+
+[Protokół](protocol.yaml), [lista zadań](TODO.md), [raport identyfikowalności](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_COVARIATE_STRESS_2026-10-19.md) i [wyniki wieloseedowe](../MSC-PAIN-P01/all_pain_manuscripts/simulations/results/m02_multiseed_ledger.csv) dokumentują wykonane analizy syntetyczne. Cztery pliki CSV odtworzono bajtowo; plan `study.md` uzgodniono z protokołem obliczeniowym. Przed zaliczeniem zadań należy sprawdzić odtwarzalność i odrębność od P07.
+
+Wspólna bibliografia LaTeX: [references.bib](../references.bib). Stan T01–T05 pozostaje bez zmian do odbioru na aktualnych dowodach. Kompilację i aktualizację PDF należy zweryfikować odrębnie.

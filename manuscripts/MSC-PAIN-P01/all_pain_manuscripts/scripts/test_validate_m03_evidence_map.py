@@ -3,7 +3,7 @@ import csv
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.validate_m03_evidence_map import audit, CHARTS
+from validate_m03_evidence_map import audit, CHARTS
 
 
 class EvidenceMapValidationTests(unittest.TestCase):
@@ -120,6 +120,14 @@ class EvidenceMapValidationTests(unittest.TestCase):
         self.write("candidate_sources_2026-10-28.csv", self.candidates)
         errors, _ = audit(self.root)
         self.assertTrue(any("unexpected formal screening" in v for v in errors))
+
+
+
+class MigratedEvidenceTests(unittest.TestCase):
+    def test_canonical_evidence_map(self):
+        errors, warnings = audit()
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 3)
 
 
 if __name__ == "__main__":

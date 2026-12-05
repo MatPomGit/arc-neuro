@@ -1,12 +1,14 @@
-# Dokumentacja ARC-PAIN
+# Dokumentacja ARC-PAIN — zasoby historyczne P01–P06
+
+Aktualny program obejmuje [dziesięć artykułów P01–P10](../../PROGRAM.md); rejestry poniżej zachowują dowody podprogramu M01–M06.
 
 ## Bieżący stan i praca
 
-- [Stan projektu, blokady i kolejność działań](../PROJECT_STATE.yaml).
-- [Sześć artykułów, aktualny stan i TODO](../manuscripts/README.md).
-- [Program i rozdzielenie wkładu](../manuscripts/PROGRAM.md).
+- [Historyczny stan P01–P06 i blokady](../PROJECT_STATE.yaml).
+- [Katalog manuskryptów ARC Neuro](../../../README.md).
+- [Program P01–P10 i rozdzielenie wkładu](../../PROGRAM.md).
 - [Pogłębiony audyt nowości i źródeł M01](M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md).
-- [Gotowość M01](../manuscripts/01_core_model/READINESS.md).
+- [Gotowość P01](../../READINESS.md).
 - [Czasopisma docelowe i warunki zgłoszenia](JOURNAL_TARGETS_2026-10-08.md).
 
 ## Dowody, metody i kontrola jakości
@@ -21,7 +23,7 @@
 
 ## Materiały źródłowe i datowane audyty
 
-Datowane dokumenty zachowują kontekst wykonanych przeglądów. Aktualny status odczytuj z PROJECT_STATE.yaml i READINESS.md.
+Datowane dokumenty zachowują kontekst wykonanych przeglądów. Stan historyczny odczytuj z PROJECT_STATE.yaml; bieżące zadania i bramki z PROGRAM.md oraz ROADMAP.md właściwego artykułu.
 
 - [Pierwotny zakres koncepcji](ARTICLE_SCOPE.md).
 - [Mapa literatury](LITERATURE_REVIEW_2026-10-08.md) i [rejestr wyszukiwania](SEARCH_LOG_2026-10-08.md).

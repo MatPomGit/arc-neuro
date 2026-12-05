@@ -1,8 +1,8 @@
 # ARC-PAIN: research governance and provenance
 
-This is the authoritative audit trail for the ARC-PAIN research process, adapted to six different article types. It complements (does not replace) PROJECT_STATE.yaml.
+This is the evidence audit trail for the legacy P01–P06 subprogramme (historical M01–M06). It complements the scoped PROJECT_STATE.yaml. The [current P01–P10 programme](../../PROGRAM.md) and individual roadmaps govern the ten-paper portfolio.
 
-Latest M01 source and novelty recheck: [audit](../docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md), [current source-level record](../manuscripts/01_core_model/SOURCE_RECHECK_2026-10-09.csv). Historical inspection levels are retained separately.
+Latest M01 source and novelty recheck: [audit](../docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md), [current source-level record](../../SOURCE_RECHECK_2026-10-09.csv). Historical inspection levels are retained separately.
 
 ## Records
 - claim_ledger.yaml: scoped, refutable scientific propositions; separate hypotheses, external evidence, and code-generated observations.
@@ -10,7 +10,7 @@ Latest M01 source and novelty recheck: [audit](../docs/M01_NOVELTY_SOURCE_RECHEC
 - risk_register.yaml: currently open scientific and reproducibility risks with documented exit criteria.
 - quality_manifest.yaml: status of every research-quality artifact, not a checklist falsely marked complete.
 - literature_search_log.yaml: imported historical targeted mapping and future systematic search runs.
-- citation_verification.csv and CITATION_AUDIT.md: a 39-key DOI, corrections and source-to-claim verification queue; initially every source is unverified.
+- citation_verification.csv and CITATION_AUDIT.md: historical DOI, corrections and source-to-claim verification queue; use each recorded verification state, not the initial state.
 - negative_results.md: valid failures and nulls; do not erase disconfirming outcomes.
 - decisions/ and deviations/: append-only scientific decisions and changes to frozen protocols.
 - ../protocols/: manuscript-specific methods, research gates, review protocols, and computational preregistration drafts.
@@ -21,7 +21,7 @@ Latest M01 source and novelty recheck: [audit](../docs/M01_NOVELTY_SOURCE_RECHEC
 - THEORETICAL: a proposed mechanism or formal deduction; cannot be promoted to an observed fact.
 - SYNTHETIC: a generated model/software output, useful for implementation tests, not for population-level human claims.
 - SECONDARY: genuinely extracted quantitative or qualitative published results; no registration without an executed extraction.
-- HUMAN: newly acquired observations; not planned; requires applicable ethics/governance review and data protection.
+- HUMAN: newly acquired observations; none acquired under this legacy programme. Prospective P07–P10 plans require applicable scientific/ethics/governance review and data protection before execution.
 
 **Trace:** CLAIM-ID -> EVIDENCE-ID -> source path -> generator/analysis commit -> locked protocol/configuration -> release manifest -> publication claim. If a link is unavailable, state unresolved, never invent a hash, approval or registration number.
 

@@ -6,14 +6,14 @@
 
 **Przedmiot:** Model agentowy karania i współczucia w sieciach społecznych.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Wynik główny:** mapa warunkowych częstości odrębnych polityk: szkody niewinnych, sankcji sprawcy, pomocy i naprawy w sieciach syntetycznych.
+- **Zakres i odrębność:** [protokół](protocol.yaml), [ODD](ODD.md) i prototypy sieciowe. P09 odpowiada za kontrasty intencji, szkody i naprawy w planowanych winietach; nie jest powtórzeniem wyników sieciowych.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+- **Powiązane MSC:** [P09](../MSC-PAIN-P09/study.md), [P01](../MSC-PAIN-P01/study.md).
 
 ## Stanowisko badawcze
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+Symulacja Python bez rekrutacji; historyczne ST-07 nie jest wymaganiem.
 
 ## Aplikacje
 

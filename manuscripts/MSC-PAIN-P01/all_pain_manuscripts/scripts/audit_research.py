@@ -13,15 +13,44 @@ except ImportError as exc:
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {f"M{i:02}" for i in range(1, 7)}
+LEGACY_FOLDERS = (
+    "01_core_model", "02_future_anxiety", "03_morality_religiosity",
+    "04_defensive_beliefs", "05_neurocognitive", "06_dyadic_dynamics",
+)
+
+
+def manuscript_dirs(root: Path):
+    if root.resolve() == ROOT:
+        return [ROOT.parent.parent / f"MSC-PAIN-P{i:02}" for i in range(1, 7)]
+    return [root / "manuscripts" / name for name in LEGACY_FOLDERS]
+
+
+def resolve_path(root: Path, relative: str):
+    """Resolve historical ledger paths to the sole canonical ARC files.
+
+    Explicit fixture roots retain the historical layout. Do not copy or
+    regenerate evidence merely to satisfy the audit.
+    """
+    if root.resolve() == ROOT:
+        if relative == "manuscripts/references.bib":
+            return ROOT.parent.parent / "references.bib"
+        for i, folder in enumerate(manuscript_dirs(root), 1):
+            for prefix in (f"manuscripts/{LEGACY_FOLDERS[i-1]}", f"protocols/M{i:02}"):
+                if relative == prefix:
+                    return folder
+                if relative.startswith(prefix + "/"):
+                    return folder / relative[len(prefix)+1:]
+    return root / relative
+
 
 def load(root: Path, relative: str):
-    with (root / relative).open(encoding="utf-8") as stream:
+    with resolve_path(root, relative).open(encoding="utf-8") as stream:
         return yaml.safe_load(stream)
 
 def require_file(root: Path, path, errors: list[str], source: str):
     if not isinstance(path, str) or not path:
         errors.append(f"{source}: invalid path")
-    elif not (root / path).exists():
+    elif not resolve_path(root, path).exists():
         errors.append(f"{source}: missing {path}")
 
 def ensure_unique(rows, label: str, errors: list[str]):
@@ -69,7 +98,7 @@ def audit(root: Path = ROOT) -> list[str]:
         if "not_submitted" not in str(paper.get("target_venue_status")):
             errors.append(f"{mid}: venue status requires manual publication review")
         require_file(root, owner.get("protocol"), errors, f"{mid} protocol")
-        if (root / str(owner.get("protocol"))).exists():
+        if resolve_path(root, str(owner.get("protocol"))).exists():
             protocol = load(root, owner["protocol"])
             if protocol.get("id") != mid or protocol.get("status") != "draft_not_preregistered":
                 errors.append(f"{mid}: protocol ID/status not validated")
@@ -123,25 +152,29 @@ def audit(root: Path = ROOT) -> list[str]:
     }
     for path, required_fields in schema.items():
         require_file(root, path, errors, "extraction schema")
-        if (root / path).is_file():
-            with (root / path).open(encoding="utf-8", newline="") as source:
+        if resolve_path(root, path).is_file():
+            with resolve_path(root, path).open(encoding="utf-8", newline="") as source:
                 headers = next(csv.reader(source), [])
             if any(field not in headers for field in required_fields):
                 errors.append(f"{path}: incomplete required schema")
 
-    bib = root / "manuscripts/references.bib"
+    bib = resolve_path(root, "manuscripts/references.bib")
     require_file(root, "manuscripts/references.bib", errors, "bibliography")
     if bib.exists():
         keys = set(re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", bib.read_text(encoding="utf-8")))
         cites = re.compile(r"\\(?:paren|text|auto|foot|super)?cite(?:\[[^\]]*\]){0,2}\{([^}]+)\}")
-        for path in sorted((root / "manuscripts").glob("0*/**/*.tex")):
+        for path in sorted(
+            path for folder in manuscript_dirs(root)
+            for path in [folder / "main.tex", *folder.glob("sections/**/*.tex"), *folder.glob("figures/**/*.tex")]
+            if path.is_file()
+        ):
             content = path.read_text(encoding="utf-8")
             for group in cites.findall(content):
                 for key in group.split(","):
                     if key.strip() not in keys:
-                        errors.append(f"{path.relative_to(root)}: citation missing {key.strip()}")
+                        errors.append(f"{path}: citation missing {key.strip()}")
             if "**" in content:
-                errors.append(f"{path.relative_to(root)}: Markdown syntax in LaTeX")
+                errors.append(f"{path}: Markdown syntax in LaTeX")
 
     citation_path = root / "research/citation_verification.csv"
     require_file(root, "research/citation_verification.csv", errors, "citation verification")

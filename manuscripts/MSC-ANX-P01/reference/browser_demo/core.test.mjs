@@ -52,6 +52,16 @@ test("deadline and clock validation",()=>{
  assert.equal(eventTimeStatus(120,180,100),"invalid");
  assert.equal(eventTimeStatus(Date.now(),130,100),"invalid");
 });
+test("queued untimed choice preserves response and event RT",()=>{
+ const t=new Trial(m.decisions[0]);t.show(100);
+ assert.equal(eventTimeStatus(120,180,100,false),"valid");
+ assert.equal(eventTimeStatus(99,180,100,false),"early");
+ assert.equal(eventTimeStatus(190,180,100,false),"invalid");
+ assert.equal(eventTimeStatus(NaN,180,100,false),"invalid");
+ assert.equal(eventTimeStatus(120,180,100,true),"invalid");
+ const r=t.answer("left",120);assert.equal(r.response,"left");
+ assert.equal(r.rt_ms,20);assert.equal(r.technical_error,false);
+});
 test("task skips and decision order",()=>{
  const rows=schedule(m), first=skipTask(rows,0);
  assert.equal(first.skipped.length,m.task_order[0]==="switching"?240:96);

@@ -1,0 +1,49 @@
+schema_version: 1
+scope: legacy_P01_P06_only
+# Current P01-P10 ownership: ../../PROGRAM.md. Historical claim IDs are retained for evidence traceability.
+updated: 2026-10-08
+status: prospective_conditional_ownership_not_submissions
+policy: "One primary novel claim owner per paper; shared literature is disclosed; never repeat an independent result as new in multiple papers."
+manuscripts:
+  - id: M01
+    role: integrative_theory
+    primary_claim_owner: CL-M01-01
+    protocol: protocols/M01/protocol.yaml
+    stage: full_conceptual_draft_pending_independent_review
+    dependency: verified_source_and_novelty_audit
+    no_go: "No distinct theoretical contribution beyond generalized compensation, just-world beliefs and ordinary norm enforcement."
+  - id: M02
+    role: mathematical_choice_identifiability
+    primary_claim_owner: CL-M02-01
+    protocol: protocols/M02/protocol.yaml
+    stage: exploratory_toy_simulation
+    dependency: multi_seed_free_parameter_recovery
+    no_go: "Only correct recovery under fixed known parameters, no new identification result."
+  - id: M03
+    role: religious_moral_scoping_review
+    primary_claim_owner: CL-M03-01
+    protocol: protocols/M03/protocol.yaml
+    stage: historical_targeted_mapping_only
+    dependency: true_database_search_screening
+    no_go: "Cannot chart independent religious agency effects and distinguish culpable vs innocent targets."
+  - id: M04
+    role: empirical_secondary_paired_meta_analysis_conditional
+    primary_claim_owner: CL-M04-01
+    protocol: protocols/M04/protocol.yaml
+    stage: pre_extraction_feasibility
+    dependency: comparable_paired_effects_and_covariance
+    no_go: "Too few independent eligible contrasts; pivot to conceptual review or stop."
+  - id: M05
+    role: neurocognitive_reverse_inference_critical_review
+    primary_claim_owner: CL-M05-01
+    protocol: protocols/M05/protocol.yaml
+    stage: pre_evidence_matrix
+    dependency: task_contrast_specific_novelty
+    no_go: "No new methodological insight beyond prior reverse-inference critiques; merge into M01."
+  - id: M06
+    role: competing_social_policy_agent_simulation
+    primary_claim_owner: CL-M06-01
+    protocol: protocols/M06/protocol.yaml
+    stage: exploratory_networked_toy_simulation
+    dependency: completed_odd_and_ablations_and_multiseed
+    no_go: "Only hard-coded propagation patterns and no discriminating computational result."

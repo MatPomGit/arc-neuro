@@ -11,3 +11,9 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## Integracja przeniesionych materiałów (2026-12-05)
+
+[Rejestr gotowości](READINESS.md), [audyt twierdzeń](SOURCE_CLAIM_AUDIT_2026-10-09.csv), [ponowna kontrola źródeł](SOURCE_RECHECK_2026-10-09.csv) i moduły `sections/` dokumentują rozwinięty szkic teoretyczny. Do T01 pozostaje ocena odrębności i nowości; do T02 pełnotekstowa weryfikacja cytowań. Wcześniejszy audyt nie stanowi niezależnej akceptacji naukowej.
+
+Wspólna bibliografia LaTeX: [references.bib](../references.bib). Stan T01–T05 pozostaje bez zmian do odbioru na aktualnych dowodach. Kompilację i aktualizację PDF należy zweryfikować odrębnie.

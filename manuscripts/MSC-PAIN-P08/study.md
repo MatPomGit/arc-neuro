@@ -6,9 +6,9 @@
 
 **Przedmiot:** Rozbieżność aktualizacji faktów i norm moralnych.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Wynik główny:** interakcja warunku korekty, czasu i rodzaju oceny.
+- **Zakres i odrębność:** jedyny prospektywny eksperyment korekty w programie; [P04](../MSC-PAIN-P04/study.md) analizuje dane zastane. [Historyczna opcja P04](../MSC-PAIN-P04/ONLINE_CORRECTION_STUDY_OPTION.md) dostarcza materiału projektowego.
+- **Metodologia:** Pomiar przed i po korekcie względem neutralnej kontroli. Przed zamrożeniem uzasadnić wspólną metrykę zmian, rzetelność i efekty sufitowe; zgodnie z [manuskryptem](main.tex). Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
 - **Powiązane MSC:** `MSC-PAIN-P04`.
 
 ## Stanowisko badawcze

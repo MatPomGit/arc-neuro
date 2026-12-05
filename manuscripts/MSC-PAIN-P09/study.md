@@ -6,9 +6,9 @@
 
 **Przedmiot:** Polityki decyzyjne zależne od odpowiedzialności sprawcy.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Wynik główny:** różnica prawdopodobieństw wyboru sankcji dla intencji umyślnej i nieumyślnej przy tej samej szkodzie (H1).
+- **Zakres i odrębność:** [P06](../MSC-PAIN-P06/study.md) bada sieci syntetyczne, P09 decyzje ludzi zależne od odpowiedzialności; [P03](../MSC-PAIN-P03/study.md) syntetyzuje religijność i delegowanie sankcji.
+- **Metodologia:** Najpierw symulacyjna ocena rozróżnialności polityk; następnie warunkowy eksperyment intencja × szkoda × naprawa, po GO i zgodach. Sankcję, naprawę i współczucie mierzyć oddzielnie. Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
 - **Powiązane MSC:** `MSC-PAIN-P06`.
 
 ## Stanowisko badawcze

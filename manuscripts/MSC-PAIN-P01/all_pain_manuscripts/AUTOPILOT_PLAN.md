@@ -1,9 +1,11 @@
-# Plan realizacji: arc-pain
+# Historyczny plan realizacji: arc-pain
+
+**ARCHIWUM (2026-12-05):** dokument opisuje snapshot z 13.10.2026 i wyłącznie dawny podprogram M01–M06. Symbole P01–P10 w tabeli oznaczają historyczne identyfikatory zadań, a nie artykuły MSC-PAIN-P01–P10. Dokument nie jest aktywną kolejką. Bieżące zadania i zakresy: [PROGRAM.md](../PROGRAM.md) oraz ROADMAP.md każdego artykułu. Nie uruchamiać dawnych zadań ponownie bez uzgodnienia z aktualnymi dowodami.
 
 **Wersja dokumentu: 1.0.0. Data: 2026-10-13.**
 **Status: plan prac, zadania poniżej nie są oznaczone jako wykonane.**
 
-Plan jest rozwinięciem aktualnego PROJECT_STATE.yaml i istniejących protokołów. Nie zmienia hipotez, kryteriów, zamrożonych metod ani statusu zgłoszeń. Źródła naukowe oraz dowody pozostają w dotychczasowych rejestrach. Przed następnym wykonaniem odczytaj bieżący main i sprawdź zmiany wobec tego snapshotu.
+Plan jest rozwinięciem aktualnego PROJECT_STATE.yaml i istniejących protokołów. Nie zmienia hipotez, kryteriów, zamrożonych metod ani statusu zgłoszeń. Źródła naukowe oraz dowody pozostają w dotychczasowych rejestrach. Przed wykorzystaniem historycznych ustaleń porównaj je z bieżącym main i właściwą roadmapą.
 
 **Przeanalizowany main SHA:** `688512bc54a30173fd5fddb4b2b325d573e20fa7`
 

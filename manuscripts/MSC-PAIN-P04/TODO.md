@@ -4,7 +4,6 @@ Status: meta-analysis feasibility only; no pooled effects.
 - [ ] P0: determine dependence, covariance, effect comparability and risk of bias. Acceptance criterion: defensible extraction plan.
 - [ ] P1: preregister only if feasible; otherwise pivot or stop. Acceptance criterion: documented publication decision.
 
-## Conditional online experiment extension (proposal, 2026-10-09)
+## Historical online experiment option (transferred 2026-12-05)
 
-[Fact-correction versus moral-updating option](ONLINE_CORRECTION_STUDY_OPTION.md). Remains separate from the M04 **secondary** meta-analysis and its evidence criteria.
-- [ ] **P2** After meta-analysis feasibility decision, evaluate independent randomized-study contribution and seek prospective governance/preregistration if explicitly adopted.
+[Original option](ONLINE_CORRECTION_STUDY_OPTION.md) is design input to [P08](../MSC-PAIN-P08/study.md). The P08 roadmap owns the prospective primary experiment. P04 retains the secondary-evidence tasks above, including the qualitative or NO-GO alternative.

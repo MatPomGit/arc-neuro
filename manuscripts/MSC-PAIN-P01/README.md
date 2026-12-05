@@ -1,4 +1,11 @@
-# M01: Deserved Suffering and Imposed Hardship: A Competing-Pathways Conceptual Framework
+# MSC-PAIN-P01 | Deserved Suffering and Imposed Hardship: A Competing-Pathways Conceptual Framework
+
+**Tytuł katalogowy:** Od zasługiwania na cierpienie do narzucania wyrzeczeń innym: teoria
+
+**Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+**Etap katalogowy:** ACTIVE. **Rodzaj:** MANUSCRIPT.
+
 
 **Publication classification:** **NON-EMPIRICAL — integrative conceptual theory**.  
 **Current stage:** full theoretical draft prepared, awaiting external source audit, independent novelty review and PDF inspection. NOT submitted.  
@@ -16,20 +23,20 @@
 
 **Submission gate:** Complete a sustained nonredundant theory with competing causal graphs, measurable construct definitions, discriminating predictions, source audit and prospective falsification criteria. If this collapses to a familiar theory, reframe as an integrative review instead.
 
-Full six-paper [journal selection and publisher sources](../../docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Full six-paper [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Full manuscript and publication-readiness records
 
 - [Ten-section LaTeX theory manuscript](main.tex)
 - [Conceptual pathway figure](figures/conditional_paths.tex)
-- [Source-specific SciSpace audit and research questions](../../docs/M01_SCISPACE_LITERATURE_2026-10-08.md)
+- [Source-specific SciSpace audit and research questions](../MSC-PAIN-P01/all_pain_manuscripts/docs/M01_SCISPACE_LITERATURE_2026-10-08.md)
 - [Scientific claim and bibliography evidence map](claim_evidence_matrix.csv)
-- [Bibliographic metadata ledger with M01's 26 currently cited references with verified bibliographic metadata](../../research/citation_verification.csv)
+- [Bibliographic metadata ledger with M01's 26 currently cited references with verified bibliographic metadata](../MSC-PAIN-P01/all_pain_manuscripts/research/citation_verification.csv)
 - [Readiness checklist and unresolved gates](READINESS.md)
 - [Internal adversarial peer-review preparation, R1–R7](PEER_REVIEW_PREP.md)
 - [Point-by-point responses, with remaining scientific gates](REVIEW_RESPONSE_R1_R7.md)
-- [Second-pass novelty assessment](../../docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md)
-- [Follow-up novelty/source audit](../../docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md)
+- [Second-pass novelty assessment](../MSC-PAIN-P01/all_pain_manuscripts/docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md)
+- [Follow-up novelty/source audit](../MSC-PAIN-P01/all_pain_manuscripts/docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md)
 - [Current source recheck, including access limits](SOURCE_RECHECK_2026-10-09.csv)
 - [Historical 25-source claim-boundary audit](SOURCE_CLAIM_AUDIT_2026-10-09.csv)
 - [Editorial PDF and journal preflight](EDITORIAL_PREFLIGHT_2026-10-09.md)
@@ -39,10 +46,10 @@ The manuscript is now substantially drafted but its new causal bridge remains un
 
 ## Protocol and scientific traceability
 
-- [M01 manuscript-specific draft protocol](../../protocols/M01/protocol.yaml)
-- [Evidence and claim ownership registry](../../research/claim_ledger.yaml)
-- [Research governance and publication gates](../../docs/research_quality_readme.md)
-- [Paper submission checklist](../../docs/publication_release_checklist.md)
+- [M01 manuscript-specific draft protocol](protocol.yaml)
+- [Evidence and claim ownership registry](../MSC-PAIN-P01/all_pain_manuscripts/research/claim_ledger.yaml)
+- [Research governance and publication gates](../MSC-PAIN-P01/all_pain_manuscripts/docs/research_quality_readme.md)
+- [Paper submission checklist](../MSC-PAIN-P01/all_pain_manuscripts/docs/publication_release_checklist.md)
 
 The protocol is not externally preregistered and the article is not submission-ready.
 
@@ -58,6 +65,6 @@ Critical integrative theory, construct differentiation, competing DAGs and expli
 
 Primary contribution is conditional theorizing; a literature map is not a completed systematic review.
 
-See [comprehensive critical evidence map](../../docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../PROGRAM.md), [LaTeX entrypoint](main.tex), [ten separate TeX sections](sections/), and [shared bibliography](../references.bib).
+See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../MSC-PAIN-P01/PROGRAM.md), [LaTeX entrypoint](main.tex), [ten separate TeX sections](sections/), and [shared bibliography](../references.bib).
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
