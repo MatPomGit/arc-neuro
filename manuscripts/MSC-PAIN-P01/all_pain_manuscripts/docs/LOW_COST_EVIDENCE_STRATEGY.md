@@ -21,9 +21,9 @@ Free software is not free research: recruitment, attrition, respondent bias, eth
 - Avoid coerced participation by students the investigator teaches or assesses; document voluntary sampling and external validity limits.
 - A study requiring human participants remains subject to appropriate institutional/ethics determination regardless of venue or payment.
 
-## Current programme: do **not** add participant studies
+## Historical non-recruiting paths P01–P06
 
-`AGENTS.md` explicitly states no new human experiments are authorized/planned. Six manuscripts already have defensible **non-recruitment** paths:
+As of 2026-12-05, the [current ten-paper programme](../../PROGRAM.md) retains six **non-recruiting** paths. P07–P09 are prospective human-study plans and P10 prospective coder validation; no execution is authorized by this document.
 
 | Paper | Lowest-cost scientific path | Online participants |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Free software is not free research: recruitment, attrition, respondent bias, eth
 | M05 neurocognitive inference | Critical evidence synthesis with task-specific contrasts | **Not needed** |
 | M06 social policy | Open, tested agent-based dynamics and robustness against rival policies | **Not needed** |
 
-Earlier [online study ideas](ONLINE_SURVEY_EXTENSION_MATRIX.md) and the M02/M04 questionnaires are **future optional separate studies**, not additions to current recruitment TODOs. Do not convert M02 into a survey or M04 into an unplanned new empirical article unless a specific unanswerable gap and independent contribution are documented.
+Earlier [online study ideas](ONLINE_SURVEY_EXTENSION_MATRIX.md) and the M02/M04 questionnaires are **historical design inputs** to P07/P08; their active tasks belong to the separate paper roadmaps. No recruitment is authorized. Do not convert M02 into a survey or M04 into an unplanned new empirical article unless a specific unanswerable gap and independent contribution are documented.
 
 - [ ] P0: complete existing provenance, source, computation and reviewer-readiness TODOs.
 - [ ] P0: treat new online recruitment as NO-GO by default.
