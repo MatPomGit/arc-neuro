@@ -6,9 +6,9 @@
 
 **Przedmiot:** Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Wynik główny:** różnica alf Krippendorffa dla dwóch instrukcji kodowania.
+- **Zakres i odrębność:** P10 waliduje procedurę audytu, a [P05](../MSC-PAIN-P05/study.md) syntetyzuje dowody neuronaukowe. Materiały wykorzystane do rozwoju rubryki nie stanowią niezależnego zbioru walidacyjnego.
+- **Metodologia:** Losowy przydział instrukcji niezależnym koderom, równoległe formy, niepewność z uwzględnieniem publikacji oraz niezależny klucz trafności. Przed rozpoczęciem potwierdzić prawa do korpusu i wymagane zgody. Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
 - **Powiązane MSC:** `MSC-PAIN-P05`.
 
 ## Stanowisko badawcze
