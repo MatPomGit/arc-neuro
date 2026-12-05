@@ -1,6 +1,8 @@
 # MSC-PAIN-P02 — Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu
 
-**Program:** `arc-neuro` · **obszar:** `affect` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `SYNTHETIC_ONLY`.
+**Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap katalogowy:** `SYNTHETIC_ONLY`.
+
+Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 
 ## Projekt badania
 
@@ -31,3 +33,7 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Stan realizacji (2026-12-05)
+
+Zachowane eksploracyjne symulacje czterech generatorów, odzyskiwanie modeli i parametrów, ledger 2304 wierszy oraz 1728 dopasowań stresowych. Brak zamrożenia i ludzkiej walidacji. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Zamrożenie modelu, odtwarzanie ledgerów i brakujące kontrole identyfikowalności. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.

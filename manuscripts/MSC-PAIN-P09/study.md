@@ -1,6 +1,8 @@
 # MSC-PAIN-P09 — Polityki decyzyjne zależne od odpowiedzialności sprawcy
 
-**Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_REVIEW`.
+**Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap katalogowy:** `IDEA_REVIEW`.
+
+Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 
 ## Projekt badania
 
@@ -17,7 +19,7 @@
 
 ## Aplikacje
 
-- **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+- **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, historyczna decyzja dotycząca propozycji narzędzia `RESEARCH_GO` (nie GO badania); status źródłowy repozytorium `PLANNED_NOT_CREATED`.
 
 ## Biblioteki
 
@@ -30,3 +32,7 @@
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Stan realizacji (2026-12-05)
+
+Szkic winiet intencja × szkoda × naprawa; brak osobnej symulacji P09 oraz gotowych materiałów. Wyniki P06 są odrębne. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Rozróżnialność polityk w symulacji, następnie decyzja o winietach. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
