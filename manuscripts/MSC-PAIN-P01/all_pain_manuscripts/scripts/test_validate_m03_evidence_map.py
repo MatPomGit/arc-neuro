@@ -122,12 +122,13 @@ class EvidenceMapValidationTests(unittest.TestCase):
         self.assertTrue(any("unexpected formal screening" in v for v in errors))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class MigratedEvidenceTests(unittest.TestCase):
     def test_canonical_evidence_map(self):
         errors, warnings = audit()
         self.assertEqual(errors, [])
         self.assertEqual(len(warnings), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

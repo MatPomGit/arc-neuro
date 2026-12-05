@@ -6,14 +6,17 @@
 
 **Przedmiot:** Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+- **Wynik główny:** macierz odzyskiwania i pomyłek modeli, log loss w scenariuszach odłożonych, błąd parametrów oraz przedziały niepewności w niezależnie inicjalizowanych symulacjach.
+- **Zakres i odrębność:** cztery generatory (niepewność, antycypowana strata, moralne zasługiwanie, niemoralna wartość wysiłku) i model zerowy; odrębność od P07 pozostaje do sprawdzenia.
+- **Metodologia:** zgodnie z [protokołem](protocol.yaml) krzyżować nagrodę, koszt, niepewność, stratę i zasługiwanie. Sprawdzić swobodną temperaturę, korelację i błąd pomiaru cech, błędną specyfikację generatora, rozmiar próby i predykcję w odłożonych scenariuszach.
+- **Kryterium NO-GO:** nierozróżnialność generatorów lub parametrów jest wynikiem formalnym, nie dowodem mechanizmu psychologicznego.
+- **Dowody:** [TODO](TODO.md) i [ROADMAP](ROADMAP.md) dokumentują historyczny prototyp i audyty eksploracyjne. Odtwarzalność aktualnego SHA, zamrożenie projektu i nowość nadal wymagają odbioru.
+- **Powiązane MSC:** P07, porównanie zakresów wymagane przed GO.
+
 
 ## Stanowisko badawcze
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+Aktualny protokół obejmuje wyłącznie symulacje Python. Historyczna propozycja ST-07 nie jest wymaganiem tej pracy. Ewentualne badanie ludzi wymaga osobnego protokołu i GO.
 
 ## Aplikacje
 

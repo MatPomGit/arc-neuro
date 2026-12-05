@@ -6,14 +6,16 @@
 
 **Przedmiot:** Religijność, normy moralne, karanie i współczucie.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+- **Wynik główny:** ustrukturyzowana mapa dowodów oddzielająca delegowanie kary nadprzyrodzonej od osobistego egzekwowania norm oraz skutki zależne od winy i roli celu.
+- **Zakres i odrębność:** religijność, treść norm, współczucie i karanie; odrębnie sprawcy, niewinni i ofiary. W razie braku odrębnej literatury rozważyć konsolidację z P01 zgodnie z protokołem.
+- **Metodologia:** przegląd zakresowy PCC według [protokołu](protocol.yaml) i [planu wyszukiwania](SEARCH_PLAN.md); zapisać wykonane zapytania i eksporty, deduplikację, selekcję tytułów/abstraktów i pełnych tekstów, przyczyny wykluczeń oraz ekstrakcję kraju, miar, norm, celu i wyników. Raportować zbieżności i rozbieżności bez zbiorczego wnioskowania przyczynowego.
+- **Dowody:** częściowy audyt literatury i macierze opisane w [ROADMAP](ROADMAP.md); formalne wyszukiwanie i pełna selekcja pozostają do wykonania. PRISMA-ScR wymaga rzeczywistych uzgodnionych liczebności.
+- **Powiązane MSC:** P01, warunkowa konsolidacja przy braku odrębnego wkładu.
+
 
 ## Stanowisko badawcze
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+Aktualny protokół dotyczy przeglądu literatury, bez rekrutacji. Historyczna propozycja ST-07 nie jest wymaganiem tej pracy. Ewentualny projekt z uczestnikami wymaga odrębnego protokołu i GO.
 
 ## Aplikacje
 

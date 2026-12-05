@@ -151,9 +151,6 @@ class StudyChartValidationTests(unittest.TestCase):
         errors, _ = self.validate_rows([self.study(report_doi="10.not-a-doi")])
         self.assertTrue(any("DOI" in error for error in errors))
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class MigratedScreeningTests(unittest.TestCase):
     def test_canonical_screening_and_chart(self):
@@ -161,3 +158,7 @@ class MigratedScreeningTests(unittest.TestCase):
         errors, warnings = validate_chart()
         self.assertEqual(errors, [])
         self.assertTrue(any('SOURCE_N_DF_CONFLICT' in item for item in warnings))
+
+
+if __name__ == "__main__":
+    unittest.main()
