@@ -13,3 +13,7 @@ O przynależności projektu decydują główna hipoteza, zmienne zależne i rodz
 Manuskrypt, zamrożony protokół, prerejestracja, plan analiz, dane i rejestr dowodów należą do repozytorium projektu. ARC utrzymuje tylko dozwolone metadane i odnośniki. Prywatne projekty i ich SHA nie są zapisywane w repozytorium publicznym bez odrębnego zatwierdzenia. Statusy wyników, recenzji i publikacji wymagają wiarygodnego potwierdzenia.
 
 Syntetyczne dane i testy oprogramowania nie są dowodem empirycznej skuteczności metody u człowieka. Projekt badawczy spełnia własne wymogi etyczne, metodologiczne i prawne.
+
+## Program MSC-PAIN
+
+[Program P01–P10](manuscripts/MSC-PAIN-P01/PROGRAM.md) opisuje aktualny zakres i rozdzielenie dziesięciu lokalnych manuskryptów. Stan realizacji i dowody są w indywidualnych ROADMAP.md, a status publikacji w paper.json. Nie jest to wpis do zatwierdzonego publicznego portfolio ani zgoda na rekrutację lub publikację.

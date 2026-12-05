@@ -26,7 +26,7 @@ Agents sample an action using competing utility scores. For population runs, all
 Default population experiment: 12 agents, 40 rounds, pseudorandom seed 602, ring topology. Initial norm is zero; resources begin at one. Contextual role/compassion/restoration differences follow deterministic index patterns; these are *convenience settings*, not a representative population.
 
 ## 6. Input data
-No real participants, questionnaires, social network data or clinical measurements. Context and coefficient values are programmed; implementation: simulations/arc_pain/agent_model.py, with runner simulations/run_benchmarks.py.
+No real participants, questionnaires, social network data or clinical measurements. Context and coefficient values are programmed; implementation: [agent_model.py](../MSC-PAIN-P01/all_pain_manuscripts/simulations/arc_pain/agent_model.py), with [runner](../MSC-PAIN-P01/all_pain_manuscripts/simulations/run_benchmarks.py).
 
 ## 7. Submodels
 Available actions: neutral, help, restitution (if feasible), sanction (if culpable) and avoidable innocent burden (if feasible/authority allows). Rival policies: transfer, scarcity, retribution, care, restoration, random. Resource and transfer-norm dynamics are hard-coded; see update(), probabilities(), simulate_population() for exact semantics.
@@ -41,3 +41,5 @@ Available actions: neutral, help, restitution (if feasible), sanction (if culpab
 - [ ] Baseline null world, no-neighbor network, alternative update dynamics and ablation.
 - [ ] Validation of any proposed real-world analogy against external evidence.
 - [ ] Released immutable run manifest and checksum for all reported figures.
+
+Current partial acceptance and open robustness requirements: [ROADMAP](ROADMAP.md). Historical ODD version 0.1 and model semantics are unchanged.

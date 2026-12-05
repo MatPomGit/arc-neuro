@@ -7,10 +7,10 @@
 **Etap katalogowy:** SYNTHETIC_ONLY. **Rodzaj:** MANUSCRIPT.
 
 
-**Publication classification:** **NON-EMPIRICAL — planned computational agent-based modeling**.  
-**Current stage:** literature-reviewed research specification, NOT a complete submitted paper.  
+**Publication classification:** **NON-EMPIRICAL — exploratory computational agent-based modeling**.  
+**Current stage:** Exploratory policy-grid and networked-agent prototype with draft ODD; complete robustness analysis pending. Not submitted.  
 **Human participant recruitment:** **NO**.  
-**ARC-PAIN new empirical results:** **NONE**.
+**New human empirical results in this paper:** **NONE**.
 
 ## Target journal and submission gate
 
@@ -23,7 +23,7 @@
 
 **Submission gate:** Document model using ODD (Overview, Design concepts, Details); supply fully reproducible multi-agent code, substantive baselines, parameter recovery/equivalence, multi-seed uncertainty, alternative interaction networks, ablations and social relevance. Compare against established generalized compensation and avoid treating hard-coded social contagion as a finding.
 
-Full six-paper [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Historical P01–P06 [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Protocol and scientific traceability
 
@@ -56,3 +56,7 @@ See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/d
 - [Synthetic diagnostic results](../MSC-PAIN-P01/all_pain_manuscripts/docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md)
 
 **Scope limitation:** a deterministic-seed synchronous networked-agent toy has now been added, with separate states per synthetic agent and observations of neighbors' previous actions. Interpersonal parameters, agent roles and networks are stipulated, not independently calibrated; this is not evidence about real dyads.
+
+## Aktualny stan (2026-12-05)
+
+Prototyp sześciu polityk, 32 konteksty, sieć 12 agentów i 40 rund oraz roboczy ODD. Pełne ablacje i walidacja pozostają otwarte. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../MSC-PAIN-P01/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P06.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

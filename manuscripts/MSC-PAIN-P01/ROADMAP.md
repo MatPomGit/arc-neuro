@@ -1,19 +1,37 @@
 # ROADMAP — MSC-PAIN-P01
 
-Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: ACTIVE; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody; nie duplikować prac. Nie wskazano dedykowanego Issue w tej iteracji.
+Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: ACTIVE; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
 
-| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
-| --- | --- | --- | --- | --- |
-| T01 | Zdefiniować zasługiwanie na cierpienie, narzucanie wyrzeczeń i konkurencyjne mechanizmy; zbudować mapę twierdzeń teoretycznych. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
-| T02 | Przeprowadzić reprodukowalny audyt źródeł i kontrprzykładów; rozdzielić normy opisowe, moralne i mechanizmy psychologiczne. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED |
-| T03 | Sformalizować falsyfikowalne przewidywania i relacje z P02–P10; nie traktować teorii jako wyniku empirycznego. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED |
-| T04 | Przygotować syntezę i audyt logiczny; weryfikować każde twierdzenie względem źródła. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED |
-| T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | BLOCKED |
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+| --- | --- | --- | --- | --- | --- |
+| T01 | Zdefiniować zasługiwanie na cierpienie, narzucanie wyrzeczeń i konkurencyjne mechanizmy; zbudować mapę twierdzeń teoretycznych. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [READINESS](READINESS.md), [macierz twierdzeń](claim_evidence_matrix.csv), definicje SSD/MH/ISN/OSI; odrębność niezatwierdzona. |
+| T02 | Przeprowadzić reprodukowalny audyt źródeł i kontrprzykładów; rozdzielić normy opisowe, moralne i mechanizmy psychologiczne. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [Audyt 25 źródeł](SOURCE_CLAIM_AUDIT_2026-10-09.csv) i [27-rekordowy recheck](SOURCE_RECHECK_2026-10-09.csv); pełnotekstowa kontrola i corrigenda otwarte. |
+| T03 | Sformalizować falsyfikowalne przewidywania i relacje z P02–P10; nie traktować teorii jako wyniku empirycznego. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [Propozycje i kontrprzykłady](sections/04_hypotheses.tex), [operacjonalizacja](sections/09_construct_operationalization.tex), [program P01–P10](PROGRAM.md); niezależna ocena przewidywań otwarta. |
+| T04 | Przygotować syntezę i audyt logiczny; weryfikować każde twierdzenie względem źródła. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Szkic](main.tex), [odpowiedzi R1–R7](REVIEW_RESPONSE_R1_R7.md); audyt logiczny i nowość wymagają odbioru. |
+| T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI kompilacja PASS na scalonym PR #117; końcowa recenzja, PDF i deklaracje otwarte. |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+## Odbiór istniejących artefaktów (2026-12-05)
 
-## Integracja przeniesionych materiałów (2026-12-05)
+Stan: **Rozbudowany szkic teoretyczny; audyty wewnętrzne**. Dziesięć sekcji teorii, schemat wektorowy, osiem propozycji, siedem przypadków konceptualnych, 13 wierszy macierzy twierdzeń oraz audyty 25 i 27 źródeł. Niezależna ocena nowości i pełnych tekstów pozostaje otwarta.
 
-[Rejestr gotowości](READINESS.md), [audyt twierdzeń](SOURCE_CLAIM_AUDIT_2026-10-09.csv), [ponowna kontrola źródeł](SOURCE_RECHECK_2026-10-09.csv) i moduły `sections/` dokumentują rozwinięty szkic teoretyczny. Do T01 pozostaje ocena odrębności i nowości; do T02 pełnotekstowa weryfikacja cytowań. Wcześniejszy audyt nie stanowi niezależnej akceptacji naukowej.
+Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P01), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
 
-Wspólna bibliografia LaTeX: [references.bib](../references.bib). Stan T01–T05 pozostaje bez zmian do odbioru na aktualnych dowodach. Kompilację i aktualizację PDF należy zweryfikować odrębnie.
+**Następne zadanie:** T01.3: Ocena odrębności i decyzja naukowa. Kryterium: Udokumentowana ocena nowości, GO/DEFER/STOP.
+
+## Podzadania wykonawcze (2026-12-05)
+
+T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+| --- | --- | --- | --- | --- | --- |
+| T01.1 | Definicje konstruktów i konkurencyjne ścieżki | Definicje SSD/MH/ISN/OSI oraz rywale opisane | — | PASS | [READINESS](READINESS.md), [graf](figures/conditional_paths.tex) |
+| T01.2 | Macierz twierdzeń | 13 wierszy twierdzenie–źródło/hipoteza | T01.1 | PASS | [CSV](claim_evidence_matrix.csv) |
+| T01.3 | Ocena odrębności i decyzja naukowa | Udokumentowana ocena nowości, GO/DEFER/STOP | T01.2 | NOT_VERIFIED | Niezależna ocena; wykorzystać [recheck](SOURCE_RECHECK_2026-10-09.csv) |
+| T02.1 | Historyczny audyt źródeł | Zachowane audyty 25 i 27 rekordów z poziomami dostępu | — | PASS | [Audyt](SOURCE_CLAIM_AUDIT_2026-10-09.csv), [recheck](SOURCE_RECHECK_2026-10-09.csv) |
+| T02.2 | Pozostała kontrola źródeł | Pełne teksty, corrigenda, decyzje dla każdego aktualnego cytowania | T01.3 | BLOCKED | [READINESS](READINESS.md); nie ponawiać zaliczonych kontroli |
+| T03.1 | Przewidywania i kontrprzykłady | 8 propozycji, 7 przypadków i definicje operacyjne w szkicu | — | PASS | [Propozycje](sections/04_hypotheses.tex), [przypadki](sections/07_discriminating_cases.tex), [operacjonalizacja](sections/09_construct_operationalization.tex) |
+| T03.2 | Odbiór rozróżnialności | Recenzja przewidywań wobec kompensacji, sprawiedliwości i wysiłku | T01.3, T02.2, T03.1 | BLOCKED | Otwarta ocena naukowa |
+| T04.1 | Szkic integracyjny i odpowiedzi na uwagi | Argumentacja, ograniczenia i odpowiedzi R1–R7 zachowane | — | PASS | [Szkic](main.tex), [R1–R7](REVIEW_RESPONSE_R1_R7.md) |
+| T04.2 | Domknięcie syntezy | Każde twierdzenie rozliczone, audyt logiki i nowości | T03.2, T04.1 | BLOCKED | Wynik T02–T03 |
+| T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+| T05.2 | Odbiór redakcyjny i pakiet do zgłoszenia | Finalna korekta PDF, bibliografii, deklaracji i akceptacja autora | T04.2, T05.1 | BLOCKED | [READINESS](READINESS.md); zgłoszenie osobno |

@@ -1,19 +1,21 @@
 # MSC-PAIN-P01 — Od zasługiwania na cierpienie do narzucania wyrzeczeń innym: teoria
 
-**Program:** `arc-neuro` · **obszar:** `affect` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `ACTIVE`.
+**Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap katalogowy:** `ACTIVE`.
+
+Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 
 ## Projekt badania
 
 **Przedmiot:** Od zasługiwania na cierpienie do narzucania wyrzeczeń innym: teoria.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+- **Wkład główny:** konkurencyjne DAG, definicje SSD/MH/ISN/OSI i falsyfikowalne przewidywania odróżniające przenoszenie norm cierpienia od kompensacji, sprawiedliwości i wartości wysiłku.
+- **Zakres i odrębność:** integracyjna teoria zgodna z [protokołem](protocol.yaml); P02–P10 mają własne wkłady określone w [programie](PROGRAM.md).
+- **Metodologia:** Krytyczna integracja źródeł, konkurencyjne DAG, kontrprzykłady i falsyfikowalne przewidywania; brak estymacji empirycznej.
+- **Powiązane MSC:** P02–P10 zgodnie z PROGRAM.md.
 
 ## Stanowisko badawcze
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+Teoria i audyt literatury, bez rekrutacji lub pomiarów; ST-07 nie jest wymaganiem.
 
 ## Aplikacje
 
@@ -28,3 +30,7 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Stan realizacji (2026-12-05)
+
+Rozbudowany szkic teorii, audyty twierdzeń i nowości, schemat i kontrprzykłady. Niezweryfikowana niezależnie odrębność oraz część pełnych tekstów. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Ocena nowości, pełnotekstowy audyt i decyzja o odrębności. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.

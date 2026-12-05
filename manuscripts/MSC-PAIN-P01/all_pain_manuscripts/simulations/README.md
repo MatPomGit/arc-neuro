@@ -2,10 +2,10 @@
 
 Python 3.10+; standard library only. **All observations here are simulated; no human data or calibrated psychological mechanisms.** The weights, feedback and parameter grids are explicitly stipulated.
 
-Run from the repository root:
+Run from the arc-neuro repository root:
 
 ```sh
-cd simulations
+cd manuscripts/MSC-PAIN-P01/all_pain_manuscripts/simulations
 python -m unittest discover -s tests -v
 python run_benchmarks.py
 ```
@@ -26,15 +26,17 @@ Inzlicht, Shenhav, and Olivola (2018), DOI 10.1016/j.tics.2018.01.007, show why 
 
 ## Evidence provenance and protocols
 
-- [M02 proposed methods and unresolved identification gates](../protocols/M02/protocol.yaml)
-- [M06 agent policy protocol](../protocols/M06/protocol.yaml) and [ODD model description](../protocols/M06/ODD.md)
+- [M02 proposed methods and unresolved identification gates](../../../MSC-PAIN-P02/protocol.yaml)
+- [M06 agent policy protocol](../../../MSC-PAIN-P06/protocol.yaml) and [ODD model description](../../../MSC-PAIN-P06/ODD.md)
 - [Evidence registry](../research/evidence_registry.yaml) labels existing results illustrative and not independently frozen.
 - The new [static audit](../scripts/audit_research.py) checks paths and evidence classes; it does not regenerate model results.
 
 ## Research provenance tools
 
-At the repository root, `python scripts/verify_synthetic_baselines.py` compares the saved deterministic M02 and M06 toy outputs against their current Python generators. For a local file-integrity manifest, run `python scripts/create_evidence_manifest.py`. It writes only to an ignored local folder and does not validate behavioral claims. See [the full result-artifact pipeline](../docs/result_artifact_pipeline.md).
+At the arc-neuro repository root, `python manuscripts/MSC-PAIN-P01/all_pain_manuscripts/scripts/verify_synthetic_baselines.py` compares the saved deterministic M02 and M06 toy outputs against their current Python generators. For a local file-integrity manifest, run `python manuscripts/MSC-PAIN-P01/all_pain_manuscripts/scripts/create_evidence_manifest.py`. It writes only to an ignored local folder and does not validate behavioral claims. See [the full result-artifact pipeline](../docs/result_artifact_pipeline.md).
 
 ## Networked toy extension
 
 The M06 runner now also generates results/m06_population_rounds.json from 12 synthetic agents over 40 synchronous rounds. Agents observe a ring (or optionally a complete graph) of neighbors' previous actions, never same-round actions. Agent attributes and network links are deliberately stipulated rather than estimated. This is a minimal interacting-agent software benchmark, not a realistic calibrated social model.
+
+Current acceptance and remaining reproduction requirements: [P02 ROADMAP](../../../MSC-PAIN-P02/ROADMAP.md) and [P06 ROADMAP](../../../MSC-PAIN-P06/ROADMAP.md). CI PR #117 passed manuscript tests and isolated compilation; a full independent replay of the archived exploratory runs is not established by this documentation update.

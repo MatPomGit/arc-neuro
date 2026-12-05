@@ -61,6 +61,7 @@ Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz
 - [MSC-ATTACH-P06 — Rozdzielność bliskości i autonomii w różnych kontekstach](MSC-ATTACH-P06/README.md)
 - [MSC-CR-P03 — Językowa dyfuzja norm w sieciach społecznych z AI](MSC-CR-P03/README.md)
 - [MSC-CR-P09 — Porady AI, odpowiedzialność i relacje rówieśnicze](MSC-CR-P09/README.md)
+- [Program MSC-PAIN P01–P10: stan badań, dowody i odrębność wkładów](MSC-PAIN-P01/PROGRAM.md)
 - [MSC-PAIN-P01 — Od zasługiwania na cierpienie do narzucania wyrzeczeń innym: teoria](MSC-PAIN-P01/README.md)
 - [MSC-PAIN-P02 — Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu](MSC-PAIN-P02/README.md)
 - [MSC-PAIN-P03 — Religijność, normy moralne, karanie i współczucie](MSC-PAIN-P03/README.md)

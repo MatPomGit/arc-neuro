@@ -1,6 +1,8 @@
 # MSC-PAIN-P02 — Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu
 
-**Program:** `arc-neuro` · **obszar:** `affect` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `SYNTHETIC_ONLY`.
+**Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap katalogowy:** `SYNTHETIC_ONLY`.
+
+Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 
 ## Projekt badania
 
@@ -8,7 +10,7 @@
 
 - **Wynik główny:** macierz odzyskiwania i pomyłek modeli, log loss w scenariuszach odłożonych, błąd parametrów oraz przedziały niepewności w niezależnie inicjalizowanych symulacjach.
 - **Zakres i odrębność:** cztery generatory (niepewność, antycypowana strata, moralne zasługiwanie, niemoralna wartość wysiłku) i model zerowy; odrębność od P07 pozostaje do sprawdzenia.
-- **Metodologia:** zgodnie z [protokołem](protocol.yaml) krzyżować nagrodę, koszt, niepewność, stratę i zasługiwanie. Sprawdzić swobodną temperaturę, korelację i błąd pomiaru cech, błędną specyfikację generatora, rozmiar próby i predykcję w odłożonych scenariuszach.
+- **Metodologia:** zgodnie z [protokołem](protocol.yaml) krzyżować nagrodę, koszt, niepewność, stratę i zasługiwanie. Wykonane audyty obejmują skończoną siatkę temperatur, nierozpoznawalność skali użyteczności, skorelowany błąd cech, generator mieszany, liczbę powtórzeń i predykcję poza próbą. Uzasadnienie normalizacji, szersza identyfikowalność i pokrycie przedziałów pozostają otwarte.
 - **Kryterium NO-GO:** nierozróżnialność generatorów lub parametrów jest wynikiem formalnym, nie dowodem mechanizmu psychologicznego.
 - **Dowody:** [TODO](TODO.md) i [ROADMAP](ROADMAP.md) dokumentują historyczny prototyp i audyty eksploracyjne. Odtwarzalność aktualnego SHA, zamrożenie projektu i nowość nadal wymagają odbioru.
 - **Powiązane MSC:** P07, porównanie zakresów wymagane przed GO.
@@ -31,3 +33,7 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Stan realizacji (2026-12-05)
+
+Zachowane eksploracyjne symulacje czterech generatorów, odzyskiwanie modeli i parametrów, ledger 2304 wierszy oraz 1728 dopasowań stresowych. Brak zamrożenia i ludzkiej walidacji. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Zamrożenie modelu, weryfikacja ledgerów wydaniowych i wyłącznie brakujące kontrole identyfikowalności. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.

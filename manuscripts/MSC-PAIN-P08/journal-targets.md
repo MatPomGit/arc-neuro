@@ -1,6 +1,6 @@
 # Czasopisma docelowe MSC-PAIN-P08
 
-Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+Wersja 0.2.0, 2026-12-05. Aktualizacja dokumentacji istniejących propozycji, nie decyzja o zgłoszeniu ani ponowna weryfikacja wydawców.
 
 ## Kryterium dopasowania
 
@@ -15,3 +15,5 @@ Rozdzielenie aktualizacji faktów i norm moralnych w warunkach eksperymentalnych
 ## Warunki zgłoszenia
 
 Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+**Bramka według stanu artefaktów:** Opracowanie i walidacja materiałów, decyzja GO, zgody i badanie. Aktualny odbiór: [ROADMAP](ROADMAP.md). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.

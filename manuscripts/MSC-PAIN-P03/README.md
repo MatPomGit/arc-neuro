@@ -4,13 +4,13 @@
 
 **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
 
-**Etap katalogowy:** PLAN. **Rodzaj:** MANUSCRIPT.
+**Etap katalogowy:** ACTIVE. **Rodzaj:** MANUSCRIPT.
 
 
-**Publication classification:** **NON-EMPIRICAL — structured scoping evidence synthesis (planned)**.  
-**Current stage:** literature-reviewed research specification, NOT a complete submitted paper.  
+**Publication classification:** **NON-EMPIRICAL — structured scoping evidence synthesis (partial extraction)**.  
+**Current stage:** Targeted full-text extraction and source discrepancy audit; formal scoping search and screening incomplete. Not submitted.  
 **Human participant recruitment:** **NO**.  
-**ARC-PAIN new empirical results:** **NONE**.
+**New human empirical results in this paper:** **NONE**.
 
 ## Target journal and submission gate
 
@@ -23,7 +23,7 @@
 
 **Submission gate:** Conduct actual reproducible searches, duplicate screening, PRISMA-ScR flow/evidence-charting, cross-cultural scope checks and structured negative evidence. Check editor acceptance of the scoping-review format. APA journal submission guidance currently specifies Word (.doc), APA 7, approximately 30-page maximum for manuscripts and a transparency/openness subsection; prepare venue-specific export.
 
-Full six-paper [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Historical P01–P06 [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Protocol and scientific traceability
 
@@ -49,3 +49,7 @@ Religiosity must never be treated as inherently aggressive; moral conviction and
 See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../MSC-PAIN-P01/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
+
+## Aktualny stan (2026-12-05)
+
+Ukierunkowane ekstrakcje pełnych tekstów i rejestr rozbieżności; formalne logi wyszukiwania i selekcji nadal puste. Przegląd PRISMA-ScR nieukończony. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../MSC-PAIN-P01/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P03.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

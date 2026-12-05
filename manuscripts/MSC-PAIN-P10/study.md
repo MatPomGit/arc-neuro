@@ -1,6 +1,8 @@
 # MSC-PAIN-P10 — Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji
 
-**Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_REVIEW`.
+**Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap katalogowy:** `IDEA_REVIEW`.
+
+Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 
 ## Projekt badania
 
@@ -28,3 +30,7 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Stan realizacji (2026-12-05)
+
+Szkic eksperymentu porównania instrukcji kodowania; brak gotowego korpusu, rubryki, klucza kontrolnego i ocen koderów. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Definicje błędów, korpus, rubryka i niezależny klucz trafności. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.

@@ -8,9 +8,9 @@
 
 
 **Publication classification:** **EMPIRICAL — SECONDARY ONLY, planned conditional meta-analysis**.  
-**Current stage:** literature-reviewed research specification, NOT a complete submitted paper.  
+**Current stage:** Conditional secondary-data meta-analysis protocol; no extracted effect dataset or pooled analysis. Not submitted.  
 **Human participant recruitment:** **NO**.  
-**ARC-PAIN new empirical results:** **NONE**.
+**New human empirical results in this paper:** **NONE**.
 
 ## Target journal and submission gate
 
@@ -23,7 +23,7 @@
 
 **Submission gate:** Verify enough truly matched correction-vs-comparator experiments with comparable accuracy and normative outcomes; cross-outcome covariance or prespecified bounds; preregistration, ROB appraisal, dependency model and transparent study list. If insufficient, do not promise this venue for a meta-analysis; consider an independent qualitative communication study or cancel the stand-alone paper.
 
-Full six-paper [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Historical P01–P06 [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Protocol and scientific traceability
 
@@ -49,3 +49,7 @@ Anger and disagreement are not equivalent to aggression; do not promise quantita
 See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../MSC-PAIN-P01/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
+
+## Aktualny stan (2026-12-05)
+
+Protokół i warunkowa bramka wykonalności; schemat ekstrakcji bez rekordów. Brak metaanalizy; P08 posiada własny eksperyment. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../MSC-PAIN-P01/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P04.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

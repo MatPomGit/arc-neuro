@@ -1,6 +1,8 @@
 # MSC-PAIN-P03 — Religijność, normy moralne, karanie i współczucie
 
-**Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLAN`.
+**Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap katalogowy:** `ACTIVE`.
+
+Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 
 ## Projekt badania
 
@@ -30,3 +32,7 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Stan realizacji (2026-12-05)
+
+Ukierunkowane ekstrakcje pełnych tekstów i rejestr rozbieżności; formalne logi wyszukiwania i selekcji nadal puste. Nieukończony PRISMA-ScR. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Reprodukowalne wyszukiwanie, formalna selekcja i uzgodnienie istniejących ekstrakcji. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.

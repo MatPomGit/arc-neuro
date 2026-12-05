@@ -18,8 +18,8 @@
 - [x] Historical citation-level claim-boundary audit completed for the then-cited 25 works, with full-text versus abstract-only evidence categories documented in [SOURCE_CLAIM_AUDIT_2026-10-09.csv](SOURCE_CLAIM_AUDIT_2026-10-09.csv).
 - [ ] Exhaustive independent **full-text** source-to-claim validation and correction/retraction audit for all 26 currently cited references.
 - [x] Internal adversarial novelty critique recorded in [PEER_REVIEW_PREP.md](PEER_REVIEW_PREP.md), including victim entitlement and generalized compensation rivals.
-- [x] Second-pass critical literature desk assessment (AI-assisted, not human peer review) documented in [M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md](../../docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md); new competitor Celniker et al. 2023 integrated.
-- [x] Follow-up [novelty/source recheck](../../docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md) corrects Wang first-party coverage, acknowledges prior self-deservingness and atonement, and splits compassion results. The [27-row recheck](SOURCE_RECHECK_2026-10-09.csv) includes one excluded source; not every article was retrieved in full.
+- [x] Second-pass critical literature desk assessment (AI-assisted, not human peer review) documented in [M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md](all_pain_manuscripts/docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md); new competitor Celniker et al. 2023 integrated.
+- [x] Follow-up [novelty/source recheck](all_pain_manuscripts/docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md) corrects Wang first-party coverage, acknowledges prior self-deservingness and atonement, and splits compassion results. The [27-row recheck](SOURCE_RECHECK_2026-10-09.csv) includes one excluded source; not every article was retrieved in full.
 - [ ] Independent external human scholarly novelty review remains required.
 - [x] Internal methodological revisions for circularity, fairness ambiguity, causal identification and sensitivity documented in [responses](REVIEW_RESPONSE_R1_R7.md).
 - [ ] Independent scholarly assessment of construct circularity, fairness and cross-cultural validity.
@@ -50,12 +50,16 @@ The follow-up revision compiled successfully to **39 pages** on source SHA `c22f
 
 Local `make check` passed all 20 unit tests, governance/citation contracts, deterministic baselines and source checks. GitHub research-quality CI passed on the same source SHA. The local LaTeX attempt stopped because `apa7.cls` is not installed; the CI build supplies compilation evidence. Scientific and final author gates remain open.
 
+## Current technical evidence (2026-12-05)
+
+[CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) passed manuscript tests and isolated LaTeX compilation on the consolidated HEAD and merge. Historical page counts and page-specific inspections above refer to their recorded revisions, not the current committed PDF. Independent novelty, complete source-to-claim verification, final author review and current release PDF inspection remain open. See [ROADMAP](ROADMAP.md) and [PROGRAM](PROGRAM.md).
+
 ## Navigation
 
 - [Manuscript entrypoint](main.tex)
-- [Publisher/source discovery audit](../../docs/M01_SCISPACE_LITERATURE_2026-10-08.md)
+- [Publisher/source discovery audit](all_pain_manuscripts/docs/M01_SCISPACE_LITERATURE_2026-10-08.md)
 - [Claim-by-claim traceability](claim_evidence_matrix.csv)
 - [Point-by-point response R1–R7](REVIEW_RESPONSE_R1_R7.md)
-- [Protocol, explicitly draft](../../protocols/M01/protocol.yaml)
-- [Full programme project state](../../PROJECT_STATE.yaml)
-- [Journal-target decision](../../docs/JOURNAL_TARGETS_2026-10-08.md)
+- [Protocol, explicitly draft](protocol.yaml)
+- [Legacy P01–P06 evidence state](all_pain_manuscripts/PROJECT_STATE.yaml)
+- [Journal-target decision](all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md)
