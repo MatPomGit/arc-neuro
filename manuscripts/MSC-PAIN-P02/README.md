@@ -21,7 +21,7 @@
 
 **Rationale:** Explicit focus on formal psychological models, quantitative predictions, and rigorous theoretical/methodological advances. Identifiability and observational equivalence across four choice mechanisms are the real paper, not generic correlations between FoH and anxiety.
 
-**Submission gate:** Derive identification/equivalence results with unknown temperature, noise, covariate measurement error and alternative parameterizations; robust out-of-family generator checks, multi-seed coverage, clear novelty over existing choice/effort models, fully reproducible simulations. Never describe programmatic recovery as human validation.
+**Submission gate:** Reuse the executed finite-grid recovery and stress analyses (temperature, utility-scale nonidentifiability, correlated cue error and out-of-family mixture). Remaining gates: justified normalization, necessary broader sensitivity and uncertainty-interval coverage, clear novelty, complete reporting and reproducibility on the release revision. Never describe programmatic recovery as human validation.
 
 Historical P01–P06 [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
@@ -57,7 +57,7 @@ See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/d
 - [Deterministic design-rank and observational-equivalence audit (2026-10-10)](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_AUDIT_NOTE_2026-10-10.md)
 - [Executable audit source](../MSC-PAIN-P01/all_pain_manuscripts/simulations/m02_identifiability_audit.py)
 
-This is an executable model-identifiability control, not validation of psychological causation.
+This is an executable model-identifiability control, not validation of psychological causation. The [2026-10-19 stress audit](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_COVARIATE_STRESS_2026-10-19.md) reports six temperature values on a finite grid, 1728 fits, a mixture generator, correlated measurement error and byte-identical historical replay. It does not establish continuous-parameter identification or interval coverage.
 
 ## Weryfikacja liczbowa
 

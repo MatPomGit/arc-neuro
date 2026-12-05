@@ -1,7 +1,12 @@
 schema_version: 1
 project: ARC-PAIN
 scope: legacy_P01_P06_only
-# P07-P10 are governed by ../PROGRAM.md (relative to legacy root) and their own roadmaps.
+# Historical evidence registry; dates, IDs and statuses retain their original scope.
+# Paths are relative to the legacy root, not this research directory. Historical
+# manuscripts/<legacy_folder> and protocols/M01–M06 aliases resolve to the sibling
+# MSC-PAIN-P01–P06 folders via scripts/audit_research.py::resolve_path.
+# P01–P10 current acceptance: ../PROGRAM.md (relative to legacy root) and each ROADMAP.md.
+# m03_screening concerns the formal search log, not the separate targeted extractions.
 updated: 2026-10-19
 status: active_with_open_gates
 artifacts:

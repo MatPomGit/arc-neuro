@@ -86,24 +86,27 @@ The full manuscripts live in distinct folders. P01–P06 use separate LaTeX sect
 
 **Status gate:** critical targeted review ≠ complete PRISMA systematic review. Theory ≠ observed finding. Synthetic-agent output ≠ human evidence. Meta-analysis requires actual effect extraction. No newly induced pain or aggressive interaction is justified by these concepts.
 
-### Priority plan for P01–P06 without new participants
+### Aktualne zadania P01–P06 bez rekrutacji
 
-1. M01 conceptual theory and terminological audit.
-2. M03 replicable scoping review of religion/morality content; eligibility and screening transparency.
-3. M02 computational alternative-model formalization using synthetic data.
-4. M04 assess feasibility of a secondary-only meta-analysis; preregister and execute if data are comparable.
-5. M05 integrate published neuroimaging meta-analyses and identify *non-inferences*.
-6. M06 preregister simulation rules, parameter sensitivity and robustness against opposite outcomes.
-7. P07 complete REVISE gates and choose final sample size before registration.
-8. P08 establish psychometric comparability and distinct primary experimental protocol.
-9. P09 establish policy discrimination and feasibility before vignette research.
-10. P10 develop and validate an independent audit rubric and corpus.
+1. P01: odbiór istniejącej teorii, niezależna nowość i pozostałe pełne teksty.
+2. P02: odbiór wykonanych audytów i normalizacji, tylko brakujące kontrole oraz reprodukcja wydaniowa.
+3. P03: formalne wyszukiwanie i selekcja, wykorzystanie wykonanych ekstrakcji.
+4. P04: ocena wykonalności sparowanych efektów; synteza ilościowa wyłącznie po GO.
+5. P05: wypełnienie macierzy dowodowej i odbiór krytycznej syntezy.
+6. P06: wykorzystanie istniejącej siatki polityk i prototypu; ODD, brakujące ablacje i odporność.
+
+### Prospektywne plany P07–P10 (bez autoryzacji wykonania)
+
+- P07: rozliczenie symulacji mocy, warunki REVISE, zgody i pilotaż, następnie zamrożenie liczebności i rejestracja.
+- P08: psychometryczna porównywalność, materiały i odrębny protokół przed GO.
+- P09: ocena rozróżnialności polityk i wykonalności przed winietami.
+- P10: korpus, prawa do materiałów, rubryka i niezależny klucz przed walidacją.
 
 ## Anticipatory peer-review response (2026-10-08)
 
 [Detailed critique, manuscript edits, publication separation and go/no-go decisions](all_pain_manuscripts/docs/REVIEWER_READINESS_2026-10-08.md).
 
-**Editorial recommendation:** do not assume that six outlines equal six sufficiently independent publishable papers. Advance M01, M02 and M06 as the primary complementary line; proceed with M03, M04 and M05 only after the documented novelty and evidence gates. M04 may need to become an independent communication-science paper if no hardship-norm correction contrasts are extractable.
+**Historical editorial recommendation (P01–P06, 2026-10-08):** do not assume that six outlines equal six sufficiently independent publishable papers. The current ten-paper programme retains distinct novelty gates for every article. Advance M01, M02 and M06 as the primary complementary line; proceed with M03, M04 and M05 only after the documented novelty and evidence gates. M04 may need to become an independent communication-science paper if no hardship-norm correction contrasts are extractable.
 
 ## Executable prototyping milestone
 
@@ -117,7 +120,8 @@ A first [standard-library Python research package](all_pain_manuscripts/simulati
 - [ ] Complete reproducible database search (strings, dates, filters, deduplication, screening, full-text review).
 - [ ] Validate every bibliography entry against official metadata before submission; resolve corrigenda.
 - [ ] Finish publication-length original prose and conceptual graphics.
-- [ ] Run and validate model simulations in M02/M06; do not invent numerical outcomes.
+- [x] Executed exploratory P02 recovery/stress analyses and P06 policy-grid/network prototypes; preserved results and limitations.
+- [ ] Complete only unresolved P02 normalization/coverage and P06 robustness gates, and independently verify release reproduction.
 - [ ] Establish extractable studies for M04, then register a transparent quantitative synthesis.
 - [ ] Independent substantive peer review to ensure distinctive contributions and prevent salami slicing.
 

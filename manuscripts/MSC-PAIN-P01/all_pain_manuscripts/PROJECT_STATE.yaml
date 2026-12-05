@@ -5,6 +5,11 @@ purpose: "Machine-readable evidence and publication state for the legacy P01–P
 portfolio_scope: legacy_P01_P06_only
 current_programme: ../PROGRAM.md
 current_programme_paper_count: 10
+# Historical evidence snapshot: updated retains its original 2026-10-19 date.
+# Paths under manuscripts/<legacy_folder> and protocols/M01–M06 are logical aliases,
+# resolved by scripts/audit_research.py::resolve_path to sibling MSC-PAIN-P01–P06 folders.
+# Current per-paper acceptance and tasks are defined by ../PROGRAM.md and individual ROADMAP.md files.
+# Historical next_actions are not an independent active queue.
 # The empirical_human_data and publication_count fields below apply only to P01–P06.
 # P07–P10 have prospective separate study plans; none is approved for recruitment.
 repository:
