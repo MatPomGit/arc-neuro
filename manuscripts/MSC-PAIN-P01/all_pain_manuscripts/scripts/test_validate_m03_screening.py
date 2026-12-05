@@ -3,7 +3,7 @@ import csv
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.validate_m03_screening import FIELDS, CHART_FIELDS, validate, validate_chart
+from validate_m03_screening import FIELDS, CHART_FIELDS, validate, validate_chart
 
 
 class ScreeningValidationTests(unittest.TestCase):
@@ -153,3 +153,11 @@ class StudyChartValidationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MigratedScreeningTests(unittest.TestCase):
+    def test_canonical_screening_and_chart(self):
+        self.assertEqual(validate(), [])
+        errors, warnings = validate_chart()
+        self.assertEqual(errors, [])
+        self.assertTrue(any('SOURCE_N_DF_CONFLICT' in item for item in warnings))

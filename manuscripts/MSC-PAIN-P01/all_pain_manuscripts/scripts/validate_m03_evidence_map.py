@@ -63,7 +63,7 @@ def positive_int(value, where, errors):
 
 def audit(root=ROOT):
     errors, warnings = [], []
-    base = root / M03
+    base = ROOT.parent.parent / "MSC-PAIN-P03" if root.resolve() == ROOT else root / M03
     candidates = read_rows(base / "candidate_sources_2026-10-28.csv",
                            ("candidate_id", "doi", "title", "year", "screening_status"), errors)
     by_id, doi_to_id = {}, {}

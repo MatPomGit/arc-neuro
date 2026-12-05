@@ -30,8 +30,8 @@ def manifest_for(suite):
     return next((suite / name for name in MANIFESTS if (suite / name).is_file()), None)
 
 
-def run(*args, env=None):
-    subprocess.run([str(arg) for arg in args], cwd=ROOT, env=env, check=True)
+def run(*args, env=None, cwd=ROOT):
+    subprocess.run([str(arg) for arg in args], cwd=cwd, env=env, check=True)
 
 
 def environment(folder, manifests):
@@ -44,6 +44,17 @@ def environment(folder, manifests):
     return python
 
 
+def suite_workdirs(root, policy, suites):
+    workdirs = {}
+    for suite_path, cwd_path in policy.get("suite_workdirs", {}).items():
+        suite = root / suite_path
+        cwd = root / cwd_path
+        if suite not in suites or not cwd.is_dir() or cwd != suite.parent:
+            raise ValueError(f"Invalid suite working directory: {suite_path}")
+        workdirs[suite] = cwd
+    return workdirs
+
+
 def main():
     policy = json.loads((ROOT / "config/manuscript-ci.json").read_text(encoding="utf-8"))
     suites = discover(ROOT)
@@ -54,6 +65,7 @@ def main():
     external = {ROOT / path: module for path, module in policy["external_suites"].items()}
     if not (compatibility | set(external)) <= set(suites):
         raise ValueError("Stale manuscript CI exception")
+    workdirs = suite_workdirs(ROOT, policy, suites)
     manifests = {suite: manifest_for(suite) for suite in suites}
     shared_requirements = requirements(shared_manifest)
     # Compatible PyMC requirements share one environment; incompatible specs
@@ -84,7 +96,8 @@ def main():
             elif manifest and not requirements(manifest) <= shared_requirements:
                 python = environment(temp / f"suite-{index}", [manifest])
             print(f"Testing {suite.relative_to(ROOT)}", flush=True)
-            run(python, "-B", "-m", "unittest", "discover", "-s", suite, "-p", "test_*.py", "-v")
+            run(python, "-B", "-m", "unittest", "discover", "-s", suite, "-p", "test_*.py", "-v",
+                cwd=workdirs.get(suite, ROOT))
 
         # Reference checks are discovered by their existing file conventions.
         manuscripts = ROOT / "manuscripts"

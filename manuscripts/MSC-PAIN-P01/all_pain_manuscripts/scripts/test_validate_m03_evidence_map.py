@@ -3,7 +3,7 @@ import csv
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.validate_m03_evidence_map import audit, CHARTS
+from validate_m03_evidence_map import audit, CHARTS
 
 
 class EvidenceMapValidationTests(unittest.TestCase):
@@ -124,3 +124,10 @@ class EvidenceMapValidationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MigratedEvidenceTests(unittest.TestCase):
+    def test_canonical_evidence_map(self):
+        errors, warnings = audit()
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 3)

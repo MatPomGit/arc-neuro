@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "protocols" / "M03"
+BASE = ROOT.parent.parent / "MSC-PAIN-P03"
 FIELDS = (
     "record_id", "source_search_id", "doi", "title", "year", "stage",
     "decision", "reason_code", "reviewer_id", "decided_at_utc",
