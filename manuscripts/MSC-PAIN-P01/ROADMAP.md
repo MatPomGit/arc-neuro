@@ -16,4 +16,22 @@ Stan: **Rozbudowany szkic teoretyczny; audyty wewnętrzne**. Dziesięć sekcji t
 
 Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P01), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
 
-**Następne zadanie:** Ocenić T01 na istniejącej macierzy i rywalach, rozliczyć pełne teksty bez ponawiania udokumentowanych kontroli; decyzja GO/REVISE/STOP.
+**Następne zadanie:** T01.3: Ocena odrębności i decyzja naukowa. Kryterium: Udokumentowana ocena nowości, GO/DEFER/STOP.
+
+## Podzadania wykonawcze (2026-12-05)
+
+T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+| --- | --- | --- | --- | --- | --- |
+| T01.1 | Definicje konstruktów i konkurencyjne ścieżki | Definicje SSD/MH/ISN/OSI oraz rywale opisane | — | PASS | [READINESS](READINESS.md), [graf](figures/conditional_paths.tex) |
+| T01.2 | Macierz twierdzeń | 13 wierszy twierdzenie–źródło/hipoteza | T01.1 | PASS | [CSV](claim_evidence_matrix.csv) |
+| T01.3 | Ocena odrębności i decyzja naukowa | Udokumentowana ocena nowości, GO/DEFER/STOP | T01.2 | NOT_VERIFIED | Niezależna ocena; wykorzystać [recheck](SOURCE_RECHECK_2026-10-09.csv) |
+| T02.1 | Historyczny audyt źródeł | Zachowane audyty 25 i 27 rekordów z poziomami dostępu | — | PASS | [Audyt](SOURCE_CLAIM_AUDIT_2026-10-09.csv), [recheck](SOURCE_RECHECK_2026-10-09.csv) |
+| T02.2 | Pozostała kontrola źródeł | Pełne teksty, corrigenda, decyzje dla każdego aktualnego cytowania | T01.3 | BLOCKED | [READINESS](READINESS.md); nie ponawiać zaliczonych kontroli |
+| T03.1 | Przewidywania i kontrprzykłady | 8 propozycji, 7 przypadków i definicje operacyjne w szkicu | — | PASS | [Propozycje](sections/04_hypotheses.tex), [przypadki](sections/07_discriminating_cases.tex), [operacjonalizacja](sections/09_construct_operationalization.tex) |
+| T03.2 | Odbiór rozróżnialności | Recenzja przewidywań wobec kompensacji, sprawiedliwości i wysiłku | T01.3, T02.2, T03.1 | BLOCKED | Otwarta ocena naukowa |
+| T04.1 | Szkic integracyjny i odpowiedzi na uwagi | Argumentacja, ograniczenia i odpowiedzi R1–R7 zachowane | — | PASS | [Szkic](main.tex), [R1–R7](REVIEW_RESPONSE_R1_R7.md) |
+| T04.2 | Domknięcie syntezy | Każde twierdzenie rozliczone, audyt logiki i nowości | T03.2, T04.1 | BLOCKED | Wynik T02–T03 |
+| T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+| T05.2 | Odbiór redakcyjny i pakiet do zgłoszenia | Finalna korekta PDF, bibliografii, deklaracji i akceptacja autora | T04.2, T05.1 | BLOCKED | [READINESS](READINESS.md); zgłoszenie osobno |

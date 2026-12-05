@@ -16,4 +16,21 @@ Stan: **Szkic krytycznej syntezy; macierz źródeł do wypełnienia**. Krytyczny
 
 Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P05), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
 
-**Następne zadanie:** Rozliczyć T01 i wypełnić rzeczywistą macierz kontrast × konstrukt na podstawie zweryfikowanych publikacji; niezależność wobec P10.
+**Następne zadanie:** T01.2: Ocena nowości i GO. Kryterium: Uzasadniona odrębność syntezy względem P01/P10.
+
+## Podzadania wykonawcze (2026-12-05)
+
+T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+| --- | --- | --- | --- | --- | --- |
+| T01.1 | Zakres krytyki i odrębność | Opis kontrastu, ograniczeń i właściciela P10 | — | PASS | [protokół](protocol.yaml), [study](study.md) |
+| T01.2 | Ocena nowości i GO | Uzasadniona odrębność syntezy względem P01/P10 | T01.1 | NOT_VERIFIED | [TODO](TODO.md) |
+| T02.1 | Struktura macierzy | Pola zadania, kontrastu, konstruktu i ryzyka istnieją | — | PASS | [szablon](evidence_matrix.csv); wyłącznie nagłówek |
+| T02.2 | Ekstrakcja i weryfikacja źródeł | Macierz z rekordami, stronami źródłowymi i alternatywami | T01.2, T02.1 | BLOCKED | Brak właściwej ekstrakcji |
+| T03.1 | Szkic krytycznej argumentacji | Wstępny opis konkurencyjnych interpretacji | — | PASS | [model](sections/03_model.tex), [szkic](main.tex) |
+| T03.2 | Porównanie mechanizmów | Rozliczone kontrasty, swoistość, częstości bazowe i dowody przyczynowe | T02.2, T03.1 | BLOCKED | Wypełniona macierz jako podstawa |
+| T04.1 | Szkic reguł interpretacji | Dyskusja ograniczeń i rozdzielenie P05/P10 | — | PASS | [dyskusja](sections/06_discussion.tex), [PROGRAM](../MSC-PAIN-P01/PROGRAM.md) |
+| T04.2 | Finalna synteza | Źródłowo uzasadniony wkład i ograniczenia, niezależna ocena | T03.2, T04.1 | BLOCKED | Bez własnych pomiarów EEG/fMRI |
+| T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+| T05.2 | Odbiór końcowy | Weryfikacja źródeł, tekstu, PDF i decyzja autora | T04.2, T05.1 | BLOCKED | Zgłoszenie osobno |

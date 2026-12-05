@@ -16,4 +16,22 @@ Stan: **Częściowy przegląd zakresowy i ekstrakcja**. Istnieją ukierunkowane 
 
 Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P03), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
 
-**Następne zadanie:** Rozliczyć T01, następnie przeprowadzić formalne wyszukiwanie i screening T02–T03, wykorzystując istniejące ekstrakcje bez powielania.
+**Następne zadanie:** T01.2: Odrębność i GO. Kryterium: Uzasadniony wkład względem P01/P09, decyzja zakresowa.
+
+## Podzadania wykonawcze (2026-12-05)
+
+T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+| --- | --- | --- | --- | --- | --- |
+| T01.1 | PCC i definicje | Zakres oraz reguły kwalifikacji opisane | — | PASS | [protokół](protocol.yaml), [manual](SCREENING_MANUAL.md) |
+| T01.2 | Odrębność i GO | Uzasadniony wkład względem P01/P09, decyzja zakresowa | T01.1 | NOT_VERIFIED | [kandydaci](candidate_sources_2026-10-28.csv) |
+| T02.1 | Plan wyszukiwania | Zapytania robocze, schemat logu i zasady deduplikacji | — | PASS | [plan](SEARCH_PLAN.md), [log](search_log.csv) |
+| T02.2 | Wykonanie wyszukiwania | Rzeczywiste zapytania, eksporty, daty, hashe, deduplikacja | T01.2, T02.1 | BLOCKED | Log ma tylko nagłówek; nie wymyślać liczebności |
+| T03.1 | Ukierunkowane ekstrakcje | Zachowane wstępne ekstrakcje i rozbieżności źródeł | — | PASS | [ekstrakcje](fulltext_study_level_2026-10-28.csv), [rozbieżności](source_discrepancy_ledger.csv) |
+| T03.2 | Formalna selekcja | Decyzje PCC, przyczyny wykluczeń i crosswalk | T02.2 | BLOCKED | [log](screening_decisions.csv) |
+| T03.3 | Adjudykacja i pełne charting | Uzgodnione źródła, denominatory, powiązania prób; jawne nierozstrzygnięte pozycje | T03.1, T03.2 | BLOCKED | [TODO](TODO.md), [szablon](charting_schema.csv) |
+| T04.1 | Materiały syntezy | Zachowane ekstrakcje o karmie, pomocy i ocenie ofiary | — | PASS | [pomoc](karma_helping_2026_study_units.csv), [oceny](karma_victim_blame_2024_study_unit.csv) |
+| T04.2 | Synteza PRISMA-ScR | Uzgodniony flow, macierz dowodów, wyniki negatywne i ograniczenia | T03.3, T04.1 | BLOCKED | Bez nieuzasadnionej metaanalizy |
+| T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+| T05.2 | Odbiór końcowy | Audyt źródeł, raportu, PDF i decyzja autora | T04.2, T05.1 | BLOCKED | Zgłoszenie osobno |

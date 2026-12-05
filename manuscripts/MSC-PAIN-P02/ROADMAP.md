@@ -16,4 +16,24 @@ Stan: **Eksploracyjne wyniki syntetyczne; rozwijany model**. Cztery generatory w
 
 Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P02), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
 
-**Następne zadanie:** Rozliczyć T01 na istniejących kontrastach i źródłach; zachować wykonane audyty T02–T03, odtworzyć wymagane artefakty aktualnego wydania i uzupełnić wyłącznie brakujące kontrole. Nie powtarzać skończonej siatki jako nowej analizy.
+**Następne zadanie:** T01.2: Odrębność od P07 i nowość. Kryterium: Macierz rywali i decyzja GO/DEFER/STOP.
+
+## Podzadania wykonawcze (2026-12-05)
+
+T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+| --- | --- | --- | --- | --- | --- |
+| T01.1 | Specyfikacja modeli | Cztery generatory, model zerowy i kontrasty zapisane | — | PASS | [Protokół](protocol.yaml), [model](sections/03_model.tex) |
+| T01.2 | Odrębność od P07 i nowość | Macierz rywali i decyzja GO/DEFER/STOP | T01.1 | NOT_VERIFIED | [PROGRAM](../MSC-PAIN-P01/PROGRAM.md), [TODO](TODO.md) |
+| T02.1 | Historyczna analiza multiseed | 2304 wiersze, 36 grup, 64 ziarna; historyczne odtworzenie bajtowe | — | PASS | [ledger](../MSC-PAIN-P01/all_pain_manuscripts/simulations/results/m02_multiseed_ledger.csv), [TODO](TODO.md) |
+| T02.2 | Historyczny audyt stresowy | 1728 dopasowań, 32 ziarna, 6 temperatur na siatce, mieszanka i skorelowane błędy | — | PASS | [raport](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_COVARIATE_STRESS_2026-10-19.md), [manifest](../MSC-PAIN-P01/all_pain_manuscripts/simulations/results/m02_stress/manifest.json) |
+| T02.3 | Weryfikacja wydaniowa | Wyniki i manifest odtworzone na przypiętej rewizji, odnotowane odchylenia | T01.2, T02.1, T02.2 | BLOCKED | Odtworzyć tylko wymagane artefakty; nie nowy eksperyment |
+| T03.1 | Nieidentyfikowalność skali i ograniczenia | Udokumentowana równoważność skala–temperatura i nieudane odzyskania | — | PASS | [audyt](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_COVARIATE_STRESS_2026-10-19.md) |
+| T03.2 | Normalizacja i decyzja o pozostałych kontrolach | Uzasadniona normalizacja; określone niezbędne warunki/coverage albo formalny NO-GO | T01.2, T03.1 | BLOCKED | Zachować skończoną siatkę; nie wymagać niemożliwej identyfikacji obu skal |
+| T03.3 | Brakujące analizy i raport | Wykonać wyłącznie warunki uznane za konieczne; niepewność, ograniczenia | T02.3, T04.2 | BLOCKED | [TODO](TODO.md); bez ponawiania zamkniętego audytu |
+| T04.1 | Projekt metod i kryteriów | Metody, kontrasty, ograniczenia walidacji zapisane w szkicu | — | PASS | [Projekt](sections/05_research_design.tex) |
+| T04.2 | Zamrożenie kontraktu dalszych analiz | Prospektywny kontrakt wyłącznie dla brakujących warunków lub uzasadniona decyzja o ich niewykonywaniu | T03.2 | BLOCKED | Przed jakimikolwiek nowymi obliczeniami |
+| T04.3 | Finalny raport | Results zgodne z istniejącymi i ewentualnymi nowymi dowodami | T03.3, T04.1 | BLOCKED | Bez nowych twierdzeń empirycznych |
+| T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+| T05.2 | Odbiór artykułu | Zgodność wyników, źródeł i PDF z wydaniem; decyzja autora | T04.3, T05.1 | BLOCKED | Bez walidacji ludzkiej ani zgłoszenia |
