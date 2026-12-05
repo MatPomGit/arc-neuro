@@ -1,5 +1,9 @@
 # Historia zmian MSC-PAIN-P01
 
+## 2026-12-05: T01.3, integracja konkurencyjnych mechanizmów
+
+W [PR #119](https://github.com/MatPomGit/arc-neuro/pull/119) włączono pięć publikacji o ochronie wartości osiągnięcia, ocenie trudności, moralnej ocenie celu i inicjacji grupowej. Uściślono istniejące przewidywania i kontrasty, bez dodawania empirycznych wyników lub nowego badania. Uzgodniono bibliografię i macierz twierdzeń. T01.3 pozostaje PARTIAL; niezależna ocena naukowa, pełna weryfikacja źródeł i odbiór PDF są otwarte.
+
 ## 2026-12-05: uzgodnienie dokumentacji z artefaktami
 
 Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualizowano [ROADMAP](ROADMAP.md), [kartę badania](study.md), `study.yaml`, [README](README.md) i [cele czasopism](journal-targets.md). Rozróżniono wykonane artefakty, częściowo spełnione kryteria i brakujące bramki naukowe. Nie zmieniono hipotez, estymandów, danych, protokołu, źródeł LaTeX ani PDF w tej aktualizacji. Nie nadano zgody na rekrutację lub publikację.

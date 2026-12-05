@@ -26,7 +26,7 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | --- | --- | --- | --- | --- | --- |
 | T01.1 | Definicje konstruktów i konkurencyjne ścieżki | Definicje SSD/MH/ISN/OSI oraz rywale opisane | — | PASS | [READINESS](READINESS.md), [graf](figures/conditional_paths.tex) |
 | T01.2 | Macierz twierdzeń | 13 wierszy twierdzenie–źródło/hipoteza | T01.1 | PASS | [CSV](claim_evidence_matrix.csv) |
-| T01.3 | Ocena odrębności i decyzja naukowa | Udokumentowana ocena nowości, GO/DEFER/STOP | T01.2 | PARTIAL | [Audyt 2026-12-05](all_pain_manuscripts/docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05.md): REVISE/DEFER; niezależna ocena naukowa otwarta. |
+| T01.3 | Ocena odrębności i decyzja naukowa | Udokumentowana ocena nowości, GO/DEFER/STOP | T01.2 | PARTIAL | [Audyt 2026-12-05](all_pain_manuscripts/docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05.md): REVISE/DEFER; pięć źródeł i kontrasty zintegrowane w LaTeX; niezależna ocena naukowa otwarta. |
 | T02.1 | Historyczny audyt źródeł | Zachowane audyty 25 i 27 rekordów z poziomami dostępu | — | PASS | [Audyt](SOURCE_CLAIM_AUDIT_2026-10-09.csv), [recheck](SOURCE_RECHECK_2026-10-09.csv) |
 | T02.2 | Pozostała kontrola źródeł | Pełne teksty, corrigenda, decyzje dla każdego aktualnego cytowania | T01.3 | BLOCKED | [READINESS](READINESS.md); nie ponawiać zaliczonych kontroli |
 | T03.1 | Przewidywania i kontrprzykłady | 8 propozycji, 7 przypadków i definicje operacyjne w szkicu | — | PASS | [Propozycje](sections/04_hypotheses.tex), [przypadki](sections/07_discriminating_cases.tex), [operacjonalizacja](sections/09_construct_operationalization.tex) |
