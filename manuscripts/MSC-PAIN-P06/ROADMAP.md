@@ -1,19 +1,19 @@
 # ROADMAP — MSC-PAIN-P06
 
-Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: SYNTHETIC_ONLY; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody; nie duplikować prac. Nie wskazano dedykowanego Issue w tej iteracji.
+Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: SYNTHETIC_ONLY; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
 
-| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
-| --- | --- | --- | --- | --- |
-| T01 | Zdefiniować reguły agentów, topologię sieci i mechanizmy karania oraz współczucia. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
-| T02 | Zweryfikować model bazowy i implementację; porównać reguły alternatywne i modele zerowe przy wspólnych seedach. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED |
-| T03 | Przeprowadzić analizę wrażliwości na parametry, topologię, warunki początkowe i stochastyczność; walidacja syntetyczna. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED |
-| T04 | Raportować rozkłady wyników, nieidentyfikowalność i ograniczenia; nie przypisywać wynikom statusu zachowań ludzi. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED |
-| T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | BLOCKED |
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+| --- | --- | --- | --- | --- | --- |
+| T01 | Zdefiniować reguły agentów, topologię sieci i mechanizmy karania oraz współczucia. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [ODD](ODD.md) i [protokół](protocol.yaml): opis reguł i topologii; zakres parametrów i GO otwarte. |
+| T02 | Zweryfikować model bazowy i implementację; porównać reguły alternatywne i modele zerowe przy wspólnych seedach. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [Siatka polityk](../MSC-PAIN-P01/all_pain_manuscripts/simulations/results/m06_policy_grid.csv), [kod i testy](../MSC-PAIN-P01/all_pain_manuscripts/simulations/README.md); sześć polityk, 32 konteksty, sieć pierścieniowa i pełna. |
+| T03 | Przeprowadzić analizę wrażliwości na parametry, topologię, warunki początkowe i stochastyczność; walidacja syntetyczna. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [ODD](ODD.md) dokumentuje ograniczenia; wieloseedowe ablacje, niepewność i identyfikowalność otwarte. |
+| T04 | Raportować rozkłady wyników, nieidentyfikowalność i ograniczenia; nie przypisywać wynikom statusu zachowań ludzi. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Szkic](main.tex) rozróżnia polityki i ograniczenia prototypu; pełny raport wymaga T03. |
+| T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI testy i kompilacja PASS; reprodukcja pełna, manifest i odbiór naukowy otwarte. |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+## Odbiór istniejących artefaktów (2026-12-05)
 
-## Integracja przeniesionych materiałów (2026-12-05)
+Stan: **Wykonany prototyp agentowy; walidacja syntetyczna częściowa**. Syntetyczna siatka 32 kontekstów i sześciu polityk, prototyp sieci 12 agentów/40 rund oraz roboczy ODD. Brak pełnego wieloseedowego badania i kalibracji ludzkiej.
 
-[Protokół](protocol.yaml), [opis ODD](ODD.md) i [wyniki siatki polityk](../MSC-PAIN-P01/all_pain_manuscripts/simulations/results/m06_policy_grid.csv) dokumentują eksploracyjny prototyp modelu. Przed zaliczeniem zadań należy odtworzyć wyniki i wykazać odrębność wkładu od P09; prototyp nie stanowi walidacji zachowania ludzi.
+Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P06), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
 
-Wspólna bibliografia LaTeX: [references.bib](../references.bib). Stan T01–T05 pozostaje bez zmian do odbioru na aktualnych dowodach. Kompilację i aktualizację PDF należy zweryfikować odrębnie.
+**Następne zadanie:** Rozliczyć T01 i istniejące testy T02, następnie uzupełnić brakujące ablacje i analizę wrażliwości; nie powtarzać siatki bez potrzeby.

@@ -1,19 +1,19 @@
 # ROADMAP — MSC-PAIN-P02
 
-Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: SYNTHETIC_ONLY; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody; nie duplikować prac. Nie wskazano dedykowanego Issue w tej iteracji.
+Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: SYNTHETIC_ONLY; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
 
-| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
-| --- | --- | --- | --- | --- |
-| T01 | Zdefiniować lęk przed szczęściem, przyszłością i unikanie kosztu; rozdzielić konstrukty i audytować odrębność od P07. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
-| T02 | Zweryfikować istniejące syntetyczne scenariusze i implementację; symulować nakładanie konstruktów, zakłócenia oraz niepewność. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED |
-| T03 | Raportować identyfikowalność modeli i ograniczenia syntetycznych wyników; nie rozpoczynać badania z udziałem ludzi bez odrębnego GO. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED |
-| T04 | Opracować jawne kryteria przyszłej walidacji i zaktualizować manuskrypt bez twierdzeń empirycznych. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED |
-| T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | BLOCKED |
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+| --- | --- | --- | --- | --- | --- |
+| T01 | Zdefiniować lęk przed szczęściem, przyszłością i unikanie kosztu; rozdzielić konstrukty i audytować odrębność od P07. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Protokół](protocol.yaml), [model](sections/03_model.tex), [odrębność P07](../MSC-PAIN-P01/PROGRAM.md); GO naukowe otwarte. |
+| T02 | Zweryfikować istniejące syntetyczne scenariusze i implementację; symulować nakładanie konstruktów, zakłócenia oraz niepewność. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [TODO](TODO.md): odzyskany ledger 2304 wierszy, 36 grup, 64 seedy; stres 1728 dopasowań, 32 seedy. Historyczne odtworzenia udokumentowane. |
+| T03 | Raportować identyfikowalność modeli i ograniczenia syntetycznych wyników; nie rozpoczynać badania z udziałem ludzi bez odrębnego GO. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [Audyt identyfikowalności](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_COVARIATE_STRESS_2026-10-19.md); wolna temperatura, błędna specyfikacja i kompletne kryteria nadal otwarte. |
+| T04 | Opracować jawne kryteria przyszłej walidacji i zaktualizować manuskrypt bez twierdzeń empirycznych. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Projekt modelu](sections/05_research_design.tex), [TODO](TODO.md); zamrożenie kontraktu i końcowy raport otwarte. |
+| T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI testy i kompilacja PASS; pełna reprodukcja historycznych ledgerów i finalne Results/PDF otwarte. |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+## Odbiór istniejących artefaktów (2026-12-05)
 
-## Integracja przeniesionych materiałów (2026-12-05)
+Stan: **Eksploracyjne wyniki syntetyczne; rozwijany model**. Cztery generatory wyboru i model zerowy, istniejące audyty identyfikowalności, ledger 2304 wierszy (64 seedy) oraz stres 1728 dopasowań (32 seedy). Dowody syntetyczne, bez walidacji u ludzi.
 
-[Protokół](protocol.yaml), [lista zadań](TODO.md), [raport identyfikowalności](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_COVARIATE_STRESS_2026-10-19.md) i [wyniki wieloseedowe](../MSC-PAIN-P01/all_pain_manuscripts/simulations/results/m02_multiseed_ledger.csv) dokumentują wykonane analizy syntetyczne. Cztery pliki CSV odtworzono bajtowo; plan `study.md` uzgodniono z protokołem obliczeniowym. Przed zaliczeniem zadań należy sprawdzić odtwarzalność i odrębność od P07.
+Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P02), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
 
-Wspólna bibliografia LaTeX: [references.bib](../references.bib). Stan T01–T05 pozostaje bez zmian do odbioru na aktualnych dowodach. Kompilację i aktualizację PDF należy zweryfikować odrębnie.
+**Następne zadanie:** Rozliczyć T01 na istniejących kontrastach i źródłach, odtworzyć konkretne wyniki T02–T03; rozszerzać wyłącznie brakujące kontrole.
