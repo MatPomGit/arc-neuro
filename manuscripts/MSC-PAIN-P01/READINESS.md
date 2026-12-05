@@ -63,3 +63,7 @@ Local `make check` passed all 20 unit tests, governance/citation contracts, dete
 - [Protocol, explicitly draft](protocol.yaml)
 - [Legacy P01–P06 evidence state](all_pain_manuscripts/PROJECT_STATE.yaml)
 - [Journal-target decision](all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md)
+
+## T01.3: updated novelty assessment (2026-12-05)
+
+[Comparative desk audit](all_pain_manuscripts/docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05.md) identifies achievement-value protection, perceived difficulty and target moral-character appraisal as additional material rivals. Recommendation REVISE / DEFER; independent scholarly assessment remains required. Historical counts and earlier source-inspection levels above are unchanged; new candidates are not yet cited in the LaTeX draft. No submission readiness granted.

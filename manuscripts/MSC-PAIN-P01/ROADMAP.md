@@ -16,7 +16,7 @@ Stan: **Rozbudowany szkic teoretyczny; audyty wewnętrzne**. Dziesięć sekcji t
 
 Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P01), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
 
-**Następne zadanie:** T01.3: Ocena odrębności i decyzja naukowa. Kryterium: Udokumentowana ocena nowości, GO/DEFER/STOP.
+**Następne zadanie:** T01.3: niezależna ocena zawężonego wkładu po audycie z 2026-12-05. Kryterium: udokumentowane rozstrzygnięcie GO/DEFER/STOP; bez automatycznego odblokowania T02.2.
 
 ## Podzadania wykonawcze (2026-12-05)
 
@@ -26,7 +26,7 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | --- | --- | --- | --- | --- | --- |
 | T01.1 | Definicje konstruktów i konkurencyjne ścieżki | Definicje SSD/MH/ISN/OSI oraz rywale opisane | — | PASS | [READINESS](READINESS.md), [graf](figures/conditional_paths.tex) |
 | T01.2 | Macierz twierdzeń | 13 wierszy twierdzenie–źródło/hipoteza | T01.1 | PASS | [CSV](claim_evidence_matrix.csv) |
-| T01.3 | Ocena odrębności i decyzja naukowa | Udokumentowana ocena nowości, GO/DEFER/STOP | T01.2 | NOT_VERIFIED | Niezależna ocena; wykorzystać [recheck](SOURCE_RECHECK_2026-10-09.csv) |
+| T01.3 | Ocena odrębności i decyzja naukowa | Udokumentowana ocena nowości, GO/DEFER/STOP | T01.2 | PARTIAL | [Audyt 2026-12-05](all_pain_manuscripts/docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05.md): REVISE/DEFER; niezależna ocena naukowa otwarta. |
 | T02.1 | Historyczny audyt źródeł | Zachowane audyty 25 i 27 rekordów z poziomami dostępu | — | PASS | [Audyt](SOURCE_CLAIM_AUDIT_2026-10-09.csv), [recheck](SOURCE_RECHECK_2026-10-09.csv) |
 | T02.2 | Pozostała kontrola źródeł | Pełne teksty, corrigenda, decyzje dla każdego aktualnego cytowania | T01.3 | BLOCKED | [READINESS](READINESS.md); nie ponawiać zaliczonych kontroli |
 | T03.1 | Przewidywania i kontrprzykłady | 8 propozycji, 7 przypadków i definicje operacyjne w szkicu | — | PASS | [Propozycje](sections/04_hypotheses.tex), [przypadki](sections/07_discriminating_cases.tex), [operacjonalizacja](sections/09_construct_operationalization.tex) |
