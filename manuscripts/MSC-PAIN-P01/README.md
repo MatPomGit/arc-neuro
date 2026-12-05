@@ -8,9 +8,9 @@
 
 
 **Publication classification:** **NON-EMPIRICAL — integrative conceptual theory**.  
-**Current stage:** full theoretical draft prepared, awaiting external source audit, independent novelty review and PDF inspection. NOT submitted.  
+**Current stage:** Full theoretical draft with internal source and novelty audits; independent scientific review pending. Not submitted.  
 **Human participant recruitment:** **NO**.  
-**ARC-PAIN new empirical results:** **NONE**.
+**New human empirical results in this paper:** **NONE**.
 
 ## Target journal and submission gate
 
@@ -23,7 +23,7 @@
 
 **Submission gate:** Complete a sustained nonredundant theory with competing causal graphs, measurable construct definitions, discriminating predictions, source audit and prospective falsification criteria. If this collapses to a familiar theory, reframe as an integrative review instead.
 
-Full six-paper [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Historical P01–P06 [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Full manuscript and publication-readiness records
 
@@ -68,3 +68,7 @@ Primary contribution is conditional theorizing; a literature map is not a comple
 See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../MSC-PAIN-P01/PROGRAM.md), [LaTeX entrypoint](main.tex), [ten separate TeX sections](sections/), and [shared bibliography](../references.bib).
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
+
+## Aktualny stan (2026-12-05)
+
+Rozbudowany szkic teorii, macierz twierdzeń, audyty źródeł i konkurencyjnych wyjaśnień. Wymaga niezależnego odbioru nowości i pełnych tekstów. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P01.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

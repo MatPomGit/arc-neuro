@@ -1,6 +1,6 @@
 # MSC-PAIN-P07 | Eksperymentalne odróżnianie motywów ponoszenia osobistego kosztu
 
-**Właściciel naukowy i autor szkicu:** Mateusz Pomianek. Obszar: social. Rodzaj: IDEA. Stan: PROSPECTIVE, wersja 1.0.0 (26.11.2026).
+**Właściciel naukowy i autor szkicu:** Mateusz Pomianek. Obszar: social. Rodzaj: IDEA. Stan: PROSPECTIVE / REVISE, wersja 1.0.0 (26.11.2026).
 
 Katalog zawiera [manuskrypt](main.tex), [kartę badania](study.md), [projekt prerejestracji OSF](preregistration.md), [słownik danych](data-dictionary.csv), [przegląd źródeł i czasopism](evidence.md) oraz [syntetyczne wyniki symulacji](analysis/power.csv). Dane empiryczne nie zostały zebrane.
 
@@ -16,8 +16,12 @@ Uruchom z tego katalogu w Pythonie 3.12 i środowisku z TeX Live, TikZ, BibTeX, 
 
 CSV obejmuje 30 kombinacji scenariusza i liczebności. Odtworzenie nie wymaga danych uczestników. Przed uruchomieniem badania potrzebne są potwierdzenie wykonalności, decyzja etyczna oraz zamrożenie protokołu.
 
-## Wyniki kontroli wersji 1.0.0
+## Historyczne wyniki kontroli wersji 1.0.0
 
 Symulacja wykonana w Pythonie 3.12.14, NumPy 2.3.5 i SciPy 1.17.0. Ziarno 20261126, 300 replikacji na kombinację, 9000 łącznie. Scenariusz zerowy dał 1,7–3,3% dodatnich rozstrzygnięć przy nominalnej jednostronnej części błędu 2,5%. Odnotowano jedno nieudane dopasowanie, w scenariuszu zerowym dla N=320. Scenariusz heterogeniczny generuje losowe nachylenie kosztu, którego roboczy model z losowym wyrazem wolnym nie zawiera. Powstałe oszacowanie mocy dotyczy zachowania procedury przy tej niezgodności. Mechanizm rezygnacji jest losowy i obejmuje całą sesję, a braki informacyjne obejmuje plan analizy wrażliwości dla badania właściwego.
 
 Sprawdzono cztery testy regresyjne symulacji, dwa testy spójności katalogu ARC oraz kompilację LaTeX z BibTeX. Przejrzano sześć stron PDF, w tym dwa rysunki TikZ, tabelę mocy i bibliografię. Lokalna kompilacja użyła stylu natbib abbrvnat. Ostateczne formatowanie należy dostosować do wybranego czasopisma.
+
+## Aktualny stan (2026-12-05)
+
+Szkic prerejestracji, instrukcje i słownik danych; 9000 syntetycznych replikacji mocy. N=320/640 robocze, pilotaż N=20 niewykonany. Bez rekrutacji, zgód i rejestracji. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../MSC-PAIN-P01/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P07.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

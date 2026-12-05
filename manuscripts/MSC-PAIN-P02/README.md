@@ -7,10 +7,10 @@
 **Etap katalogowy:** SYNTHETIC_ONLY. **Rodzaj:** MANUSCRIPT.
 
 
-**Publication classification:** **NON-EMPIRICAL — critical theoretical synthesis and planned in-silico modeling**.  
-**Current stage:** executable synthetic prototype and 2026-10-10 structural-identifiability audit; NOT a complete submitted paper.  
+**Publication classification:** **NON-EMPIRICAL — critical theoretical synthesis and exploratory in-silico modeling**.  
+**Current stage:** Executable exploratory simulations, multiseed recovery and covariate stress audit; full model freeze and independent reproduction pending. Not submitted.  
 **Human participant recruitment:** **NO**.  
-**ARC-PAIN new empirical results:** **NONE**.
+**New human empirical results in this paper:** **NONE**.
 
 ## Target journal and submission gate
 
@@ -23,7 +23,7 @@
 
 **Submission gate:** Derive identification/equivalence results with unknown temperature, noise, covariate measurement error and alternative parameterizations; robust out-of-family generator checks, multi-seed coverage, clear novelty over existing choice/effort models, fully reproducible simulations. Never describe programmatic recovery as human validation.
 
-Full six-paper [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Historical P01–P06 [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Protocol and scientific traceability
 
@@ -65,3 +65,7 @@ This is an executable model-identifiability control, not validation of psycholog
 - [Dane źródłowe do sześciu manuskryptów](../MSC-PAIN-P01/all_pain_manuscripts/docs/statistics/EVIDENCE_STATISTICS.csv)
 
 **Ostrożność:** FoH ≠ niezasługiwanie na szczęście; korelacje przekrojowe nie ustalają kierunku. Wynik g=.999 pochodzi z preprintu, I²=97.13%, po korekcie efektów małych prób nieistotny. Nastolatkowie w Kock et al. (2023) nie wykazali niezależnej prospektywnej predykcji depresji.
+
+## Aktualny stan (2026-12-05)
+
+Zachowano eksploracyjne wyniki modelowania: ledger 2304 wierszy i audyt stresowy 1728 dopasowań. Brak pełnego zamrożenia i ludzkiej walidacji. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../MSC-PAIN-P01/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P02.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
