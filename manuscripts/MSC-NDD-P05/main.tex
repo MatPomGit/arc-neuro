@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx}
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks]{hyperref}
+\title{Mouse Movement Dynamics as Candidate Digital Behavioral Biomarkers of Neurodevelopmental Disorders}
+\author{Mateusz Pomianek}
+\date{Research concept, version 0.1.0 | 6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This prospective study will evaluate whether computer mouse trajectory features improve the differentiation of attention-deficit/hyperactivity disorder (ADHD), autism spectrum disorder (ASD), and developmental coordination disorder (DCD) beyond conventional neuropsychological assessment. A standardized motor control task and a cognitive choice task are proposed to separate basic movement performance from task-related behavior. The primary endpoint is the difference in participant-level multiclass logarithmic loss between a baseline model and an augmented model evaluated on held-out participants. Clinical reference labels, sampling, feasibility, and ethical approval remain to be established. No empirical results are available.
+\end{abstract}
+\noindent\textit{Keywords:} mouse tracking, neurodevelopmental disorders, digital behavioral markers, incremental validity, kinematics
+
+\section{Introduction}
+Computer mouse tracking provides a means of recording continuous behavioral responses during cognitive tasks \parencite{Freeman2010}. Design choices influence trajectory outcomes and require explicit reporting \parencite{Schoemann2021}. Cursor movement reflects an interaction of motor control, task demands, input hardware, and experience. A trajectory alone cannot identify a neural mechanism or establish a clinical diagnosis. This study will investigate incremental predictive validity rather than assume disorder-specific signatures.
+
+\section{Research question and hypotheses}
+Do prespecified mouse trajectory features improve out-of-sample differentiation of ADHD, ASD, and DCD relative to conventional neuropsychological measures?
+
+H1: The augmented model will have lower participant-level multiclass logarithmic loss than the baseline model on held-out participants.
+
+H2: Cognitive-task trajectory features will add predictive information beyond baseline measures and basic motor-task features. This contrast is secondary. Disorder-specific feature patterns will be exploratory until independently replicated.
+
+\section{Materials and methods}
+\subsection{Design and participants}
+A cross-sectional observational study is proposed. The age range, recruitment setting, eligibility criteria, sample size, and instruments will be determined during feasibility review. Clinical reference profiles must be established independently of cursor data by qualified assessors using documented criteria. The initial three-class analysis will use unambiguous single-profile cases. Co-occurring presentations will be retained for a separate, prespecified sensitivity or multilabel analysis where feasible; findings from the primary analysis will not be generalized to them. A comparison group without the target diagnoses is optional and outside the primary contrast.
+
+\subsection{Tasks and data acquisition}
+A motor control task will require movements between fixed targets with controlled distance and width. A cognitive choice task will impose controlled response alternatives and record accuracy as well as movement. Task order, device, pointer gain, screen geometry, sampling behavior, handedness, prior mouse use, fatigue and relevant medication will be documented. Input events will include coordinates, monotonic timestamps, trial identifiers and task events. A separate conventional assessment battery will be selected before recruitment.
+
+\subsection{Candidate features and quality control}
+The feature definitions below are proposals. Coordinate scaling, onset detection, smoothing, sampling requirements and artifact thresholds must be frozen before outcome analysis. Movement derivatives will be estimated only from sufficiently sampled trajectories; interpolation will not be treated as new observations.
+
+\begin{table}[htbp]
+\centering
+\caption{Prespecified candidate feature families and intended interpretation.}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Domain & Candidate variables & Interpretation caveat \\
+\midrule
+Timing & Initiation latency, movement duration (s) & Motor speed and task preparation \\
+Geometry & Path efficiency, normalized maximum deviation & Target geometry and pointer gain \\
+Kinematics & Median speed, acceleration variability & Sampling and smoothing dependent \\
+Corrections & Direction reversals, corrective submovements & Operational definition and noise sensitivity \\
+Performance & Accuracy, omissions & Speed--accuracy trade-off \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For valid samples with positions $p_i$, path length is $L=\sum_{i=2}^{n}\lVert p_i-p_{i-1}\rVert$ and path efficiency is $\lVert p_n-p_1\rVert/L$ when $L>0$. Zero-length trials and invalid timestamps will be flagged, not assigned arbitrary values. Participant-level summaries and quality-related missingness will be reported by task and reference profile.
+
+\section{Statistical analysis plan}
+The baseline model will use conventional neuropsychological scores and prespecified common covariates. The augmented model will add cursor features. Regularized multinomial logistic regression is the proposed first estimator. Both models will be compared on the same evaluable participants using identical participant-level outer splits; all scaling, imputation, feature selection and tuning will occur within training folds. Repeated trials must not cross participant-level partitions. If multiple sites are available, site-held-out validation will be considered.
+
+For $N$ participants and three reference profiles, multiclass logarithmic loss is
+\[
+\mathcal{L}=-\frac{1}{N}\sum_{i=1}^{N}\log \hat{p}_{i,y_i}.
+\]
+The primary estimand is $\Delta=\mathcal{L}_{\mathrm{baseline}}-\mathcal{L}_{\mathrm{augmented}}$; positive values favor the augmented model. Uncertainty will be quantified by a prespecified participant-level resampling procedure accounting for the validation design. Balanced accuracy, class-specific recall, calibration and confusion matrices are secondary summaries. Missingness, comorbidity, device effects and motor-only versus cognitive-task features will be examined in sensitivity analyses. Sample size will be planned from pilot feasibility and simulation of the primary contrast rather than an arbitrary target.
+
+\section{Ethics and data management}
+Recruitment requires applicable ethics approval, consent and assent where appropriate, and a documented data protection plan. Only task-specific cursor events will be recorded; continuous background monitoring is outside scope. Pseudonymized records and reference labels will have restricted access. No raw participant trajectories or identifiers will be committed to a public repository.
+
+\section{Results}
+No participants have been assessed and no empirical estimates are available. Planned reporting includes participant flow, data-quality exclusions, descriptive distributions, the primary contrast and its uncertainty, calibration, and subgroup limitations.
+
+\section{Discussion and limitations}
+The principal threats are selection bias, reference-label uncertainty, co-occurring conditions, developmental variation, device dependence and confounding by general motor performance. A positive primary contrast would support incremental predictive information in the studied population, but would require independent replication and clinical utility assessment before diagnostic application. A null or unfavorable contrast remains an informative outcome.
+
+\section{Conclusion}
+The proposed design provides a framework for testing whether mouse movement dynamics contribute incremental information to conventional assessment. Feasibility and the protocol must be established before data collection.
+
+\printbibliography
+\end{document}

@@ -1,8 +1,8 @@
 # Manuskrypty ARC Neuro
 
-Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz własny szkic `main.tex`. Tytuły i etapy prac pochodzą z centralnej macierzy portfolio. Katalog obejmuje **69 pozycji** w pięciu obszarach naukowych.
+Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz własny szkic `main.tex`. Tytuły i etapy prac pochodzą z centralnej macierzy portfolio. Katalog obejmuje **70 pozycji** w pięciu obszarach naukowych.
 
-## [Neurorozwój i neuroróżnorodność](ndd/README.md) (16)
+## [Neurorozwój i neuroróżnorodność](ndd/README.md) (17)
 
 - [MSC-ADHD-P01 — Gra zamkniętej pętli: wyzwanie, regulacja i powrót do celu u dzieci z ADHD](MSC-ADHD-P01/README.md)
 - [MSC-ADHD-P02 — Wartość inkrementalna zachowania twarzy względem telemetrii zadania](MSC-ADHD-P02/README.md)
@@ -20,6 +20,7 @@ Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz
 - [MSC-NDD-P02 — Kontekstowe modelowanie zachowania dzieci w środowisku Montessori](MSC-NDD-P02/README.md)
 - [MSC-NDD-P03 — Niezgodności między obserwatorami jako informacja zależna od kontekstu](MSC-NDD-P03/README.md)
 - [MSC-NDD-P04 — Triangulacja ocen rodziców i nauczycieli](MSC-NDD-P04/README.md)
+- [MSC-NDD-P05 — Mouse Movement Dynamics as Candidate Digital Behavioral Biomarkers of Neurodevelopmental Disorders](MSC-NDD-P05/README.md)
 
 ## [Afekt, regulacja emocji i stres](affect/README.md) (5)
 
