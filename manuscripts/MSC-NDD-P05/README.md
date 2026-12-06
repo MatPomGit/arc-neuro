@@ -2,7 +2,7 @@
 
 scientific_owner: Mateusz Pomianek
 
-**Rodzaj:** `IDEA`. **Etap:** `IDEA_REVIEW`. **Wersja:** 0.2.0, 2026-12-06.
+**Rodzaj:** `IDEA`. **Etap:** `IDEA_REVIEW`. **Wersja:** 0.2.1, 2026-12-06.
 
 Projekt dotyczy trafności przyrostowej parametrów trajektorii kursora względem klasycznych testów neuropsychologicznych w różnicowaniu ADHD, ASD i DCD. Plan obejmuje metrologię, pilotaż test–retest, baterię Fitts/Go-No-Go/Flanker/pursuit i zagnieżdżoną walidację modeli przyrostowych. Wskaźniki mają status kandydatów na cyfrowe markery behawioralne; nie stanowią samodzielnego narzędzia diagnostycznego.
 

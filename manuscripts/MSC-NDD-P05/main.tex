@@ -12,7 +12,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Mouse Movement Dynamics as Candidate Digital Behavioral Biomarkers of Neurodevelopmental Disorders}
 \author{Mateusz Pomianek}
-\date{Research concept, version 0.2.0 | 6 December 2026}
+\date{Research concept, version 0.2.1 | 6 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,9 +35,9 @@ The same trajectory may arise from distinct mechanisms. Therefore, a motor contr
 
 \textcite{Pino2025} studied 92 children aged 5--16 years. In the 2D joystick subset, 46 of 59 children were correctly classified, including 11 of 21 children with ADHD. The corresponding sensitivity was 52.4\%. Mouse-based classification accuracy was 59/85 (69.4\%) and 56/83 (67.5\%) for 1D and 2D tasks, respectively. These reported sample-specific results, with differing denominators and input devices, cannot establish externally validated diagnostic performance.
 
-Visuomotor tracking has also been studied in children with ADHD \parencite{Tirosh2006} and in relation to broader neurodevelopmental symptoms \parencite{Thorsson2024}. Sensorimotor work in ASD \parencite{Shafer2021} motivates investigation of tracking error and correction, but does not establish disorder specificity. For DCD, impaired motor efficiency is a plausible hypothesis requiring direct comparison with other clinical groups.
+Visuomotor tracking has also been studied in children with ADHD \parencite{Tirosh2006} and in relation to broader neurodevelopmental symptoms \parencite{Thorsson2024}. Sensorimotor work in ASD \parencite{Shafer2021} motivates investigation of tracking error and correction, but does not establish disorder specificity. For DCD, impaired motor efficiency is a plausible hypothesis requiring direct comparison with other clinical groups. International clinical recommendations emphasize standardized motor assessment, functional impact and differential diagnosis \parencite{Blank2019}; cursor efficiency is neither a diagnostic criterion nor a substitute for these assessments.
 
-Stress studies illustrate the limited specificity of cursor measurements \parencite{Banholzer2021,Freihaut2021}. In a different clinical application, \textcite{Zantvoort2025} reported a modest increase in cross-validated AUROC from 0.56 to 0.58 when three cursor features were added to a pretreatment dropout model; this does not establish utility for NDD. The available evidence is heterogeneous in tasks, devices, populations and reference outcomes. A direct, independently assessed clinical comparison with a common battery and a fair conventional baseline is therefore proposed. This narrative synthesis does not establish exhaustive novelty.
+Stress studies illustrate the limited specificity of cursor measurements \parencite{Banholzer2021,Freihaut2021}. In a different clinical application, \textcite{Zantvoort2025} reported a modest increase in cross-validated AUROC from 0.56 to 0.58 when average movement speed, pause time and scroll speed were added to a pretreatment dropout model (outer cross-validation AUROC, 95\% CI 0.55--0.62 for the augmented model). The inclusion of scroll behavior and the different clinical outcome limit relevance to controlled NDD tasks. The available evidence is heterogeneous in tasks, devices, populations and reference outcomes. A direct, independently assessed clinical comparison with a common battery and a fair conventional baseline is therefore proposed. This narrative synthesis does not establish exhaustive novelty.
 
 \section{Objectives and hypotheses}
 The primary question is whether adding cursor features improves participant-level prediction of independently established ADHD, ASD and DCD reference profiles beyond conventional assessment. H1 predicts a positive paired reduction in multiclass logarithmic loss. H2, a secondary hypothesis, predicts an additional reduction when cognitive-task trajectory features are added to conventional and motor-task features.
@@ -53,7 +53,7 @@ The primary three-class comparison targets independently assessed single-profile
 \subsection{Clinical reference and conventional measures}
 Qualified clinicians will establish reference profiles using age-appropriate diagnostic criteria, history and independent assessment, blinded to cursor features. The conventional predictor battery must be selected independently of the model outcome; overlap with the tests used to establish clinical labels will be documented and evaluated for incorporation bias. Screening scores cannot stand in for clinical diagnoses.
 
-Age-appropriate ADHD symptom measures, SRS-2 and specialist ASD assessment where indicated, DCDQ screening and MABC-2 motor assessment, and an appropriate executive-function measure such as BRIEF-2 are candidate tools. Their roles as reference, predictor or convergent-validity measure must be assigned before recruitment. Adult questionnaires such as CAARS are relevant to the adult pilot or prior evidence but are not proposed as child norms. Language adaptations, permissions, training requirements and availability remain unconfirmed.
+Age-appropriate ADHD symptom measures, SRS-2 and specialist ASD assessment where indicated, DCDQ screening and MABC-2 motor assessment, and an appropriate executive-function measure such as BRIEF-2 are candidate tools. The primary predictor set excludes every instrument, item or derived score used by the adjudicators to establish the reference labels. A reference-only assessment, a predictor-only battery and any convergent-validity measures will be inventoried in a role table before recruitment. Reference assessors will not receive experimental task scores. If an independent predictor battery is infeasible, the primary design requires revision before recruitment; an overlap-inclusive analysis may be reported separately and explicitly labeled as susceptible to incorporation bias. Adult questionnaires such as CAARS are relevant to the adult pilot or prior evidence but are not proposed as child norms. Language adaptations, permissions, training requirements and availability remain unconfirmed.
 
 \subsection{Core task battery}
 The core battery is deliberately limited to complementary motor, inhibition, interference and tracking tasks. Identical spatial geometry, counterbalanced response sides and controlled instructions will be used where appropriate. Task order will be balanced across participants, with breaks and an accessible practice block. Individual adaptations and incomplete trials will be recorded.
@@ -65,22 +65,38 @@ The core battery is deliberately limited to complementary motor, inhibition, int
 \toprule
 Module & Conventional outcomes & Candidate trajectory measures \\
 \midrule
-Fitts pointing & Movement time, errors, difficulty & Path efficiency, speed, corrective submovements \\
-Go/No-Go & Accuracy, omissions, response time & Movement occurrence, initiation latency, peak acceleration conditional on motion \\
+Fitts pointing & Movement time, errors, difficulty & Path efficiency, median speed \\
+Go/No-Go & Accuracy, omissions, Go response time & No-Go motion probability, conditional peak acceleration, initiation latency \\
 Flanker choice & Accuracy, interference cost & Maximum deviation, area of deviation, directional corrections \\
-Continuous pursuit & Task completion, tracking error & Time-weighted tracking error, lag, corrective response \\
+Continuous pursuit & Completion, time-weighted RMSE & Tracking lag, corrective response \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Fitts pointing provides a motor-performance reference using fixed target distances $D$ and widths $W$; difficulty is $ID=\log_2(1+D/W)$ bits. The initial Go/No-Go design records incomplete movements on No-Go trials as well as clicks. A two-choice Flanker task is the proposed interference module; equivalent geometry across congruent and incongruent trials is required. Pursuit uses common reference paths and documented target speed. Manipulating target visibility or cursor feedback, a full stop-signal module, and semantic or lexical tasks are possible later extensions, not additional primary outcomes.
+Fitts pointing provides a motor-performance reference using fixed target distances $D$ and widths $W$; difficulty is $ID=\log_2(1+D/W)$ bits, using the Shannon formulation discussed by \textcite{MacKenzie1992}. The initial Go/No-Go design records incomplete movements on No-Go trials as well as clicks. A two-choice Flanker task is the proposed interference module; equivalent geometry across congruent and incongruent trials is required. Pursuit uses common reference paths and documented target speed. Manipulating target visibility or cursor feedback, a full stop-signal module, and semantic or lexical tasks are possible later extensions, not additional primary outcomes.
+
+
+\begin{figure}[htbp]
+\centering\small
+\setlength{\fboxsep}{5pt}
+\fbox{\parbox{.84\linewidth}{\centering\textbf{Technical qualification}\\Known paths, event timing, device settings, quality flags}}\\[3pt]
+$\downarrow$\\[3pt]
+\fbox{\parbox{.39\linewidth}{\centering\textbf{Motor modules}\\Fitts and pursuit}}\quad
+\fbox{\parbox{.39\linewidth}{\centering\textbf{Cognitive modules}\\Go/No-Go and Flanker}}\\[3pt]
+$\downarrow$\hspace{.36\linewidth}$\downarrow$\\[3pt]
+\fbox{\parbox{.84\linewidth}{\centering\textbf{Participant-level summaries}\\Test--retest qualification, prespecified feature manifest}}\\[3pt]
+$\downarrow$\\[3pt]
+\fbox{\parbox{.84\linewidth}{\centering\textbf{Clinical evaluation}\\Independent reference labels; held-out participants}}
+\caption{Conceptual study workflow. Motor and cognitive modules share a qualified acquisition pipeline; clinical evaluation follows feasibility and reliability gates. No empirical data are shown.}
+\label{fig:workflow}
+\end{figure}
 
 \subsection{Trial structure and task timing}
 Static start with a controlled stimulus onset and a click-defined response is the initial design for discrete tasks. Start activation, stimulus onset, movement onset, cessation and response must be logged separately. Dynamic start and initiation deadlines can change response strategies and rejection rates \parencite{Kieslich2020,Schoemann2021}; they may be assessed during feasibility but cannot be pooled without accounting for the procedural difference. Let $t_s,t_o,t_e,t_c$ denote stimulus, movement onset, movement end and click. For completed static-start click trials,
 \[
 IT=t_o-t_s,\quad MT=t_e-t_o,\quad RT=t_c-t_s,
 \]
-with $RT=IT+MT+(t_c-t_e)$. Pursuit has task-defined start and end instead of a click. A no-movement trial is represented by an occurrence indicator; undefined geometry or derivatives are missing rather than zero.
+with $RT=IT+MT+(t_c-t_e)$. Pursuit has task-defined start and end instead of a click. A technically valid no-movement trial is represented by an occurrence indicator; undefined geometry or derivatives are structurally undefined rather than zero. A timeout without a required click is a behavioral outcome, not automatically a technical failure. A recording fault cannot establish absence of motion.
 
 \subsection{Acquisition and metrology}
 The minimal event record includes pseudonymous participant, session and trial IDs, monotonic timestamp, cursor coordinates, event type, task state and target geometry. Session metadata record hardware, OS, input type, pointer gain, CPI when known, display resolution, scaling, application version and effective sampling intervals. A laboratory mouse and fixed configuration are preferred; trackpads, touchscreens and joysticks are not interchangeable. Nominal report rate, application event rate and display refresh are separate. A desired effective rate of 100--250 Hz is a design target from the source report, not a validated threshold. Pilot measurements will determine which derivative features can be recovered reliably.
@@ -93,7 +109,11 @@ Let $r_i=(x_i,y_i)$ be valid samples at actual times $t_i$, expressed in a docum
  L=\sum_{i=2}^{n}\lVert r_i-r_{i-1}\rVert,\qquad
  E=\frac{\lVert r_n-r_1\rVert}{L},\quad L>0.
 \]
-Let $d_\perp$ be signed perpendicular deviation from the start-to-chosen-target line; sign is oriented toward the alternative in a two-choice task. Maximum absolute deviation (MAD) is $\max_i|d_{\perp i}|$. Geometric AUC is the integral of signed deviation over projected progress, with the discrete integration convention and treatment of backtracking fixed before analysis. The initial proposal uses signed trapezoidal integration over successive projected coordinates and reports MAD separately. Pursuit error is the time-weighted root mean square distance between synchronized cursor and target samples over valid intervals, with the denominator and coverage reported.
+Let $d_\perp$ be signed perpendicular deviation from the start-to-chosen-target line; sign is oriented toward the alternative in a two-choice task. Maximum absolute deviation (MAD) is $\max_i|d_{\perp i}|$. Geometric AUC is the integral of signed deviation over projected progress, with the discrete integration convention and treatment of backtracking fixed before analysis. The initial proposal uses signed trapezoidal integration over successive projected coordinates and reports MAD separately. Pursuit error is the conventional task outcome in $M_1$: a time-weighted root mean square distance between synchronized cursor and target samples over valid intervals. For valid interval lengths $w_i$ and squared error $e_i^2=\lVert r_i-g_i\rVert^2$, the proposed trapezoidal estimator is
+\[
+ \mathrm{RMSE}_w=\sqrt{\frac{\sum_i w_i(e_i^2+e_{i+1}^2)/2}{\sum_i w_i}}.
+\]
+Only intervals with both endpoints valid and satisfying the gap rule contribute; coverage is valid duration divided by scheduled duration. Lag and correction dynamics, not RMSE again, belong to $M_{1m}$. A lag estimator will use a bounded, prespecified alignment of the reference and observed paths; correction features require a defined error event and are exploratory until qualified.
 
 \begin{table}[htbp]
 \centering\small
@@ -106,8 +126,8 @@ Initiation and movement time & ms & Explicit onset and end events \\
 Path length and efficiency & px; ratio & Positive length, fixed coordinates \\
 Peak speed and acceleration & px/s; px/s$^2$ & Actual timestamps; validated filtering \\
 MAD and geometric AUC & px; px$^2$ & Fixed geometry and signed convention \\
-Pursuit RMSE and lag & px; ms & Synchronized target and cursor \\
-Within-person variability & feature units & Sufficient valid trials; report denominator \\
+Pursuit RMSE (baseline); lag (added) & px; ms & Synchronized target and cursor \\
+Within-person variability & feature units & Within condition, sufficient valid trials \\
 Submovements and normalized jerk & count; ratio & Noise sensitivity and validated peak criteria \\
 \bottomrule
 \end{tabularx}
@@ -117,12 +137,14 @@ Velocity is estimated from actual time intervals. Acceleration and jerk require 
 \[
  J_N=\frac{T^5}{L^2}\int_0^T \lVert r'''(t)\rVert^2\,dt,
 \]
-is exploratory until its stability is established. Ex-Gaussian response-time tails, entropy and other nonlinear measures are exploratory and must outperform simpler alternatives. Candidate predictors will be restricted before the clinical study; high-order derivatives are not mandatory.
+is exploratory until its stability is established. Ex-Gaussian response-time tails, entropy and other nonlinear measures are exploratory and must outperform simpler alternatives. Candidate predictors will be restricted before the clinical study; high-order derivatives are not mandatory. Intraindividual variability (IIV) is provisionally the sample standard deviation of Go response time or Fitts movement time within a fixed condition (baseline $M_1$), or of a trajectory feature such as conditional No-Go peak acceleration within that condition (added $M_2$). For $n$ eligible trials, $s_x=\sqrt{\sum_j(x_j-\bar x)^2/(n-1)}$. At least two observations are mathematically necessary, but the scientifically adequate minimum is to be determined by pilot subsampling and reliability, separately for each feature and condition, before clinical analysis. A coefficient of variation is exploratory and only meaningful for positive, non-negligible means. Report valid counts and do not pool across conditions to estimate IIV.
 
-Invalid timestamps, duplicated events, jumps, long gaps, focus loss and invalid task states are flagged with reasons. Short interpolation is permitted only under a prespecified gap rule, and interpolated points are never counted as independent measurements. Temporal or arc-length normalization is used only for shape comparisons; kinematics retain real time. Reflection of left and right targets preserves original response-side metadata. Single-trial distributions and motion types supplement average curves because distinct strategies can produce the same mean trajectory \parencite{Wulff2025}.
+Invalid timestamps, duplicated events, jumps, long gaps, focus loss and invalid task states are flagged with reasons. Short interpolation is permitted only under a prespecified gap rule, and interpolated points are never counted as independent measurements. Temporal or arc-length normalization is used only for shape comparisons; kinematics retain real time. Reflection of left and right targets preserves original response-side metadata. Single-trial distributions and motion types supplement average curves because distinct strategies can produce the same mean trajectory \parencite{Wulff2025}. The publisher correction concerns cropped code screenshots, not the methodological interpretation \parencite{Wulff2026}.
+
+Three classes of incompleteness are kept separate: (1) structurally undefined features in technically valid trials without motion, (2) recording or timing faults that make motion status or features unobservable, and (3) other missing observations, including missed sessions or unavailable conventional scores. For No-Go, the participant-level occurrence proportion is the number of valid trials with motion divided by the number with assessable motion status. Conditional acceleration is summarized only across valid motion trials; the count and proportion of such trials are retained for audit. If none occur, the conditional summary remains undefined in the feature dataset. In the numerical model, a separate structural-availability indicator and a neutral training-derived centered value represent that undefined component; the value is a computational encoding, not measured zero acceleration. Technical or other missingness uses distinct flags and training-only imputation or exclusion under the frozen rule. Insufficient conditional trials receive a separate support flag rather than being recoded as no motion. All models use the same common eligible participants; predictor-specific missingness rules cannot silently change the comparison population.
 
 \subsection{Psychometric evaluation}
-Technical agreement and test--retest reliability will precede clinical modeling. The pilot will report valid-trial yield, participant completion, event interval distributions and sensitivity to preprocessing. For selected participant-level continuous features, absolute-agreement ICC with confidence intervals will be estimated for two comparable sessions. The measurement model and relevant variance components will be specified. Under appropriate assumptions, $SEM=SD\sqrt{1-ICC}$ and $MDC_{95}=1.96\sqrt{2}\,SEM$ quantify measurement error and detectable change. These do not imply clinical significance. Session effects, learning and subgroup-dependent missingness will be examined.
+Technical agreement and test--retest reliability will precede clinical modeling. The pilot will report valid-trial yield, participant completion, event interval distributions and sensitivity to preprocessing. For selected participant-level continuous features, absolute-agreement single-measure ICC with confidence intervals will be estimated for two comparable sessions. The proposed two-way mixed-effects absolute-agreement formulation treats the two scheduled sessions as fixed and participants as random; the exact variance decomposition and interval procedure will be reported \parencite{KooLi2016,Weir2005}. Under appropriate assumptions, $SEM=SD\sqrt{1-ICC}$ and $MDC_{95}=1.96\sqrt{2}\,SEM$ quantify measurement error and detectable change. The SD and ICC must refer to the same score and measurement model; the change formula assumes comparable independent measurement errors and no unmodeled systematic shift. These measures do not imply clinical significance \parencite{Weir2005}. Session effects, learning and subgroup-dependent missingness will be examined.
 
 Convergent validity will use independent construct-matched measures; discriminant validity will evaluate nonspecific motor and state contributions. Candidate composites for instability, conflict, motor fluency and visuomotor coordination are formative summaries, not automatically reflective scales. Equal-weight oriented standardized features may be explored, with reference or training-fold scaling only. Composites requiring stop-signal data are outside the core battery. No thresholds, norms or latent factor structure are presumed.
 
@@ -137,19 +159,37 @@ The analysis unit is the participant. Repeated trials yield prespecified summari
 Model & Predictors \\
 \midrule
 $M_0$ & Common demographic and technical covariates \\
-$M_1$ & $M_0$ plus conventional neuropsychological scores, accuracy and response time \\
-$M_{1m}$ & $M_1$ plus Fitts and pursuit trajectory features \\
-$M_2$ & $M_{1m}$ plus Go/No-Go and Flanker trajectory features \\
+$M_1$ & $M_0$ plus independent conventional scores, accuracy, RT, Fitts MT, pursuit RMSE, conventional IIV \\
+$M_{1m}$ & $M_1$ plus path efficiency, speed, pursuit lag and qualified correction features \\
+$M_2$ & $M_{1m}$ plus No-Go occurrence and conditional acceleration, initiation latency, Flanker MAD/AUC and qualified trajectory IIV \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+
+\begin{figure}[htbp]
+\centering\small
+\setlength{\fboxsep}{5pt}
+\fbox{\parbox{.84\linewidth}{\centering $M_0$: demographics and technical covariates}}\\[2pt]
+$\downarrow$ add conventional scores and outcomes\\[2pt]
+\fbox{\parbox{.84\linewidth}{\centering $M_1$: independent conventional baseline, including pursuit RMSE}}\\[2pt]
+$\downarrow$ add qualified motor trajectory features\\[2pt]
+\fbox{\parbox{.84\linewidth}{\centering $M_{1m}$: baseline plus motor block}}\\[2pt]
+$\downarrow$ add qualified cognitive trajectory features\\[2pt]
+\fbox{\parbox{.84\linewidth}{\centering $M_2$: full model}}\\[4pt]
+$\Delta_1=\mathcal L_1-\mathcal L_2$\qquad
+$\Delta_2=\mathcal L_{1m}-\mathcal L_2$\\[3pt]
+{\footnotesize Same held-out participants and outer partitions for every model.}
+\caption{Conceptual nested predictor comparison. Each feature is introduced once; the primary and secondary contrasts are paired prediction-loss differences.}
+\label{fig:models}
+\end{figure}
 
 For participant $i$ with reference profile $y_i$, let $\hat p^{(k)}_{i,y_i}$ be the out-of-fold probability assigned by model $k$. With $N$ common evaluable participants,
 \[
 \mathcal L_k=-N^{-1}\sum_{i=1}^{N}\log \hat p^{(k)}_{i,y_i},
 \qquad \Delta_1=\mathcal L_1-\mathcal L_2.
 \]
-H1 concerns $\Delta_1>0$. H2 concerns $\Delta_2=\mathcal L_{1m}-\mathcal L_2$. The minimum relevant improvement and precision target will be fixed before clinical analysis; a positive but trivial or poorly calibrated increment is insufficient evidence of clinical utility. The sampled class proportions define the primary evaluation distribution; transport to clinical prevalence is separate.
+The added blocks contain no copies of baseline variables. A feature manifest will assign each candidate to exactly one introduction block, including derived summaries and missingness encodings. Pilot qualification is blind to clinical labels; the manifest is frozen before clinical analysis. H1 concerns $\Delta_1>0$. H2 concerns $\Delta_2=\mathcal L_{1m}-\mathcal L_2$. The minimum relevant improvement and precision target will be fixed before clinical analysis; a positive but trivial or poorly calibrated increment is insufficient evidence of clinical utility. The sampled class proportions define the primary evaluation distribution; transport to clinical prevalence is separate.
 
 Regularized multinomial logistic regression is the first estimator. All imputation, scaling, feature selection, probability calibration and hyperparameter tuning occur within training partitions using nested participant-grouped validation. Identical outer splits and the same eligible participants support paired model comparison. Stratification by reference profile will be used where feasible; fold count will depend on the smallest class. Site-held-out validation and independent external replication are distinct from internal cross-validation. Uncertainty will be estimated by participant-level resampling of the complete modeling procedure, with duplicate participant IDs kept within the same fold; details will be frozen and tested using synthetic data. A simpler paired loss interval conditional on fixed predictions may be reported as a sensitivity summary, with its narrower interpretation stated.
 
@@ -158,7 +198,7 @@ Secondary reporting includes class-specific recall, precision, confusion matrice
 \subsection{Mechanistic contrasts and sensitivity analyses}
 Trial-level mixed models will examine group-by-task or group-by-condition contrasts with participant random effects, and stimulus random effects when the design supports them. Binary motion occurrence and response accuracy require appropriate binary models, while skewed times and conditional motion features require distribution-sensitive analyses. For example, No-Go movement occurrence and peak acceleration conditional on movement are separate outcomes. Directional expectations for ADHD, ASD and DCD will be evaluated as secondary or exploratory rather than converted to diagnostic cutoffs.
 
-Sensitivity analyses will examine age, handedness, motor experience, visual ability, medication timing, sleep, fatigue, stress, pain, device settings, missingness and co-occurring conditions. Potential incorporation bias will be assessed by excluding conventional predictors shared with the reference assessment. No oversampling or preprocessing may leak across participant splits. Participant flow and reasons for missingness or withdrawal will be reported. Complete-case comparisons will be distinguished from training-only imputation; missingness-related changes in the target population will be described.
+Sensitivity analyses will examine age, handedness, motor experience, visual ability, medication timing, sleep, fatigue, stress, pain, device settings, missingness and co-occurring conditions. The primary analysis already excludes reference-shared predictors. If a separate overlap-inclusive sensitivity model is feasible, report it on the same evaluation participants and splits and label its difference from the independent baseline as potentially affected by incorporation bias. Audit the reference process for indirect access to predictor information as well. No oversampling or preprocessing may leak across participant splits. Participant flow and reasons for missingness or withdrawal will be reported. Complete-case comparisons will be distinguished from training-only imputation; missingness-related changes in the target population will be described.
 
 \section{Ethics, feasibility and reproducibility}
 Human participation requires applicable ethics approval, consent and age-appropriate assent, accessible instructions and a documented data protection plan. No clinical recruitment or unsupervised changes to medication are authorized by this concept. Data capture is restricted to task interaction; background surveillance, employer monitoring and diagnostic feedback are outside scope. Pseudonymized traces may still support reidentification. Raw participant traces and identifiers must remain under approved restricted access; public release is limited to appropriately reviewed code, synthetic examples, dictionaries and aggregate results.

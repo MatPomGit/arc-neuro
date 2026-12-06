@@ -1,6 +1,6 @@
 # Czasopisma docelowe MSC-NDD-P05
 
-Wersja 0.2.0, 2026-12-06. Kandydaci tematyczni, bez decyzji o zgłoszeniu.
+Wersja 0.2.1, 2026-12-06. Kandydaci tematyczni, bez decyzji o zgłoszeniu.
 
 - [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope): główny kandydat, jeśli wkład będzie dotyczył metodologii pomiaru, trafności i reprodukowalności.
 - [Journal of Autism and Developmental Disorders](https://link.springer.com/journal/10803/aims-and-scope): warunkowo, jeśli wkład w ASD będzie odpowiednio udokumentowany.
