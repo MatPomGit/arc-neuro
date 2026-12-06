@@ -1,0 +1,56 @@
+# JSON-compatible YAML; prospective specification, not a frozen protocol.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-NDD-P05",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "observational",
+  "research_question": "Czy cechy trajektorii kursora zwiększają trafność różnicowania ADHD, ASD i DCD ponad klasyczne testy neuropsychologiczne?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Model rozszerzony zmniejsza wieloklasową stratę logarytmiczną względem bazowego.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Cechy zadania poznawczego zwiększają trafność ponad model bazowy z cechami zadania motorycznego.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "cross-sectional",
+    "unit_of_analysis": "participant",
+    "population": "ADHD, ASD, DCD; wiek i kryteria do ustalenia",
+    "sample_size": null,
+    "reference_standard": "independent clinical assessment; criteria pending",
+    "primary_profiles": "unambiguous single-profile cases",
+    "comorbidity": "separate prespecified sensitivity or multilabel analysis"
+  },
+  "outcomes": {
+    "primary": {
+      "name": "incremental multiclass logarithmic loss",
+      "unit": "natural logarithm (dimensionless)",
+      "definition": "log_loss_baseline - log_loss_augmented on identical held-out participants"
+    },
+    "secondary": [
+      "balanced accuracy",
+      "class-specific recall",
+      "calibration",
+      "motor-only versus cognitive-task increment"
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "regularized multinomial logistic regression",
+      "participant-level resampling uncertainty",
+      "prespecified sensitivity analyses"
+    ],
+    "validation": "Nested participant-grouped validation; preprocessing and tuning inside training folds only; identical outer partitions; site holdout if feasible"
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false,
+    "ethics_approval": "not_verified",
+    "preregistration": "not_available"
+  }
+}
