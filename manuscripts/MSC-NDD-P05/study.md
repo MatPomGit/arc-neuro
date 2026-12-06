@@ -1,25 +1,40 @@
 # MSC-NDD-P05: projekt badania
 
-Wersja 0.1.0, 2026-12-06. Właściciel naukowy: Mateusz Pomianek. Status `IDEA_REVIEW`. Formalny plan: [study.yaml](study.yaml); zadania i dowody: [ROADMAP.md](ROADMAP.md).
+Wersja 0.2.0, 2026-12-06. Właściciel naukowy: Mateusz Pomianek. Status IDEA_REVIEW. [Manuskrypt](main.tex), [formalny plan](study.yaml), [roadmapa](ROADMAP.md).
 
-## Cel i hipotezy
+## Zakres i źródło
 
-Ocena, czy parametry kinematyczne trajektorii kursora zwiększają trafność różnicowania ADHD, ASD i DCD względem klasycznych testów neuropsychologicznych. H1 dotyczy zmniejszenia wieloklasowej straty logarytmicznej po dodaniu cech kursora. H2 dotyczy przyrostu informacji z zadania poznawczego ponad model bazowy rozszerzony o zadanie motoryczne.
+Integracja autorskiego raportu „Śledzenie ruchów myszy w NDD”, v1.4.0, 6.12.2026 (35 stron, źródło dostarczone do opracowania; bez publikowania oryginału). Projekt raportowy P04 odpowiada MSC-NDD-P05 w repozytorium, a P01 i P10 dostarczają odpowiednio bramki pomiarowej i schematu trafności przyrostowej. P02/P03/P05 wspierają dobór konstruktów; inne projekty pozostają poza głównym zakresem. Numery raportowe nie są identyfikatorami MSC. Nie tworzy się nowych artykułów.
 
-## Projekt i pomiar
+| Źródło (rozdział / rysunek / tabela) | Integracja |
+| --- | --- |
+| 1–3, rys. 1–3, tab. 2–3 | Ramy funkcjonalne, rozróżnienie kursora i spojrzenia, nieswoistość |
+| 4–5, tab. 4–6, rys. 4–7 | Definicje cech, warunki start/stop, zadania |
+| 6, tab. 7, rys. 8–9 | Narracyjna synteza dowodów, odrębne mianowniki i brak uogólnienia klinicznego |
+| 7–8, tab. 8–9, rys. 10 | Rzetelność, kompozyty, modele proste, walidacja grupowana |
+| 9, tab. 10, rys. 11–13 | Metrologia, kontrola danych, normalizacja |
+| 10–11 | Czynniki stanu, prywatność; bez rejestracji pasywnej |
+| 12, P01/P04/P10, tab. 11 | Pilotaż, badanie dzieci, przyrostowa wartość baterii |
+| 13, rys. 16–17 | Moduły, schemat zdarzeń i wersjonowanie cech |
 
-Proponuje się badanie przekrojowe z niezależnym klinicznym kryterium odniesienia, zadaniem celowania i zadaniem wyboru poznawczego. Analiza główna obejmie jednoznaczne pojedyncze profile kliniczne; współwystępowanie rozpoznań wymaga osobnego planu i analizy wrażliwości. Grupę porównawczą bez badanych rozpoznań można rozważyć dodatkowo. Wiek, próba, bateria testów, kryteria kwalifikacji i ośrodki pozostają do ustalenia.
+Publikacje Leontyev 2018, Leontyev 2019, Pino 2025 i Thorsson 2024 sprawdzono na stronach wydawców lub w PubMed w zakresie głównych twierdzeń; pozostałe metadane pochodzą z raportu lub poprzedniej wersji i wymagają audytu T01. Raport ma charakter narracyjny. Nie dowodzi kompletności literatury ani wykonania badań.
 
-Rejestrowane będą współrzędne, monotoniczne znaczniki czasu, identyfikatory prób, zdarzenia zadaniowe i poprawność odpowiedzi. Należy udokumentować geometrię ekranu, ustawienia wskaźnika, urządzenie, rękę dominującą, doświadczenie, zmęczenie i istotną farmakoterapię. Cechy obejmują latencję, czas ruchu, efektywność drogi, odchylenie od toru, prędkość, zmienność przyspieszenia i korekty. Reguły jakości, skalowanie, wygładzanie i minimalne próbkowanie wymagają pilotażu i zamrożenia.
+## Projekt i zakres populacji
 
-## Analiza
+Pilotaż techniczny i dwusesyjny u dorosłych (20–30 orientacyjnie), następnie ocena tolerancji u dzieci i prospektywne badanie przekrojowe dzieci 8–12 lat z niezależnym rozpoznaniem ADHD, ASD lub DCD. Przykład 30 osób na grupę ma charakter organizacyjny; liczebność pozostaje nieustalona do symulacji. Główna analiza obejmuje pojedyncze profile kliniczne (trzy klasy). Grupa porównawcza bez badanych rozpoznań jest planowana dla wtórnej analizy czteroklasowej. Dokumentuje się współwystępowanie, a profile złożone analizuje odrębnie, jeżeli dane na to pozwalają. Bez automatycznego przypisywania rozpoznania z kursora. Referencyjna ocena kliniczna pozostaje niezależna od cech trajektorii; ocenić incorporation bias wynikający z pokrywania się testów bazowych i standardu odniesienia.
 
-Jednostka analizy: uczestnik. Główny estymand: różnica straty logarytmicznej modelu bazowego (testy neuropsychologiczne i wspólne współzmienne) oraz rozszerzonego (dodatkowe cechy kursora). Dodatnia różnica oznacza poprawę. Pierwszy estymator: regularyzowana wieloklasowa regresja logistyczna. Walidacja z podziałem po uczestnikach, zagnieżdżone strojenie i przetwarzanie danych wyłącznie w zbiorze treningowym. Modele porównywane na tych samych uczestnikach i podziałach. Niepewność oszacować z uwzględnieniem struktury walidacji. Wielkość próby wyznaczyć po pilotażu i symulacjach.
+## Bateria i metrologia
 
-## Odrębność i zasoby
+Rdzeń: Fitts, Go/No-Go, Flanker, Continuous Pursuit. Pierwsze i ostatnie zadanie tworzą blok motoryczny, pozostałe blok poznawczy. W próbach dyskretnych proponowany start statyczny oraz zakończenie kliknięciem; oddzielne zdarzenia aktywacji, bodźca, inicjacji, końca i kliknięcia. Próby No-Go bez ruchu mają wskaźnik wystąpienia ruchu i nieokreślone cechy warunkowe, a nie sztuczne zera. Warianty startu, SST i perturbacje feedbacku są opcjonalne i poza głównym kontrastem.
 
-Powiązane tematycznie MSC-NDD-P01 (fuzja multimodalna) i MSC-NDD-P02 (kontekst zachowania). P05 bada przyrostową trafność cech kursora; nie powiela architektury fuzji ani pomiarów środowiskowych. Odrębność i nowość wymagają audytu T01. Nie potwierdzono aplikacji, bibliotek, aparatury ani zbioru danych.
+Rejestrować identyfikatory pseudonimowe, czas monotoniczny, x/y, stan zadania, geometrię celu, zdarzenia i metadane sesji. Stała mysz i konfiguracja, kalibracja efektywnej czułości, rozkład interwałów, rozróżnienie częstotliwości raportów, zdarzeń i odświeżania. Docelowe 100–250 Hz to propozycja, nie próg jakości. Testy ścieżek referencyjnych, luk, duplikatów, skoków, utraty fokusu. Normalizacja kształtu oddzielona od kinematyki w czasie rzeczywistym; filtracja i różniczkowanie podlegają analizie wrażliwości. Implementacja analizy w Pythonie, bez przyjęcia niezweryfikowanej dostępności aplikacji, sprzętu lub danych.
 
-## Etyka i stan dowodów
+## Psychometria i analiza
 
-Wymagane są odpowiednie zgody, niezależne kryterium kliniczne, plan ochrony danych i ocena wykonalności. Rejestracja tylko podczas zadania; zakaz publikowania surowych danych uczestników w repozytorium. Brak danych, zgody, prerejestracji i wyników. Proponowane wskaźniki nie są zwalidowanymi biomarkerami klinicznymi.
+Dla ograniczonego zestawu cech ocenić ICC z CI, SEM, MDC95, efekt sesji i jakość prób. Kryteria kwalifikacji cech, sposób agregacji i minimalne pokrycie ustalić przed analizą kliniczną. Kandydaci: IT, MT, efektywność drogi, MAD/AUC, wystąpienie ruchu, przyspieszenie warunkowe, RMSE i IIV. Zryw, złożone indeksy i miary nieliniowe pozostają eksploracyjne. Narzędzia referencyjne i konwergentne zależą od wieku, języka, licencji i kompetencji specjalistycznych; rozdzielić ich role.
+
+H1: Δ1 = log loss(M1) − log loss(M2) > 0. H2: Δ2 = log loss(M1m) − log loss(M2) > 0 (wtórna). M0 = wspólne współzmienne; M1 = M0 + klasyczne wyniki neuropsychologiczne, poprawność i RT; M1m = M1 + cechy Fittsa i pursuit; M2 = M1m + cechy Go/No-Go i Flankera. Pierwszy estymator: regularyzowana wieloklasowa regresja logistyczna. Jednostka: uczestnik; te same zewnętrzne podziały i uczestnicy dla wszystkich modeli, strojenie, skalowanie, selekcja, kalibracja oraz imputacja wewnątrz zbioru uczącego. Niepewność: resampling uczestników z powtórzeniem całej procedury i zachowaniem grupowania identycznych ID; wariant warunkowy na stałych predykcjach raportować osobno. Minimalny istotny przyrost, liczba foldów, rodzina kontrastów i plan mocy do zamrożenia po pilotażu. Raportować balanced accuracy, recall/precision, Brier, kalibrację, AUROC/AUPRC z jawną agregacją. Modele mieszane prób i kontrasty grupowe są wtórne. Walidacja zewnętrzna nie jest zewnętrzną pętlą CV.
+
+## Etyka, odrębność i bramki
+
+MSC-NDD-P01 dotyczy fuzji multimodalnej, P02 kontekstu zachowania; P05 testuje przyrostową trafność kursora w konkretnej baterii. Odrębność wymaga T01. Brak danych, zgód, potwierdzonego dostępu klinicznego i prerejestracji. Nie rejestrować w tle, nie publikować surowych trajektorii, nie stosować wyników diagnostycznie. Wymagane zgody i ocena ryzyka ponownej identyfikacji. Wynik GO/NO-GO oraz dowody realizacji są prowadzone wyłącznie w ROADMAP.md.

@@ -1,4 +1,4 @@
-# JSON-compatible YAML; prospective specification, not a frozen protocol.
+# JSON-compatible YAML; proposed specification, not a frozen protocol.
 {
   "schema_version": 1,
   "paper_id": "MSC-NDD-P05",
@@ -8,49 +8,123 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Model rozszerzony zmniejsza wieloklasową stratę logarytmiczną względem bazowego.",
+      "statement": "Delta1 = log_loss(M1) - log_loss(M2) > 0",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Cechy zadania poznawczego zwiększają trafność ponad model bazowy z cechami zadania motorycznego.",
+      "statement": "Delta2 = log_loss(M1m) - log_loss(M2) > 0; secondary",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "cross-sectional",
+    "type": "cross-sectional clinical comparison after technical and repeated-session pilot",
     "unit_of_analysis": "participant",
-    "population": "ADHD, ASD, DCD; wiek i kryteria do ustalenia",
+    "population": "Proposed age 8–12; independently assessed ADHD, ASD and DCD",
     "sample_size": null,
-    "reference_standard": "independent clinical assessment; criteria pending",
-    "primary_profiles": "unambiguous single-profile cases",
-    "comorbidity": "separate prespecified sensitivity or multilabel analysis"
+    "illustrative_planning": {
+      "adult_pilot": [
+        20,
+        30
+      ],
+      "clinical_per_group": 30,
+      "is_power_calculation": false
+    },
+    "reference_standard": "Independent qualified clinical assessment; criteria and incorporation-bias audit pending",
+    "primary_profiles": "Three single-profile clinical classes",
+    "secondary_comparison": "Four classes including comparison group without target diagnoses",
+    "comorbidity": "Document all overlaps; prespecified separate multilabel or sensitivity analysis if feasible"
   },
   "outcomes": {
     "primary": {
-      "name": "incremental multiclass logarithmic loss",
+      "name": "Delta1",
       "unit": "natural logarithm (dimensionless)",
-      "definition": "log_loss_baseline - log_loss_augmented on identical held-out participants"
+      "definition": "log_loss(M1) - log_loss(M2) on common held-out three-class participants",
+      "minimum_relevant_increment": null
     },
     "secondary": [
+      "Delta2 = log_loss(M1m) - log_loss(M2)",
       "balanced accuracy",
-      "class-specific recall",
-      "calibration",
-      "motor-only versus cognitive-task increment"
+      "class-specific recall and precision",
+      "Brier score and calibration",
+      "one-versus-rest AUROC/AUPRC",
+      "four-class comparison",
+      "trial-level mechanistic contrasts"
     ]
   },
   "analysis": {
+    "models": {
+      "M0": "common demographic and technical covariates",
+      "M1": "M0 + conventional neuropsychological scores, RT, accuracy",
+      "M1m": "M1 + Fitts and pursuit trajectory features",
+      "M2": "M1m + Go/No-Go and Flanker trajectory features"
+    },
     "methods": [
       "regularized multinomial logistic regression",
-      "participant-level resampling uncertainty",
-      "prespecified sensitivity analyses"
+      "participant-level resampling of entire pipeline",
+      "mixed models for secondary trial-level contrasts"
     ],
-    "validation": "Nested participant-grouped validation; preprocessing and tuning inside training folds only; identical outer partitions; site holdout if feasible"
+    "validation": "Identical nested participant-grouped outer splits; all preprocessing, selection, tuning and calibration within training; independent external validation separate",
+    "sensitivity": [
+      "incorporation bias",
+      "comorbidity",
+      "age and motor experience",
+      "medication, sleep, fatigue and stress",
+      "device and preprocessing",
+      "missingness"
+    ],
+    "sample_size_plan": "Simulation after feasibility and reliability; participant-level precision and smallest class"
   },
   "evidence": {
     "empirical_results": "not_available",
     "protocol_frozen": false,
     "ethics_approval": "not_verified",
     "preregistration": "not_available"
+  },
+  "tasks": {
+    "motor": [
+      "Fitts pointing",
+      "Continuous Pursuit"
+    ],
+    "cognitive": [
+      "Go/No-Go",
+      "Flanker"
+    ],
+    "discrete_start": "static, click-defined response; candidate protocol",
+    "extensions": "SST, feedback perturbation, gaze/EEG and passive monitoring excluded from core"
+  },
+  "measurement": {
+    "effective_rate_hz_target": [
+      100,
+      250
+    ],
+    "target_not_acceptance_threshold": true,
+    "required_events": [
+      "activation",
+      "stimulus",
+      "movement onset",
+      "movement end",
+      "response"
+    ],
+    "no_motion": "indicator plus undefined conditional features; no zero imputation",
+    "candidate_features": [
+      "IT",
+      "MT",
+      "path efficiency",
+      "MAD",
+      "geometric AUC",
+      "movement occurrence",
+      "conditional peak acceleration",
+      "pursuit RMSE",
+      "IIV"
+    ],
+    "reliability": [
+      "absolute agreement ICC with CI",
+      "SEM",
+      "MDC95",
+      "session effect",
+      "valid trial yield"
+    ],
+    "quality_thresholds": null
   }
 }

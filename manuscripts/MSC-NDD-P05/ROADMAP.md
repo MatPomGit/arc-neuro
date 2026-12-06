@@ -1,15 +1,19 @@
 # ROADMAP: MSC-NDD-P05
 
-Wersja 0.1.0, 2026-12-06. Właściciel: Mateusz Pomianek. [Projekt](study.md), [plan formalny](study.yaml), [manuskrypt](main.tex). Stan: IDEA_REVIEW, bez zgody na rekrutację.
+Wersja 0.2.0, 2026-12-06. Właściciel: Mateusz Pomianek. Stan IDEA_REVIEW. [Projekt](study.md), [plan formalny](study.yaml), [manuskrypt](main.tex). Raport v1.4.0: P01 (metrologia i rzetelność), P04 (różnicowanie NDD), P10 (trafność przyrostowa). Pozostałe moduły nie rozszerzają głównego zakresu.
 
 | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Zależność | Stan / dowód |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt literatury, nowości, odrębności i wykonalności | Macierz źródeł i metod, dostęp do próby i kryterium klinicznego, decyzja GO/NO-GO | brak | NOT_VERIFIED |
-| T02 | Operacjonalizacja i projekt zadań | Słownik cech, definicje jednostek i jakości, protokół testów bazowych oraz urządzeń | T01 GO | BLOCKED |
-| T03 | Prototyp akwizycji i analiza syntetyczna | Testy znaczników czasu, skalowania i cech; symulacja bez przecieku uczestników | T02 | BLOCKED |
-| T04 | Protokół pilotażu, etyka i ochrona danych | Kryteria próby, zgody, plan danych i akceptacja właściciela | T03 | BLOCKED |
-| T05 | Pilotaż i zamrożenie planu | Raport jakości, rzetelności, braków, wykonalności i symulacja liczebności | T04 i zgody | BLOCKED |
-| T06 | Badanie i walidacja trafności przyrostowej | Wynik główny z niepewnością, kalibracja, analizy wrażliwości i pełne mianowniki | T05 i zgody | BLOCKED |
-| T07 | Redakcja i audyt publikacyjny | Zgodność twierdzeń z dowodami, odtwarzalność, kompilacja, decyzja właściciela | T06 | BLOCKED |
+| T01 | Audyt źródeł, odrębności i wykonalności | Macierz twierdzenie–źródło–populacja–wynik–ograniczenie; weryfikacja DOI i braków, porównanie NDD P01/P02; dostęp kliniczny, narzędzia, ryzyko, decyzja GO/NO-GO | brak | PARTIAL: raport v1.4.0 zintegrowany, cztery źródła sprawdzone w ograniczonym zakresie; GO nieustalone |
+| T02 | Operacjonalizacja baterii i estymandów | Kontrakty Fitts, Go/No-Go, Flanker, pursuit; geometria, zdarzenia, licencje, słownik cech, brak ruchu, niezależne kryterium, plan M0/M1/M1m/M2 | T01 GO | BLOCKED |
+| T03 | Metrologia, prototyp i testy syntetyczne | Schemat zdarzeń, test znanej drogi i czasu, gain, efektywne interwały, luki/fokus, niezależne sprawdzenie MAD/AUC/L i RMSE, filtracja, rozdzielenie normalizacji; test braku przecieku uczestników w Pythonie | T02 | BLOCKED |
+| T04 | Protokół pilotażu i etyka | Dostęp i licencje, dorośli i dzieci, zgody/assent, zasady prywatności, plan danych, kryteria tolerancji i rekrutacji, akceptacja właściciela | T03 | BLOCKED |
+| T05 | Pilotaż, rzetelność i zamrożenie analizy | Dwie sesje dorosłych (20–30 orientacyjnie), ocena wykonalności u dzieci, ICC/CI, SEM/MDC, efekt sesji, odsetek ważnych prób, wybór cech bez danych potwierdzających, symulacja liczebności i minimalnego przyrostu, zamrożone podziały i plan niepewności, decyzja GO/NO-GO | T04 i zgody | BLOCKED |
+| T06 | Badanie kliniczne i walidacja przyrostowa | Niezależne profile ADHD/ASD/DCD, grupy porównawcze i współwystępowanie, przepływ uczestników, Δ1/Δ2 z niepewnością, kalibracja, analizy wrażliwości, kontrola incorporation bias, jawny status walidacji zewnętrznej | T05 GO i zgody | BLOCKED |
+| T07 | Redakcja i audyt publikacyjny | Raport wyników dodatnich/zerowych/ujemnych, zgodność twierdzeń z dowodami, odtwarzalne artefakty, audyt APA 7, kompilacja i odbiór PDF, decyzja czasopisma i właściciela | T06 | BLOCKED |
 
-Następne zadanie: T01. Nie zmieniać statusów na podstawie samego utworzenia plików. Rekrutacja, prerejestracja i zgłoszenie artykułu wymagają odrębnych decyzji.
+## Zasady odbioru naukowego
+
+T01: bez GO nie rozpoczynać prototypu. T05: brak stabilności cech, niedostępność niezależnego kryterium lub niewykonalna rekrutacja skutkują NO-GO albo jawną rewizją; żadna liczebność przykładowa nie jest kalkulacją mocy. Dane pilota nie są niezależną próbą potwierdzającą. T06: brak zewnętrznej walidacji oznacza ograniczenie wniosków, nie dowód klinicznej gotowości. T07: zgłoszenie artykułu i udostępnienie materiału wymagają odrębnej decyzji.
+
+Następne zadanie: dokończyć T01, w szczególności sprawdzić nowość i dostęp do niezależnego kryterium klinicznego. Dowody źródłowe w [study.md](study.md). Brak danych empirycznych i zatwierdzonego protokołu.
