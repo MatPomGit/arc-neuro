@@ -64,3 +64,44 @@ Odbiór zakresowy 02.12.2026: macierz, odrębność robocza, ograniczenia i decy
 ## T04. Instrumentacja kwalifikacji (2026-12-09)
 
 Schemat 2 raportu: rozdzielone odcinki programowe, kontrola dokładnego zbioru kluczy i znaczników czasu, testy regresyjne. Progi pozostają robocze, odbiór techniczny wymaga CI nowego HEAD oraz testów GUI. ST-06 NOT_VERIFIED; T04 BLOCKED dla uczestników.
+
+## T04. Weryfikacja zachowanych czasów technicznych i CI (2026-12-09)
+
+Podstawa: [main c6656df](https://github.com/MatPomGit/arc-neuro/commit/c6656df56d66cf6bd517f3889e135d3246dc7211), [zachowany CSV](results/T04_latency_ns.csv). Odczyt z dokładnego SHA; zgodność 4010 bajtów z Git blob `e99db03fffec12aad4185f993e36d6996779851f`, SHA-256 `dc64d136decbcfe9606057de2794f28f929f244836ccf9736a0771e2f65b9d4d`. Obliczenia Python, bez nowych pomiarów: 8 unikalnych komórek, wszystkie 480 zapisanych czasów dodatnie; 30 wartości na komórkę prostą i 90 na złożoną. p95 według nearest rank. Jednostka: ms.
+
+| Scenariusz | Wariant | n | Mediana | p95 | Maksimum |
+| --- | --- | ---: | ---: | ---: | ---: |
+| simple_light | A | 30 | 2,283 | 2,906 | 13,022 |
+| simple_light | S | 30 | 2,338 | 3,389 | 3,851 |
+| simple_vent | A | 30 | 2,451 | 3,225 | 3,536 |
+| simple_vent | S | 30 | 2,309 | 3,316 | 3,789 |
+| complex_light | A | 90 | 2,287 | 3,069 | 3,750 |
+| complex_light | S | 90 | 2,253 | 2,816 | 5,070 |
+| complex_vent | A | 90 | 2,216 | 3,149 | 10,326 |
+| complex_vent | S | 90 | 2,247 | 3,005 | 3,373 |
+
+Różnice median A−S (w kolejności scenariuszy tabeli): −0,055; +0,142; +0,034; −0,031 ms. Wszystkie p95 poniżej 50 ms, wszystkie bezwzględne różnice median poniżej 10 ms w zachowanym zbiorze. To porównanie opisowe z roboczymi progami, nie decyzja kwalifikacyjna. CSV zawiera zagregowane listy czasów bez pełnych znaczników schematu 2, identyfikatorów i manifestu środowiska; na tej podstawie nie można potwierdzić dokładnego odcinka pomiarowego, braku utraty rekordów, kwalifikacji ST-06 ani fizycznej latencji. Liczba wartości oznacza pomiary kroków technicznych, nie uczestników ani niezależne obserwacje psychometryczne. Bez testowania hipotez H1/H2.
+
+Odtworzenie (Python, z katalogu artykułu):
+```python
+import csv, hashlib, math, statistics
+from pathlib import Path
+raw = Path("results/T04_latency_ns.csv").read_bytes()
+assert hashlib.sha256(raw).hexdigest() == "dc64d136decbcfe9606057de2794f28f929f244836ccf9736a0771e2f65b9d4d"
+cells = {}
+for row in csv.DictReader(raw.decode().splitlines()):
+    key = row["scenario"], row["variant"]
+    assert key not in cells
+    v = sorted(map(int, row["duration_ns_by_block_then_step"].split()))
+    assert len(v) == (30 if key[0].startswith("simple") else 90)
+    assert min(v) > 0
+    cells[key] = (len(v), statistics.median(v)/1e6,
+                  v[math.ceil(.95*len(v))-1]/1e6, max(v)/1e6)
+assert len(cells) == 8 and sum(v[0] for v in cells.values()) == 480
+for key, summary in cells.items():
+    print(key, summary)
+for s in sorted({s for s, _ in cells}):
+    print(s, cells[s, "A"][1] - cells[s, "S"][1])
+```
+
+Nowe dowody CI: [PR HEAD, job 148149561579](https://github.com/MatPomGit/arc-neuro/actions/runs/48259523306/job/148149561579), SHA `77836ce4d08ed9588f27b95c1bd39b0887c750ca`; [main po integracji, job 148150556547](https://github.com/MatPomGit/arc-neuro/actions/runs/48259811652/job/148150556547), SHA `c6656df56d66cf6bd517f3889e135d3246dc7211`. Logi potwierdzają zgodność expected/actual SHA, 7/7 testów qualification PASS, kompilację PDF PASS oraz 3 testy GUI SKIPPED (Tkinter unavailable) w obu rewizjach. PR #123 był już scalony w chwili odczytu. Nie wykonano nowych testów GUI: lokalne środowisko ma Xvfb/Tk, lecz pobranie pełnego checkoutu zakończyło się błędem DNS. T04 nadal BLOCKED dla uczestników, ST-06 NOT_VERIFIED. Następne konieczne dowody: testy GUI na przypiętej rewizji, pełny raport schematu 2 z kwalifikowanego stanowiska i zatwierdzenie warunków pilotażu.
