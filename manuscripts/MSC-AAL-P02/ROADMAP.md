@@ -11,7 +11,7 @@ Plan prospektywny: [projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 | T05 | Porównać obciążenie, błędy i czas; kontrolować kompromis szybkość–dokładność. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T04; [kalibracja projektowa](protocol/T04_calibration.md) 09.12.2026: rząd 12/12, 18 wariantów precyzji H1, obliczenia PASS. Badania nadal BLOCKED. T03 PASS techniczne: [kod](protocol/simulator.py), [testy](tests/test_simulator.py). T02 PASS dokumentacyjne: study.md, study.yaml, main.tex 0.1.11; przegląd E5 [SHA](https://github.com/MatPomGit/arc-neuro/commit/ff0a4e3f4a56cfac8167378e6a372c0268ebf0c9). CI osobno. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+T04: [kalibracja](protocol/T04_calibration.md), [GUI, akwizycja i testy 22/22 PASS](study.md#t04-demonstrator-techniczny-09122026), 09.12.2026. [Kwalifikacja i plan danych](protocol/T04_qualification.md): procedura gotowa; 4/4 testy kwalifikacji PASS w CI #48247749315 (3 GUI pominięte). ST-06 NOT_VERIFIED. Badania z uczestnikami BLOCKED. T03 PASS techniczne: [kod](protocol/simulator.py), [testy](tests/test_simulator.py). T02 PASS dokumentacyjne: study.md, study.yaml, main.tex 0.1.11; przegląd E5 [SHA](https://github.com/MatPomGit/arc-neuro/commit/ff0a4e3f4a56cfac8167378e6a372c0268ebf0c9). CI osobno. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30 i 2026-12-01)
 
@@ -60,3 +60,7 @@ Odbiór zakresowy 02.12.2026: macierz, odrębność robocza, ograniczenia i decy
 ## T03. Odbiór techniczny (2026-12-03)
 
 [CI #47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445), dokładny SHA `0f233e6c86fc40b7ca2685b80d4e49c821415030`, Python 3.12.3: siedem testów symulatora PASS, kompilacja PDF PASS. Log potwierdza zgodność oczekiwanego i rzeczywistego SHA. Odbiór dotyczy deterministycznego modelu referencyjnego, nie GUI, równoważności psychometrycznej ani wyników empirycznych. T04 pozostaje BLOCKED dla badań z uczestnikami; przygotowanie kalibracji bez uczestników jest dopuszczalne. Zgody i status naukowy bez zmian.
+
+## T04. Instrumentacja kwalifikacji (2026-12-09)
+
+Schemat 2 raportu: rozdzielone odcinki programowe, kontrola dokładnego zbioru kluczy i znaczników czasu, testy regresyjne. Progi pozostają robocze, odbiór techniczny wymaga CI nowego HEAD oraz testów GUI. ST-06 NOT_VERIFIED; T04 BLOCKED dla uczestników.
