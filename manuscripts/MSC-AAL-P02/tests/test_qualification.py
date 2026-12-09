@@ -12,10 +12,12 @@ finally:
 
 
 def sample(repeats, s=1_000_000, a=2_000_000):
-    return [{'scenario': scenario, 'variant': variant, 'duration_ns': duration}
+    return [{'scenario': scenario, 'variant': variant, 'block': block, 'step': step,
+             'invoke_ns': 0, 'callback_ns': 0, 'committed_ns': 0,
+             'configured_ns': 0, 'idle_ns': duration, 'duration_ns': duration}
             for scenario, steps in SCENARIOS.items()
             for variant, duration in (('S', s), ('A', a))
-            for _ in range(repeats * len(steps))]
+            for block in range(repeats) for step in range(len(steps))]
 
 
 class QualificationTests(unittest.TestCase):
@@ -42,6 +44,28 @@ class QualificationTests(unittest.TestCase):
             summarize(sample(30)[:-1], 30)
         with self.assertRaises(ValueError):
             summarize(sample(30, -1), 30)
+
+    def test_duplicate_and_unknown_keys(self):
+        rows = sample(30)
+        for bad in (rows[:-1] + [rows[0]], rows + [dict(rows[0], variant='X')],
+                    [dict(rows[0], block=True)] + rows[1:]):
+            with self.assertRaises(ValueError):
+                summarize(bad, 30)
+
+    def test_inconsistent_timestamps(self):
+        rows = sample(30)
+        for patch in ({'committed_ns': 2_000_000}, {'duration_ns': 1}, {'idle_ns': 1.5}):
+            with self.assertRaises(ValueError):
+                summarize([dict(rows[0], **patch)] + rows[1:], 30)
+
+    def test_component_summary(self):
+        rows = sample(30)
+        for row in rows:
+            row['committed_ns'] = 250_000
+            row['configured_ns'] = 500_000
+        for cell in summarize(rows, 30):
+            self.assertEqual(cell['S']['callback_to_commit_return']['median_ms'], .25)
+            self.assertEqual(cell['S']['configured_to_idle']['median_ms'], .5)
 
 
 if __name__ == '__main__':

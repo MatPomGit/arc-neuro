@@ -38,7 +38,7 @@ Manifest odbioru: SHA, data, konfiguracja, ścieżki dowodów i SHA-256, liczba 
 
 ## 6. Reprodukcja programowa
 
-Istniejący [qualification.py](qualification.py) sprawdza wszystkie 32 pary krawędzi osiągalnych stanów i mierzy czas Button.invoke → update_idletasks, łącznie z zapisem SQLite. Nie rozdziela składników latencji. Uruchomienie na docelowym stanowisku:
+Istniejący [qualification.py](qualification.py) sprawdza wszystkie 32 pary krawędzi osiągalnych stanów i mierzy czas Button.invoke → update_idletasks, łącznie z zapisem SQLite. Schemat 2 rejestruje znaczniki perf_counter_ns: invoke, początek callback, powrót z akwizycji po zatwierdzeniu SQLite, koniec konfiguracji widżetów oraz koniec idle flush. Pierwszy odcinek jest wyłącznie programowym wywołaniem, drugi obejmuje także replay i walidację, ostatni nie mierzy luminancji. Próg 50 ms dotyczy callback→idle. Walidacja wymaga dokładnego zbioru kluczy scenariusz/wariant/blok/krok i monotoniczności znaczników. Raport automatyczny stanowi część manifestu; parametry fizyczne oraz decyzja osoby zatwierdzającej pozostają do uzupełnienia. Uruchomienie na docelowym stanowisku:
 
 ```sh
 python manuscripts/MSC-AAL-P02/protocol/qualification.py --benchmark --repeats 30 --warmup 5 --workdir /tmp --output /tmp/aal-qualification.json

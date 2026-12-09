@@ -60,3 +60,7 @@ Odbiór zakresowy 02.12.2026: macierz, odrębność robocza, ograniczenia i decy
 ## T03. Odbiór techniczny (2026-12-03)
 
 [CI #47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445), dokładny SHA `0f233e6c86fc40b7ca2685b80d4e49c821415030`, Python 3.12.3: siedem testów symulatora PASS, kompilacja PDF PASS. Log potwierdza zgodność oczekiwanego i rzeczywistego SHA. Odbiór dotyczy deterministycznego modelu referencyjnego, nie GUI, równoważności psychometrycznej ani wyników empirycznych. T04 pozostaje BLOCKED dla badań z uczestnikami; przygotowanie kalibracji bez uczestników jest dopuszczalne. Zgody i status naukowy bez zmian.
+
+## T04. Instrumentacja kwalifikacji (2026-12-09)
+
+Schemat 2 raportu: rozdzielone odcinki programowe, kontrola dokładnego zbioru kluczy i znaczników czasu, testy regresyjne. Progi pozostają robocze, odbiór techniczny wymaga CI nowego HEAD oraz testów GUI. ST-06 NOT_VERIFIED; T04 BLOCKED dla uczestników.

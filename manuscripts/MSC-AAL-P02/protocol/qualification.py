@@ -55,6 +55,23 @@ def audit_scenarios():
 
 def summarize(rows, repeats):
     """Per scenario/variant; nearest-rank p95 of observed software durations."""
+    require(type(repeats) is int and repeats > 0, 'invalid repeats')
+    expected = {(scenario, variant, block, step)
+                for scenario, steps in SCENARIOS.items()
+                for variant in ('S', 'A') for block in range(repeats)
+                for step in range(len(steps))}
+    seen = set()
+    for row in rows:
+        key = (row['scenario'], row['variant'], row['block'], row['step'])
+        require(type(row['block']) is int and type(row['step']) is int and
+                key in expected and key not in seen, 'invalid or duplicate latency key')
+        seen.add(key)
+        times = [row[k] for k in ('invoke_ns', 'callback_ns', 'committed_ns', 'configured_ns', 'idle_ns')]
+        require(all(type(v) is int and v >= 0 for v in times) and times == sorted(times),
+                'invalid latency timestamps')
+        require(type(row['duration_ns']) is int and row['duration_ns'] == times[-1] - times[1],
+                'inconsistent latency duration')
+    require(seen == expected, 'incomplete latency keys')
     result = []
     for scenario, steps in SCENARIOS.items():
         cells = {}
@@ -65,6 +82,15 @@ def summarize(rows, repeats):
                     'incomplete or invalid latency cell')
             cells[variant] = {'n': len(vals), 'median_ms': statistics.median(vals),
                               'p95_ms': vals[math.ceil(.95 * len(vals)) - 1], 'max_ms': max(vals)}
+            for label, first, last in (('invoke_to_callback', 'invoke_ns', 'callback_ns'),
+                                       ('callback_to_commit_return', 'callback_ns', 'committed_ns'),
+                                       ('commit_return_to_configured', 'committed_ns', 'configured_ns'),
+                                       ('configured_to_idle', 'configured_ns', 'idle_ns')):
+                parts = sorted((r[last] - r[first]) / 1e6 for r in rows
+                               if r['scenario'] == scenario and r['variant'] == variant)
+                cells[variant][label] = {'median_ms': statistics.median(parts),
+                                         'p95_ms': parts[math.ceil(.95 * len(parts)) - 1],
+                                         'max_ms': max(parts)}
         difference = abs(cells['A']['median_ms'] - cells['S']['median_ms'])
         within = max(c['p95_ms'] for c in cells.values()) <= 50 and difference <= 10
         result.append({'scenario': scenario, **cells, 'abs_median_difference_ms': difference,
@@ -94,18 +120,23 @@ def benchmark(repeats, workdir, warmup=5):
                             window = tk.Toplevel(root)
                             try:
                                 panel = Panel(window, Trial(scenario, variant, 60000),
-                                              lambda _: None, journal=journal)
+                                              lambda _: None, journal=journal, measure=True)
                                 window.update()
                                 for step, action in enumerate(steps):
                                     start = time.perf_counter_ns()
                                     panel.buttons[action].invoke()
                                     window.update_idletasks()
-                                    duration = time.perf_counter_ns() - start
+                                    idle = time.perf_counter_ns()
                                     require(not panel.failed and len(panel.trial.events) == step + 1,
                                             'action did not commit')
+                                    require(panel.last_action_timing is not None, 'missing callback timing')
+                                    callback, committed, configured = panel.last_action_timing
                                     if block >= warmup:
                                         rows.append({'block': block - warmup, 'scenario': scenario,
-                                                     'variant': variant, 'step': step, 'duration_ns': duration})
+                                                     'variant': variant, 'step': step, 'invoke_ns': start,
+                                                     'callback_ns': callback, 'committed_ns': committed,
+                                                     'configured_ns': configured, 'idle_ns': idle,
+                                                     'duration_ns': idle - callback})
                                 require(panel.trial.phase == 'rating' and panel.trial.result['success'],
                                         'trial did not succeed')
                                 panel.record(None)
@@ -125,7 +156,7 @@ def benchmark(repeats, workdir, warmup=5):
                 journal.close()
     finally:
         root.destroy()
-    return {'metric': 'button_invoke_to_idle_flush_including_commit', 'repeats_per_cell': repeats,
+    return {'metric': 'callback_to_idle_flush_including_commit', 'repeats_per_cell': repeats,
             'warmup_per_cell': warmup, 'environment': environment, 'rows': rows,
             'summary': summarize(rows, repeats)}
 
@@ -142,8 +173,10 @@ def main():
         parser.error('--benchmark requires --workdir')
     files = ('simulator.py', 'interface.py', 'acquisition.py', 'qualification.py') if args.benchmark else ('simulator.py', 'qualification.py')
     directory = Path(__file__).resolve().parent
-    report = {'schema_version': 1, 'data_kind': 'synthetic_technical',
-              'physical_qualification': 'NOT_VERIFIED', 'scenario_audit': audit_scenarios(),
+    report = {'schema_version': 2, 'data_kind': 'synthetic_technical',
+              'physical_qualification': 'NOT_VERIFIED', 'station_acceptance': 'NOT_VERIFIED',
+              'candidate_thresholds': {'p95_ms': 50, 'abs_median_difference_ms': 10, 'approved': False},
+              'scenario_audit': audit_scenarios(),
               'source_sha256': {name: hashlib.sha256((directory / name).read_bytes()).hexdigest() for name in files}}
     if args.benchmark:
         report['software_latency'] = benchmark(args.repeats, args.workdir, args.warmup)

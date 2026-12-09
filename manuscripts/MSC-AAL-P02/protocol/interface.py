@@ -1,6 +1,7 @@
 """Technical 2D demonstrator only: local measurements, no participant acquisition."""
 import argparse
 import sqlite3
+import time
 try:
     import tkinter as tk
 except ImportError:
@@ -68,7 +69,9 @@ class Trial:
 
 class Panel:
     """One fixed layout shared by both variants; technical clock and journal."""
-    def __init__(self, root, trial, emit=print, *, journal=None, clock=None):
+    def __init__(self, root, trial, emit=print, *, journal=None, clock=None, measure=False):
+        self.measure = measure
+        self.last_action_timing = None
         self.root, self.emit = root, emit
         self.acq = Acquisition(trial, journal, clock)
         self.failed = False
@@ -135,8 +138,17 @@ class Panel:
             self.timer = self.root.after(20, self._poll)
 
     def act(self, action):
+        if not self.measure:
+            if self._guard(lambda: self.acq.act(action)):
+                self.render()
+            return
+        self.last_action_timing = None
+        callback = time.perf_counter_ns()
         if self._guard(lambda: self.acq.act(action)):
+            committed = time.perf_counter_ns()
             self.render()
+            configured = time.perf_counter_ns()
+            self.last_action_timing = (callback, committed, configured)
 
     def finish(self, reason):
         if self._guard(lambda: self.acq.finish(reason)):
