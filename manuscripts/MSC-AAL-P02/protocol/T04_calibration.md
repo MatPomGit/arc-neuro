@@ -1,0 +1,67 @@
+# T04. Kalibracja projektowa bez uczestników (2026-12-09)
+
+Zakres: techniczne sprawdzenie identyfikowalności H1 oraz wstępna analiza precyzji. Nie jest to pilotaż empiryczny, kalibracja psychometryczna ani zatwierdzenie protokołu. Podstawa: HEAD `c96fd5d471aacae299312bb164e80ac48deb46df`, study.md, study.yaml, protocol/simulator.py (funkcja allocation). Brak zmiany hipotez, zgód i statusu naukowego.
+
+## Przydział i identyfikowalność
+
+Osiem slotów (cztery sekwencje Williamsa × dwie rotacje scenariuszy), cztery próby na slot. Macierz efektów stałych dla bazowej konfiguracji: wyraz wolny, A, złożoność, interakcja A × złożoność, trzy wskaźniki okresu, trzy wskaźniki sekwencji, dwa kontrasty tożsamości scenariusza wewnątrz poziomu złożoności. Rząd 12/12, 32 wiersze. Kontrasty scenariuszy wewnątrz poziomu służą wyłącznie kontroli projektowej; nie dodawać ich automatycznie do modelu z losowym efektem scenariusza. Pełny zestaw wskaźników scenariuszy obejmowałby złożoność i byłby współliniowy. Nie dublować numeru próby i okresu. Doświadczenie uczestników i braki obserwacji nie są reprezentowane w tej macierzy; przed akwizycją sprawdzić ostateczny plan, a po akwizycji rzeczywistą macierz, bez selekcji na podstawie wyników. Cztery scenariusze ograniczają identyfikację wariancji losowej scenariusza; ustalić procedurę modelu alternatywnego z kontrastami wewnątrz poziomu, bez rozszerzania wnioskowania poza zestaw scenariuszy.
+
+## Wstępna precyzja H1
+
+Dla kompletnego schematu definiujemy kontrast uczestnika D = [(A_proste−S_proste)+(A_złożone−S_złożone)]/2. Przy zrównoważonych slotach i kompletnych obserwacjach średnia D jest prostym estymatorem marginalnego kontrastu dla czterech scenariuszy. Wstępne planowanie na podstawie przedziału t dla średniej D, przy niezależnych normalnych kontrastach uczestników i hipotetycznym SD 10, 15, 20 punktów. Symulacja wariancji próby przez rozkład chi-kwadrat; nie generowano pozorowanych danych uczestników. Liczebności wielokrotności ośmiu, 20 000 iteracji na kombinację, seed 20261209. Tabela: mediana / 90. percentyl połowy szerokości 95% CI (punkty Mental Demand).
+
+| N kompletne | SD 10 | SD 15 | SD 20 |
+| --- | --- | --- | --- |
+| 16 | 5.21 / 6.52 | 7.80 / 9.76 | 10.41 / 13.04 |
+| 24 | 4.16 / 4.98 | 6.24 / 7.48 | 8.32 / 9.97 |
+| 32 | 3.57 / 4.17 | 5.35 / 6.26 | 7.15 / 8.34 |
+| 40 | 3.17 / 3.64 | 4.76 / 5.47 | 6.36 / 7.30 |
+| 48 | 2.88 / 3.28 | 4.32 / 4.91 | 5.76 / 6.55 |
+| 64 | 2.48 / 2.78 | 3.73 / 4.16 | 4.97 / 5.55 |
+
+Przykład warunkowy: dla SD 15 i celu połowy szerokości CI ≤5 pkt w co najmniej 90% powtórzeń wariant N=48 kompletnych obserwacji uczestników spełnia kryterium w modelu uproszczonym. Dla SD 20 żaden z rozpatrywanych wariantów nie spełnia tego kryterium. Próg 5 pkt jest ilustracyjny, nie minimalną istotną klinicznie różnicą. Nie wnioskować o mocy, skuteczności, wielkości efektu ani liczebności zatwierdzonej. Plan nie obejmuje braków, losowej zmienności scenariuszy, różnic sekwencji i błędów pomiaru; weryfikacja docelowego modelu mieszanego i symulacja z parametrami kalibracyjnymi są nadal wymagane.
+
+## Reprodukcja
+
+Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, izolowane obliczenie. PASS: asercja rzędu i wymiarów, wygenerowano 18 kombinacji. W i C poniżej to jawne odwzorowanie przypiętych stałych WILLIAMS i CONDITIONS oraz reguły allocation (S=0, A=1). Kod odtworzenia wykonanych obliczeń:
+
+```python
+import numpy as np
+from scipy.stats import t
+import hashlib
+
+W = ((0,1,3,2),(1,2,0,3),(2,3,1,0),(3,0,2,1))
+C = ((0,0),(1,0),(0,1),(1,1))
+X = []
+for i in range(8):
+    for period, j in enumerate(W[i % 4]):
+        a, c = C[j]
+        scenario = (a + i // 4) % 2
+        X.append([1,a,c,a*c,
+                  *[int(period == p) for p in (1,2,3)],
+                  *[int(i % 4 == p) for p in (1,2,3)],
+                  scenario*(1-c), scenario*c])
+assert np.linalg.matrix_rank(X) == 12 and np.shape(X) == (32,12)
+rng = np.random.default_rng(20261209)
+lines = ['rank 12/12; 32 rows']
+for n in [16,24,32,40,48,64]:
+    vals = []
+    for sd in [10,15,20]:
+        half = t.ppf(.975,n-1)*sd*np.sqrt(
+            rng.chisquare(n-1,20000)/(n-1))/np.sqrt(n)
+        vals.append(f'{np.median(half):.2f}/{np.quantile(half,.9):.2f}')
+    lines.append(f'{n} ' + ' '.join(vals))
+out = '\n'.join(lines) + '\n'
+print(out, end='')
+print(hashlib.sha256(out.encode()).hexdigest())
+```
+
+SHA-256 tekstowego wyniku (łącznie z końcowym LF): `b9c341be6a96e1777b17d1b7dbef51c88f8197a3511d11944a5eb183744da141`.
+
+## Pozostałe warunki odbioru T04
+
+- technicznie: gotowy interfejs 2D (identyczna geometria, dostępność kontrolek i ścieżki S/A), kontrola wyróżnienia oraz resetu; weryfikacja procedury pomiaru, logowania, kodów zakończeń i limitu czasu;
+- metodologicznie: kalibracja równoważności wariantów scenariuszy, języka i kotwic skali, wariancji kontrastu, praktycznego progu precyzji, liczby prób, liczebności i reguły uproszczenia modelu;
+- organizacyjnie: kwalifikacja stanowiska, decyzja etyczna i zgoda właściciela na pilotaż/rekrutację; przed badaniem głównym zamrożenie protokołu i manifest dowodów.
+
+T04 pozostaje BLOCKED dla badań z uczestnikami. Bez twierdzeń o równoważności psychometrycznej, bez danych empirycznych i bez zgód. Nie odblokowuje T05 i T06. Pełne CI i kompilacja osobno; audit-live UNAVAILABLE w tym środowisku.
