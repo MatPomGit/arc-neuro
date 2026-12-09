@@ -90,7 +90,7 @@ class PanelTests(unittest.TestCase):
             geometry = []
             for variant in ("S", "A"):
                 window = tk.Toplevel(self.root)
-                panel = Panel(window, Trial(name, variant, 1000), lambda _: None)
+                panel = Panel(window, Trial(name, variant, 1000), lambda _: None, clock=lambda: 0)
                 window.update()
                 layout = []
                 for i, action in enumerate(steps):
@@ -107,7 +107,8 @@ class PanelTests(unittest.TestCase):
 
     def test_measurement_sequence_and_reset(self):
         records = []
-        panel = Panel(self.root, Trial("complex_light", "A", 1000), records.append)
+        now = [0]
+        panel = Panel(self.root, Trial("complex_light", "A", 1000), records.append, clock=lambda: now[0])
         self.root.update()
         self.assertEqual(panel.rating.cget("state"), "disabled")
         panel.buttons["alarm"].invoke()
@@ -122,9 +123,10 @@ class PanelTests(unittest.TestCase):
         panel.save.invoke()
         self.assertEqual(json.loads(records[0])["mental_demand"], 0)
         panel.restart.invoke()
-        self.assertEqual(panel.elapsed, 0)
+        self.assertEqual(panel.acq.elapsed(), 0)
         self.assertEqual(panel.trial.events, [])
         self.assertEqual(panel.rating.get(), "")
+        now[0] = 1_000_000_000
         panel.ends["timeout"].invoke()
         panel.skip.invoke()
         self.assertTrue(json.loads(records[1])["rating_missing"])
