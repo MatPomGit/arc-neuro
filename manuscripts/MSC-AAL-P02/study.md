@@ -57,3 +57,16 @@ Testy są również włączone do głównego zestawu przez tests/test_msc_aal_p0
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## T04: demonstrator techniczny (09.12.2026)
+
+[Interfejs Python/Tkinter](protocol/interface.py) wykorzystuje `replay` bez modyfikacji symulatora. Oba warianty mają wspólne okno 640 × 440 i kontrolki o stałym położeniu; A wyróżnia aktualną funkcję. Przejście task → rating → done oddziela wykonanie zadania od rejestracji próbnej oceny 0–100 lub braku odpowiedzi; reset dostępny po zapisie. Limit techniczny domyślnie 1000 ms, zegar skryptowy zwiększa się o 100 ms na działanie, a zdarzenie na granicy limitu jest odrzucane. To wartości testowe, nie parametry badania. Log JSON na standardowym wyjściu jest oznaczony synthetic_technical; nie zawiera identyfikatorów uczestników. Brak trwałego magazynu danych empirycznych i rzeczywistego zegara pomiarowego. Zamknięcie okna kończy demonstrację bez rejestracji niedokończonej próby.
+
+Uruchomienie z katalogu repozytorium (wymaga Tkinter i ekranu):
+
+```sh
+python manuscripts/MSC-AAL-P02/protocol/interface.py --technical --scenario complex_light --variant A
+xvfb-run -a python -m unittest discover -s manuscripts/MSC-AAL-P02/tests -v
+```
+
+[Nowe testy](tests/test_interface.py): 6/6 PASS w izolowanym środowisku Python 3.13.5, Tk 8.6, Xvfb (4 testy logiki i 2 testy GUI, bez uczestników). Zgodność blobów symulatora, demonstratora i nowych testów z lokalnymi plikami: odpowiednio 013f49c2af5684bdaee4259d94e0c23a00aff7f5, 69354746623b37e80d2304f018a1944435b4837b, ff24ca9c91f9d39ff454fcc5bbb996c46eef3e5f. Bez ekranu testy GUI są jawnie pomijane. Pełne CI osobno. Przed pilotażem wymagane: monotoniczny zegar i kontrola rzeczywistej latencji, obsługa zamknięcia/awarii z zachowaniem rekordu, trwały zapis zgodny z zatwierdzonym planem danych, kalibracja scenariuszy i skali, kwalifikacja stanowiska i wymagane zgody. T04 pozostaje BLOCKED dla badań z uczestnikami.
