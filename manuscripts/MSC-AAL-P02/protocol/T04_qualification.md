@@ -1,0 +1,37 @@
+# T04. Kwalifikacja stanowiska i dopuszczenie pilotażu
+
+Projekt procedury, 2026-12-09. Bez uczestników. Podstawa: 998566917d4c2eb3fd0dd66d4a9210ed4d3373f1. ST-06: NOT_VERIFIED. Nie zmieniać H1/H2, estymandu ani przydziału. [Analiza precyzji](T04_calibration.md) pozostaje aktualnym wynikiem projektowym.
+
+## 1. Kwalifikacja techniczna
+
+Na docelowym stanowisku zapisać SHA, wersje Python/Tk/SQLite/OS, rozdzielczość, skalowanie, częstotliwość odświeżania, model ekranu i myszy, konfigurację zasilania oraz lokalny typ dysku. Wyłączyć powiadomienia i automatyczne usypianie. Użyć tej samej konfiguracji S/A. Uruchomić:
+
+```sh
+python -m unittest discover -s manuscripts/MSC-AAL-P02/tests -v
+```
+
+Wymagać wszystkich testów PASS, bez pominiętych testów GUI na stanowisku. Sprawdzić cztery scenariusze w obu wariantach, instrukcje, brak obcięcia tekstu, widoczność wyróżnienia, obsługę myszy, reset, brak oceny, limit, awarię i zamknięcie. Użyć wyłącznie lokalnych technicznych baz. Testy automatyczne nie potwierdzają fizycznej prezentacji bodźca.
+
+## 2. Latencja
+
+Rozdzielić: wejście fizyczne → callback, callback → zatwierdzenie SQLite, zatwierdzenie → render, render → zmiana luminancji. Zegar monotoniczny mierzy czas programowy, a update_idletasks nie potwierdza emisji światła. Nominalny deadline nie jest fizycznym końcem ekspozycji.
+
+Na stanowisku wykonać po 100 technicznych prób S/A dla każdego poziomu złożoności (po 50 na scenariusz), w naprzemiennej kolejności S/A i A/S, po 10 rozgrzewkowych na warunek poza analizą. Dla każdej próby rejestrować callback i koniec renderowania wraz z zatwierdzeniem zapisu, w ns z jednego zegara; do pomiaru fizycznego użyć dostępnego, zweryfikowanego układu pomiarowego lub kamery o znanej częstotliwości, obejmującej jednocześnie sygnał wejściowy i ekran. Bez aparatury oznaczyć fizyczną latencję UNAVAILABLE. Kamera wyłącznie na urządzenia, bez osób. Nie utożsamiać czasu wywołania przycisku przez skrypt z fizycznym wejściem.
+
+Raportować n, medianę, p95 (nearest rank), maksimum, rozdzielczość pomiaru, liczbę błędów oraz różnice A−S osobno dla złożoności. Zachować surowe pomiary techniczne i konfigurację. Robocze progi inżynierskie do zatwierdzenia przed pomiarem: p95 callback→render ≤50 ms, bezwzględna różnica p95 A−S ≤10 ms, zero utraconych rekordów. Fizyczny budżet błędu ustalić przed pomiarem na podstawie rozdzielczości aparatury i najmniejszej praktycznie ważnej różnicy czasu; brak zatwierdzonego budżetu oznacza NO-GO. Progi programowe nie są normą psychometryczną. Przekroczenie wymaga naprawy i powtórzenia kwalifikacji, bez selektywnego usuwania prób.
+
+## 3. Kalibracja scenariuszy
+
+Technicznie: jedna wymagana akcja dla simple_light/simple_vent, trzy dla complex_light/complex_vent; identyczny zakaz alarmu, stan początkowy, dostępność funkcji i reguły błędów S/A. Porównać minimalne ścieżki, położenie kontrolek, liczbę słów instrukcji, kolejność i odległości między kontrolkami. Różnice motoryczne i semantyczne odnotować, nie interpretować jako równoważności psychometrycznej. Nie dodawać scenariuszy bez potrzeby.
+
+Po zgodach: pilotaż obejmuje pełne bloki ośmiu slotów; liczebność i kryteria akceptacji ustalić przed rekrutacją. Ocenić zrozumiałość instrukcji i kotwic Mental Demand, ukończenie, błędy, rozkłady czasów, brak odpowiedzi, efekty podłogi/sufitu i różnice scenariuszy wewnątrz poziomu. Wspólny limit S/A ustalić na podstawie kalibracji, przed badaniem głównym. Nie dobierać scenariuszy według korzystnego efektu A−S. Brak istotności statystycznej nie dowodzi równoważności. Ustalić marginesy praktyczne i niepewność przed pilotażem; wyniki pilotażu nie są potwierdzeniem H1. Zaktualizować parametry precyzji i regułę modelu przed zamrożeniem protokołu.
+
+## 4. Minimalny plan danych (projekt do zatwierdzenia)
+
+Dane techniczne: synthetic_technical, bez identyfikatorów osób, osobne lokalne bazy. Dane przyszłego badania: losowy kod uczestnika, slot, okres, scenariusz, wariant, zdarzenia i czasy, zakończenie, Mental Demand lub brak, minimalna uzasadniona informacja o doświadczeniu. Obecny demonstrator nie obsługuje uczestników; przed pilotażem wymagany zatwierdzony schemat i odrębna implementacja identyfikacji sesji. Zgody i klucz kodów przechowywać oddzielnie od pomiarów, szyfrowane, z dostępem ograniczonym do upoważnionych osób. Bez danych osobowych w GitHub, logach CI i publicznych artefaktach. Kopia zapasowa szyfrowana; sprawdzić odtworzenie i sumy SHA-256. Eksport analityczny tylko z kopii, zachować oryginał i manifest wersji. Braki i awarie zachować jako jawne kody. Administrator, podstawa prawna, okres retencji, procedura wycofania zgody i usunięcia danych wymagają decyzji instytucjonalnej; nie przyjmować arbitralnego terminu. Publikować wyłącznie zatwierdzone dane zagregowane lub odpowiednio zanonimizowane.
+
+## 5. Bramka
+
+GO dla pilotażu wymaga łącznie: kwalifikacji ST-06 z manifestem, pozytywnych testów GUI i zapisu, zatwierdzonych budżetów latencji i kryteriów kalibracji, zweryfikowanej wersji skali, zatwierdzonego planu danych i implementacji sesji, zgód etycznych/organizacyjnych oraz autoryzacji właściciela. GO dla badania głównego dodatkowo wymaga raportu pilotażu, ustalonych limitów, liczebności, reguły modelu i zamrożonego protokołu. Aktualnie NO-GO dla obu. Brak fizycznych pomiarów i uczestników. Nie powtarzano analizy precyzji.
+
+Manifest odbioru: SHA, data, konfiguracja, ścieżki dowodów i SHA-256, liczba prób/testów, pominięcia, wyniki latencji, odstępstwa, decyzja PASS/FAIL/UNAVAILABLE dla każdej bramki, osoba zatwierdzająca. Przechowywać poza publicznym repozytorium, jeśli zawiera dane chronione.
