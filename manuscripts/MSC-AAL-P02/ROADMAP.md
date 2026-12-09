@@ -11,7 +11,7 @@ Plan prospektywny: [projekt](study.md), [manuskrypt](main.tex). Brak zweryfikowa
 | T05 | Porównać obciążenie, błędy i czas; kontrolować kompromis szybkość–dokładność. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-T04: [kalibracja](protocol/T04_calibration.md), [GUI, akwizycja i testy 22/22 PASS](study.md#t04-demonstrator-techniczny-09122026), 09.12.2026. Badania z uczestnikami BLOCKED. T03 PASS techniczne: [kod](protocol/simulator.py), [testy](tests/test_simulator.py). T02 PASS dokumentacyjne: study.md, study.yaml, main.tex 0.1.11; przegląd E5 [SHA](https://github.com/MatPomGit/arc-neuro/commit/ff0a4e3f4a56cfac8167378e6a372c0268ebf0c9). CI osobno. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+T04: [kalibracja](protocol/T04_calibration.md), [GUI, akwizycja i testy 22/22 PASS](study.md#t04-demonstrator-techniczny-09122026), 09.12.2026. [Kwalifikacja i plan danych](protocol/T04_qualification.md): procedura gotowa; 4/4 testy kwalifikacji PASS w CI #48247749315 (3 GUI pominięte). ST-06 NOT_VERIFIED. Badania z uczestnikami BLOCKED. T03 PASS techniczne: [kod](protocol/simulator.py), [testy](tests/test_simulator.py). T02 PASS dokumentacyjne: study.md, study.yaml, main.tex 0.1.11; przegląd E5 [SHA](https://github.com/MatPomGit/arc-neuro/commit/ff0a4e3f4a56cfac8167378e6a372c0268ebf0c9). CI osobno. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Ustalenia historyczne (2026-11-30 i 2026-12-01)
 
