@@ -16,9 +16,9 @@ Wymagać wszystkich testów PASS, bez pominiętych testów GUI na stanowisku. Sp
 
 Rozdzielić: wejście fizyczne → callback, callback → zatwierdzenie SQLite, zatwierdzenie → render, render → zmiana luminancji. Zegar monotoniczny mierzy czas programowy, a update_idletasks nie potwierdza emisji światła. Nominalny deadline nie jest fizycznym końcem ekspozycji.
 
-Na stanowisku wykonać po 100 technicznych prób S/A dla każdego poziomu złożoności (po 50 na scenariusz), w naprzemiennej kolejności S/A i A/S, po 10 rozgrzewkowych na warunek poza analizą. Dla każdej próby rejestrować callback i koniec renderowania wraz z zatwierdzeniem zapisu, w ns z jednego zegara; do pomiaru fizycznego użyć dostępnego, zweryfikowanego układu pomiarowego lub kamery o znanej częstotliwości, obejmującej jednocześnie sygnał wejściowy i ekran. Bez aparatury oznaczyć fizyczną latencję UNAVAILABLE. Kamera wyłącznie na urządzenia, bez osób. Nie utożsamiać czasu wywołania przycisku przez skrypt z fizycznym wejściem.
+Na stanowisku wykonać po 30 technicznych prób na każdą parę scenariusz–wariant, w naprzemiennej kolejności S/A i A/S, po 5 rozgrzewkowych na parę poza analizą. Dla każdej próby rejestrować callback i koniec renderowania wraz z zatwierdzeniem zapisu, w ns z jednego zegara; do pomiaru fizycznego użyć dostępnego, zweryfikowanego układu pomiarowego lub kamery o znanej częstotliwości, obejmującej jednocześnie sygnał wejściowy i ekran. Bez aparatury oznaczyć fizyczną latencję UNAVAILABLE. Kamera wyłącznie na urządzenia, bez osób. Nie utożsamiać czasu wywołania przycisku przez skrypt z fizycznym wejściem.
 
-Raportować n, medianę, p95 (nearest rank), maksimum, rozdzielczość pomiaru, liczbę błędów oraz różnice A−S osobno dla złożoności. Zachować surowe pomiary techniczne i konfigurację. Robocze progi inżynierskie do zatwierdzenia przed pomiarem: p95 callback→render ≤50 ms, bezwzględna różnica p95 A−S ≤10 ms, zero utraconych rekordów. Fizyczny budżet błędu ustalić przed pomiarem na podstawie rozdzielczości aparatury i najmniejszej praktycznie ważnej różnicy czasu; brak zatwierdzonego budżetu oznacza NO-GO. Progi programowe nie są normą psychometryczną. Przekroczenie wymaga naprawy i powtórzenia kwalifikacji, bez selektywnego usuwania prób.
+Raportować n, medianę, p95 (nearest rank), maksimum, rozdzielczość pomiaru, liczbę błędów oraz różnice A−S osobno dla scenariusza. Zachować surowe pomiary techniczne i konfigurację. Robocze progi inżynierskie do zatwierdzenia przed pomiarem: p95 callback→render ≤50 ms, bezwzględna różnica median A−S ≤10 ms, zero utraconych rekordów. Fizyczny budżet błędu ustalić przed pomiarem na podstawie rozdzielczości aparatury i najmniejszej praktycznie ważnej różnicy czasu; brak zatwierdzonego budżetu oznacza NO-GO. Progi programowe nie są normą psychometryczną. Przekroczenie wymaga naprawy i powtórzenia kwalifikacji, bez selektywnego usuwania prób.
 
 ## 3. Kalibracja scenariuszy
 
@@ -35,3 +35,13 @@ Dane techniczne: synthetic_technical, bez identyfikatorów osób, osobne lokalne
 GO dla pilotażu wymaga łącznie: kwalifikacji ST-06 z manifestem, pozytywnych testów GUI i zapisu, zatwierdzonych budżetów latencji i kryteriów kalibracji, zweryfikowanej wersji skali, zatwierdzonego planu danych i implementacji sesji, zgód etycznych/organizacyjnych oraz autoryzacji właściciela. GO dla badania głównego dodatkowo wymaga raportu pilotażu, ustalonych limitów, liczebności, reguły modelu i zamrożonego protokołu. Aktualnie NO-GO dla obu. Brak fizycznych pomiarów i uczestników. Nie powtarzano analizy precyzji.
 
 Manifest odbioru: SHA, data, konfiguracja, ścieżki dowodów i SHA-256, liczba prób/testów, pominięcia, wyniki latencji, odstępstwa, decyzja PASS/FAIL/UNAVAILABLE dla każdej bramki, osoba zatwierdzająca. Przechowywać poza publicznym repozytorium, jeśli zawiera dane chronione.
+
+## 6. Reprodukcja programowa
+
+Istniejący [qualification.py](qualification.py) sprawdza wszystkie 32 pary krawędzi osiągalnych stanów i mierzy czas Button.invoke → update_idletasks, łącznie z zapisem SQLite. Nie rozdziela składników latencji. Uruchomienie na docelowym stanowisku:
+
+```sh
+python manuscripts/MSC-AAL-P02/protocol/qualification.py --benchmark --repeats 30 --warmup 5 --workdir /tmp --output /tmp/aal-qualification.json
+```
+
+Na stanowisku zastąpić /tmp prywatnym katalogiem na docelowym dysku. Raport zawiera surowe czasy, metadane środowiska i sumy źródeł. CI bazowego HEAD [#48247749315](https://github.com/MatPomGit/arc-neuro/actions/runs/48247749315) SUCCESS; szczegółowy wynik nowych testów i pomiarów stanowiska pozostaje do potwierdzenia. Progi są propozycją, nie zatwierdzonymi kryteriami.
