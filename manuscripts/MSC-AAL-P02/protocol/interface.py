@@ -1,12 +1,13 @@
-"""Technical 2D demonstrator only: scripted time, no participant acquisition."""
+"""Technical 2D demonstrator only: local measurements, no participant acquisition."""
 import argparse
-import json
+import sqlite3
 try:
     import tkinter as tk
 except ImportError:
     tk = None
 
 from simulator import CONTROLS, SCENARIOS, Event, replay
+from acquisition import Acquisition, Journal
 
 LABELS = dict(zip(CONTROLS, ("Światło", "Wentylacja", "Ogrzewanie", "Alarm")))
 NEUTRAL, HIGHLIGHT = "#e2e8f0", "#facc15"
@@ -58,6 +59,7 @@ class Trial:
         if rating is not None and (type(rating) is not int or not 0 <= rating <= 100):
             raise ValueError("rating outside 0–100")
         self.rating, self.phase = rating, "done"
+        import json
         return json.dumps({"schema_version": 1, "data_kind": "synthetic_technical",
                            "limit_ms": self.limit_ms, "mental_demand": rating,
                            "rating_missing": rating is None, "trial": self.result},
@@ -65,10 +67,12 @@ class Trial:
 
 
 class Panel:
-    """One fixed layout shared by both variants; no real-world clock or devices."""
-    def __init__(self, root, trial, emit=print):
-        self.root, self.trial, self.emit = root, trial, emit
-        self.elapsed = 0
+    """One fixed layout shared by both variants; technical clock and journal."""
+    def __init__(self, root, trial, emit=print, *, journal=None, clock=None):
+        self.root, self.emit = root, emit
+        self.acq = Acquisition(trial, journal, clock)
+        self.failed = False
+        self.timer = None
         root.title("MSC-AAL-P02 | wyłącznie test techniczny")
         root.geometry("640x440")
         root.resizable(False, False)
@@ -97,41 +101,82 @@ class Panel:
         self.restart.place(x=455,y=320,width=165,height=30)
         self.status = tk.Label(root,text="")
         self.status.place(x=20,y=365,width=600,height=50)
+        root.protocol("WM_DELETE_WINDOW", self.close)
+        root.bind("<Destroy>", self._destroyed, add="+")
         self.render()
+        root.update_idletasks()
+        if self._guard(self.acq.start):
+            self.timer = root.after(20, self._poll)
+
+    @property
+    def trial(self):
+        return self.acq.trial
+
+    def _guard(self, operation):
+        if self.failed:
+            return False
+        try:
+            operation()
+        except (sqlite3.Error, OSError, RuntimeError, ValueError):
+            self.failed = True
+            self.render()
+            self.status.config(text="Błąd techniczny. Zamknij okno i odzyskaj bazę po zakończeniu procesu.", wraplength=580)
+            return False
+        return True
+
+    def _destroyed(self, event):
+        if event.widget is self.root and self.timer is not None:
+            self.root.after_cancel(self.timer)
+            self.timer = None
+
+    def _poll(self):
+        self.timer = None
+        if self._guard(lambda: self.render() if self.acq.poll() else None):
+            self.timer = self.root.after(20, self._poll)
 
     def act(self, action):
-        self.elapsed = min(self.elapsed + 100, self.trial.limit_ms)
-        self.trial.act(action,self.elapsed)
-        self.render()
+        if self._guard(lambda: self.acq.act(action)):
+            self.render()
 
     def finish(self, reason):
-        if reason == "timeout":
-            self.elapsed = self.trial.limit_ms
-        self.trial.finish(reason,self.elapsed)
-        self.render()
+        if self._guard(lambda: self.acq.finish(reason)):
+            self.render()
 
     def submit(self):
         try:
             rating = int(self.rating.get())
-            self.record(rating)
+            if not 0 <= rating <= 100:
+                raise ValueError("rating outside 0–100")
         except ValueError:
             self.status.config(text="Podaj liczbę całkowitą 0–100 lub wybierz brak odpowiedzi.")
+            return
+        self.record(rating)
 
     def record(self, rating):
-        self.emit(self.trial.record(rating))
-        self.render()
+        if self._guard(lambda: self.emit(self.acq.record(rating))):
+            self.render()
 
     def reset(self):
-        self.trial.reset()
-        self.elapsed = 0
+        if not self._guard(self.acq.reset):
+            return
         self.rating.config(state="normal")
         self.rating.delete(0,tk.END)
         self.render()
+        self.root.update_idletasks()
+        self._guard(self.acq.start)
+
+    def close(self):
+        def finish():
+            result = self.acq.close()
+            if result is not None:
+                self.emit(result)
+        self._guard(finish)
+        self.root.destroy()
 
     def render(self):
         phase = self.trial.phase
         view = self.trial.result["final_view"]
-        active = phase == "task"
+        active = phase == "task" and not self.failed
         for action, button in self.buttons.items():
             # After termination, suppress outcome feedback until rating is recorded.
             on = dict(view["state"])[action] if active else False
@@ -142,24 +187,38 @@ class Panel:
         for button in self.ends.values():
             button.config(state="normal" if active else "disabled")
         for widget in (self.rating,self.save,self.skip):
-            widget.config(state="normal" if phase == "rating" else "disabled")
-        self.restart.config(state="normal" if phase == "done" else "disabled")
-        self.status.config(text={"task":"Wykonaj zadanie; czas symulowany.","rating":"Zapisz ocenę lub brak odpowiedzi.",
+            widget.config(state="normal" if phase == "rating" and not self.failed else "disabled")
+        self.restart.config(state="normal" if phase == "done" and not self.failed else "disabled")
+        self.status.config(text={"task":"Wykonaj zadanie; test zegara monotonicznego.","rating":"Zapisz ocenę lub brak odpowiedzi.",
                                  "done":"Zapis techniczny zakończony. Można zresetować."}[phase])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--technical", action="store_true", required=True)
-    parser.add_argument("--scenario", choices=SCENARIOS, required=True)
-    parser.add_argument("--variant", choices=("S","A"), required=True)
+    parser.add_argument("--scenario", choices=SCENARIOS)
+    parser.add_argument("--variant", choices=("S","A"))
     parser.add_argument("--limit-ms", type=int, default=1000)
+    parser.add_argument("--db", required=True, help="new local SQLite file outside repository")
+    parser.add_argument("--recover", action="store_true", help="recover only after owning process has stopped")
     args = parser.parse_args()
-    if tk is None:
-        parser.error("Tkinter is required for the technical GUI")
-    root = tk.Tk()
-    Panel(root,Trial(args.scenario,args.variant,args.limit_ms))
-    root.mainloop()
+    if args.recover:
+        journal = Journal(args.db, create=False)
+        try:
+            print(f"Recovered: {journal.recover()}")
+        finally:
+            journal.close()
+        return
+    if tk is None or args.scenario is None or args.variant is None:
+        parser.error("Tkinter, --scenario and --variant are required for the technical GUI")
+    trial = Trial(args.scenario,args.variant,args.limit_ms)
+    journal = Journal(args.db)
+    try:
+        root = tk.Tk()
+        Panel(root,trial,journal=journal)
+        root.mainloop()
+    finally:
+        journal.close()
 
 
 if __name__ == "__main__":
