@@ -57,6 +57,25 @@ jobs:
       - name: Run offline unit tests
         shell: bash
         run: python3 -B -m unittest discover -s tests -v
+      - name: Require all MSC-AAL-P02 technical tests including GUI
+        shell: bash
+        run: |
+          set -euo pipefail
+          ubuntu_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${ubuntu_sources[@]}" update -qq
+          sudo apt-get "${ubuntu_sources[@]}" install -y -qq --no-install-recommends python3-tk xvfb xauth
+          xvfb-run -a /usr/bin/python3 -B - <<'PY'
+          import sys
+          import unittest
+          import tkinter
+
+          root = tkinter.Tk()
+          root.destroy()
+          suite = unittest.defaultTestLoader.discover("manuscripts/MSC-AAL-P02/tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          print(f"MSC-AAL-P02: {result.testsRun} tests, {len(result.skipped)} skipped")
+          sys.exit(not (result.wasSuccessful() and result.testsRun >= 29 and not result.skipped))
+          PY
       - name: Validate v3 paper metadata against pinned JSON Schema
         shell: bash
         run: |
