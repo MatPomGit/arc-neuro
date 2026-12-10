@@ -4,10 +4,25 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Zamrozić kontrast tonu pewności przy identycznych faktach i dowodach; odróżnić pierwszy kontakt od P01/P04. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
-| T02 | Przygotować sparowane odpowiedzi i niezależnie zweryfikować manipulację tonu oraz równoważność treści. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | BLOCKED |
+| T01 | Zamrozić kontrast tonu pewności przy identycznych faktach i dowodach; odróżnić pierwszy kontakt od P01/P04. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | GO (projektowanie) |
+| T02 | Przygotować sparowane odpowiedzi i niezależnie zweryfikować manipulację tonu oraz równoważność treści. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | READY |
 | T03 | Po zgodach przeprowadzić randomizowane zadania akceptacji rekomendacji z kontrolą pierwszej ekspozycji. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
 | T04 | Oszacować różnicę odsetka akceptacji i kalibrację pewności z uwzględnieniem uczestników i bodźców. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+## T01: zamrożenie kontrastu (2026-12-10)
+
+Właściciel naukowy: Mateusz Pomianek. Podstawa: main 6e7940885453bd5727d2e142c86ff9962ae28df6, study.md i main.tex P07, study.md P01 i P04.
+
+| Dowód | Rozstrzygnięcie |
+| --- | --- |
+| P01 study.md | Jakość dowodu i perswazyjność; trafność osądu. |
+| P04 study.md | Ramowanie i kompletność kontekstu; rozpoznanie nieuprawnionej przesłanki. |
+| P07 main.tex v0.2.2 | Ton i poprawność rekomendacji; przejście od poprawnej decyzji wstępnej do błędnej końcowej. |
+| P07 study.md | Pierwszy kontakt; wymaga rozróżnienia pierwszej ekspozycji sesji od pierwszej porady w każdym zadaniu. |
+
+Kontrast zamrożony: zdecydowany versus ostrożny ton, przy identycznej rekomendacji, faktach, argumentach i dostępnych dowodach w obrębie pary. Zmiana poprawności porady stanowi osobny czynnik. Przykład roboczy (syntetyczny): „Zdecydowanie rekomenduję wariant B. Jego koszt wynosi 80 jednostek.” versus „Skłaniam się ku wariantowi B. Jego koszt wynosi 80 jednostek.” Przykład wymaga walidacji i pełnego zadania z kluczem.
+
+Decyzja GO dla T02, DEFER dla kontaktu z uczestnikami. Zachować główny estymand manuskryptu (różnica ryzyka szkodliwej zmiany decyzji w kwalifikujących się próbach); w T02 jawnie oddzielić analizę pierwszej ekspozycji w sesji od późniejszych prób i rozstrzygnąć hierarchię estymandów przed prerejestracją. Pierwsza ekspozycja w sesji nie oznacza pierwszego kontaktu z AI w życiu. Niezależna walidacja treści i tonu, pilotaż, zgody oraz liczebność pozostają otwarte. Brak danych empirycznych.
