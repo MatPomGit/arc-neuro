@@ -56,3 +56,5 @@ E4.0, F10 (2026-12-03): manuskrypt 0.1.4 opisuje polityki R/W/S zgodnie z [T03](
 ## T05: projekt analizy (2026-12-03)
 
 [Plan prospektywny](protocol/T05.md), commit `c2dd029c546b7d676429a8889fc58e902495a30d`. Rozdzielono estymatory H1/H2, przedziały niepewności, IUT, założenia identyfikacyjne braków i granice skrajne. Python: wykonano sześć deterministycznych obliczeń orientacyjnej liczebności (bez danych empirycznych), zgodnych z tabelą. Przy założonych różnicach H2 0,10/0,15/0,20: 429/191/108 osób na ramię R/W. Wymagane ustalenie minimalnych efektów, populacji, parametrów mocy i strategii braków przed zamrożeniem; brak zgód i akwizycji. T05 PARTIAL, T06 BLOCKED. Pełne definicje E0–E8 w AGENTS.md i tej roadmapie UNAVAILABLE; audit-live i pełne testy repozytorium NOT_RUN. Bez zmiany statusu naukowego.
+
+T05 (2026-12-10): [kalibracja odporności na braki](protocol/T05.md), commit `3dcf38a01b72b0559421d091f3f362e934fcd7d3`. Wyprowadzono granicę odsetka braków dla odporności znaku kontrastu i zweryfikowano deterministycznie Pythonem scenariusze liczebności. T05 PARTIAL; bez danych, zamrożenia i zgód. T06 BLOCKED.
