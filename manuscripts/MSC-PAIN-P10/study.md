@@ -10,7 +10,7 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 
 - **Wynik główny:** różnica alf Krippendorffa dla dwóch instrukcji kodowania.
 - **Zakres i odrębność:** P10 waliduje procedurę audytu, a [P05](../MSC-PAIN-P05/study.md) syntetyzuje dowody neuronaukowe. Materiały wykorzystane do rozwoju rubryki nie stanowią niezależnego zbioru walidacyjnego.
-- **Metodologia:** Losowy przydział instrukcji niezależnym koderom, równoległe formy, niepewność z uwzględnieniem publikacji oraz niezależny klucz trafności. Przed rozpoczęciem potwierdzić prawa do korpusu i wymagane zgody. Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
+- **Metodologia:** Losowy przydział instrukcji niezależnym koderom, identyczny korpus, bootstrap skrzyżowany publikacja × koder oraz niezależny klucz trafności. Rekomendacja wymaga poprawy alfy i niepogorszenia trafności w roboczym marginesie 5 pp; szczegóły main.tex i study.yaml. Przed rozpoczęciem potwierdzić prawa do korpusu i wymagane zgody. Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
 - **Powiązane MSC:** `MSC-PAIN-P05`.
 
 ## Stanowisko badawcze

@@ -1,5 +1,6 @@
 """Technical reference model for MSC-AAL-P02; no participant data."""
 from dataclasses import dataclass
+from random import Random
 
 CONTROLS = ("light", "vent", "heat", "alarm")
 # Fixed labels, positions and available actions in both variants.
@@ -25,6 +26,30 @@ def allocation(index):
                       if (len(steps) > 1) == bool(complexity))
         result.append((variant, names[(int(variant == "A") + rotation) % 2]))
     return tuple(result)
+
+
+def allocation_schedule(n, seed):
+    """Return prospective slot IDs; full blocks of 8, optional balanced final 4.
+
+    Use a separately recorded seed for each cohort. No participant outcomes
+    enter this technical generator; preserve the generated schedule itself.
+    """
+    if type(n) is not int or n <= 0 or n % 20:
+        raise ValueError("n must be a positive multiple of 20")
+    if type(seed) is not int or seed < 0:
+        raise ValueError("seed must be a nonnegative integer")
+    rng = Random(seed)
+    slots = []
+    for _ in range(n // 8):
+        block = list(range(8))
+        rng.shuffle(block)
+        slots.extend(block)
+    if n % 8:
+        rotated = set(rng.sample(range(4), 2))
+        block = [row + 4 * (row in rotated) for row in range(4)]
+        rng.shuffle(block)
+        slots.extend(block)
+    return tuple(slots)
 
 
 @dataclass(frozen=True)

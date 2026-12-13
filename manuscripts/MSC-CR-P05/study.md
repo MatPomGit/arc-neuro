@@ -6,7 +6,7 @@
 
 **Przedmiot:** Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI.
 
-- **Proponowany wynik główny:** Selektywność polegania na poprawnych względem błędnych porad w próbach początkowej niezgodności; globalny kontrast grup wieku. Szczegóły main.tex i study.yaml.
+- **Proponowany wynik główny:** Selektywność polegania na poprawnych względem błędnych porad w próbach początkowej niezgodności; globalny kontrast grup wieku. Zadania binarne; osobno korekta błędu i pogorszenie poprawnego osądu, pełne mianowniki i brak estymaty przy braku wspólnego wsparcia. Szczegóły main.tex i study.yaml.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.

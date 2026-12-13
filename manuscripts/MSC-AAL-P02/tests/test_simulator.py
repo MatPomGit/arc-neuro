@@ -108,5 +108,33 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(set(crossings.values()), {4})
 
 
+    def test_allocation_schedule(self):
+        from collections import Counter
+        for n in (20, 40, 60):
+            for seed in range(16):
+                with self.subTest(n=n, seed=seed):
+                    slots = sim.allocation_schedule(n, seed)
+                    self.assertEqual(len(slots), n)
+                    self.assertEqual(slots, sim.allocation_schedule(n, seed))
+                    for start in range(0, n // 8 * 8, 8):
+                        self.assertEqual(set(slots[start:start + 8]), set(range(8)))
+                    if n % 8:
+                        tail = slots[-4:]
+                        self.assertEqual({i % 4 for i in tail}, set(range(4)))
+                        self.assertEqual(Counter(i // 4 for i in tail), {0: 2, 1: 2})
+                    self.assertEqual(Counter(i % 4 for i in slots),
+                                     {i: n // 4 for i in range(4)})
+                    self.assertEqual(Counter(i // 4 for i in slots), {0: n // 2, 1: n // 2})
+                    for slot in slots:
+                        self.assertEqual(len(sim.allocation(slot)), 4)
+            self.assertGreater(len({sim.allocation_schedule(n, i) for i in range(8)}), 1)
+
+    def test_allocation_schedule_invalid(self):
+        for n, seed in ((0, 0), (-20, 0), (16, 0), (20.0, 0), (20, -1),
+                        (20, None), (20, True)):
+            with self.subTest(n=n, seed=seed), self.assertRaises(ValueError):
+                sim.allocation_schedule(n, seed)
+
+
 if __name__ == "__main__":
     unittest.main()
