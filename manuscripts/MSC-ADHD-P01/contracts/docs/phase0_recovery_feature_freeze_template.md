@@ -42,7 +42,7 @@ For each candidate report the numerator, denominator, proportion, confidence int
 | --- | --- | --- | --- | --- |
 | Eligible-event computability ≥ 0.90 | | | | |
 | Reference/device scale-floor fraction ≤ 0.20 | | | | |
-| Worst leave-one-trial terminal-state flip fraction ≤ 0.20 | | | | |
+| Worst leave-one-trial adverse-event fraction (upper bound on flips) ≤ 0.20 | | | | |
 | Timing-qualified event coverage ≥ 0.90 | N/A | | | |
 | Overall hard-gate result | | | | |
 
@@ -55,7 +55,7 @@ Do not report only the most favorable combination.
 
 ## 4. Robustness matrix
 
-Record the leave-one-trial terminal-state flip fraction for every model and every threshold pair.
+Record the conservative leave-one-trial adverse-event fraction for every model and every threshold pair; report the observed flips and unavailable cases separately.
 
 | Model | δ=0.25,w=2 | δ=0.25,w=3 | δ=0.50,w=2 | δ=0.50,w=3 | δ=0.75,w=2 | δ=0.75,w=3 | Worst |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
