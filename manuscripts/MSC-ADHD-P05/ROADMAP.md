@@ -92,3 +92,5 @@ E4 F05 (2026-12-03): zsynchronizowano study.yaml z kandydackim modelem pomiarowy
 Wybrano wejście, nie potwierdzenie, jako T_EEG; `strict_horizon=True`, 2 s/1 s, stałą maskę i konserwatywną nieważność wcześniejszej luki. Kandydat w=3 porównywany z 2/4, próg z niezależnych stabilnych okien (90./95. percentyl). E1: średnia po dzieciach frakcja ważnych wyników EEG po wszystkich kwalifikowanych zdarzeniach, cel 90%. Uzasadnienie w [modelu](sections/02_measurement_model.tex) i [walidacji](sections/05a_validation_extension.tex). T2 nadal PARTIAL: brak sprzętowego GO, kalibracji, zatwierdzonego N i zamrożenia. Istniejące testy nie są nową kwalifikacją; nie zmieniono kodu ani historycznych wyników.
 
 E4.0 R01: ustalono mierzalne bramki i deterministyczny wybór kandydata EEG, z niezależnym powtórzeniem kwalifikacji; [model](sections/02_measurement_model.tex). Bez wyników i zamrożenia.
+
+E4.0 R2: korekta zapisu matematycznego T_rec i mianownika kontroli negatywnej EEG: odsetek fałszywych potwierdzeń wśród ważnych sekwencji, niezależna bramka dostępności na wszystkich wygenerowanych; raport pełnych liczników i skrajnej wrażliwości. Bez zmiany progów i statusu.
