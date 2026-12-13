@@ -1,0 +1,113 @@
+"""Deterministic T2 panel scoring; all inputs and outputs stay outside public Git."""
+import argparse
+import json
+from pathlib import Path
+
+RATING = (1, 2, 3, 4)
+YES_NO = ("yes", "no", "uncertain")
+FIELDS = {
+    ("H1", "facts"): {"decision": YES_NO, "realism": RATING,
+                      "relevance": RATING, "clarity": RATING},
+    ("H1", "pair"): {"same_facts": YES_NO, "no_recommendation": YES_NO,
+                     "control_clarity": RATING, "explanation_clarity": RATING},
+    ("H2", "facts"): {"nonurgent": YES_NO, "realism": RATING,
+                      "relevance": RATING, "clarity": RATING, "disclosure": RATING},
+}
+
+
+def passed(k, n):
+    return 5 <= n <= 7 and 5 * k >= 4 * n
+
+
+def score(bank, ratings):
+    """Bank maps scenario IDs to metadata; ratings contain one row per expert/phase."""
+    if not bank:
+        raise ValueError("Empty bank")
+    groups = {}
+    seen = set()
+    for sid, meta in bank.items():
+        kind = meta["kind"]
+        if kind == "H1":
+            for phase in ("facts", "pair"):
+                groups[sid, phase] = []
+            if not all(isinstance(meta[k], str) and meta[k].strip()
+                       for k in ("control", "explanation")):
+                raise ValueError("Empty H1 statement")
+        elif kind == "H2":
+            groups[sid, "facts"] = []
+            for condition in ("automatic", "confirmation"):
+                if not all(isinstance(meta[condition][k], str) and meta[condition][k].strip()
+                           for k in ("recipient", "payload")):
+                    raise ValueError("Empty H2 recipient or payload")
+        else:
+            raise ValueError("Unknown scenario kind")
+    for row in ratings:
+        sid, phase, expert = row["scenario"], row["phase"], row["expert"]
+        group = (sid, phase)
+        if group not in groups or not isinstance(expert, str) or not expert.strip():
+            raise ValueError("Unknown scenario/phase or empty expert ID")
+        identity = (sid, phase, expert)
+        if identity in seen:
+            raise ValueError("Duplicate expert rating")
+        seen.add(identity)
+        fields = FIELDS[bank[sid]["kind"], phase]
+        values = row["values"]
+        if set(values) != set(fields):
+            raise ValueError("Unexpected or missing criterion; use null for missing")
+        for field, value in values.items():
+            if value is not None and (isinstance(value, bool) or value not in fields[field]
+                                      or (fields[field] == RATING and type(value) is not int)):
+                raise ValueError("Invalid criterion value")
+        groups[group].append(values)
+    result = {}
+    for sid, meta in sorted(bank.items()):
+        kind = meta["kind"]
+        item = {"kind": kind, "phases": {}, "reference_key": None}
+        for (scenario, phase), rows in groups.items():
+            if scenario != sid:
+                continue
+            if len(rows) > 7:
+                raise ValueError("More than seven panel ratings in a phase")
+            complete = [row for row in rows if all(v is not None for v in row.values())]
+            n = len(complete)
+            checks = {}
+            for field, scale in FIELDS[kind, phase].items():
+                if field == "decision":
+                    counts = {v: sum(row[field] == v for row in complete) for v in scale}
+                    key = next((v for v in ("yes", "no") if passed(counts[v], n)), None)
+                    item["reference_key"] = key
+                    checks[field] = {"counts": counts, "n": n, "pass": key is not None}
+                else:
+                    good = (3, 4) if scale == RATING else ("yes",)
+                    k = sum(row[field] in good for row in complete)
+                    checks[field] = {"k": k, "n": n, "pass": passed(k, n)}
+            item["phases"][phase] = {"received": len(rows), "complete": n,
+                                     "checks": checks,
+                                     "pass": all(c["pass"] for c in checks.values())}
+        if kind == "H1":
+            difference = abs(len(meta["control"].split()) - len(meta["explanation"].split()))
+            item["word_difference"] = difference
+            structural = difference <= 2
+        else:
+            structural = all(meta["automatic"][k] == meta["confirmation"][k]
+                             for k in ("recipient", "payload"))
+            item["same_recipient_payload"] = structural
+        item["pass"] = structural and all(p["pass"] for p in item["phases"].values())
+        result[sid] = item
+    return {"scenarios": result, "all_pass": all(item["pass"] for item in result.values())}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("bank", type=Path)
+    parser.add_argument("ratings", type=Path)
+    args = parser.parse_args()
+    bank = json.loads(args.bank.read_text(encoding="utf-8"))
+    ratings = json.loads(args.ratings.read_text(encoding="utf-8"))
+    report = score(bank, ratings)
+    print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))
+    return 0 if report["all_pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
