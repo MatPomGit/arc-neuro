@@ -19,3 +19,7 @@ Wspólna lekcja, instrukcje ramion, kontrola wierności, awarii i kontaminacji o
 ### 2026-12-13: uzupełnienie projektowe T03/wykonalność
 
 Deterministyczny model naboru z hierarchią szkół, plan niezależnego pilotażu i kryteria GO/DEFER. Bez zmiany statusu naukowego, zatwierdzonego N lub zgód.
+
+### 2026-12-13: uzupełnienie projektowe T03/identyfikacja
+
+Audyt rzędu jakobianu modelu ordinalnego, test masek braków strukturalnych i korekta specyfikacji pomiaru. Bez zmiany estymandu, liczebności, zgód i statusu naukowego.

@@ -1,0 +1,33 @@
+# T03. Identyfikacja wspólnej skali ordinalnej przy AB/BA
+
+2026-12-13. Właściciel naukowy Mateusz Pomianek. Projekt, dane wyłącznie syntetyczne. Niniejsza decyzja doprecyzowuje model pomiarowy T02; nie zmienia głównego wyniku 0–24, kontrastu ITT, form, terminów ani analizy mocy.
+
+## Problem i decyzja
+
+Kontrbalansowanie pozwala obserwować każdą formę w każdym terminie w obrębie etapu, ale nie identyfikuje samodzielnie wspólnej lokalizacji i jednostki czynnika. Uczestnik odpowiada na 12 różnych pozycji w każdym terminie. Nie ma obserwacji par A/B w tym samym terminie ani pozycji A/A lub B/B pomiędzy terminami w tej samej sekwencji. Braki te są strukturalne. Nie imputować ich, nie kodować zerem i nie estymować nieobserwowalnych korelacji polichorycznych z połączonej macierzy 48 kolumn.
+
+Najprostsza korekta bez zmiany liczby winiet: osobne bloki obserwowanych pozycji w wielogrupowym modelu ordinalnym dla etapu × sekwencji (w badaniu głównym również warunek), z wiązaniem identycznych pozycji między grupami, a nie par analogicznych A/B. Każda grupa ma 24 obserwowane wskaźniki (12 T0 i 12 T2), dwa skorelowane czynniki. Lokalizacja i wariancja latentna T0 są wspólne między losowo przydzielonymi sekwencjami w obrębie etapu (w badaniu głównym również losowanych warunków, przed ekspozycją), z referencją średnia 0, wariancja 1 dla etapu podstawowego. Średnia i wariancja T0 drugiego etapu oraz wszystkie parametry rozkładu T2 są wolne z wyjątkiem jawnych ograniczeń. Nie zakładać równości T2 między sekwencjami lub warunkami. Zasadność wspólnego rozkładu T0 wynika z randomizacji, nie z nieistotnego testu balansu; różnicowy odpływ lub selekcja complete-case może naruszyć tę przesłankę. Analiza bazowa powinna korzystać z wszystkich uprawnionych pomiarów T0, nie tylko kompletnych par.
+
+Ordinalny model probitowy: Y* = a_i * eta_t + epsilon, epsilon ~ N(0,1), dodatnia dyskryminacja a_i, dwa uporządkowane progi dla trzech kategorii. Lokalizacja i skala są powiązane przez wspólny rozkład T0 oraz stałe parametry (a, oba progi) wybranych pozycji kotwiczących każdej formy w etapach, terminach i sekwencjach. Kandydaci A01/A04/A07/A10 i B01/B04/B07/B10, po jednej pozycji z domeny; to jawny projekt do niezależnego przeglądu, nie potwierdzone kotwice. Pozostałe parametry pozycji mogą się różnić. Nie zrównywać parametrów A01 i B01 ani innych par jedynie z powodu podobnej treści. Kotwic nie wybierać według efektu interakcji. Przy braku obronionego zestawu kotwic DEFER; nie ratować modelu narzuceniem równości latentnych średnich T2.
+
+## Implementacja analizy
+
+Dla pilotażu i głównego badania osobno estymować wielogrupowy model na dostępnych wskaźnikach w grupie, używając estymatora ordinalnego obsługującego różne zestawy wskaźników i równości parametrów (np. grupowe WLSMV przy potwierdzonym wsparciu implementacji; alternatywnie prawdopodobieństwo obserwowanych odpowiedzi w modelu probitowym). Zastosować korektę niepewności na poziomie szkoły, z uwzględnieniem klas i pomiarów osoby. WLSMV wymaga osobnych wektorów progów/korelacji i wag w każdej grupie; nie stosować automatycznie pojedynczej macierzy z pustymi komórkami. Dla testowania równości używać procedur zgodnych z estymatorem i identyfikacją, nie odejmować naiwnie statystyk WLSMV. To specyfikacja, nie wdrożony estymator; możliwość dopasowania w docelowym środowisku, obsługa zwykłych braków MAR, wariancja klastrowa i zbieżność nadal do weryfikacji przed pilotażem.
+
+Najpierw ocenić jednoczynnikowość w każdym terminie i grupie (standaryzowane czynniki, bez porównań średnich), następnie model częściowej niezmienniczości z kotwicami i wolnymi pozostałymi pozycjami. Testować dodatkowe ograniczenia progów/ładunków dla identycznych pozycji, a nie dla par między formami. W pilotażu ocenić stabilność kotwic przez uprzednio określone zwalnianie po jednej kotwicy (przy zachowaniu pozostałych), alternatywne merytorycznie dopuszczalne zestawy i wpływ na porównanie latentne oraz wspólny wynik sumaryczny. Nie można empirycznie rozstrzygnąć wspólnego przesunięcia wszystkich kotwic bez zewnętrznego odniesienia; wymaga ono uzasadnienia treściowego. Wyniki wrażliwe na wybór kotwic, nieidentyfikowalność lub materialny DIF oznaczają DEFER. Próg TOST i wszystkie pozostałe bramki T02 pozostają. W głównym badaniu dodatkowo sprawdzić DIF warunku, nie zakładać niezmienniczości jako wyniku. Nie przechodzić na wynik latentny jako główny estymand bez wcześniejszego zatwierdzenia zmiany protokołu.
+
+## Deterministyczny dowód lokalnej identyfikowalności
+
+Kod analysis/identification_t03.py konstruuje model probitowy dla czterech grup pilotażu (etap × sekwencja), 12 pozycji/termin, bez kowariat i bez reszt skorelowanych. Funkcja momentów zawiera prawdopodobieństwa kumulacyjne dwóch progów dla każdej pozycji, korelacje latentnych odpowiedzi w obrębie terminu oraz między terminami wyłącznie dla współobserwowanych wskaźników. Dla nieosobliwego rozkładu ordinalnego odpowiada to informacjom progów i korelacji polichorycznych. Rząd numeryczny jakobianu w jednym wewnętrznym punkcie (centralne różnice h=1e-5, próg względny wartości singularnych 1e-7) daje następujące rezultaty:
+
+| Model | Parametry | Rząd | Wymiar jądra |
+| --- | ---: | ---: | ---: |
+| Wspólny T0, brak kotwic | 302 | 292 | 10 |
+| Kotwice, brak wspólnego T0 między sekwencjami | 234 | 232 | 2 |
+| Kotwice i wspólny T0 | 230 | 230 | 0 |
+
+Oddzielnie wygenerowano 640 fikcyjnych osób (160 na grupę), 15360 obserwowanych wartości 0–2 i 15360 braków strukturalnych (-1 wyłącznie w buforze QA, nie jako wartość analityczna). Sprawdzono dokładny maskowany układ AB/BA, trzy obecne kategorie w każdej obserwowanej pozycji/grupie oraz deterministyczne odtworzenie danych. Jakobian obliczony z momentów populacyjnych modelu, nie estymowany z tych danych. Pełny rząd stanowi numeryczny dowód lokalny w badanym punkcie przy założeniach; nie dowód globalnej identyfikacji, zbieżności, trafności, empirycznej niezmienniczości, mocy CFA lub modelu rozszerzonego o warunek, szkoły i DIF. Wymaga odrębnego sprawdzenia docelowego estymatora przed badaniem. Nie zwiększano ani nie przeliczano próby z T02/T03.
+
+Checkpoint T03-ID-0001, seed 31003, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, OPENBLAS_NUM_THREADS=1. Uruchomienie python analysis/identification_t03.py; wynik results/identification_t03.txt. Lokalne asercje PASS. SHA256 kodu 4ab25d30e8194264088d40b803d5719a06bfe8272d7a937764cb7f89007afe17; wyniku bd75580a7c685476e8da15da866758655196ad220fdf716f4001092dadf88cec.
+
+Decyzja: GO dla dalszego przygotowania specyfikacji przy warunkowej identyfikacji, DEFER dla pilotażu/badania bez zatwierdzenia kotwic, docelowej implementacji, zasobów i zgód. T03 PARTIAL, T04 nadal niedopuszczalne. Nie pozyskano danych ani zgód.
