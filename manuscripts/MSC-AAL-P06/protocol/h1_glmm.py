@@ -97,6 +97,20 @@ def problem(y, a, p, c, slope):
     return objective
 
 
+KKT_TOL = 1e-4
+
+
+def projected_gradient(theta, gradient, bounds):
+    """Infinity norm of the unit-step projected gradient mapping."""
+    theta, gradient = np.asarray(theta), np.asarray(gradient)
+    lower, upper = np.asarray(bounds).T
+    if (theta.shape != lower.shape or gradient.shape != theta.shape
+            or not np.isfinite(theta).all() or not np.isfinite(gradient).all()
+            or np.any(theta < lower) or np.any(theta > upper)):
+        return np.inf
+    return float(np.max(np.abs(theta-np.clip(theta-gradient, lower, upper))))
+
+
 def fit(y, a, p, c):
     y, a, p, c = map(np.asarray, (y, a, p, c))
     if (y.ndim != 2 or y.shape != a.shape or p.shape != (y.shape[1],)
@@ -112,16 +126,34 @@ def fit(y, a, p, c):
         bounds = [(-12, 12)]*4+[(np.log(.01), np.log(4.))]*(len(start)-4)
         for method in ('L-BFGS-B', 'SLSQP'):
             try:
+                options = {'maxiter': 200, 'ftol': 1e-12}
+                if method == 'L-BFGS-B':
+                    options['gtol'] = 1e-6
                 result = minimize(objective, start, jac=True, method=method, bounds=bounds,
-                                  options={'maxiter': 150, 'ftol': 1e-9})
-                sd = np.exp(result.x[4:])
-                # Boundary slope is an a priori reason to try reduced model.
-                slope_boundary = bool(slope and sd[-1] <= .011)
-                valid = bool(result.success and np.isfinite(result.fun)
-                             and np.max(np.abs(result.x[:4])) < 11.99
-                             and np.max(sd) < 3.99)
+                                  options=options)
+                theta = np.asarray(result.x)
+                norm = np.inf
+                value = np.inf
+                if theta.shape == start.shape and np.isfinite(theta).all():
+                    value, grad = objective(theta)
+                    norm = projected_gradient(theta, grad, bounds)
+                sd = np.exp(theta[4:])
+                slope_boundary = bool(slope and sd.size and sd[-1] <= .011)
+                reasons = []
+                if not result.success:
+                    reasons.append('optimizer_status')
+                if not np.isfinite(result.fun) or not np.isfinite(value):
+                    reasons.append('nonfinite_objective')
+                if norm > KKT_TOL:
+                    reasons.append('projected_gradient')
+                if (theta.shape != start.shape or not np.isfinite(theta).all()
+                        or np.max(np.abs(theta[:4])) >= 11.99 or np.max(sd) >= 3.99):
+                    reasons.append('parameter_bounds')
+                valid = not reasons
                 attempts.append(dict(slope=slope, method=method, success=valid,
                                      slope_boundary=slope_boundary, sd=sd.tolist(),
+                                     projected_gradient=norm if np.isfinite(norm) else None,
+                                     kkt_tol=KKT_TOL, reasons=reasons,
                                      message=str(result.message)))
                 if valid and not slope_boundary:
                     _, u = objective(result.x, details=True)

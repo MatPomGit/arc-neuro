@@ -18,10 +18,14 @@ def replicate(args):
     y = simulate(rng, a, p, c, beta, sd, v)
     try:
         f = fit(y, a, p, c)
-        boot = bootstrap(rng, f, y, a, p, c, reps)
-        return dict(seed=seed, rd=f.rd, sd=f.sd.tolist(), outer_reduced=bool(f.sd[2]==0), attempts=f.attempts, **boot)
     except (RuntimeError, ValueError) as e:
-        return dict(seed=seed, rd=None, error=str(e), ci=None)
+        return dict(seed=seed, rd=None, fit_error=str(e), ci=None)
+    row = dict(seed=seed, rd=f.rd, sd=f.sd.tolist(),
+               outer_reduced=bool(f.sd[2]==0), attempts=f.attempts)
+    try:
+        return dict(**row, **bootstrap(rng, f, y, a, p, c, reps))
+    except (RuntimeError, ValueError, np.linalg.LinAlgError) as e:
+        return dict(**row, bootstrap_error=str(e), ci=None)
 
 
 def summarize(rows, truth):
@@ -30,15 +34,22 @@ def summarize(rows, truth):
     covered = sum(lo <= truth <= hi for lo, hi in ci)
     rejected = sum(lo > 0 or hi < 0 for lo, hi in ci)
     positive = sum(lo > 0 for lo, hi in ci)
-    return dict(truth=truth, attempted=len(rows), converged=len(errors), intervals=len(ci),
+    n, m = len(rows), len(ci)
+    return dict(truth=truth, attempted=n, converged=len(errors), intervals=m,
+                fit_failed=n-len(errors), ci_failed_after_fit=len(errors)-m,
                 bias=float(errors.mean()) if errors.size else None,
                 rmse=float(np.sqrt(np.mean(errors**2))) if errors.size else None,
                 reduced=sum(r.get('outer_reduced', False) for r in rows),
                 bootstrap_valid=sum(r.get('valid', 0) for r in rows),
                 bootstrap_failed=sum(r.get('failed', 0) for r in rows),
+                bootstrap_errors=sum('bootstrap_error' in r for r in rows),
                 covered=covered, rejected=rejected, positive=positive,
-                coverage=covered/len(ci) if ci else None,
-                rejection=rejected/len(ci) if ci else None)
+                coverage_given_ci=covered/m if m else None,
+                rejection_given_ci=rejected/m if m else None,
+                positive_given_ci=positive/m if m else None,
+                covered_per_attempt=covered/n if n else None,
+                rejection_per_attempt=rejected/n if n else None,
+                positive_per_attempt=positive/n if n else None)
 
 
 def run(n=40, outer=6, reps=19, workers=1):
