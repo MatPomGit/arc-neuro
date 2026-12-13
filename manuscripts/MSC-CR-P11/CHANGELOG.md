@@ -11,3 +11,7 @@ E4.0, PR #144: synchronizacja prospektywnego planu z protokołem, ograniczenie w
 ## 2026-12-13: decyzje metodologiczne (protokół 0.1.2)
 
 D01–D09: zrównoważony benchmark 2×2, lokalne generatory, prospektywny split i nakład kodowania, definicja cech ridge/NLI, bramki zgodności i interpretacji. H1, estymand, K60 i zapisane checkpointy bez zmian. Brak akwizycji i zamrożenia.
+
+## 2026-12-13: protokół 0.1.3
+
+E4.0, recenzja 6321200850: R05 rozdzielenie twierdzenia od stałej konkluzji, zachowanie nieskutecznych manipulacji; R06 kompletność H1 niezależna od R, stałe mianowniki 216/240 i 54/60, reprezentacja 60 komponentów, reguła nieestymowalnego strojenia oraz jednokrotny refit train+dev. H1, N, estymatory, checkpointy bez zmian. T02 PARTIAL.
