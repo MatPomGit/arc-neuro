@@ -3,9 +3,9 @@
 Stan: IDEA / NEW_UNVERIFIED_IDEA. Plan nie zamraża protokołu ani nie autoryzuje akwizycji. Właściciel naukowy: Mateusz Pomianek.
 
 - [x] T1: Potwierdzić nowość i odrębność wobec MSC-AAL-P02/P03; przegląd literatury i decyzja GO.
-- [ ] T2: Ustalić populacje, scenariusze i niezależny klucz poprawności; ocenić trafność treściową. [Bank i procedura](protocol/scenarios.md); panel.py, testy przygotowane; panel otwarty.
-- [ ] T3: Wybrać i uzasadnić narzędzia obciążenia i kontroli (polska wersja, licencja, trafność); odróżnić deklarowane zaufanie od polegania na alarmie. [E4](protocol/measurement.md). Przekład roboczy 0.1.0.
-- [ ] T4: Zamrozić estymand H1, mianownik zbędnych eskalacji, plan modeli i braków; symulacja liczebności w Pythonie. [E4](protocol/analysis.md).
+- [ ] T2: Populacje, bank, niezależny klucz i trafność treściowa. [Procedura](protocol/scenarios.md); panel.py, testy; panel otwarty.
+- [ ] T3: Wybrać i uzasadnić narzędzia obciążenia i kontroli (polska wersja, licencja, trafność); odróżnić deklarowane zaufanie od polegania na alarmie. [Plan](protocol/measurement.md): RTLX 0.1.0 wybrany; oceny otwarte.
+- [ ] T4: Zamrozić estymand H1, mianownik zbędnych eskalacji, plan modeli i braków; symulacja liczebności w Pythonie. [Plan](protocol/analysis.md): standaryzacja MC; GLMM otwarty.
 - [ ] T5: Uzyskać wymagane zgody; pilotaż scenariuszy; dopiero po GO badanie główne i raport APA.
 
 Bramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodologiczna i decyzja właściciela. Statusy naukowe nie zmieniają się automatycznie.
