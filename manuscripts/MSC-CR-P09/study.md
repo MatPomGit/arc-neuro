@@ -6,10 +6,12 @@
 
 **Przedmiot:** Porady AI, odpowiedzialność i relacje rówieśnicze.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+- **Wynik główny:** udział 10 punktów odpowiedzialności przydzielonych decydentowi (Y = punkty/10); jednostka obserwacji uczestnik × winieta.
+- **Projekt:** wewnątrzosobowy 2 × 2 (etykieta AI/człowiek × rama decyzji własnej/udziału doradcy), osiem winiet, cztery osoby na zrównoważony blok. Proponowana populacja 12–17 lat.
+- **Estymand:** interakcja D = (mu11-mu10)-(mu01-mu00); obustronna hipoteza D != 0, równe wagi winiet i bloków, 95% CI na poziomie bloków. Wynik wtórny: wybór reakcji naprawczej; przyjęcie rady i wyjściowe zaufanie odrębnie.
+- **Zakres i odrębność:** kontekstowa replikacja/rozszerzenie badań nad atrybucją odpowiedzialności; odrębność od P08 udokumentowana w [ROADMAP.md](ROADMAP.md).
+- **Metodologia:** szczegółowy [protokół T02](protocol/t02.md), bank 32 wariantów, randomizacja i [estymator](analysis/t02.py). Pilotaż zrozumiałości, ocena ekspercka, liczebność próby głównej i zgody niepotwierdzone. Protokół niezamrożony, brak wyników empirycznych.
+
 
 ## Stanowisko badawcze
 
