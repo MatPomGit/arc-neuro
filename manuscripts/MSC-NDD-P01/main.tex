@@ -26,7 +26,7 @@
 
 \begin{abstract}
 
-Tematem pracy jest Architektura kontekstowej fuzji multimodalnej dla NDD. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Dobór pierwszorzędowego wskaźnika pozostaje elementem przyszłego protokołu. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+Tematem pracy jest Architektura kontekstowej fuzji multimodalnej dla NDD. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wynik główny: Przyrost predykcji niezależnie kodowanego powrotu do zadania. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
 
 \end{abstract}
 
@@ -36,7 +36,7 @@ Kontekst obserwacji i wieloźródłowość ocen są kluczowe w interpretacji zac
 
 \section{Cel i pytania badawcze}
 
-Celem pracy jest rozstrzygnięcie zagadnienia: Architektura kontekstowej fuzji multimodalnej dla NDD. Dobór pierwszorzędowego wskaźnika pozostaje elementem przyszłego protokołu. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Celem pracy jest rozstrzygnięcie zagadnienia: Architektura kontekstowej fuzji multimodalnej dla NDD. Proponowany wynik główny: Przyrost predykcji niezależnie kodowanego powrotu do zadania. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
 
 \section{Materiał i metody}
 
@@ -45,6 +45,9 @@ Strumienie multimodalne z kontrolą wyrównania czasu i jakości sygnału w ró�
 \section{Plan analizy}
 
 Proponowany plan analityczny: walidacja rozdzielona po osobie i sesji oraz ablacja modalności. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
+
+\subsection{Prospektywna decyzja metodologiczna}
+Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany. Predykcja wyłącznie na podstawie informacji dostępnej w chwili zakłócenia; znaczniki synchronizacji i maski jakości rejestrowane. Modele ridge logistic: telemetria bazowa, telemetria z kontekstem, następnie z pojedynczymi modalnościami i pełna fuzja; wspólne maski dostępności i identyczny zbiór testowy. Główny kontrast log-loss telemetrii z kontekstem minus pełna fuzja, z równą wagą osób; przyrost 0,02 nata jako cel projektowy. Odrębnie efekt samego kontekstu, ablacją każda modalność, kontrola availability-only i rzeczywiste pokrycie. Podziały po osobach, dodatkowo test odłożonego kontekstu bez strojenia; nie deklarować generalizacji na nowe konteksty, jeśli nie ma ich niezależnego testu. P05 dotyczy różnic profili, P01 architektury predykcji zdarzenia. Najpierw syntetyczna kwalifikacja, następnie legalny zbiór i niezależna kwalifikacja pomiaru; bez diagnozowania NDD, bez nowej akwizycji. T01 wymaga audytu źródeł i proweniencji.
 
 \section{Wyniki}
 
