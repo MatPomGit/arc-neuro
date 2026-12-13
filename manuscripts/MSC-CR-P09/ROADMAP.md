@@ -5,7 +5,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować odpowiedzialność, rodzaj porady AI i scenariusze rówieśnicze; ustalić wynik niezależny od deklarowanego zaufania. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | GO |
-| T02 | Przygotować równoważne winiety, klucz kodowania i pilotaż zrozumiałości; zapewnić ochronę małoletnich. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | NOT_VERIFIED |
+| T02 | Przygotować równoważne winiety, klucz kodowania i pilotaż zrozumiałości; zapewnić ochronę małoletnich. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL |
 | T03 | Po zgodach oszacować kontrasty odpowiedzialności i decyzji społecznych, kontrolując bodźce i uczestników. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
@@ -35,4 +35,12 @@ Neutralne domeny: podział zadań w grupie, wybór wspólnej aktywności, uzgadn
 
 GO metodologiczne do T02: wartość stanowi kontekstowa replikacja/rozszerzenie eksperymentów nad odpowiedzialnością i radą, w neutralnych relacjach rówieśniczych, z niezależną manipulacją ramy odpowiedzialności i pomiarem wyboru reakcji. Nie twierdzimy, że efekt jest nowy lub występuje u młodzieży. Odrębność od MSC-CR-P08: wynik P09 to atrybucja odpowiedzialności i wybór reakcji, nie jakość promptów ani ich uzasadnień. GO nie jest zgodą na pilotaż z uczestnikami, rekrutację, pomiary, publikację ani zamrożeniem protokołu. Status danych empirycznych: niedostępne. W T02 zsynchronizować study.md, study.yaml, main.tex i bibliografię z przyjętą hierarchią wyników.
 
-Następne zadanie: T02, bank winiet, klucz kodowania, plan pilotażu i analiza. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+## T02. Protokół i walidacja techniczna (2026-12-13)
+
+- [Protokół](protocol/t02.md): 8 winiet, 32 warianty, szablon i kodowanie, zrównoważona randomizacja blokowa, kryteria oceny eksperckiej i pilotażu poznawczego, ochrona małoletnich oraz plan analizy i braków.
+- [Kod](analysis/t02.py) i [testy](analysis/test_t02.py): Python 3.13.5, standardowa biblioteka, seed 909. Polecenie z katalogu analysis: python -m unittest -v. Wynik 5/5 PASS lokalnie na blobach kodu 8c56d4be441b213001e8b510e35dcc3168d0aea7 i testów cbdbf52cb45d351468035e869b07d1ac2d8f40e7, potwierdzonych odczytem GitHub.
+- Wyłącznie syntetyczny przykład (3 bloki, 12 fikcyjnych osób, 96 obserwacji): D=0,2000, SE=0,05774, normalny CI 95% [0,08684; 0,31316]; wartość zadana D=0,20. Testy obejmują równowagę, kolejność danych, braki, nieprawidłowe dane i zerową wariancję. To dowód poprawności implementacji, nie wynik badania ani kalibracja pokrycia CI.
+- Zsynchronizowano study.md, study.yaml, main.tex (0.2.0) i references.bib; odczyt zdalny zgodny z zapisem. Pięć cytowań odpowiada pięciu wpisom DOI. Pełne CI i kompilacja niepotwierdzone.
+- Stan PARTIAL: brak empirycznej oceny zrozumiałości i oceny eksperckiej; protokół niezamrożony, liczebność główna nieustalona. Dozwolone dalsze prace bez uczestników: walidacja techniczna banku, analiza wrażliwości na braki oraz planowanie precyzji. Nie podnosić statusu badań na podstawie syntetycznych testów.
+
+Następne zadanie: kontynuacja T02 w granicach prac bez uczestników. Pilotaż, rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
