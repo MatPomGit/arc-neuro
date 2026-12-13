@@ -43,4 +43,14 @@ GO metodologiczne do T02: wartość stanowi kontekstowa replikacja/rozszerzenie 
 - Zsynchronizowano study.md, study.yaml, main.tex (0.2.0) i references.bib; odczyt zdalny zgodny z zapisem. Pięć cytowań odpowiada pięciu wpisom DOI. Pełne CI i kompilacja niepotwierdzone.
 - Stan PARTIAL: brak empirycznej oceny zrozumiałości i oceny eksperckiej; protokół niezamrożony, liczebność główna nieustalona. Dozwolone dalsze prace bez uczestników: walidacja techniczna banku, analiza wrażliwości na braki oraz planowanie precyzji. Nie podnosić statusu badań na podstawie syntetycznych testów.
 
-Następne zadanie: kontynuacja T02 w granicach prac bez uczestników. Pilotaż, rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+### T02: dodatkowe dowody (2026-12-13)
+
+Kod [t02_checks.py](analysis/t02_checks.py), [testy](analysis/test_t02_checks.py): Python 3.13.5, 6/6 PASS (python -m unittest -v test_t02_checks, katalog analysis), bez ponawiania poprzednich 5 testów. Bloby zgodne z lokalnymi: dc0fcea19f8e28b8c799d9129f13868074a0d4ee i 663b36fc4b02c44e81f2967b9c7124fe41ba8330. Walidacja 32/32 wariantów na odczytanym fragmencie banku: unikalność, kompletność, niezmienność treści i opcji poza S/R. To nie ocena semantyczna.
+
+Granice braków (syntetyczne, seed 909): 96/96 odpowiedzi [0,20; 0,20]; 3/96 braków [0,1375; 0,2625]; cały dodatkowy brakujący blok 32/128 [-0,35; 0,65]. Granice ostre dla zrealizowanego kontrastu, nie CI. Test pełnego przeszukania 8 przypisań skrajnych PASS; ledger obejmuje całkowicie nieobserwowane bloki.
+
+Plan precyzji: półprzedział 0,10, minimum 30 pełnych bloków; hipotetyczne 20% utraty bloków. SD 0,10/0,20/0,30/0,50/1,00/2,00: odpowiednio 30/30/35/97/385/1537 pełnych bloków, 152/152/176/488/1928/7688 osób alokowanych. Założenia, nie wyniki; próba główna nadal nieustalona.
+
+Bibliografia: 5 DOI potwierdzone w źródłach wydawców/instytucji; uzupełniono Salatino i in., 12329 oraz tytuł Leib i in. Kompilacja 0.2.1: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex, PASS (3 strony, bez ostrzeżeń o nierozwiązanych cytowaniach). Dodano csquotes i angielskie mapowanie APA z powodu braku polish-apa.lbx. Bloby main.tex 61d7b8cb01ac030ffe5f074792a844325447008a i references.bib 6533abbee5c78ea6fa71167fb83eb96ce4fbbb7e zgodne z lokalnymi. Nie zastępuje pełnego CI.
+
+T02 pozostaje PARTIAL: ocena ekspercka, pilotaż, zgody i zamrożenie protokołu niepotwierdzone. T03 wymaga odrębnej autoryzacji.
