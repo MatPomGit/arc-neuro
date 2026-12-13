@@ -1,0 +1,68 @@
+{
+  "version": "0.1.0",
+  "review_date": "2026-12-13",
+  "scope": "public documentation only; no external dataset downloaded or redistributed",
+  "empirical_reference_ready": false,
+  "candidates": [
+    {
+      "id": "SciFact",
+      "version": "2020 dataset; exact file revision not acquired",
+      "url": "https://github.com/allenai/scifact",
+      "license_url": "https://github.com/allenai/scifact/blob/master/LICENSE.md",
+      "rights": "claims and evidence annotations CC BY 4.0; abstract corpus ODC-By 1.0; verify underlying text rights before redistribution",
+      "fields": "expert-written claims, abstract evidence and rationales, verification labels",
+      "role": "preferred candidate evidence key",
+      "missing": "LLM arguments, Q/R ratings, thematic cluster audit",
+      "decision": "conditional; not H1-ready",
+      "sha256": null
+    },
+    {
+      "id": "FEVER",
+      "version": "2018, Wikipedia June 2017",
+      "url": "https://fever.ai/dataset/fever.html",
+      "license_url": "https://fever.ai/download/fever/license.html",
+      "rights": "applicable Wikipedia terms or CC BY-SA 3.0 fallback for annotations; check item rights",
+      "fields": "claims, supports/refutes/insufficient, evidence sentence IDs",
+      "role": "alternative evidence key; training/development labelled",
+      "missing": "argument texts with Q/R ratings and thematic split",
+      "decision": "conditional; not H1-ready",
+      "sha256": null
+    },
+    {
+      "id": "Webis-ArgQuality-20",
+      "version": "2020",
+      "url": "https://webis.de/data/webis-argument-quality-20.html",
+      "license_url": "https://zenodo.org/records/3780049",
+      "rights": "UNAVAILABLE: archive licence could not be inspected; underlying args.me text rights unresolved",
+      "fields": "1271 arguments, 20 topics, logical/rhetorical/dialectical and overall quality scores",
+      "role": "external construct comparison only",
+      "missing": "independent source-evidence key, P11 rubrics, LLM provenance",
+      "decision": "exclude from H1",
+      "sha256": null
+    },
+    {
+      "id": "IBM-ArgQ-Rank-30kArgs",
+      "version": "2020",
+      "url": "https://research.ibm.com/labs/israel/project-debater-datasets",
+      "license_url": "https://research.ibm.com/labs/israel/project-debater-datasets",
+      "rights": "provider states CC BY-SA 3.0 unless release notes specify otherwise; access by request; dataset-specific terms unverified",
+      "fields": "30497 crowd arguments, 71 topics, point-wise quality and stance",
+      "role": "external ranking comparison only",
+      "missing": "independent evidence key, P11 rubrics, LLM provenance",
+      "decision": "exclude from H1; no access requested",
+      "sha256": null
+    }
+  ],
+  "synthetic": {
+    "id": "P11-QA-0001",
+    "version": "0.1.0",
+    "generator": "deterministic fixture() in validate_benchmark.py; no RNG",
+    "seed": null,
+    "range": "t1-t3, 9 answers",
+    "rights": "original invented QA examples; no external text",
+    "sha256": "983c45c869d2c9f79b3a84b7e0a0d626334238f1cf741ec40e72cd98ef09ec05",
+    "python": "3.13.5",
+    "empirical": false,
+    "approval": "technical QA only"
+  }
+}

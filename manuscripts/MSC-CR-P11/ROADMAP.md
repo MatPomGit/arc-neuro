@@ -10,7 +10,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | T04 | Raportować zgodność oceniających, kalibrację, błędy i ograniczenia; bez inferencji o zachowaniu ludzi. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: T02, prospektywny protokół i wersjonowany materiał z niezależnym kluczem dowodów. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, kwalifikacja rzeczywistego materiału i potwierdzenie precyzji; protokół i QA dostępne poniżej. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 
 ## T01. Macierz dowodów i decyzja, 2026-12-13
@@ -40,3 +40,7 @@ H1 pozostaje prospektywna. Estymand główny: delta = Spearman(pred_evidence, Q_
 **GO dla T02** jako projektowanie benchmarku, rubryki, klucza, weryfikacja praw i testy techniczne. Wkład: rozszerzenie oceny argumentów o kontrolowane rozdzielenie jakości dowodowej i retoryki LLM na rozłącznych tematach. Brak zgody na właściwe badanie, pozyskanie nowych ocen eksperckich lub publikację. ST-07 nie jest zweryfikowanym stanowiskiem; tekstowa procedura offline nie wymaga specjalistycznego sprzętu. Jeśli dane wtórne nie spełnią wymagań klucza i rubryki, nie zastępować etykiet ocenami LLM i nie przedstawiać danych syntetycznych jako empirycznych.
 
 Walidacja T01: porównanie P01/P11, sprawdzenie identyfikatorów i dostępnych opisów siedmiu publikacji ACL, kontrola zgodności H1 i zależności T02. Przegląd celowany, nie systematyczny, bez pełnej oceny ryzyka błędu i licencji zbiorów. Definicje numerowane E0–E8 w AGENTS.md i roadmapie: UNAVAILABLE; stosuje się kolejność T01–T05. audit-live nieuruchomiony (brak uwierzytelnionej powłoki); nie deklaruje się pełnego audytu programu. Testy CI dokładnego HEAD osobno. Status IDEA/IDEA_REVIEW bez zmian.
+
+## T02. Checkpoint P11-QA-0001, 2026-12-13
+
+[Protokół v0.1.0](protocol/benchmark.md), [manifest praw i proweniencji](protocol/data-manifest.json), [fixture](protocol/synthetic.json), [walidator](protocol/validate_benchmark.py). Cztery zbiory ocenione na podstawie dokumentacji; SciFact preferowany jako kandydat na klucz, żaden nie spełnia kompletu H1. QA lokalna Python 3.13.5: 9 fikcyjnych odpowiedzi, jawny brak i 11 testów odrzucenia; PASS. SHA256 fixture 983c45c869d2c9f79b3a84b7e0a0d626334238f1cf741ec40e72cd98ef09ec05. Nie ma rzeczywistych ocen Q/R ani zgód. Protokół niezamrożony; T02 pozostaje READY (częściowy odbiór), T03 właściwe badanie niedopuszczalne do pełnego odbioru T02 i zgód. Następnie ustalić precyzję na danych fikcyjnych i zweryfikować dostępność rzeczywistych ocen bez zastępowania ich LLM.

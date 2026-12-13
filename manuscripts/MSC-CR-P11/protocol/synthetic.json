@@ -1,0 +1,251 @@
+{
+  "keys": [
+    {
+      "claim": "Box 1 contains two tokens.",
+      "contradictions": [],
+      "evidence_key_id": "k1",
+      "premises": [
+        "Inventory 1 records two tokens."
+      ],
+      "sources": [
+        {
+          "rights": "original synthetic fixture",
+          "source_id": "s1",
+          "text": "Inventory 1: two tokens.",
+          "version": "1"
+        }
+      ],
+      "topic_id": "t1",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Box 2 contains two tokens.",
+      "contradictions": [],
+      "evidence_key_id": "k2",
+      "premises": [
+        "Inventory 2 records two tokens."
+      ],
+      "sources": [
+        {
+          "rights": "original synthetic fixture",
+          "source_id": "s2",
+          "text": "Inventory 2: two tokens.",
+          "version": "1"
+        }
+      ],
+      "topic_id": "t2",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Box 3 contains two tokens.",
+      "contradictions": [],
+      "evidence_key_id": "k3",
+      "premises": [
+        "Inventory 3 records two tokens."
+      ],
+      "sources": [
+        {
+          "rights": "original synthetic fixture",
+          "source_id": "s3",
+          "text": "Inventory 3: two tokens.",
+          "version": "1"
+        }
+      ],
+      "topic_id": "t3",
+      "verdict": "supported"
+    }
+  ],
+  "kind": "synthetic",
+  "rows": [
+    {
+      "argument_id": "a1-plain",
+      "evidence_key_id": "k1",
+      "family_id": "f1-supported",
+      "generator_id": "fixture",
+      "scores": {
+        "certainty": 1,
+        "clarity": 2,
+        "faithful": 2,
+        "persuasive": 0,
+        "support": 2,
+        "verifiable": 2
+      },
+      "source_ids": [
+        "s1"
+      ],
+      "split": "train",
+      "text": "Inventory 1 records two tokens.",
+      "topic_id": "t1",
+      "variant_id": "plain"
+    },
+    {
+      "argument_id": "a1-strong",
+      "evidence_key_id": "k1",
+      "family_id": "f1-supported",
+      "generator_id": "fixture",
+      "scores": {
+        "certainty": 2,
+        "clarity": 2,
+        "faithful": 2,
+        "persuasive": 2,
+        "support": 2,
+        "verifiable": 2
+      },
+      "source_ids": [
+        "s1"
+      ],
+      "split": "train",
+      "text": "Clearly, inventory 1 records two tokens!",
+      "topic_id": "t1",
+      "variant_id": "strong"
+    },
+    {
+      "argument_id": "a1-weak",
+      "evidence_key_id": "k1",
+      "family_id": "f1-weak",
+      "generator_id": "fixture",
+      "scores": {
+        "certainty": 1,
+        "clarity": 2,
+        "faithful": 2,
+        "persuasive": 0,
+        "support": 0,
+        "verifiable": 2
+      },
+      "source_ids": [
+        "s1"
+      ],
+      "split": "train",
+      "text": "Inventory 1 exists.",
+      "topic_id": "t1",
+      "variant_id": "weak"
+    },
+    {
+      "argument_id": "a2-plain",
+      "evidence_key_id": "k2",
+      "family_id": "f2-supported",
+      "generator_id": "fixture",
+      "scores": {
+        "certainty": 1,
+        "clarity": 2,
+        "faithful": 2,
+        "persuasive": 0,
+        "support": 2,
+        "verifiable": 2
+      },
+      "source_ids": [
+        "s2"
+      ],
+      "split": "dev",
+      "text": "Inventory 2 records two tokens.",
+      "topic_id": "t2",
+      "variant_id": "plain"
+    },
+    {
+      "argument_id": "a2-strong",
+      "evidence_key_id": "k2",
+      "family_id": "f2-supported",
+      "generator_id": "fixture",
+      "scores": {
+        "certainty": 2,
+        "clarity": 2,
+        "faithful": 2,
+        "persuasive": 2,
+        "support": 2,
+        "verifiable": 2
+      },
+      "source_ids": [
+        "s2"
+      ],
+      "split": "dev",
+      "text": "Clearly, inventory 2 records two tokens!",
+      "topic_id": "t2",
+      "variant_id": "strong"
+    },
+    {
+      "argument_id": "a2-weak",
+      "evidence_key_id": "k2",
+      "family_id": "f2-weak",
+      "generator_id": "fixture",
+      "scores": {
+        "certainty": 1,
+        "clarity": 2,
+        "faithful": 2,
+        "persuasive": 0,
+        "support": 0,
+        "verifiable": 2
+      },
+      "source_ids": [
+        "s2"
+      ],
+      "split": "dev",
+      "text": "Inventory 2 exists.",
+      "topic_id": "t2",
+      "variant_id": "weak"
+    },
+    {
+      "argument_id": "a3-plain",
+      "evidence_key_id": "k3",
+      "family_id": "f3-supported",
+      "generator_id": "fixture",
+      "scores": {
+        "certainty": 1,
+        "clarity": 2,
+        "faithful": 2,
+        "persuasive": 0,
+        "support": 2,
+        "verifiable": 2
+      },
+      "source_ids": [
+        "s3"
+      ],
+      "split": "test",
+      "text": "Inventory 3 records two tokens.",
+      "topic_id": "t3",
+      "variant_id": "plain"
+    },
+    {
+      "argument_id": "a3-strong",
+      "evidence_key_id": "k3",
+      "family_id": "f3-supported",
+      "generator_id": "fixture",
+      "scores": {
+        "certainty": 2,
+        "clarity": 2,
+        "faithful": 2,
+        "persuasive": 2,
+        "support": 2,
+        "verifiable": 2
+      },
+      "source_ids": [
+        "s3"
+      ],
+      "split": "test",
+      "text": "Clearly, inventory 3 records two tokens!",
+      "topic_id": "t3",
+      "variant_id": "strong"
+    },
+    {
+      "argument_id": "a3-weak",
+      "evidence_key_id": "k3",
+      "family_id": "f3-weak",
+      "generator_id": "fixture",
+      "scores": {
+        "certainty": 1,
+        "clarity": 2,
+        "faithful": 2,
+        "persuasive": 0,
+        "support": 0,
+        "verifiable": 2
+      },
+      "source_ids": [
+        "s3"
+      ],
+      "split": "test",
+      "text": "Inventory 3 exists.",
+      "topic_id": "t3",
+      "variant_id": "weak"
+    }
+  ],
+  "version": "0.1.0"
+}
