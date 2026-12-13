@@ -6,11 +6,11 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować moderację efektu odroczonego transferu przez etap edukacji; wykazać odrębność wobec P02. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO projektowe) |
 | T02 | Sprawdzić niezmienniczość wspólnej skali, równoważność zadań i moc dla interakcji. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | PASS (protokół i moc planistyczna; walidacja empiryczna oczekuje) |
-| T03 | Opracować podłużny protokół z pomiarem wyjściowym, odroczonym i odrębnymi zgodami dla małoletnich. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | READY (projektowanie; zgody wymagane przed badaniem) |
+| T03 | Opracować podłużny protokół z pomiarem wyjściowym, odroczonym i odrębnymi zgodami dla małoletnich. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | PARTIAL (projekt i QA; brak zgód i walidacji) |
 | T04 | Oszacować interakcję etap edukacji × warunek, z niepewnością i analizą odpływu uczestników. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: T03, opracować procedurę i pakiet do oceny etycznej; bez rekrutacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, niezależna ocena treści, wykonalność, zatwierdzenie protokołu i zgody; bez rekrutacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-13)
 
@@ -35,3 +35,7 @@ Podstawa: main `37b6a623b505f2b84caeb06e572eeb55f3fae542`; odczyt study.md, stud
 ## T02. Dowody (2026-12-13)
 
 [Protokół](protocol/T02.md), [kod](analysis/power_t02.py), [wyniki planistyczne](results/power_t02.csv). Zrealizowano jawne kryterium odbioru: protokół, estymand, plan analizy oraz 9 deterministycznych scenariuszy mocy. Lokalny test skryptu i identyczność dwóch przebiegów PASS. Dla interakcji 0,25 SD: 1392–3840 uczniów, referencyjnie 2160. Nie jest to dowód niezmienniczości, równoważności ani wykonalności rekrutacji. Brak danych, zgód i finalnego N; status PROSPECTIVE. T03 wyłącznie w zakresie projektowania i QA bez uczestników. Przed badaniem konieczne zatwierdzenie i empiryczna walidacja pomiaru.
+
+## T03. Dowody projektowe (2026-12-13)
+
+[Procedura](protocol/T03.md), [bank i klucze](protocol/vignettes_t03.psv), [projekt dokumentacji etycznej](protocol/ethics_t03.md), [QA](analysis/qa_t03.py), [wynik QA](results/qa_t03.txt). 24 winiety, 12 dopasowanych par, cztery domeny, alokacja i kontrbalansowanie; lokalny test na 650 fikcyjnych osobach w 50 klasach PASS. Status PARTIAL: brak empirycznej równoważności, zatwierdzonej liczebności, oceny ekspertów, materiałów lekcji i środowiska AI, zgód oraz uczestników. Bank jawny, tylko projektowy; kontrolowane warianty wymagają walidacji przed wykorzystaniem. T04 niedopuszczalne bez T03 i rzeczywistych danych; status PROSPECTIVE.

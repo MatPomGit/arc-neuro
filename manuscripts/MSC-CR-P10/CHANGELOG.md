@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 0.1.2 (2026-12-13)
 
 T02: prospektywny protokół pomiaru, analiza mocy interakcji i synchronizacja szkicu oraz planu. Brak wyników empirycznych, zgód i zmiany statusu publikacji.
+
+## 0.1.3 (2026-12-13)
+
+T03 (PARTIAL): projekt 24 winiet, procedura podłużna, alokacja, dokumentacja etyczna i QA na fikcyjnych identyfikatorach. Bez zgód i walidacji empirycznej.
