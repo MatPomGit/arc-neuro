@@ -36,3 +36,5 @@ Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność proto
 ## Stan realizacji (2026-12-05)
 
 Szkic eksperymentu korekta × czas × rodzaj oceny; bez przygotowanych bodźców, walidacji skal, danych i zamrożenia protokołu. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Uzasadnienie porównywalności skal i przygotowanie sparowanych bodźców. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+
+E4.0 R03: R03: przedział percentylowy 95% z 5000 bootstrapów osób w ramionach, w każdej replice ponowne oszacowanie obu wspólnych SD T0 na wszystkich randomizowanych z ważną bazą i kontrastu zmian; reguły nieestymowalności i braków w main.tex. H1 wymaga dodatniej dolnej granicy CI; brak roszczenia o różnicę latentną.
