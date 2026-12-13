@@ -11,3 +11,7 @@ Zdefiniowano selektywność behawioralną, wspólną odpowiedź bazową przed ra
 ## 2026-12-13: manuskrypt 0.2.1 / T03
 
 D01–D07: wybrano warunkowy N=576, pilot 36, wzorzec efektu około 8 p.p., kwalifikację banku, CR1 i bramki interpretacji. H1/H2, estymand i historyczne symulacje bez zmian. HOLD dla akwizycji; bez zamrożenia.
+
+## 2026-12-13: manuskrypt 0.2.2 / E4.0
+
+R01–R02 (recenzja 6321244427): reguła wielokrotności 20, warunkowe N=580 i pilot 40, niepełne bloki, test generatora i wyjaśnienie wzorca efektu. Historyczne N=576 i wyniki symulacji bez zmian. HOLD.
