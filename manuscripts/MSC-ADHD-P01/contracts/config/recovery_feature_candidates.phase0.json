@@ -159,7 +159,7 @@
     ],
     "decision_rule": [
       "Reject any candidate that fails a hard gate.",
-      "Use all core-eligible events as the denominator for computability and timing coverage; report additional comparisons on the common timing-qualified subset.",
+      "Apply the availability and gate aggregation rules in docs/recovery_metric_calibration_plan.md Sections 11.1–11.1.1: minimum availability and maximum adverse-event fraction (flip or unavailable baseline/deletion) across all six pairs on the fixed core-eligible roster; timing coverage uses the same denominator. Report additional comparisons on the common timing-qualified subset.",
       "Failure of the mandatory behavioral feature's computability cannot be rescued by a timing component.",
       "Evaluate the leave-one-trial robustness gate across the full prespecified delta x stability grid; do not choose the threshold combination that makes a model pass.",
       "If model B passes all hard gates, retain B unless a more complex model is required by a prespecified measurement failure that B does not resolve.",

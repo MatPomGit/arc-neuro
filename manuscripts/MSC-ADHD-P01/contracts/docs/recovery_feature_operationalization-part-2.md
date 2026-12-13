@@ -130,7 +130,7 @@ The current project thresholds are:
 - no more than 20% of terminal recovery classifications changed by the prespecified leave-one-trial perturbation analysis;
 - for timing-enriched models, at least 90% of otherwise eligible events must come from timing-qualified execution contexts.
 
-Computability and timing coverage use all core-eligible events; additional comparisons use the common timing-qualified subset.
+Apply Sections 11.1–11.1.1 of the recovery-metric calibration plan for endpoint availability and gate aggregation (minimum availability and maximum conservative adverse-event fraction over the six pairs). Computability and timing coverage use all core-eligible events; additional comparisons use the common timing-qualified subset.
 
 These are project progression thresholds, not published universal norms. They must be locked before inspecting Phase 0 recovery results.
 
@@ -205,7 +205,7 @@ The stability window \(w\) is defined in **consecutive score updates**, not an a
 t_m^{(e)}+c_e,
 \]
 
-a fully observed valid event is administratively unconfirmed and contributes \(c_e\) to the bounded operational endpoint, not an observed recovery latency. Latent threshold entry may precede the boundary and is not ordinarily right-censored at \(c_e\). For a survival sensitivity analysis, time to actual confirmation is administratively right-censored there. Missing or scientifically invalid events have no observed bounded endpoint.
+a fully observed valid event is administratively unconfirmed and contributes \(c_e\) to the bounded operational endpoint, not an observed recovery latency. Latent threshold entry may precede the boundary and is not ordinarily right-censored at \(c_e\). For a survival sensitivity analysis, time to actual confirmation is administratively right-censored there. Missing or scientifically invalid events have no observed bounded endpoint. Apply the calibration plan's final-w-computable-update rule for nonconfirmation; an insufficient terminal window remains unavailable.
 
 Phase 0 may evaluate the prespecified small grid for \(\delta\), \(w\), and \(c_e\), but feature models cannot be selected because a particular model-threshold combination produces a favorable clinical association.
 

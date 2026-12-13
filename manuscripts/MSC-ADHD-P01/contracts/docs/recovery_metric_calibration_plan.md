@@ -175,6 +175,33 @@ Feature-model selection is separated from the small threshold grid for:
 
 The Phase 0 freeze procedure should avoid unrestricted joint optimization across feature sets and thresholds. Report the prespecified grid and all tested definitions.
 
+
+### 11.1 Prospective comparison without candidate-dependent observation
+
+Use the same immutable target-rule reference, ordered trial stream, elapsed-time origin, observation opportunities and locked context for all four candidates. Recompute the entire prespecified grid from trial records, not from the controller's terminal label. The first eight valid trials are window warm-up; subsequent updates with insufficient class composition or correct-GO counts are structurally uncomputable and break the run. Distinguish such intact-record updates from a lost or corrupted trial record, which makes the affected endpoint unavailable. Do not silently skip an uncomputable update, borrow pre-monitoring trials or impute timing features.
+
+A candidate's confirmation may be observed before an early closure under another candidate, provided its own measurement context and required records remained valid through confirmation. Absence of confirmation at early closure is unavailable, not administrative nonconfirmation. Lost/corrupted required records, loss of a required feature source (including timing qualification), safety interruption or a score-relevant context change before the candidate's terminal decision make that endpoint unavailable; record the reason and retain safety data independently. An intact window with too few required trials is instead a structural uncomputable update, breaking the stability run without inventing a score.
+
+For a valid common interval without confirmation, assign the horizon only if the final w scheduled post-warm-up score updates strictly before the horizon are all computable. Otherwise the endpoint is unavailable, even if an earlier score was computable. This conservative tail criterion provides a complete final opportunity for stability; earlier intact structural gaps do not count as successful updates and do not by themselves invalidate a later complete tail. No update at or beyond the horizon is used. Do not infer a counterfactual continuation from subsequent ordinary adaptive gameplay.
+
+For candidate comparison, the prospective Phase 0 protocol should therefore specify a common observation interval independent of candidate threshold crossings, using offline/shadow candidate scoring. This is a design requirement, not authorization to prolong a child's task. The interval must fit the independently approved safety and session budget; child-requested stopping and safety always override observation. If a common interval cannot be delivered safely, report candidate-specific availability and early closure; do not claim comparable calibration from truncated streams. Do not change the intervention controller or extend a participant session on the basis of this document.
+
+For each candidate and threshold pair retain one row per core-eligible event: computable-update count, first qualifying entry and confirmation timestamps if observed, terminal classification, reason, and whether the full common interval was observed. The computability numerator consists of observed confirmations or valid administrative nonconfirmations; the denominator is all core-eligible events, including prematurely closed or unavailable candidates. Report the same quantities on the common timing-qualified subset without replacing the primary denominator. Count zero denominators as not evaluable, not as passing. Gate fractions are event-level descriptive quantities, with participant-level dependence acknowledged.
+
+### 11.1.1 Aggregation of measurement gates
+
+For each model and each of the six threshold pairs, compute availability as (observed + valid administrative nonconfirmation) / N, where N is all core-eligible events. The model's computability gate uses the minimum of these six fractions (at least 0.90); do not select a favorable pair. Use one fixed eligible-event roster throughout; timing coverage has the same denominator. Report all six numerators and N.
+
+For leave-one-trial robustness, keep the target-rule reference, eligibility roster, monitoring origin, horizon and context fixed. For each event, independently omit each valid monitoring trial in turn, rebuild the rolling windows from the remaining ordered trials, preserve original timestamps, and recompute the candidate terminal state; this is a synthetic deletion, not a real telemetry failure. Reference uncertainty is handled separately by the reference-scale diagnostics. For each threshold pair count an event as adverse if its baseline endpoint is unavailable, no deletion can be evaluated, any deletion is unavailable, or any deletion changes observed versus administrative nonconfirmation. Count each event at most once. The adverse-event fraction uses the same N; the maximum across the six pairs must be at most 0.20. Report actual observed/nonconfirmation flips and unavailable baseline/deletion cases separately as diagnostics. This conservative upper bound on terminal-state flips prevents absent observations from making the robustness gate pass. No eligible events means not evaluable, never PASS. See the synthetic decision tests in ../../tests/test_recovery_calibration_contract.py (not a trial replay).
+
+### 11.2 Prospective threshold decision
+
+Keep the existing six-pair delta/stability robustness grid. Nominate delta = 0.50 and w = 3 as the initial engineering candidate, consistent with the existing synthetic example, not a validated threshold. Evaluate all six pairs and the worst leave-one-trial terminal-state flip fraction before choosing any model; report all grid results. No threshold is selected by minimizing recovery latency, nonconfirmation, or by maximizing a treatment or external-outcome association.
+
+Retain the nominated pair only if measurement gates, task comprehension, perturbation specificity and safety evidence support its use. If it is not defensible, record the measurement failure and a prospective amended candidate pair before an independent calibration round; do not search the same data for a passing replacement. In the absence of a defensible pair, do not freeze. The 20-second limit in the synthetic example is solely a technical test value. The human-data common horizon must be ratified with the task timing, complete event budget and safety protocol before a calibration round, ensuring that the rolling window and consecutive-update requirement can in principle be observed strictly before closure. Do not estimate a preferred horizon from favorable recovery results. Keep that horizon unchanged within the round.
+
+These are prospective T02 analysis rules. No participant-facing configuration, Phase 1 freeze or ethical approval is implied.
+
 ## 12. Scientific invalidity versus censoring
 
 An event is administratively unconfirmed (and time to actual confirmation is right-censored) only when:
@@ -183,7 +210,7 @@ An event is administratively unconfirmed (and time to actual confirmation is rig
 - the recovery measurement context remains unchanged;
 - the criterion is not met before \(c_e\).
 
-A context change, corrupted event timing, lost task state, or unavailable required feature is not ordinary right-censoring.
+A context change, corrupted event timing, lost task state, or unavailable required feature is not ordinary right-censoring. Apply the explicit availability and final-w-update rules in Section 11.1. Structural window insufficiency is not equivalent to losing the required feature source; an unresolved insufficient tail cannot be administratively censored. For a confirmed endpoint only the record through its own terminal decision must satisfy the validity requirement; subsequent safety events still count in safety summaries.
 
 The recovery-event schema explicitly separates:
 

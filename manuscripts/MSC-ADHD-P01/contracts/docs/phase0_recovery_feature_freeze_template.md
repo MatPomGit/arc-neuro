@@ -36,13 +36,13 @@ No unregistered feature subset or alternative weight vector belongs in the prima
 
 ## 3. Hard-gate results
 
-For each candidate report the numerator, denominator, proportion, confidence interval where useful, and pass/fail result. Computability and timing coverage use all core-eligible events; additionally report comparisons on the common timing-qualified subset.
+For each candidate report the numerator, denominator, proportion, confidence interval where useful, and pass/fail result. Apply the endpoint availability and gate aggregation rules in [calibration plan, Sections 11.1–11.1.1](recovery_metric_calibration_plan.md). Computability is the minimum availability across all six pairs; robustness is the maximum adverse-event fraction (terminal-state flip or unavailable baseline/deletion). Both use the fixed roster of all core-eligible events; report all six pair-specific counts and fractions, with actual flips and unavailable cases separately. Timing coverage uses the same denominator; additionally report the common timing-qualified subset.
 
 | Gate | B | B+S | B+V | B+S+V |
 | --- | --- | --- | --- | --- |
 | Eligible-event computability ≥ 0.90 | | | | |
 | Reference/device scale-floor fraction ≤ 0.20 | | | | |
-| Worst leave-one-trial terminal-state flip fraction ≤ 0.20 | | | | |
+| Worst leave-one-trial adverse-event fraction (upper bound on flips) ≤ 0.20 | | | | |
 | Timing-qualified event coverage ≥ 0.90 | N/A | | | |
 | Overall hard-gate result | | | | |
 
@@ -55,7 +55,7 @@ Do not report only the most favorable combination.
 
 ## 4. Robustness matrix
 
-Record the leave-one-trial terminal-state flip fraction for every model and every threshold pair.
+Record the conservative leave-one-trial adverse-event fraction for every model and every threshold pair; report the observed flips and unavailable cases separately.
 
 | Model | δ=0.25,w=2 | δ=0.25,w=3 | δ=0.50,w=2 | δ=0.50,w=3 | δ=0.75,w=2 | δ=0.75,w=3 | Worst |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
