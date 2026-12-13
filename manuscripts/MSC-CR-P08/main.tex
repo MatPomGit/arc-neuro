@@ -18,7 +18,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.1}
+\date{Szkic naukowy, wersja 0.1.2, 2026-12-13}
 
 \begin{document}
 
@@ -26,7 +26,7 @@
 
 \begin{abstract}
 
-Tematem pracy jest Naturalne prompty uczniów a ujawnianie założeń i jakość własnego uzasadnienia. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wskaźnik: Liczba nieujawnionych założeń oraz jakość bezpośredniego uzasadnienia. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+Tematem pracy jest Naturalne prompty uczniów a ujawnianie założeń i jakość własnego uzasadnienia. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wynik główny to jakość bezpośredniego uzasadnienia własnego rozwiązania, a predyktor to odsetek ujawnionych przesłanek. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
 
 \end{abstract}
 
@@ -36,15 +36,15 @@ Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz 
 
 \section{Cel i pytania badawcze}
 
-Celem pracy jest rozstrzygnięcie zagadnienia: Naturalne prompty uczniów a ujawnianie założeń i jakość własnego uzasadnienia. Proponowany wskaźnik: Liczba nieujawnionych założeń oraz jakość bezpośredniego uzasadnienia. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Celem jest ocena związku ujawniania przesłanek w pierwszym naturalnym prompcie z jakością bezpośredniego uzasadnienia własnego rozwiązania. Prospektywna hipoteza H1 zakłada, że wyższy odsetek ujawnionych przesłanek $p$ współwystępuje z wyższą jakością uzasadnienia $Q$. Nie jest to hipoteza przyczynowa ani potwierdzony wynik.
 
 \section{Materiał i metody}
 
-Anonimizowane naturalne prompty uczniów kodowane niezależnie pod kątem przesłanek i argumentacji. Pierwszorzędowy wskaźnik: Odsetek nieujawnionych założeń i zgodność oceny jakości uzasadnienia. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
+Jednostką analizy jest para uczeń i zadanie. Dwóch niezależnych koderów ocenia pseudonimizowane prompty oraz bezpośrednie uzasadnienia sporządzone bez dostępu do AI. Dla kompletnego klucza $K>0$ przesłanek, $A$ oznacza liczbę ujawnionych przesłanek, $p=A/K$, a $U=K-A$. Wynik $Q$ to suma czterech ocen (0–2), w zakresie 0–8, bez imputacji. Zgodność koderów stanowi kontrolę jakości, nie główny wynik badania. Szczegółową rubrykę zawiera kanoniczny protokół \texttt{protocol/coding.md}. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
 
 \section{Plan analizy}
 
-Proponowany plan analityczny: podwójne kodowanie i model z kontrolą tematu oraz poziomu edukacji. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
+Pierwszorzędowy estymand to współczynnik regresji $Q$ na wzrost $p$ o 0,10 w modelu liniowym mieszanym z losowymi interceptami ucznia i zadania, kontrolą logarytmów długości promptu i uzasadnienia (po dodaniu 1 do liczby słów) oraz poziomu edukacji. Reguły redukcji modelu, analizy wrażliwości i kontrolę jakości określa prospektywny protokół \texttt{protocol/coding.md}. Przed akwizycją wymagane są ocena treściowa, ustalenie próby, zgody i zamrożenie planu. Nie ma jeszcze oszacowań ani wyników.
 
 \section{Wyniki}
 
