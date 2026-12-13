@@ -12,3 +12,5 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+Decyzja projektowa 2026-12-13: Jedyny główny kontrast interakcji, kalibracja prognozy ruchu i równoważności zakłóceń, scenariusz 80. [Kalibracja](calibration.md). HOLD zachowany, bez wykonanej kalibracji, praw i zgód.
