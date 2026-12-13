@@ -52,4 +52,4 @@ Kryterium dokumentacyjne spełnione: [study.md](study.md) (protokół 0.1.0), [s
 
 ## T03. Planowanie syntetyczne
 
-[POWER-T03-001](analysis/README.md): 2400 replikacji, 3/3 testy PASS; kod i CSV zgodne z lokalnymi hashami. Określono bramkę pokrycia; N niezatwierdzone. Sufit i MNAR ograniczają wnioskowanie. T03 nadal HOLD; bez akwizycji.
+[POWER-T03-001](analysis/README.md): 2400 replikacji, 3/3 testy PASS; kod i CSV zgodne z lokalnymi hashami. [POWER-T03-002](analysis/README.md): 3540 replikacji, CR1 warunkowo preferowana; N niezatwierdzone. T03 HOLD; bez akwizycji.
