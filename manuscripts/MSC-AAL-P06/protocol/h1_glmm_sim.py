@@ -5,10 +5,23 @@ import platform
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import scipy
+from scipy.optimize import brentq
+from scipy.special import expit
 from h1_glmm import bootstrap, calibrate, design, fit, simulate
 
 
-def replicate(args):
+def missingness(rng, y, a, c, mechanism, rate=.1):
+    if mechanism not in ('MCAR', 'MAR', 'MNAR') or not 0 < rate < 1:
+        raise ValueError('invalid mechanism or rate')
+    score = np.zeros_like(y) if mechanism == 'MCAR' else .7*a+.5*c
+    if mechanism == 'MNAR':
+        score = score+1.2*(1-y)
+    intercept = brentq(lambda b: expit(b+score).mean()-rate, -30, 30)
+    mask = rng.random(y.shape) < expit(intercept+score)
+    return np.where(mask, np.nan, y)
+
+
+def replicate(args, mechanism=None):
     seed, rd, n, reps = args
     rng = np.random.default_rng(seed)
     a, p, c = design(n)
@@ -16,12 +29,16 @@ def replicate(args):
     sd = np.array([.8, .5, .3])
     beta = np.array([.8, calibrate(.8, .8, .3, .4*p-.3*c+v, rd), .4, -.3])
     y = simulate(rng, a, p, c, beta, sd, v)
+    extra = {}
+    if mechanism is not None:
+        y = missingness(rng, y, a, c, mechanism)
+        extra['missing'] = float(np.isnan(y).mean())
     try:
         f = fit(y, a, p, c)
-    except (RuntimeError, ValueError) as e:
-        return dict(seed=seed, rd=None, fit_error=str(e), ci=None)
+    except (RuntimeError, ValueError, np.linalg.LinAlgError) as e:
+        return dict(seed=seed, rd=None, fit_error=str(e), ci=None, **extra)
     row = dict(seed=seed, rd=f.rd, sd=f.sd.tolist(),
-               outer_reduced=bool(f.sd[2]==0), attempts=f.attempts)
+               outer_reduced=bool(f.sd[2]==0), attempts=f.attempts, **extra)
     try:
         return dict(**row, **bootstrap(rng, f, y, a, p, c, reps))
     except (RuntimeError, ValueError, np.linalg.LinAlgError) as e:

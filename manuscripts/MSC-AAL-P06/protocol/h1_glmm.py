@@ -39,63 +39,87 @@ def simulate(rng, a, p, c, beta, sd, v):
 
 def problem(y, a, p, c, slope):
     n, j = a.shape
-    i, k = np.indices(a.shape)
-    observed = np.isfinite(y)
-    i, k, av, y = i[observed], k[observed], a[observed], y[observed]
-    x = np.column_stack((np.ones(len(y)), av, p[k], c[k]))
-    if np.linalg.matrix_rank(x) < 4 or np.unique(k).size != j or np.unique(y).size != 2:
+    mask = np.isfinite(y)
+    x = np.stack((np.ones_like(a), a, np.broadcast_to(p, a.shape),
+                  np.broadcast_to(c, a.shape)), axis=-1)
+    if np.linalg.matrix_rank(x[mask]) < 4 or not mask.any(axis=0).all() or np.unique(y[mask]).size != 2:
         raise ValueError('unidentifiable observed design')
-    z = np.column_stack((np.eye(n)[i], np.eye(j)[k]))
-    groups = [slice(0, n), slice(n, n+j)]
-    if slope:
-        z = np.column_stack((z, np.eye(n)[i]*av[:, None]))
-        groups.append(slice(n+j, 2*n+j))
-    eye = np.eye(z.shape[1])
+    y = np.where(mask, y, 0.)
+    k = 2 if slope else 1
 
     def objective(t, details=False):
-        Z = z.copy()
-        for g, sd in zip(groups, np.exp(t[4:])):
-            Z[:, g] *= sd
+        sd = np.exp(t[4:])
+        q = np.stack((np.full(a.shape, sd[0]), sd[2]*a), axis=-1) if slope else np.full((*a.shape, 1), sd[0])
+        s = sd[1]
         fixed = x@t[:4]
-        u = np.zeros(z.shape[1])
-        def joint(u):
-            eta = fixed+Z@u
-            return np.logaddexp(0, eta).sum()-y@eta+.5*(u@u)
+        u, v = np.zeros((n, k)), np.zeros(j)
+
+        def eta_at(u, v):
+            return fixed+np.einsum('ijk,ik->ij', q, u)+s*v
+
+        def joint(u, v):
+            eta = eta_at(u, v)
+            return np.sum((np.logaddexp(0, eta)-y*eta)*mask)+.5*(np.sum(u*u)+v@v)
+
         for _ in range(60):
-            eta = fixed+Z@u
-            prob = expit(eta)
-            w = prob*(1-prob)
-            H = eye+Z.T@(w[:, None]*Z)
-            factor = cho_factor(H)
-            grad = u-Z.T@(y-prob)
-            if np.max(np.abs(grad)) < 1e-7:
+            prob = expit(eta_at(u, v))
+            residual = (y-prob)*mask
+            w = prob*(1-prob)*mask
+            # Participant blocks U, cross-block V and scenario Schur complement.
+            U = np.eye(k)+np.einsum('ij,ijk,ijl->ikl', w, q, q)
+            Uinv = np.linalg.inv(U)
+            V = s*np.transpose(w[..., None]*q, (0, 2, 1))
+            T = Uinv@V
+            S = np.diag(1+s*s*w.sum(axis=0))-np.einsum('ikj,ikl->jl', V, T)
+            factor = cho_factor(S)
+
+            def solve(ru, rv):
+                local = Uinv@ru
+                vs = cho_solve(factor, rv-np.einsum('ikj,ikm->jm', V, local))
+                return local-T@vs, vs
+
+            gu = u-np.einsum('ij,ijk->ik', residual, q)
+            gv = v-s*residual.sum(axis=0)
+            if max(np.max(np.abs(gu)), np.max(np.abs(gv))) < 1e-7:
                 break
-            step = cho_solve(factor, grad)
+            du, dv = solve(gu[..., None], gv[:, None])
+            du, dv = du[..., 0], dv[:, 0]
             scale = 1.
-            value = joint(u)
-            while joint(u-scale*step) > value and scale > 1e-8:
+            value = joint(u, v)
+            while joint(u-scale*du, v-scale*dv) > value and scale > 1e-8:
                 scale *= .5
-            u -= scale*step
+            u, v = u-scale*du, v-scale*dv
         else:
             raise RuntimeError('latent mode did not converge')
-        value = joint(u)+np.log(np.diag(factor[0])).sum()
+        value = joint(u, v)+.5*np.linalg.slogdet(U)[1].sum()+np.log(np.diag(factor[0])).sum()
         if details:
-            return value, u
-        # Total derivative of log determinant, including dependence on latent mode.
-        residual = y-prob
-        invzt = cho_solve(factor, Z.T)
-        leverage = np.sum(Z*invzt.T, axis=1)
-        D = np.column_stack([x]+[Z[:, g]@u[g] for g in groups])
-        rhs = -Z.T@(w[:, None]*D)
-        correction = np.zeros(D.shape[1])
-        for l, g in enumerate(groups, 4):
-            rhs[g, l] += Z[:, g].T@residual
-            correction[l] = np.sum(w*np.sum(Z[:, g]*invzt[g].T, axis=1))
-        deta = D+Z@cho_solve(factor, rhs)
-        gradient = -residual@D+.5*(leverage*w*(1-2*prob))@deta+correction
+            return value, np.r_[u[:, 0], v, u[:, 1] if slope else []]
+        # Row-wise inverse-Hessian actions; no dense participant-by-participant matrix.
+        local = np.einsum('ikl,ijl->ijk', Uinv, q)
+        R = s*np.eye(j)[None, :, :]-np.einsum('ikj,ilk->ilj', V, local)
+        vs = cho_solve(factor, R.reshape(-1, j).T).T.reshape(n, j, j)
+        us = local-np.einsum('ikj,ilj->ilk', T, vs)
+        diag = np.diagonal(vs, axis1=1, axis2=2)
+        leverage = np.sum(q*us, axis=-1)+s*diag
+        terms = [q[..., 0]*u[:, 0, None], np.broadcast_to(s*v, a.shape)]
+        if slope:
+            terms.append(q[..., 1]*u[:, 1, None])
+        D = np.concatenate((x, np.stack(terms, axis=-1)), axis=-1)
+        ru = -np.einsum('ij,ijk,ijm->ikm', w, q, D)
+        rv = -s*np.einsum('ij,ijm->jm', w, D)
+        ru[:, 0, 4] += np.sum(residual*q[..., 0], axis=1)
+        rv[:, 5] += s*residual.sum(axis=0)
+        correction = np.zeros(D.shape[-1])
+        correction[4] = np.sum(w*q[..., 0]*us[..., 0])
+        correction[5] = np.sum(w*s*diag)
+        if slope:
+            ru[:, 1, 6] += np.sum(residual*q[..., 1], axis=1)
+            correction[6] = np.sum(w*q[..., 1]*us[..., 1])
+        du, dv = solve(ru, rv)
+        deta = D+np.einsum('ijk,ikm->ijm', q, du)+s*dv
+        gradient = -np.einsum('ij,ijm->m', residual, D)+.5*np.einsum('ij,ijm->m', leverage*w*(1-2*prob), deta)+correction
         return value, gradient
     return objective
-
 
 KKT_TOL = 1e-4
 
