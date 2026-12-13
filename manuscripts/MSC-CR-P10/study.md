@@ -7,8 +7,8 @@
 **Przedmiot:** Etap edukacji a odroczony transfer samodzielnego osądu u uczniów korzystających z AI.
 
 - **Proponowany wynik główny:** Modyfikacja efektu transferu przez etap/typ edukacji przy wspólnej skali wynikowej
-- **Zakres i odrębność:** Proponowane doprecyzowanie wymagające dopisania hipotezy moderacji i odpowiedniej mocy; sama zmiana populacji nie wystarcza do odrębnej publikacji względem P02.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Zakres i odrębność:** Hipoteza moderacji i odrębność P02 określone w ROADMAP.md T01; sam wiek nie wystarcza do wnioskowania przyczynowego.
+- **Metodologia:** [Protokół T02](protocol/T02.md) określa projektowe kryteria pomiaru, plan analizy i scenariusze mocy; finalny N, empiryczna walidacja i zgody pozostają niepotwierdzone. [Procedura T03](protocol/T03.md) i [projekt etyczny](protocol/ethics_t03.md) są przygotowane do wstępnej oceny, nie zatwierdzone. [Końcowy audyt projektowy](protocol/audit_t03.md): GO dla oceny eksperckiej, DEFER realizacji, T03 PARTIAL. Prototypy ordinalne dotyczą diagnostyki pilotażu, nie głównego kontrastu ITT. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-CR-P02`.
 
 ## Stanowisko badawcze

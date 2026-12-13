@@ -1,30 +1,34 @@
-# Structured prospective concept record, not a complete protocol from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
-# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+# Prospektywny plan T03; niezamrożony, bez danych i zatwierdzonej liczebności.
 {
   "schema_version": 1,
   "paper_id": "MSC-CR-P10",
   "study_type": "empirical",
-  "research_question": null,
-  "hypotheses": [],
+  "research_question": "Czy etap edukacji modyfikuje wpływ przydziału do uczenia z AI na samodzielny osąd bez AI po 14 dniach?",
+  "hypotheses": [
+    "H0: różnica efektów ITT między etapami = 0",
+    "H1: różnica efektów ITT między etapami != 0 (dwustronnie)"
+  ],
   "design": {
     "type": "Podłużne zadania osądu bez AI zagnieżdżone w klasach różnych etapów kształcenia.",
-    "unit_of_analysis": null,
-    "population": null,
+    "unit_of_analysis": "uczeń, zagnieżdżony w klasie i szkole",
+    "population": "klasy VII–VIII szkoły podstawowej i I–II szkoły ponadpodstawowej",
     "sample_size": null
   },
   "outcomes": {
     "primary": {
       "name": "Jakość odroczonego transferu samodzielnego osądu",
-      "unit": null,
-      "definition": "Jakość odroczonego transferu samodzielnego osądu; operacjonalizacja i estymand wymagają zatwierdzenia."
+      "unit": "wspólne SD T0",
+      "definition": "Projektowo suma 12 winiet 0–2 (0–24), po 14 dniach bez AI; wspólna skala warunkowa wobec walidacji pomiaru."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "model wielopoziomowy z korektą poziomu bazowego i efektu klasy"
+      "ANCOVA wielopoziomowa warunek × etap, Y0 × etap i sekwencja; losowy intercept i efekt warunku klasy",
+      "kontrast marginalny ITT ważony po uczniach",
+      "imputacja wielopoziomowa MAR i analiza pattern-mixture"
     ],
-    "validation": "Prospektywna koncepcja: Etap edukacji a odroczony transfer samodzielnego osądu u uczniów korzystających z AI. Brak zatwierdzonych hipotez, liczebności, reguł jakości i estymandu; wymagają opracowania, oceny źródeł i zamrożenia protokołu."
+    "validation": "T02: prospektywny protokół TOST ±0,20 SD, niezmienniczość ordinalna i warunkowe planowanie mocy (protocol/T02.md). T03: projekt procedury i etyki, QA syntetyczne, warunkowa identyfikacja i prototyp ULS/IPW do pilotażu (protocol/audit_t03.md); nie zastępuje analizy głównej. GO do wstępnej oceny eksperckiej, DEFER realizacji. Brak zgód, zatwierdzonego N, zamrożenia i empirycznej walidacji."
   },
   "evidence": {
     "empirical_results": "not_available",
