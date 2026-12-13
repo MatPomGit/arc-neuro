@@ -21,7 +21,8 @@
   },
   "analysis": {
     "methods": [
-      "Welch: symetryczne okno Hanna, usuwanie średniej, 50% nakładanie, jawne granice 8–13 Hz. Dopasowanie wszystkich parametrów do SciPy."
+      "Welch: symetryczne okno Hanna, usuwanie średniej, 50% nakładanie, jawne granice 8–13 Hz. Dopasowanie wszystkich parametrów do SciPy.",
+      "Decyzja o wkładzie: utrzymać artykuł metod oprogramowania jako reprodukowalną walidację, nie jako porównanie diagnostycznej skuteczności narzędzi. Zachować historyczne 18 przypadków oraz tolerancje; niezależnie odtworzyć przypiętą wersję i rozszerzyć odrębny zestaw o długość na granicy segmentu, nieparzyste N, sygnał stały, częstotliwości na granicach alfa oraz wejścia niepoprawne i nierównomierne. Tolerancje zdefiniować w tych samych jednostkach co wynik, przy zerowej referencji używać tolerancji bezwzględnej; osobno test zachowania błędów, nie zaliczać odrzuconych wejść jako zgodności numerycznej. Odtworzenie całego przepływu syntetycznego od archiwum do raportu i niezależny walidator konkretnego eksportu BIDS stanowią oddzielne kryteria. Nie przypisywać artykułowi walidacji fizycznej P02, nie deklarować nowych wyników ani konieczności nowego algorytmu Welch."
     ],
     "validation": "Źródło opisuje test techniczny, nie wynik empiryczny; osobne dowody BIDS i dopuszczenie danych."
   },

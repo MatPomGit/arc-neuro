@@ -12,7 +12,7 @@
     "type": "randomized 2x2 between-participants, repeated fixed scenarios",
     "unit_of_analysis": "uczestnik (randomizacja i resampling); uczestnik × scenariusz (odpowiedź)",
     "population": "ochotnicy 18+, język polski, świadoma zgoda",
-    "sample_size": null,
+    "sample_size": "Pilotaż 80 (20/ramię); scenariusze główne 320/560/1600, zależnie od s=0,20/0,30/0,50; niezamrożone.",
     "allocation": "1:1:1:1; losowe bloki 4/8, ukrycie do przydziału",
     "factors": {
       "frame": [
@@ -46,7 +46,7 @@
       "power": 0.8,
       "sd_default": 0.5,
       "sd_pilot": "min(0.5, max(0.20, 1.2 * pooled_within_arm_SD))",
-      "per_arm": "ceil(ceil(4*s^2*(z_0.975+z_0.80)^2/0.15^2)/0.90)",
+      "per_arm": "20*ceil(ceil(ceil(4*s^2*(z_0.975+z_0.80)^2/0.15^2)/0.90)/20)",
       "requires_approval": true
     }
   },
