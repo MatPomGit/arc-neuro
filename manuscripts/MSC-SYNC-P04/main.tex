@@ -18,7 +18,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 1.0.2 | 13 grudnia 2026}
 
 \begin{document}
 
@@ -44,13 +44,13 @@ Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfik
 
 Pierwszorzędowy wskaźnik: różnica bezwzględnych odchyleń pokrycia od nominalnych 95 procent.
 
-W symulacji z zadaną mapą czasu porówna się pokrycie i szerokość na zdarzeniach niewykorzystanych do dopasowania. Oddzielnie ocenia się losową i blokową utratę pakietów. To zadanie dotyczy walidacji komponentu synchronizacji w ramach istniejącej decyzji o wstrzymaniu samodzielnego artykułu.
+Wyłącznie po odrębnej autoryzacji wznowienia lub integracji z MSC-ADHD-P05 można rozważyć symulację z zadaną mapą czasu, porównanie pokrycia i szerokości na zdarzeniach niewykorzystanych do dopasowania oraz osobną ocenę losowej i blokowej utraty pakietów. Nie stanowi to planu aktywnego eksperymentu; obowiązuje STOP i nie ustalono liczebności.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
 \section{Plan analizy}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+Jeżeli właściciel odrębnie zatwierdzi wznowienie lub integrację, warunkiem analizy będzie prospektywne zamrożenie estymandu, reguł jakości i obsługi braków. Dopiero wtedy można raportować kontrast z przedziałem niepewności i pełnymi mianownikami oraz ustalić kontrolę wielokrotności, jeśli będzie potrzebna. Przy obecnej decyzji STOP nie uruchamia się analiz ani nie ustala fikcyjnej liczebności.
 
 \section{Wyniki}
 
@@ -62,7 +62,7 @@ Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mec
 
 \section{Wnioski}
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+Ocena T01 prowadzi do utrzymania decyzji \texttt{STOP\_STANDALONE}. Rozważono trzy warianty: odrębny benchmark metrologiczny, rozszerzenie analizy błędu czasu w MSC-SYNC-P01 oraz włączenie oceny niepewności do walidacji synchronizacji w MSC-ADHD-P05. Ostatni wariant jest preferowany ze względu na wspólne modele zegara, niezależną referencję i aparaturę, bez powielania eksperymentu. Pokrycie i szerokość przedziałów predykcji czasu pojedynczego zdarzenia są odrębne od błędu punktowego i przedziałów ufności parametrów zegara; mianownik pokrycia powinien dotyczyć niezależnie zweryfikowanych zdarzeń, a brak wyznaczenia przedziału być raportowany oddzielnie. Jest to uzasadnienie decyzji projektowej T01, nie aktywacja T02 ani zatwierdzenie przyszłego rozszerzenia. Nie zmieniono innych prac i nie uzyskano nowych wyników. Szczegóły decyzji zawiera \texttt{ROADMAP.md}.
 
 \section*{Bibliografia}
 
