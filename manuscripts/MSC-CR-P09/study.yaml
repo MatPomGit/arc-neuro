@@ -4,19 +4,30 @@
   "paper_id": "MSC-CR-P09",
   "study_type": "empirical",
   "research_question": "Czy źródło identycznej porady i rama odpowiedzialności wpływają na przypisywanie odpowiedzialności decydentowi oraz wybór reakcji rówieśniczej?",
-  "hypotheses": ["H1: interakcja źródła i ramy odpowiedzialności D != 0 (obustronnie)."],
+  "hypotheses": [
+    "H1: interakcja źródła i ramy odpowiedzialności D != 0 (obustronnie)."
+  ],
   "design": {
     "type": "randomizowany wewnątrzosobowy 2 × 2, osiem winiet, cztery osoby na zrównoważony blok",
     "unit_of_analysis": "uczestnik × winieta; niezależna jednostka wnioskowania: blok randomizacji",
     "population": "proponowana: młodzież 12–17 lat, po ocenie etycznej i pilotażu",
-    "sample_size": null
+    "sample_size": "40 pilotaż; główne N po kwalifikacji precyzji, wielokrotność 20"
   },
   "outcomes": {
     "primary": "Y: liczba punktów odpowiedzialności przypisana decydentowi / 10 (0–1)",
-    "secondary": ["wybór reakcji naprawczej (0/1)", "przyjęcie rady (0/1)"]
+    "secondary": [
+      "wybór reakcji naprawczej (0/1)",
+      "przyjęcie rady (0/1)"
+    ]
   },
   "analysis": {
-    "methods": ["D = (mu11-mu10)-(mu01-mu00); średnia kontrastów winiet i kompletnych bloków", "SE blokowe, asymptotyczny 95% CI", "analiza wrażliwości braków: skrajne przypisania 0/1", "zaufanie wyjściowe wyłącznie w analizie dodatkowej"],
+    "methods": [
+      "D = (mu11-mu10)-(mu01-mu00); średnia kontrastów winiet i kompletnych bloków",
+      "SE blokowe, asymptotyczny 95% CI",
+      "analiza wrażliwości braków: skrajne przypisania 0/1",
+      "zaufanie wyjściowe wyłącznie w analizie dodatkowej",
+      "Decyzja projektowa: pilotaż poznawczy 40 osób, po 20 w każdej grupie wieku (pięć pełnych bloków czteroosobowych na grupę). Próba główna: co najmniej 30 kompletnych bloków, docelowa połowa szerokości CI kontrastu 0,10; po uwzględnieniu ryzyka niekompletnych bloków wybrać najmniejszą wystarczającą wielokrotność pięciu bloków (20 uczestników). Kalibracja wariancji blokowej i pokrycia CI przed zamrożeniem; bez uznawania 120 osób za potwierdzone minimum mocy. Zgody pozostają warunkiem."
+    ],
     "validation": "protocol/t02.md i analysis/t02.py; testy syntetyczne; niezrealizowana ocena ekspercka i pilotaż poznawczy; liczebność główna do ustalenia przed zamrożeniem."
   },
   "evidence": {

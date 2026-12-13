@@ -16,7 +16,7 @@ Przed pretestem losować formę T0; przydział ramienia ujawniać dopiero po jeg
 
 ## Liczebność i zakończenie rekrutacji
 
-Roboczy efekt d=0,35, alfa=0,05, moc=0,80, przewidywane 15% braków. Konserwatywny scenariusz bez korekty korelacyjnej: N=304. Alternatywy 276/230/156 wynikają wyłącznie z założonych korelacji 0,3/0,5/0,7. Nie wyznaczono ostatecznego N; przed zamrożeniem uzasadnić minimalny efekt w punktach procentowych i uwzględnić pilotaż oraz symulacje. Przyjąć stały cel liczby randomizowanych, bez opcjonalnego zatrzymywania według p lub efektu; określić końcową datę i sposób raportowania niewystarczającej rekrutacji. Pilotaż nie wchodzi do próby głównej.
+Roboczy efekt d=0,35, alfa=0,05, moc=0,80, przewidywane 15% braków. Konserwatywny scenariusz bez korekty korelacyjnej: N=304. Alternatywy 276/230/156 wynikają wyłącznie z założonych korelacji 0,3/0,5/0,7. Nie wyznaczono ostatecznego N. Decyzja projektowa: minimalny efekt H1 = 8 punktów procentowych (około dwóch pozycji z 24), bez utożsamiania go z d=0,35 przy dowolnym SD. Scenariusz rekrutacji 320 (304 zaokrąglone w górę); niezależne pilotaże 20 poznawczy i 60 ilościowy. Przed zamrożeniem sprawdzić moc dla 8 pp z rozrzutem, brakami i estymatorem ANCOVA/HC3/MI; wybrać najmniejsze wystarczające N podzielne przez 20. Nie dobierać efektu na podstawie różnicy ramion w pilotażu. Randomizacja 1:1 z uwzględnieniem form i warstw; dopuszczalne końcowe niepełne bloki, bez zmiany wcześniejszych przydziałów. Przyjąć stały cel liczby randomizowanych, bez opcjonalnego zatrzymywania według p lub efektu; określić końcową datę i sposób raportowania niewystarczającej rekrutacji. Pilotaż nie wchodzi do próby głównej.
 
 ## Miary i analiza
 
@@ -35,3 +35,8 @@ Zachować osobno plan przed zamrożeniem, zamrożoną rewizję, zmiany datowane 
 5. Manifest zamrożonych wersji, testy exact SHA i autoryzacja rejestracji.
 
 Nie oznaczać jako prerejestrowane, dopóki nie ma rzeczywistego potwierdzenia rejestru.
+
+
+## Decyzja audytu 2026-12-13
+
+Decyzja projektowa: minimalny efekt H1 = 8 punktów procentowych (około dwóch pozycji z 24), bez utożsamiania go z d=0,35 przy dowolnym SD. Scenariusz rekrutacji 320 (304 zaokrąglone w górę); niezależne pilotaże 20 poznawczy i 60 ilościowy. Przed zamrożeniem sprawdzić moc dla 8 pp z rozrzutem, brakami i estymatorem ANCOVA/HC3/MI; wybrać najmniejsze wystarczające N podzielne przez 20. Nie dobierać efektu na podstawie różnicy ramion w pilotażu. Randomizacja 1:1 z uwzględnieniem form i warstw; dopuszczalne końcowe niepełne bloki, bez zmiany wcześniejszych przydziałów.

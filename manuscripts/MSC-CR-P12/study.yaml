@@ -31,7 +31,7 @@
     "type": "Dwuramienny eksperyment online, randomizacja 1:1 po pomiarze bazowym; trening weryfikacji przesłanek vs aktywna kontrola; równoległe testy bez feedbacku bezpośrednio i po 14 dniach, bliskie i dwie domeny dalekie.",
     "unit_of_analysis": "Uczestnik i scenariusz jako efekty losowe; próby zagnieżdżone.",
     "population": "Dorośli polskojęzyczni",
-    "sample_size": null
+    "sample_size": "640 (scenariusz), wywiady 20, pilotaż 80; finalne N po kalibracji"
   },
   "outcomes": {
     "primary": {
@@ -44,7 +44,8 @@
   "analysis": {
     "methods": [
       "Model probitowy z pełnymi interakcjami ramienia, fali, domeny i poprawności oraz efektami losowymi uczestnika i scenariusza dla kryterium i czułości.",
-      "Dodatni efekt wymaga przedziału wykluczającego zero; osobno kryterium odrzucania, akceptacja poprawnej porady i kalibracja Brier/nachylenie/przesunięcie. Moderacja treningu eksploracyjna."
+      "Dodatni efekt wymaga przedziału wykluczającego zero; osobno kryterium odrzucania, akceptacja poprawnej porady i kalibracja Brier/nachylenie/przesunięcie. Moderacja treningu eksploracyjna.",
+      "Decyzja projektowa: 20 wywiadów poznawczych, odrębny pilotaż 80 osób. Efekt planistyczny 0,20 d′; N=640 wyłącznie scenariusz do kwalifikacji, gdyż historyczne obliczenia nie gwarantują mocy 0,80 w całym zakresie. Przed zamrożeniem wybrać najmniejsze N podzielne przez 20 zapewniające moc co najmniej 0,80 w uprzednio określonych wiarygodnych warunkach, przy skalibrowanym błędzie I rodzaju i estymatorze właściwego modelu probitowego; zachować istniejące kryteria diagnostyczne. Pilotaż nie służy do wybierania efektu na podstawie obserwowanej różnicy ramion."
     ],
     "validation": "Niezależna ocena klucza, pilotaż, zamrożenie form i planu analiz; brak danych empirycznych treningu. Symulacja tylko do planowania."
   },

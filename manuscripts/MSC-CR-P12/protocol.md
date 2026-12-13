@@ -16,7 +16,7 @@ Bank kandydacki obejmuje mobilność, ekologię i wyposażenie oraz po trzy zest
 
 Dwóch niezależnych recenzentów ocenia jednoznaczność klucza, niezbędność dowodu, dziedzinę, rodzinę błędu i dopasowanie rady do klucza. Rozbieżności rozstrzyga trzeci recenzent. W oddzielnym panelu bez dostępu do klucza uczestnicy oceniają wiarygodność stylistyczną i naturalność na skali 1–7. Kandydat do banku wymaga uzgodnionego klucza i średniej różnicy wariantów w wiarygodności stylistycznej do 0,5 pkt, z 90% przedziałem w obrębie ±0,75 pkt na poziomie pulek. Ujednolicić długość, pewność tonu, źródło i interpunkcję. Wiarygodność merytoryczna może zasadnie różnić się po zapoznaniu z dowodem.
 
-Wywiady poznawcze z 8–12 osobami sprawdzą interpretację poleceń i pewności. Oddzielny pilotaż N=60–90 służy ocenie wykonalności, rozkładów trafności, rzetelności domen i utraty w T2. Projekty form powinny mieć zbliżone średnie i 90% przedziały różnicy d′ wewnątrz ±0,30, w razie braku precyzji rozszerzyć kalibrację. Pozycję z wyjściową skutecznością decyzji poniżej 0,30 albo powyżej 0,90 poprawić i ponownie ocenić. Wznowienie sesji i eksport zweryfikować na danych syntetycznych. Pilotażu nie włączać do próby głównej.
+Wywiady poznawcze z 20 osobami sprawdzą interpretację poleceń i pewności. Oddzielny pilotaż N=80 służy ocenie wykonalności, rozkładów trafności, rzetelności domen i utraty w T2. Projekty form powinny mieć zbliżone średnie i 90% przedziały różnicy d′ wewnątrz ±0,30, w razie braku precyzji rozszerzyć kalibrację. Pozycję z wyjściową skutecznością decyzji poniżej 0,30 albo powyżej 0,90 poprawić i ponownie ocenić. Wznowienie sesji i eksport zweryfikować na danych syntetycznych. Pilotażu nie włączać do próby głównej.
 
 ## Analiza i decyzje
 
@@ -47,3 +47,8 @@ Zgody i listę kontaktową przechowywać oddzielnie na zatwierdzonej infrastrukt
 ## Zamrożenie i wdrożenie
 
 OSF przed pierwszą randomizacją badania głównego. Zarejestrować hipotezy, estymand, regułę zatrzymania rekrutacji, wersję i hash banku, warunki analizy braków, skrypt mocy właściwego estymatora, kolejność analizy oraz status etyczny. Zapisać odstępstwa osobno, z datą i uzasadnieniem. JATOS obsługuje własny HTML/JS i integrację z jsPsych. Bezpłatny publiczny hosting wymaga niezależnego potwierdzenia zgodności z uzgodnionym planem danych; preferowana jest zatwierdzona instancja instytucjonalna. Prototyp lokalny uruchamia się przez `python materials.py > items.json`, a następnie `python -m http.server 8000` w katalogu projektu. Nie ma serwerowej randomizacji, uwierzytelniania powrotu ani zapisu uczestników.
+
+
+## Decyzja audytu 2026-12-13
+
+Decyzja projektowa: 20 wywiadów poznawczych, odrębny pilotaż 80 osób. Efekt planistyczny 0,20 d′; N=640 wyłącznie scenariusz do kwalifikacji, gdyż historyczne obliczenia nie gwarantują mocy 0,80 w całym zakresie. Przed zamrożeniem wybrać najmniejsze N podzielne przez 20 zapewniające moc co najmniej 0,80 w uprzednio określonych wiarygodnych warunkach, przy skalibrowanym błędzie I rodzaju i estymatorze właściwego modelu probitowego; zachować istniejące kryteria diagnostyczne. Pilotaż nie służy do wybierania efektu na podstawie obserwowanej różnicy ramion.
