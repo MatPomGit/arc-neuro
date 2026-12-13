@@ -35,3 +35,6 @@ IPW dla całego brakującego T2 i linearyzowana niepewność szkolna, trzy synte
 ## 0.1.4 (2026-12-13)
 
 Końcowy audyt projektu T03: rozdzielenie estymandów, statusu prototypów i zakresu zgód pilotażu/badania głównego. GO do wstępnej oceny eksperckiej, DEFER realizacji; zachować PR. Bez nowych obliczeń, zgód, zatwierdzonego N lub danych.
+
+## 0.1.5 (2026-12-13)
+Wybrano projektowo efekt 0,25 SD, cele 2600 głównych i 1240 pilotażowych, WLSMV warunkowo po kwalifikacji Python oraz utrzymanie ANCOVA i wielopoziomowej imputacji. Zachowano DEFER realizacji, brak zatwierdzonego N i zgód; bez nowych wyników.

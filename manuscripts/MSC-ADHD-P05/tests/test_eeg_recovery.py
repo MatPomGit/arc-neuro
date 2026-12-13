@@ -20,7 +20,7 @@ def candidate_pair(windows, threshold, count):
 
 
 class RecoveryDefinitionTests(unittest.TestCase):
-    def test_source_binds_time_and_defers_convention(self):
+    def test_source_binds_time_and_selects_entry_convention(self):
         source = (ROOT / "sections/02_measurement_model.tex").read_text(encoding="utf-8")
         for token in (
             r"D_{\mathrm{EEG}}(t_{k+i})",
@@ -28,7 +28,11 @@ class RecoveryDefinitionTests(unittest.TestCase):
             r"t_{k_*}-t_0",
             r"t_{k_*+w_{\mathrm{EEG}}-1}-t_0",
             "Missing or invalid windows interrupt the sequence",
-            "must select one of these conventions before analysis",
+            "The selected primary convention for comparison with P01 is entry",
+            r"T_{\mathrm{EEG}}^{(e)}=t_{k_*}-t_0",
+            r"\texttt{strict\_horizon=True}",
+            "Confirmation is complementary",
+            "not a frozen or device-validated protocol",
         ):
             self.assertIn(token, source)
         self.assertNotIn(r"\tau \ge 0:", source)

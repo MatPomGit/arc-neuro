@@ -12,3 +12,5 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+Decyzja projektowa 2026-12-13: Sparowana różnica prawdopodobieństwa rozbieżności ocen. [Manuskrypt](main.tex), [formalny plan](study.yaml). Odrębność i wykonalność T01 nadal do odbioru; nie zmienia statusu naukowego ani zgód.

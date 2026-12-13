@@ -33,3 +33,7 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T04.1 | Analiza | Interakcja potrójna, PU, alternatywne wyjaśnienia i analiza wrażliwości | T03.2 | BLOCKED | Prospektywna |
 | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
 | T05.2 | Odbiór publikacyjny | Zgodność wyników, źródeł, PDF i decyzja autora | T04.1, T05.1 | BLOCKED | Zgłoszenie osobno |
+
+Decyzja projektowa 2026-12-13: Wybrano wspólne odniesienie do SD bazowego osobno dla domen, sparowany kontrast zmian i różnicę średnich według przydziału; 20 pilotażowych, kontrola rzetelności/sufitu, surowe skale i ANCOVA jako wrażliwość. Bez moralnej etykiety błędu. T01 PARTIAL do niezależnego audytu bodźców i porównywalności.
+
+E4.0 R03: propagacja niepewności SD bazowych do CI i jawne założenia braków; [plan analizy](main.tex). Bez nowych danych i kwalifikacji pokrycia.

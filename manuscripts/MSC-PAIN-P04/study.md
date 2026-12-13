@@ -9,8 +9,8 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 **Przedmiot:** Korekta faktów a normy moralne: warunkowa metaanaliza.
 
 - **Wynik główny:** sparowana różnica efektów korekty na trafność faktów i oceny normatywne w tym samym opublikowanym eksperymencie.
-- **Zakres i odrębność:** wyłącznie dane zastane zgodnie z [protokołem](protocol.yaml); P08 jest właścicielem planowanego eksperymentu pierwotnego. Metaanaliza warunkowa, przy braku wykonalności synteza jakościowa lub NO-GO.
-- **Metodologia:** Warunkowa synteza sparowanych efektów, niezależna kwalifikacja, ryzyko błędu i zależności efektów zgodnie z protokołem; bez własnej rekrutacji.
+- **Zakres i odrębność:** wyłącznie dane zastane zgodnie z [protokołem](protocol.yaml); P08 jest właścicielem planowanego eksperymentu pierwotnego. Wybrano syntezę jakościową tej wersji, ilościowa DEFER do audytu porównywalnych efektów.
+- **Metodologia:** Ustrukturyzowana synteza jakościowa, niezależna kwalifikacja, ryzyko błędu i analiza wrażliwości; kontrast sparowany pozostaje warunkową ścieżką ilościową; bez własnej rekrutacji.
 - **Powiązane MSC:** `MSC-PAIN-P08`.
 
 ## Stanowisko badawcze

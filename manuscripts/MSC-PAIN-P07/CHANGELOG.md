@@ -7,3 +7,6 @@ Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualiz
 ## 2026-11-29: punkt odniesienia dokumentacji
 
 Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-PAIN-P07). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+## 2026-12-13 — decyzja projektowa
+Warunkowo N=640 + 20, efekt 0,25; wybrano realne konsekwencje główne, hipotetyczny pilotaż. Zachowano niezamrożony protokół i wymogi mocy, zgód oraz finansowania.

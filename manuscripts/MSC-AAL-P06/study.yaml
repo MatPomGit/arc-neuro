@@ -32,12 +32,12 @@
       {
         "name": "Deklarowane obciążenie opiekuna",
         "unit": "0–100",
-        "definition": "Proponowany Raw NASA-TLX: nieważona średnia sześciu kompletnych ocen po całym mieszanym bloku H1; chwilowe obciążenie opisowe, nie kontrast wersji. Polska wersja i prawa do przekładu wymagają weryfikacji."
+        "definition": "Proponowany Raw NASA-TLX: nieważona średnia sześciu kompletnych ocen po całym mieszanym bloku H1; chwilowe obciążenie opisowe, nie kontrast wersji. Wybrano do oceny niezależny przekład RTLX 0.1.0 z oryginału NASA; nie jest zwalidowaną wersją polską."
       },
       {
         "name": "Zbędne eskalacje",
         "unit": "odsetek",
-        "definition": "Proponowany odsetek eskalacji w ocenialnych próbach niewymagających interwencji; reguły braków wymagają zamrożenia."
+        "definition": "Odsetek eskalacji w ocenialnych próbach S=0 osobno według A; pełne przydzielone mianowniki i braki raportowane; brak decyzji nie jest Y=0."
       },
       {
         "name": "Ocena kontroli użytkownika",
@@ -48,8 +48,8 @@
   },
   "analysis": {
     "methods": [
-      "Model logistyczny z efektami uczestnika i scenariusza; oszacowanie kontrastu z przedziałem niepewności.",
-      "Zamrozić reguły jakości, obsługę braków i kontrolę wielokrotności; raportować pełne mianowniki."
+      "Wybrano projektowo równoważony estymator komórkowy RD dla finalnego banku, klastrowy CI t w stratach list; GLMM jako analiza wrażliwości. H1 jedyny pierwszorzędowy; H2 test wtórny po dodatnim istotnym H1 i kwalifikacji SPKP-3.",
+      "Raport pełnych mianowników, granic skrajnych i przesunięć logitu MNAR; przed zamrożeniem walidacja reguł i niepewności. Warunkowo H1 N=160 (RD 0,10), H2 N=320 (0,4 punktu); dwa niezależne pilotaże po 20, razem 520. Finalne N pozostaje niezatwierdzone."
     ],
     "validation": "Niezależny panel przed badaniem: minimum pięć kompletnych ocen, co najmniej 80% zgodności tak/nie z niejednoznacznością w mianowniku; ocena treści, równoważności i niepilności. Publiczny bank rozwojowy nie jest finalnym materiałem. Szczegóły: protocol/scenarios.md. Wymagane zgody; ocen nie przeprowadzono. Pomiar: protocol/measurement.md; prawa i polski formularz RTLX do sprawdzenia, autorskie pozycje SPKP-3 i Z1 do oceny treści i wywiadów poznawczych. Z1 (1–5) wyłącznie eksploracyjny, osobno H1/H2; TIAS/S-TIAS odroczone."
   },

@@ -63,3 +63,38 @@ def cluster_ci(clusters, metric, *, repetitions=2000, seed=808):
             "pairs": point["n"], "missing_pairs": point["missing"],
             "valid": valid, "undefined": repetitions - valid,
             "repetitions": repetitions, "seed": seed}
+
+
+def school_cluster_ci(schools, metric, *, repetitions=2000, seed=808):
+    """School ID -> student ID -> paired ratings, for one metric.
+
+    Whole schools are sampled, preserving every student's ratings and missing
+    pairs. A student ID must be globally unique across schools. At least 20
+    informative independent schools are required for an inferential interval;
+    this reporting floor does not establish coverage.
+    """
+    seen = set()
+    groups = {}
+    students = 0
+    for school, members in schools.items():
+        if not isinstance(school, str) or not school or not members:
+            raise ValueError("nonempty school ID and membership required")
+        rows = []
+        for student, pairs in members.items():
+            if not isinstance(student, str) or not student or student in seen:
+                raise ValueError("unique nonempty student IDs required")
+            seen.add(student)
+            pairs = tuple(tuple(pair) for pair in pairs)
+            if not pairs:
+                raise ValueError("empty student cluster")
+            rows.extend(pairs)
+            students += 1
+        groups[school] = rows
+    result = cluster_ci(groups, metric, repetitions=repetitions, seed=seed)
+    result["schools"] = result.pop("students")
+    result["informative_schools"] = result.pop("informative_students")
+    result["students"] = students
+    if result["estimate"] is not None and result["informative_schools"] < 20:
+        result["status"] = "insufficient_schools"
+        result["ci95"] = None
+    return result

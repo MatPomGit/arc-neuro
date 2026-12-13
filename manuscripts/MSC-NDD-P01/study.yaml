@@ -7,19 +7,24 @@
   "hypotheses": [],
   "design": {
     "type": "Strumienie multimodalne z kontrolą wyrównania czasu i jakości sygnału w różnych kontekstach NDD.",
-    "unit_of_analysis": null,
+    "unit_of_analysis": "epizod w obrębie osoby",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
-    "primary": null,
+    "primary": {
+      "name": "Przyrost predykcji niezależnie kodowanego powrotu do zadania",
+      "unit": "naty / zaplanowany epizod",
+      "definition": "Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany"
+    },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Proponowany plan analityczny: walidacja rozdzielona po osobie i sesji oraz ablacja modalności."
+      "Proponowany plan analityczny: walidacja rozdzielona po osobie i sesji oraz ablacja modalności.",
+      "Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany. Predykcja wyłącznie na podstawie informacji dostępnej w chwili zakłócenia; znaczniki synchronizacji i maski jakości rejestrowane. Modele ridge logistic: telemetria bazowa, telemetria z kontekstem, następnie z pojedynczymi modalnościami i pełna fuzja; wspólne maski dostępności i identyczny zbiór testowy. Główny kontrast log-loss telemetrii z kontekstem minus pełna fuzja, z równą wagą osób; przyrost 0,02 nata jako cel projektowy. Odrębnie efekt samego kontekstu, ablacją każda modalność, kontrola availability-only i rzeczywiste pokrycie. Podziały po osobach, dodatkowo test odłożonego kontekstu bez strojenia; nie deklarować generalizacji na nowe konteksty, jeśli nie ma ich niezależnego testu. P05 dotyczy różnic profili, P01 architektury predykcji zdarzenia. Najpierw syntetyczna kwalifikacja, następnie legalny zbiór i niezależna kwalifikacja pomiaru; bez diagnozowania NDD, bez nowej akwizycji. T01 wymaga audytu źródeł i proweniencji."
     ],
-    "validation": "Zakres: Architektura kontekstowej fuzji multimodalnej dla NDD. Kandydacki punkt końcowy: Przyrost jakości predykcji zdarzenia po dodaniu kontekstu i kolejnych modalności. Hierarchia nieuzgodniona w źródle. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "Zakres: Architektura kontekstowej fuzji multimodalnej dla NDD. Kandydacki punkt końcowy: Przyrost jakości predykcji zdarzenia po dodaniu kontekstu i kolejnych modalności. Hierarchia proponowana w decyzji projektowej, niezamrożona. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
   },
   "evidence": {
     "empirical_results": "not_available",

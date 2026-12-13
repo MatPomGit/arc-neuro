@@ -21,3 +21,5 @@ claim_ledger: research/claim_ledger.yaml
 evidence_registry: research/evidence_registry.yaml
 freeze_commit: null
 last_reviewed: 2026-10-08
+
+prospective_sensitivity_decision: "Prospektywna siatka wrażliwości: sześć istniejących polityk, 32 konteksty, sieć pierścieniowa, pełna i kontrola bez informacji od sąsiadów; populacja 12, 40 rund jako odniesienie, dodatkowo 24 agentów i 80 rund osobno. Temperatura odwrotna 0,5/1,5/3; tempo aktualizacji 0/0,2/0,5; władza 0/0,5/1; współczynniki transferu i mylnej atrybucji skalowane 0/0,5/1/2 względem prototypu. Najpierw zmiana jednego czynnika, następnie interakcje transfer × informacja od sąsiadów i atrybucja × władza; wspólne seedy w blokach, niezależne bloki testowe. Porównać odzyskiwanie polityki na podstawie log-loss warunkowych wyborów na wspólnym zbiorze dopuszczalnych działań; macierz pomyłek i przedziały na poziomie sieci, osobno z brakami i błędami obserwacji. Liczbę seedów dobrać do precyzji Monte Carlo przed uruchomieniem głównym. Parametry są jednostkami modelu, nie estymatami ludzkimi; brak rozróżnienia rywali jest wynikiem."

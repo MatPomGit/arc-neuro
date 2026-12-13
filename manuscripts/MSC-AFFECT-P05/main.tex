@@ -43,6 +43,9 @@ Przewiduje się randomizowane próby o dopasowanych wymaganiach ruchowych w powt
 \section{Plan analizy}
 Model odniesienia i rozszerzony wykorzystają regularyzowaną regresję logistyczną; drugi dodatkowo uwzględni kandydackie cechy jerk, entropii pozy i dynamiki czasowej. Proponowany estymand to różnica log-loss obu modeli na identycznych odłożonych próbach, agregowana najpierw wewnątrz sesji, następnie równoważnie między sesjami. Walidacja ma być wewnątrzosobnicza, z odłożeniem całych sesji; walidacja między typami zadań wymaga obu warunków w każdym typie. Dopasowanie przekształceń i parametrów nastąpi wyłącznie na danych treningowych. Definicje cech i progi jakości wymagają zamrożenia przed akwizycją. Przy niewystarczającej liczbie niezależnych sesji analiza pozostanie opisowa.
 
+\subsection{Decyzja projektowa}
+Zachowano techniczny charakter wielosesyjnego studium przypadków, nie badania populacyjnego. Preferowany scenariusz to trzy osoby i sześć rozdzielnych sesji na osobę, z randomizacją wymagań poznawczych w każdym typie zadania i dopasowaniem ruchowym. Walidacja wewnątrzosobnicza leave-one-session-out; hiperparametry wyłącznie w wewnętrznych podziałach sesji treningowych, wspólne testy obu modeli. Pierwszorzędowy log-loss bazowy minus rozszerzony, osobno dla osób, równoważne sesje; roboczy cel 0,02 nata na próbę, nie próg kliniczny. Kontrola jakości śledzenia i przerw jako wspólne cechy; nie uznawać efektu samej dostępności za informację kinematyczną. Raportować wyniki każdej odłożonej sesji i pokrycie; bez p-wartości opartych na traktowaniu prób jako niezależnych osób i bez generalizacji populacyjnej. Badanie potwierdzające na niezależnych osobach wymaga osobnego planu mocy i liczebności. Zgody, SDK, sprzęt i wykonalność niepotwierdzone.
+
 \section{Wyniki}
 
 W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.

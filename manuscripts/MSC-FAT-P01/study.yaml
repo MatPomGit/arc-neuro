@@ -39,7 +39,8 @@
   "analysis": {
     "methods": [
       "Dwumianowy model mieszany: numer bloku, intercept uczestnika i rozważane nachylenie losowe; 95% PU; ocenić nieliniowość czasu wykonywania zadania.",
-      "Zmęczenie modelować oddzielnie; sen, kofeina, pora dnia i jakość techniczna jako ustalone współzmienne; kontrola wielokrotności dla wyników dodatkowych."
+      "Zmęczenie modelować oddzielnie; sen, kofeina, pora dnia i jakość techniczna jako ustalone współzmienne; kontrola wielokrotności dla wyników dodatkowych.",
+      "Zachowano główny estymand czasu wykonywania SART, nie przyczynowego efektu zmęczenia. Preferowany pilotaż 20 osób: sześć bloków po 100 prób z 10 losowo rozmieszczonymi no-go na blok, identyczny harmonogram i krótka ocena stanu między blokami, po oddzielnym treningu. Czasy i przerwy wymagają oceny tolerancji i aparatury. Główny model dwumianowy mieszany z liniowym numerem bloku i interceptem osoby; raportować także marginalną różnicę prawdopodobieństwa między blokiem 6 i 1. Roboczy cel planowania to 0,05 wzrostu ryzyka końcowego względem początkowego, nie próg kliniczny. Model kategorialnego bloku, pominięcia go, RT oraz subiektywne zmęczenie jako analizy uzupełniające; praktyka i nuda pozostają alternatywami, bez twierdzenia o ich oddzieleniu przez sam trend. Finalne N wielokrotność 20 po symulacji przy różnych częstościach bazowych, zależności i rezygnacji. Nie dobierać liczby bloków według kierunku efektu pilotażu."
     ],
     "validation": "Pilotaż długości i liczby bloków; liczebność z symulacji mocy lub precyzji, kryteria jakości i zatwierdzenie etyczne."
   },

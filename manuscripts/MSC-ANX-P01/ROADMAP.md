@@ -81,3 +81,5 @@ Jednostka metryk efektu: ms/5 pkt GAD-7. Ten zapis zastępuje wcześniejszy brak
 ### T02 — dobór formularzy i kryterium błędu pomiarowego (2026-12-03)
 
 [Protokół v0.1.1](pilot-protocol.md), commit [3a6e9bf519a15751e1e467fe320f533861876e16](https://github.com/MatPomGit/arc-neuro/commit/3a6e9bf519a15751e1e467fe320f533861876e16): wskazano konkretne kopie polskich formularzy, zweryfikowano ich wygląd, punktację i deklarację praw, dodano wektory odbioru oraz warunki przed zamrożeniem. Opracowano dokładną zależność między błędem kosztu przełączania a obciążeniem beta H1; przykład syntetyczny Python/NumPy, trzy asercje PASS, exit 0. Nie jest to walidacja aplikacji ani urządzenia. T02 IN_PROGRESS: pełna kalibracja HC3, hash źródłowych formularzy, ich implementacja, timing i zgody nadal niepotwierdzone. T03 BLOCKED. Bez rekrutacji i bez zmiany IDEA_REVIEW.
+
+Decyzja 2026-12-13: zachowano r=0,15 i 355 analizowalnych; 460 rekrutowanych po zaokrągleniu 444, pilotaż 40. H1 HC3, H2/H3 odrębna kwalifikacja; nie zamrażać N i PHQ-9 bez spełnienia warunków bezpieczeństwa. [Preregistracja](preregistration.md).

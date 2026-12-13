@@ -29,7 +29,8 @@
     "methods": [
       "1-KM jako komparator ryzyka netto; Aalen–Johansen dla dokładnych czasów; IPCW-AJ przy warunkowej niezależności cenzorowania i dodatniości.",
       "Bootstrap z ponownym dopasowaniem wag; 95% CI, bias ze znakiem, pokrycie, MCSE i nieudane replikacje.",
-      "Granice horyzontowe dla nierozstrzygniętych zdarzeń; analiza wrażliwości dla MNAR. Bez imputacji dokładnego czasu w analizie głównej."
+      "Granice horyzontowe dla nierozstrzygniętych zdarzeń; analiza wrażliwości dla MNAR. Bez imputacji dokładnego czasu w analizie głównej.",
+      "Choose by identification assumptions. With exact event types/times and independent observation loss, use Aalen-Johansen (AJ); if loss is conditionally independent given observed X, with adequate positivity and a qualified censoring model, use IPCW-AJ. 1-KM is a net-risk comparator only. With unobserved informative loss report horizon bounds and explicit sensitivity assumptions, not an identified point; with interval/gap data use existing horizon bounds, never midpoint imputation. With S02 rates, analytic CIF is 0.5191750127 versus 0.6522516436 for hypothetical marginal risk if abandonment is removed (difference 0.1330766308, Python direct evaluation); the latter is not necessarily the marginal limit of 1-KM under heterogeneous risks. Thus the estimands differ before Monte Carlo comparison. Retain H1 and paired absolute-bias contrast. Complete the checkpoint grid without duplicating valid batches; report empirical coverage with failed fits in denominator separately, MCSE and positivity diagnostics. Existing incomplete checkpoints do not establish benchmark PASS; 30 s inclusive endpoint here is distinct from the strict confirmation boundary in P01."
     ],
     "validation": "Kontrola bez konkurencji AJ=1-KM; prawda analityczna marginalizowana po X; parametry prospektywne w study.md. Protokół niezamrożony."
   },

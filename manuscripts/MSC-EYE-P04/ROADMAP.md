@@ -10,3 +10,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i study.yaml; bez zmiany statusu, odbioru T01 i zgód. Wymagana kwalifikacja referencji, planu i sprzętu przed akwizycją.
+
+E4.0 R04: stały mianownik okazji, postępowanie po zakończeniu, przerwaniu i awarii oraz zawężenie wniosku do H1/H2. [Plan](main.tex). Bez nowych danych i kwalifikacji.

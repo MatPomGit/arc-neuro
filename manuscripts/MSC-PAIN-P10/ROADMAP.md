@@ -34,3 +34,5 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T04.1 | Raport i pakiet reprodukcyjny | Dozwolone metadane, kod, mianowniki i ograniczenia | T03.2 | BLOCKED | Udostępnienie tylko po akceptacji praw i prywatności |
 | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
 | T05.2 | Odbiór publikacyjny | Zgodność wyników, PDF i decyzja autora | T04.1, T05.1 | BLOCKED | Zgłoszenie osobno |
+
+Decyzja projektowa 2026-12-13: Wybrano 5 kategorii nominalnych, wieloetykietowe flagi i jawny priorytet dla głównej alfy; niezależni koderzy losowani do instrukcji, wspólny zbiór testowy, bootstrap publikacji i koderów, niezależny klucz trafności. T01 PARTIAL; kwalifikacja praw, rubryki i liczebności przed kodowaniem. E4.0: jednostka fragmentu, niezależny klucz, bootstrap skrzyżowany, próg estymowalności 95 procent i roboczy margines niepogorszenia 5 pp do kwalifikacji przed zamrożeniem (main.tex, study.yaml).

@@ -17,3 +17,5 @@ Wersja 0.2.1, 2026-12-06. Właściciel: Mateusz Pomianek. Stan IDEA_REVIEW. [Pro
 T01: bez GO nie rozpoczynać prototypu. T05: brak stabilności cech, niedostępność niezależnego kryterium lub niewykonalna rekrutacja skutkują NO-GO albo jawną rewizją; żadna liczebność przykładowa nie jest kalkulacją mocy. Dane pilota nie są niezależną próbą potwierdzającą. T06: brak zewnętrznej walidacji oznacza ograniczenie wniosków, nie dowód klinicznej gotowości. T07: zgłoszenie artykułu i udostępnienie materiału wymagają odrębnej decyzji.
 
 Następne zadanie: dokończyć T01, w szczególności sprawdzić nowość i dostęp do niezależnego kryterium klinicznego. Dowody źródłowe w [study.md](study.md). Brak danych empirycznych i zatwierdzonego protokołu.
+
+Decyzja projektowa 2026-12-13: Utrzymano 4 zadania, 20 dorosłych w dwusesyjnym pilotażu i osobny warunkowy scenariusz 20 dzieci; niezależna kwalifikacja kliniczna z drugim zaślepionym specjalistą dla niejasnych profili, bez wymuszania etykiet. Cel 0,02 nata przyrostu log-loss i dodatni dolny CI; finalne N po symulacji. T01 PARTIAL, brak zgód i kryterium klinicznego na stanowisku.

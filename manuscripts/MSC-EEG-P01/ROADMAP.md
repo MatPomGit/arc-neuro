@@ -10,3 +10,5 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+Decyzja projektowa 2026-12-13: utrzymać walidację oprogramowania i istniejący benchmark 18 przypadków; odrębna rozszerzona kontrola granic i niezależny replay/eksport BIDS. [Manuskrypt](main.tex). T01 do odbioru; nie odtwarzano benchmarku w tej iteracji ani nie kwalifikowano sprzętu.

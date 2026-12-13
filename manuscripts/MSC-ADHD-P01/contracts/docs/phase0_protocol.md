@@ -19,7 +19,7 @@ Phase 0 is **not** designed to estimate clinical efficacy.
 
 ## Planned participants
 
-Provisional target: approximately 12–20 child-caregiver dyads across iterative rounds.
+Provisional target: 20 child-caregiver dyads across two rounds of 10, subject to safety stop and separate approval.
 
 The exact number is not an efficacy sample-size target. Iteration should continue until predefined design coverage is reached and no new critical comprehension or safety problem emerges across consecutive rounds.
 

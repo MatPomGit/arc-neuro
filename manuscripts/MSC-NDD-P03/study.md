@@ -6,7 +6,7 @@
 
 **Przedmiot:** Niezgodności między obserwatorami jako informacja zależna od kontekstu.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Sparowana różnica prawdopodobieństwa rozbieżności ocen. Prospektywna decyzja i ograniczenia: main.tex oraz study.yaml.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-NDD-P02`.

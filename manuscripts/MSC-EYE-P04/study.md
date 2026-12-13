@@ -6,7 +6,7 @@
 
 **Przedmiot:** Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Różnica odsetków zbędnych podpowiedzi wśród wszystkich zaplanowanych punktów kontrolnych (bramka minus reaktywna), równe wagi osób; wynik uzupełniający H2 dotyczy ukończenia względem statycznej.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-EYE-P03`, `MSC-AFFECT-P06`.
@@ -34,3 +34,5 @@
 Źródłowe materiały rozwija publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); oryginalny identyfikator `GAZE-EXPERIMENT`.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+E4.0 R04: wspólny stały harmonogram K punktów niezależny od polityki, także po ukończeniu/przerwaniu; znany brak wydania = 0, nieznany zapis = brak; skrajne granice 0/1 i bootstrap osób w stratach kolejności, H1 bramka−reaktywna (górna granica <0), H2 bramka−statyczna (dolna >−0,05). Pominięcie potrzebnych podpowiedzi ma oddzielny mianownik; brak wniosku o NI względem reaktywnej. Szczegóły: [plan analizy](main.tex).

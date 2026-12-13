@@ -8,7 +8,7 @@
 
 - **Proponowany wynik główny:** Replikowalność modelu czynnikowego DERA-HRI na niezależnej próbie oraz przedziały dla rzetelności i trafności
 - **Zakres i odrębność:** Psychometryczna walidacja skali, odrębna od zależności między subiektywnym i fizycznym bezpieczeństwem w MSC-HRI-P08.
-- **Metodologia:** [Protokół 1.0.0](protocol.md) opisuje źródło roboczej wersji v3.0-PL, niezależne próby EFA i CFA oraz warunki porównań między scenariuszami. Parametry liczebności wymagają danych pilotażowych.
+- **Metodologia:** [Protokół 1.1.0](protocol.md) opisuje źródło roboczej wersji v3.0-PL, niezależne próby EFA i CFA oraz warunki porównań między scenariuszami. Parametry liczebności wymagają danych pilotażowych.
 - **Powiązane MSC:** `INS-DERA-I01`, `MSC-HRI-P08`.
 
 ## Stanowisko badawcze
@@ -36,3 +36,5 @@
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+E4.0 R05: kwalifikacja Python WLSMV na dwóch niezależnych benchmarkach ordinalnych (tolerancje ładunki/progi 0,001; SE 0,005; skorygowana statystyka 0,01 względnie lub bezwzględnie dla wartości <1; zgodne df). Monte Carlo ≥1000 replik/scenariusz, niezależne ziarna weryfikacji; EFA odzyskanie liczby i kongruencja, CFA poprawne rozwiązania, obciążenie ≤0,05, pokrycie 0,925–0,975 i półszerokość CI ≤0,10 według szczegółowych bramek. Najmniejsze przetestowane N spełniające bramki, oddzielnie EFA/CFA; scenariusz 800+800 niezamrożony. Progi i kwalifikacja prospektywne.

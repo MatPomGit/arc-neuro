@@ -1,6 +1,6 @@
 \section{Estimands and Confirmatory Extension}
 
-The primary estimand is generating-family recovery probability under each observation condition. Recovery is evaluated separately for the full candidate set and the nested P/PI/PID subset.
+The primary estimand is generating-family recovery probability under each observation condition. The full candidate set is primary; the nested P/PI/PID subset and effective-family recovery are supporting analyses. Paired mean-loss equivalence is a complementary question, not a surrogate for recovery. Use pointwise Wilson intervals for attempted-run recovery and calibrate the paired replicate bootstrap prospectively before inference; no universal equivalence tolerance is inferred from historical outcomes.
 
 A second estimand is the paired final-evaluation loss difference between the generating-family fit and a competitor selected on validation data, excluding the generating family. The competitor and its parameters are frozen before final evaluation. Separate prespecified pairwise comparisons retain all investigated families; selecting the strongest competitor using final-test error is prohibited. Intervals use independent generated trajectories as the replication unit. If seeds are matched across conditions, resampling preserves the matched seed block. Time points within one trajectory are not independent Monte Carlo replications.
 

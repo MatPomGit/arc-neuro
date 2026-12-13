@@ -7,3 +7,6 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-11-30: korekta definicji pomiaru EEG
 
 D01: odróżniono kandydacką główną miarę wykonalności od zatwierdzonego punktu końcowego. D02: poprawiono interpunkcję nagłówka karty badania. D05: związano indeks okna z czasem monitorowania i rozróżniono początek oraz potwierdzenie stabilności. Wybór konwencji, progi, reguły cenzorowania i protokół pozostają niezatwierdzone. Nie zmieniono statusu badania ani wyników empirycznych.
+
+## 2026-12-13: decyzja projektowa T2
+Wybrano konwencję wejścia, ścisły horyzont P01, siatkę 2 s/1 s i konserwatywną regułę luk; zdefiniowano kandydatów kalibracji i miarę wykonalności E1. Zamrożenie i pomiary nadal wymagają kwalifikacji oraz zgód.

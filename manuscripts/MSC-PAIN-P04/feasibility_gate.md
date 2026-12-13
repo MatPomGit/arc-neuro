@@ -8,3 +8,6 @@
 6. Only then issue GO for a preregistered secondary-data meta-analysis or NO-GO and change publication scope. Do not create fictional extraction rows.
 
 Status: NOT EXECUTED. Template is not an OSF preregistration and does not contain study counts.
+
+## Decyzja projektowa 2026-12-13
+Wybrano ustrukturyzowaną syntezę jakościową jako domyślną ścieżkę tej wersji, ilościową odroczono: tabela ekstrakcji nie zawiera zweryfikowanych par ani kowariancji. Celowana kwerenda 13.12: Porter i Wood (2024), DOI 10.1016/j.copsyc.2023.101715, przegląd skutków korekty; eksperymenty GM-food DOI 10.1038/s41598-023-33299-5 mierzą także postawy polityki; eksperymenty klimatyczne DOI 10.1177/2053168019864784 także postawy polityki. To źródła sąsiednie, nie dowód bezpośredniego pomiaru norm moralnych ani pełny scoping. Rozdzielić wyniki, kontrasty, czas i ryzyko błędu; raportować wielkości/niepewność, jeśli dostępne, bez zliczania istotności. Wrażliwość: wyłączyć nierecenzowane, bez bezpośredniej normy oraz z innym kontrastem. Ilościowy GO tylko po udokumentowanym audycie par i zależności przed interpretacją kierunku; nie deklarować ukończonej syntezy ani systematycznego wyszukiwania. P08 pozostaje odrębnym eksperymentem.

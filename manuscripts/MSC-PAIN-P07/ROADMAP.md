@@ -4,19 +4,19 @@ Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). St
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |
-| T01 | Zachować schemat 24 decyzji 2×2×2 i główną interakcję koszt × obserwowalność w warunkowych log-szansach uśrednioną po korzyści; sprawdzić odrębność od P02. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex) i [evidence](evidence.md): zdefiniowany estymand 2×2×2; niezależna ocena nowości i GO otwarte. |
+| T01 | Zachować schemat 24 decyzji 2×2×2 i główną interakcję koszt × obserwowalność w warunkowych log-szansach uśrednioną po korzyści; sprawdzić odrębność od P02. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex) i [evidence](evidence.md): zdefiniowany estymand 2×2×2; GO dokumentacyjne po porównaniu modeli P02; realizacja REVISE. |
 | T02 | Zweryfikować pilotaż rozumienia i ujawnienia, budżet realnych konsekwencji, najmniejszy interesujący efekt oraz symulację precyzji. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [power.csv](analysis/power.csv): 30 kombinacji × 300 replikacji (9000), [kod](analysis/power.py), [testy](analysis/test_power.py); pilotaż i budżet otwarte. |
-| T03 | Utrzymać REVISE przed rejestracją do spełnienia warunków karty badania; rekrutacja wyłącznie po decyzji etycznej i naukowej. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [Projekt prerejestracji](preregistration.md), [słownik danych](data-dictionary.csv); N=320/640 robocze, osobny pilotaż N=20; brak zgody, zamrożenia i rejestracji. |
+| T03 | Utrzymać REVISE przed rejestracją do spełnienia warunków karty badania; rekrutacja wyłącznie po decyzji etycznej i naukowej. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [Projekt prerejestracji](preregistration.md), [słownik danych](data-dictionary.csv); warunkowo N=640, osobny pilotaż N=20; brak zgody, zamrożenia i rejestracji. |
 | T04 | Raportować interakcję z niepewnością i zgodność wzorców z konkurencyjnymi modelami, bez przypisywania ukrytych motywów osobom. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED | Brak danych uczestników; estymand i analiza prospektywne. |
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI testy i kompilacja PASS; końcowe materiały i decyzja naukowa/etyczna otwarte. |
 
 ## Odbiór istniejących artefaktów (2026-12-05)
 
-Stan: **PROSPECTIVE / REVISE; rozwinięty protokół i symulacja mocy**. Gotowy szkic prerejestracji, instrukcje, słownik danych, 9000 syntetycznych replikacji mocy. N=320 lub 640 pozostaje robocze; osobny pilotaż N=20 nieprzeprowadzony.
+Stan: **PROSPECTIVE / REVISE; rozwinięty protokół i symulacja mocy**. Gotowy szkic prerejestracji, instrukcje, słownik danych, 9000 syntetycznych replikacji mocy. N=640 wybrano warunkowo dla efektu 0,25; osobny pilotaż N=20 nieprzeprowadzony.
 
 Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P07), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
 
-**Następne zadanie:** T01.2: Ocena nowości i wykonalności. Kryterium: Odrębność od P02 i decyzja GO/REVISE/STOP.
+**Następne zadanie:** T02.2: sprawdzić moc dla efektu 0,25 przy 20% rezygnacji i heterogeniczności oraz wykonalność budżetową. GO dokumentacyjne dla odrębnego P07, REVISE dla realizacji.
 
 ## Podzadania wykonawcze (2026-12-05)
 
@@ -25,9 +25,9 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
 | --- | --- | --- | --- | --- | --- |
 | T01.1 | Projekt i estymand | 24 próby 2×2×2, interakcja koszt × widoczność uśredniona po korzyści | — | PASS | [main.tex](main.tex), [study](study.md) |
-| T01.2 | Ocena nowości i wykonalności | Odrębność od P02 i decyzja GO/REVISE/STOP | T01.1 | NOT_VERIFIED | [evidence](evidence.md); brak GO do rekrutacji |
+| T01.2 | Ocena nowości i wykonalności | Odrębność od P02 i decyzja GO/REVISE/STOP | T01.1 | PASS | [evidence](evidence.md), [model P02](../MSC-PAIN-P02/sections/03_model.tex): inne manipulacje i estymand; GO dokumentacyjne, bez GO do rekrutacji |
 | T02.1 | Symulacja mocy | 30 kombinacji × 300 replikacji, wynik 9000 i kod | — | PASS | [CSV](analysis/power.csv), [kod](analysis/power.py), [README](README.md) |
-| T02.2 | Wybór efektu i budżet | Uzasadniony najmniejszy efekt, koszty, wariant finansowy/hipotetyczny i wstępne N | T01.2, T02.1 | BLOCKED | N=320/640 robocze; decyzja właściciela |
+| T02.2 | Wybór efektu i budżet | Uzasadniony najmniejszy efekt, koszty, wariant finansowy/hipotetyczny i wstępne N | T01.2, T02.1 | PARTIAL | N=640 + 20 warunkowo, efekt 0,25, realne konsekwencje; dodatkowa moc i budżet otwarte ([study](study.md), [preregistration](preregistration.md)) |
 | T02.3 | Zgody na pilotaż i materiały | Właściwa decyzja etyczna, instrukcje i ochrona danych | T02.2 | BLOCKED | Bez kontaktu z uczestnikami przed zgodami |
 | T02.4 | Pilotaż użyteczności | Osobny N=20; rozumienie i ukończenie co najmniej 16/20, rozliczenie ujawnienia | T02.3 | BLOCKED | [preregistration](preregistration.md); odrębna autoryzacja |
 | T03.1 | Projekt prerejestracji i słownik | Szkic procedury, hipotez, estymandu i danych | — | PASS | [preregistration](preregistration.md), [słownik](data-dictionary.csv) |

@@ -7,19 +7,24 @@
   "hypotheses": [],
   "design": {
     "type": "Kodować kontekst aktywności Montessori i zachowanie dzieci przez niezależnych obserwatorów.",
-    "unit_of_analysis": null,
+    "unit_of_analysis": "dziecko × obserwowany okres aktywności",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
-    "primary": null,
+    "primary": {
+      "name": "Częstość powrotów do celu na godzinę obserwowanej aktywności",
+      "unit": "iloraz częstości i zdarzenia/godz.",
+      "definition": "Zachowano wynik częstości powrotów do celu w czasie aktywności. Wybrano obserwacyjny kontrast dwóch kontekstów: samodzielnie wybieranej pracy i zadania zainicjowanego przez dorosłego, o ile występują w tych samych dzieciach"
+    },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Proponowany plan analityczny: wielopoziomowy model zdarzeń z efektem dziecka, obserwatora i kontekstu."
+      "Proponowany plan analityczny: wielopoziomowy model zdarzeń z efektem dziecka, obserwatora i kontekstu.",
+      "Zachowano wynik częstości powrotów do celu w czasie aktywności. Wybrano obserwacyjny kontrast dwóch kontekstów: samodzielnie wybieranej pracy i zadania zainicjowanego przez dorosłego, o ile występują w tych samych dzieciach. Nie zmieniać praktyki Montessori w celu wywołania zakłóceń. Uprzednio określony cel, zakłócenie oznacza rozpoznawalne odejście od celu, powrót to ponowne celowe działanie w kierunku tego samego celu; nie liczyć zmiany celu jako powrotu. Robocze okno 30 s i jednokrotne zliczenie epizodu do kwalifikacji w niezależnym kodowaniu. Główny mianownik to ważny obserwowany czas aktywności, z wyłączeniem okresów bez możliwości obserwacji; dodatkowo raportować liczbę zakłóceń i udział powrotów wśród kwalifikowanych, bo częstość powrotów zależy także od częstości zakłóceń. Model Poissona z log-czasem jako offsetem i interceptem dziecka, ujemny dwumian jako wrażliwość przy nadmiernej dyspersji; klastrowanie placówek. Dwaj zaślepieni względem ocen drugiego koderzy na wspólnych segmentach; uzgodniona etykieta w analizie głównej, nie liczyć dwukrotnie tej samej obserwacji. Kontekst nie jest randomizowany, brak wnioskowania o skuteczności Montessori lub diagnozie. W pierwszej kolejności kwalifikacja legalnych materiałów, bez nagrywania dzieci bez zgód."
     ],
-    "validation": "Zakres: Kontekstowe modelowanie zachowania dzieci w środowisku Montessori. Kandydacki punkt końcowy: Częstość epizodów powrotu do celu w przeliczeniu na czas ekspozycji na aktywność. Hierarchia nieuzgodniona w źródle. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
+    "validation": "Zakres: Kontekstowe modelowanie zachowania dzieci w środowisku Montessori. Kandydacki punkt końcowy: Częstość epizodów powrotu do celu w przeliczeniu na czas ekspozycji na aktywność. Hierarchia proponowana w decyzji projektowej, niezamrożona. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
   },
   "evidence": {
     "empirical_results": "not_available",

@@ -68,6 +68,9 @@ Proponuje się model Bernoulliego z łączem logitowym i losowym interceptem ucz
 
 Braki będą raportowane według przyczyny, ramienia i czasu, z pełnymi mianownikami. Plan zakłada MAR warunkowo względem uwzględnionych predyktorów, wielopoziomową imputację definiowalnych braków na poziomie prób, także bazowych przed agregacją do ośmiu slotów oraz analizę MNAR z przesunięciem logitu brakujących odpowiedzi i skrajnymi scenariuszami. Reguła wyboru modelu w przypadku braku zbieżności, połączenie imputacji z bootstrapem, liczebność i właściwości zadań wymagają oceny syntetycznej przed zamrożeniem planu. Nie wolno rozpocząć badania bez wymaganych zgód etycznych, ochrony danych i kwalifikacji aparatury.
 
+\subsection{Prospektywna decyzja metodologiczna}
+Preferowany kandydat do następnej kwalifikacji: marginalny GEE bez dodatkowego losowego efektu w modelu imputacji (GEE no RE w dotychczasowym porównaniu), z MI i bootstrapem całych dzieci w ramionach i warstwach; zachować dokładnie zdefiniowany Delta14 i standaryzację. Uzasadnienie: prostszy model marginalny bez całkowania efektów losowych; wyniki R=24 nie rozstrzygają przewagi, żadna metoda nie spełnia wszystkich bramek. GLMM z MI pozostaje komparatorem, IPW analizą wrażliwości. Następna niezależna kwalifikacja: co najmniej 1000 replikacji finalnych scenariuszy null i MAR (MCSE pokrycia około 0,7 pp przy 95 procent), docelowe M=20/B=1000 i kontrola M=40/B=2000 na osobnym podzbiorze; zachować wcześniejsze kryteria, sprawdzić również MNAR jako wrażliwość, nie jako identyfikowalny MAR. Jeśli prostszy kandydat nie przejdzie, porównać wcześniej wskazany GLMM, nie obniżać progów. Nie zamrażać estymatora, N ani protokołu, nie imputować UNDEFINED.
+
 \section{Wyniki}
 
 Nie zebrano danych empirycznych dla tej koncepcji.

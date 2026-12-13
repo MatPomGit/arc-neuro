@@ -162,3 +162,5 @@ Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
 **Location:** `main.tex` (or manuscript source directory), `results/P05-reproducibility.md`, `docs/literature/P05-evidence.md`.
 
 **Acceptance:** Claim only measured motor-residual predictive utility, no latent workload diagnosis. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i study.yaml; bez zmiany statusu, odbioru T01 i zgód. Wymagana kwalifikacja referencji, planu i sprzętu przed akwizycją.

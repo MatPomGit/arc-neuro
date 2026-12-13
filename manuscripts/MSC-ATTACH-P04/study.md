@@ -6,7 +6,7 @@
 
 **Przedmiot:** Badanie podłużne predykcji zachowania w relacjach.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Delta_B: przyrost trafności predykcyjnej Brier w nowych osobach, warunkowo względem okazji; ESM 14 dni × 4, scenariusz 300 + 20 do symulacji i pilotażu, po kwalifikacji M03. [Plan](human_study/measurement_plan.md).
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.

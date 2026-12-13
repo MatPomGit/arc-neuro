@@ -56,3 +56,5 @@ Dla punktu predykcji c=t0+5 s, przy górnym ograniczeniu błędu czasowego u, ko
 E3: [syntetyczne testy granic](tests/test_timing.py), commit a121a85b668b691a6c454e7d0899f4436febcb24. Lokalnie Python 3.13.5: 8/8 PASS przed zapisem. Wspólny budżet błędu jest założeniem; test nie kwalifikuje zegarów ani aparatury. T1 PARTIAL; CI finalnego SHA wymagane.
 
 E4: F07, odrzucanie flag innych niż True; 8/8 PASS (Python 3.13.5), zgodny blob ad78b8b45491b0c86cc239b2247b7aa383425605. Commit a7521543c0893aa23d18ce7957026449e4ff3b55. CI wymagane.
+
+Decyzja projektowa 2026-12-13: Wybrano kotwicę zakłócenia i cztery zagnieżdżone modele ridge logistic na wspólnych epizodach; minimalny projektowy przyrost Briera 0,01 i CI, dwa wtórne kontrasty z pojedynczymi modalnościami (Holm). Preferować prostszy model, jeśli fuzja nie daje dodatkowego przyrostu. Bez utożsamiania przyrostu z synergizmem; T1 PARTIAL i odroczenie zachowane.

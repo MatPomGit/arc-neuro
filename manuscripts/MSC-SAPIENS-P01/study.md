@@ -28,3 +28,8 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+
+## Decyzja audytu 2026-12-13
+
+Decyzja: nie reaktywować samodzielnego projektu w obecnej postaci. Kontrast wideo versus fizyczny humanoid miesza medium, współobecność, interaktywność, nowość i bezpieczeństwo; trzy równorzędne wskaźniki bez hierarchii nie identyfikują efektu autonomii. SAPIENS-P02 obejmuje pomiar sprawczości/doświadczania, P03 trafność rozpoznania celu ruchu, TRUST-P01 porównanie mediów i polegania, DERA-P01 psychometrię interakcji. Preferować zachowanie archiwum i wykorzystanie potencjalnych wyników wyłącznie po potwierdzeniu proweniencji oraz praw. Warunek odrębnego wznowienia: nowe pytanie o faktyczną autonomię niezależnie manipulowaną przy tym samym medium i identycznej obserwowalnej polityce, z niezależnym wynikiem behawioralnym, kontrolą bezpieczeństwa i jednoznaczną wartością względem tych projektów; osobna autoryzacja. Nie zmieniać statusu ARCHIVED_REPOSITORY i nie tworzyć runtime ani próby.

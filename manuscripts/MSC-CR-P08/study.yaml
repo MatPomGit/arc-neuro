@@ -11,8 +11,8 @@
   "design": {
     "type": "Obserwacyjne badanie pseudonimizowanych naturalnych promptów i bezpośrednich uzasadnień, niezależne podwójne kodowanie.",
     "unit_of_analysis": "uczeń × zadanie",
-    "population": null,
-    "sample_size": null
+    "population": "Warunkowo uczniowie klas VII–VIII, orientacyjnie 13–15 lat",
+    "sample_size": "40 pilotaż, 240 główne jako scenariusz, do symulacji"
   },
   "outcomes": {
     "primary": {
@@ -26,11 +26,12 @@
   },
   "analysis": {
     "methods": [
-      "Liniowy model mieszany z losowymi interceptami ucznia i zadania; 95% CI.",
+      "OLS z efektami stałymi zadań i szkół; 95% CI z korektą małopróbkową i klastrowaniem szkół tylko po kwalifikacji oraz przy ≥20 informatywnych szkołach; poniżej opis bez inferencji. Bootstrap QA całych szkół (2000, seed 808), ten sam warunek 20 szkół; bank sześciu zadań traktowany jako ustalony.",
       "Analizy wrażliwości: bez długości uzasadnienia, model porządkowy Q i oceny każdego kodera osobno.",
-      "Kontrola jakości przed uzgodnieniem: kappa binarna, kappa liniowo ważona, ICC(A,1), bootstrap klastrowy po uczniu (2000, seed 808)."
+      "Kontrola jakości przed uzgodnieniem: kappa binarna, kappa liniowo ważona, ICC(A,1); bootstrap szkół (2000, seed 808), warunki jak w protokole.",
+      "Wybrano prospektywnie uczniów dwóch sąsiednich poziomów edukacji (klasy VII–VIII, orientacyjnie 13–15 lat), a nie mieszaninę młodzieży i dorosłych. Sześć krótkich zadań z trzech domen (po dwa: ocena informacji, interpretacja danych, decyzja z ograniczeniami), z kluczem koniecznych przesłanek wspólnych dla strategii, losowa kolejność i ten sam dostęp do AI; niezależne uzasadnienie bez AI. Pilotaż 40 (20 na klasę) odrębny od próby głównej, z pełnym podwójnym kodowaniem. Główny estymand i rubryka pozostają bez zmian. Roboczy cel planowania: częściowa korelacja 0,20 w uproszczonym modelu niezależnych osób; przy trzech stopniach swobody współzmiennych przybliżenie Fishera daje 197 kompletnych osób, z 15 procent braków scenariusz 240 rekrutowanych (120 na klasę). Nie jest to moc docelowej regresji z klastrowaniem szkół. Przed zamrożeniem symulować docelowy współczynnik i pokrycie z rzeczywistym rozkładem p, Q, zagnieżdżeniem w uczniach, szkołach i zadaniach oraz brakami; szkoła jako klaster wnioskowania przy wieloszkolnym projekcie, a przy niewielu szkołach ograniczyć wniosek do badanych placówek. Najmniejsze wystarczające N w wielokrotnościach 20, bez strojenia efektu na pilotażu. Ocena treści, zgodność koderów, zgody i ochrona danych małoletnich pozostają warunkami."
     ],
-    "validation": "Prospektywny protokół protocol/coding.md stanowi kanoniczny opis reguł, redukcji efektów losowych i QA. Brak oceny treściowej, empirycznej zgodności koderów, ustalonej liczebności, zamrożenia i zgód. Współczynnik nie ma interpretacji przyczynowej."
+    "validation": "Prospektywny protokół protocol/coding.md stanowi kanoniczny opis reguł, efektów stałych i klastrowania i QA. Brak oceny treściowej, empirycznej zgodności koderów, ustalonej liczebności, zamrożenia i zgód. Współczynnik nie ma interpretacji przyczynowej."
   },
   "evidence": {
     "empirical_results": "not_available",
