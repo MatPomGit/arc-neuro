@@ -72,3 +72,5 @@ T1: odbiór dokumentacyjny PASS (CI 47002018964, f3f0517d7934273cfd0a2a8cac026ae
 [Kod](analysis/prediction_cutoff.py), [testy](tests/test_prediction_cutoff.py), [audyt](analysis/timing_audit.md), SHA 9f36747e864280fb2012deed119bea2c4785d228. E5: PARTIAL (epoka zegara i czas predykcji); E3: poprawki kodu, 9 testów i audytu na b341ab746f2a8ca2238f6ac22703e756c3f20b44. E4/E5: 9/9 PASS, PDF PASS na 0f233e6c86fc40b7ca2685b80d4e49c821415030 (CI 47110148554); odbiór referencji PASS, sprzęt NOT_VERIFIED. Uściślono kryteria audytu sprzętowego. T2 PARTIAL; brak pomiarów i zamrożenia progów.
 
 13.12: kontrola pary predykcji i 4 nowe testy, [dowód](analysis/timing_audit.md). E4/CI NOT_RUN; T2 PARTIAL.
+
+Decyzja projektowa 2026-12-13: minimalny przyrost log-loss 0,02 nata/okazję jako cel praktyczny; dolny 95% CI >0, estymata >=0,02, pokrycie >=90% wśród zgadzających się na kamerę, zaprezentowanych i kwalifikowanych bazowo okazji (pełne mianowniki osobno); kontrola availability-only. Preferować ridge logistic. [Analiza](sections/04_analysis.tex). T2 nadal PARTIAL, brak kalibracji, sprzętu, N i zamrożenia.

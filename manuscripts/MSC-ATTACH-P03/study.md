@@ -6,7 +6,7 @@
 
 **Przedmiot:** Opracowanie i walidacja skali regulacji relacyjnej.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Projektowo wybrano przyrost R² dla niezależnie kodowanych winiet ponad komparatory i kontekst; cel 0,02. Warunkowo 400 EFA + 400 CFA + 20 wywiadów, do kwalifikacji symulacyjnej; retest 120 z CFA. [Plan pomiaru](human_study/measurement_plan.md).
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
