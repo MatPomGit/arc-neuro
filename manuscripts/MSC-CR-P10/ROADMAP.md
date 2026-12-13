@@ -5,12 +5,12 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować moderację efektu odroczonego transferu przez etap edukacji; wykazać odrębność wobec P02. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO projektowe) |
-| T02 | Sprawdzić niezmienniczość wspólnej skali, równoważność zadań i moc dla interakcji. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | READY |
-| T03 | Opracować podłużny protokół z pomiarem wyjściowym, odroczonym i odrębnymi zgodami dla małoletnich. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
+| T02 | Sprawdzić niezmienniczość wspólnej skali, równoważność zadań i moc dla interakcji. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | PASS (protokół i moc planistyczna; walidacja empiryczna oczekuje) |
+| T03 | Opracować podłużny protokół z pomiarem wyjściowym, odroczonym i odrębnymi zgodami dla małoletnich. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | READY (projektowanie; zgody wymagane przed badaniem) |
 | T04 | Oszacować interakcję etap edukacji × warunek, z niepewnością i analizą odpływu uczestników. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: T02, opracować protokół niezmienniczości, równoważności i mocy interakcji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, opracować procedurę i pakiet do oceny etycznej; bez rekrutacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-13)
 
@@ -31,3 +31,7 @@ Podstawa: main `37b6a623b505f2b84caeb06e572eeb55f3fae542`; odczyt study.md, stud
 **Odrębność:** P02 estymuje efekt ekspozycji u dorosłych, P10 różnicę efektów między dwiema szkolnymi grupami w jednym porównywalnym eksperymencie. Wkład P10 wymaga identyfikowalnej interakcji i odpowiedniej precyzji, a nie samej zmiany populacji lub porównania istotności w podgrupach. Nie łączyć automatycznie danych z P02.
 
 **Decyzja GO dla T02:** kryterium T01 spełnione w zakresie projektowania. Jeżeli nie da się wykazać porównywalności skali lub zapewnić wystarczającej mocy interakcji, DEFER dla wnioskowania porównawczego (bez zastępowania interakcji prostymi efektami). Brak danych, zgód, potwierdzonego doboru szkół, zamrożonego protokołu i gotowości aparatury. NO-GO dla rekrutacji, pomiarów i publikacji bez odrębnych zgód; status PROSPECTIVE pozostaje. Definicje numeryczne E0–E8 w odczytanych dokumentach UNAVAILABLE; stosuje się kolejność T01–T05.
+
+## T02. Dowody (2026-12-13)
+
+[Protokół](protocol/T02.md), [kod](analysis/power_t02.py), [wyniki planistyczne](results/power_t02.csv). Zrealizowano jawne kryterium odbioru: protokół, estymand, plan analizy oraz 9 deterministycznych scenariuszy mocy. Lokalny test skryptu i identyczność dwóch przebiegów PASS. Dla interakcji 0,25 SD: 1392–3840 uczniów, referencyjnie 2160. Nie jest to dowód niezmienniczości, równoważności ani wykonalności rekrutacji. Brak danych, zgód i finalnego N; status PROSPECTIVE. T03 wyłącznie w zakresie projektowania i QA bez uczestników. Przed badaniem konieczne zatwierdzenie i empiryczna walidacja pomiaru.
