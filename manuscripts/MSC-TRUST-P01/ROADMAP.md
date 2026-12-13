@@ -52,4 +52,4 @@ T02: [study.md](study.md) (protokół 0.1.0), [study.yaml](study.yaml), [main.te
 
 ## T03. Planowanie syntetyczne
 
-[POWER-T03-001](analysis/README.md): 2400 replikacji, 3/3 testy PASS; kod i CSV zgodne z lokalnymi hashami. [POWER-T03-002](analysis/README.md): 3540 replikacji, [D01–D07](protocol/design-decisions.md): CR1, N=580 warunkowo, pilot 40, efekt ok. 8 p.p.; N niezamrożone; test niepełnych bloków w CI. HOLD.
+[POWER-T03-001](analysis/README.md): 2400 replikacji, 3/3 testy PASS; kod i CSV zgodne z lokalnymi hashami. [POWER-T03-002](analysis/README.md): 3540 replikacji, [D01–D07](protocol/design-decisions.md): CR1, N=580 warunkowo, pilot 20 (łącznie 600), efekt ok. 8 p.p.; N niezamrożone; test niepełnych bloków w CI. HOLD.

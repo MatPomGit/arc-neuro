@@ -15,3 +15,7 @@ D01–D07: wybrano warunkowy N=576, pilot 36, wzorzec efektu około 8 p.p., kwal
 ## 2026-12-13: manuskrypt 0.2.2 / E4.0
 
 R01–R02 (recenzja 6321244427): reguła wielokrotności 20, warunkowe N=580 i pilot 40, niepełne bloki, test generatora i wyjaśnienie wzorca efektu. Historyczne N=576 i wyniki symulacji bez zmian. HOLD.
+
+## 2026-12-13: manuskrypt 0.2.3
+
+Decyzja właściciela: N=580, pilot 20, łącznie 600. Pilot losuje 20 z 36 profili; pełne pokrycie sprawdza QA offline. Doprecyzowano ograniczenia pilotażu i test niepełnego bloku. Historyczne symulacje bez zmian. HOLD.

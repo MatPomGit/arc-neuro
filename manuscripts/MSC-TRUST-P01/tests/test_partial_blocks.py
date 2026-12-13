@@ -16,7 +16,7 @@ class PartialBlockTests(unittest.TestCase):
         self.assertEqual(n % 20, 0)
         counts = Counter()
         full, remainder = divmod(n, len(qa.PROFILES))
-        self.assertEqual(remainder, 4)
+        self.assertEqual(remainder, {580: 4, 20: 20}[n])
         for block_start in range(0, n, len(qa.PROFILES)):
             profiles = []
             for slot in range(block_start, min(block_start + len(qa.PROFILES), n)):
@@ -27,8 +27,10 @@ class PartialBlockTests(unittest.TestCase):
                 profiles.append(profile)
             self.assertEqual(len(profiles), len(set(profiles)))
             counts.update(profiles)
-        self.assertEqual(len(counts), 36)
-        self.assertEqual(Counter(counts.values()), Counter({full: 32, full + 1: 4}))
+        self.assertEqual(len(counts), min(n, len(qa.PROFILES)))
+        self.assertEqual(Counter(counts[p] for p in range(len(qa.PROFILES))),
+                         Counter({full: len(qa.PROFILES) - remainder,
+                                  full + 1: remainder}))
         for slot in range(n - remainder, n):
             self.assertEqual(qa.allocation(seed, slot), qa.allocation(seed, slot))
             self.assertEqual(qa.replay(qa.fixture(seed, slot))["trials"], 36)
@@ -36,8 +38,8 @@ class PartialBlockTests(unittest.TestCase):
     def test_main_580(self):
         self.check_size(580, 1102)
 
-    def test_pilot_40(self):
-        self.check_size(40, 1103)
+    def test_pilot_20(self):
+        self.check_size(20, 1103)
 
 
 if __name__ == "__main__":

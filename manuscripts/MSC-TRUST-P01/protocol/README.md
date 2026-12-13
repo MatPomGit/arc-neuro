@@ -48,4 +48,4 @@ Przed pilotażem: na autoryzowanym urządzeniu potwierdzić tryb bezpiecznego ko
 
 ## QA-T03-002: niepełne bloki
 
-Generator `allocation(seed, slot)` pozostaje niezmieniony. Planowane N=580 i pilot N=40 (odrębne seedy); ostatnie cztery przydziały pochodzą z kolejnej permutacji bez zwracania. [Test CI](../tests/test_partial_blocks.py) sprawdza deterministyczność, balans każdego profilu i każdej osoby oraz replay. Nie modyfikowano historycznego fixture ani jego hashy. Wynik testu dla nowej rewizji wymaga odczytu CI.
+Generator `allocation(seed, slot)` pozostaje niezmieniony. Planowane N=580 i pilot N=20 (odrębne seedy); w próbie głównej ostatnie cztery przydziały pochodzą z kolejnej permutacji bez zwracania, w pilocie pierwszych 20 przydziałów z pierwszej permutacji. Szesnaście nieprzydzielonych profili pilota sprawdza się w pełnym offline QA. [Test CI](../tests/test_partial_blocks.py) sprawdza deterministyczność, balans każdego profilu i każdej osoby oraz replay. Nie modyfikowano historycznego fixture ani jego hashy. Wynik testu dla nowej rewizji wymaga odczytu CI.
