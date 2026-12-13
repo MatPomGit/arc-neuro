@@ -8,19 +8,24 @@
   "hypotheses": [],
   "design": {
     "type": "Porównać zadania kalibracji zaufania do AI pomiędzy grupami rozwojowymi z odpowiednimi zgodami etycznymi.",
-    "unit_of_analysis": null,
-    "population": null,
+    "unit_of_analysis": "próba w obrębie uczestnika",
+    "population": "warunkowo grupy 10–12, 15–17, 20–30 lat",
     "sample_size": null
   },
   "outcomes": {
-    "primary": null,
+    "primary": {
+      "name": "Selektywność polegania na poradzie AI",
+      "unit": "różnica prawdopodobieństw",
+      "definition": "Różnica przejścia na poprawną i błędną poradę przy początkowej niezgodności; główny kontrast między grupami wieku."
+    },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "model hierarchiczny i kontrola rozumienia zadania oraz inwariancji miar"
+      "model hierarchiczny i kontrola rozumienia zadania oraz inwariancji miar",
+      "Wybrano porównanie przekrojowe trzech grup: 10–12, 15–17 i 20–30 lat, warunkowo względem porównywalności wspólnego banku zadań i zgód. W każdym zadaniu decyzja i uzasadnienie przed neutralną poradą, losowa poprawność porady, decyzja po poradzie. Główny wskaźnik selektywności to różnica prawdopodobieństwa przejścia na poradę poprawną i błędną wśród początkowych niezgodności. Główny kontrast: różnica tej selektywności między grupami wieku (globalny test dwustronny), bez zakładania monotoniczności; porównania parami wtórne z Holmem. Model logistyczny prób z interakcją grupy i poprawności porady, interceptami osoby i zadania, marginalną standaryzacją względem wspólnego banku i bootstrapem osób w grupach; jawnie raportować oba mianowniki, trafność bazową i brak wsparcia. Nie interpretować jako czystej przyczynowej reakcji na poprawność, bo mianowniki niezgodności różnią się stanem trafności bazowej. Doświadczenie AI jako współzmienna dodatkowa; uzasadnienie oceniane według treści, nie długości. Przed badaniem porównywalność rozumienia, trudności i oceniania między grupami, pilotaż po 20 osób w grupie po zgodach i symulacja mocy z uwzględnieniem mianowników; końcowe N w wielokrotnościach 20. Wiek nie jest randomizowany."
     ],
-    "validation": "Prospektywna koncepcja: Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI. Źródło jest niespójne co do hierarchii punktów końcowych; kandydaci: Różnica polegania na poprawnych i błędnych podpowiedziach przy własnym uzasadnieniu. Brak zatwierdzonych hipotez, liczebności, reguł jakości i estymandu; wymagają opracowania, oceny źródeł i zamrożenia protokołu."
+    "validation": "Prospektywna koncepcja: Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI. Wybrano selektywność i globalny kontrast wieku, wymagane porównywalność i zgody. Brak zatwierdzonych hipotez, liczebności, reguł jakości i estymandu; wymagają opracowania, oceny źródeł i zamrożenia protokołu."
   },
   "evidence": {
     "empirical_results": "not_available",
