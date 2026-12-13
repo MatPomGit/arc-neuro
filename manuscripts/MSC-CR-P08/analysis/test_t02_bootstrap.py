@@ -40,12 +40,14 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(result["estimate"], 1)
 
     def test_rare_undefined_draws(self):
-        groups = {str(i): [(0, 0), (1, 1)] for i in range(4)}
+        groups = {str(i): [(0, 0), (1, 1)] for i in range(2)}
         groups["z"] = [(0, 0)]
         result = cluster_ci(groups, "binary")
         self.assertEqual(result["status"], "ok")
         self.assertEqual(result["ci95"], (1, 1))
         self.assertEqual(result["valid"] + result["undefined"], 2000)
+        self.assertGreater(result["undefined"], 0)
+        self.assertLessEqual(result["undefined"], 100)
 
     def test_no_point_and_single_informative_cluster(self):
         for groups in ({}, {"a": [(None, 0)], "b": [(0, 0)]}):
