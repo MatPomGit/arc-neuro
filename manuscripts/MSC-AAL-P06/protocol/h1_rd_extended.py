@@ -32,7 +32,7 @@ def parameters(profile, effect):
     return (b0, calibrate(b0, .8, .3, offset, EFFECTS[effect]), .4, -.3)
 
 
-def replicate(args):
+def sample(args):
     n, profile, effect, index = args
     _, fraction, mechanism, rate, dropout = PROFILES[profile]
     # First component 0 reserves a disjoint namespace from prior keys (N>=4).
@@ -45,6 +45,11 @@ def replicate(args):
         y = missingness(rng, y, a, c, mechanism, rate)
     lost = rng.random(n) < dropout
     y[lost] = np.nan
+    return y, a, lost
+
+
+def replicate(args):
+    y, a, lost = sample(args)
     out = dict(missing=float(np.isnan(y).mean()), dropout=float(lost.mean()), **estimate(y,a))
     sens = sensitivity(y,a)
     return dict(**out, lower=sens['bounds'][0], upper=sens['bounds'][1], tipping=sens['tipping'],

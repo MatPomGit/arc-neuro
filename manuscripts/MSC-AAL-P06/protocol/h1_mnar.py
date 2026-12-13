@@ -4,6 +4,14 @@ from scipy.special import expit, logit
 from scipy.optimize import brentq
 
 
+RD_ZERO_TOL = 1e-12
+
+
+def numerical_zero(value):
+    """Normalize roundoff only; not a threshold for practical relevance."""
+    return 0. if abs(value) <= RD_ZERO_TOL else float(value)
+
+
 def cells(y, a):
     y, a = np.asarray(y, dtype=float), np.asarray(a)
     if (y.ndim != 2 or y.shape != a.shape or not y.size
@@ -26,8 +34,9 @@ def sensitivity(y, a, max_shift=20.):
     total, observed, success = cells(y, a)
     missing = total-observed
     low, high = (success/total).mean(axis=1), ((success+missing)/total).mean(axis=1)
-    result = dict(bounds=[float(low[1]-high[0]), float(high[1]-low[0])],
-                  shifts=[0., .5, 1., 2., 4.], rd_path=None, tipping=None,
+    shifts = sorted({d for d in (0., .5, 1., 2., 4.) if d <= max_shift} | {float(max_shift)})
+    result = dict(bounds=[numerical_zero(low[1]-high[0]), numerical_zero(high[1]-low[0])],
+                  shifts=shifts, rd_path=None, tipping=None,
                   max_shift=float(max_shift), status='empty_observed_cell')
     if np.any(observed == 0):
         return result
@@ -40,11 +49,13 @@ def sensitivity(y, a, max_shift=20.):
         means = ((success+missing*q)/total).mean(axis=1)
         return float(means[1]-means[0])
 
-    result['rd_path'] = [rd(d) for d in result['shifts']]
-    if rd(0.) <= 0:
+    result['rd_path'] = [numerical_zero(rd(d)) for d in shifts]
+    if numerical_zero(rd(0.)) <= 0:
         result.update(status='nonpositive_at_zero', tipping=0.)
     elif rd(max_shift) <= 0:
         result.update(status='crossing', tipping=float(brentq(rd, 0., max_shift)))
+    elif numerical_zero(rd(max_shift)) == 0:
+        result.update(status='crossing', tipping=float(max_shift))
     else:
         result.update(status='no_crossing_in_range')
     return result

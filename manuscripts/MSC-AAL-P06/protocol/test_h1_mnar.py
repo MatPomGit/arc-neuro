@@ -34,12 +34,39 @@ class SensitivityTests(unittest.TestCase):
         a = np.array([[0],[0],[1],[1]])
         y = np.array([[0.],[np.nan],[1.],[np.nan]])
         s = sensitivity(y,a)
-        self.assertEqual(s['rd_path'],[1.]*5)
+        self.assertEqual(s['rd_path'],[1.]*len(s['shifts']))
         self.assertEqual(s['bounds'],[0.,1.])
         self.assertEqual(s['status'],'no_crossing_in_range')
         y[0]=np.nan
         self.assertEqual(sensitivity(y,a)['status'],'empty_observed_cell')
         self.assertIsNone(sensitivity(y,a)['rd_path'])
+
+    def test_numerical_zero(self):
+        a = np.array([[0]]*3+[[1]]*7)
+        y = np.array([1,0,0,1,1,0,0,0,0,np.nan])[:,None]
+        s = sensitivity(y,a)
+        self.assertEqual(s['rd_path'][0],0.)
+        self.assertEqual(s['status'],'nonpositive_at_zero')
+        self.assertEqual(s['tipping'],0.)
+        a = np.vstack((np.tile([0,1,0,1],(7,1)),np.tile([1,0,1,0],(3,1))))
+        rng = np.random.default_rng(42)
+        for _ in range(476):
+            y = rng.integers(0,2,a.shape).astype(float)
+            y[rng.random(y.shape)<.1] = np.nan
+        self.assertEqual(sensitivity(y,a)['bounds'][0],0.)
+
+    def test_short_shift_range(self):
+        a = np.array([[0]]*10+[[1]]*10)
+        y = np.array([1]*2+[0]*3+[np.nan]*5+[1]*3+[0]*2+[np.nan]*5)[:,None]
+        s = sensitivity(y,a,max_shift=.1)
+        self.assertEqual(s['shifts'],[0.,.1])
+        self.assertEqual(s['status'],'no_crossing_in_range')
+        self.assertTrue(all(x>0 for x in s['rd_path']))
+        endpoint = sensitivity(y,a)['tipping']
+        s = sensitivity(y,a,max_shift=endpoint)
+        self.assertEqual(s['status'],'crossing')
+        self.assertAlmostEqual(s['tipping'],endpoint)
+        self.assertEqual(s['rd_path'][-1],0.)
 
     def test_calibration(self):
         _, p, c = design(4)
