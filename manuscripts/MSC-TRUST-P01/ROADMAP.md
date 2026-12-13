@@ -10,11 +10,11 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | T04 | Oszacować kontrast kalibracji polegania między mediami, oddzielając go od deklarowanego zaufania. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: T03, kwalifikacja runtime i banku, finalizacja założeń liczebności i zgody; pomiary HOLD. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, kwalifikacja runtime i banku, kwalifikacja N i zgody; pomiary HOLD. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz odrębności i wykonalności (2026-12-13)
 
-Właściciel naukowy: Mateusz Pomianek. Baza ARC Neuro: `9d362e2d59e9538e31110e8750932bfcd9b80a9d`. Zakres R1: ocena dokumentacyjna, bez akwizycji, kosztów i zmiany publicznego statusu naukowego. Źródła lokalne: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex), [paper.json](paper.json). Definicje szczegółowe E0–E8 w odczytanym AGENTS.md i roadmapie: UNAVAILABLE. Odczyt GitHub wykonano bezpośrednio; bootstrap audit-live i walidator ARC w środowisku uwierzytelnionym: NOT_RUN (brak odpowiedniego runtime). Nie jest to audyt całego programu.
+Właściciel naukowy: Mateusz Pomianek. Baza ARC Neuro: `9d362e2d59e9538e31110e8750932bfcd9b80a9d`. Zakres R1: ocena dokumentacyjna, bez akwizycji, kosztów i zmiany publicznego statusu naukowego. Źródła lokalne: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex), [paper.json](paper.json). Definicje szczegółowe E0–E8 w odczytanym AGENTS.md i roadmapie: UNAVAILABLE. Odczyt GitHub wykonano bezpośrednio; bootstrap audit-live i walidator ARC w środowisku uwierzytelnionym: NOT_RUN (brak odpowiedniego runtime). Bez audytu całego programu.
 
 | Źródło | Kontrast i punkt końcowy | Odrębność TRUST-P01 |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Jedno źródło scenariuszy, harmonogramu poprawności i logów; identyczny teks
 
 ## T02. Protokół i estymand (2026-12-13)
 
-Kryterium dokumentacyjne spełnione: [study.md](study.md) (protokół 0.1.0), [study.yaml](study.yaml), [main.tex](main.tex) (szkic 0.2.0) oraz [testy deterministyczne](tests/test_estimand.py). Baza robocza PR #146: a6a099c87a76fa7b7918e9e7ab351fc8e09a0684. Wspólna sesja bazowa przed losowaniem, niezależny klucz, 36 profili; główny kontrast różnic selektywności w próbach niezgodnych z poradą, marginalny GEE i standaryzacja prawdopodobieństw. Przypisano mierzalne mianowniki i obsługę braków; zaufanie oddzielono od polegania. Lokalnie 3/3 testy Python PASS, blob cd08b2ad9fa767b1f3682467e61d0564682f0b46; dwie kompilacje pdflatex PASS bez ostrzeżeń, 3 strony, blob 4dc06ff834fb212e4b8cc2d382d6553583b9f097. Zdalny odczyt obu blobów zgodny. Walidator ARC i CI na końcowym HEAD niepotwierdzone. Formalny schemat study.yaml nieodnaleziony pod sprawdzonymi ścieżkami; zachowano istniejącą strukturę. Nie zamrożono protokołu, nie uzyskano danych, nie potwierdzono runtime ani aparatury. T03 dopuszcza wyłącznie offline QA, opracowanie neutralnego banku i procedur; udział ludzi wymaga właściwych zgód. W razie niewykonalności trzech mediów DEFER.
+T02: [study.md](study.md) (protokół 0.1.0), [study.yaml](study.yaml), [main.tex](main.tex) (szkic 0.2.0) oraz [testy deterministyczne](tests/test_estimand.py). Baza robocza PR #146: a6a099c87a76fa7b7918e9e7ab351fc8e09a0684. Wspólna sesja bazowa przed losowaniem, niezależny klucz, 36 profili; główny kontrast różnic selektywności w próbach niezgodnych z poradą, marginalny GEE i standaryzacja prawdopodobieństw. Przypisano mierzalne mianowniki i obsługę braków; zaufanie oddzielono od polegania. Lokalnie 3/3 testy Python PASS, blob cd08b2ad9fa767b1f3682467e61d0564682f0b46; dwie kompilacje pdflatex PASS bez ostrzeżeń, 3 strony, blob 4dc06ff834fb212e4b8cc2d382d6553583b9f097. Zdalny odczyt obu blobów zgodny. Walidator ARC i CI na końcowym HEAD niepotwierdzone. Formalny schemat study.yaml nieodnaleziony pod sprawdzonymi ścieżkami; zachowano istniejącą strukturę. Nie zamrożono protokołu, nie uzyskano danych, nie potwierdzono runtime ani aparatury. T03 dopuszcza wyłącznie offline QA, opracowanie neutralnego banku i procedur; udział ludzi wymaga właściwych zgód. W razie niewykonalności trzech mediów DEFER.
 
 ## T03. QA offline (2026-12-13)
 
@@ -52,4 +52,4 @@ Kryterium dokumentacyjne spełnione: [study.md](study.md) (protokół 0.1.0), [s
 
 ## T03. Planowanie syntetyczne
 
-[POWER-T03-001](analysis/README.md): 2400 replikacji, 3/3 testy PASS; kod i CSV zgodne z lokalnymi hashami. [POWER-T03-002](analysis/README.md): 3540 replikacji, CR1 warunkowo preferowana; N niezatwierdzone. T03 HOLD; bez akwizycji.
+[POWER-T03-001](analysis/README.md): 2400 replikacji, 3/3 testy PASS; kod i CSV zgodne z lokalnymi hashami. [POWER-T03-002](analysis/README.md): 3540 replikacji, [D01–D07](protocol/design-decisions.md): CR1, N=576 warunkowo, pilot 36, efekt ok. 8 p.p.; N niezamrożone. HOLD.

@@ -1,4 +1,4 @@
-# Prospektywny plan T02 0.1.0, 2026-12-13; szczegóły w study.md. Protokół niezamrożony.
+# Prospektywny plan T03, 2026-12-13; szczegóły w study.md i protocol/design-decisions.md. Protokół niezamrożony.
 {
   "schema_version": 1,
   "paper_id": "MSC-TRUST-P01",
@@ -49,11 +49,11 @@
   },
   "analysis": {
     "methods": [
-      "Marginalna regresja logistyczna GEE, klaster uczestnika, niezależna robocza korelacja, odporna kowariancja, efekty stałe scenariusza i okresu oraz M×C.",
+      "Marginalna regresja logistyczna GEE, klaster uczestnika, niezależna robocza korelacja, CR1=CR0*G/(G-1)*(nobs-1)/(nobs-43), efekty stałe scenariusza i okresu oraz M×C.",
       "Standaryzacja p na skali prawdopodobieństwa, metoda delta, dwuwymiarowy test Walda H1 i hierarchiczny jednostronny H2, α=0,05.",
       "Jawne mianowniki, brak F nie jest odmową; skrajne granice surowych komórek i analiza pierwszego okresu; przy braku identyfikowalności opis zamiast testu."
     ],
-    "validation": "T02: deterministyczna tablica prawdy i kontrola 36 profili. T03: niezależny klucz, wspólny runtime, równoważność scenariuszy, QA i bezpieczeństwo; liczebność, pokrycie i zgody przed akwizycją. Szczegóły w study.md."
+    "validation": "T03 D01–D07: warunkowy plan 576 randomizowanych osób, pilot 36 poza N, wzorzec efektu około (+0,08; -0,08); bank, CR1 i bramki kalibracji/identyfikowalności w protocol/design-decisions.md. sample_size=null: liczebność niezamrożona. Brak zgód, runtime i danych. HOLD."
   },
   "evidence": {
     "empirical_results": "not_available",

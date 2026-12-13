@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-12-13: T02, protokół 0.1.0 / manuskrypt 0.2.0
 
 Zdefiniowano selektywność behawioralną, wspólną odpowiedź bazową przed randomizacją, trzy warunki, zrównoważony przydział, estymand na skali prawdopodobieństwa, GEE i obsługę braków. Wersję manuskryptu oznaczono 0.2.0 zgodnie z regułą ARC dla niezatwierdzonego szkicu (poprzedni numer 1.0.0 nie oznaczał zatwierdzenia). Zachowano hipotezy, HOLD i brak wyników empirycznych. Deterministyczne testy Python 3/3 PASS; lokalna kompilacja pdflatex dwukrotnie PASS, 3 strony, blob LaTeX 4dc06ff834fb212e4b8cc2d382d6553583b9f097. Walidator ARC i CI dokładnego HEAD pozostają do sprawdzenia.
+
+## 2026-12-13: manuskrypt 0.2.1 / T03
+
+D01–D07: wybrano warunkowy N=576, pilot 36, wzorzec efektu około 8 p.p., kwalifikację banku, CR1 i bramki interpretacji. H1/H2, estymand i historyczne symulacje bez zmian. HOLD dla akwizycji; bez zamrożenia.
