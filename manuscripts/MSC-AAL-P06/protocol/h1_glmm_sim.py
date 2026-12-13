@@ -3,6 +3,7 @@ import argparse
 import json
 import platform
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 import numpy as np
 import scipy
 from scipy.optimize import brentq
@@ -48,18 +49,28 @@ def missingness(rng, y, a, c, mechanism, rate=.1):
     return np.where(mask, np.nan, y)
 
 
-def replicate(args, mechanism=None):
-    seed, rd, n, reps = args
+@lru_cache(maxsize=2)
+def simulation_beta(rd):
+    _, p, c = design(4)
+    v = np.linspace(-.7, .7, 8)
+    return (.8, calibrate(.8, .8, .3, .4*p-.3*c+v, rd), .4, -.3)
+
+
+def sample(seed, rd, n, mechanism=None):
+    """One fixed-bank synthetic dataset and its remaining RNG stream."""
     rng = replication_rng(seed)
     a, p, c = design(n)
     v = np.linspace(-.7, .7, 8)
     sd = np.array([.8, .5, .3])
-    beta = np.array([.8, calibrate(.8, .8, .3, .4*p-.3*c+v, rd), .4, -.3])
+    beta = np.array(simulation_beta(rd))
     y = simulate(rng, a, p, c, beta, sd, v)
-    extra = {}
     if mechanism is not None:
         y = missingness(rng, y, a, c, mechanism)
-        extra['missing'] = float(np.isnan(y).mean())
+    return rng, y, a, p, c
+
+
+def fit_observed(seed, rng, y, a, p, c, reps, mechanism=None):
+    extra = {} if mechanism is None else {'missing': float(np.isnan(y).mean())}
     try:
         f = fit(y, a, p, c)
     except (RuntimeError, ValueError, np.linalg.LinAlgError) as e:
@@ -70,6 +81,11 @@ def replicate(args, mechanism=None):
         return dict(**row, **bootstrap(rng, f, y, a, p, c, reps))
     except (RuntimeError, ValueError, np.linalg.LinAlgError) as e:
         return dict(**row, bootstrap_error=str(e), ci=None)
+
+
+def replicate(args, mechanism=None):
+    seed, rd, n, reps = args
+    return fit_observed(seed, *sample(seed, rd, n, mechanism), reps, mechanism)
 
 
 def summarize(rows, truth):
