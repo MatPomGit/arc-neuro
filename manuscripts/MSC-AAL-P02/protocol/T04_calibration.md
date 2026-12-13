@@ -4,7 +4,7 @@ Zakres: techniczne sprawdzenie identyfikowalności H1 oraz wstępna analiza prec
 
 ## Przydział i identyfikowalność
 
-Osiem slotów (cztery sekwencje Williamsa × dwie rotacje scenariuszy), cztery próby na slot. Macierz efektów stałych dla bazowej konfiguracji: wyraz wolny, A, złożoność, interakcja A × złożoność, trzy wskaźniki okresu, trzy wskaźniki sekwencji, dwa kontrasty tożsamości scenariusza wewnątrz poziomu złożoności. Rząd 12/12, 32 wiersze. Kontrasty scenariuszy wewnątrz poziomu służą wyłącznie kontroli projektowej; nie dodawać ich automatycznie do modelu z losowym efektem scenariusza. Pełny zestaw wskaźników scenariuszy obejmowałby złożoność i byłby współliniowy. Nie dublować numeru próby i okresu. Doświadczenie uczestników i braki obserwacji nie są reprezentowane w tej macierzy; przed akwizycją sprawdzić ostateczny plan, a po akwizycji rzeczywistą macierz, bez selekcji na podstawie wyników. Cztery scenariusze ograniczają identyfikację wariancji losowej scenariusza; ustalić procedurę modelu alternatywnego z kontrastami wewnątrz poziomu, bez rozszerzania wnioskowania poza zestaw scenariuszy.
+Osiem slotów (cztery sekwencje Williamsa × dwie rotacje scenariuszy), cztery próby na slot. Macierz efektów stałych dla bazowej konfiguracji: wyraz wolny, A, złożoność, interakcja A × złożoność, trzy wskaźniki okresu, trzy wskaźniki sekwencji, dwa kontrasty tożsamości scenariusza wewnątrz poziomu złożoności. Rząd 12/12, 32 wiersze. Kontrasty scenariuszy wewnątrz poziomu pierwotnie służyły kontroli projektowej. Decyzją z 13.12.2026 przyjęto je jako efekty stałe w modelu podstawowym, z kodowaniem sumowym i bez losowego efektu scenariusza. Pełny zestaw wskaźników scenariuszy obejmowałby złożoność i byłby współliniowy. Nie dublować numeru próby i okresu. Doświadczenie uczestników i braki obserwacji nie są reprezentowane w tej macierzy; przed akwizycją sprawdzić ostateczny plan, a po akwizycji rzeczywistą macierz, bez selekcji na podstawie wyników. Cztery scenariusze ograniczają identyfikację wariancji losowej scenariusza; przyjęto kontrasty stałe wewnątrz poziomu, bez rozszerzania wnioskowania poza zestaw scenariuszy.
 
 ## Wstępna precyzja H1
 
@@ -58,10 +58,16 @@ print(hashlib.sha256(out.encode()).hexdigest())
 
 SHA-256 tekstowego wyniku (łącznie z końcowym LF): `b9c341be6a96e1777b17d1b7dbef51c88f8197a3511d11944a5eb183744da141`.
 
+## Decyzja o precyzji i liczebności (2026-12-13)
+
+Przyjąć 5 pkt Mental Demand jako roboczą najmniejszą praktycznie interesującą różnicę projektową (nie MCID) i cel połowy szerokości 95% CI ≤5 pkt w co najmniej 90% powtórzeń. Pilotaż N=16 (2 osoby/slot, 64 zaplanowane próby), niezależny od badania głównego. N=48 kompletnych uczestników stanowi plan odniesienia przy hipotetycznym SD kontrastu 15 pkt (p90 4,91 pkt); rekrutacja planistyczna 56 osób (7 pełnych bloków, bufor 8). Nie usuwać uczestników z niekompletnymi danymi.
+
+Przed zamrożeniem obliczyć SD kontrastu D z pilotażu i użyć co najmniej 15 pkt jako konserwatywnego minimum planistycznego. Przeprowadzić symulację docelowego LMM zgodnego ze study.md z brakami, efektami okresu i ustalonych scenariuszy, z uwzględnieniem niepewności parametrów. Wybrać liczebność w wielokrotnościach ośmiu spełniającą kryterium precyzji; jeśli potrzeba więcej niż 48 kompletnych, zwiększyć plan przed badaniem i uwzględnić braki w liczbie rekrutowanych. Jeżeli zasoby na to nie pozwolą, przed rekrutacją jawnie zmienić cel precyzji lub zakres wnioskowania. Nie używać średniego efektu pilotażu do wyznaczania N, nie zatrzymywać według p-value. 48/56 to liczebności planistyczne, nie finalnie zatwierdzona próba. Wyniki pilotażu nie służą potwierdzeniu H1.
+
 ## Pozostałe warunki odbioru T04
 
 - technicznie: gotowy interfejs 2D (identyczna geometria, dostępność kontrolek i ścieżki S/A), kontrola wyróżnienia oraz resetu; weryfikacja procedury pomiaru, logowania, kodów zakończeń i limitu czasu;
-- metodologicznie: kalibracja równoważności wariantów scenariuszy, języka i kotwic skali, wariancji kontrastu, praktycznego progu precyzji, liczby prób, liczebności i reguły uproszczenia modelu;
+- metodologicznie: ocena porównywalności scenariuszy, języka i kotwic skali, wariancji kontrastu i docelowej precyzji zgodnie z przyjętymi decyzjami; ostateczna liczebność i zamrożenie protokołu po pilotażu;
 - organizacyjnie: kwalifikacja stanowiska, decyzja etyczna i zgoda właściciela na pilotaż/rekrutację; przed badaniem głównym zamrożenie protokołu i manifest dowodów.
 
 T04 pozostaje BLOCKED dla badań z uczestnikami. Bez twierdzeń o równoważności psychometrycznej, bez danych empirycznych i bez zgód. Nie odblokowuje T05 i T06. Pełne CI i kompilacja osobno; audit-live UNAVAILABLE w tym środowisku.
