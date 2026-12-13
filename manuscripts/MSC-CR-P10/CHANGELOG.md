@@ -31,3 +31,7 @@ Ordinalny estymator punktowy ULS, odzyskiwanie parametrów i wrażliwość na na
 ### 2026-12-13: uzupełnienie projektowe T03/MAR
 
 IPW dla całego brakującego T2 i linearyzowana niepewność szkolna, trzy syntetyczne replikacje i kontrola pełnego refitu. Bez zmiany estymandu, statusu naukowego lub zgód.
+
+## 0.1.4 (2026-12-13)
+
+Końcowy audyt projektu T03: rozdzielenie estymandów, statusu prototypów i zakresu zgód pilotażu/badania głównego. GO do wstępnej oceny eksperckiej, DEFER realizacji; zachować PR. Bez nowych obliczeń, zgód, zatwierdzonego N lub danych.

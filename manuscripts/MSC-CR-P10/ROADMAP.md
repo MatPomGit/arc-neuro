@@ -6,11 +6,11 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować moderację efektu odroczonego transferu przez etap edukacji; wykazać odrębność wobec P02. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO projektowe) |
 | T02 | Sprawdzić niezmienniczość wspólnej skali, równoważność zadań i moc dla interakcji. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | PASS (protokół i moc planistyczna; walidacja empiryczna oczekuje) |
-| T03 | Opracować podłużny protokół z pomiarem wyjściowym, odroczonym i odrębnymi zgodami dla małoletnich. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | PARTIAL (projekt i QA; brak zgód i walidacji) |
+| T03 | Opracować podłużny protokół z pomiarem wyjściowym, odroczonym i odrębnymi zgodami dla małoletnich. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | PARTIAL (audyt projektu zakończony; DEFER realizacji) |
 | T04 | Oszacować interakcję etap edukacji × warunek, z niepewnością i analizą odpływu uczestników. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: T03, niezależna ocena treści, wykonalność, zatwierdzenie protokołu i zgody; bez rekrutacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne działanie: T03, decyzja właściciela i niezależna ocena ekspercka zgodnie z [audytem](protocol/audit_t03.md). Nie zlecać dalszych obliczeń bez nowych przesłanek. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-13)
 
@@ -36,16 +36,15 @@ Podstawa: main `37b6a623b505f2b84caeb06e572eeb55f3fae542`; odczyt study.md, stud
 
 [Protokół](protocol/T02.md), [kod](analysis/power_t02.py), [wyniki planistyczne](results/power_t02.csv). Zrealizowano jawne kryterium odbioru: protokół, estymand, plan analizy oraz 9 deterministycznych scenariuszy mocy. Lokalny test skryptu i identyczność dwóch przebiegów PASS. Dla interakcji 0,25 SD: 1392–3840 uczniów, referencyjnie 2160. Nie jest to dowód niezmienniczości, równoważności ani wykonalności rekrutacji. Brak danych, zgód i finalnego N; status PROSPECTIVE. T03 wyłącznie w zakresie projektowania i QA bez uczestników. Przed badaniem konieczne zatwierdzenie i empiryczna walidacja pomiaru.
 
-## T03. Dowody projektowe (2026-12-13)
+## T03. Dowody projektowe i końcowy audyt (2026-12-13)
 
-[Procedura](protocol/T03.md), [bank i klucze](protocol/vignettes_t03.psv), [projekt dokumentacji etycznej](protocol/ethics_t03.md), [QA](analysis/qa_t03.py), [wynik QA](results/qa_t03.txt). 24 winiety, 12 dopasowanych par, cztery domeny, alokacja i kontrbalansowanie; lokalny test na 650 fikcyjnych osobach w 50 klasach PASS. Status PARTIAL: brak empirycznej równoważności, zatwierdzonej liczebności, oceny ekspertów i zatwierdzonego środowiska AI, zgód oraz uczestników. Bank jawny, tylko projektowy; kontrolowane warianty wymagają walidacji przed wykorzystaniem. T04 niedopuszczalne bez T03 i rzeczywistych danych; status PROSPECTIVE.
+| Zakres | Metoda i dowód | Wynik projektowy |
+| --- | --- | --- |
+| Bank, alokacja i etyka | [procedura](protocol/T03.md), [bank](protocol/vignettes_t03.psv), [etyka](protocol/ethics_t03.md), [kod](analysis/qa_t03.py), [QA](results/qa_t03.txt) | 24 winiety; historyczne QA 650 fikcyjnych osób, 50 klas PASS |
+| T1 | [lekcja](protocol/T1_lesson.md), [wierność](protocol/T1_fidelity.md), [kod](analysis/qa_t1.py), [QA](results/qa_t1.txt) | 30 min, cztery bloki, 8 min okna AI; 5 testów PASS, brak rzeczywistego AI |
+| Wykonalność | [plan](protocol/feasibility_t03.md), [kod](analysis/feasibility_t03.py), [wynik](results/feasibility_t03.txt) | 48 szkół głównych, 3456 zaproszeń; 34 szkoły pilotażowe, 1020 par referencyjnie |
+| Identyfikacja | [model](protocol/identification_t03.md), [kod](analysis/identification_t03.py), [wynik](results/identification_t03.txt) | Rząd 292/302, 232/234, 230/230; maski 640 osób PASS |
+| ULS | [metoda](protocol/estimate_t03.md), [kod](analysis/estimate_t03.py), [wynik](results/estimate_t03.txt) | 230 parametrów, RMSE 0,041121; demonstracja DIF, nie walidacja |
+| MAR | [metoda](protocol/mar_t03.md), [kod](analysis/mar_t03.py), [wynik](results/mar_t03.txt) | IPW całego T2 i linearyzacja szkolna; 3/3 CI z prawdą nie kalibruje pokrycia |
 
-T03 / T1: [materiały lekcji](protocol/T1_lesson.md), [wierność i odstępstwa](protocol/T1_fidelity.md), [QA](analysis/qa_t1.py), [wynik](results/qa_t1.txt). Ukończono projekt wspólnego materiału i skryptów obu warunków (30 min, cztery bloki, maks. 8 min okna AI), procedurę awarii, kontaminacji i stop. Nowe 5 testów Python PASS na fikcyjnych rekordach; bez testu rzeczywistego modelu. T03 PARTIAL: niezależna ocena, zatwierdzenie środowiska i liczebności, zgody i pilotaż nadal wymagane. Nie powtarzać wykonanych testów bez zmiany wejścia.
-
-T03 / wykonalność: [protokół](protocol/feasibility_t03.md), [kod](analysis/feasibility_t03.py), [wyniki](results/feasibility_t03.txt). Wykorzystano parametry referencyjne T02; 3 scenariusze rekrutacji i 3 pilotażu, deterministyczne testy PASS. Referencyjnie badanie główne: 48 szkół, 144 klasy, 3456 zaproszonych; niezależny pilotaż: 34 szkoły, 1020 pełnych par. Jawne założenia, progi GO/DEFER; brak potwierdzenia zasobów, finalnego N, identyfikowalności modelu ordinalnego, zgód i walidacji empirycznej. T03 PARTIAL; DEFER uruchomienia badania.
-
-T03 / identyfikacja: [model i decyzja](protocol/identification_t03.md), [kod](analysis/identification_t03.py), [wynik](results/identification_t03.txt). Lokalny rząd jakobianu: bez kotwic 292/302, z kotwicami bez wspólnego T0 232/234, z kotwicami i wspólnym T0 230/230. 640 syntetycznych osób, maski strukturalne PASS. Doprecyzowano model T02; brak empirycznej niezmienniczości, zatwierdzenia kotwic i testu estymatora docelowego. T03 PARTIAL.
-
-T03 / estymator: [metoda](protocol/estimate_t03.md), [kod](analysis/estimate_t03.py), [wyniki](results/estimate_t03.txt). Ordinalny ULS, trzy dopasowania na dwóch scenariuszach syntetycznych, 230 parametrów bez DIF, RMSE 0,041121; zwolnienie naruszonej kotwicy poprawia odzyskanie średniej. Testy PASS, identyczność dwóch przebiegów. Braki strukturalne obsłużone; zwykłe braki jawnie odrzucane. T03 PARTIAL: niepewność klastrowa, MAR, model z warunkiem, walidacja empiryczna i zgody nadal wymagane.
-
-T03 / MAR i szkoły: [metoda](protocol/mar_t03.md), [kod](analysis/mar_t03.py), [wyniki](results/mar_t03.txt). IPW dla całego brakującego T2, wszystkie T0, linearyzowany jackknife szkół. Trzy replikacje: średni błąd CC +0,273088, IPW +0,026711; 3/3 CI obejmują prawdę (bez walidacji pokrycia). Kontrola jednego pełnego refitu PASS. Częściowe braki, szersza kwalifikacja niepewności i model główny pozostają otwarte. T03 PARTIAL, brak zgód i danych empirycznych.
+[Audyt końcowy projektu](protocol/audit_t03.md): GO do wstępnej oceny eksperckiej i przygotowania wniosku etycznego; DEFER realizacji i ukończenia T03. Projekt i zapisane QA zachowane, bez powtarzania obliczeń. Brak potwierdzenia zasobów, oceny ekspertów, kwalifikacji metod i środowiska, zgód, pilotażu i danych. Publiczny bank jest wyłącznie projektowy. ULS/IPW nie zastępują głównego kontrastu ITT i imputacji T02. Zachować PR #143, nie scalać ani przechodzić do T04. Wznowienie po nowych dowodach. Status PROSPECTIVE.

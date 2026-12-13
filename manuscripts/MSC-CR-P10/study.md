@@ -8,7 +8,7 @@
 
 - **Proponowany wynik główny:** Modyfikacja efektu transferu przez etap/typ edukacji przy wspólnej skali wynikowej
 - **Zakres i odrębność:** Hipoteza moderacji i odrębność P02 określone w ROADMAP.md T01; sam wiek nie wystarcza do wnioskowania przyczynowego.
-- **Metodologia:** [Protokół T02](protocol/T02.md) określa projektowe kryteria pomiaru, plan analizy i scenariusze mocy; finalny N, empiryczna walidacja i zgody pozostają niepotwierdzone. [Procedura T03](protocol/T03.md) i [projekt etyczny](protocol/ethics_t03.md) są przygotowane do oceny, nie zatwierdzone. Ten plik nie potwierdza uzyskania wyników.
+- **Metodologia:** [Protokół T02](protocol/T02.md) określa projektowe kryteria pomiaru, plan analizy i scenariusze mocy; finalny N, empiryczna walidacja i zgody pozostają niepotwierdzone. [Procedura T03](protocol/T03.md) i [projekt etyczny](protocol/ethics_t03.md) są przygotowane do wstępnej oceny, nie zatwierdzone. [Końcowy audyt projektowy](protocol/audit_t03.md): GO dla oceny eksperckiej, DEFER realizacji, T03 PARTIAL. Prototypy ordinalne dotyczą diagnostyki pilotażu, nie głównego kontrastu ITT. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-CR-P02`.
 
 ## Stanowisko badawcze
