@@ -35,3 +35,5 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T04.2 | Raport końcowy i manifest | Wyniki ablacji, rozkłady, niepewność i manifest odtwarzania | T03.2, T04.1 | BLOCKED | Bez kalibracji ludzkiej |
 | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
 | T05.2 | Odbiór artykułu | Zgodność dowodów, manuskryptu, PDF i decyzja autora | T04.2, T05.1 | BLOCKED | Zgłoszenie osobno |
+
+Decyzja T01.2 (2026-12-13): warunkowe GO dla syntetycznej weryfikacji projektu z [ODD](ODD.md), bez deklaracji wyniku i bez kalibracji ludzkiej. Odbiór T01/T02.3 i implementacja kontroli nadal wymagane; P09 pozostaje odrębne.

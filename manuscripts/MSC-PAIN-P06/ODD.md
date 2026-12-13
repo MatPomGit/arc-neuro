@@ -43,3 +43,7 @@ Available actions: neutral, help, restitution (if feasible), sanction (if culpab
 - [ ] Released immutable run manifest and checksum for all reported figures.
 
 Current partial acceptance and open robustness requirements: [ROADMAP](ROADMAP.md). Historical ODD version 0.1 and model semantics are unchanged.
+
+## Prospective sensitivity decision (2026-12-13)
+Prospektywna siatka wrażliwości: sześć istniejących polityk, 32 konteksty, sieć pierścieniowa, pełna i kontrola bez informacji od sąsiadów; populacja 12, 40 rund jako odniesienie, dodatkowo 24 agentów i 80 rund osobno. Temperatura odwrotna 0,5/1,5/3; tempo aktualizacji 0/0,2/0,5; władza 0/0,5/1; współczynniki transferu i mylnej atrybucji skalowane 0/0,5/1/2 względem prototypu. Najpierw zmiana jednego czynnika, następnie interakcje transfer × informacja od sąsiadów i atrybucja × władza; wspólne seedy w blokach, niezależne bloki testowe. Porównać odzyskiwanie polityki na podstawie log-loss warunkowych wyborów na wspólnym zbiorze dopuszczalnych działań; macierz pomyłek i przedziały na poziomie sieci, osobno z brakami i błędami obserwacji. Liczbę seedów dobrać do precyzji Monte Carlo przed uruchomieniem głównym. Parametry są jednostkami modelu, nie estymatami ludzkimi; brak rozróżnienia rywali jest wynikiem.
+Nie wykonano nowych symulacji ani nie zmieniono implementacji.
