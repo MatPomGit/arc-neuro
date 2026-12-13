@@ -1,6 +1,6 @@
 # T01–T02: kodowanie założeń i uzasadnień
 
-Wersja 0.1.0, 2026-12-13. Właściciel naukowy: Mateusz Pomianek. Projekt prospektywny; protokół niezamrożony, bez danych uczestników i zgody na rekrutację.
+Wersja 0.1.1, 2026-12-13. Właściciel naukowy: Mateusz Pomianek. Projekt prospektywny; protokół niezamrożony, bez danych uczestników i zgody na rekrutację.
 
 ## T01. Macierz dowodów i decyzja
 
@@ -46,7 +46,7 @@ Dla kodów 0/1: kappa Cohena, odsetek zgodności, tablica 2×2 i marginesy; NA r
 
 ## Estymand i analiza prospektywna
 
-H1: wyższy p współwystępuje z wyższym Q. Pierwszorzędowy estymand: współczynnik regresji Q dla wzrostu p o 0,10, skorygowany o log(1+liczba słów promptu), log(1+liczba słów uzasadnienia) i poziom edukacji (kategorie). Liniowy model mieszany z losowym interceptem ucznia i zadania, 95% CI; przy jednym poziomie czynnika nie estymować jego wariancji, a przy osobliwości jawnie raportować i stosować uprzednio ustaloną redukcję struktury, nie wybór według p-value. Raportować estymatę, CI, rozkłady p i Q, liczebności oraz braki. Wrażliwość: bez długości uzasadnienia (możliwy mediator), model z porządkowym Q oraz oddzielne wyniki wymiarów jako eksploracyjne. Nie interpretować współczynnika przyczynowo. Uzgodnione oceny do analizy; wrażliwość na oceny każdego kodera osobno. Liczebność próby, dobór zadań i populację ustalić przed akwizycją, bez post hoc doboru na podstawie H1. T04 pozostaje zależne od rzeczywistych danych.
+H1: wyższy p współwystępuje z wyższym Q. Pierwszorzędowy estymand: współczynnik regresji Q dla wzrostu p o 0,10, skorygowany o log(1+liczba słów promptu), log(1+liczba słów uzasadnienia) i poziom edukacji (kategorie). Liniowy model mieszany z losowym interceptem ucznia i zadania, 95% CI; przy jednym poziomie czynnika nie estymować jego wariancji. Przy osobliwości usunąć losowy intercept zadania wyłącznie wtedy, gdy jego oszacowana wariancja jest bliska zeru (względem wariancji resztowej: ≤10⁻⁶); jeżeli oba składniki są bliskie zeru, najpierw usunąć intercept zadania. Ponownie dopasować model i analogicznie ocenić intercept ucznia. Jeżeli intercept ucznia jest bliski zeru, ale występują powtarzane obserwacje ucznia, nie usuwać go w analizie potwierdzającej: w razie utrzymującej się osobliwości raportować wynik wyłącznie eksploracyjnie, bez naiwnych CI. Przy braku powtórzeń ucznia jego intercept nie jest identyfikowalny i nie jest estymowany. Jeżeli żaden model nie jest wiarygodny, raportować wyłącznie opis. Raportować wariancje, ostrzeżenia i zastosowaną ścieżkę, bez wyboru według p-value. Raportować estymatę, CI, rozkłady p i Q, liczebności oraz braki. Wrażliwość: bez długości uzasadnienia (możliwy mediator), model z porządkowym Q oraz oddzielne wyniki wymiarów jako eksploracyjne. Nie interpretować współczynnika przyczynowo. Uzgodnione oceny do analizy; wrażliwość na oceny każdego kodera osobno. Liczebność próby, dobór zadań i populację ustalić przed akwizycją, bez post hoc doboru na podstawie H1. T04 pozostaje zależne od rzeczywistych danych.
 
 ## Ochrona danych
 
