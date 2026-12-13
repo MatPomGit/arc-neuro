@@ -20,7 +20,8 @@
   "analysis": {
     "methods": [
       "Modele powtarzanych pomiarów faz EEG; niezależnie zdefiniowane T_EEG i T_rec; wybrany projektowo czas wejścia do potwierdzonej sekwencji na końcu pierwszego kwalifikującego okna, czas potwierdzenia jako miara uzupełniająca; ścisły horyzont P01 (strict_horizon=True); okno 2 s, krok 1 s; stała maska, pełna siatka PSD, wcześniejsza luka unieważnia wynik; kandydat w=3 wobec 2/4, próg 90./95. percentyla na niezależnych stabilnych oknach kalibracyjnych; zależność z uwzględnieniem cenzorowania.",
-      "Porównanie modeli na wspólnych podziałach uczestników; kandydackie błędy synchronizacji i utraty okien, bez zamrożonej głównej metryki."
+      "Porównanie modeli na wspólnych podziałach uczestników; kandydackie błędy synchronizacji i utraty okien, bez zamrożonej głównej metryki.",
+      "R01: rozłączne strumienie dopasowania referencji, estymacji percentyla i kwalifikacji; sześć kandydatów 90/95 × 2/3/4. Bramki: dostępność E1 i potwierdzenia stabilnych sond ≥90%, pokrycie sparowanych potwierdzeń ≥90%, różnica wejścia ≤2 s u ≥90% par potwierdzonych; osobne liczniki i bootstrap dzieci. Dla każdej syntetycznej kontroli braku powrotu ≥200 niezależnych pełnych sekwencji, górna granica Wilsona 95% fałszywych potwierdzeń ≤0,10 i ważność ≥90%. Wybór 90 przed 95, następnie 2 przed 3 przed 4; ponowna kwalifikacja jednego wybranego wariantu na nowym zbiorze. Brak uzyskanych wyników i zamrożenia."
     ],
     "validation": "Weryfikacja surowego EEG, zegarów, jednostek, utraty pakietów, artefaktów i EMG; wybrana projektowo główna miara E1: średnia po dzieciach frakcja wszystkich kwalifikowanych epizodów z ważnym wynikiem EEG (obserwacja lub kompletne niepotwierdzenie), cel 90%; kwalifikacja i kalibracja przed zamrożeniem, bramki E1 przed E2."
   },
