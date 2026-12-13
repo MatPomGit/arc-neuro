@@ -30,3 +30,8 @@ Source-by-claim matrix with DOI/metadata provenance, outstanding access blockers
 
 ### Definition of Done
 Provenance-backed feasibility matrix with sample/interval suitability, access restrictions and explicit no-go when incompatible.
+
+
+## Decyzja audytu 2026-12-13
+
+Decyzja naukowa w granicach wersji zamrożonej: pozostawić ARC jako porównawczą, falsyfikowalną operacjonalizację istniejących teorii sprzężenia zwrotnego, nie nowy udowodniony mechanizm ani identyfikację PID u ludzi. Preferować test współczynników H1-P1 i H1-P2 z ustalonym SESOI i Holm nad selekcją modeli wyłącznie przez RMSE; M0/M1 i nieograniczony M2 pozostają konkurentami, M3 ograniczeniem do podpisanej rozbieżności, M4 wrażliwością asymetrii. Nie wymuszać M3, jeśli ograniczenia niezgodne z danymi. Zachować H2 jako moderację kanału działania, H3 jako warunkowy przyrost informacji o recovery, H4/H5 jako odrębne testy, nie wnioski kliniczne. Priorytet przyszłej rewizji: przyjąć istniejące propozycje R01–R06 z T01-evidence-review.md po odrębnej autoryzacji redakcyjnej; nie edytować zamrożonego LaTeX ani bibliografii. Nie zmieniać 50 000 replikacji porównywalnego lagu ani kryteriów; finalne N po istniejącej rekalibracji. Do planu rekrutacji zaokrąglać liczbę osób do wielokrotności 20 z zachowaniem całych par i oddzielnego bufora retencji; nie zaokrąglać w dół liczby par wymaganej przez symulację. Decyzja GO dla porównawczego wkładu teoretycznego w przygotowaniu; odbiór źródeł i status zgłoszenia nadal wymagają weryfikacji. Nie zastępuje niezależnej recenzji.
