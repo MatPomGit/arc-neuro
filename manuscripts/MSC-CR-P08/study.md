@@ -30,3 +30,5 @@
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+E4.0 R02: OLS z efektami stałymi zadań i szkół; 95% CI z korektą małopróbkową i klastrowaniem szkół tylko po kwalifikacji oraz przy ≥20 informatywnych szkołach; poniżej opis bez inferencji. Bootstrap QA całych szkół (2000, seed 808), ten sam warunek 20 szkół; bank sześciu zadań traktowany jako ustalony.

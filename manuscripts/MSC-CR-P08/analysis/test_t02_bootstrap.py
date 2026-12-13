@@ -2,7 +2,7 @@
 import random
 import unittest
 from unittest.mock import patch
-from t02_bootstrap import cluster_ci, _percentile
+from t02_bootstrap import cluster_ci, school_cluster_ci, _percentile
 from t02_scoring import kappa
 
 
@@ -106,6 +106,37 @@ class BootstrapTests(unittest.TestCase):
             cluster_ci({}, "wrong")
         with self.assertRaises(ValueError):
             cluster_ci({}, "binary", repetitions=0)
+
+
+class SchoolBootstrapTests(unittest.TestCase):
+    def test_school_resampling_and_floor(self):
+        schools = {str(i): {"student-" + str(i): [(0, 0), (1, 1)],
+                            "missing-" + str(i): [(None, 0)]}
+                   for i in range(20)}
+        result = school_cluster_ci(schools, "binary", repetitions=100)
+        self.assertEqual(result["ci95"], (1, 1))
+        self.assertEqual(result["schools"], 20)
+        self.assertEqual(result["students"], 40)
+        self.assertEqual(result["missing_pairs"], 20)
+        schools.pop("19")
+        result = school_cluster_ci(schools, "binary", repetitions=100)
+        self.assertEqual(result["status"], "insufficient_schools")
+        self.assertIsNone(result["ci95"])
+
+    def test_whole_school_draws(self):
+        schools = {"a": {"s1": [(0, 0)], "s2": [(1, 1)]},
+                   "b": {"s3": [(0, 1), (1, 0)]}}
+        with patch("t02_bootstrap.random.Random") as rng:
+            rng.return_value.randrange.side_effect = [0, 0, 0, 1, 1, 0, 1, 1]
+            result = school_cluster_ci(schools, "binary", repetitions=4)
+        self.assertEqual(result["valid"], 4)
+        self.assertEqual(result["estimate"], 0)
+        self.assertEqual(result["status"], "insufficient_schools")
+
+    def test_duplicate_student_rejected(self):
+        with self.assertRaises(ValueError):
+            school_cluster_ci({"a": {"s": [(0, 0)]},
+                               "b": {"s": [(1, 1)]}}, "binary")
 
 
 if __name__ == "__main__":
