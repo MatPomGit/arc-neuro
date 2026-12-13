@@ -1,8 +1,8 @@
 # ROADMAP — MSC-ADHD-P01 — Gra zamkniętej pętli: wyzwanie, regulacja i powrót do celu u dzieci z ADHD
 
-ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+Kanoniczny rejestr planu i dowodów; Issues dla usterek i zależności.
 
-Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#45](https://github.com/MatPomGit/arc-neuro/issues/45), niniejszy plan. Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
+Plan prospektywny: [projekt](study.md), [manuskrypt](main.tex), [#45](https://github.com/MatPomGit/arc-neuro/issues/45). Sprawdź dowody; bez duplikacji Issues i zmiany zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#
 
 T02: [projekt](study.md), SAP i manuskrypt 0.1.1; granice braków sond w SAP (`c4d6c4998b7b3bc4d92216a61e4f08144d4a5ab2`), test algebraiczny syntetyczny PASS; kalibracja, odbiór i zamrożenie otwarte.
 
-T02 (2026-12-13): [plan kalibracji, sekcje 11.1–11.2](contracts/docs/recovery_metric_calibration_plan.md), commit `cbb4367ae3d14e7d4d5f9f35aafd07f90e915bc7`: wspólne okno obserwacji niezależne od wyniku kandydata, jawna dostępność przy wcześniejszym zakończeniu, mianownik wszystkich core-eligible, nominacja delta=0,50 i w=3 wyłącznie jako kandydat inżynierski; 20 s pozostaje wartością syntetyczną. Brak optymalizacji klinicznej i automatycznego zamrożenia. T02 PARTIAL: kalibracja, horyzont i odbiór miary, prawa EDI oraz zgody pozostają nierozstrzygnięte. T03 zależy od T02; nie zmieniono kontrolera ani statusu badań. Walidacja CI i recenzja osobno w PR #138.
+T02 (13 XII): [kalibracja, §11.1–11.2](contracts/docs/recovery_metric_calibration_plan.md), [PR #138](https://github.com/MatPomGit/arc-neuro/pull/138): E5-138-01/02, braki końcówki, skrajne bramki siatki; 9 testów syntetycznych PASS. Bez zamrożenia.
 
 ## Ustalenia historyczne (2026-11-30/12-01)
 
