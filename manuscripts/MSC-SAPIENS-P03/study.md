@@ -6,7 +6,7 @@
 
 **Przedmiot:** Odbiór zachowania humanoida na nagraniu wideo.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Marginalna różnica prawdopodobieństwa rozpoznania celu ruchu. Prospektywna decyzja: main.tex i study.yaml.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-SAPIENS-P01`.

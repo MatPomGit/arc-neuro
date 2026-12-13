@@ -3,7 +3,7 @@
   "schema_version": 1,
   "paper_id": "MSC-SAPIENS-P03",
   "study_type": "empirical",
-  "research_question": "Czy warianty naturalności ruchu humanoida wpływają na rozpoznawanie celu ruchu?",
+  "research_question": "Czy informacja kierunkowa w ruchu przygotowawczym zwiększa trafność rozpoznania celu przed ruchem właściwym?",
   "hypotheses": [
     {
       "id": "H1",
@@ -13,21 +13,22 @@
   ],
   "design": {
     "type": "Warianty tego samego ruchu z kontrolą kadru, czasu i prędkości.",
-    "unit_of_analysis": "Osoba i klip",
+    "unit_of_analysis": "obserwator × źródłowy ruch",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Różnica prawdopodobieństw poprawnego rozpoznania celu",
-      "unit": null,
-      "definition": "Kontrast prawidłowej odpowiedzi między wariantami ruchu."
+      "name": "Marginalna różnica prawdopodobieństwa rozpoznania celu ruchu",
+      "unit": "różnica ryzyk",
+      "definition": "Poprawność w warunku zgodnego przygotowania minus poprawność w warunku bez informacji kierunkowej."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Model logistyczny z krzyżowaniem osoby i klipu; subiektywna przewidywalność i intencjonalność wtórnie."
+      "Model logistyczny z krzyżowaniem osoby i klipu; subiektywna przewidywalność i intencjonalność wtórnie.",
+      "Wybrano sparowany bank klipów z ruchami do dwóch zrównoważonych celów, rzeczywisty cel znany z pełnego niewyświetlanego nagrania. Dwa warunki: przygotowanie zgodne kierunkowo i przygotowanie niedostarczające informacji kierunkowej, z identycznym kadrem i momentem odcięcia przed ruchem właściwym. Nie nazywać tego kontrastem naturalności ani intencjonalności. Obserwator otrzymuje jedną wersję danego ruchu; losowanie warunku i równoważenie celu/strony oraz źródła klipu. Niezależni oceniający sprawdzają brak niezamierzonej wskazówki, równoważność czasową i czytelność; pilotaż 20 osób wyłącznie po zgodach. Główny kontrast marginalnej różnicy poprawności, model logistyczny z efektami obserwatora i źródłowego ruchu, standaryzacja po banku i bootstrap osób dla wnioskowania warunkowego; generalizacja na nowe ruchy wymaga niezależnych klipów i osobnej kalibracji niepewności. Roboczy cel planowania 0,10 różnicy ryzyka; N po symulacji zależności, braków i liczby niezależnych klipów, w wielokrotnościach 20. Wtórnie przewidywalność i intencjonalność. Nie utożsamiać oceny nagrania z reakcją podczas interakcji fizycznej P01. HOLD i prawa do klipów bez zmian."
     ],
     "validation": "Zamrożenie estymandu, rubryki, jakości i braków przed danymi."
   },

@@ -10,3 +10,5 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+Decyzja projektowa 2026-12-13: Różnica marginalnego log-score odpowiedzi na odłożonych osobach. [Manuskrypt](main.tex), [formalny plan](study.yaml). HOLD zachowany do audytu źródeł i kwalifikacji T01; nie zmienia statusu ani zgód.
