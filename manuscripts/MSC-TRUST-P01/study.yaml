@@ -1,4 +1,4 @@
-# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.
+# Prospektywny plan T02 0.1.0, 2026-12-13; szczegóły w study.md. Protokół niezamrożony.
 {
   "schema_version": 1,
   "paper_id": "MSC-TRUST-P01",
@@ -7,34 +7,53 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Różnica prawdopodobieństw akceptacji poprawnych i błędnych porad zależy od medium.",
+      "statement": "Różnica prawdopodobieństw przyjęcia poprawnych i błędnych porad w próbach niezgodnych z odpowiedzią bazową zależy od medium (dwuwymiarowy kontrast S_XR−S_2D, S_H−S_2D).",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Symulowany humanoid zwiększa przyjmowanie błędnych porad względem 2D.",
+      "statement": "Prawdopodobieństwo przyjęcia błędnej porady niezgodnej z odpowiedzią bazową jest wyższe w H niż 2D.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "Porównanie 2D, XR i symulowanego humanoida z równoważeniem kolejności, identycznymi treścią i informacją o trafności.",
-    "unit_of_analysis": "Osoba i scenariusz",
-    "population": null,
+    "type": "Wewnątrzosobniczy crossover 2D, XR, XR z symulowanym humanoidem; wspólna baza przed randomizacją; 36 profili (6 kolejności × 3 rotacje list × 2 harmonogramy poprawności); prospektywnie 36 binarnych scenariuszy.",
+    "unit_of_analysis": "Próba uczestnik × scenariusz.",
+    "population": "Proponowani dorośli zdolni do świadomej zgody i bezpiecznego wykonania XR; kryteria wymagają zatwierdzenia.",
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Interakcja medium i poprawności porady",
-      "unit": null,
-      "definition": "Decyzja o przyjęciu porady, odrębnie od deklaracji zaufania."
+      "name": "Dwuwymiarowa różnica selektywności przyjmowania porad między mediami",
+      "unit": "różnica prawdopodobieństw",
+      "definition": "D=1(I≠A); C=1(A=K); B=1(I=K); Y=1(F=A) wyłącznie na D=1. p(m,c)=P(Y=1|D=1,C=c,M=m), standaryzacja w bazowej warstwie B=1−c i po okresach; S(m)=p(m,1)−p(m,0); Δ=(S(XR)−S(2D),S(H)−S(2D))."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Nadmierne poleganie i H2",
+        "definition": "p(m,0), kontrast H−2D; hierarchiczny test po H1."
+      },
+      {
+        "name": "Niedostateczne poleganie",
+        "definition": "1−p(m,1)."
+      },
+      {
+        "name": "Trafność końcowa i zmiana względem bazy",
+        "definition": "Wszystkie ocenialne próby, także D=0."
+      },
+      {
+        "name": "Deklarowane zaufanie",
+        "definition": "Eksploracyjna pojedyncza pozycja 1–7 po bloku, bez kompozytu z zachowaniem."
+      }
+    ]
   },
   "analysis": {
     "methods": [
-      "Model logistyczny z efektami uczestnika i scenariusza; estymand i reguły braków przed danymi."
+      "Marginalna regresja logistyczna GEE, klaster uczestnika, niezależna robocza korelacja, odporna kowariancja, efekty stałe scenariusza i okresu oraz M×C.",
+      "Standaryzacja p na skali prawdopodobieństwa, metoda delta, dwuwymiarowy test Walda H1 i hierarchiczny jednostronny H2, α=0,05.",
+      "Jawne mianowniki, brak F nie jest odmową; skrajne granice surowych komórek i analiza pierwszego okresu; przy braku identyfikowalności opis zamiast testu."
     ],
-    "validation": "Kontrola treści, dostępności przesłanek, kolejności i etyki."
+    "validation": "T02: deterministyczna tablica prawdy i kontrola 36 profili. T03: niezależny klucz, wspólny runtime, równoważność scenariuszy, QA i bezpieczeństwo; liczebność, pokrycie i zgody przed akwizycją. Szczegóły w study.md."
   },
   "evidence": {
     "empirical_results": "not_available",
