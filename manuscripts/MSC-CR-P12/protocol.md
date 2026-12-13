@@ -10,6 +10,8 @@ T0 i T1 podczas pierwszej wizyty, T2 po 14 dniach (dopuszczalne dni 12–16). T0
 
 Trening i kontrola po ok. 12 minut i osiem osobnych ćwiczeń. Trening pokazuje poprawne i błędne rekomendacje, ćwiczy najpierw samodzielny wybór, potem sprawdzenie warunków, kryterium i uzasadnienia. Stosuje kontrprzykłady oraz informację, dlaczego warto przyjąć poradę poprawną. Kontrola ćwiczy odczyt jawnej etykiety lub jednostki z tej samej karty i dostaje równoważną długością informację zwrotną do tego zadania, bez instrukcji weryfikacyjnych. Oceniający klucze i osoby analizujące zaślepione względem etykiet grup do wykonania zamrożonego skryptu.
 
+Efekt planistyczny 0,20 d′; N=640 wyłącznie scenariusz do kwalifikacji, gdyż historyczne obliczenia nie gwarantują mocy 0,80 w całym zakresie. Przed zamrożeniem wybrać najmniejsze N podzielne przez 20 zapewniające moc co najmniej 0,80 w uprzednio określonych wiarygodnych warunkach, przy skalibrowanym błędzie I rodzaju i estymatorze właściwego modelu probitowego; zachować istniejące kryteria diagnostyczne. Pilotaż nie służy do wybierania efektu na podstawie obserwowanej różnicy ramion.
+
 ## Materiały i pilotaż
 
 Bank kandydacki obejmuje mobilność, ekologię i wyposażenie oraz po trzy zestawy po 16 pozycji. Dla każdego scenariusza zachowano jeden klucz i symetryczny szablon rady. Scenariusze są fikcyjne i pozbawione stawki. W każdej domenie skrzyżować format z rodziną błędu, aby oszacować wpływ zmiany prezentacji niezależnie od zmiany tematyki. Obecny bank parametryczny pozwala zweryfikować logikę i prototyp. Przed badaniem głównym trzeba rozszerzyć zróżnicowanie treści, przygotować osobną pulę ćwiczeń i pytań wiedzy, zwłaszcza pozycje dotyczące podstawy porównania i niepełnego dowodu, oraz sprawdzić podobieństwo form. Wynik z obecnych równoległych reguł uzasadnia wąski transfer międzydziedzinowy.
@@ -47,8 +49,3 @@ Zgody i listę kontaktową przechowywać oddzielnie na zatwierdzonej infrastrukt
 ## Zamrożenie i wdrożenie
 
 OSF przed pierwszą randomizacją badania głównego. Zarejestrować hipotezy, estymand, regułę zatrzymania rekrutacji, wersję i hash banku, warunki analizy braków, skrypt mocy właściwego estymatora, kolejność analizy oraz status etyczny. Zapisać odstępstwa osobno, z datą i uzasadnieniem. JATOS obsługuje własny HTML/JS i integrację z jsPsych. Bezpłatny publiczny hosting wymaga niezależnego potwierdzenia zgodności z uzgodnionym planem danych; preferowana jest zatwierdzona instancja instytucjonalna. Prototyp lokalny uruchamia się przez `python materials.py > items.json`, a następnie `python -m http.server 8000` w katalogu projektu. Nie ma serwerowej randomizacji, uwierzytelniania powrotu ani zapisu uczestników.
-
-
-## Decyzja audytu 2026-12-13
-
-Decyzja projektowa: 20 wywiadów poznawczych, odrębny pilotaż 80 osób. Efekt planistyczny 0,20 d′; N=640 wyłącznie scenariusz do kwalifikacji, gdyż historyczne obliczenia nie gwarantują mocy 0,80 w całym zakresie. Przed zamrożeniem wybrać najmniejsze N podzielne przez 20 zapewniające moc co najmniej 0,80 w uprzednio określonych wiarygodnych warunkach, przy skalibrowanym błędzie I rodzaju i estymatorze właściwego modelu probitowego; zachować istniejące kryteria diagnostyczne. Pilotaż nie służy do wybierania efektu na podstawie obserwowanej różnicy ramion.
