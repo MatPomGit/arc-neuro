@@ -6,9 +6,9 @@
 
 **Przedmiot:** Naturalne prompty uczniów a ujawnianie założeń i jakość własnego uzasadnienia.
 
-- **Proponowany wynik główny:** Liczba nieujawnionych założeń oraz jakość bezpośredniego uzasadnienia
+- **Proponowany wynik główny:** jakość bezpośredniego uzasadnienia Q (0–8); predyktor p=A/K, odsetek ujawnionych przesłanek. H1: wyższy p współwystępuje z wyższym Q. Jednostka: uczeń × zadanie.
 - **Zakres i odrębność:** Miarą nie jest opóźniony transfer osądu w P10, lecz analiza uzasadnienia konkretnej odpowiedzi ucznia.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Metodologia:** [kanoniczny protokół T01–T02](protocol/coding.md) określa prospektywny estymand (zmiana Q na wzrost p o 0,10), rubrykę, model mieszany i kontrolę jakości koderów. Zgodność koderów jest miarą QA, nie wynikiem głównym. Próba, ocena treściowa, rzeczywista zgodność, zamrożenie i zgody pozostają nieustalone. Nie uzyskano wyników empirycznych.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
 ## Stanowisko badawcze

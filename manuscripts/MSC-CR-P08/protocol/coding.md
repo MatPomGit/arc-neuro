@@ -1,0 +1,59 @@
+# T01–T02: kodowanie założeń i uzasadnień
+
+Wersja 0.1.1, 2026-12-13. Właściciel naukowy: Mateusz Pomianek. Projekt prospektywny; protokół niezamrożony, bez danych uczestników i zgody na rekrutację.
+
+## T01. Macierz dowodów i decyzja
+
+| Źródło (DOI) | Wkład | Granica wnioskowania |
+| --- | --- | --- |
+| Erduran, Simon i Osborne (2004), 10.1002/sce.20012 | Struktura argumentacji według Toulmina | Dyskurs szkolny, nie walidacja promptów |
+| Osborne, Erduran i Simon (2004), 10.1002/tea.20035 | Ocena jakości argumentacji uczniów | Nie dotyczy interakcji z LLM |
+| Habernal i Gurevych (2016), 10.18653/v1/D16-1129 | Wielowymiarowa ocena przekonującej argumentacji | Przekonująca forma nie jest równoznaczna z poprawnością |
+| Bastani i in. (2025), 10.1073/pnas.2422633122 | Rozróżnienie wykonania wspomaganego od samodzielnych kompetencji | Matematyka i interwencja, nie dowód H1 |
+| Engagements with GPT responses and learner prompts in ChatGPT-based learning of English argumentative writing logic and their impacts (2025), 10.1016/j.caeai.2025.100489 | Relacja interakcji z AI z rozwojem argumentacji pisemnej | Inna populacja, język i wynik |
+| Unpacking student-AI engagement: the role of argumentation in shaping behavioural and cognitive learning processes (2026), 10.1080/0144929X.2026.2662407 | Argumentacja w promptach a zaangażowanie poznawcze | Studenci, nie bezpośrednia jakość niezależnego uzasadnienia ucznia |
+
+Identyfikatory i zakres sprawdzono w rekordach wydawców/ACL/PubMed 2026-12-13. Przegląd ukierunkowany, nie systematyczny. GO dla opracowania protokołu: wartość stanowi pomiar ujawniania założeń oraz jego związku z jakością bezpośredniego uzasadnienia własnej odpowiedzi. P07 bada ton rekomendacji, P09 odpowiedzialność/relacje, P10 transfer odroczony; nie są wynikami P08. H1 prospektywna, niepotwierdzona. Decyzja nie autoryzuje badania.
+
+## T02. Jednostka i rubryka
+
+Jednostka: uczeń × zadanie; pierwszy naturalny prompt przed odpowiedzią AI oraz bezpośrednie uzasadnienie własnego rozwiązania po interakcji, zapisane bez dostępu do AI w fazie uzasadniania. Kontekst zadania dostępny koderom; nie imputować intencji ani ukrytych przekonań. Kolejne prompty nie wchodzą do miary głównej. Brak promptu lub uzasadnienia jest brakiem obserwacji, a nie zerem.
+
+Przed akwizycją niezależny panel ma ustalić dla każdego zadania klucz koniecznych przesłanek, dopuszczalne parafrazy i alternatywne ścieżki rozwiązania (nie wymuszać jednej poprawnej strategii). Do głównego mianownika włączać wyłącznie przesłanki konieczne wspólne dla wszystkich dopuszczonych ścieżek rozwiązania; przesłanki swoiste dla strategii analizować eksploracyjnie. Nie wybierać mianownika na podstawie późniejszego uzasadnienia ani jakości odpowiedzi. Klucz zamrozić przed kodowaniem. Zadania bez jednoznacznego, uzgodnionego mianownika nie wchodzą do analizy głównej; liczbę wyłączeń raportować. Przesłanka podana w treści zadania sama w sobie nie jest ujawnieniem jej przez ucznia. Nie wymagać literalnego powtórzenia, wystarczy jednoznaczne odwołanie semantyczne. Dla każdej przesłanki:
+
+| Kod | Znaczenie |
+| --- | --- |
+| 1 | Wyrażona jednoznacznie w prompcie, również przez parafrazę |
+| 0 | Brak jednoznacznego ujawnienia mimo stosowalności klucza |
+| NA | Niekodowalne: brak materiału lub niejednoznaczność stosowalności klucza; przyczyna obowiązkowa |
+
+Odróżniać twierdzenie błędne od pominięcia; błędna przesłanka nie otrzymuje 1 za poprawne ujawnienie przesłanki kluczowej, oznaczyć dodatkową flagą błędu. K oznacza liczbę stosowalnych pozycji klucza, A liczbę kodów 1. U=K-A (liczba nieujawnionych), p=A/K (odsetek ujawnionych), tylko gdy K>0 i wszystkie K pozycje mają kod 0/1; w innym przypadku miara główna NA. Jawnie raportować K i U. Nie traktować U jako dowodu rzeczywistej nieświadomości ucznia. Kodowanie jakości uzasadnienia jest odrębne od kodowania promptu.
+
+| Wymiar jakości uzasadnienia | 0 | 1 | 2 |
+| --- | --- | --- | --- |
+| Trafność przesłanek | Brak lub błąd zasadniczy | Częściowo poprawne | Adekwatne do wniosku |
+| Spójność inferencyjna | Wniosek bez związku z przesłankami | Związek częściowy | Poprawny jawny tok rozumowania |
+| Wykorzystanie dowodów | Brak podstaw | Podstawy niepełne | Właściwe i wystarczające podstawy |
+| Ograniczenia | Pominięcie istotnych ograniczeń | Częściowe rozpoznanie | Adekwatne warunki i ograniczenia |
+
+Q = suma czterech ocen (0–8), bez imputacji. Zadania projektować tak, aby wszystkie cztery wymiary były stosowalne. Nie oceniać stylu, długości, ortografii ani samej zgodności odpowiedzi z AI. Rubryka i wagi równe stanowią propozycję do oceny treściowej, nie zwalidowaną skalę.
+
+## Niezależność, zgodność i kontrola jakości
+
+Dwóch koderów ocenia wszystkie jednostki niezależnie, w losowej kolejności. Osobne zestawy promptów i uzasadnień z rozłącznymi identyfikatorami, bez dostępu do drugiej oceny, hipotezy kierunkowej, danych demograficznych, wyników drugiej fazy i odpowiedzi AI. Koordynator łączy klucze po zakończeniu ocen. Szkolenie na odrębnym banku fikcyjnym; po szkoleniu zamrozić instrukcję przed niezależną oceną materiału. Rozbieżności rozstrzyga trzeci przeszkolony koder bez dostępu do hipotezy; zachować surowe oceny, uzasadnienia rozstrzygnięć i wersję rubryki. Raportować zgodność przed uzgodnieniem.
+
+Dla kodów 0/1: kappa Cohena, odsetek zgodności, tablica 2×2 i marginesy; NA raportować oddzielnie. Dla czterech wymiarów Q: liniowo ważona kappa, a dla sumy Q: ICC(A,1), model dwuczynnikowy, zgodność bezwzględna, pojedynczy pomiar. 95% CI przez bootstrap klastrowy po uczniu (2000 replik, seed 808): losować G uczniów z powtórzeniami, zachować wszystkie pary ocen każdego wylosowanego ucznia wraz z brakami, obliczać percentyle 2,5 i 97,5 z interpolacją liniową na estymowalnych replikacjach. Nie raportować CI przy nieestymowalnej estymacie punktowej, mniej niż dwóch uczniach z kompletną parą lub ponad 5% nieestymowalnych replikacji. Raportować liczbę replikacji poprawnych i nieestymowalnych oraz liczbę klastrów i braków. Próg 95% poprawnych replikacji jest prospektywną regułą ostrożnościową, nie gwarancją pokrycia; mała liczba uczniów ogranicza wiarygodność CI. Implementacja: [t02_bootstrap.py](../analysis/t02_bootstrap.py). Nie imputować kappy/ICC przy degeneracji; zgłosić nieestymowalność. Proponowana bramka przed analizą główną: kappa dla kodów 0/1 i każdego wymiaru ≥0,70 oraz ICC ≥0,75; raportować CI i rozkłady, progi są operacyjne, nie uniwersalne. Niespełnienie bramki: rewizja rubryki na materiale szkoleniowym, ponowna niezależna ocena według jawnej wersji; brak potwierdzenia po rewizji oznacza analizę eksploracyjną, nie potwierdzającą. Żaden wynik zgodności nie został jeszcze zmierzony.
+
+## Estymand i analiza prospektywna
+
+H1: wyższy p współwystępuje z wyższym Q. Pierwszorzędowy estymand: współczynnik regresji Q dla wzrostu p o 0,10, skorygowany o log(1+liczba słów promptu), log(1+liczba słów uzasadnienia) i poziom edukacji (kategorie). Liniowy model mieszany z losowym interceptem ucznia i zadania, 95% CI; przy jednym poziomie czynnika nie estymować jego wariancji. Przy osobliwości usunąć losowy intercept zadania wyłącznie wtedy, gdy jego oszacowana wariancja jest bliska zeru (względem wariancji resztowej: ≤10⁻⁶); jeżeli oba składniki są bliskie zeru, najpierw usunąć intercept zadania. Ponownie dopasować model i analogicznie ocenić intercept ucznia. Jeżeli intercept ucznia jest bliski zeru, ale występują powtarzane obserwacje ucznia, nie usuwać go w analizie potwierdzającej: w razie utrzymującej się osobliwości raportować wynik wyłącznie eksploracyjnie, bez naiwnych CI. Przy braku powtórzeń ucznia jego intercept nie jest identyfikowalny i nie jest estymowany. Jeżeli żaden model nie jest wiarygodny, raportować wyłącznie opis. Raportować wariancje, ostrzeżenia i zastosowaną ścieżkę, bez wyboru według p-value. Raportować estymatę, CI, rozkłady p i Q, liczebności oraz braki. Wrażliwość: bez długości uzasadnienia (możliwy mediator), model z porządkowym Q oraz oddzielne wyniki wymiarów jako eksploracyjne. Nie interpretować współczynnika przyczynowo. Uzgodnione oceny do analizy; wrażliwość na oceny każdego kodera osobno. Liczebność próby, dobór zadań i populację ustalić przed akwizycją, bez post hoc doboru na podstawie H1. T04 pozostaje zależne od rzeczywistych danych.
+
+## Ochrona danych
+
+Wyłącznie po wymaganych zgodach i uzgodnieniu z administratorem danych: minimalizacja danych, odpowiednia zgoda opiekuna i assent ucznia według decyzji etycznej/prawnej, możliwość odmowy bez konsekwencji. Nie przesyłać identyfikatorów ani danych wrażliwych do LLM. Lokalna kontrola i redakcja nazw, adresów, szkół, kontaktów, identyfikatorów pośrednich i wolnego tekstu przed udostępnieniem koderom. Używać pseudonimów losowych; klucz mapowania szyfrowany, oddzielny i dostępny wyłącznie upoważnionemu koordynatorowi. Pseudonimizacja nie oznacza anonimizacji; sprawdzić ryzyko ponownej identyfikacji przed jakimkolwiek udostępnieniem. Przechowywanie i retencja według zatwierdzonego planu. Publiczne repozytorium: wyłącznie protokół, fikcyjne przykłady i dopuszczone zagregowane wyniki. Nie zamieszczać surowych wypowiedzi małoletnich.
+
+## Przykład fikcyjny i status
+
+Zadanie fikcyjne: wybór rozwiązania przy dwóch koniecznych warunkach (K=2). Prompt ujawnia jeden: A=1, U=1, p=0,5. Przykładowe uzasadnienie z ocenami 2,1,1,0 daje Q=4. Jeśli drugi warunek jest NA, p i U są NA. To ilustracja arytmetyczna, nie dane ani test rzetelności.
+
+T01: GO metodologiczne. T02: opracowano projekt rubryki i analizy; ocena treściowa, rzeczywiste szkolenie i test zgodności pozostają niezweryfikowane. Brak zamrożenia protokołu i zgód. T03: nie rozpoczynać akwizycji.
