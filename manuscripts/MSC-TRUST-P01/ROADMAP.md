@@ -10,7 +10,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | T04 | Oszacować kontrast kalibracji polegania między mediami, oddzielając go od deklarowanego zaufania. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: T03, kwalifikacja runtime, banku, liczebności i zgód; pomiary HOLD. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, kwalifikacja runtime i banku, finalizacja założeń liczebności i zgody; pomiary HOLD. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz odrębności i wykonalności (2026-12-13)
 
@@ -49,3 +49,7 @@ Kryterium dokumentacyjne spełnione: [study.md](study.md) (protokół 0.1.0), [s
 ## T03. QA offline (2026-12-13)
 
 [Procedura i dowody](protocol/README.md), [kod](protocol/qa.py): 36 zadań, 36 profili, replay; Python 4/4 PASS, zdalny blob zgodny. Runtime XR UNAVAILABLE do weryfikacji (lokalna polityka Chromium); aparatura i ocena banku NOT_VERIFIED. Brak danych, zgód i finalnego runtime; T03 pozostaje otwarte. Kontynuacja: wyłącznie dozwolone przygotowanie, bez akwizycji.
+
+## T03. Planowanie syntetyczne
+
+[POWER-T03-001](analysis/README.md): 2400 replikacji, 3/3 testy PASS; kod i CSV zgodne z lokalnymi hashami. Określono bramkę pokrycia; N niezatwierdzone. Sufit i MNAR ograniczają wnioskowanie. T03 nadal HOLD; bez akwizycji.
