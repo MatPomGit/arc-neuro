@@ -31,3 +31,5 @@ Oddzielnie wygenerowano 640 fikcyjnych osób (160 na grupę), 15360 obserwowanyc
 Checkpoint T03-ID-0001, seed 31003, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, OPENBLAS_NUM_THREADS=1. Uruchomienie python analysis/identification_t03.py; wynik results/identification_t03.txt. Lokalne asercje PASS. SHA256 kodu 4ab25d30e8194264088d40b803d5719a06bfe8272d7a937764cb7f89007afe17; wyniku bd75580a7c685476e8da15da866758655196ad220fdf716f4001092dadf88cec.
 
 Decyzja: GO dla dalszego przygotowania specyfikacji przy warunkowej identyfikacji, DEFER dla pilotażu/badania bez zatwierdzenia kotwic, docelowej implementacji, zasobów i zgód. T03 PARTIAL, T04 nadal niedopuszczalne. Nie pozyskano danych ani zgód.
+
+Aktualizacja T03-EST-0001: [prototyp ordinalnego ULS](estimate_t03.md) przetestowany na danych syntetycznych dla czterech grup pilotażu; nie jest wdrożeniem WLSMV ani docelowym wnioskowaniem. Braki zwykłe, korekta klastrowa i rozszerzenie o warunek nadal wymagają kwalifikacji.

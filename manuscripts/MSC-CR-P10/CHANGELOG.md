@@ -23,3 +23,7 @@ Deterministyczny model naboru z hierarchią szkół, plan niezależnego pilotaż
 ### 2026-12-13: uzupełnienie projektowe T03/identyfikacja
 
 Audyt rzędu jakobianu modelu ordinalnego, test masek braków strukturalnych i korekta specyfikacji pomiaru. Bez zmiany estymandu, liczebności, zgód i statusu naukowego.
+
+### 2026-12-13: uzupełnienie projektowe T03/estymator
+
+Ordinalny estymator punktowy ULS, odzyskiwanie parametrów i wrażliwość na naruszenie kotwicy w dwóch scenariuszach syntetycznych, kontrola masek. Bez zmiany liczebności, estymandu, statusu naukowego i zgód.
