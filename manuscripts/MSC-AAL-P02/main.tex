@@ -26,7 +26,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.11, 2026-12-02}
+\date{Szkic naukowy, wersja 0.1.12, 2026-12-13}
 
 \begin{document}
 
@@ -34,7 +34,7 @@
 
 \begin{abstract}
 
-Projekt dotyczy warunków, w których kontekstowa adaptacja interfejsu inteligentnego domu może zmieniać subiektywne wymagania umysłowe użytkownika. Rozpatrzono dwa konkurencyjne mechanizmy: ograniczenie wyszukiwania informacji oraz zwiększenie kosztów ponownej orientacji po zmianach układu. Na podstawie wybranych badań nad adaptacyjnymi menu, ergonomią interfejsów Smart Home i obciążeniem zadaniem przedstawiono prospektywny projekt eksperymentu w symulacji 2D. Proponowane porównanie interfejsu statycznego i adaptacyjnego uwzględnia złożoność zadania, poprawność kontekstu i stabilność kontrolek. Przedstawiono hipotezy, możliwe wskaźniki, plan analiz oraz ograniczenia trafności wnioskowania. Praca ma charakter koncepcyjny: nie przeprowadzono własnych pomiarów ani analiz empirycznych, a proponowany protokół i punkt końcowy Mental Demand NASA-TLX wymagają zatwierdzenia.
+Projekt dotyczy warunków, w których kontekstowa adaptacja interfejsu inteligentnego domu może zmieniać subiektywne wymagania umysłowe użytkownika. Rozpatrzono dwa konkurencyjne mechanizmy: ograniczenie wyszukiwania informacji oraz zwiększenie kosztów ponownej orientacji po zmianach układu. Na podstawie wybranych badań nad adaptacyjnymi menu, ergonomią interfejsów Smart Home i obciążeniem zadaniem przedstawiono prospektywny projekt eksperymentu w symulacji 2D. Proponowane porównanie interfejsu statycznego i adaptacyjnego uwzględnia złożoność zadania, poprawność kontekstu i stabilność kontrolek. Przedstawiono hipotezy, możliwe wskaźniki, plan analiz oraz ograniczenia trafności wnioskowania. Przedstawiono również wyniki technicznej weryfikacji demonstratora 2D i wstępnej analizy precyzji. Nie przeprowadzono badania z uczestnikami; proponowany protokół i punkt końcowy Mental Demand NASA-TLX wymagają zatwierdzenia.
 
 \end{abstract}
 
@@ -211,11 +211,11 @@ Każdy scenariusz powinien definiować stan początkowy, cel, zbiór dostępnych
 
 \subsection{Aparatura i środowisko badawcze}
 
-Zakłada się wykorzystanie symulatora Smart Home 2D działającego na komputerze z ekranem i standardowym urządzeniem wskazującym. Nie wybrano jeszcze implementacji, konfiguracji sprzętowej ani oprogramowania do rejestracji zdarzeń. Dokumentacja przyszłej aparatury powinna obejmować parametry ekranu, rozdzielczość, sposób obsługi, wersję symulatora, opis scenariuszy i zestaw jawnych reguł adaptacji. Przed użyciem konieczne będą testy zgodności rejestrowanych zdarzeń z faktycznymi działaniami użytkownika oraz ocena dostępności i równoważności obu interfejsów.
+Zakłada się wykorzystanie symulatora Smart Home 2D działającego na komputerze z ekranem i standardowym urządzeniem wskazującym. Zaimplementowano lokalny demonstrator referencyjny w Pythonie z interfejsem Tkinter, deterministycznym odtwarzaniem zdarzeń, monotonicznym zegarem oraz transakcyjnym zapisem SQLite. Konfiguracja docelowego stanowiska nie została jeszcze zakwalifikowana. Dokumentacja przyszłej aparatury powinna obejmować parametry ekranu, rozdzielczość, sposób obsługi, wersję symulatora, opis scenariuszy i zestaw jawnych reguł adaptacji. Przed użyciem konieczne będą testy zgodności rejestrowanych zdarzeń z faktycznymi działaniami użytkownika oraz ocena dostępności i równoważności obu interfejsów.
 
 Przewidywany eksperyment nie wymaga z definicji EEG, okulografii, kamer ani czujników biometrycznych. Ewentualne użycie takich urządzeń stanowiłoby osobną decyzję metodologiczną, wymagającą wskazania uzasadnienia, walidacji technicznej i dodatkowej oceny prywatności. Nie deklaruje się dostępności ani zweryfikowanego działania żadnego urządzenia pomiarowego.
 
-Przed badaniem należy sprawdzić osiągalność celu w każdym wariancie, zgodność prezentacji z regułami, stabilność kontrolek w S, A i B, reset symulacji oraz poprawność pomiaru czasu. Symulator powinien rozdzielać model urządzeń, reguły kontekstowe, prezentację i rejestr zdarzeń. Nie potwierdzono wykonania tych testów.
+Przed badaniem należy sprawdzić osiągalność celu w każdym wariancie, zgodność prezentacji z regułami, stabilność kontrolek w S, A i B, reset symulacji oraz poprawność pomiaru czasu. Symulator powinien rozdzielać model urządzeń, reguły kontekstowe, prezentację i rejestr zdarzeń. Dla podstawowych wariantów S i A wykonano automatyczne testy symulatora, interfejsu, akwizycji i kwalifikacji programowej; ich zakres i ograniczenia przedstawiono w sekcji wyników. Warianty dodatkowe B i C nie należą do odebranego demonstratora.
 
 \subsection{Pomiary i jakość danych}
 
@@ -304,13 +304,29 @@ Dla H1 proponuje się dwustronny poziom błędu pierwszego rodzaju 0,05 i 95-pro
 
 Proponuje się symulacyjne planowanie liczebności dla docelowego schematu pomiarów powtarzanych. Scenariusze symulacji powinny uwzględniać minimalny efekt praktyczny, wariancję między uczestnikami i scenariuszami, korelację pomiarów, liczbę prób na warunek, rozkład braków danych oraz docelową precyzję lub moc. Parametry muszą pochodzić z uzasadnionych założeń lub niezależnego pilotażu; nie określono jeszcze ich wartości. Należy ocenić wrażliwość planowanej liczebności na niepewność parametrów oraz wykonalność dodatkowych wariantów B i C. Symulacje służyłyby projektowaniu badania, nie ocenie rzeczywistej skuteczności adaptacji.
 
-Przed badaniem głównym należy zamrozić definicje zmiennych, kontrasty, plan obsługi braków, kryteria diagnostyczne, hierarchię testów i procedurę odtwarzania obliczeń. Kod analityczny powinien wykorzystywać wersjonowane zależności, jawne ziarna dla operacji losowych oraz testy na danych syntetycznych jednoznacznie oznaczonych jako syntetyczne. Nie przeprowadzono jeszcze takich symulacji ani analiz.
+Przed badaniem głównym należy zamrozić definicje zmiennych, kontrasty, plan obsługi braków, kryteria diagnostyczne, hierarchię testów i procedurę odtwarzania obliczeń. Kod analityczny powinien wykorzystywać wersjonowane zależności, jawne ziarna dla operacji losowych oraz testy na danych syntetycznych jednoznacznie oznaczonych jako syntetyczne. Przeprowadzono wstępną symulację precyzji uproszczonego kontrastu wewnątrzosobniczego, opisaną w sekcji wyników. Nie zastępuje ona planowania docelowego modelu mieszanego z parametrami kalibracyjnymi.
 
 Wyniki przyszłego badania powinny obejmować liczby uczestników i prób, braki danych, rozkłady zmiennych, oszacowania efektów, miary niepewności, diagnostykę modeli i ograniczenia interpretacyjne. Należy zachować wersję kodu analitycznego i schemat danych umożliwiający odtworzenie obliczeń z prawnie i etycznie dopuszczonego materiału. Na obecnym etapie nie istnieje zatwierdzony plan analizy ani materiał empiryczny pozwalający wykonać te obliczenia.
 
 \section{Wyniki}
 
-Artykuł pozostaje szkicem koncepcyjnym oznaczonym jako IDEA / SOURCE\_PLANNED\_ARTICLE. W udostępnionych i odczytanych materiałach artykułu nie udokumentowano zebranych obserwacji, przeprowadzonych pomiarów ani obliczeń statystycznych. Nie ma zatem podstaw do przedstawiania liczebności próby, średnich, wielkości efektów, wartości prawdopodobieństwa, przedziałów ufności ani rozstrzygnięć hipotez. Sekcja zostanie opracowana wyłącznie na podstawie przyszłych danych o zweryfikowanym pochodzeniu i wykonanych analiz, po spełnieniu odpowiednich wymogów etycznych i organizacyjnych.
+\subsection{Weryfikacja demonstratora bez uczestników}
+
+Opracowano cztery referencyjne scenariusze obejmujące oświetlenie i wentylację, po dwa na każdy poziom złożoności. Warianty S i A mają identyczne dostępne działania i przejścia stanów; różni je wyróżnienie kontekstowe. Techniczny wzorzec przydziału obejmuje osiem slotów (cztery sekwencje Williamsa i dwie rotacje scenariuszy). Dla 32 wierszy projektowa macierz efektów stałych, uwzględniająca wariant, złożoność, interakcję, okres, sekwencję i kontrasty scenariuszy wewnątrz poziomu, miała pełny rząd 12/12. Nie potwierdza to identyfikowalności ostatecznego modelu mieszanego w obecności braków danych.
+
+W izolowanym środowisku Ubuntu z Tk/Xvfb wykonano 29 z 29 automatycznych testów zakończonych powodzeniem, bez pominięć, zarówno na rewizji roboczej, jak i integracyjnej z 10 grudnia 2026 r. (\href{https://github.com/MatPomGit/arc-neuro/actions/runs/48560749283/job/149202106202}{testy HEAD}, \href{https://github.com/MatPomGit/arc-neuro/actions/runs/48560749283/job/149202105460}{testy rewizji integracyjnej}). Wynik dotyczy oprogramowania, nie kwalifikacji stanowiska badawczego.
+
+W zachowanym zbiorze 480 czasów kroków technicznych mediany w ośmiu komórkach scenariusz--wariant wynosiły od 2,216 do 2,451 ms, a percentyle 95. (metoda najbliższej rangi) od 2,816 do 3,389 ms. Różnice median A minus S wyniosły odpowiednio $-0{,}055$, $0{,}142$, $0{,}034$ i $-0{,}031$ ms dla prostego oświetlenia, prostej wentylacji, złożonego oświetlenia i złożonej wentylacji. Są to wcześniej zarejestrowane czasy programowe, nie pomiary reakcji człowieka. Brak pełnego manifestu i znaczników poszczególnych odcinków uniemożliwia przypisanie ich do fizycznej latencji lub formalną kwalifikację stanowiska.
+
+\subsection{Projektowa analiza precyzji}
+
+Dla kompletnych obserwacji przyjęto uproszczony kontrast uczestnika równy średniej różnic A minus S w obu poziomach złożoności. W symulacji rozkładu wariancji tego kontrastu (20\,000 iteracji na kombinację, ziarno 20261209) przy hipotetycznym odchyleniu standardowym 15 punktów i 48 kompletnych uczestnikach mediana oraz 90. percentyl połowy szerokości 95-procentowego przedziału ufności wyniosły 4,32 i 4,91 punktu. Przy odchyleniu standardowym 20 punktów nawet 64 kompletne obserwacje uczestników dawały 90. percentyl 5,55 punktu. Nie są to dane uczestników, oszacowania efektu ani zatwierdzone liczebności próby. Próg 5 punktów jest ilustracją projektową, nie zwalidowaną granicą praktyczną. Symulacja zakłada niezależne normalne kontrasty, kompletność danych i nie obejmuje pełnej struktury modelu mieszanego.
+
+Kod, parametry i dowody powyższych obliczeń zachowano w \href{https://github.com/MatPomGit/arc-neuro/blob/2dcd91a72b122ca9b7086630a0ebba533eb322a9/manuscripts/MSC-AAL-P02/ROADMAP.md}{roadmapie} oraz \href{https://github.com/MatPomGit/arc-neuro/blob/2dcd91a72b122ca9b7086630a0ebba533eb322a9/manuscripts/MSC-AAL-P02/protocol/T04_calibration.md}{protokole kalibracji projektowej}. Wyniki pochodzą z udokumentowanych prac technicznych i obliczeń projektowych, nie z nowej akwizycji.
+
+\subsection{Stan dowodów empirycznych}
+
+Artykuł pozostaje szkicem koncepcyjnym (IDEA / SOURCE\_PLANNED\_ARTICLE). Nie udokumentowano obserwacji uczestników, kwalifikacji docelowego stanowiska, zatwierdzenia protokołu ani wymaganych zgód. Nie ma podstaw do oszacowania efektu adaptacji na Mental Demand, błędy lub czas wykonania przez użytkownika ani do rozstrzygnięcia H1 i H2.
 
 \section{Dyskusja i ograniczenia}
 
@@ -344,7 +360,7 @@ Jeżeli do badania zostanie włączona wygodna próba dorosłych użytkowników 
 
 Potencjalny wkład projektu polega na zestawieniu dwóch konkurencyjnych mechanizmów: zmniejszania kosztu selekcji informacji oraz zwiększania kosztu ponownej orientacji. Rozstrzygnięcie zależy od operacjonalizacji adaptacji, złożoności zadania, stabilności układu oraz jakości rozpoznania kontekstu. Wykazanie samej różnicy między warunkami, bez kontroli tych elementów, nie wystarczy do przypisania różnicy określonemu procesowi poznawczemu.
 
-Dotychczasowe opracowanie stanowi syntezę wybranych źródeł i plan przyszłej weryfikacji, a nie systematyczny przegląd wszystkich publikacji ani raport eksperymentalny. Nie uzyskano własnych danych, wyników statystycznych ani rozstrzygnięć etycznych. Po realizacji badania dyskusja będzie wymagała ponownego opracowania w świetle rzeczywistych oszacowań, ich niepewności, jakości pomiaru, odstępstw od protokołu i zgodności z literaturą. Obecnie nie ma podstaw do formułowania potwierdzonych wniosków o skuteczności proponowanego interfejsu.
+Dotychczasowe opracowanie stanowi syntezę wybranych źródeł i plan przyszłej weryfikacji, a nie systematyczny przegląd wszystkich publikacji ani raport eksperymentalny. Uzyskano wyniki techniczne i projektowe, ale nie uzyskano danych uczestników, empirycznych oszacowań efektu ani rozstrzygnięć etycznych. Po realizacji badania dyskusja będzie wymagała ponownego opracowania w świetle rzeczywistych oszacowań, ich niepewności, jakości pomiaru, odstępstw od protokołu i zgodności z literaturą. Obecnie nie ma podstaw do formułowania potwierdzonych wniosków o skuteczności proponowanego interfejsu.
 
 \section{Wnioski}
 
