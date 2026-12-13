@@ -46,3 +46,6 @@ The complete source is [main.tex](main.tex). Prospective manuscript; not a compl
 - [contracts/docs/sensorimotor_fusion.md](contracts/docs/sensorimotor_fusion.md)
 - [contracts/docs/statistical_reporting_policy.md](contracts/docs/statistical_reporting_policy.md)
 - [contracts/docs/telemetry_specification.md](contracts/docs/telemetry_specification.md)
+
+## Decyzja metodologiczna T2 (2026-12-13)
+Wybrano początek potwierdzonej sekwencji (koniec pierwszego okna) jako główną konwencję T_EEG, potwierdzenie jako analizę uzupełniającą i ścisły horyzont zgodny z P01 (`strict_horizon=True`). Zachowano okno 2 s, krok 1 s, stałą maskę, pełną siatkę PSD, niezależne flagi artefaktów i konserwatywną nieważność wcześniejszej luki; interpolacja mogłaby ukryć pierwszy powrót. Kalibracja: kandydat w=3 wobec 2/4, próg z 90./95. percentyla odległości w niezależnych stabilnych oknach kalibracyjnych; bez strojenia do wyniku behawioralnego. E1: główna miara wykonalności to średnia po dzieciach frakcja wszystkich kwalifikowanych epizodów z ważnym wynikiem EEG (obserwacja lub pełne niepotwierdzenie); cel projektowy >=90%. Nie zamrożono progów, N ani protokołu przed kwalifikacją T1 i kalibracją. Szczegóły: [model](sections/02_measurement_model.tex), [walidacja](sections/05a_validation_extension.tex).

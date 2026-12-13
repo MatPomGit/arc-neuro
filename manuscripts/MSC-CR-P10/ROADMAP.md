@@ -10,7 +10,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | T04 | Oszacować interakcję etap edukacji × warunek, z niepewnością i analizą odpływu uczestników. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne działanie: T03, decyzja właściciela i niezależna ocena ekspercka zgodnie z [audytem](protocol/audit_t03.md). Nie zlecać dalszych obliczeń bez nowych przesłanek. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne działanie: T03, potwierdzenie zasobów przez właściciela (2600 + 1240 warunkowo, efekt 0,25 SD), kwalifikacja WLSMV w Pythonie i niezależna ocena ekspercka zgodnie z [audytem](protocol/audit_t03.md). Nie zlecać dalszych obliczeń bez nowych przesłanek. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-13)
 

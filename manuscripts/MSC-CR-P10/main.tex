@@ -18,7 +18,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.4, 13.12.2026}
+\date{Szkic naukowy, wersja 0.1.5, 13.12.2026}
 
 \begin{document}
 
@@ -44,7 +44,7 @@ Plan obejmuje randomizację 1:1 wewnątrz klas, pomiar wyjściowy bez AI oraz po
 
 \section{Plan analizy}
 
-Plan analityczny obejmuje wielopoziomową ANCOVA z interakcją warunku i etapu, korektą poziomu bazowego oraz uwzględnieniem klas i szkół. Główny kontrast ITT to różnica efektów pomiędzy etapami na wspólnej skali wynikowej. Planowanie mocy jest warunkowe względem założeń o odpływie, korelacji bazowej i heterogeniczności efektu między klasami; nie ustalono ostatecznej liczebności. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników empirycznych. Obliczenia planistyczne oraz syntetyczne testy modelu pomiarowego służą wyłącznie ocenie technicznej, nie stanowią dowodu równoważności pomiaru. Główny wynik to suma 12 pozycji w T2 na wspólnej skali SD pomiaru bazowego, a diagnostyka latentna nie zastępuje kontrastu ITT.
+Plan analityczny obejmuje wielopoziomową ANCOVA z interakcją warunku i etapu, korektą poziomu bazowego oraz uwzględnieniem klas i szkół. Główny kontrast ITT to różnica efektów pomiędzy etapami na wspólnej skali wynikowej. Planowanie mocy jest warunkowe względem założeń o odpływie, korelacji bazowej i heterogeniczności efektu między klasami; wybrano warunkowo efekt interakcji 0,25 SD wspólnej skali T0, jako kompromis między czułością na umiarkowanie mały efekt a wykonalnością, nie jako oszacowanie empiryczne. Przy 0,15 SD plan niezależnych klas w scenariuszu referencyjnym wymagałby 5952 uczniów, przy 0,35 SD 1152, a przy 0,25 SD 2160. Rozszerzenie uwzględniające odmowy i szkoły wymaga referencyjnie 48 szkół głównych i 2592 oczekiwanych randomizowanych uczniów. Dla niezależnego pilotażu psychometrycznego referencyjnie 34 szkoły i 1224 oczekiwanych uczniów przed odpływem. Warunkowe cele rekrutacyjne po zaokrągleniu w górę to odpowiednio 2600 i 1240 (3840 łącznie), przy osobnej weryfikacji liczby niezależnych szkół, klas i pełnych par; zaokrąglenie nie potwierdza mocy. Realizację odracza się do potwierdzenia tych zasobów. Nie zastępuje się interakcji testami podgrup ani nie podwyższa zakładanego efektu dla obniżenia kosztu. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników empirycznych. Obliczenia planistyczne oraz syntetyczne testy modelu pomiarowego służą wyłącznie ocenie technicznej, nie stanowią dowodu równoważności pomiaru. Główny wynik to suma 12 pozycji w T2 na wspólnej skali SD pomiaru bazowego, a diagnostyka latentna nie zastępuje kontrastu ITT. Do diagnostyki ordinalnej wybrano warunkowo WLSMV w zakwalifikowanej implementacji Python obsługującej planowany układ braków strukturalnych i zależności szkolne; prototyp ULS nie jest zamiennikiem inferencyjnym. Jeżeli nie można zakwalifikować estymatora lub obronić wspólnej skali, odracza się porównanie etapów. W głównej analizie brak choć jednej pozycji oznacza brak sumy, wielopoziomowa imputacja MAR obejmuje zarówno niepełne T0, jak i brak T2 z zachowaniem interakcji i zakresu punktacji; analiza pełnych przypadków i przesunięcia MNAR są wrażliwością. Brak kwalifikacji implementacji nie uprawnia do prostego zastąpienia braków zerami.
 
 \section{Wyniki}
 

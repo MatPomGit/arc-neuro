@@ -19,3 +19,6 @@ Warunkowo wybrano RTLX, autorską SPKP-3 i eksploracyjną Z1. Doprecyzowano punk
 ## 0.1.3 (2026-12-03): korekta LaTeX
 
 Usunięto literalne sekwencje nowego wiersza i poprawiono zapis procentu w kryterium panelu. Bez zmian merytorycznych.
+
+## 0.1.4 (2026-12-13): decyzja T4
+Wybrano równoważony RD i GLMM jako wrażliwość, cele 10 p.p. i 0,4 punktu, warunkowo 160 i 320 randomizowanych oraz dwa pilotaże po 20; zachowano hierarchię i otwarte wymagania walidacyjne.
