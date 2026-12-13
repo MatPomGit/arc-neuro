@@ -72,3 +72,30 @@ def camera_eligible(state: CameraState, timing: FeatureTiming,
         qualify(timing, session_id, presentation_ms, clock_id=clock_id,
                 prediction_ms=prediction_ms) is Cutoff.ACCEPT
     )
+
+
+def paired_eligible(common: tuple[FeatureTiming, ...],
+                    facial: tuple[FeatureTiming, ...],
+                    state: CameraState, session_id: str,
+                    presentation_ms: int | None, *, clock_id: str | None,
+                    base_prediction_ms: int | None,
+                    extended_prediction_ms: int | None) -> bool:
+    """Check a shared set of common inputs and all additional facial inputs.
+
+    Both predictions must finish before the same scheduled presentation.
+    This checks timing metadata, not actual model inputs, feature values,
+    physical display onset, or participant/device qualification. The caller
+    must verify that the common inputs really are identical in both models.
+    """
+    if not common or not facial or state is not CameraState.AVAILABLE:
+        return False
+    return (
+        all(qualify(feature, session_id, presentation_ms, clock_id=clock_id,
+                    prediction_ms=prediction_ms) is Cutoff.ACCEPT
+            for prediction_ms in (base_prediction_ms, extended_prediction_ms)
+            for feature in common)
+        and all(camera_eligible(state, feature, session_id, presentation_ms,
+                                clock_id=clock_id,
+                                prediction_ms=extended_prediction_ms)
+                for feature in facial)
+    )
