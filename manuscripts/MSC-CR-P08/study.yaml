@@ -1,30 +1,36 @@
-# Structured prospective concept record, not a complete protocol from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
-# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+# Prospektywny plan formalny; kanoniczny protokół: protocol/coding.md.
+# Null oznacza nierozstrzygnięte parametry; brak zgody na akwizycję.
 {
   "schema_version": 1,
   "paper_id": "MSC-CR-P08",
   "study_type": "empirical",
-  "research_question": null,
-  "hypotheses": [],
+  "research_question": "Czy wyższy odsetek ujawnionych przesłanek w pierwszym naturalnym prompcie współwystępuje z wyższą jakością bezpośredniego uzasadnienia własnego rozwiązania?",
+  "hypotheses": [
+    "H1 (prospektywna, niezatwierdzona): wyższy p współwystępuje z wyższym Q."
+  ],
   "design": {
-    "type": "Anonimizowane naturalne prompty uczniów kodowane niezależnie pod kątem przesłanek i argumentacji.",
-    "unit_of_analysis": null,
+    "type": "Obserwacyjne badanie pseudonimizowanych naturalnych promptów i bezpośrednich uzasadnień, niezależne podwójne kodowanie.",
+    "unit_of_analysis": "uczeń × zadanie",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Odsetek nieujawnionych założeń i zgodność oceny jakości uzasadnienia",
-      "unit": null,
-      "definition": "Odsetek nieujawnionych założeń i zgodność oceny jakości uzasadnienia; operacjonalizacja i estymand wymagają zatwierdzenia."
+      "name": "Jakość bezpośredniego uzasadnienia Q",
+      "unit": "punkty (0–8)",
+      "definition": "Suma czterech ocen 0–2, bez imputacji. Predyktor p=A/K dla kompletnego klucza K>0; A to liczba ujawnionych przesłanek. Estymand: różnica Q na wzrost p o 0,10, skorygowana o log(1+liczba słów promptu), log(1+liczba słów uzasadnienia) i poziom edukacji."
     },
-    "secondary": []
+    "secondary": [
+      "Opisowo K, A, U=K-A i p; eksploracyjnie oddzielne wymiary Q."
+    ]
   },
   "analysis": {
     "methods": [
-      "podwójne kodowanie i model z kontrolą tematu oraz poziomu edukacji"
+      "Liniowy model mieszany z losowymi interceptami ucznia i zadania; 95% CI.",
+      "Analizy wrażliwości: bez długości uzasadnienia, model porządkowy Q i oceny każdego kodera osobno.",
+      "Kontrola jakości przed uzgodnieniem: kappa binarna, kappa liniowo ważona, ICC(A,1), bootstrap klastrowy po uczniu (2000, seed 808)."
     ],
-    "validation": "Prospektywna koncepcja: Naturalne prompty uczniów a ujawnianie założeń i jakość własnego uzasadnienia. Brak zatwierdzonych hipotez, liczebności, reguł jakości i estymandu; wymagają opracowania, oceny źródeł i zamrożenia protokołu."
+    "validation": "Prospektywny protokół protocol/coding.md stanowi kanoniczny opis reguł, redukcji efektów losowych i QA. Brak oceny treściowej, empirycznej zgodności koderów, ustalonej liczebności, zamrożenia i zgód. Współczynnik nie ma interpretacji przyczynowej."
   },
   "evidence": {
     "empirical_results": "not_available",
