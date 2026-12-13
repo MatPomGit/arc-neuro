@@ -11,3 +11,5 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+Decyzja projektowa 2026-12-13: Pilotaż 20, 6 bloków SART, trend czasu jako główny cel, 5 pp jako scenariusz planowania. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód; T01 do odbioru.
