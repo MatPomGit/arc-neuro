@@ -38,7 +38,7 @@ def fixture():
 
 
 def validate(data):
-    require(data['version'] == '0.1.0' and data['kind'] in {'synthetic', 'empirical'}, 'metadata')
+    require(data['version'] == '0.1.0' and data['kind'] == 'synthetic', 'synthetic QA only')
     keys, sources, seen, partitions, family_keys = {}, {}, set(), {}, {}
     require(bool(data['keys']) and bool(data['rows']), 'empty dataset')
     for k in data['keys']:
@@ -85,7 +85,8 @@ def validate(data):
 def self_test():
     data = fixture()
     require(validate(data) == 9, 'fixture size')
-    mutations = [lambda d: d['rows'][0]['scores'].update(support=3),
+    mutations = [lambda d: d.update(kind='empirical'),
+                 lambda d: d['rows'][0]['scores'].update(support=3),
                  lambda d: d['rows'][0]['scores'].update(support=True),
                  lambda d: d['rows'][0]['scores'].pop('support'),
                  lambda d: d['rows'][0].update(split='test'),
