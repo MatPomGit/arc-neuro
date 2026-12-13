@@ -31,10 +31,11 @@ confirmatory_design:
   random_seed_registry: required
 primary_estimands:
   - generating_family_recovery_probability
+complementary_estimands:
   - paired_final_evaluation_loss_difference
-  - trajectory_level_near_tie_probability
   - condition_level_paired_mean_loss_equivalence
 secondary_estimands:
+  - trajectory_level_near_tie_probability
   - parameter_bias
   - parameter_dispersion
   - interval_coverage
