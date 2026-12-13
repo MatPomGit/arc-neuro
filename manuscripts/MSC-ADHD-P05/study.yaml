@@ -19,10 +19,10 @@
   },
   "analysis": {
     "methods": [
-      "Modele powtarzanych pomiarów faz EEG; niezależnie zdefiniowane T_EEG i T_rec; proponowany czas wejścia do potwierdzonej sekwencji na końcu pierwszego kwalifikującego okna, czas potwierdzenia jako miara uzupełniająca; proponowana granica horyzontu otwarta prawostronnie zgodnie z P01; stała maska cech i rozróżnienie luk od cenzorowania; konwencja do zamrożenia; zależność z uwzględnieniem cenzorowania.",
+      "Modele powtarzanych pomiarów faz EEG; niezależnie zdefiniowane T_EEG i T_rec; wybrany projektowo czas wejścia do potwierdzonej sekwencji na końcu pierwszego kwalifikującego okna, czas potwierdzenia jako miara uzupełniająca; ścisły horyzont P01 (strict_horizon=True); okno 2 s, krok 1 s; stała maska, pełna siatka PSD, wcześniejsza luka unieważnia wynik; kandydat w=3 wobec 2/4, próg 90./95. percentyla na niezależnych stabilnych oknach kalibracyjnych; zależność z uwzględnieniem cenzorowania.",
       "Porównanie modeli na wspólnych podziałach uczestników; kandydackie błędy synchronizacji i utraty okien, bez zamrożonej głównej metryki."
     ],
-    "validation": "Weryfikacja surowego EEG, zegarów, jednostek, utraty pakietów, artefaktów i EMG; bramki E1 przed E2."
+    "validation": "Weryfikacja surowego EEG, zegarów, jednostek, utraty pakietów, artefaktów i EMG; wybrana projektowo główna miara E1: średnia po dzieciach frakcja wszystkich kwalifikowanych epizodów z ważnym wynikiem EEG (obserwacja lub kompletne niepotwierdzenie), cel 90%; kwalifikacja i kalibracja przed zamrożeniem, bramki E1 przed E2."
   },
   "evidence": {
     "empirical_results": "not_available",
