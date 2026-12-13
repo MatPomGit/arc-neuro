@@ -15,3 +15,7 @@ T03 (PARTIAL): projekt 24 winiet, procedura podłużna, alokacja, dokumentacja e
 ### 2026-12-13: uzupełnienie projektowe T03/T1
 
 Wspólna lekcja, instrukcje ramion, kontrola wierności, awarii i kontaminacji oraz pięć nowych testów syntetycznych. Nie zmieniono estymandu ani statusu naukowego.
+
+### 2026-12-13: uzupełnienie projektowe T03/wykonalność
+
+Deterministyczny model naboru z hierarchią szkół, plan niezależnego pilotażu i kryteria GO/DEFER. Bez zmiany statusu naukowego, zatwierdzonego N lub zgód.
