@@ -8,7 +8,7 @@
 
 - **Proponowany wynik główny:** jakość bezpośredniego uzasadnienia Q (0–8); predyktor p=A/K, odsetek ujawnionych przesłanek. H1: wyższy p współwystępuje z wyższym Q. Jednostka: uczeń × zadanie.
 - **Zakres i odrębność:** Miarą nie jest opóźniony transfer osądu w P10, lecz analiza uzasadnienia konkretnej odpowiedzi ucznia.
-- **Metodologia:** [kanoniczny protokół T01–T02](protocol/coding.md) określa prospektywny estymand (zmiana Q na wzrost p o 0,10), rubrykę, model mieszany i kontrolę jakości koderów. Zgodność koderów jest miarą QA, nie wynikiem głównym. Próba, ocena treściowa, rzeczywista zgodność, zamrożenie i zgody pozostają nieustalone. Nie uzyskano wyników empirycznych.
+- **Metodologia:** [kanoniczny protokół T01–T02](protocol/coding.md) określa prospektywny estymand (zmiana Q na wzrost p o 0,10), rubrykę, model z efektami stałymi zadań i szkół oraz kontrolę jakości koderów. Zgodność koderów jest miarą QA, nie wynikiem głównym. Próba, ocena treściowa, rzeczywista zgodność, zamrożenie i zgody pozostają nieustalone. Nie uzyskano wyników empirycznych.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
 ## Stanowisko badawcze
