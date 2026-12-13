@@ -64,7 +64,7 @@ For eligible challenge event e, define three ordered process times:
 
 T_rec isolates measurable post-regulation performance recovery from strategy duration. The proposed primary mechanistic endpoint is the bounded operational time Y at common horizon tau = c_e: T_rec if the run is confirmed strictly before tau, tau if a valid and fully observed probe ends without confirmation, and missing otherwise. The horizon contribution is not an observed recovery latency. `T_pre` and `T_total` are secondary process variables and must be reported rather than silently folded into `T_rec`.
 
-The event record marks administrative nonconfirmation at the monitoring limit. The clock begins at `RECOVERY_MONITORING` onset. An uncomputable update breaks a consecutive stability run; confirmation exactly at the limit is not qualifying. Backdated latent threshold entry is not independently right-censored at that limit.
+The event record marks administrative nonconfirmation at the monitoring limit. The clock begins at `RECOVERY_MONITORING` onset. An uncomputable update breaks a consecutive stability run; confirmation exactly at the limit is not qualifying. Backdated latent threshold entry is not independently right-censored at that limit. Apply the [calibration plan, Section 11.1](recovery_metric_calibration_plan.md) to endpoint availability: intact structural gaps break the run; in the absence of confirmation, the final w scheduled updates strictly before the horizon must be computable to assign tau. Early closure, insufficient tail or loss of required measurement before the candidate's decision means unavailable, not administrative censoring.
 
 The event-level analysis should account for:
 
