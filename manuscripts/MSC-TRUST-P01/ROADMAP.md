@@ -6,11 +6,11 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | --- | --- | --- | --- | --- |
 | T01 | Utrzymać HOLD do audytu odrębności wobec CR-P01, AAL-P06, AR-P18 i HRI-P08 oraz wykonalności trzech mediów. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | GO (dokumentacyjne) |
 | T02 | Zaproponować niezależną miarę adekwatnego polegania na poprawnych i błędnych wskazówkach; wyrównać treść i zadanie 2D/XR/symulowany humanoid. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | PROTOCOL_DRAFT_VERIFIED |
-| T03 | Po GO zweryfikować równoważność scenariuszy i interfejsów; pilotaż wyłącznie po zgodach. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | READY (QA bez uczestników) |
+| T03 | Po GO zweryfikować równoważność scenariuszy i interfejsów; pilotaż wyłącznie po zgodach. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | OFFLINE_QA_PASS; HOLD |
 | T04 | Oszacować kontrast kalibracji polegania między mediami, oddzielając go od deklarowanego zaufania. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: T03, przygotowanie i weryfikacja wspólnego runtime, banku i procedury QA bez uczestników; pilotaż i pomiary pozostają HOLD. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T03, kwalifikacja runtime, banku, liczebności i zgód; pomiary HOLD. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz odrębności i wykonalności (2026-12-13)
 
@@ -45,3 +45,7 @@ Jedno źródło scenariuszy, harmonogramu poprawności i logów; identyczny teks
 ## T02. Protokół i estymand (2026-12-13)
 
 Kryterium dokumentacyjne spełnione: [study.md](study.md) (protokół 0.1.0), [study.yaml](study.yaml), [main.tex](main.tex) (szkic 0.2.0) oraz [testy deterministyczne](tests/test_estimand.py). Baza robocza PR #146: a6a099c87a76fa7b7918e9e7ab351fc8e09a0684. Wspólna sesja bazowa przed losowaniem, niezależny klucz, 36 profili; główny kontrast różnic selektywności w próbach niezgodnych z poradą, marginalny GEE i standaryzacja prawdopodobieństw. Przypisano mierzalne mianowniki i obsługę braków; zaufanie oddzielono od polegania. Lokalnie 3/3 testy Python PASS, blob cd08b2ad9fa767b1f3682467e61d0564682f0b46; dwie kompilacje pdflatex PASS bez ostrzeżeń, 3 strony, blob 4dc06ff834fb212e4b8cc2d382d6553583b9f097. Zdalny odczyt obu blobów zgodny. Walidator ARC i CI na końcowym HEAD niepotwierdzone. Formalny schemat study.yaml nieodnaleziony pod sprawdzonymi ścieżkami; zachowano istniejącą strukturę. Nie zamrożono protokołu, nie uzyskano danych, nie potwierdzono runtime ani aparatury. T03 dopuszcza wyłącznie offline QA, opracowanie neutralnego banku i procedur; udział ludzi wymaga właściwych zgód. W razie niewykonalności trzech mediów DEFER.
+
+## T03. QA offline (2026-12-13)
+
+[Procedura i dowody](protocol/README.md), [kod](protocol/qa.py): 36 zadań, 36 profili, replay; Python 4/4 PASS, zdalny blob zgodny. Runtime XR UNAVAILABLE do weryfikacji (lokalna polityka Chromium); aparatura i ocena banku NOT_VERIFIED. Brak danych, zgód i finalnego runtime; T03 pozostaje otwarte. Kontynuacja: wyłącznie dozwolone przygotowanie, bez akwizycji.
