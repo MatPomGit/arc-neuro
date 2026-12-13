@@ -6,9 +6,9 @@
 
 **Przedmiot:** Komputacyjny benchmark jakości argumentów i retoryki LLM.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Proponowany wynik główny:** delta = Spearman(pred_evidence, Q_ref) minus Spearman(pred_style, Q_ref) dla wspólnych kompletnych odpowiedzi testowych. H1: delta > 0. Q_ref to średnia dwóch pełnych niezależnych ocen jakości dowodowej.
+- **Zakres i odrębność:** P11 porównuje predyktory jakości argumentu, P01 dotyczy osądu odbiorcy. Nie wnioskować o zachowaniu ludzi na podstawie P11.
+- **Metodologia:** [kanoniczny protokół](protocol/benchmark.md); jednostka obserwacji to odpowiedź na twierdzenie, resampling po niezależnych tematach lub połączonych komponentach. [Decyzje D01–D09](protocol/design-decisions.md): schemat 2×2, plan kalibracja/train/dev/test 10/30/15/60 niezależnych komponentów po 4 odpowiedzi (460 planowanych, 240 testowych), nie uzyskane N. T02 PARTIAL; brak zweryfikowanego gold Q/R, praw, zgód i zamrożenia.
 - **Powiązane MSC:** `MSC-CR-P01`.
 
 ## Stanowisko badawcze

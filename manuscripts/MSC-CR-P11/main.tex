@@ -18,7 +18,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 1.0.1 | 13 grudnia 2026}
 
 \begin{document}
 
@@ -44,13 +44,13 @@ Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfik
 
 Pierwszorzędowy wskaźnik: różnica korelacji rang z ocenami ekspertów między dwoma predyktorami.
 
-Eksperci osobno zakodują jakość dowodu i perswazyjność. Ocena obejmie tę samą pulę odpowiedzi dla obu predyktorów i bootstrap po tematach; rodziny parafraz nie mogą przekraczać granicy rozdziału zbiorów. Wrażliwość zbada podział według modeli generujących.
+Jednostką obserwacji jest odpowiedź argumentacyjna dla jednego twierdzenia. Eksperci osobno zakodują jakość dowodu ($Q$) i retorykę ($R$); $Q_{ref}$ będzie średnią dwóch pełnych niezależnych ocen $Q$. Oba predyktory zostaną ocenione na wspólnej puli kompletnych odpowiedzi. Tematy, rodziny parafraz i współdzielone źródła tworzą rozłączne komponenty zbiorów. Bootstrap obejmie niezależne tematy lub połączone komponenty. Wrażliwość zbada podział według modeli generujących. Prospektywny cel to 60 niezależnych klastrów testowych po co najmniej cztery odpowiedzi (240 kompletnych odpowiedzi), nie uzyskana liczebność. Planowany schemat 2 na 2 krzyżuje wsparcie dowodowe i formę retoryczną. Plan kalibracji, uczenia, strojenia i testu obejmuje odpowiednio 10, 30, 15 i 60 niezależnych komponentów (460 planowanych odpowiedzi łącznie). Szczegóły określa kanoniczny protokół \texttt{protocol/benchmark.md} i rejestr decyzji \texttt{protocol/design-decisions.md}.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
 \section{Plan analizy}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie różnicę korelacji Spearmana obu predyktorów z $Q_{ref}$, sparowany percentylowy 95\% przedział ufności z 5000 replikacji klastrowych i pełne mianowniki. Zgodność ekspertów jest kontrolą jakości, nie głównym wynikiem. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
 
 \section{Wyniki}
 

@@ -1,5 +1,5 @@
-# Structured prospective study-plan summary from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
-# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+# Prospektywny plan formalny; kanoniczny protokół protocol/benchmark.md.
+# Null oznacza nierozstrzygnięte parametry; planistyczny cel N podano w analysis.validation.
 {
   "schema_version": 1,
   "paper_id": "MSC-CR-P11",
@@ -13,8 +13,8 @@
     }
   ],
   "design": {
-    "type": "Porównanie predyktorów na tej samej puli odpowiedzi, niezależne kodowanie jakości dowodu i perswazyjności przez ekspertów.",
-    "unit_of_analysis": "Temat jako jednostka bootstrapu; odpowiedzi i rodziny parafraz zagnieżdżone.",
+    "type": "Zrównoważony kontrolowany benchmark 2×2: planowane wsparcie dowodowe × forma retoryczna; dwa lokalne generatory, jeden na komponent; niezależne kodowanie Q/R.",
+    "unit_of_analysis": "Odpowiedź argumentacyjna dla jednego twierdzenia; jednostka resamplingu: temat lub połączony komponent tematów i źródeł, jeśli nie są niezależne.",
     "population": null,
     "sample_size": null
   },
@@ -22,16 +22,17 @@
     "primary": {
       "name": "Różnica korelacji rang z ocenami ekspertów między predyktorami.",
       "unit": "różnica korelacji",
-      "definition": "Różnica korelacji rang z ocenami ekspertów między predyktorami."
+      "definition": "Spearman(pred_evidence, Q_ref) minus Spearman(pred_style, Q_ref) na wspólnej kompletnej puli odpowiedzi testowych; Q_ref to średnia dwóch pełnych niezależnych ocen Q."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Bootstrap po tematach; podziały bez przecieku rodzin parafraz; analiza wrażliwości według modeli generujących.",
-      "Przedział niepewności, pełne mianowniki i uprzednio ustalone reguły braków."
+      "Sparowany bootstrap 5000 replikacji po niezależnych tematach lub połączonych komponentach (seed 1102); średnie rangi dla remisów, bez ponownego trenowania.",
+      "Rozłączne komponenty train/dev/test; kompletne pary, raportowanie braków i zgodności; analiza wrażliwości według generatora zgodnie z protocol/benchmark.md.",
+      "D01–D09 (protocol/design-decisions.md): ridge na sześciu cechach dowodowych (w tym zamrożone NLI) i sześciu cechach stylu; ten sam budżet strojenia."
     ],
-    "validation": "Zaślepione oceny ekspertów, rozłączne tematy, ustalone kryteria oceny, zgoda i etyka gdy wymagane."
+    "validation": "Prospektywny cel: kalibracja/train/dev/test 10/30/15/60 niezależnych komponentów, cztery odpowiedzi na komponent (460 planowanych, 240 testowych); dwie pełne oceny Q i dwie R na odpowiedź. Brak uzyskanego N, gold Q/R, praw, zgód i zamrożenia. Bramki interpretacji D07 w protocol/design-decisions.md. T02 PARTIAL."
   },
   "evidence": {
     "empirical_results": "not_available",
