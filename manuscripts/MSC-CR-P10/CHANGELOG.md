@@ -11,3 +11,7 @@ T02: prospektywny protokół pomiaru, analiza mocy interakcji i synchronizacja s
 ## 0.1.3 (2026-12-13)
 
 T03 (PARTIAL): projekt 24 winiet, procedura podłużna, alokacja, dokumentacja etyczna i QA na fikcyjnych identyfikatorach. Bez zgód i walidacji empirycznej.
+
+### 2026-12-13: uzupełnienie projektowe T03/T1
+
+Wspólna lekcja, instrukcje ramion, kontrola wierności, awarii i kontaminacji oraz pięć nowych testów syntetycznych. Nie zmieniono estymandu ani statusu naukowego.
