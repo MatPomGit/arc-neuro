@@ -1,4 +1,4 @@
-# Prospective T02 protocol summary; not frozen or approved.
+# Prospective T02/T04 protocol summary; project decisions 2026-12-13; not frozen or institutionally approved.
 {
   "schema_version": 1,
   "paper_id": "MSC-AAL-P02",
@@ -22,8 +22,8 @@
     }
   ],
   "design": {
-    "type": "Schemat wewnątrzosobniczy 2 × 2 (S/A × proste/złożone); A wyróżnia funkcję według jawnej reguły kontekstu bez zmiany geometrii, treści, dostępnych działań lub ścieżki; S prezentuje funkcje neutralnie. Kolejność: zrównoważony kwadrat Williamsa, rotacja scenariuszy, trening i reset. Każdy scenariusz występuje w S i A u różnych uczestników bez powtórzenia u tej samej osoby.",
-    "unit_of_analysis": "Oceny po scenariuszu z zależnością obserwacji pochodzących od uczestników i scenariuszy.",
+    "type": "Schemat wewnątrzosobniczy 2 × 2 (S/A × proste/złożone); jedna sesja, cztery oceniane próby, 8 slotów Williams × rotacja; losowe permutacje pełnych bloków 8, trening obu interfejsów na odrębnych zadaniach, reset, przerwy 30 s. A wyróżnia funkcję według jawnej reguły kontekstu bez zmiany geometrii, treści, dostępnych działań lub ścieżki; S neutralny. Każdy scenariusz występuje w S i A u różnych uczestników bez powtórzenia u tej samej osoby. Pilotaż 16 niezależnych osób; planistycznie 48 kompletnych uczestników i rekrutacja 56; finalne N po pilotażu i symulacji modelu (sample_size pozostaje null).",
+    "unit_of_analysis": "Oceny po scenariuszu z zależnością obserwacji wewnątrz uczestnika; cztery scenariusze jako ustalony zestaw.",
     "population": "Proponowana próba dogodnościowa pełnoletnich osób zdolnych do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami.",
     "sample_size": null
   },
@@ -31,7 +31,7 @@
     "primary": {
       "name": "Deklarowane wymagania umysłowe",
       "unit": "punkty skali",
-      "definition": "Mental Demand NASA-TLX, 0–100; ocena bezpośrednio po każdej rozpoczętej próbie, także nieukończonej, jeżeli uczestnik chce i może odpowiedzieć. Estymand: A minus S, równe wagi poziomów złożoności, scenariuszy w poziomie i uczestników. Brak odpowiedzi nie jest zerem."
+      "definition": "Mental Demand NASA-TLX, 0–100 co 5 pkt; ocena bezpośrednio po każdej rozpoczętej próbie, także nieukończonej, jeżeli uczestnik chce i może odpowiedzieć. Estymand: A minus S, równe wagi poziomów złożoności, scenariuszy w poziomie i uczestników. Brak odpowiedzi nie jest zerem. Przed feedbackiem; zweryfikować język i kotwice, bez wyniku globalnego TLX."
     },
     "secondary": [
       {
@@ -48,21 +48,16 @@
         "name": "Czas do ukończenia zadania",
         "unit": "czas",
         "definition": "Czas do celu obserwowany przy sukcesie; osobny monotoniczny czas ekspozycji od udostępnienia do końca próby. Limit administracyjny to cenzurowanie prawostronne; awaria i rezygnacja to odrębne zdarzenia."
-      },
-      {
-        "name": "Ocena użyteczności",
-        "unit": "punkty wybranej skali",
-        "definition": "Subiektywna ocena użyteczności; narzędzie i sposób pomiaru do zatwierdzenia przed badaniem."
       }
     ]
   },
   "analysis": {
     "methods": [
-      "H1: liniowy model mieszany z interakcją wariantu i złożoności, kolejnością, numerem próby, doświadczeniem oraz losowymi efektami uczestnika i scenariusza; nachylenie wariantu dla uczestnika, jeśli identyfikowalne. Dwustronne alfa 0,05, 95% CI.",
-      "H2 drugorzędowa: różnica kontrastów A minus S między poziomami złożoności; nominalne 95% CI bez odrębnej deklaracji potwierdzenia. H3a i H3b poza podstawowym eksperymentem.",
-      "Analiza wrażliwości: model porządkowy i odchylenia od MAR. Raportować ukończenie, błędy i czas łącznie; czas wśród ukończonych prób jest opisem warunkowym."
+      "H1: LMM z A, złożonością, A×złożoność, okresem 1–4, sekwencją Williamsa, doświadczeniem (regularna obsługa Smart Home >= raz/tydzień w ostatnim miesiącu) i dwoma kontrastami sumowymi scenariuszy wewnątrz poziomu; losowy intercept i niezależne nachylenie A uczestnika. REML, Satterthwaite lub udokumentowany bootstrap uczestników z zachowaniem bloków. Przy osobliwości/braku zbieżności tylko losowy intercept; dalej przy nieidentyfikowalności jawnie ograniczona analiza D kompletnych uczestników. H1 dwustronne alfa 0,05, 95% CI, próg praktyczny 5 pkt.",
+      "H2 drugorzędowa: różnica kontrastów A minus S między poziomami złożoności; nominalne 95% CI bez odrębnej deklaracji potwierdzenia. H3a/b poza eksperymentem.",
+      "MAR dla dostępnych ocen z rozpoczętych prób według przydziału; model porządkowy i wielokrotna imputacja z przesunięciem brakujących ocen A względem S o ±5/±10 pkt (0–100), kontrast D kompletnych uczestników. Ukończenie, błędy i czas łącznie; niepewność na poziomie uczestnika; czas wśród sukcesów warunkowy."
     ],
-    "validation": "Przed T04: kalibracja scenariuszy i limitów czasu, weryfikacja języka i kotwic skali, uzasadnienie minimalnego efektu i liczebności poprzez symulację precyzji lub mocy, ustalenie liczby prób, reguły uproszczenia modelu i zakresu analizy braków; wymagane zgody. T03 bez uczestników. Przed akwizycją sprawdzić pełny rząd macierzy efektów stałych, nie dublować okresu i numeru próby oraz zweryfikować krzyżowanie scenariuszy z wariantem; usunąć konfuzję przez zmianę przydziału."
+    "validation": "Decyzje T04: study.md i protocol/T04_calibration.md oraz T04_qualification.md. Pilotaż N=16, limity 60/180 s; kryteria wykonalności i progi kwalifikacji w procedurze. Cel precyzji: połowa 95% CI <=5 pkt w >=90% powtórzeń; plan 48 kompletnych/56 rekrutowanych, finalne N w pełnych blokach po kalibracji SD (minimum planistyczne 15) i symulacji docelowego LMM z brakami. Przed akwizycją pełny rząd, krzyżowanie, bez dublowania okresu/numeru próby; usunąć doświadczenie przy braku zmienności. Weryfikacja języka, sesji, ST-06, danych i zgód; protokół niezamrożony."
   },
   "evidence": {
     "empirical_results": "not_available",

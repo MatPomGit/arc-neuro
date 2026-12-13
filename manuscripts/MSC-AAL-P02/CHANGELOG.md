@@ -1,5 +1,13 @@
 # Historia zmian MSC-AAL-P02
 
+## 0.1.13 (2026-12-13)
+
+Wprowadzono decyzje metodologiczne T04 z PR #130: pilotaż i planistyczna liczebność, precyzja, stałe kontrasty scenariuszy w LMM, obsługa braków, kryteria pilotażu i kwalifikacji. Bez nowych danych, zgód, kwalifikacji ST-06 ani zamrożenia protokołu.
+
+## 0.1.12 (2026-12-13)
+
+Włączono historyczne dowody techniczne i symulację precyzji, bez nowych pomiarów.
+
 ## 0.1.11 (2026-12-02)
 
 Rozdzielono czas ekspozycji i czas do celu, ustalono hierarchię hipotez i warunki identyfikowalności modelu. Bez zmiany statusu badań.
