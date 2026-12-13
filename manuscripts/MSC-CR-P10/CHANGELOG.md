@@ -27,3 +27,7 @@ Audyt rzędu jakobianu modelu ordinalnego, test masek braków strukturalnych i k
 ### 2026-12-13: uzupełnienie projektowe T03/estymator
 
 Ordinalny estymator punktowy ULS, odzyskiwanie parametrów i wrażliwość na naruszenie kotwicy w dwóch scenariuszach syntetycznych, kontrola masek. Bez zmiany liczebności, estymandu, statusu naukowego i zgód.
+
+### 2026-12-13: uzupełnienie projektowe T03/MAR
+
+IPW dla całego brakującego T2 i linearyzowana niepewność szkolna, trzy syntetyczne replikacje i kontrola pełnego refitu. Bez zmiany estymandu, statusu naukowego lub zgód.
