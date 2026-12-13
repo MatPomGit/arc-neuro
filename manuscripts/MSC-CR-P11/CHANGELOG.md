@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-12-13: 1.0.1 (szkic)
 
 E4.0, PR #144: synchronizacja prospektywnego planu z protokołem, ograniczenie walidatora do syntetycznej QA i dodanie krótkiego zestawu CI. Nie zmieniono H1, checkpointów, statusu naukowego ani zgód.
+
+## 2026-12-13: decyzje metodologiczne (protokół 0.1.2)
+
+D01–D09: zrównoważony benchmark 2×2, lokalne generatory, prospektywny split i nakład kodowania, definicja cech ridge/NLI, bramki zgodności i interpretacji. H1, estymand, K60 i zapisane checkpointy bez zmian. Brak akwizycji i zamrożenia.

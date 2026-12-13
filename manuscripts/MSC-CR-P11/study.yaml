@@ -13,7 +13,7 @@
     }
   ],
   "design": {
-    "type": "Porównanie predyktorów na tej samej puli odpowiedzi, niezależne kodowanie jakości dowodu i perswazyjności przez ekspertów.",
+    "type": "Zrównoważony kontrolowany benchmark 2×2: planowane wsparcie dowodowe × forma retoryczna; dwa lokalne generatory, jeden na komponent; niezależne kodowanie Q/R.",
     "unit_of_analysis": "Odpowiedź argumentacyjna dla jednego twierdzenia; jednostka resamplingu: temat lub połączony komponent tematów i źródeł, jeśli nie są niezależne.",
     "population": null,
     "sample_size": null
@@ -29,9 +29,10 @@
   "analysis": {
     "methods": [
       "Sparowany bootstrap 5000 replikacji po niezależnych tematach lub połączonych komponentach (seed 1102); średnie rangi dla remisów, bez ponownego trenowania.",
-      "Rozłączne komponenty train/dev/test; kompletne pary, raportowanie braków i zgodności; analiza wrażliwości według generatora zgodnie z protocol/benchmark.md."
+      "Rozłączne komponenty train/dev/test; kompletne pary, raportowanie braków i zgodności; analiza wrażliwości według generatora zgodnie z protocol/benchmark.md.",
+      "D01–D09 (protocol/design-decisions.md): ridge na sześciu cechach dowodowych (w tym zamrożone NLI) i sześciu cechach stylu; ten sam budżet strojenia."
     ],
-    "validation": "Prospektywny cel: 60 niezależnych klastrów testowych, minimum 4 odpowiedzi na klaster (240 kompletnych odpowiedzi), dwie niezależne pełne oceny Q/R na odpowiedź. To plan, nie uzyskane N; train/dev i kalibracja dodatkowo. T02 PARTIAL; brak gold Q/R, praw, zgód i zamrożenia. Kanoniczny protokół: protocol/benchmark.md."
+    "validation": "Prospektywny cel: kalibracja/train/dev/test 10/30/15/60 niezależnych komponentów, cztery odpowiedzi na komponent (460 planowanych, 240 testowych); dwie pełne oceny Q i dwie R na odpowiedź. Brak uzyskanego N, gold Q/R, praw, zgód i zamrożenia. Bramki interpretacji D07 w protocol/design-decisions.md. T02 PARTIAL."
   },
   "evidence": {
     "empirical_results": "not_available",

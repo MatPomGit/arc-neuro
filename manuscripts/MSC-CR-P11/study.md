@@ -8,7 +8,7 @@
 
 - **Proponowany wynik główny:** delta = Spearman(pred_evidence, Q_ref) minus Spearman(pred_style, Q_ref) dla wspólnych kompletnych odpowiedzi testowych. H1: delta > 0. Q_ref to średnia dwóch pełnych niezależnych ocen jakości dowodowej.
 - **Zakres i odrębność:** P11 porównuje predyktory jakości argumentu, P01 dotyczy osądu odbiorcy. Nie wnioskować o zachowaniu ludzi na podstawie P11.
-- **Metodologia:** [kanoniczny protokół](protocol/benchmark.md); jednostka obserwacji to odpowiedź na twierdzenie, resampling po niezależnych tematach lub połączonych komponentach. Prospektywny cel: 60 niezależnych klastrów testowych, minimum 4 odpowiedzi na klaster (240 kompletnych odpowiedzi), nie uzyskane N. Plan nie obejmuje train/dev i kalibracji. T02 PARTIAL; brak zweryfikowanego gold Q/R, praw, zgód i zamrożenia.
+- **Metodologia:** [kanoniczny protokół](protocol/benchmark.md); jednostka obserwacji to odpowiedź na twierdzenie, resampling po niezależnych tematach lub połączonych komponentach. [Decyzje D01–D09](protocol/design-decisions.md): schemat 2×2, plan kalibracja/train/dev/test 10/30/15/60 niezależnych komponentów po 4 odpowiedzi (460 planowanych, 240 testowych), nie uzyskane N. T02 PARTIAL; brak zweryfikowanego gold Q/R, praw, zgód i zamrożenia.
 - **Powiązane MSC:** `MSC-CR-P01`.
 
 ## Stanowisko badawcze
