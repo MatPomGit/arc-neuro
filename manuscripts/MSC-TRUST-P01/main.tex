@@ -1,73 +1,62 @@
 \documentclass[11pt,a4paper]{article}
-
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
-
 \usepackage[polish]{babel}
-
 \usepackage{lmodern}
-
 \usepackage{geometry}
-
+\usepackage{amsmath}
 \geometry{margin=27mm}
-
 \usepackage[hidelinks]{hyperref}
 
 \title{Kalibracja polegania na wskazówkach AI w ekranie 2D, XR i symulowanym humanoidzie}
-
 \author{Mateusz Pomianek}
-
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 0.2.3 | 13 grudnia 2026}
 
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-
-Proponowana miara główna to interakcja medium i poprawności porady dla decyzji o jej przyjęciu.
-
+Projekt dotyczy selektywnego przyjmowania wskazówek AI w trzech warunkach prezentacji. Proponowany estymand obejmuje różnice selektywności przyjmowania poprawnych i błędnych porad między mediami, na próbach niezgodnych z odpowiedzią początkową. Odpowiedzi początkowe zbiera się przed przydziałem warunków, a poprawność wskazówki określa niezależny klucz. Zaplanowano porównanie wewnątrzosobnicze, zrównoważone względem kolejności mediów, scenariuszy i poprawności porad. Deklarowane zaufanie pozostaje wynikiem odrębnym od zachowania. Praca przedstawia prospektywny projekt; nie uzyskano danych empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
-
-Zaufanie może wpływać na decyzję o poleganiu na automatyzacji, a błędne poleganie i niewykorzystanie trafnej pomocy mają różne konsekwencje (Lee \& See, 2004; Parasuraman \& Riley, 1997).
+Zaufanie może wpływać na decyzję o poleganiu na automatyzacji, a błędne poleganie i niewykorzystanie trafnej pomocy mają różne konsekwencje (Lee \& See, 2004; Parasuraman \& Riley, 1997). Sama zgodność odpowiedzi z poradą nie dowodzi zmiany decyzji. Adekwatność polegania wymaga rozróżnienia poprawności porady, samodzielnej odpowiedzi i wyboru końcowego. Przedmiotem projektu jest behawioralna selektywność, a nie pełny konstrukt psychologicznego zaufania.
 
 \section{Cel i pytania badawcze}
-
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
-
-\paragraph{H1.} Różnica między prawdopodobieństwami przyjęcia poprawnej i błędnej porady będzie zależna od medium przy identycznej treści i jakości rekomendacji.
-
-\paragraph{H2.} Symulowany humanoid zwiększy przyjmowanie błędnych porad względem interfejsu 2D przy identycznych informacjach o systemie.
+H1: różnica prawdopodobieństw przyjęcia poprawnej i błędnej porady zależy od medium przy jednakowych zadaniach i zrównoważonej poprawności wskazówek. H2: symulowany humanoid zwiększa prawdopodobieństwo przyjęcia błędnej porady względem 2D. Obie hipotezy dotyczą prób, w których porada jest niezgodna z odpowiedzią początkową. Kierunek H2 nie stanowi ustalonego wyniku.
 
 \section{Materiał i metody}
+Proponuje się bank 36 neutralnych zadań binarnych z jednoznacznym kluczem wyznaczonym niezależnie od AI oraz odpowiedzi uczestnika. Najpierw uczestnik rozwiązuje wszystkie zadania w jednakowym interfejsie 2D, przed ujawnieniem przydziału, bez porady i informacji zwrotnej. Następnie prezentuje się zadanie, zapisaną odpowiedź, wskazówkę i prośbę o ostateczny wybór w jednym z trzech mediów: panel 2D, panel XR lub identyczna scena XR z neutralnym symulowanym humanoidem jako źródłem porady. Nie wykorzystuje się fizycznego robota. Treść, szablon wskazówki, przesłanki, informacje o trafności i limity czasowe pozostają jednakowe; planowane różnice sprzętowe i wejścia należy udokumentować.
 
-Pierwszorzędowy wskaźnik: interakcja medium i poprawności porady dla decyzji o jej przyjęciu.
+Przydział po sesji bazowej obejmuje sześć kolejności mediów, trzy cykliczne przypisania list zadań i dwa komplementarne harmonogramy poprawności. Każdy z 36 profili zawiera sześć poprawnych i sześć błędnych porad w każdym medium. Profile losuje się w blokach bez zwracania; kolejność prób w medium jest losowa. Planowane liczebności uczestników zaokrągla się w górę do wielokrotności 20. Wybrano warunkowo 580 randomizowanych osób (16 pełnych bloków i cztery różne profile z kolejnego bloku) oraz niezależny pilot kwalifikacyjny 20 osób (20 różnych profili losowanych bez zwracania z pierwszego bloku) poza próbą główną. Łączna planowana liczebność obu prób to 600 osób. W każdej puli różnica liczby przydziałów poszczególnych profili, również nieprzydzielonych, wynosi najwyżej jeden, bez gwarancji idealnego globalnego balansu; zapisuje się seed, slot i profil. Pilotaż nie obejmuje wszystkich profili i służy wyłącznie ocenie wykonalności; pełne pokrycie profili sprawdza się offline. Plan obejmuje 20\,880 prób po randomizacji w badaniu głównym. Bank rozwojowy pozostaje materiałem QA. Docelowy bank neutralnych zadań arytmetyczno-logicznych powinien osiągnąć bazową trafność 0,75--0,88 i spełnić kryteria ocenialności i jednoznaczności. Ostateczne N, bank, bezpieczeństwo XR i zasoby wymagają kwalifikacji przed zamrożeniem. Pilotaż i pomiary wymagają właściwych zgód. Nie zbiera się danych biometrycznych.
 
-Główny test obejmie interakcję medium i poprawności w modelu logistycznym z efektami uczestnika i scenariusza. Kolejność mediów wymaga zrównoważenia, a samą treść, informacje o trafności i dostępność przesłanek należy utrzymać na tym samym poziomie. Wynik powinien oddzielać deklarowane zaufanie od decyzji.
+Niech $K,I,A,F$ oznaczają odpowiednio klucz, odpowiedź początkową, poradę i odpowiedź końcową. Wszystkie są binarne. Definiuje się $C=\mathbf{1}(A=K)$, $B=\mathbf{1}(I=K)$ oraz $D=\mathbf{1}(I\ne A)$. Na kompletnych próbach $D=1$ przyjęcie porady to $Y=\mathbf{1}(F=A)$; przy $D=0$ zachowanie polegające na zmianie decyzji zgodnie z poradą nie jest identyfikowalne. Dla $D=1$ i $C=1$ brak przyjęcia oznacza niedostateczne poleganie, natomiast dla $C=0$ przyjęcie oznacza nadmierne poleganie. Na tych próbach trafność końcowa wynosi $CY+(1-C)(1-Y)$.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Dla medium $m$ i poprawności $c$ definiuje się
+\begin{equation}
+ p_{mc}=P(Y=1\mid D=1,C=c,M=m),\qquad
+ S_m=p_{m1}-p_{m0}.
+\end{equation}
+Każde $p_{mc}$ odnosi się do wspólnego dla mediów rozkładu bazowo ocenialnych par uczestnik i scenariusz w warstwie $B=1-c$, przy uśrednieniu po okresach. Jednostką jest próba uczestnika dla scenariusza. Miary niedostatecznego i nadmiernego polegania wynoszą odpowiednio $1-p_{m1}$ i $p_{m0}$. Selektywność $S_m\in[-1,1]$ nie jest miarą deklarowanego zaufania. Przewidziano osobną eksploracyjną ocenę zaufania w skali 1--7 po każdym bloku oraz opis trafności końcowej, w tym prób zgodnych z poradą.
 
 \section{Plan analizy}
+Na próbach $D=1$ z ocenialną odpowiedzią końcową planuje się marginalny model logistyczny GEE, z klastrem uczestnika, niezależną roboczą korelacją, odporną macierzą kowariancji z korektą CR1, $G/(G-1)\cdot(n_{obs}-1)/(n_{obs}-43)$ dla pełnego modelu, oraz efektami stałymi scenariusza, okresu, medium, poprawności i interakcji medium z poprawnością. Prawdopodobieństwa standaryzuje się względem bazowych par w odpowiedniej warstwie, z równą wagą okresów. Hipotezę H1 ocenia dwuwymiarowy test Walda dla wektora
+\begin{equation}
+ \Delta=\left(S_{\mathrm{XR}}-S_{\mathrm{2D}},\ S_{\mathrm{H}}-S_{\mathrm{2D}}\right).
+\end{equation}
+Każda składowa mieści się w przedziale $[-2,2]$. Interakcja na skali logitowej nie zastępuje testu różnicy prawdopodobieństw. Przedziały 95\% wyznacza się metodą delta. H2, czyli $p_{\mathrm{H},0}-p_{\mathrm{2D},0}>0$, testuje się jednostronnie na poziomie 0,05 dopiero po odrzuceniu H1 na poziomie 0,05. Kontrast H względem XR pozostaje opisowy.
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+Dla każdej komórki raportuje się liczby przydzielonych, prób zgodnych i niezgodnych z poradą, braków odpowiedzi początkowych i końcowych oraz mianowniki ocenialnych prób niezgodnych. Brak odpowiedzi nie oznacza odrzucenia porady, a pusty mianownik nie oznacza zera. Analiza kompletnych odpowiedzi wymaga założenia niezależności ocenialności i wyniku po uwzględnieniu predyktorów. Dla surowych odsetków planuje się skrajne przypisania brakujących decyzji oraz analizę pierwszego okresu jako kontrolę przeniesienia wpływu między blokami. Przy niewystarczającym pokryciu, separacji lub braku zbieżności pozostają wyniki opisowe. Minimalne bramki obejmują 72 ocenialne klastry, co najmniej 30 ocenialnych prób i 20 uczestników w każdej komórce medium i poprawności, co najmniej pięć przyjęć i pięć odrzuceń, wszystkie scenariusze, pełny rząd i zbieżność bez separacji. Szczegóły, w tym tolerancja kalibracji błędu I rodzaju i bramki mocy, zawiera \texttt{protocol/design-decisions.md}. Niespełnienie bramek oznacza brak podstaw do testowania potwierdzającego. Nie zatwierdzono jeszcze protokołu ani akwizycji.
 
 \section{Wyniki}
-
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Nie zebrano danych empirycznych. Dotychczasowe 5940 replikacji syntetycznych służyło wyłącznie planowaniu. Dla trafności bazowej około 87,6\% i wzorca kontrastów około $(+0{,}085;-0{,}082)$ przy $N=576$ odsetek odrzuceń H1 wyniósł 98,1\% (dolna granica przedziału Wilsona 94,6\%); pod H0 odrzucono 14 z 300 replikacji. Przy trafności około 96\% dla tego wzorca odsetek odrzuceń spadł do 65,6\%. Wybrano prospektywnie wzorzec praktycznie interesującego efektu około $(+0{,}08;-0{,}08)$, nie jako wynik badania ani próg kliniczny. Planistyczny wzorzec nie jest uniwersalną minimalną normą wektora efektu. Wynik symulacji dotyczy N=576, nie zaokrąglonego N=580. Warunkowa liczebność 580 wymaga kalibracji dla zakwalifikowanego banku, także dla alternatyw z pojedynczą niezerową składową. Nie oszacowano empirycznych kontrastów ani nie zweryfikowano hipotez.
 
 \section{Dyskusja i ograniczenia}
-
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Odpowiedź początkowa poprzedza przydział medium, co ogranicza problem warunkowania na zmiennej zależnej od manipulacji. Selektywność porównuje jednak różne warstwy trafności bazowej, a nie izolowany efekt przyczynowy poprawności porady. Porównanie XR z 2D dotyczy pakietu właściwości medium, natomiast dodanie humanoida do XR pozwala badać reprezentację przy zachowaniu tego samego środowiska. Plan nie pozwala niezależnie oszacować wszystkich składników ucieleśnienia i immersji. Powtarzanie zadań może powodować pamięć, zmęczenie i efekty przeniesienia. Uogólnienie poza badany bank i populację jest ograniczone. Deklarowana ocena zaufania ma charakter eksploracyjny i nie jest zwalidowaną skalą.
 
 \section{Wnioski}
-
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+Zaproponowano operacjonalizację adekwatnego polegania oraz porównanie trzech mediów. Projekt wymaga weryfikacji równoważności interfejsów, wykonalności i uzyskania zgód przed akwizycją. Nie sformułowano wniosków o skuteczności poszczególnych mediów.
 
 \section*{Bibliografia}
-
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \hangindent=1.27cm
@@ -75,5 +64,4 @@ Lee, J. D., \& See, K. A. (2004). Trust in automation: Designing for appropriate
 \hangindent=1.27cm
 Parasuraman, R., \& Riley, V. (1997). Humans and automation: Use, misuse, disuse, abuse. \textit{Human Factors, 39}(2), 230--253. \url{https://doi.org/10.1518/001872097778543886}\par
 }
-
 \end{document}
