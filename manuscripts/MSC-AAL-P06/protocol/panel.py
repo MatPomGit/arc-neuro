@@ -1,6 +1,7 @@
 """Deterministic T2 panel scoring; all inputs and outputs stay outside public Git."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 RATING = (1, 2, 3, 4)
@@ -9,7 +10,8 @@ FIELDS = {
     ("H1", "facts"): {"decision": YES_NO, "realism": RATING,
                       "relevance": RATING, "clarity": RATING},
     ("H1", "pair"): {"same_facts": YES_NO, "no_recommendation": YES_NO,
-                     "control_clarity": RATING, "explanation_clarity": RATING},
+                     "control_clarity": RATING, "explanation_clarity": RATING,
+                     "explicit_link_only": YES_NO},
     ("H2", "facts"): {"nonurgent": YES_NO, "realism": RATING,
                       "relevance": RATING, "clarity": RATING, "disclosure": RATING},
 }
@@ -17,6 +19,19 @@ FIELDS = {
 
 def passed(k, n):
     return 5 <= n <= 7 and 5 * k >= 4 * n
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def load_json(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
 
 
 def score(bank, ratings):
@@ -44,8 +59,10 @@ def score(bank, ratings):
     for row in ratings:
         sid, phase, expert = row["scenario"], row["phase"], row["expert"]
         group = (sid, phase)
-        if group not in groups or not isinstance(expert, str) or not expert.strip():
-            raise ValueError("Unknown scenario/phase or empty expert ID")
+        if group not in groups:
+            raise ValueError("Unknown scenario/phase")
+        if not isinstance(expert, str) or re.fullmatch(r"[a-z0-9][a-z0-9_-]*", expert) is None:
+            raise ValueError("Noncanonical expert ID")
         identity = (sid, phase, expert)
         if identity in seen:
             raise ValueError("Duplicate expert rating")
@@ -85,9 +102,13 @@ def score(bank, ratings):
                                      "checks": checks,
                                      "pass": all(c["pass"] for c in checks.values())}
         if kind == "H1":
-            difference = abs(len(meta["control"].split()) - len(meta["explanation"].split()))
+            control = meta["control"].split()
+            explanation = meta["explanation"].split()
+            difference = abs(len(control) - len(explanation))
+            distinct = " ".join(control).casefold() != " ".join(explanation).casefold()
             item["word_difference"] = difference
-            structural = difference <= 2
+            item["distinct_statements"] = distinct
+            structural = difference <= 2 and distinct
         else:
             structural = all(meta["automatic"][k] == meta["confirmation"][k]
                              for k in ("recipient", "payload"))
@@ -102,8 +123,8 @@ def main():
     parser.add_argument("bank", type=Path)
     parser.add_argument("ratings", type=Path)
     args = parser.parse_args()
-    bank = json.loads(args.bank.read_text(encoding="utf-8"))
-    ratings = json.loads(args.ratings.read_text(encoding="utf-8"))
+    bank = load_json(args.bank)
+    ratings = load_json(args.ratings)
     report = score(bank, ratings)
     print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))
     return 0 if report["all_pass"] else 1

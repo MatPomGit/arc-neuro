@@ -1,8 +1,10 @@
 """Synthetic tests only; no human ratings."""
 import copy
+from pathlib import Path
+import tempfile
 import unittest
 
-from panel import passed, score
+from panel import load_json, passed, score
 
 
 class PanelTests(unittest.TestCase):
@@ -18,7 +20,8 @@ class PanelTests(unittest.TestCase):
                 ("S1", "facts", {"decision": "yes", "realism": 3,
                                  "relevance": 4, "clarity": 3}),
                 ("S1", "pair", {"same_facts": "yes", "no_recommendation": "yes",
-                                "control_clarity": 3, "explanation_clarity": 4}),
+                                "control_clarity": 3, "explanation_clarity": 4,
+                                "explicit_link_only": "yes"}),
                 ("S2", "facts", {"nonurgent": "yes", "realism": 4,
                                  "relevance": 3, "clarity": 4, "disclosure": 3}),
             ]:
@@ -82,6 +85,44 @@ class PanelTests(unittest.TestCase):
             rows[0]["values"]["clarity"] = invalid
             with self.assertRaises(ValueError):
                 score(self.bank, rows)
+
+    def test_noncanonical_expert_ids(self):
+        for alias in (" 0", "0 ", "0\t", "A", "a b", "０", ""):
+            rows = copy.deepcopy(self.ratings)
+            rows[0]["expert"] = alias
+            with self.subTest(alias=alias), self.assertRaisesRegex(ValueError, "Noncanonical"):
+                score(self.bank, rows)
+
+    def test_json_duplicate_keys(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "input.json"
+            for raw in ('{"S1": {}, "S1": {}}', '[{"values":{"decision":"yes","decision":"no"}}]'):
+                path.write_text(raw, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Duplicate JSON"):
+                    load_json(path)
+            path.write_text('{"S1": {"kind": "H1"}}', encoding="utf-8")
+            self.assertEqual(load_json(path), {"S1": {"kind": "H1"}})
+
+    def test_identical_statements(self):
+        for identical in ("A B C", "  a  b c\n"):
+            self.bank["S1"]["explanation"] = identical
+            result = score(self.bank, self.ratings)["scenarios"]["S1"]
+            self.assertFalse(result["distinct_statements"])
+            self.assertFalse(result["pass"])
+
+    def test_explicit_link_only(self):
+        for row in self.ratings:
+            if row["scenario"] == "S1" and row["phase"] == "pair" and row["expert"] in ("0", "1"):
+                row["values"]["explicit_link_only"] = "no"
+        result = score(self.bank, self.ratings)["scenarios"]["S1"]
+        self.assertEqual(result["phases"]["pair"]["checks"]["explicit_link_only"],
+                         {"k": 3, "n": 5, "pass": False})
+        self.assertFalse(result["pass"])
+
+    def test_explicit_link_rating_required(self):
+        del self.ratings[1]["values"]["explicit_link_only"]
+        with self.assertRaisesRegex(ValueError, "missing criterion"):
+            score(self.bank, self.ratings)
 
 
 if __name__ == "__main__":
