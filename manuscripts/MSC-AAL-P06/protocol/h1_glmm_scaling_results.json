@@ -1,0 +1,630 @@
+{
+  "schema": "1.0.0",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "blas_threads": 1,
+  "profile_reference_head": "1514f53e29b240ea2f250e4af691b072b7d7caa1",
+  "profile_seed": "20261213+n",
+  "profile_objective_repeats": 3,
+  "profile": [
+    {
+      "n": 40,
+      "slope": true,
+      "dense_s": 0.0018324049999591807,
+      "block_s": 0.0013082610000765271,
+      "speedup": 1.4006417678521286,
+      "nll_diff": 2.842170943040401e-14,
+      "gradient_diff": 4.440892098500626e-15,
+      "mode_diff": 2.220446049250313e-16,
+      "dense_fit_s": 0.10893013700001575,
+      "block_fit_s": 0.08057001600013791,
+      "dense_rd": 0.0889163979470956,
+      "block_rd": 0.0889163979470754,
+      "fit_rd_diff": 2.020605904817785e-14
+    },
+    {
+      "n": 40,
+      "slope": false,
+      "dense_s": 0.0008809900000414927,
+      "block_s": 0.0008645660000183852,
+      "speedup": 1.018996814613064,
+      "nll_diff": 8.526512829121202e-14,
+      "gradient_diff": 8.881784197001252e-15,
+      "mode_diff": 2.706168622523819e-16
+    },
+    {
+      "n": 80,
+      "slope": true,
+      "dense_s": 0.010798181000154727,
+      "block_s": 0.0028422090001640754,
+      "speedup": 3.7992213097387872,
+      "nll_diff": 5.684341886080802e-14,
+      "gradient_diff": 1.4210854715202004e-14,
+      "mode_diff": 2.220446049250313e-16,
+      "dense_fit_s": 0.4246744980000585,
+      "block_fit_s": 0.09889328700000988,
+      "dense_rd": 0.07654269906047295,
+      "block_rd": 0.07654269906047295,
+      "fit_rd_diff": 0
+    },
+    {
+      "n": 80,
+      "slope": false,
+      "dense_s": 0.0035903199998301716,
+      "block_s": 0.0014398380001239275,
+      "speedup": 2.4935583027543036,
+      "nll_diff": 1.1368683772161603e-13,
+      "gradient_diff": 6.217248937900877e-15,
+      "mode_diff": 2.706168622523819e-16
+    },
+    {
+      "n": 160,
+      "slope": true,
+      "dense_s": 0.07077318999995441,
+      "block_s": 0.0034248019999267854,
+      "speedup": 20.664899752297327,
+      "nll_diff": 1.1368683772161603e-13,
+      "gradient_diff": 1.509903313490213e-14,
+      "mode_diff": 4.440892098500626e-16,
+      "dense_fit_s": null,
+      "block_fit_s": 0.3905232499998874,
+      "dense_rd": null,
+      "block_rd": 0.0466804344128714
+    },
+    {
+      "n": 160,
+      "slope": false,
+      "dense_s": 0.01789029700012179,
+      "block_s": 0.001722531000041272,
+      "speedup": 10.386052268257082,
+      "nll_diff": 1.1368683772161603e-13,
+      "gradient_diff": 1.4210854715202004e-14,
+      "mode_diff": 2.220446049250313e-16
+    },
+    {
+      "n": 320,
+      "slope": true,
+      "dense_s": 0.3709630860000743,
+      "block_s": 0.005820271999937177,
+      "speedup": 63.73638311131825,
+      "nll_diff": 2.2737367544323206e-13,
+      "gradient_diff": 5.684341886080802e-14,
+      "mode_diff": 2.220446049250313e-16,
+      "dense_fit_s": null,
+      "block_fit_s": 0.30033428400020057,
+      "dense_rd": null,
+      "block_rd": 0.08748071580882255
+    },
+    {
+      "n": 320,
+      "slope": false,
+      "dense_s": 0.1147878839999521,
+      "block_s": 0.002342559999988225,
+      "speedup": 49.00104330327893,
+      "nll_diff": 0,
+      "gradient_diff": 1.687538997430238e-14,
+      "mode_diff": 3.3306690738754696e-16
+    }
+  ],
+  "missing_seed": "20261213+100000*n+10000*k+1000*l+i",
+  "missing_results": [
+    {
+      "n": 40,
+      "mechanism": "MCAR",
+      "truth": 0,
+      "outer": 4,
+      "B": 9,
+      "converged": 4,
+      "intervals": 4,
+      "bootstrap_valid": 36,
+      "bootstrap_failed": 0,
+      "bias": -0.008563160230015743,
+      "rmse": 0.06245253795683978,
+      "reduced": 1,
+      "scenario_boundary": 4,
+      "missing_mean": 0.0984375,
+      "coverage": {
+        "count": 2,
+        "rate": 0.5,
+        "mcse": 0.25,
+        "wilson95": [
+          0.15003898915214947,
+          0.8499610108478506
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 2,
+        "rate": 0.5,
+        "mcse": 0.25,
+        "wilson95": [
+          0.15003898915214947,
+          0.8499610108478506
+        ]
+      },
+      "positive_rejection": {
+        "count": 1,
+        "rate": 0.25,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ]
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MCAR",
+      "truth": 0.1,
+      "outer": 4,
+      "B": 9,
+      "converged": 4,
+      "intervals": 4,
+      "bootstrap_valid": 36,
+      "bootstrap_failed": 0,
+      "bias": -0.03365765481878957,
+      "rmse": 0.044260191146302745,
+      "reduced": 1,
+      "scenario_boundary": 4,
+      "missing_mean": 0.103125,
+      "coverage": {
+        "count": 4,
+        "rate": 1,
+        "mcse": 0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 1,
+        "rate": 0.25,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ]
+      },
+      "positive_rejection": {
+        "count": 1,
+        "rate": 0.25,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ]
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MAR",
+      "truth": 0,
+      "outer": 4,
+      "B": 9,
+      "converged": 4,
+      "intervals": 4,
+      "bootstrap_valid": 36,
+      "bootstrap_failed": 0,
+      "bias": 0.025302066815934693,
+      "rmse": 0.03965591500067483,
+      "reduced": 2,
+      "scenario_boundary": 3,
+      "missing_mean": 0.08984375,
+      "coverage": {
+        "count": 3,
+        "rate": 0.75,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 1,
+        "rate": 0.25,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ]
+      },
+      "positive_rejection": {
+        "count": 1,
+        "rate": 0.25,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ]
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MAR",
+      "truth": 0.1,
+      "outer": 4,
+      "B": 9,
+      "converged": 4,
+      "intervals": 4,
+      "bootstrap_valid": 36,
+      "bootstrap_failed": 0,
+      "bias": -0.017450806070874347,
+      "rmse": 0.07795854012608389,
+      "reduced": 3,
+      "scenario_boundary": 3,
+      "missing_mean": 0.10546875,
+      "coverage": {
+        "count": 2,
+        "rate": 0.5,
+        "mcse": 0.25,
+        "wilson95": [
+          0.15003898915214947,
+          0.8499610108478506
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 3,
+        "rate": 0.75,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      },
+      "positive_rejection": {
+        "count": 3,
+        "rate": 0.75,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MNAR",
+      "truth": 0,
+      "outer": 4,
+      "B": 9,
+      "converged": 4,
+      "intervals": 4,
+      "bootstrap_valid": 36,
+      "bootstrap_failed": 0,
+      "bias": 0.002339992001464175,
+      "rmse": 0.04752372146461517,
+      "reduced": 1,
+      "scenario_boundary": 4,
+      "missing_mean": 0.10234375,
+      "coverage": {
+        "count": 4,
+        "rate": 1,
+        "mcse": 0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 0,
+        "rate": 0,
+        "mcse": 0,
+        "wilson95": [
+          0,
+          0.4898908364545973
+        ]
+      },
+      "positive_rejection": {
+        "count": 0,
+        "rate": 0,
+        "mcse": 0,
+        "wilson95": [
+          0,
+          0.4898908364545973
+        ]
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MNAR",
+      "truth": 0.1,
+      "outer": 4,
+      "B": 9,
+      "converged": 4,
+      "intervals": 4,
+      "bootstrap_valid": 36,
+      "bootstrap_failed": 0,
+      "bias": 0.0012102340261046507,
+      "rmse": 0.041016235445688776,
+      "reduced": 3,
+      "scenario_boundary": 3,
+      "missing_mean": 0.10234375000000001,
+      "coverage": {
+        "count": 3,
+        "rate": 0.75,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 3,
+        "rate": 0.75,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      },
+      "positive_rejection": {
+        "count": 3,
+        "rate": 0.75,
+        "mcse": 0.21650635094610965,
+        "wilson95": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MCAR",
+      "truth": 0,
+      "outer": 6,
+      "B": 11,
+      "converged": 6,
+      "intervals": 6,
+      "bootstrap_valid": 66,
+      "bootstrap_failed": 0,
+      "bias": -0.0015954571291414605,
+      "rmse": 0.04082991906336249,
+      "reduced": 3,
+      "scenario_boundary": 4,
+      "missing_mean": 0.09557291666666666,
+      "coverage": {
+        "count": 5,
+        "rate": 0.8333333333333334,
+        "mcse": 0.15214515486254612,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 1,
+        "rate": 0.16666666666666666,
+        "mcse": 0.15214515486254615,
+        "wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ]
+      },
+      "positive_rejection": {
+        "count": 1,
+        "rate": 0.16666666666666666,
+        "mcse": 0.15214515486254615,
+        "wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ]
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MCAR",
+      "truth": 0.1,
+      "outer": 6,
+      "B": 11,
+      "converged": 6,
+      "intervals": 6,
+      "bootstrap_valid": 66,
+      "bootstrap_failed": 0,
+      "bias": -0.011349554974348705,
+      "rmse": 0.028688028784918353,
+      "reduced": 4,
+      "scenario_boundary": 6,
+      "missing_mean": 0.09739583333333335,
+      "coverage": {
+        "count": 5,
+        "rate": 0.8333333333333334,
+        "mcse": 0.15214515486254612,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 5,
+        "rate": 0.8333333333333334,
+        "mcse": 0.15214515486254612,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      },
+      "positive_rejection": {
+        "count": 5,
+        "rate": 0.8333333333333334,
+        "mcse": 0.15214515486254612,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MAR",
+      "truth": 0,
+      "outer": 6,
+      "B": 11,
+      "converged": 6,
+      "intervals": 6,
+      "bootstrap_valid": 66,
+      "bootstrap_failed": 0,
+      "bias": -0.006923520219846731,
+      "rmse": 0.03485433938069001,
+      "reduced": 2,
+      "scenario_boundary": 5,
+      "missing_mean": 0.10078125,
+      "coverage": {
+        "count": 5,
+        "rate": 0.8333333333333334,
+        "mcse": 0.15214515486254612,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 1,
+        "rate": 0.16666666666666666,
+        "mcse": 0.15214515486254615,
+        "wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ]
+      },
+      "positive_rejection": {
+        "count": 0,
+        "rate": 0,
+        "mcse": 0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MAR",
+      "truth": 0.1,
+      "outer": 6,
+      "B": 11,
+      "converged": 6,
+      "intervals": 6,
+      "bootstrap_valid": 66,
+      "bootstrap_failed": 0,
+      "bias": 0.0019316940609543827,
+      "rmse": 0.040761658642482504,
+      "reduced": 1,
+      "scenario_boundary": 5,
+      "missing_mean": 0.09999999999999999,
+      "coverage": {
+        "count": 4,
+        "rate": 0.6666666666666666,
+        "mcse": 0.19245008972987526,
+        "wilson95": [
+          0.299993315138392,
+          0.9032285888942195
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 5,
+        "rate": 0.8333333333333334,
+        "mcse": 0.15214515486254612,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      },
+      "positive_rejection": {
+        "count": 5,
+        "rate": 0.8333333333333334,
+        "mcse": 0.15214515486254612,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MNAR",
+      "truth": 0,
+      "outer": 6,
+      "B": 11,
+      "converged": 6,
+      "intervals": 6,
+      "bootstrap_valid": 66,
+      "bootstrap_failed": 0,
+      "bias": 0.002586830531051613,
+      "rmse": 0.02122012407894204,
+      "reduced": 3,
+      "scenario_boundary": 3,
+      "missing_mean": 0.10651041666666666,
+      "coverage": {
+        "count": 5,
+        "rate": 0.8333333333333334,
+        "mcse": 0.15214515486254612,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 1,
+        "rate": 0.16666666666666666,
+        "mcse": 0.15214515486254615,
+        "wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ]
+      },
+      "positive_rejection": {
+        "count": 0,
+        "rate": 0,
+        "mcse": 0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MNAR",
+      "truth": 0.1,
+      "outer": 6,
+      "B": 11,
+      "converged": 6,
+      "intervals": 6,
+      "bootstrap_valid": 66,
+      "bootstrap_failed": 0,
+      "bias": 0.021618895995503384,
+      "rmse": 0.027748174652068178,
+      "reduced": 1,
+      "scenario_boundary": 5,
+      "missing_mean": 0.09713541666666668,
+      "coverage": {
+        "count": 5,
+        "rate": 0.8333333333333334,
+        "mcse": 0.15214515486254612,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      },
+      "two_sided_rejection": {
+        "count": 6,
+        "rate": 1,
+        "mcse": 0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "positive_rejection": {
+        "count": 6,
+        "rate": 1,
+        "mcse": 0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      }
+    }
+  ],
+  "provenance": "Transcribed measured timings, metrics and counts from local profile_results.json, missing40.json and missing80.json; rates, MCSE and Wilson bounds recomputed. N40 simulation before shared replicate refactor; one full outer replicate verified exactly after refactor. Raw stdout reproducible, not retained byte-for-byte."
+}
