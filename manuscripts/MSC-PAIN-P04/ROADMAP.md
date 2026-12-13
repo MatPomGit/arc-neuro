@@ -32,3 +32,5 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T04.1 | Raport i analizy wrażliwości | Heterogeniczność, zależności, PU i ograniczenia albo raport jakościowy | T03.1 | BLOCKED | Brak oszacowań |
 | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
 | T05.2 | Odbiór końcowy | Zgodność źródeł, wyników, PDF i decyzja autora | T04.1, T05.1 | BLOCKED | Bez zgłoszenia |
+
+Decyzja 2026-12-13: wybrano ścieżkę jakościową; ilościowa DEFER, nie ma zweryfikowanych par efektów. [Bramka i kwerenda](feasibility_gate.md). Następne: systematyczna selekcja, kodowanie, ocena ryzyka i jakościowa wrażliwość; bez fikcyjnej ekstrakcji. T01/T02 PARTIAL, brak ukończonej syntezy.
