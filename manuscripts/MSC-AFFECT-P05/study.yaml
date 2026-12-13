@@ -19,7 +19,8 @@
   },
   "analysis": {
     "methods": [
-      "Regularyzowana regresja logistyczna: model ruchowy oraz rozszerzony o cechy kinematyczne"
+      "Regularyzowana regresja logistyczna: model ruchowy oraz rozszerzony o cechy kinematyczne",
+      "Zachowano techniczny charakter wielosesyjnego studium przypadków, nie badania populacyjnego. Preferowany scenariusz to trzy osoby i sześć rozdzielnych sesji na osobę, z randomizacją wymagań poznawczych w każdym typie zadania i dopasowaniem ruchowym. Walidacja wewnątrzosobnicza leave-one-session-out; hiperparametry wyłącznie w wewnętrznych podziałach sesji treningowych, wspólne testy obu modeli. Pierwszorzędowy log-loss bazowy minus rozszerzony, osobno dla osób, równoważne sesje; roboczy cel 0,02 nata na próbę, nie próg kliniczny. Kontrola jakości śledzenia i przerw jako wspólne cechy; nie uznawać efektu samej dostępności za informację kinematyczną. Raportować wyniki każdej odłożonej sesji i pokrycie; bez p-wartości opartych na traktowaniu prób jako niezależnych osób i bez generalizacji populacyjnej. Badanie potwierdzające na niezależnych osobach wymaga osobnego planu mocy i liczebności. Zgody, SDK, sprzęt i wykonalność niepotwierdzone."
     ],
     "validation": "Wewnątrzosobnicze odłożenie całych sesji; dodatkowy test między zadaniami, jeśli oba warunki występują w każdym typie; przetwarzanie tylko na treningu. Definicje cech i progi jakości niezamrożone."
   },
