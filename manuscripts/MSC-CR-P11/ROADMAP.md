@@ -10,7 +10,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | T04 | Raportować zgodność oceniających, kalibrację, błędy i ograniczenia; bez inferencji o zachowaniu ludzi. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: T02, kwalifikacja rzeczywistego materiału i doprecyzowanie precyzji K=60. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02 po udostępnieniu materiału i potwierdzeniu zgód. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 
 ## T01. Macierz dowodów i decyzja, 2026-12-13
@@ -45,4 +45,4 @@ Walidacja T01: porównanie P01/P11, sprawdzenie identyfikatorów i dostępnych o
 
 [Protokół v0.1.0](protocol/benchmark.md), [manifest praw i proweniencji](protocol/data-manifest.json), [fixture](protocol/synthetic.json), [walidator](protocol/validate_benchmark.py). Cztery zbiory ocenione na podstawie dokumentacji; SciFact preferowany jako kandydat na klucz, żaden nie spełnia kompletu H1. QA lokalna Python 3.13.5: 9 fikcyjnych odpowiedzi, jawny brak i 11 testów odrzucenia; PASS. SHA256 fixture 983c45c869d2c9f79b3a84b7e0a0d626334238f1cf741ec40e72cd98ef09ec05. Nie ma rzeczywistych ocen Q/R ani zgód. Protokół niezamrożony; T02 pozostaje READY (częściowy odbiór), T03 właściwe badanie niedopuszczalne do pełnego odbioru T02 i zgód. Następnie ustalić precyzję na danych fikcyjnych i zweryfikować dostępność rzeczywistych ocen bez zastępowania ich LLM.
 
-T02 checkpoint [P11-PREC-0001](protocol/precision-checkpoint.md): syntetyczne 15/16 komórek w stdout, testy bootstrap PASS; timeout przed zapisem surowych replikacji. K=80 najmniejszy sprawdzony rozmiar spełniający regułę w czterech scenariuszach; K=40 nie spełnia. Dodatkowe zbiory ocen nie potwierdzają gold Q/R. T02 nadal READY; brak zgód i danych.
+T02 checkpoint [P11-PREC-0001](protocol/precision-checkpoint.md): syntetyczne 15/16 komórek w stdout, testy bootstrap PASS; timeout przed zapisem surowych replikacji. K=80 najmniejszy sprawdzony rozmiar spełniający regułę w czterech scenariuszach; K=40 nie spełnia. Dodatkowe zbiory ocen nie potwierdzają gold Q/R. T02: częściowy odbiór. P11-PREC-K60: 48/48 CI spełnia próg; wybrano 60 klastrów testowych (240 odpowiedzi). Brak zweryfikowanego gold Q/R, praw i zgód; T03 niedopuszczalne. Zob. checkpoint precyzji.
