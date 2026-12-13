@@ -1,0 +1,5042 @@
+{
+  "schema": "1.0.0",
+  "provenance": "Measured summary values transcribed from four successful local h1_compare.py stdout JSON files, continuous values rounded to 9 decimal places; binomial rates, MCSE and Wilson bounds recomputed from exact counts. Full paired rows reproducible using command and seeds; raw stdout not copied byte-for-byte.",
+  "base": "dcb6bfcd94b2c5073028f90b729742f4de3cff83",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "seed_scheme": "spawn-key-v1",
+  "seed_root": 20261213,
+  "start": 20000,
+  "outer": 1000,
+  "paired": 8,
+  "bootstrap_reps": 11,
+  "workers": 4,
+  "blas_threads": 1,
+  "command": "OPENBLAS_NUM_THREADS=1 python -B h1_compare.py --n N --outer 1000 --paired 8 --reps 11 --workers 4",
+  "groups": [
+    {
+      "n": 40,
+      "mechanism": "MCAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.002807886,
+        "bias_mcse": 0.001630362,
+        "rmse": 0.051607232,
+        "rmse_mcse": 0.001170907,
+        "missing_mean": 0.098365625,
+        "coverage_given_ci": {
+          "count": 943,
+          "rate": 0.943,
+          "mcse": 0.007331507348424336,
+          "wilson95": [
+            0.9268629323405141,
+            0.9557465596412841
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 57,
+          "rate": 0.057,
+          "mcse": 0.007331507348424334,
+          "wilson95": [
+            0.04425344035871594,
+            0.07313706765948591
+          ]
+        },
+        "positive_given_ci": {
+          "count": 29,
+          "rate": 0.029,
+          "mcse": 0.005306505441436953,
+          "wilson95": [
+            0.02026644815669875,
+            0.04133835833669418
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 943,
+          "rate": 0.943,
+          "mcse": 0.007331507348424336,
+          "wilson95": [
+            0.9268629323405141,
+            0.9557465596412841
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 57,
+          "rate": 0.057,
+          "mcse": 0.007331507348424334,
+          "wilson95": [
+            0.04425344035871594,
+            0.07313706765948591
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 29,
+          "rate": 0.029,
+          "mcse": 0.005306505441436953,
+          "wilson95": [
+            0.02026644815669875,
+            0.04133835833669418
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.00490055,
+        "bias_mcse": 0.015611635,
+        "rmse": 0.0415942,
+        "rmse_mcse": 0.007477152,
+        "missing_mean": 0.099609375,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.003263498,
+        "bias_mcse": 0.015410572,
+        "rmse": 0.040902941,
+        "rmse_mcse": 0.00686551,
+        "missing_mean": 0.099609375,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "reduced": 4,
+        "scenario_boundary": 6,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MCAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.002030944,
+        "bias_mcse": 0.001561889,
+        "rmse": 0.049408335,
+        "rmse_mcse": 0.001119999,
+        "missing_mean": 0.09968125,
+        "coverage_given_ci": {
+          "count": 957,
+          "rate": 0.957,
+          "mcse": 0.006414904519944161,
+          "wilson95": [
+            0.942580996155916,
+            0.9679213465882865
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 500,
+          "rate": 0.5,
+          "mcse": 0.015811388300841896,
+          "wilson95": [
+            0.4690696003681042,
+            0.5309303996318958
+          ]
+        },
+        "positive_given_ci": {
+          "count": 500,
+          "rate": 0.5,
+          "mcse": 0.015811388300841896,
+          "wilson95": [
+            0.4690696003681042,
+            0.5309303996318958
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 957,
+          "rate": 0.957,
+          "mcse": 0.006414904519944161,
+          "wilson95": [
+            0.942580996155916,
+            0.9679213465882865
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 500,
+          "rate": 0.5,
+          "mcse": 0.015811388300841896,
+          "wilson95": [
+            0.4690696003681042,
+            0.5309303996318958
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 500,
+          "rate": 0.5,
+          "mcse": 0.015811388300841896,
+          "wilson95": [
+            0.4690696003681042,
+            0.5309303996318958
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.008677532,
+        "bias_mcse": 0.012957855,
+        "rmse": 0.035364411,
+        "rmse_mcse": 0.009587584,
+        "missing_mean": 0.105859375,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "positive_given_ci": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.011088549,
+        "bias_mcse": 0.013434606,
+        "rmse": 0.037234077,
+        "rmse_mcse": 0.011545446,
+        "missing_mean": 0.105859375,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "reduced": 3,
+        "scenario_boundary": 8,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.000901614,
+        "bias_mcse": 0.001632035,
+        "rmse": 0.051591554,
+        "rmse_mcse": 0.001214337,
+        "missing_mean": 0.09878125,
+        "coverage_given_ci": {
+          "count": 953,
+          "rate": 0.953,
+          "mcse": 0.00669260786241059,
+          "wilson95": [
+            0.9380600619184716,
+            0.9644728948936154
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 47,
+          "rate": 0.047,
+          "mcse": 0.006692607862410586,
+          "wilson95": [
+            0.0355271051063845,
+            0.06193993808152845
+          ]
+        },
+        "positive_given_ci": {
+          "count": 21,
+          "rate": 0.021,
+          "mcse": 0.004534203347888138,
+          "wilson95": [
+            0.013775739567924286,
+            0.03189029506123752
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 953,
+          "rate": 0.953,
+          "mcse": 0.00669260786241059,
+          "wilson95": [
+            0.9380600619184716,
+            0.9644728948936154
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 47,
+          "rate": 0.047,
+          "mcse": 0.006692607862410586,
+          "wilson95": [
+            0.0355271051063845,
+            0.06193993808152845
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 21,
+          "rate": 0.021,
+          "mcse": 0.004534203347888138,
+          "wilson95": [
+            0.013775739567924286,
+            0.03189029506123752
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.018407229,
+        "bias_mcse": 0.024358465,
+        "rmse": 0.067023652,
+        "rmse_mcse": 0.010912568,
+        "missing_mean": 0.098046875,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.020961481,
+        "bias_mcse": 0.025489511,
+        "rmse": 0.070621455,
+        "rmse_mcse": 0.011629025,
+        "missing_mean": 0.098046875,
+        "coverage_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "reduced": 5,
+        "scenario_boundary": 7,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.002929091,
+        "bias_mcse": 0.001559212,
+        "rmse": 0.04936892,
+        "rmse_mcse": 0.001106742,
+        "missing_mean": 0.099875,
+        "coverage_given_ci": {
+          "count": 954,
+          "rate": 0.954,
+          "mcse": 0.006624499981130654,
+          "wilson95": [
+            0.9391877960583809,
+            0.9653375072367351
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 484,
+          "rate": 0.484,
+          "mcse": 0.015803290796539814,
+          "wilson95": [
+            0.4531466082917357,
+            0.514975847979802
+          ]
+        },
+        "positive_given_ci": {
+          "count": 484,
+          "rate": 0.484,
+          "mcse": 0.015803290796539814,
+          "wilson95": [
+            0.4531466082917357,
+            0.514975847979802
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 954,
+          "rate": 0.954,
+          "mcse": 0.006624499981130654,
+          "wilson95": [
+            0.9391877960583809,
+            0.9653375072367351
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 484,
+          "rate": 0.484,
+          "mcse": 0.015803290796539814,
+          "wilson95": [
+            0.4531466082917357,
+            0.514975847979802
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 484,
+          "rate": 0.484,
+          "mcse": 0.015803290796539814,
+          "wilson95": [
+            0.4531466082917357,
+            0.514975847979802
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.016909365,
+        "bias_mcse": 0.012965297,
+        "rmse": 0.038244204,
+        "rmse_mcse": 0.006679159,
+        "missing_mean": 0.098046875,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 4,
+          "rate": 0.5,
+          "mcse": 0.1767766952966369,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ]
+        },
+        "positive_given_ci": {
+          "count": 4,
+          "rate": 0.5,
+          "mcse": 0.1767766952966369,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 4,
+          "rate": 0.5,
+          "mcse": 0.1767766952966369,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 4,
+          "rate": 0.5,
+          "mcse": 0.1767766952966369,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.019037846,
+        "bias_mcse": 0.012177803,
+        "rmse": 0.037423679,
+        "rmse_mcse": 0.0069371,
+        "missing_mean": 0.098046875,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "reduced": 3,
+        "scenario_boundary": 6,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MNAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.014723283,
+        "bias_mcse": 0.001630838,
+        "rmse": 0.053607361,
+        "rmse_mcse": 0.001152793,
+        "missing_mean": 0.09965,
+        "coverage_given_ci": {
+          "count": 941,
+          "rate": 0.941,
+          "mcse": 0.007451107300260817,
+          "wilson95": [
+            0.9246390972285408,
+            0.9539857017871995
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 59,
+          "rate": 0.059,
+          "mcse": 0.007451107300260815,
+          "wilson95": [
+            0.04601429821280047,
+            0.07536090277145915
+          ]
+        },
+        "positive_given_ci": {
+          "count": 48,
+          "rate": 0.048,
+          "mcse": 0.006759881655768835,
+          "wilson95": [
+            0.036393301020807914,
+            0.06306608865013393
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 941,
+          "rate": 0.941,
+          "mcse": 0.007451107300260817,
+          "wilson95": [
+            0.9246390972285408,
+            0.9539857017871995
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 59,
+          "rate": 0.059,
+          "mcse": 0.007451107300260815,
+          "wilson95": [
+            0.04601429821280047,
+            0.07536090277145915
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 48,
+          "rate": 0.048,
+          "mcse": 0.006759881655768835,
+          "wilson95": [
+            0.036393301020807914,
+            0.06306608865013393
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.014549769,
+        "bias_mcse": 0.019716434,
+        "rmse": 0.054155888,
+        "rmse_mcse": 0.010025126,
+        "missing_mean": 0.0953125,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.012392429,
+        "bias_mcse": 0.020319635,
+        "rmse": 0.055170512,
+        "rmse_mcse": 0.009672382,
+        "missing_mean": 0.0953125,
+        "coverage_given_ci": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 3,
+          "rate": 0.375,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.13684428582359742,
+            0.6942576053973727
+          ]
+        },
+        "positive_given_ci": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 3,
+          "rate": 0.375,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.13684428582359742,
+            0.6942576053973727
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "reduced": 4,
+        "scenario_boundary": 6,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 40,
+      "mechanism": "MNAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.010627362,
+        "bias_mcse": 0.001540112,
+        "rmse": 0.04982483,
+        "rmse_mcse": 0.001087928,
+        "missing_mean": 0.100090625,
+        "coverage_given_ci": {
+          "count": 938,
+          "rate": 0.938,
+          "mcse": 0.00762600813007697,
+          "wilson95": [
+            0.9213119396866343,
+            0.9513358198800193
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 612,
+          "rate": 0.612,
+          "mcse": 0.015409607392792329,
+          "wilson95": [
+            0.5814239245764211,
+            0.6417188815228144
+          ]
+        },
+        "positive_given_ci": {
+          "count": 612,
+          "rate": 0.612,
+          "mcse": 0.015409607392792329,
+          "wilson95": [
+            0.5814239245764211,
+            0.6417188815228144
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 938,
+          "rate": 0.938,
+          "mcse": 0.00762600813007697,
+          "wilson95": [
+            0.9213119396866343,
+            0.9513358198800193
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 612,
+          "rate": 0.612,
+          "mcse": 0.015409607392792329,
+          "wilson95": [
+            0.5814239245764211,
+            0.6417188815228144
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 612,
+          "rate": 0.612,
+          "mcse": 0.015409607392792329,
+          "wilson95": [
+            0.5814239245764211,
+            0.6417188815228144
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.004972922,
+        "bias_mcse": 0.011491128,
+        "rmse": 0.03080669,
+        "rmse_mcse": 0.005359854,
+        "missing_mean": 0.101953125,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 4,
+          "rate": 0.5,
+          "mcse": 0.1767766952966369,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ]
+        },
+        "positive_given_ci": {
+          "count": 4,
+          "rate": 0.5,
+          "mcse": 0.1767766952966369,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 4,
+          "rate": 0.5,
+          "mcse": 0.1767766952966369,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 4,
+          "rate": 0.5,
+          "mcse": 0.1767766952966369,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.006512245,
+        "bias_mcse": 0.00990412,
+        "rmse": 0.027000935,
+        "rmse_mcse": 0.004139553,
+        "missing_mean": 0.101953125,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "reduced": 6,
+        "scenario_boundary": 5,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MCAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000636335,
+        "bias_mcse": 0.001107825,
+        "rmse": 0.035020768,
+        "rmse_mcse": 0.000719255,
+        "missing_mean": 0.0994875,
+        "coverage_given_ci": {
+          "count": 961,
+          "rate": 0.961,
+          "mcse": 0.006122009474020767,
+          "wilson95": [
+            0.9471306895804986,
+            0.9713410390958196
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 39,
+          "rate": 0.039,
+          "mcse": 0.006122009474020765,
+          "wilson95": [
+            0.028658960904180485,
+            0.052869310419501346
+          ]
+        },
+        "positive_given_ci": {
+          "count": 18,
+          "rate": 0.018,
+          "mcse": 0.004204283529925164,
+          "wilson95": [
+            0.011415740009567788,
+            0.028273255170507345
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 961,
+          "rate": 0.961,
+          "mcse": 0.006122009474020767,
+          "wilson95": [
+            0.9471306895804986,
+            0.9713410390958196
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 39,
+          "rate": 0.039,
+          "mcse": 0.006122009474020765,
+          "wilson95": [
+            0.028658960904180485,
+            0.052869310419501346
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 18,
+          "rate": 0.018,
+          "mcse": 0.004204283529925164,
+          "wilson95": [
+            0.011415740009567788,
+            0.028273255170507345
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.011942219,
+        "bias_mcse": 0.008894542,
+        "rmse": 0.02638952,
+        "rmse_mcse": 0.007712855,
+        "missing_mean": 0.102539062,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.011365887,
+        "bias_mcse": 0.008307502,
+        "rmse": 0.024744404,
+        "rmse_mcse": 0.007488845,
+        "missing_mean": 0.102539062,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "reduced": 4,
+        "scenario_boundary": 5,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MCAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000965836,
+        "bias_mcse": 0.001118328,
+        "rmse": 0.035360137,
+        "rmse_mcse": 0.000797978,
+        "missing_mean": 0.100379687,
+        "coverage_given_ci": {
+          "count": 940,
+          "rate": 0.94,
+          "mcse": 0.007509993342207438,
+          "wilson95": [
+            0.9235289252086434,
+            0.953103527324068
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 809,
+          "rate": 0.809,
+          "mcse": 0.012430567163247216,
+          "wilson95": [
+            0.7834719955714221,
+            0.832163067684505
+          ]
+        },
+        "positive_given_ci": {
+          "count": 809,
+          "rate": 0.809,
+          "mcse": 0.012430567163247216,
+          "wilson95": [
+            0.7834719955714221,
+            0.832163067684505
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 940,
+          "rate": 0.94,
+          "mcse": 0.007509993342207438,
+          "wilson95": [
+            0.9235289252086434,
+            0.953103527324068
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 809,
+          "rate": 0.809,
+          "mcse": 0.012430567163247216,
+          "wilson95": [
+            0.7834719955714221,
+            0.832163067684505
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 809,
+          "rate": 0.809,
+          "mcse": 0.012430567163247216,
+          "wilson95": [
+            0.7834719955714221,
+            0.832163067684505
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.014958103,
+        "bias_mcse": 0.012338651,
+        "rmse": 0.035908788,
+        "rmse_mcse": 0.006513279,
+        "missing_mean": 0.098046875,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.015766372,
+        "bias_mcse": 0.012170291,
+        "rmse": 0.035852342,
+        "rmse_mcse": 0.007183546,
+        "missing_mean": 0.098046875,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "reduced": 5,
+        "scenario_boundary": 6,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.001043877,
+        "bias_mcse": 0.00116804,
+        "rmse": 0.03693296,
+        "rmse_mcse": 0.000822739,
+        "missing_mean": 0.10001875,
+        "coverage_given_ci": {
+          "count": 952,
+          "rate": 0.952,
+          "mcse": 0.006759881655768837,
+          "wilson95": [
+            0.936933911349866,
+            0.963606698979192
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 48,
+          "rate": 0.048,
+          "mcse": 0.006759881655768835,
+          "wilson95": [
+            0.036393301020807914,
+            0.06306608865013393
+          ]
+        },
+        "positive_given_ci": {
+          "count": 19,
+          "rate": 0.019,
+          "mcse": 0.004317290817167636,
+          "wilson95": [
+            0.012196885750790904,
+            0.02948445591231312
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 952,
+          "rate": 0.952,
+          "mcse": 0.006759881655768837,
+          "wilson95": [
+            0.936933911349866,
+            0.963606698979192
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 48,
+          "rate": 0.048,
+          "mcse": 0.006759881655768835,
+          "wilson95": [
+            0.036393301020807914,
+            0.06306608865013393
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 19,
+          "rate": 0.019,
+          "mcse": 0.004317290817167636,
+          "wilson95": [
+            0.012196885750790904,
+            0.02948445591231312
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.012731366,
+        "bias_mcse": 0.012249162,
+        "rmse": 0.034819269,
+        "rmse_mcse": 0.007981404,
+        "missing_mean": 0.099414063,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.012100099,
+        "bias_mcse": 0.012617927,
+        "rmse": 0.03550911,
+        "rmse_mcse": 0.007440984,
+        "missing_mean": 0.099414063,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "reduced": 5,
+        "scenario_boundary": 6,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.000541579,
+        "bias_mcse": 0.001115932,
+        "rmse": 0.035275381,
+        "rmse_mcse": 0.000782418,
+        "missing_mean": 0.09980625,
+        "coverage_given_ci": {
+          "count": 946,
+          "rate": 0.946,
+          "mcse": 0.0071473071852271785,
+          "wilson95": [
+            0.9302078451539475,
+            0.9583786862769372
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 795,
+          "rate": 0.795,
+          "mcse": 0.012766166221697099,
+          "wilson95": [
+            0.7688722989694241,
+            0.8188699135240984
+          ]
+        },
+        "positive_given_ci": {
+          "count": 795,
+          "rate": 0.795,
+          "mcse": 0.012766166221697099,
+          "wilson95": [
+            0.7688722989694241,
+            0.8188699135240984
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 946,
+          "rate": 0.946,
+          "mcse": 0.0071473071852271785,
+          "wilson95": [
+            0.9302078451539475,
+            0.9583786862769372
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 795,
+          "rate": 0.795,
+          "mcse": 0.012766166221697099,
+          "wilson95": [
+            0.7688722989694241,
+            0.8188699135240984
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 795,
+          "rate": 0.795,
+          "mcse": 0.012766166221697099,
+          "wilson95": [
+            0.7688722989694241,
+            0.8188699135240984
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.01800969,
+        "bias_mcse": 0.016801637,
+        "rmse": 0.047962632,
+        "rmse_mcse": 0.014880912,
+        "missing_mean": 0.10546875,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "positive_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.018380573,
+        "bias_mcse": 0.016269927,
+        "rmse": 0.046806188,
+        "rmse_mcse": 0.014327769,
+        "missing_mean": 0.10546875,
+        "coverage_given_ci": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "reduced": 7,
+        "scenario_boundary": 7,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MNAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.01558412,
+        "bias_mcse": 0.001106539,
+        "rmse": 0.038289269,
+        "rmse_mcse": 0.000812176,
+        "missing_mean": 0.100259375,
+        "coverage_given_ci": {
+          "count": 934,
+          "rate": 0.934,
+          "mcse": 0.007851369307324675,
+          "wilson95": [
+            0.9168907240940241,
+            0.9477876495405142
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 66,
+          "rate": 0.066,
+          "mcse": 0.007851369307324678,
+          "wilson95": [
+            0.05221235045948584,
+            0.08310927590597601
+          ]
+        },
+        "positive_given_ci": {
+          "count": 60,
+          "rate": 0.06,
+          "mcse": 0.007509993342207435,
+          "wilson95": [
+            0.04689647267593196,
+            0.07647107479135655
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 934,
+          "rate": 0.934,
+          "mcse": 0.007851369307324675,
+          "wilson95": [
+            0.9168907240940241,
+            0.9477876495405142
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 66,
+          "rate": 0.066,
+          "mcse": 0.007851369307324678,
+          "wilson95": [
+            0.05221235045948584,
+            0.08310927590597601
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 60,
+          "rate": 0.06,
+          "mcse": 0.007509993342207435,
+          "wilson95": [
+            0.04689647267593196,
+            0.07647107479135655
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.014313318,
+        "bias_mcse": 0.008921724,
+        "rmse": 0.027605274,
+        "rmse_mcse": 0.006417063,
+        "missing_mean": 0.0984375,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.012620859,
+        "bias_mcse": 0.008579704,
+        "rmse": 0.025972396,
+        "rmse_mcse": 0.006528017,
+        "missing_mean": 0.0984375,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "reduced": 5,
+        "scenario_boundary": 8,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 80,
+      "mechanism": "MNAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.008246121,
+        "bias_mcse": 0.001037554,
+        "rmse": 0.033814788,
+        "rmse_mcse": 0.000773006,
+        "missing_mean": 0.100023438,
+        "coverage_given_ci": {
+          "count": 958,
+          "rate": 0.958,
+          "mcse": 0.006343185319695463,
+          "wilson95": [
+            0.9437155747733968,
+            0.9687791144538346
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 901,
+          "rate": 0.901,
+          "mcse": 0.009444522221901962,
+          "wilson95": [
+            0.8809263810632503,
+            0.9180045586313347
+          ]
+        },
+        "positive_given_ci": {
+          "count": 901,
+          "rate": 0.901,
+          "mcse": 0.009444522221901962,
+          "wilson95": [
+            0.8809263810632503,
+            0.9180045586313347
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 958,
+          "rate": 0.958,
+          "mcse": 0.006343185319695463,
+          "wilson95": [
+            0.9437155747733968,
+            0.9687791144538346
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 901,
+          "rate": 0.901,
+          "mcse": 0.009444522221901962,
+          "wilson95": [
+            0.8809263810632503,
+            0.9180045586313347
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 901,
+          "rate": 0.901,
+          "mcse": 0.009444522221901962,
+          "wilson95": [
+            0.8809263810632503,
+            0.9180045586313347
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.00722722,
+        "bias_mcse": 0.011643221,
+        "rmse": 0.031641505,
+        "rmse_mcse": 0.00448136,
+        "missing_mean": 0.097851563,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "positive_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.007627044,
+        "bias_mcse": 0.011989571,
+        "rmse": 0.032625457,
+        "rmse_mcse": 0.004953945,
+        "missing_mean": 0.097851563,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "positive_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "reduced": 5,
+        "scenario_boundary": 6,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 160,
+      "mechanism": "MCAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.000948809,
+        "bias_mcse": 0.000832607,
+        "rmse": 0.026333266,
+        "rmse_mcse": 0.00060111,
+        "missing_mean": 0.100274219,
+        "coverage_given_ci": {
+          "count": 952,
+          "rate": 0.952,
+          "mcse": 0.006759881655768837,
+          "wilson95": [
+            0.936933911349866,
+            0.963606698979192
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 48,
+          "rate": 0.048,
+          "mcse": 0.006759881655768835,
+          "wilson95": [
+            0.036393301020807914,
+            0.06306608865013393
+          ]
+        },
+        "positive_given_ci": {
+          "count": 23,
+          "rate": 0.023,
+          "mcse": 0.004740358636221525,
+          "wilson95": [
+            0.015374276932992918,
+            0.03427645066222667
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 952,
+          "rate": 0.952,
+          "mcse": 0.006759881655768837,
+          "wilson95": [
+            0.936933911349866,
+            0.963606698979192
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 48,
+          "rate": 0.048,
+          "mcse": 0.006759881655768835,
+          "wilson95": [
+            0.036393301020807914,
+            0.06306608865013393
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 23,
+          "rate": 0.023,
+          "mcse": 0.004740358636221525,
+          "wilson95": [
+            0.015374276932992918,
+            0.03427645066222667
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000755213,
+        "bias_mcse": 0.010188116,
+        "rmse": 0.026965799,
+        "rmse_mcse": 0.004894075,
+        "missing_mean": 0.098242187,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000469382,
+        "bias_mcse": 0.010443546,
+        "rmse": 0.027635011,
+        "rmse_mcse": 0.005127294,
+        "missing_mean": 0.098242187,
+        "coverage_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "reduced": 4,
+        "scenario_boundary": 5,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 160,
+      "mechanism": "MCAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000619517,
+        "bias_mcse": 0.000764396,
+        "rmse": 0.024168175,
+        "rmse_mcse": 0.000563231,
+        "missing_mean": 0.099657031,
+        "coverage_given_ci": {
+          "count": 957,
+          "rate": 0.957,
+          "mcse": 0.006414904519944161,
+          "wilson95": [
+            0.942580996155916,
+            0.9679213465882865
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 983,
+          "rate": 0.983,
+          "mcse": 0.004087909000944127,
+          "wilson95": [
+            0.9729440411597701,
+            0.9893593101431837
+          ]
+        },
+        "positive_given_ci": {
+          "count": 983,
+          "rate": 0.983,
+          "mcse": 0.004087909000944127,
+          "wilson95": [
+            0.9729440411597701,
+            0.9893593101431837
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 957,
+          "rate": 0.957,
+          "mcse": 0.006414904519944161,
+          "wilson95": [
+            0.942580996155916,
+            0.9679213465882865
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 983,
+          "rate": 0.983,
+          "mcse": 0.004087909000944127,
+          "wilson95": [
+            0.9729440411597701,
+            0.9893593101431837
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 983,
+          "rate": 0.983,
+          "mcse": 0.004087909000944127,
+          "wilson95": [
+            0.9729440411597701,
+            0.9893593101431837
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.024828247,
+        "bias_mcse": 0.008959231,
+        "rmse": 0.034326616,
+        "rmse_mcse": 0.007265651,
+        "missing_mean": 0.10078125,
+        "coverage_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.02445769,
+        "bias_mcse": 0.008873052,
+        "rmse": 0.033901268,
+        "rmse_mcse": 0.007185347,
+        "missing_mean": 0.10078125,
+        "coverage_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "positive_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "reduced": 2,
+        "scenario_boundary": 7,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 160,
+      "mechanism": "MAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000553601,
+        "bias_mcse": 0.000795856,
+        "rmse": 0.025160675,
+        "rmse_mcse": 0.000531291,
+        "missing_mean": 0.099885937,
+        "coverage_given_ci": {
+          "count": 958,
+          "rate": 0.958,
+          "mcse": 0.006343185319695463,
+          "wilson95": [
+            0.9437155747733968,
+            0.9687791144538346
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 42,
+          "rate": 0.042,
+          "mcse": 0.0063431853196954605,
+          "wilson95": [
+            0.031220885546165447,
+            0.056284425226603055
+          ]
+        },
+        "positive_given_ci": {
+          "count": 22,
+          "rate": 0.022,
+          "mcse": 0.0046385342512479085,
+          "wilson95": [
+            0.014572707764791058,
+            0.03308567334739963
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 958,
+          "rate": 0.958,
+          "mcse": 0.006343185319695463,
+          "wilson95": [
+            0.9437155747733968,
+            0.9687791144538346
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 42,
+          "rate": 0.042,
+          "mcse": 0.0063431853196954605,
+          "wilson95": [
+            0.031220885546165447,
+            0.056284425226603055
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 22,
+          "rate": 0.022,
+          "mcse": 0.0046385342512479085,
+          "wilson95": [
+            0.014572707764791058,
+            0.03308567334739963
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.008945659,
+        "bias_mcse": 0.006705806,
+        "rmse": 0.019869565,
+        "rmse_mcse": 0.004173508,
+        "missing_mean": 0.097167969,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.007974644,
+        "bias_mcse": 0.006600481,
+        "rmse": 0.0191979,
+        "rmse_mcse": 0.004396014,
+        "missing_mean": 0.097167969,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "reduced": 4,
+        "scenario_boundary": 4,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 160,
+      "mechanism": "MAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000940363,
+        "bias_mcse": 0.000784639,
+        "rmse": 0.024817862,
+        "rmse_mcse": 0.00056828,
+        "missing_mean": 0.10011875,
+        "coverage_given_ci": {
+          "count": 959,
+          "rate": 0.959,
+          "mcse": 0.006270486424512857,
+          "wilson95": [
+            0.9448520067923587,
+            0.9696350289179017
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 987,
+          "rate": 0.987,
+          "mcse": 0.0035820385257559714,
+          "wilson95": [
+            0.9778855576244203,
+            0.9923871796106489
+          ]
+        },
+        "positive_given_ci": {
+          "count": 987,
+          "rate": 0.987,
+          "mcse": 0.0035820385257559714,
+          "wilson95": [
+            0.9778855576244203,
+            0.9923871796106489
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 959,
+          "rate": 0.959,
+          "mcse": 0.006270486424512857,
+          "wilson95": [
+            0.9448520067923587,
+            0.9696350289179017
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 987,
+          "rate": 0.987,
+          "mcse": 0.0035820385257559714,
+          "wilson95": [
+            0.9778855576244203,
+            0.9923871796106489
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 987,
+          "rate": 0.987,
+          "mcse": 0.0035820385257559714,
+          "wilson95": [
+            0.9778855576244203,
+            0.9923871796106489
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.00989897,
+        "bias_mcse": 0.009609795,
+        "rmse": 0.027284184,
+        "rmse_mcse": 0.005640125,
+        "missing_mean": 0.09765625,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.009312352,
+        "bias_mcse": 0.009821049,
+        "rmse": 0.02760237,
+        "rmse_mcse": 0.005415392,
+        "missing_mean": 0.09765625,
+        "coverage_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "reduced": 5,
+        "scenario_boundary": 6,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 160,
+      "mechanism": "MNAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.015204311,
+        "bias_mcse": 0.000831755,
+        "rmse": 0.03036932,
+        "rmse_mcse": 0.000685185,
+        "missing_mean": 0.099785156,
+        "coverage_given_ci": {
+          "count": 899,
+          "rate": 0.899,
+          "mcse": 0.009528850927577784,
+          "wilson95": [
+            0.8787702573809262,
+            0.9161759893476009
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 101,
+          "rate": 0.101,
+          "mcse": 0.009528850927577786,
+          "wilson95": [
+            0.08382401065239914,
+            0.12122974261907385
+          ]
+        },
+        "positive_given_ci": {
+          "count": 95,
+          "rate": 0.095,
+          "mcse": 0.00927227048785787,
+          "wilson95": [
+            0.07834523457904741,
+            0.11475443979425223
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 899,
+          "rate": 0.899,
+          "mcse": 0.009528850927577784,
+          "wilson95": [
+            0.8787702573809262,
+            0.9161759893476009
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 101,
+          "rate": 0.101,
+          "mcse": 0.009528850927577786,
+          "wilson95": [
+            0.08382401065239914,
+            0.12122974261907385
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 95,
+          "rate": 0.095,
+          "mcse": 0.00927227048785787,
+          "wilson95": [
+            0.07834523457904741,
+            0.11475443979425223
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.019116477,
+        "bias_mcse": 0.014382216,
+        "rmse": 0.042583761,
+        "rmse_mcse": 0.009936223,
+        "missing_mean": 0.10078125,
+        "coverage_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_given_ci": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.018520086,
+        "bias_mcse": 0.013847392,
+        "rmse": 0.041051742,
+        "rmse_mcse": 0.010005176,
+        "missing_mean": 0.10078125,
+        "coverage_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_given_ci": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "reduced": 3,
+        "scenario_boundary": 4,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 160,
+      "mechanism": "MNAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.009118804,
+        "bias_mcse": 0.000793181,
+        "rmse": 0.026676939,
+        "rmse_mcse": 0.000590376,
+        "missing_mean": 0.10030625,
+        "coverage_given_ci": {
+          "count": 924,
+          "rate": 0.924,
+          "mcse": 0.008379976133617564,
+          "wilson95": [
+            0.9059043568759517,
+            0.9388505519282977
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 989,
+          "rate": 0.989,
+          "mcse": 0.0032983329122452166,
+          "wilson95": [
+            0.9804106042992137,
+            0.9938468259019134
+          ]
+        },
+        "positive_given_ci": {
+          "count": 989,
+          "rate": 0.989,
+          "mcse": 0.0032983329122452166,
+          "wilson95": [
+            0.9804106042992137,
+            0.9938468259019134
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 924,
+          "rate": 0.924,
+          "mcse": 0.008379976133617564,
+          "wilson95": [
+            0.9059043568759517,
+            0.9388505519282977
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 989,
+          "rate": 0.989,
+          "mcse": 0.0032983329122452166,
+          "wilson95": [
+            0.9804106042992137,
+            0.9938468259019134
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 989,
+          "rate": 0.989,
+          "mcse": 0.0032983329122452166,
+          "wilson95": [
+            0.9804106042992137,
+            0.9938468259019134
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.001076244,
+        "bias_mcse": 0.009730861,
+        "rmse": 0.025767923,
+        "rmse_mcse": 0.003775021,
+        "missing_mean": 0.101074219,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.001551168,
+        "bias_mcse": 0.009976778,
+        "rmse": 0.026441611,
+        "rmse_mcse": 0.003782155,
+        "missing_mean": 0.101074219,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "reduced": 5,
+        "scenario_boundary": 7,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 320,
+      "mechanism": "MCAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.000025188,
+        "bias_mcse": 0.000576074,
+        "rmse": 0.018207961,
+        "rmse_mcse": 0.000395124,
+        "missing_mean": 0.099663672,
+        "coverage_given_ci": {
+          "count": 948,
+          "rate": 0.948,
+          "mcse": 0.007021111023192843,
+          "wilson95": [
+            0.93244426068072,
+            0.9601269637162226
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 52,
+          "rate": 0.052,
+          "mcse": 0.007021111023192838,
+          "wilson95": [
+            0.03987303628377742,
+            0.06755573931927998
+          ]
+        },
+        "positive_given_ci": {
+          "count": 20,
+          "rate": 0.02,
+          "mcse": 0.004427188724235731,
+          "wilson95": [
+            0.012983682916415136,
+            0.030690005229717786
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 948,
+          "rate": 0.948,
+          "mcse": 0.007021111023192843,
+          "wilson95": [
+            0.93244426068072,
+            0.9601269637162226
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 52,
+          "rate": 0.052,
+          "mcse": 0.007021111023192838,
+          "wilson95": [
+            0.03987303628377742,
+            0.06755573931927998
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 20,
+          "rate": 0.02,
+          "mcse": 0.004427188724235731,
+          "wilson95": [
+            0.012983682916415136,
+            0.030690005229717786
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.006190072,
+        "bias_mcse": 0.007463502,
+        "rmse": 0.020694058,
+        "rmse_mcse": 0.004356309,
+        "missing_mean": 0.098095703,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.00645149,
+        "bias_mcse": 0.00753818,
+        "rmse": 0.020961652,
+        "rmse_mcse": 0.004590227,
+        "missing_mean": 0.098095703,
+        "coverage_given_ci": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_given_ci": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 6,
+          "rate": 0.75,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 2,
+          "rate": 0.25,
+          "mcse": 0.15309310892394862,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "reduced": 3,
+        "scenario_boundary": 4,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 320,
+      "mechanism": "MCAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.00068812,
+        "bias_mcse": 0.000548818,
+        "rmse": 0.017360099,
+        "rmse_mcse": 0.000382352,
+        "missing_mean": 0.099907813,
+        "coverage_given_ci": {
+          "count": 945,
+          "rate": 0.945,
+          "mcse": 0.007209368904418752,
+          "wilson95": [
+            0.9290916123226243,
+            0.9575025726252315
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 945,
+          "rate": 0.945,
+          "mcse": 0.007209368904418752,
+          "wilson95": [
+            0.9290916123226243,
+            0.9575025726252315
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.001516209,
+        "bias_mcse": 0.00737271,
+        "rmse": 0.019565196,
+        "rmse_mcse": 0.00401074,
+        "missing_mean": 0.100537109,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.000231048,
+        "bias_mcse": 0.007169515,
+        "rmse": 0.01897016,
+        "rmse_mcse": 0.00406077,
+        "missing_mean": 0.100537109,
+        "coverage_given_ci": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 5,
+          "rate": 0.625,
+          "mcse": 0.1711632992203644,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "reduced": 3,
+        "scenario_boundary": 3,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 320,
+      "mechanism": "MAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.000538988,
+        "bias_mcse": 0.000578812,
+        "rmse": 0.018302428,
+        "rmse_mcse": 0.000376707,
+        "missing_mean": 0.099927734,
+        "coverage_given_ci": {
+          "count": 957,
+          "rate": 0.957,
+          "mcse": 0.006414904519944161,
+          "wilson95": [
+            0.942580996155916,
+            0.9679213465882865
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 43,
+          "rate": 0.043,
+          "mcse": 0.006414904519944158,
+          "wilson95": [
+            0.03207865341171336,
+            0.057419003844084014
+          ]
+        },
+        "positive_given_ci": {
+          "count": 21,
+          "rate": 0.021,
+          "mcse": 0.004534203347888138,
+          "wilson95": [
+            0.013775739567924286,
+            0.03189029506123752
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 957,
+          "rate": 0.957,
+          "mcse": 0.006414904519944161,
+          "wilson95": [
+            0.942580996155916,
+            0.9679213465882865
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 43,
+          "rate": 0.043,
+          "mcse": 0.006414904519944158,
+          "wilson95": [
+            0.03207865341171336,
+            0.057419003844084014
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 21,
+          "rate": 0.021,
+          "mcse": 0.004534203347888138,
+          "wilson95": [
+            0.013775739567924286,
+            0.03189029506123752
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000084936,
+        "bias_mcse": 0.003687952,
+        "rmse": 0.009757773,
+        "rmse_mcse": 0.001843604,
+        "missing_mean": 0.100683594,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000152711,
+        "bias_mcse": 0.003613591,
+        "rmse": 0.009561881,
+        "rmse_mcse": 0.001851409,
+        "missing_mean": 0.100683594,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "reduced": 5,
+        "scenario_boundary": 5,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 320,
+      "mechanism": "MAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.000320117,
+        "bias_mcse": 0.000562402,
+        "rmse": 0.017778709,
+        "rmse_mcse": 0.000403963,
+        "missing_mean": 0.099856641,
+        "coverage_given_ci": {
+          "count": 939,
+          "rate": 0.939,
+          "mcse": 0.007568289106528638,
+          "wilson95": [
+            0.9224198811757163,
+            0.9522202248739662
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 939,
+          "rate": 0.939,
+          "mcse": 0.007568289106528638,
+          "wilson95": [
+            0.9224198811757163,
+            0.9522202248739662
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.003421289,
+        "bias_mcse": 0.004509407,
+        "rmse": 0.012411626,
+        "rmse_mcse": 0.00257832,
+        "missing_mean": 0.096923828,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": -0.002145713,
+        "bias_mcse": 0.004650123,
+        "rmse": 0.012488779,
+        "rmse_mcse": 0.002421533,
+        "missing_mean": 0.096923828,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "reduced": 0,
+        "scenario_boundary": 5,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 320,
+      "mechanism": "MNAR",
+      "truth": 0,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.015916173,
+        "bias_mcse": 0.000562024,
+        "rmse": 0.023851198,
+        "rmse_mcse": 0.000495443,
+        "missing_mean": 0.099896094,
+        "coverage_given_ci": {
+          "count": 865,
+          "rate": 0.865,
+          "mcse": 0.010806248192596726,
+          "wilson95": [
+            0.8424178447972049,
+            0.8847886215083399
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 135,
+          "rate": 0.135,
+          "mcse": 0.010806248192596726,
+          "wilson95": [
+            0.11521137849166019,
+            0.15758215520279512
+          ]
+        },
+        "positive_given_ci": {
+          "count": 132,
+          "rate": 0.132,
+          "mcse": 0.010704017937204702,
+          "wilson95": [
+            0.1124216361480769,
+            0.15439485809729173
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 865,
+          "rate": 0.865,
+          "mcse": 0.010806248192596726,
+          "wilson95": [
+            0.8424178447972049,
+            0.8847886215083399
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 135,
+          "rate": 0.135,
+          "mcse": 0.010806248192596726,
+          "wilson95": [
+            0.11521137849166019,
+            0.15758215520279512
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 132,
+          "rate": 0.132,
+          "mcse": 0.010704017937204702,
+          "wilson95": [
+            0.1124216361480769,
+            0.15439485809729173
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.007080125,
+        "bias_mcse": 0.004611752,
+        "rmse": 0.014106947,
+        "rmse_mcse": 0.003204982,
+        "missing_mean": 0.098535156,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_given_ci": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 0,
+          "rate": 0,
+          "mcse": 0,
+          "wilson95": [
+            0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.006143083,
+        "bias_mcse": 0.004790845,
+        "rmse": 0.014085554,
+        "rmse_mcse": 0.003196797,
+        "missing_mean": 0.098535156,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1,
+          "rate": 0.125,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "reduced": 1,
+        "scenario_boundary": 4,
+        "bootstrap_valid": 88,
+        "bootstrap_failed": 0,
+        "bootstrap_errors": 0
+      }
+    },
+    {
+      "n": 320,
+      "mechanism": "MNAR",
+      "truth": 0.1,
+      "simple": {
+        "attempted": 1000,
+        "converged": 1000,
+        "intervals": 1000,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.008739641,
+        "bias_mcse": 0.000515443,
+        "rmse": 0.018487758,
+        "rmse_mcse": 0.000396896,
+        "missing_mean": 0.099953125,
+        "coverage_given_ci": {
+          "count": 937,
+          "rate": 0.937,
+          "mcse": 0.007683163410991592,
+          "wilson95": [
+            0.920205076295354,
+            0.9504503367882711
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 937,
+          "rate": 0.937,
+          "mcse": 0.007683163410991592,
+          "wilson95": [
+            0.920205076295354,
+            0.9504503367882711
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 1000,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.996173241514445,
+            1
+          ]
+        }
+      },
+      "paired_simple": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.006375148,
+        "bias_mcse": 0.003517299,
+        "rmse": 0.011280172,
+        "rmse_mcse": 0.001661481,
+        "missing_mean": 0.101757812,
+        "coverage_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        }
+      },
+      "glmm": {
+        "attempted": 8,
+        "converged": 8,
+        "intervals": 8,
+        "fit_failed": 0,
+        "ci_failed_after_fit": 0,
+        "bias": 0.007315801,
+        "bias_mcse": 0.003480953,
+        "rmse": 0.01176181,
+        "rmse_mcse": 0.001913451,
+        "missing_mean": 0.101757812,
+        "coverage_given_ci": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_given_ci": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "covered_per_attempt": {
+          "count": 7,
+          "rate": 0.875,
+          "mcse": 0.11692679333668567,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "rejection_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "positive_per_attempt": {
+          "count": 8,
+          "rate": 1,
+          "mcse": 0,
+          "wilson95": [
+            0.6755924351161198,
+            1
+          ]
+        },
+        "reduced": 3,
+        "scenario_boundary": 4,
+        "bootstrap_valid": 86,
+        "bootstrap_failed": 2,
+        "bootstrap_errors": 0
+      }
+    }
+  ],
+  "paired_absolute_rd_difference": [
+    {
+      "n": 40,
+      "mean": 0.004218499863563281,
+      "max": 0.01494317803124079
+    },
+    {
+      "n": 80,
+      "mean": 0.0025754680525714078,
+      "max": 0.008892556298534693
+    },
+    {
+      "n": 160,
+      "mean": 0.0019149531081506244,
+      "max": 0.007466628137406284
+    },
+    {
+      "n": 320,
+      "mean": 0.0012626666436553354,
+      "max": 0.005405302298296499
+    }
+  ],
+  "totals": {
+    "simple": 24000,
+    "glmm": 192,
+    "glmm_ci": 192,
+    "bootstrap_valid": 2110,
+    "bootstrap_failed": 2,
+    "slope_reduced": 94,
+    "scenario_boundary": 134
+  }
+}
