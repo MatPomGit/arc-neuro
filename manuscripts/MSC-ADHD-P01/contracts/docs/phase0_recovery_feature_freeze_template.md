@@ -36,7 +36,7 @@ No unregistered feature subset or alternative weight vector belongs in the prima
 
 ## 3. Hard-gate results
 
-For each candidate report the numerator, denominator, proportion, confidence interval where useful, and pass/fail result. Computability and timing coverage use all core-eligible events; additionally report comparisons on the common timing-qualified subset.
+For each candidate report the numerator, denominator, proportion, confidence interval where useful, and pass/fail result. Apply the endpoint availability and gate aggregation rules in [calibration plan, Sections 11.1–11.1.1](recovery_metric_calibration_plan.md). Computability is the minimum availability across all six pairs; robustness is the maximum adverse-event fraction (terminal-state flip or unavailable baseline/deletion). Both use the fixed roster of all core-eligible events; report all six pair-specific counts and fractions, with actual flips and unavailable cases separately. Timing coverage uses the same denominator; additionally report the common timing-qualified subset.
 
 | Gate | B | B+S | B+V | B+S+V |
 | --- | --- | --- | --- | --- |
