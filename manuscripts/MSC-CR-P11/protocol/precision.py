@@ -90,18 +90,48 @@ def self_test():
 
 
 def main():
-    self_test(); results=[]
-    for k in SIZES:
-        for j,(e,s,icc) in enumerate(SCENARIOS):
-            widths=[]; fractions=[]
-            for i in range(NREP):
-                rng=np.random.default_rng(np.random.SeedSequence([SEED,k,j,i]))
-                x=simulate(k,e,s,icc,rng); r=paired(x,np.repeat(np.arange(k),M)); ci=r['ci']
-                widths.append(None if ci is None else round((ci[1]-ci[0])/2,8)); fractions.append(r['valid_fraction'])
-            valid=[w for w in widths if w is not None]; success=sum(w<=.20 for w in valid)
-            results.append([k,j,success,round(float(np.median(valid)),8),max(valid),min(fractions),widths])
-            print(k,j,success,round(float(np.median(valid)),3),flush=True)
-    payload={'checkpoint':'P11-PREC-0001','kind':'synthetic','seed':SEED,'bootstrap_seed':BOOT_SEED,'bootstrap_reps':B,'outer_reps':NREP,'responses_per_cluster':M,'criterion':'at least 10/12 widths <= 0.20 in each scenario; exploratory MC rule','python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__,'columns':['k','scenario','success','median_halfwidth','max_halfwidth','min_valid_fraction','widths'],'scenarios':SCENARIOS,'results':results}
-    raw=(json.dumps(payload,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode();Path(__file__).with_name('precision.json').write_bytes(raw);print('sha256',hashlib.sha256(raw).hexdigest(),flush=True)
+    import argparse
+    import os
+    parser = argparse.ArgumentParser(description='Run one synthetic precision cell; never overwrite a checkpoint.')
+    parser.add_argument('--clusters', type=int, required=True)
+    parser.add_argument('--scenario', type=int, choices=range(len(SCENARIOS)), required=True)
+    parser.add_argument('--output-dir', type=Path, default=Path(__file__).with_name('precision_cells'))
+    args = parser.parse_args()
+    k, j = args.clusters, args.scenario
+    if k < 2:
+        parser.error('at least two clusters required')
+    e, s, icc = SCENARIOS[j]
+    path = args.output_dir / f'k{k}-s{j}.json'
+    if path.exists():
+        raise SystemExit(f'Checkpoint exists: {path}; verify before reuse, do not overwrite.')
+    self_test()
+    reps = []
+    for i in range(NREP):
+        rng = np.random.default_rng(np.random.SeedSequence([SEED,k,j,i]))
+        x = simulate(k,e,s,icc,rng)
+        r = paired(x,np.repeat(np.arange(k),M))
+        ci = r['ci']
+        reps.append([i, r['rho_e'], r['rho_s'], r['delta'], r['valid_fraction'], ci,
+                     None if ci is None else (ci[1]-ci[0])/2])
+    widths = [r[-1] for r in reps if r[-1] is not None]
+    payload = {'checkpoint':f'P11-PREC-K{k}-S{j}', 'kind':'synthetic', 'k':k, 'scenario':j,
+               'latent_parameters':[e,s,icc], 'seed':SEED,'bootstrap_seed':BOOT_SEED,
+               'bootstrap_reps':B,'outer_reps':NREP,'responses_per_cluster':M,
+               'criterion':'at least 10/12 widths <= 0.20 in each scenario',
+               'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__,
+               'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               'columns':['rep','rho_e','rho_s','delta','valid_fraction','ci','halfwidth'],
+               'success':sum(w<=.20 for w in widths),'median_halfwidth':float(np.median(widths)) if widths else None,
+               'max_halfwidth':max(widths) if widths else None,'reps':reps}
+    raw=(json.dumps(payload,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+    args.output_dir.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix('.tmp')
+    with tmp.open('xb') as f:
+        f.write(raw); f.flush(); os.fsync(f.fileno())
+    os.link(tmp,path)  # Atomic no-overwrite publication of the completed cell.
+    tmp.unlink()
+    assert path.read_bytes()==raw
+    print('sha256',hashlib.sha256(raw).hexdigest(),flush=True)
+    print(raw.decode(),end='',flush=True)
 
 if __name__=='__main__': main()
