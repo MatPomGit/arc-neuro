@@ -50,3 +50,49 @@ Testy 3/3 PASS: zgodność profili, zerowy kontrast pod H0, znaki alternatywy, g
 - SHA-256 CSV: 3b1455cd0e116821790753af308f8baf7e8d130996717bb2c059083c4fefe955.
 - Git blob kodu: 1491f5b2ab87cc52f224f5e2b09cfd3575d82c23; CSV: 37f04444cca2569954419cae72fb0d6fbc0da2b9; zgodność z lokalnymi plikami potwierdzona zdalnym odczytem.
 Nie zweryfikowano runtime, aparatury, banku z udziałem ludzi ani zgód. HOLD dla akwizycji.
+
+
+## POWER-T03-002: kalibracja i słabsze efekty (2026-12-13)
+
+Dodatkowa symulacja syntetyczna, wersja 0.1.0; bez zmiany estymandu. [calibration.py](calibration.py) importuje niezmieniony power.py. Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, OPENBLAS_NUM_THREADS=1. Seed 20261214 (identyfikator strumienia, nie data wykonania); SeedSequence([seed, q*100, N, efekt*100]), niezależne replikacje. DGP MAR jak w POWER-T03-001; efekt logitowy e=0, 0,25 lub 0,40 na dwóch uprzednio określonych komórkach. Parzyste porównanie CR0 i CR1 na tym samym dopasowaniu i tej samej replikacji. Pod H0 powtórzono zakres q=0,90 z nowymi seedami, ponieważ pierwotne agregaty nie zawierają statystyk umożliwiających obliczenie CR1 i oszacowanie 10,8% miało małą precyzję. Nie powtarzano alternatywy e=0,65. Wykonano 7 konfiguracji H0 po 300 i 9 konfiguracji słabszych alternatyw po 160, razem 3540; początkowa pełna partia przekroczyła limit wykonania i nie dała wyników. Zapisano mniejsze partie przed przejściem dalej. Nie zrealizowano 4 pozostałych konfiguracji z pełnego gridu CLI (H0 q=0,97,N=144; H1 q=0,90,N=1152,e=0,40; H1 q=0,97,N=288,e=0,25 i 0,40); ukończony zakres wystarcza do warunkowej decyzji niżej. Nie jest to pełna walidacja metody.
+
+CR1 = CR0 razy G/(G−1) × (nobs−1)/(nobs−43), gdzie G to liczba ocenialnych klastrów, nobs liczba ocenialnych D=1. Oba testy używają χ²(2), α=0,05, identycznych estymandów, bramek i gradientów. Jest to prosta heurystyczna korekta skali kowariancji dla GEE, nie gwarancja poprawności małopróbkowej. Odsetki bezwarunkowe i warunkowe są tu równe (wszystkie 3540 przeszły bramkę i dopasowanie). Wilson 95% opisuje niepewność Monte Carlo. Nie łączyć konfiguracji w jeden test kalibracji.
+
+| q | N | H0 CR0 | H0 CR1 |
+| --- | ---: | ---: | ---: |
+| 0,90 | 144 | 13/300 | 12/300 |
+| 0,90 | 288 | 17/300 | 16/300 |
+| 0,90 | 576 | 14/300 | 14/300 |
+| 0,90 | 1152 | 17/300 | 17/300 |
+| 0,97 | 288 | 25/300 | 25/300 |
+| 0,97 | 576 | 14/300 | 14/300 |
+| 0,97 | 1152 | 17/300 | 16/300 |
+
+Dla q=0,90,N=144 CR1 4,0% (95% MC CI 2,3–6,9%); wcześniejsze 10,8% nie powtórzyło się. Dla q=0,97,N=288 CR1 8,3% (5,7–12,0%); korekta nie wystarcza. Pozostałe wartości 4,7–5,7% mają przedziały obejmujące 5%, ale nie dowodzą równoważności z nominalnym poziomem. Mediany mnożnika CR1 wynoszą około 1,003–1,026. Wybrano CR1 z χ²(2) jako prostą, ostrożniejszą propozycję do zamrożenia po kwalifikacji banku; redukcja odrzuceń i mocy jest mała, nie wykazano jej przewagi uniwersalnej. Nie stosować testu potwierdzającego w konfiguracji podobnej do q=0,97,N=288 bez poprawy kalibracji.
+
+| q | N | e=0,25 CR0 / CR1 | e=0,40 CR0 / CR1 |
+| --- | ---: | ---: | ---: |
+| 0,90 | 288 | 38,8% / 36,9% | 79,4% / 79,4% |
+| 0,90 | 576 | 70,6% / 70,0% | 98,1% / 98,1% |
+| 0,90 | 1152 | 93,8% / 93,8% | NOT_RUN |
+| 0,97 | 576 | 35,6% / 35,6% | 65,6% / 65,6% |
+| 0,97 | 1152 | 55,0% / 55,0% | 95,0% / 95,0% |
+
+e=0,25 odpowiada Δ około (+0,055; −0,050), e=0,40 około (+0,085; −0,082). Dla roboczego progu mocy 80% wymagamy w planowaniu również dolnej granicy Wilsona >0,80, nie tylko odsetka punktowego. W testowanych konfiguracjach z akceptowalnym sygnałem kalibracji H0 przy trafności bazowej ok. 87,6%: N=576 dla e=0,40 (dolna granica 94,6%); N=1152 dla e=0,25 (88,9%). Przy trafności ok. 96%: N=1152 dla e=0,40 (90,4%); dla e=0,25 nie znaleziono wystarczającego N w badanym zakresie. Nie interpolować minimalnej liczebności ani zakładać, że N>1152 automatycznie rozwiązuje problem. W pierwszej kolejności poprawić diagnostyczność banku przy zachowaniu niezależnego klucza. Kryteria pokrycia z POWER-T03-001 pozostają minimalną bramką; nie gwarantują kalibracji. Wybór N jest warunkowy, wymaga uzasadnienia minimalnego efektu praktycznego, dostępności, zgód i finalnego banku. Symulacja nie obejmuje dodatkowego MNAR, innej struktury klastrowej ani efektów przeniesienia; CR1 nie koryguje obciążenia MNAR.
+
+### Checkpointy
+
+Każdy JSONL zawiera komplet agregatów dla podanego zakresu, Wilson, pokrycie elipsy, średnie obciążenie i prawdziwy kontrast. Odtworzenie pojedynczego rekordu z katalogu analysis: OPENBLAS_NUM_THREADS=1 python -c "import calibration as c,json; print(json.dumps(c.run((.90,144,0.,300)),separators=(',',':')))" (zmienić q,N,e,reps zgodnie z rekordem). Opcje --batch uruchamiają pełny zaplanowany grid, w tym niewykonane konfiguracje; nie powtarzać go bez potrzeby. Testy: OPENBLAS_NUM_THREADS=1 python calibration.py --test; 3/3 PASS (zgodność generatora z pierwotnym, korekta/Wilson, powtarzalność). Dodatkowa kontrola agregatów PASS: 16 unikalnych konfiguracji, 3540 replikacji, sumy statusów i monotoniczność odrzuceń CR1≤CR0. Zdalne bloby kodu i każdej partii identyczne z lokalnymi. Pierwotne bloby power.py i power_results.csv zachowane.
+
+| Plik | Zakres | SHA-256 |
+| --- | --- | --- |
+| [calibration.py](calibration.py) | kod | 208287a4f52aef011da7186c080d3f8572b458655e0b713da8897977ba14e1b5 |
+| [calibration_null_01.jsonl](calibration_null_01.jsonl) | q=.90,N=144/288/576,H0 | c0bfba3c71c31f299f3190e3f3eb1eff4b205c8ae268831c097b487f8400f3bb |
+| [calibration_null_02.jsonl](calibration_null_02.jsonl) | q=.97,N=288/576,H0 | 8616ff96b219c55179a603c82a106649f0b73b91bbfbd1a6dae1f151025f1549 |
+| [calibration_null_03.jsonl](calibration_null_03.jsonl) | q=.90,N=1152,H0 | b2a8b8511c74d4e612cafb133436d71707ebd040a216c5e9c6d171670ccd559f |
+| [calibration_null_04.jsonl](calibration_null_04.jsonl) | q=.97,N=1152,H0 | a70617ff1ab0f0519a61e2f91e0674c1ce55f3bf8d69b71eed0c5000652d9508 |
+| [calibration_alt_01.jsonl](calibration_alt_01.jsonl) | q=.90,N=288/576,e=.25/.40 | 1f3eaac9a5f64a31ccf79ee4eb24d72767197fe932658c0f911ae41e4ef497d6 |
+| [calibration_alt_02.jsonl](calibration_alt_02.jsonl) | q=.90,N=1152,e=.25; q=.97,N=576,e=.25/.40 | 4f9eef298bb9d9865ef22a3ce83e5872c59337bbb45662ed8777bcec171f4785 |
+| [calibration_alt_03.jsonl](calibration_alt_03.jsonl) | q=.97,N=1152,e=.25/.40 | 305e349faee132b09268a4dbaee187fd39e46e9792c6b3924440303a249da8a9 |
+
+Nie uzyskano danych empirycznych, nie zamrożono protokołu, nie testowano XR ponownie. HOLD dla akwizycji. Dalsza praca powinna koncentrować się na rzeczywistym wspólnym runtime i banku, nie na rozszerzaniu gridu bez nowych informacji.
