@@ -120,3 +120,7 @@ Projektowo pilotaż 20, rekrutacja główna 60, odniesienie co najmniej 48 kompl
 ## T04. Partia LMM-01 (2026-12-14)
 
 Generator allocation_schedule i jego testy już istnieją w main. Wykonano pierwszą partię projektowej symulacji REML uwzględniającą częściowy blok oraz braki: [kod](protocol/precision_lmm.py), [wynik](protocol/T04_precision_batch01.json), [interpretacja i ograniczenia](protocol/T04_calibration.md#partia-projektowa-lmm-01-2026-12-14). 58/60 udanych dopasowań, osiągnięcie roboczego celu w 19/20, 18/20 i 19/20 replikacji; parametry hipotetyczne i przybliżony CI Walda. Bez wyboru końcowego N. T04 nieukończone: techniczny odbiór sesji, ST-06, zgody, pilotaż i finalna kalibracja. Nie odblokowuje T05/T06.
+
+## T04. Sesja techniczna (2026-12-14)
+
+[Implementacja](protocol/session.py), [testy](tests/test_session.py), [dowody i reprodukcja](protocol/T04_qualification.md#7-techniczny-mechanizm-sesji-2026-12-14): 8/8 PASS lokalnie, wszystkie sloty Williamsa, cztery planowane próby, zapis przerwań i braków, granica przerwy 30 s oraz odzyskiwanie bez duplikatów. Mechanizm bez GUI i danych uczestników; pozostały GUI sesyjne, trening, ukrycie przydziału, język skali, zatwierdzenie danych, ST-06 i zgody. Pełny CI nowego HEAD wymagany. T04 nieukończone, status naukowy bez zmian. Partii LMM-01 nie powtarzano.
