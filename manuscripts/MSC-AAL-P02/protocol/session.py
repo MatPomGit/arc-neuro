@@ -1,4 +1,4 @@
-"""Scripted technical sessions only; no participants, no recruitment or GUI."""
+"""Technical sessions only; no participants or recruitment."""
 import argparse
 import json
 import time
@@ -75,7 +75,7 @@ def set_state(journal, state, reason=None):
 
 
 class Session:
-    """One exclusive, headless technical run with four prescribed trials."""
+    """One exclusive technical run with four prescribed trials."""
     def __init__(self, path, n, seed, index, *, clock=None):
         spec = plan(n, seed, index)
         self.clock = clock
@@ -95,7 +95,13 @@ class Session:
     def report(self):
         return read_session(self.journal)
 
-    def start_next(self):
+    def break_remaining_ms(self):
+        if self.break_started is None:
+            return 0
+        remaining = BREAK_MS * 1_000_000 - (self.now() - self.break_started)
+        return max(0, (remaining + 999_999) // 1_000_000)
+
+    def start_next(self, *, before_start=None):
         report = self.report()
         if report['state'] != 'open' or self.active is not None:
             raise RuntimeError('session cannot start another trial')
@@ -105,11 +111,13 @@ class Session:
                                    for t in started):
             raise RuntimeError('invalid preceding trial history')
         if started and (self.break_started is None or
-                        self.now() - self.break_started < BREAK_MS * 1_000_000):
+                        self.break_remaining_ms() > 0):
             raise RuntimeError('30 second break not finished')
         spec = report['trials'][len(started)]
         self.active = Acquisition(Trial(spec['scenario'], spec['variant'], spec['limit_ms']),
                                   self.journal, self.clock)
+        if before_start is not None:
+            before_start(self.active)
         self.active.start()
         return spec['period']
 
@@ -181,13 +189,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--technical', action='store_true', required=True)
     parser.add_argument('--db', required=True, help='local SQLite outside repository')
-    parser.add_argument('--recover', action='store_true', help='only after owning process stops')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--recover', action='store_true', help='only after owning process stops')
+    mode.add_argument('--gui', action='store_true', help='technical four-trial panel')
     parser.add_argument('--n', type=int, default=20)
     parser.add_argument('--seed', type=int, default=20261214)
     parser.add_argument('--index', type=int, default=0)
     args = parser.parse_args()
     if args.recover:
         report = recover(args.db)
+    elif args.gui:
+        from interface import Panel, tk
+        if tk is None:
+            parser.error('Tkinter unavailable')
+        root = tk.Tk()
+        session = None
+        try:
+            session = Session(args.db, args.n, args.seed, args.index)
+            Panel(root, session=session)
+            root.mainloop()
+            report = session.report()
+        finally:
+            if session is not None:
+                session.close()
+            try:
+                root.destroy()
+            except tk.TclError:
+                pass
     else:
         now = [0]
         session = Session(args.db, args.n, args.seed, args.index, clock=lambda: now[0])
