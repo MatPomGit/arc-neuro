@@ -5,6 +5,7 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 
@@ -23,7 +24,8 @@ SEED = 20261214
 
 def plan_for(mode):
     common = dict(PLAN, seed=SEED, scenarios=PRIMARY, methods=["gee_no_re"],
-                  rep=1000, m=20, b=1000, m_stability=40, b_small=500)
+                  rep=1000, m=20, b=1000, m_stability=40, b_small=500,
+                  rng_domains="disjoint_v1", dataset_fingerprint=True)
     if mode == "qualification":
         return common
     if mode == "stability":
@@ -74,6 +76,7 @@ def execute(mode, start, stop, out, workers):
     with ProcessPoolExecutor(max_workers=workers) as pool:
         rows = [row for group in pool.map(one, jobs) for row in group]
     rows.sort(key=lambda x: (x["scenario"], x["rep"], x["method"]))
+    validate_rows(rows, plan)
     summary = summarize(rows, plan=plan, start=start, stop=stop)
     write_json(out/"replicates.json", rows)
     write_json(out/"summary.json", summary)
@@ -83,30 +86,97 @@ def execute(mode, start, stop, out, workers):
                    ("replicates.json", "summary.json")}))
 
 
+def is_sha(value, size):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{"+str(size)+"}", value) is not None
+
+
+def validate_rows(rows, plan):
+    required = {"scenario", "rep", "method", "truth", "estimate", "lo", "hi",
+                "stable", "small_lo", "small_hi", "bootstrap_ok",
+                "bootstrap_small_ok", "success", "missing", "point_imputation_failures",
+                "bootstrap_failures", "errors", "warnings", "dataset_sha256"}
+    if not isinstance(rows, list):
+        raise ValueError("invalid replication rows")
+    for row in rows:
+        if not isinstance(row, dict) or not required <= row.keys():
+            raise ValueError("missing replication fields")
+        if not is_sha(row["dataset_sha256"], 64) or type(row["success"]) is not bool:
+            raise ValueError("invalid replication fingerprint or success")
+        if type(row["rep"]) is not int:
+            raise ValueError("invalid replication index")
+        for key in ("truth", "missing", "estimate", "lo", "hi", "stable",
+                    "small_lo", "small_hi"):
+            value = row[key]
+            if value is None and key not in ("truth", "missing"):
+                continue
+            if type(value) not in (int, float) or not np.isfinite(value):
+                raise ValueError("invalid numeric field")
+        if not 0 <= row["missing"] <= 1:
+            raise ValueError("invalid missingness")
+        if row["success"] and (any(row[k] is None for k in ("estimate", "lo", "hi"))
+                               or row["lo"] > row["hi"]):
+            raise ValueError("invalid successful interval")
+        for key, maximum in (("bootstrap_ok", plan["b"]),
+                             ("bootstrap_small_ok", plan["b_small"]),
+                             ("bootstrap_failures", plan["b"]),
+                             ("point_imputation_failures", plan["m_stability"])):
+            if type(row[key]) is not int or not 0 <= row[key] <= maximum:
+                raise ValueError("invalid diagnostic count")
+        if (row["bootstrap_ok"]+row["bootstrap_failures"] != plan["b"]
+                or row["bootstrap_small_ok"] > row["bootstrap_ok"]):
+            raise ValueError("inconsistent diagnostic counts")
+        for key in ("errors", "warnings"):
+            if not isinstance(row[key], dict) or any(
+                    not isinstance(k, str) or type(n) is not int or n < 0
+                    for k, n in row[key].items()):
+                raise ValueError("invalid diagnostic mapping")
+
+
 def collect(mode, directories, *, complete=True):
     plan = plan_for(mode)
     rows, seen = [], set()
     reference = None
     for folder in directories:
         manifest = json.loads((folder/"manifest.json").read_text())
-        if manifest["mode"] != mode or manifest["plan"] != plan or not manifest["synthetic"]:
+        identity_fields = ("source_commit", "sources", "python", "numpy", "scipy",
+                           "statsmodels", "platform", "thread_environment")
+        required = set(identity_fields) | {"mode", "plan", "synthetic",
+                                           "replication_range", "artifacts", "workers"}
+        if not isinstance(manifest, dict) or not required <= manifest.keys():
+            raise ValueError("missing manifest fields")
+        if manifest["mode"] != mode or manifest["plan"] != plan or manifest["synthetic"] is not True:
             raise ValueError("incompatible batch plan")
-        identity = {k: manifest[k] for k in ("source_commit", "sources",
-                     "python", "numpy", "scipy", "statsmodels", "platform",
-                     "thread_environment")}
+        if (not is_sha(manifest["source_commit"], 40)
+                or not isinstance(manifest["sources"], dict)
+                or set(manifest["sources"]) != set(SOURCES)
+                or not all(is_sha(v, 64) for v in manifest["sources"].values())):
+            raise ValueError("invalid source provenance")
+        identity = {k: manifest[k] for k in identity_fields}
         if reference is None:
             reference = identity
         if identity != reference:
             raise ValueError("incompatible source or environment")
+        artifacts = manifest["artifacts"]
+        if not isinstance(artifacts, dict) or set(artifacts) != {"replicates.json", "summary.json"}:
+            raise ValueError("invalid artifact manifest")
         for name in ("replicates.json", "summary.json"):
-            if digest(folder/name) != manifest["artifacts"][name]:
+            if digest(folder/name) != artifacts[name]:
                 raise ValueError("artifact checksum mismatch")
-        start, stop = manifest["replication_range"]
+        span = manifest["replication_range"]
+        if (not isinstance(span, list) or len(span) != 2
+                or any(type(i) is not int for i in span)):
+            raise ValueError("invalid replication range")
+        start, stop = span
+        if not 0 <= start < stop <= plan["rep"] or stop-start > 4:
+            raise ValueError("invalid replication range")
         indices = set(range(start, stop))
         if seen & indices:
             raise ValueError("overlapping batches")
         part = json.loads((folder/"replicates.json").read_text())
-        summarize(part, plan=plan, start=start, stop=stop)
+        validate_rows(part, plan)
+        expected_summary = summarize(part, plan=plan, start=start, stop=stop)
+        if json.loads((folder/"summary.json").read_text()) != expected_summary:
+            raise ValueError("inconsistent batch summary")
         seen.update(indices)
         rows.extend(part)
     if not seen or (complete and seen != set(range(plan["rep"]))):
@@ -129,7 +199,9 @@ def stability_comparison(low, high):
         pairs = [(a[k], b[k]) for k in sorted(expected) if k[0] == case]
         valid = [(x, y) for x, y in pairs if x["success"] and y["success"]]
         for x, y in pairs:
-            if x["truth"] != y["truth"] or x["missing"] != y["missing"]:
+            if (not is_sha(x.get("dataset_sha256"), 64)
+                    or x["dataset_sha256"] != y.get("dataset_sha256")
+                    or x["truth"] != y["truth"] or x["missing"] != y["missing"]):
                 raise ValueError("unpaired data")
         center = float(np.mean([abs(x["estimate"]-y["estimate"])
                                 for x, y in valid])) if valid else None
