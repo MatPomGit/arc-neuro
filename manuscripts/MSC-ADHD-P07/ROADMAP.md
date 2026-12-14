@@ -1,7 +1,5 @@
 # ROADMAP — MSC-ADHD-P07 — Indywidualny dobór strategii regulacji i skuteczność w kontekście
 
-Kanoniczny rejestr zadań i dowodów.
-
 [Projekt](study.md), [manuskrypt](main.tex). Zależności: [#45](https://github.com/MatPomGit/arc-neuro/issues/45), [MSC-ADHD-P01](../MSC-ADHD-P01/ROADMAP.md). Nie zmieniaj statusu naukowego ani zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
@@ -13,11 +11,11 @@ Kanoniczny rejestr zadań i dowodów.
 | T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | GO |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Rekrutacja, pomiary i publikacja: odrębne zgody.
+Rekrutacja, pomiary i publikacja: osobne zgody.
 
 ## Ustalenia historyczne (2026-11-30/12-01)
 
-Historyczne GO koncepcyjne; pierwotna macierz niedostępna, operacjonalizacja, symulacja i nowość niezweryfikowane w tym okresie.
+Historyczne GO koncepcyjne; pierwotna macierz niedostępna, wówczas bez weryfikacji operacjonalizacji, symulacji i nowości.
 
 ## T01. Macierz dowodów i wykonalności (2026-12-02)
 
@@ -54,4 +52,4 @@ E5 T02 GO. CI osobno. NO-GO: ludzie, klinika, pierwszeństwo, publikacja, wdroż
 
 T03 GO E5: [kod](analysis/simulate.py), [config](analysis/config.json), [test E4](results/REVIEW_SMOKE.md). E5: 16/16, 80 replikacji, 576 pól i SVG identyczne; 22 scenariusze. Pełny NOT_RUN. T04 GO E5: [protokół/G1–G7](study.md), F01–F06; zgody brak, NO-GO empiryczne. T05 GO E5: [wyniki](results/T05_REVIEW.md), 25/25, 700+280; 6 replik, 510 pól identycznych. EB nieskalibrowane. T06 E5 [audyt](results/T06_AUDIT.md): F01–F05, PDF 9 str., 25/25 PASS; BLOCKED (decyzja właściciela).
 
-T04, rewizja 14 XII według decyzji 13 XII: przyszłe H1 dla sukcesu bez STOP (W), zob. [protokół](study.md), [plan](study.yaml), [manuskrypt 0.6.0](main.tex). Historyczne Y i wyniki bez zmian. Pozostaje DGP W, kwalifikacja i G1/G5. Empiryczne NO-GO; T06 wymaga decyzji właściciela.
+T04, rewizja 14 XII według decyzji 13 XII: przyszłe H1 dla sukcesu bez STOP (W), zob. [protokół](study.md), [plan](study.yaml), [manuskrypt 0.6.0](main.tex). Historyczne Y i wyniki bez zmian. Pozostaje DGP W, kwalifikacja i G1/G5. NO-GO empiryczne; T06 wymaga decyzji właściciela.
