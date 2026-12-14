@@ -55,7 +55,7 @@ T02 E5: GO metodologiczne dla syntetycznego T03 na podstawie `5dde4f1417ec894c3b
 
 T03 E5: GO na `8f6061cb72a66e3a45f38243fe5a458a9cac3051`; zapis 11/11 testów, 6/6 blob SHA. Szczegóły w historii Git, bez merge.
 
-T04 PARTIAL: [pilotaż](results/T04-pilot.md), [partie](results/batches), 6000/12000 prób (B=399); S01/S02/S06 komplet zakresów dla obu N. Pozostało 6000 (S03–S05). [Historyczne dowody](https://github.com/MatPomGit/arc-neuro/blob/2b16de31b97909f2553dfeb98e564040584c41ee/manuscripts/MSC-ADHD-P10/ROADMAP.md).
+T04 PARTIAL: [pilotaż](results/T04-pilot.md), [partie](results/batches), 6040/12000 prób (B=399); S01/S02/S06 komplet zakresów dla obu N; S03 N=200: 40/1000. Pozostało 5960. [Historyczne dowody](https://github.com/MatPomGit/arc-neuro/blob/2b16de31b97909f2553dfeb98e564040584c41ee/manuscripts/MSC-ADHD-P10/ROADMAP.md).
 
 F04: commity `f78a2b28d1831f32081444401316302ae1368ba5`, `48521694a310d33b48d27fa1819f0651a722b88b`: walidacja checkpointów, zgodność generatora v1/v2, blokada niepełnej agregacji. [CI 888](https://github.com/MatPomGit/arc-neuro/actions/runs/47049904312) dla `2b16de31b97909f2553dfeb98e564040584c41ee`: testy manuskryptów HEAD/merge PASS; nie odtworzenie benchmarku. T04 otwarte.
 
@@ -83,4 +83,6 @@ T04 (2026-12-15): dokończono S02 N=500 [830,1000), 170 replikacji, 510 rekordó
 - [880–939](results/batches/S02-500-880-940.json); `6e049b1ba4804ad8e3b1744f854f8df842cdca1b`; `df8d88227964f8ac1f61fb95b33418a90c0f8d53`; `18f836ba31ba016a2c9b46b6cf9656b78d9c05d0d3d8739ee0cf2c5ed12031a3`.
 - [940–999](results/batches/S02-500-940-1000.json); `8c5570633cd613e9f218d6ce16648a0f064e0de4`; `4c53188604969248d6096769810320e8117afe15`; `dc9cb550f695b6fb2dffdd73cc8a7b0fa9cf335bdead69a327d3259095790d3b`.
 
-T04 PARTIAL; następny zakres S03 N=200 [0,1000), następnie S03 N=500 oraz S04–S05. Nie wykonano pełnej agregacji ani weryfikacji H1; brak zmian zgód.
+T04 PARTIAL; historyczny punkt wznowienia S03 N=200 [0,1000). Nie wykonano pełnej agregacji ani weryfikacji H1; brak zmian zgód.
+
+T04 (2026-12-15): [S03 N=200, 0–39](results/batches/S03-200-0-40.json), commit `8c53a2cf1c94d7cc447afe8820fc91cbc80af2f2`, blob `53331b73806393fa038f14220f2c8375f8918202`, SHA256 `0aa6fe5b940fe02d8e26c841cab8daaf54b69fc7de2908df0749d57d3a2212b7`. Python 3.13.5, NumPy 2.3.5, seed 20261203, 6/6 blob SHA kanonicznych źródeł i konfiguracji zgodnych z HEAD `79e4e6172a77fe546e9edf549e5522a749932e23`. Kanoniczny CLI (7,787 s) i validate_checkpoint PASS: 120/120 rekordów, 47880/47880 bootstrapów. Transport 11 wartości float64/replikację (w tym wagi i ESS IPCW) bez przybliżeń, lokalna równość obiektów JSON i ponowna walidacja PASS, zdalny blob identyczny. Oryginał CLI SHA256 `e95874694421c4188891cdf1736220790c5903f7b7034631a5809ff23b1d29e4`. T04 PARTIAL; następny zakres S03 N=200 [40,1000), następnie S03 N=500 i S04–S05. Bez interpretacji H1 ani zmian zgód.
