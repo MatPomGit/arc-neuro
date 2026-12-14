@@ -78,7 +78,7 @@ def generate(n, cfg, seed):
 
     STOP ends the session; withdrawal is monotone. Session 2 re-entry is a
     synthetic assumption, not authorization. True W drives selection history;
-    it is never passed to the observation model or estimator as a covariate.
+    it is not an estimator covariate; MNAR deliberately uses latent W.
     """
     if n < 1:
         raise ValueError('n')
