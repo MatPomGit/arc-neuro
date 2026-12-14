@@ -120,7 +120,7 @@ def score(bank, ratings):
 
 def final_design(bank, report):
     """Check the proposed 16 H1 + 8 H2 design using panel-derived keys."""
-    cells = {(p, c, k): 0 for p in ("low", "high")
+    cells = {(p, c, k): [] for p in ("low", "high")
              for c in ("low", "high") for k in ("yes", "no")}
     h1 = h2 = unqualified = 0
     for sid, meta in bank.items():
@@ -131,17 +131,26 @@ def final_design(bank, report):
             if p not in ("low", "high") or c not in ("low", "high"):
                 raise ValueError("Final H1 design requires low/high priority and cost")
             if item["pass"]:
-                cells[p, c, item["reference_key"]] += 1
+                cells[p, c, item["reference_key"]].append(sid)
             else:
                 unqualified += 1
         else:
             h2 += 1
             if not item["pass"]:
                 unqualified += 1
-    return {"h1": h1, "h2": h2, "unqualified": unqualified,
-            "qualified_h1_cells": {"/".join(key): n for key, n in cells.items()},
-            "pass": h1 == 16 and h2 == 8 and unqualified == 0
-                    and all(n == 2 for n in cells.values())}
+    qualified = (h1 == 16 and h2 == 8 and unqualified == 0
+                 and all(len(ids) == 2 for ids in cells.values()))
+    result = {"h1": h1, "h2": h2, "unqualified": unqualified,
+              "qualified_h1_cells": {"/".join(key): len(ids) for key, ids in cells.items()},
+              "pass": qualified}
+    if qualified:
+        lists = {"A": {}, "B": {}}
+        for ids in cells.values():
+            first, second = sorted(ids)
+            lists["A"].update({first: "control", second: "explanation"})
+            lists["B"].update({first: "explanation", second: "control"})
+        result["lists"] = lists
+    return result
 
 
 def main():
