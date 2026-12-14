@@ -52,4 +52,4 @@ E5 T02 GO. CI osobno. NO-GO: ludzie, klinika, pierwszeństwo, publikacja, wdroż
 
 T03 GO E5: [kod](analysis/simulate.py), [config](analysis/config.json), [test E4](results/REVIEW_SMOKE.md). E5: 16/16, 80 replikacji, 576 pól i SVG identyczne; 22 scenariusze. Pełny NOT_RUN. T04 GO E5: [protokół/G1–G7](study.md), F01–F06; zgody brak, NO-GO empiryczne. T05 GO E5: [wyniki](results/T05_REVIEW.md), 25/25, 700+280; 6 replik, 510 pól identycznych. EB nieskalibrowane. T06 E5 [audyt](results/T06_AUDIT.md): F01–F05, PDF 9 str., 25/25 PASS; BLOCKED (decyzja właściciela).
 
-T04, rewizja 14 XII według decyzji 13 XII: przyszłe H1 dla sukcesu bez STOP (W), zob. [protokół](study.md), [plan](study.yaml), [manuskrypt 0.6.0](main.tex). Historyczne Y i wyniki bez zmian. Pozostaje DGP W, kwalifikacja i G1/G5. NO-GO empiryczne; T06 wymaga decyzji właściciela.
+T04 14 XII: H1 dla W (sukces bez STOP), [protokół](study.md), [plan](study.yaml), szkic 0.6.0. [DGP W i testy](analysis/README.md): 12/12 PASS na wyciągu HT. Y bez zmian. Kwalifikacja W i G1/G5 otwarte; NO-GO empiryczne. T06: decyzja właściciela.
