@@ -1,5 +1,8 @@
 """Synthetic tests only; no human ratings."""
 import copy
+import json
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -176,6 +179,67 @@ class PanelTests(unittest.TestCase):
         del bank["low-low-yes-0"]["cost"]
         with self.assertRaisesRegex(ValueError, "priority and cost"):
             final_design(bank, score(bank, ratings))
+
+
+    def test_lists_rebalanced_after_key_swap(self):
+        bank, ratings = self.candidate_bank()
+        original = final_design(bank, score(bank, ratings))["lists"]
+        # Exchange keys for opposite original variants; counts remain unchanged.
+        swaps = {"low-low-yes-0": "no", "low-low-no-1": "yes"}
+        for row in ratings:
+            if row["phase"] == "facts" and row["scenario"] in swaps:
+                row["values"]["decision"] = swaps[row["scenario"]]
+        report = score(bank, ratings)
+        result = final_design(bank, report)
+        self.assertTrue(result["pass"])
+        lists = result["lists"]
+        self.assertNotEqual(original, lists)
+        self.assertEqual(len(lists["A"]), 16)
+        self.assertEqual(set(lists["A"]), set(lists["B"]))
+        cells = {}
+        for sid, meta in bank.items():
+            if meta["kind"] == "H1":
+                cell = (meta["priority"], meta["cost"],
+                        report["scenarios"][sid]["reference_key"])
+                cells.setdefault(cell, []).append(sid)
+                self.assertEqual({lists["A"][sid], lists["B"][sid]},
+                                 {"control", "explanation"})
+        for ids in cells.values():
+            for assignments in lists.values():
+                self.assertEqual({assignments[sid] for sid in ids},
+                                 {"control", "explanation"})
+        reversed_bank = dict(reversed(list(bank.items())))
+        self.assertEqual(lists, final_design(reversed_bank, report)["lists"])
+
+    def test_cli_final_design(self):
+        bank, ratings = self.candidate_bank()
+        with tempfile.TemporaryDirectory() as folder:
+            bank_path = Path(folder) / "bank.json"
+            ratings_path = Path(folder) / "ratings.json"
+            script = Path(__file__).with_name("panel.py")
+
+            def run_cli(flag):
+                bank_path.write_text(json.dumps(bank), encoding="utf-8")
+                ratings_path.write_text(json.dumps(ratings), encoding="utf-8")
+                result = subprocess.run(
+                    [sys.executable, str(script), str(bank_path), str(ratings_path)] + flag,
+                    capture_output=True, text=True, check=False)
+                return result.returncode, json.loads(result.stdout)
+
+            status, report = run_cli(["--final-design"])
+            self.assertEqual(status, 0)
+            self.assertTrue(report["all_pass"])
+            self.assertEqual(len(report["final_design"]["lists"]["A"]), 16)
+            del bank["H2-0"]
+            ratings[:] = [row for row in ratings if row["scenario"] != "H2-0"]
+            status, report = run_cli(["--final-design"])
+            self.assertEqual(status, 1)
+            self.assertFalse(report["all_pass"])
+            self.assertNotIn("lists", report["final_design"])
+            status, report = run_cli([])
+            self.assertEqual(status, 0)
+            self.assertTrue(report["all_pass"])
+            self.assertNotIn("final_design", report)
 
 
 if __name__ == "__main__":
