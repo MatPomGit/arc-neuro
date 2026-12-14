@@ -124,3 +124,7 @@ Generator allocation_schedule i jego testy już istnieją w main. Wykonano pierw
 ## T04. Sesja techniczna (2026-12-14)
 
 [Implementacja](protocol/session.py), [testy](tests/test_session.py), [dowody i reprodukcja](protocol/T04_qualification.md#7-techniczny-mechanizm-sesji-2026-12-14): 8/8 PASS lokalnie, wszystkie sloty Williamsa, cztery planowane próby, zapis przerwań i braków, granica przerwy 30 s oraz odzyskiwanie bez duplikatów. Mechanizm bez GUI i danych uczestników; pozostały GUI sesyjne, trening, ukrycie przydziału, język skali, zatwierdzenie danych, ST-06 i zgody. Pełny CI nowego HEAD wymagany. T04 nieukończone, status naukowy bez zmian. Partii LMM-01 nie powtarzano.
+
+## T04. Integracja sesji z GUI (2026-12-14)
+
+[Panel i Session](protocol/T04_qualification.md#8-integracja-sesji-z-gui-2026-12-14), [testy](tests/test_session_gui.py): 6/6 PASS lokalnie bez pominięć, cztery próby, stała geometria, odblokowanie po 30 s, oceny co 5 pkt/null, zamknięcie w trzech fazach, timeout, awaria transakcji i odzyskanie. Pełny CI nowego HEAD wymagany. Pozostają trening, ukrycie przydziału, język skali, plan danych, ST-06, zgody, pilotaż i finalna kalibracja. T04 nieukończone; LMM-01 bez zmian.
