@@ -73,3 +73,17 @@ Przed zamrożeniem obliczyć SD kontrastu D z pilotażu i użyć co najmniej 15 
 T04 pozostaje BLOCKED dla badań z uczestnikami. Bez twierdzeń o równoważności psychometrycznej, bez danych empirycznych i bez zgód. Nie odblokowuje T05 i T06. Pełne CI i kompilacja osobno; audit-live UNAVAILABLE w tym środowisku.
 
 Aktualizacja decyzji: 20/60 zastępuje plan rekrutacji 16/56 w celu stosowania wielokrotności 20; historyczna siatka precyzji i odniesienie 48 kompletnych pozostają niezmienione. Nie zakłada się pełnego zrównoważenia wszystkich ośmiu slotów w bloku częściowym.
+
+## Partia projektowa LMM-01 (2026-12-14)
+
+[Procedura Python](precision_lmm.py), [wynik JSON](T04_precision_batch01.json). N=60, po 20 replikacji na trzy warianty braków, seed 20261214. Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, statsmodels 0.14.6; OPENBLAS_NUM_THREADS=1. Podstawa przydziału: main c12b8232d636cf45b60ac387959f4cf346fd4dfc; lokalnie odtworzono funkcje i stałe przydziału z odczytu źródła, nie pełny checkout. Kod i JSON zweryfikowane względem lokalnych Git blob SHA 05734df3376b69454bb6898ac4b2d74352c0572a oraz c4b953d4c392b5de1f5ff315fc50d386764deb48. SHA-256 JSON: 3a57c50a7b5e336bc447b919b4b3995f8f471a6bb12b043f02eff299f6258598.
+
+Parametry wyłącznie hipotetyczne: SD interceptu 8, niezależnego nachylenia A 8, reszt sqrt(161), SD(D)=15 przed zaokrągleniem do 5 pkt i obcięciem do 0–100; doświadczenie Bernoulli(0,5), efekt złożoności 10 pkt, efekt A zero, niezależne braki MCAR. Model zawiera 13 efektów stałych (w tym doświadczenie) i losowy intercept oraz niezależne nachylenie A; fallback do interceptu przy niepowodzeniu. Przedziały normalne Walda, nie docelowe Satterthwaite/bootstrap. Mediana połowy CI i p90 tylko w dopasowaniach udanych, nieudane liczone jako nieosiągnięcie celu.
+
+| Brak całych osób / ocen | Udane dopasowania | Mediana kompletnych | Mediana / p90 połowy CI | CI ≤5 pkt / wszystkie |
+| --- | ---: | ---: | ---: | ---: |
+| 0 / 0 | 19/20 | 60 | 3,818 / 4,218 | 19/20 |
+| 20% / 0 | 20/20 | 47,5 | 4,436 / 4,915 | 18/20 |
+| 10% / 3% | 19/20 | 48 | 4,094 / 4,565 | 19/20 |
+
+Odtworzenie: OPENBLAS_NUM_THREADS=1 python manuscripts/MSC-AAL-P02/protocol/precision_lmm.py --n 60 --reps 20 --seed 20261214. Nie sumować próby technicznej 5 replikacji ani przerwanego przebiegu 100 replikacji z partią 01. Wynik wstępny potwierdza wykonalność procedury, nie kryterium doboru N. Małe B, dwa nieudane dopasowania, brak parametrów pilotażowych, ograniczenie do MCAR i przedziałów Walda. Przed finalnym N wymagana kalibracja po pilotażu, ocena niepewności parametrów i docelowa metoda CI. Nie powtarzać tej partii dla uzyskania większego B; następne partie powinny mieć odrębne ziarna i zachować checkpointy. T04 nadal nieukończone; bez zmiany statusu, zgód i hipotez.
