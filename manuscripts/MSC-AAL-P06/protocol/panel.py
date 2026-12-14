@@ -118,14 +118,45 @@ def score(bank, ratings):
     return {"scenarios": result, "all_pass": all(item["pass"] for item in result.values())}
 
 
+def final_design(bank, report):
+    """Check the proposed 16 H1 + 8 H2 design using panel-derived keys."""
+    cells = {(p, c, k): 0 for p in ("low", "high")
+             for c in ("low", "high") for k in ("yes", "no")}
+    h1 = h2 = unqualified = 0
+    for sid, meta in bank.items():
+        item = report["scenarios"][sid]
+        if meta["kind"] == "H1":
+            h1 += 1
+            p, c = meta.get("priority"), meta.get("cost")
+            if p not in ("low", "high") or c not in ("low", "high"):
+                raise ValueError("Final H1 design requires low/high priority and cost")
+            if item["pass"]:
+                cells[p, c, item["reference_key"]] += 1
+            else:
+                unqualified += 1
+        else:
+            h2 += 1
+            if not item["pass"]:
+                unqualified += 1
+    return {"h1": h1, "h2": h2, "unqualified": unqualified,
+            "qualified_h1_cells": {"/".join(key): n for key, n in cells.items()},
+            "pass": h1 == 16 and h2 == 8 and unqualified == 0
+                    and all(n == 2 for n in cells.values())}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bank", type=Path)
     parser.add_argument("ratings", type=Path)
+    parser.add_argument("--final-design", action="store_true",
+                        help="Also check the proposed complete factorial bank")
     args = parser.parse_args()
     bank = load_json(args.bank)
     ratings = load_json(args.ratings)
     report = score(bank, ratings)
+    if args.final_design:
+        report["final_design"] = final_design(bank, report)
+        report["all_pass"] = report["all_pass"] and report["final_design"]["pass"]
     print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))
     return 0 if report["all_pass"] else 1
 
