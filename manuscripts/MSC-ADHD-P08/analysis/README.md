@@ -37,3 +37,17 @@ Plan: R=24/scenariusz, B=39, M=2 dla MI, seed 20261204. Odtworzenie dokładnego 
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B analysis/validate_ipw.py --out /tmp/p08-ipw --workers 4
 
 Można wykonać sześć partii --start/--stop (0:4, 4:8, 8:12, 12:16, 16:20, 20:24); połączyć rekordy, sprawdzić pełny zbiór kluczy scenario/rep/method, sortować i użyć summarize. IPW dotyczy monotonicznego dropout MAR i slotów MCAR obecnego DGP; nie jest finalnym estymatorem danych rzeczywistych. [Raport](../results/T03.md), [podsumowanie](../results/ipw_summary.json), [manifest](../results/ipw_manifest.json). Zachowano wszystkie historyczne artefakty i współbieżne zmiany U01–U05.
+
+### Następna kwalifikacja GEE no RE (T03)
+
+Runner `qualify_gee.py` wykorzystuje istniejący DGP, estymand i implementację GEE. Seed 20261214 jest niezależny od historycznych przebiegów. Trzy główne scenariusze (null_complete, null_mar, base), R=1000 na scenariusz, M=20/B=1000. Sparowana kontrola pierwszych 20 indeksów każdego scenariusza: M=40/B=2000, te same strumienie DGP i bootstrapu; progi zmiany estymatu 1 p.p. i krańców CI 2 p.p. Średnia zmiana B=500/1000 jest dodatkową diagnostyką prefiksu. MNAR osobno, R=100 jako analiza wrażliwości, nie dowód identyfikacji. Nie zmieniono wcześniejszych progów ani wyników.
+
+Z czystego checkoutu przypiętego commitu, w katalogu manuskryptu:
+
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+    python -B -m unittest discover -s tests -v
+    python -B analysis/qualify_gee.py batch --mode smoke --start 0 --stop 2 --out /tmp/p08-gee-smoke
+
+Smoke ma osobny seed, R=2, M=2/B=9; wyłącznie kontrola techniczna. Tryby qualification/stability/sensitivity wymagają odrębnie zatwierdzonego budżetu (flaga --authorized-budget nie jest zgodą). Sam bootstrap qualification oznacza 60 mln dopasowań, stability 4,8 mln, sensitivity 2 mln. Partie po 1–4 indeksy, osobne katalogi, pełny SHA checkoutu i hasze źródeł oraz wyników. Po każdej partii utrwalić i zweryfikować zdalnie manifest i wyniki przed następną. Aggregate wymaga pełnego, rozłącznego pokrycia indeksów i zgodnej proweniencji; compare-stability zestawia sparowane partie qualification/stability. Nie uruchamiać kosztownej kwalifikacji w zwykłym CI.
+
+Stan: kod przygotowany, wykonanie smoke/kwalifikacji NOT_RUN; nie ma nowej estymaty, zatwierdzenia MI, N ani protokołu. T03 PARTIAL.
