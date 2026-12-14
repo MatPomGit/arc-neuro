@@ -91,6 +91,27 @@ class CompositeTests(unittest.TestCase):
         self.assertTrue(examples)
         self.assertTrue(all(r.w == 0 for r in examples))
 
+    def test_selection_and_history(self):
+        cfg = replace(BASE, availability=.5, selection=.8)
+        p = generate(8, cfg, SEED)
+        control = generate(8, replace(cfg, selection=0), SEED)
+        self.assertNotEqual(p, control)
+        self.assertTrue(any(r.status == 'UNAVAILABLE' for rows in p for r in rows))
+        self.assertTrue(any(r.status == 'ALLOCATED' for rows in p for r in rows))
+        self.assertEqual([[r.c for r in x] for x in p], [[r.c for r in x] for x in control])
+
+    def test_mar_h_and_mnar_diagnostics(self):
+        for mechanism in ('MCAR', 'MAR', 'MAR_H', 'MNAR'):
+            cfg = replace(BASE, joint_loss=.25, mechanism=mechanism)
+            p = generate(12, cfg, SEED)
+            rows = estimator_rows(p)
+            self.assertTrue(any(r[8] is None for person in rows for r in person))
+            self.assertEqual(sum(v[0] for person in counts(rows, mechanism == 'MAR_H') for v in person), 480)
+            out = analyze(p, cfg, 39, SEED+1)
+            self.assertIsNotNone(out['estimate'])
+            self.assertFalse(out['observation_model_qualified'])
+            self.assertIsNone(out['h1_decision'])
+
     def test_invalid_configuration(self):
         with self.assertRaises(ValueError):
             Config(retention=2)
