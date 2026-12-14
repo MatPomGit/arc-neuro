@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from panel import load_json, passed, score
+from panel import final_design, load_json, passed, score
 
 
 class PanelTests(unittest.TestCase):
@@ -123,6 +123,59 @@ class PanelTests(unittest.TestCase):
         del self.ratings[1]["values"]["explicit_link_only"]
         with self.assertRaisesRegex(ValueError, "missing criterion"):
             score(self.bank, self.ratings)
+
+
+    def candidate_bank(self):
+        bank, ratings = {}, []
+        for p in ("low", "high"):
+            for c in ("low", "high"):
+                for key in ("yes", "no"):
+                    for i in range(2):
+                        sid = f"{p}-{c}-{key}-{i}"
+                        bank[sid] = dict(self.bank["S1"], priority=p, cost=c,
+                                         provisional_key="no" if key == "yes" else "yes")
+                        for row in self.ratings:
+                            if row["scenario"] == "S1":
+                                new = copy.deepcopy(row)
+                                new["scenario"] = sid
+                                if new["phase"] == "facts":
+                                    new["values"]["decision"] = key
+                                ratings.append(new)
+        for i in range(8):
+            sid = f"H2-{i}"
+            bank[sid] = copy.deepcopy(self.bank["S2"])
+            ratings.extend(dict(row, scenario=sid) for row in self.ratings
+                           if row["scenario"] == "S2")
+        return bank, ratings
+
+    def test_candidate_design_uses_independent_keys(self):
+        bank, ratings = self.candidate_bank()
+        result = final_design(bank, score(bank, ratings))
+        self.assertTrue(result["pass"])
+        self.assertEqual(list(result["qualified_h1_cells"].values()), [2] * 8)
+        for row in ratings:
+            if row["scenario"] == "low-low-yes-0" and row["phase"] == "facts":
+                row["values"]["decision"] = "no"
+        report = score(bank, ratings)
+        self.assertTrue(report["all_pass"])
+        self.assertFalse(final_design(bank, report)["pass"])
+
+    def test_candidate_design_rejects_missing_or_unqualified(self):
+        bank, ratings = self.candidate_bank()
+        del bank["H2-0"]
+        ratings = [row for row in ratings if row["scenario"] != "H2-0"]
+        self.assertFalse(final_design(bank, score(bank, ratings))["pass"])
+        bank, ratings = self.candidate_bank()
+        ratings = [row for row in ratings if row["scenario"] != "H2-0"]
+        result = final_design(bank, score(bank, ratings))
+        self.assertEqual(result["unqualified"], 1)
+        self.assertFalse(result["pass"])
+
+    def test_candidate_design_requires_factor_metadata(self):
+        bank, ratings = self.candidate_bank()
+        del bank["low-low-yes-0"]["cost"]
+        with self.assertRaisesRegex(ValueError, "priority and cost"):
+            final_design(bank, score(bank, ratings))
 
 
 if __name__ == "__main__":
