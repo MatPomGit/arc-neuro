@@ -2,10 +2,11 @@
 import sys
 import unittest
 from dataclasses import replace
+from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'analysis'))
-from simulate_w import Config, analyze, composite, estimator_rows, generate
+from simulate_w import Config, analyze, classify_y, composite, diagnostics, estimator_rows, generate
 from simulate import counts
 
 SEED = 20261214
@@ -69,7 +70,9 @@ class CompositeTests(unittest.TestCase):
             self.assertIsNone(r.w)
             self.assertEqual(r.y_status, 'TRUNCATED')
         result = analyze(p, cfg, 39, SEED)
-        self.assertTrue(result['hypothetical'])
+        self.assertTrue(result['hypothetical_scenario'])
+        self.assertTrue(result['execution_failure_realized'])
+        self.assertFalse(result['q_matches_joint_loss_design'])
         self.assertIsNone(result['h1_decision'])
 
     def test_reference_null_and_ht_bootstrap(self):
@@ -111,6 +114,49 @@ class CompositeTests(unittest.TestCase):
             self.assertIsNotNone(out['estimate'])
             self.assertFalse(out['observation_model_qualified'])
             self.assertIsNone(out['h1_decision'])
+
+    def test_execution_loss_counterexample(self):
+        # 2 STOP, 4 non-STOP successes, 4 non-STOP failures; half of
+        # each non-STOP group loses execution, all STOP outcomes observed.
+        truth = Fraction(4, 10)
+        observed = Fraction(2, 6)
+        self.assertEqual(observed - truth, -Fraction(1, 15))
+        self.assertEqual(Fraction(2, 4), Fraction(1, 2))
+        self.assertEqual(Fraction(4, 6), Fraction(2, 3))
+        cfg = replace(BASE, execution_failure=.5)
+        out = analyze(generate(3, BASE, SEED), cfg, 39, SEED+1)
+        self.assertTrue(out['hypothetical_scenario'])
+        self.assertFalse(out['execution_failure_realized'])
+        self.assertFalse(out['q_matches_joint_loss_design'])
+
+    def test_observed_status_and_late_stop(self):
+        self.assertEqual(classify_y(None, False, True, True), 'TRUNCATED')
+        self.assertEqual(classify_y(None, True, False, True), 'TRUNCATED_AMBIGUOUS')
+        self.assertEqual(classify_y(None, None, False, True), 'UNRESOLVED')
+        self.assertEqual(classify_y(None, False, False, True), 'MISSING')
+        cfg = replace(BASE, stop_base=1)
+        rows = [r for p in generate(40, cfg, SEED) for r in p if r.a is not None]
+        late = [r for r in rows if r.y == 1]
+        self.assertTrue(late)
+        self.assertTrue(all(r.stop is True and r.w == 0 for r in late))
+        cfg = replace(BASE, component_loss=.5)
+        rows = [r for p in generate(8, cfg, SEED) for r in p if r.a is not None]
+        unknown = [r for r in rows if r.y == 1 and r.stop is None]
+        self.assertTrue(unknown)
+        self.assertTrue(all(r.w is None for r in unknown))
+
+    def test_diagnostics_denominators(self):
+        cfg = Config(execution_failure=.2, component_loss=.2)
+        p = generate(12, cfg, SEED)
+        d = diagnostics(p)
+        cells = d['cells'].values()
+        allocated = sum(c['allocated'] for c in cells)
+        self.assertEqual(allocated + sum(sum(c.values()) for c in d['not_allocated'].values()), 480)
+        self.assertEqual(allocated, sum(len(rows) for rows in estimator_rows(p)))
+        self.assertTrue(all(c['w_success'] <= c['w_observed'] <= c['allocated'] for c in cells))
+        self.assertTrue(all(c['stop_observed'] <= c['actual_stop_truth'] <= c['allocated'] for c in cells))
+        self.assertEqual(sum(c['execution_incident'] for c in cells), sum(r.execution_failure for rows in p for r in rows))
+        self.assertEqual(d, analyze(p, cfg, 39, SEED+1)['diagnostics'])
 
     def test_invalid_configuration(self):
         with self.assertRaises(ValueError):
