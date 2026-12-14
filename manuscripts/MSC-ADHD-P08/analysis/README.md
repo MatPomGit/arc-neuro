@@ -40,7 +40,7 @@ Można wykonać sześć partii --start/--stop (0:4, 4:8, 8:12, 12:16, 16:20, 20:
 
 ### Następna kwalifikacja GEE no RE (T03)
 
-Runner `qualify_gee.py` wykorzystuje istniejący DGP, estymand i implementację GEE. Seed 20261214 jest niezależny od historycznych przebiegów. Trzy główne scenariusze (null_complete, null_mar, base), R=1000 na scenariusz, M=20/B=1000. Sparowana kontrola pierwszych 20 indeksów każdego scenariusza: M=40/B=2000, te same strumienie DGP i bootstrapu; progi zmiany estymatu 1 p.p. i krańców CI 2 p.p. Średnia zmiana B=500/1000 jest dodatkową diagnostyką prefiksu. MNAR osobno, R=100 jako analiza wrażliwości, nie dowód identyfikacji. Nie zmieniono wcześniejszych progów ani wyników.
+Runner `qualify_gee.py` wykorzystuje istniejący DGP, estymand i implementację GEE. Seed 20261214 jest niezależny od historycznych przebiegów. Trzy główne scenariusze (null_complete, null_mar, base), R=1000 na scenariusz, M=20/B=1000. Sparowana kontrola pierwszych 20 indeksów każdego scenariusza: M=40/B=2000, te same strumienie DGP i bootstrapu; progi zmiany estymatu 1 p.p. i krańców CI 2 p.p. Średnia zmiana B=500/1000 jest dodatkową diagnostyką prefiksu. MNAR osobno, R=100 jako test odporności na naruszenie MAR; nie zastępuje planowanej analizy delta ani nie dowodzi identyfikacji. Nie zmieniono wcześniejszych progów ani wyników.
 
 Z czystego checkoutu przypiętego commitu, w katalogu manuskryptu:
 
@@ -50,4 +50,6 @@ Z czystego checkoutu przypiętego commitu, w katalogu manuskryptu:
 
 Smoke ma osobny seed, R=2, M=2/B=9; wyłącznie kontrola techniczna. Tryby qualification/stability/sensitivity wymagają odrębnie zatwierdzonego budżetu (flaga --authorized-budget nie jest zgodą). Sam bootstrap qualification oznacza 60 mln dopasowań, stability 4,8 mln, sensitivity 2 mln. Partie po 1–4 indeksy, osobne katalogi, pełny SHA checkoutu i hasze źródeł oraz wyników. Po każdej partii utrwalić i zweryfikować zdalnie manifest i wyniki przed następną. Aggregate wymaga pełnego, rozłącznego pokrycia indeksów i zgodnej proweniencji; compare-stability zestawia sparowane partie qualification/stability. Nie uruchamiać kosztownej kwalifikacji w zwykłym CI.
 
-Stan: kod przygotowany, wykonanie smoke/kwalifikacji NOT_RUN; nie ma nowej estymaty, zatwierdzenia MI, N ani protokołu. T03 PARTIAL.
+E4 po recenzji PR #158: rozłączne domeny RNG 10000+j i 20000+j (legacy runner bez zmian), SHA-256 tablic wejściowych DGP, sprawdzenie zakresów i zgodności przeliczonego podsumowania. Test integracyjny wykonuje dwie małe partie smoke z rzeczywistym DGP i dopasowaniem, przy zastępczych metadanych checkoutu. Dodatkowe testy obejmują prefiksy RNG, fingerprint, luki, nakładanie i uszkodzenia. Przy M=40 wskaźnik wewnętrzny M_stability=M jest trywialny, nie stanowi dowodu stabilności; właściwa kontrola to compare-stability dla M20/B1000 i M40/B2000.
+
+Stan: poprawki i testy zapisane, wykonanie w CI do potwierdzenia. Pełna kwalifikacja NOT_RUN; brak zatwierdzenia MI, N i protokołu. T03 PARTIAL.
