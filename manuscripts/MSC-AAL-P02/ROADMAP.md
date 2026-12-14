@@ -116,3 +116,7 @@ Nowe dowody CI: [PR HEAD, job 148149561579](https://github.com/MatPomGit/arc-neu
 
 ## Aktualizacja decyzji liczebności (2026-12-13)
 Projektowo pilotaż 20, rekrutacja główna 60, odniesienie co najmniej 48 kompletnych; ostatni blok 4 z jedną osobą na sekwencję i dwiema na rotację. Zastępuje wcześniejszy plan 16/56, bez zmiany historycznych wyników. Ostateczne N po symulacji docelowego LMM z brakami i częściowym blokiem; zgody i ST-06 nadal wymagane. [Kalibracja](protocol/T04_calibration.md). E4.0: techniczny generator allocation_schedule(n, seed) i testy pełnych/częściowych bloków dla 20/40/60, bez danych osób. Przed pilotażem zatwierdzić i utrwalić oddzielne ziarna oraz harmonogramy kohort, zabezpieczyć ukrycie przydziału i odebrać implementację sesji; CI i kwalifikacja nadal wymagane.
+
+## T04. Partia LMM-01 (2026-12-14)
+
+Generator allocation_schedule i jego testy już istnieją w main. Wykonano pierwszą partię projektowej symulacji REML uwzględniającą częściowy blok oraz braki: [kod](protocol/precision_lmm.py), [wynik](protocol/T04_precision_batch01.json), [interpretacja i ograniczenia](protocol/T04_calibration.md#partia-projektowa-lmm-01-2026-12-14). 58/60 udanych dopasowań, osiągnięcie roboczego celu w 19/20, 18/20 i 19/20 replikacji; parametry hipotetyczne i przybliżony CI Walda. Bez wyboru końcowego N. T04 nieukończone: techniczny odbiór sesji, ST-06, zgody, pilotaż i finalna kalibracja. Nie odblokowuje T05/T06.
