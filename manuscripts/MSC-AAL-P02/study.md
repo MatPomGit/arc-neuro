@@ -88,3 +88,7 @@ Przed pilotażem: kwalifikacja stanowiska i latencji, zatwierdzenie planu danych
 ### Techniczna sesja syntetyczna (2026-12-14)
 
 Dodano [session.py](protocol/session.py) wykorzystujący generator przydziału, Trial i Journal, z czterema próbami, przerwą 30 s, oceną co 5 pkt lub brakiem, utrwalonym planem oraz raportem prób nierozpoczętych i odzyskanych. [Dowody i ograniczenia](protocol/T04_qualification.md#7-techniczny-mechanizm-sesji-2026-12-14): 8/8 nowych testów lokalnych PASS, bez GUI sesyjnego, bez rzeczywistych uczestników. Nie zastępuje kwalifikacji stanowiska, zatwierdzenia danych i zgód.
+
+### Integracja sesji z panelem technicznym (2026-12-14)
+
+[Session i Panel](protocol/T04_qualification.md#8-integracja-sesji-z-gui-2026-12-14) współdzielą istniejący interfejs i akwizycję. Cztery próby, minimalne przerwy, ocena co 5 pkt, brak oceny i obsługa zakończenia sesji. 6/6 nowych testów integracyjnych GUI PASS lokalnie pod Xvfb na zegarze testowym. Bez danych uczestników; pozostałe warunki dopuszczenia pilotażu niezmienione.
