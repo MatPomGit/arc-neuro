@@ -44,6 +44,17 @@ def composite(y, stop):
     return 1 if y == 1 and stop is False else None
 
 
+def classify_y(y, stop, execution_failure, outcome_loss):
+    """Observed status; execution incident has an independent incident log."""
+    if y is not None:
+        return 'OBSERVED'
+    if execution_failure:
+        return 'TRUNCATED'
+    if stop is True:
+        return 'TRUNCATED_AMBIGUOUS' if outcome_loss else 'TRUNCATED'
+    return 'MISSING' if stop is False else 'UNRESOLVED'
+
+
 def schedule(rng):
     """Two sessions, five 2+2 blocks each; independent from allocation RNG."""
     for _ in range(10):
@@ -77,8 +88,10 @@ def generate(n, cfg, seed):
     """All 40 planned slots retained. W risks assume functioning execution.
 
     STOP ends the session; withdrawal is monotone. Session 2 re-entry is a
-    synthetic assumption, not authorization. True W drives selection history;
-    it is not an estimator covariate; MNAR deliberately uses latent W.
+    synthetic assumption, not authorization. Latent W drives DGP selection even after an execution failure;
+    this is not observed history. MNAR deliberately uses latent W. The
+    reference contrasts repair execution in the current window only, on
+    histories generated with failures, not on globally repaired trajectories.
     """
     if n < 1:
         raise ValueError('n')
@@ -118,7 +131,6 @@ def generate(n, cfg, seed):
             failure = not stop and uf < cfg.execution_failure
             latent_w = int(success and not stop)
             y = None if failure or (stop and (early_stop or not success)) else int(success)
-            y_status = 'TRUNCATED' if y is None else 'OBSERVED'
             known_stop = stop
             loss = cfg.joint_loss
             if cfg.mechanism == 'MAR':
@@ -128,11 +140,12 @@ def generate(n, cfg, seed):
             elif cfg.mechanism == 'MNAR':
                 loss *= .5 + latent_w
             joint = ul < prob(loss)
-            if joint or uly < cfg.component_loss:
+            outcome_loss = joint or uly < cfg.component_loss
+            if outcome_loss:
                 y = None
-                y_status = 'TRUNCATED_AMBIGUOUS' if y_status == 'TRUNCATED' else 'MISSING'
             if joint or uls < cfg.component_loss:
                 known_stop = None
+            y_status = classify_y(y, known_stop, failure, outcome_loss)
             w = composite(y, known_stop)
             rows.append(Opportunity(i, t, x, c, 'ALLOCATED', last_a, a, p0, p1,
                                     y, y_status, known_stop, w, latent_w, stop, failure, joint))
@@ -149,6 +162,27 @@ def estimator_rows(people):
              for r in person if r.status == 'ALLOCATED'] for person in people]
 
 
+def diagnostics(people):
+    """Observed counts and separately labelled synthetic truth, by C,A."""
+    fields = ('allocated', 'w_observed', 'w_success', 'stop_observed',
+              'stop_unknown', 'execution_incident', 'joint_loss_truth',
+              'actual_stop_truth')
+    cells = {f'{c}:{a}': dict.fromkeys(fields, 0) for c in (0, 1) for a in (0, 1)}
+    not_allocated = {str(c): dict.fromkeys(('UNAVAILABLE', 'SESSION_ENDED', 'WITHDRAWN'), 0)
+                     for c in (0, 1)}
+    for person in people:
+        for r in person:
+            if r.status != 'ALLOCATED':
+                not_allocated[str(r.c)][r.status] += 1
+                continue
+            cell = cells[f'{r.c}:{r.a}']
+            flags = (True, r.w is not None, r.w == 1, r.stop is True,
+                     r.stop is None, r.execution_failure, r.joint_loss, r.actual_stop)
+            for k, flag in zip(fields, flags):
+                cell[k] += int(flag)
+    return dict(cells=cells, not_allocated=not_allocated)
+
+
 def analyze(people, cfg, bootstrap, seed):
     """Diagnostic estimates only; no H1 decision or empirical qualification.
 
@@ -161,5 +195,9 @@ def analyze(people, cfg, bootstrap, seed):
     reference = truth(rows) if len(rows) >= 2 and {r[3] for p in rows for r in p} == {0, 1} else None
     return dict(estimate=est, ci=ci, bootstrap_fail=fail,
                 reference_on_histories=reference,
-                hypothetical=any(r.execution_failure for p in people for r in p),
+                hypothetical_scenario=cfg.execution_failure > 0,
+                execution_failure_realized=any(r.execution_failure for p in people for r in p),
+                q_matches_joint_loss_design=(cfg.mechanism != 'MNAR' and
+                                             cfg.execution_failure == cfg.component_loss == 0),
+                diagnostics=diagnostics(people),
                 observation_model_qualified=False, h1_decision=None)
