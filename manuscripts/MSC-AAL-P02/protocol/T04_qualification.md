@@ -45,3 +45,30 @@ python manuscripts/MSC-AAL-P02/protocol/qualification.py --benchmark --repeats 3
 ```
 
 Na stanowisku zastąpić /tmp prywatnym katalogiem na docelowym dysku. Raport zawiera surowe czasy, metadane środowiska i sumy źródeł. CI bazowego HEAD [#48247749315](https://github.com/MatPomGit/arc-neuro/actions/runs/48247749315) SUCCESS; szczegółowy wynik nowych testów i pomiarów stanowiska pozostaje do potwierdzenia. Progi przyjęto projektowo 13.12.2026; nie potwierdzają wykonania pomiaru ani kwalifikacji ST-06.
+
+## 7. Techniczny mechanizm sesji (2026-12-14)
+
+[session.py](session.py) łączy allocation_schedule, allocation, Trial i Acquisition z istniejącym Journal SQLite. Jedna baza na sesję techniczną; tabela session utrwala cały syntetyczny harmonogram, ziarno, indeks, slot, cztery okresy, limity 60/180 s i stan sesji. Raport zawsze zawiera cztery planowane próby, także not_started z record=null. Oceny 0–100 co 5 pkt lub null; przerwa co najmniej 30 s od zatwierdzenia oceny do kolejnego startu. Po zakończeniu rezygnacją lub awarią sesja nie jest wznawiana; odzyskanie wyłącznie po ustaniu procesu, z zachowaniem historii, braków i nieznanych czasów zgodnie z Journal.recover. Nie usuwać nieukończonych prób.
+
+```sh
+python -B -m unittest discover -s manuscripts/MSC-AAL-P02/tests -p test_session.py -v
+python manuscripts/MSC-AAL-P02/protocol/session.py --technical --db /tmp/aal-session-demo.sqlite
+python manuscripts/MSC-AAL-P02/protocol/session.py --technical --recover --db /tmp/aal-session-demo.sqlite
+```
+
+Odbiór lokalny: Python 3.13.5, SQLite 3.46.1, 8/8 testów PASS (wszystkie 8 slotów, 32 próby kompletne z brakami ocen, granica 29 999/30 000 ms, timeout, reset stanu, przerwanie przed próbą/w trakcie/przerwie, jawna awaria, błąd transakcji, dwa rzeczywiste przerwania procesu i idempotentne odzyskanie). Demonstracja CLI: cztery rekordy done, oceny 50/null/50/50, identyczny raport po odzyskaniu (cmp PASS). Lokalnie odtworzone moduły na podstawie HEAD 88c6eddc09692a7d8b81516c5755db2be92206bb, pełna zgodność Git blob: simulator f5405d4e3bbddb7747b51c3724588d45d2148758; interface 09c669e6619b153efc2e43fc9d1ea28c08dcfd51; acquisition eaeba0010613e4e0b72d69ba7e0b60fb83f9512f. Nowe bloby: session ec1c484bb54beee8dce7027127d61304b668be93; test_session 22ff48c40ea36e6d76c69116a73b93cb390573e3. Pełny checkout UNAVAILABLE (DNS), pełne CI osobno.
+
+Mechanizm bez GUI, testy z wirtualnym zegarem i wyłącznie syntetycznymi akcjami/ocenami. Przerwa egzekwowana programowo, faktyczna długość przerwy nie jest zapisywana; brak pomiaru fizycznego czasu i testu utraty zasilania. To techniczny prototyp, nie system pomiaru uczestników: potrzebne połączenie z GUI, procedura treningu, ukrycie przydziału, zatwierdzenie schematu danych i identyfikacji sesji, języka skali oraz kwalifikacja ST-06 i zgody. Status NO-GO dla pilotażu i badania głównego bez zmian.
+
+## 8. Integracja sesji z GUI (2026-12-14)
+
+[Panel](interface.py) obsługuje opcjonalny [Session](session.py) bez powielania widżetów ani logiki Trial/Acquisition. W sesji cztery próby zgodnie z zapisanym przydziałem, przycisk następnej próby odblokowuje się po co najmniej 30 s od zatwierdzenia oceny. Oceny wyłącznie 0–100 co 5 pkt lub brak; nieprawidłowa ocena pozostaje do poprawienia. Przed startem akwizycji aktualizowane są instrukcja, stan widżetów i idle flush. Zamknięcie okna w trakcie próby, oceny lub przerwy kończy sesję, zachowując istniejące rekordy i status not_started dla pozostałych. Po błędzie zapisu panel blokuje dalsze działania; po zakończeniu procesu odzyskać bazę zamiast ponawiać ocenę.
+
+```sh
+python manuscripts/MSC-AAL-P02/protocol/session.py --technical --gui --db /tmp/aal-session-gui.sqlite
+xvfb-run -a python -B -m unittest discover -s manuscripts/MSC-AAL-P02/tests -p test_session_gui.py -v
+```
+
+Odbiór lokalny: Python 3.13.5, SQLite 3.46.1, Tk 8.6, Xvfb; 6/6 nowych testów integracyjnych PASS, 0 pominiętych, 1,001 s. Testy: cztery próby i stała geometria S/A, wyróżnienie, granica 29 999/30 000 ms, oceny 49 odrzucone oraz 0/null zachowane, zamknięcie w trzech fazach, timeout i jawna awaria, wymuszony błąd transakcji i idempotentne odzyskanie. Moduły wejściowe z poprzedniego HEAD potwierdzone Git blob SHA. Lokalne bloby nowych wersji: interface b2f136aafb3d897f11bdf12182759977bffb8eb5, session b819aaef27509b736c15236f0e363c07990c6706, test_session_gui 3186e31362b0e7d61a7f7c9586bfcc6d00c7df4f. Poprzednie testy headless i LMM-01 nie były powtarzane. Pełny CI nowego HEAD i rewizji integracyjnej wymagany.
+
+Wyłącznie syntetyczne zdarzenia i zegar testowy; czas rzeczywistej przerwy, latencja, fizyczna prezentacja i utrata zasilania niezweryfikowane. Wymagane nadal trening, ukrycie przydziału, kwalifikacja ST-06, zweryfikowany język skali, zatwierdzenie planu danych i zgody. NO-GO dla pomiarów uczestników pozostaje w mocy.
