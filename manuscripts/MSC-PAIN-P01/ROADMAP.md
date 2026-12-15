@@ -40,3 +40,10 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 ## Decyzja audytu 2026-12-13
 
 Decyzja zakresowa: preferować porównawczy artykuł teoretyczny/taksonomię zamiast zgłaszać SSD–MH–ISN–OSI jako nowy mechanizm przyczynowy. Zachować rozdzielenie osobistej moralnej stosowności kosztu, wymogu wysiłku, normatywnej preskrypcji i niezależnie kodowanego wyboru dodatkowego kosztu. Rdzeń porównania: model znanych mechanizmów (kompensacja, ochrona wartości osiągnięcia, sprawiedliwość, trudność/kontrolowalność, wina, ogólna sztywność norm) versus rozszerzenie o SSD i ISN mierzone niezależnie od OSI. Kluczowy kontrprzykład: identyczny cel, korzyść, sprawiedliwość, reputacja i brak winy, ale dostępna alternatywa bez dodatkowego kosztu; jeśli różnica wynika wyłącznie z rywali lub normę zdefiniowano przez wybór, odrzucić dodatkowy konstrukt. Nie dodawać własnego eksperymentu do tego artykułu teoretycznego. P02/P07/P08/P09 mogą testować wybrane odrębne kontrasty, nie dowodzą całego łańcucha. GO dla pracy nad porównawczą taksonomią, REVISE/DEFER dla roszczenia o odrębnym mechanizmie i publikacji; niezależna recenzja i pełnotekstowy audyt pozostają wymagane. Jeśli taksonomia nie wnosi samodzielnej wartości porządkującej, skonsolidować, zamiast wymuszać nowy konstrukt.
+
+
+## Realizacja decyzji zakresowej 2026-12-15 (szkic 0.1.0)
+
+Rozbudowano źródło LaTeX w granicach T01/T02/T03/T04: taksonomia i kod niepewności klasyfikacji, macierz konkurentów, kontrast M0–M1, osobny poziom identyfikacji przyczynowej, ukierunkowany recheck 5 publikacji oraz macierz twierdzeń. Zachowano wszystkie dotychczasowe bramki naukowe; nie nadano odrębności SSD ani zgody na badania lub publikację. Dowody: sekcje 02, 03, 05, 07, 09, 10 i [macierz twierdzeń](claim_evidence_matrix.csv).
+
+**Następne zadanie:** niezależny odbiór T01.3 (wartość porządkująca taksonomii i zasadność dodatkowych konstruktów); dalsza kontrola pełnych tekstów i corrigendów T02.2 zgodnie z zależnościami. Statusy nadrzędne PARTIAL zachowane.
