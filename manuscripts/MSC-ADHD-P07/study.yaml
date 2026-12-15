@@ -1,13 +1,13 @@
-# Prospektywny plan T02/T04, 2026-12-02; definicje w study.md, analiza w main.tex. Parametry niezatwierdzone; null oznacza brak ustalenia.
+# Prospektywny plan T02/T04; rewizja projektowa T04 2026-12-14. Parametry i estymand niezatwierdzone.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-P07",
   "study_type": "empirical",
-  "research_question": "Czy efekt przydziału podpowiedzi zmiany działania względem pauzy na poprawny powrót w 30 s jest większy w kontekście naprawialnym niż nienaprawialnym?",
+  "research_question": "Czy efekt przydziału zmiany działania względem pauzy na sukces bez STOP bezpieczeństwa w 30 s jest większy w kontekście naprawialnym?",
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Podpowiedź ukierunkowana na zmianę działania zwiększy prawdopodobieństwo poprawnego powrotu w ciągu 30 s względem krótkiej pauzy, gdy zadanie oferuje dostępny sposób naprawienia błędu. Przewaga będzie mniejsza w sytuacji, w której naprawienie skutku błędu jest niedostępne.",
+      "statement": "H1: theta(W) > 0 oraz Delta_1(W) > 0, gdzie W oznacza sukces bez STOP bezpieczeństwa do 30 s; theta(W)=Delta_1(W)-Delta_0(W).",
       "status": "proposed"
     }
   ],
@@ -19,24 +19,24 @@
   },
   "outcomes": {
     "primary": {
-      "name": "różnica efektów przydziału strategii między kontekstami na skali prawdopodobieństwa poprawnego powrotu",
+      "name": "różnica efektów przydziału między kontekstami na skali prawdopodobieństwa sukcesu bez STOP",
       "unit": "Różnica prawdopodobieństw (raport w punktach procentowych).",
-      "definition": "theta = Delta_1 - Delta_0; Delta_c = E[Y(1)-Y(0) | C=c,I=1] pod referencyjnym rozkładem historii MRT. Y=1 dla kwalifikowanego powrotu w 30 s od alokacji, 0 dla kompletnego ważnego okna bez powrotu, MISSING przy utracie obserwacji dobrze zdefiniowanego wyniku bez rozpoznanego sukcesu. C=1 naprawialny, C=0 nienaprawialny; A=1 zmiana działania, A=0 pauza. Trzy kolejne poprawne odpowiedzi; reset po błędzie lub braku odpowiedzi, luka techniczna bez wcześniejszego sukcesu wymaga klasyfikacji MISSING albo TRUNCATED według protokołu. Estymand Delta_c to iloraz oczekiwanej sumy efektów i oczekiwanej liczby dostępnych epizodów w stracie. TRUNCATED: zatrzymanie uniemożliwiające wykonanie przed sukcesem; TRUNCATED_AMBIGUOUS: wcześniejsza luka i zatrzymanie bez możliwości rozstrzygnięcia sukcesu; nie kodować jako zwykłego braku MAR. Przed badaniem rozstrzygnąć estymand, inaczej NO-GO."
+      "definition": "W=0 przy udokumentowanym STOP w 30 s (także po sukcesie) lub znanym Y=0; W=1 przy Y=1 i potwierdzonym braku STOP do 30 s; inaczej nieobserwowane W. Delta_c(W)=E[sum_t I*1(C=c)*(W(1)-W(0))]/E[sum_t I*1(C=c)] przy referencyjnym MRT; theta(W)=Delta_1(W)-Delta_0(W). I=0 lub niewykonana okazja nie są porażką. Nieznane A to incydent integralności. Awaria wykonania bez STOP i bez znanego W wymaga akceptacji hipotetycznego celu przy sprawnej aparaturze (G1/G5), nie jest automatycznie W=0."
     },
     "secondary": [
-      "Kandydat kompozytu: 0 dla udokumentowanego STOP lub znanego Y=0; 1 dla Y=1 i potwierdzonego braku STOP do 30 s; inaczej MISSING. Odrębny estymand, nie zastępuje H1.",
+      "Historyczny wynik Y: trzy kolejne poprawne odpowiedzi do 30 s, 0 dla kompletnego ważnego okna bez sukcesu, MISSING przy utracie obserwacji, TRUNCATED/TRUNCATED_AMBIGUOUS gdy wykonanie lub jego rozstrzygnięcie niemożliwe; raportować odrębnie, nie utożsamiać z W.",
       "Opis przerwań, dyskomfortu i rezygnacji według kontekstu i przydziału."
     ]
   },
   "analysis": {
     "methods": [
-      "Ilorazowy estymator ze składnikami HT; 95% CI z bootstrapem uczestników; puste straty, brak wsparcia i nieestymowalne repliki jawnie raportowane.",
+      "Ilorazowy estymator HT dla W; 95% CI z bootstrapem uczestników; puste straty, brak wsparcia i nieestymowalne repliki jawnie raportowane.",
       "Pełna H1: dolne końce obu dwustronnych 95% CI dla theta i Delta_1 > 0; brak potwierdzenia pełnej H1, gdy tylko jeden warunek spełniony.",
-      "MAR względem H,C,A: R/q, mianownik wszystkich losowanych, ponowne dopasowanie q w bootstrapie; skrajne uzupełnienia i granice theta [L1-U0,U1-L0], MNAR. MAR i skrajne uzupełnienia wyłącznie dla dobrze zdefiniowanego Y; nie dla TRUNCATED/TRUNCATED_AMBIGUOUS; przy nich brak rozstrzygnięcia H1 do zatwierdzenia estymandu.",
+      "MAR dla dobrze zdefiniowanego W względem H,C,A: R/q, mianownik wszystkich losowanych, ponowne dopasowanie q w bootstrapie; skrajne uzupełnienia i granice theta [L1-U0,U1-L0], MNAR. Znane W=0 przy STOP pozostaje obserwowane nawet przy nieznanym Y. Awaria wykonania bez STOP i znanego W wymaga osobnego hipotetycznego celu przy sprawnej aparaturze i kwalifikacji G1/G5; bez tego H1 nierozstrzygnięta.",
       "Hierarchiczny model efektów indywidualnych; odrębne oceny polityk na nowych osobach i późniejszych blokach tych samych osób, bez wycieku przyszłości; wartość chwilowa odrębna od długookresowej.",
-      "Decyzja prospektywna T04 (2026-12-13): preferowany wynik dla przyszłego randomizowanego badania to sukces bez przerwania bezpieczeństwa do 30 s, według już opisanej reguły kompozytu. Uzasadnienie: wynik istnieje także przy STOP i nie selekcjonuje osób tolerujących strategię. Główny kontrast różnic efektów przydziału i koniunkcja H1 mają pozostać, ale po odrębnej rewizji odnoszą się do kompozytu; dotychczasowe Y behawioralne i przerwania raportować osobno. Awaria techniczna bez STOP i bez znanego wyniku pozostaje brakiem, nie 0. Nie zastępować historycznego Y w wynikach symulacji. Wymagana spójna rewizja estymandu, symulacja nowego DGP z STOP, utratą logu i dostępnością oraz zatwierdzenie G5 przed randomizowanym pilotażem; bez tej kwalifikacji dotychczasowy NO-GO pozostaje."
+      "Rewizja projektowa T04 2026-12-14: prospektywny W zastępuje Y jako kandydat głównego wyniku. Historyczne T03/T05 pozostają analizami Y. DGP W zaimplementowano, nie zakwalifikowano. Cel hipotetyczny dotyczy bieżącego okna przy historii referencyjnej generowanej również z awariami. Utajony W steruje dostępnością DGP, nie jest obserwowaną historią. Przy awarii wykonania lub utracie komponentów prosty q(C,A,x) pozostaje diagnostyczny; przy nieznanych Y i STOP bez znanego incydentu status UNRESOLVED. Wymagane kwalifikacja i G1/G5; brak zgód i zamrożenia."
     ],
-    "validation": "T03: prawda referencyjna, błąd, pokrycie CI, moc koniunkcji, scenariusze zerowe i częściowo zerowe, heterogeniczność, selekcja, carryover, MAR/MNAR, dodatniość, ocena polityk; raport MCSE i nieestymowalnych replikacji. Parametry robocze, protokół niezamrożony; populacja i N nieustalone, zgody #45. T04: warunkowa populacja pełnoletnia ADHD, T=40 proponowane; G1–G7 w study.md, brak dowodów zgód i kwalifikacji. TRUNCATED wymaga rozstrzygnięcia przed badaniem. Rekrutacja, pilotaż, akwizycja NO-GO; T05 wyłącznie syntetyczny. G1a/G2a i G3–G6 dla pilotażu, potem G7, G2b/G1b i potwierdzenie G3–G6 dla pełnego badania; wszystkie niepotwierdzone. Przed N symulacja docelowego harmonogramu 2 sesji, resetu/carryover, rezygnacji i dostępności. Pilotaż wyłącznie wykonalnościowy, bez rozstrzygania H1; randomizowane epizody wymagają uprzednio zatwierdzonego postępowania przy TRUNCATED."
+    "validation": "T03: prawda referencyjna, błąd, pokrycie CI, moc koniunkcji, scenariusze zerowe i częściowo zerowe, heterogeniczność, selekcja, carryover, MAR/MNAR, dodatniość, ocena polityk; raport MCSE i nieestymowalnych replikacji. Parametry robocze, protokół niezamrożony; populacja i N nieustalone, zgody #45. T04: warunkowa populacja pełnoletnia ADHD, T=40 proponowane; G1–G7 w study.md, brak dowodów zgód i kwalifikacji. Przed badaniem kwalifikacja kompozytu W i hipotetycznego celu przy awarii wykonania. Rekrutacja, pilotaż, akwizycja NO-GO; T05 wyłącznie syntetyczny. G1a/G2a i G3–G6 dla pilotażu, potem G7, G2b/G1b i potwierdzenie G3–G6 dla pełnego badania; wszystkie niepotwierdzone. Przed N symulacja docelowego harmonogramu 2 sesji, resetu/carryover, rezygnacji i dostępności. Pilotaż wyłącznie wykonalnościowy, bez rozstrzygania H1; randomizowane epizody wymagają uprzednio zatwierdzonego postępowania dla W i zdarzeń technicznych."
   },
   "evidence": {
     "empirical_results": "not_available",
