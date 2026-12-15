@@ -1,5 +1,10 @@
 # Historia zmian MSC-AAL-P02
 
+## 0.1.14 (2026-12-15)
+
+- Częściowa korekta językowa A1–A3 i typograficzna A4: neutralny tytuł, składnia, terminologia, zapis jednostek.
+- Zachowano parametry badania i status projektu prospektywnego. Pozostałe uwagi A1–A6 oraz kompilacja wymagają weryfikacji przed scaleniem.
+
 ## 0.1.13 (2026-12-13)
 
 Wprowadzono decyzje metodologiczne T04 z PR #130: pilotaż i planistyczna liczebność, precyzja, stałe kontrasty scenariuszy w LMM, obsługa braków, kryteria pilotażu i kwalifikacji. Bez nowych danych, zgód, kwalifikacji ST-06 ani zamrożenia protokołu.
