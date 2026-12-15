@@ -1,67 +1,305 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\ifdefined\XeTeXversion
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
 \usepackage[polish]{babel}
-\usepackage{lmodern}
 \usepackage{geometry}
 \usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
 \geometry{margin=27mm}
 \usepackage[hidelinks]{hyperref}
+\newcommand{\mscversion}{0.3.0}
 
 \title{Kalibracja polegania na wskazówkach AI w ekranie 2D, XR i symulowanym humanoidzie}
 \author{Mateusz Pomianek}
-\date{Szkic naukowy, wersja 0.2.3 | 13 grudnia 2026}
+\date{Szkic naukowy, wersja \mscversion{} | 15 grudnia 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Projekt dotyczy selektywnego przyjmowania wskazówek AI w trzech warunkach prezentacji. Proponowany estymand obejmuje różnice selektywności przyjmowania poprawnych i błędnych porad między mediami, na próbach niezgodnych z odpowiedzią początkową. Odpowiedzi początkowe zbiera się przed przydziałem warunków, a poprawność wskazówki określa niezależny klucz. Zaplanowano porównanie wewnątrzosobnicze, zrównoważone względem kolejności mediów, scenariuszy i poprawności porad. Deklarowane zaufanie pozostaje wynikiem odrębnym od zachowania. Praca przedstawia prospektywny projekt; nie uzyskano danych empirycznych.
+Skuteczna współpraca z systemem sztucznej inteligencji (AI) wymaga zarówno korzystania z poprawnych porad, jak i zachowania niezależności w obliczu błędnych sugestii. Celem projektu jest porównanie selektywności polegania na wskazówkach AI prezentowanych na ekranie 2D, w immersyjnym środowisku XR oraz w tej samej scenie XR z symulowanym humanoidem jako źródłem porady. Proponuje się randomizowany plan wewnątrzosobniczy z 36 binarnymi zadaniami, wspólną sesją bazową przed przydziałem warunków oraz zrównoważeniem kolejności, scenariuszy i poprawności porad. Wynikiem głównym jest dwuwymiarowy kontrast różnic prawdopodobieństw przyjęcia poprawnej i błędnej porady, warunkowo względem jej niezgodności z odpowiedzią początkową. Zaplanowano marginalny model logistyczny z odporną estymacją kowariancji, standaryzacją względem wspólnej bazy i analizami wrażliwości na braki danych. Wstępne symulacje syntetyczne (5940 replikacji) wskazują na znaczenie trudności zadań, zwłaszcza dla identyfikowalności korzystnych zmian decyzji. Warunkowo zaplanowano 580 osób w badaniu głównym i 20 w niezależnym pilotażu. Deklarowane zaufanie jest wynikiem odrębnym od zachowania. Projekt ma charakter prospektywny: nie uzyskano danych empirycznych i nie zweryfikowano hipotez.
 \end{abstract}
 
-\section{Wprowadzenie}
-Zaufanie może wpływać na decyzję o poleganiu na automatyzacji, a błędne poleganie i niewykorzystanie trafnej pomocy mają różne konsekwencje (Lee \& See, 2004; Parasuraman \& Riley, 1997). Sama zgodność odpowiedzi z poradą nie dowodzi zmiany decyzji. Adekwatność polegania wymaga rozróżnienia poprawności porady, samodzielnej odpowiedzi i wyboru końcowego. Przedmiotem projektu jest behawioralna selektywność, a nie pełny konstrukt psychologicznego zaufania.
+\noindent\textit{Słowa kluczowe:} adekwatne poleganie, zaufanie do automatyzacji, interakcja człowiek--AI, rzeczywistość wirtualna, humanoid symulowany, zachowanie decyzyjne.
 
-\section{Cel i pytania badawcze}
-H1: różnica prawdopodobieństw przyjęcia poprawnej i błędnej porady zależy od medium przy jednakowych zadaniach i zrównoważonej poprawności wskazówek. H2: symulowany humanoid zwiększa prawdopodobieństwo przyjęcia błędnej porady względem 2D. Obie hipotezy dotyczą prób, w których porada jest niezgodna z odpowiedzią początkową. Kierunek H2 nie stanowi ustalonego wyniku.
+\section{Wprowadzenie}
+Systemy wspomagania decyzji nie muszą samodzielnie podejmować działań, aby zmienić skuteczność działania człowieka. Wystarczy, że proponują interpretację informacji lub sugerują wybór. W takim układzie jakość współpracy zależy jednocześnie od poprawności wskazówek, wiedzy użytkownika oraz sposobu, w jaki integruje on otrzymaną poradę z własnym osądem. Zwiększenie częstości korzystania z systemu nie musi poprawiać trafności decyzji. Przyjmowanie poprawnych porad może korygować błędy człowieka, podczas gdy przyjmowanie porad błędnych może niszczyć poprawne rozstrzygnięcia. Z kolei konsekwentne odrzucanie wskazówek chroni część prawidłowych decyzji, lecz ogranicza możliwość skorzystania z pomocy w sytuacjach, w których człowiek się myli.
+
+Lee i See (2004) ujmują zaufanie do automatyzacji jako postawę istotną dla zachowania w warunkach niepewności. Rozróżnienie postawy i zachowania jest szczególnie ważne, ponieważ jednakowa deklaracja zaufania nie musi prowadzić do jednakowej decyzji. Parasuraman i Riley (1997) opisują nadmierne poleganie oraz niedostateczne wykorzystanie automatyzacji jako różne problemy współpracy człowieka z technologią. W konsekwencji optymalizacja interfejsu nie powinna polegać wyłącznie na zwiększaniu pozytywnej oceny systemu. Potrzebne jest kryterium, które pozwoli jednocześnie ocenić wykorzystanie trafnej pomocy i odporność na błędną sugestię.
+
+Przedmiotem niniejszego projektu jest sytuacja, w której informacja przekazana przez AI pozostaje taka sama, lecz zmienia się jej reprezentacja. Poradę można wyświetlić na monitorze, umieścić w przestrzeni wirtualnej albo powiązać z przestrzenną postacią humanoidalną. Każde z tych rozwiązań może wpływać na uwagę, wysiłek poznawczy, interpretację intencji źródła i gotowość do zmiany odpowiedzi. Jeżeli poprawność wskazówki i format zadania nie zależą od reprezentacji, różnice w decyzjach końcowych mogą świadczyć o wpływie warunku prezentacji w granicach przyjętego planu. Nie wynika z tego, że mechanizmem zmiany musi być zaufanie, poczucie obecności albo społeczna interpretacja postaci. Mechanizmy te wymagają dodatkowych pomiarów i odrębnej identyfikacji.
+
+\section{Podstawy teoretyczne i stan badań}
+\subsection{Zaufanie a adekwatność polegania}
+Zaufanie jest tutaj rozumiane jako ocena relacji z systemem, natomiast poleganie jako obserwowalny sposób wykorzystania wskazówki przy podejmowaniu decyzji. Kalibracja w tytule dotyczy behawioralnej selektywności polegania względem poprawności porady, a nie kalibracji liczbowych deklaracji pewności ani odtworzenia latentnego konstruktu zaufania. Przykładowo osoba o wysokiej samoocenie zaufania może rozpoznawać błędy systemu dzięki wiedzy o zadaniu; osoba o niskiej samoocenie może przyjąć błędną wskazówkę z powodu niepewności co do własnej odpowiedzi. Z samej zmiany decyzji nie można ustalić motywu tej zmiany.
+
+Schemmer i in. (2023) wyodrębnili dwa wskaźniki adekwatności polegania: względne korzystanie z AI (RAIR, \textit{relative AI reliance}) oraz względne poleganie na własnej decyzji (RSR, \textit{relative self-reliance}). Pierwszy dotyczy możliwości zastąpienia błędnej odpowiedzi człowieka poprawną wskazówką; drugi możliwości zachowania poprawnej odpowiedzi pomimo błędnej wskazówki. Jest to bezpośrednia podstawa pomiarowa projektu. Zaproponowana tutaj standaryzowana para prawdopodobieństw odpowiada tym dwóm wymiarom po odpowiedniej transformacji, lecz dodatkowo umożliwia porównanie mediów przy wspólnym rozkładzie scenariuszy. Skalarna miara selektywności nie zastępuje obu komponentów. W szczególności nie stanowi dowodu, że wspólny wynik człowieka i AI jest lepszy od wyniku każdego z nich osobno.
+
+\subsection{Reprezentacja źródła porady}
+Wang i Rau (2019) porównali roboty prezentowane fizycznie, na ekranie, w rzeczywistości wirtualnej i rzeczywistości wzbogaconej, rejestrując wybory początkowe i końcowe po poradzie oraz odpowiedzi kwestionariuszowe. Już samo istnienie tego badania wskazuje, że porównanie reprezentacji nie jest nowym paradygmatem eksperymentalnym. Stanowi natomiast uzasadnienie kontrolowanego rozszerzenia, w którym główną zmienną zależną jest różnicowanie poprawnych i błędnych wskazówek, a nie ogólna preferencja danej postaci. Informacje o planie tamtego badania pochodzą z abstraktu wydawcy; nie przenosi się z niego wielkości efektów do niniejszego planu.
+
+Clements i in. (2023) wykorzystali zadanie nawigacyjne (\textit{Wayfinding Task}) do badania zachowań związanych z zaufaniem do postaci w środowisku immersyjnym i ekranowym. W kolejnych badaniach częściej wybierano wskazówki postaci, której wiarygodność została wcześniej ukształtowana eksperymentalnie. Stanowi to precedens pomiaru zachowania w dwóch rodzajach interfejsu, ale nie rozstrzyga kwestii przyjmowania obiektywnie poprawnych i błędnych odpowiedzi w zadaniach poznawczych. W niniejszym projekcie poprawność wskazówki każdorazowo wynika z niezależnego klucza.
+
+Holbrook i in. (2024) badali podatność na wskazówki sztucznych agentów w symulowanym zadaniu percepcyjnym z niepewnością. Porównanie robota fizycznego z prezentowanym na ekranie nie wykazało wpływu samej fizycznej obecności, a w drugim eksperymencie zaobserwowano niewielkie różnice związane z pakietem cech antropomorficznych i interakcyjnych. Ten odmienny kontekst uzasadnia ostrożne sformułowanie hipotezy dotyczącej reprezentacji humanoidalnej, lecz nie pozwala wcześniej określić jej rezultatu. Neutralna, nieruchoma postać w proponowanym badaniu nie realizuje rozmowy, gestykulacji ani ekspresji emocjonalnej.
+
+\subsection{Wkład projektu}
+Wkład stanowi kontrolowane rozszerzenie badań nad poleganiem na AI i reprezentacją agentów. Projekt łączy trzy elementy: (1) odpowiedź własną uzyskaną w tym samym medium przed przydziałem warunków, (2) eksperymentalnie kontrolowaną poprawność porad, niezależną od późniejszego zachowania, oraz (3) porównanie dwóch wymiarów zachowania z wykorzystaniem wspólnego rozkładu referencyjnego. Nie zakłada się pierwszeństwa w badaniach ucieleśnienia ani opracowania nowego psychometrycznego konstruktu. Zastosowanie tych elementów łącznie umożliwia test zmiany selektywności przy zmianie warunku prezentacji i pozwala określić, czy ewentualna zmiana dotyczy korzystnych korekt, szkodliwych zmian, czy obu rodzajów decyzji.
+
+\section{Cel i hipotezy badawcze}
+Pytanie główne dotyczy tego, czy zmiana medium prezentacji porady zmienia różnicę między prawdopodobieństwem przyjęcia wskazówki poprawnej i błędnej, gdy wskazówka jest sprzeczna z wcześniejszą decyzją uczestnika. Odrębne pytanie dotyczy ryzyka pogorszenia decyzji w warunku z postacią humanoidalną przy porównaniu z panelem ekranowym.
+
+\begin{description}
+\item[H1.] Różnica prawdopodobieństw przyjęcia poprawnej i błędnej porady zależy od medium przy jednakowych zadaniach i zrównoważonej poprawności wskazówek. Hipoteza jest dwuwymiarowa i nie narzuca jednego kierunku obu kontrastów.
+\item[H2.] Symulowany humanoid zwiększa prawdopodobieństwo przyjęcia błędnej porady niezgodnej z odpowiedzią początkową względem 2D. To kierunkowa hipoteza dotycząca nadmiernego polegania, nie założony rezultat ani izolowany efekt antropomorfizmu.
+\end{description}
+
+Obie hipotezy odnoszą się wyłącznie do prób, w których porada jest niezgodna z odpowiedzią początkową. Porównanie H z XR, przy wspólnej scenie przestrzennej, pozostaje opisowe. Ocena deklarowanego zaufania służy analizie eksploracyjnej i nie jest traktowana jako mediator w modelu potwierdzającym.
 
 \section{Materiał i metody}
-Proponuje się bank 36 neutralnych zadań binarnych z jednoznacznym kluczem wyznaczonym niezależnie od AI oraz odpowiedzi uczestnika. Najpierw uczestnik rozwiązuje wszystkie zadania w jednakowym interfejsie 2D, przed ujawnieniem przydziału, bez porady i informacji zwrotnej. Następnie prezentuje się zadanie, zapisaną odpowiedź, wskazówkę i prośbę o ostateczny wybór w jednym z trzech mediów: panel 2D, panel XR lub identyczna scena XR z neutralnym symulowanym humanoidem jako źródłem porady. Nie wykorzystuje się fizycznego robota. Treść, szablon wskazówki, przesłanki, informacje o trafności i limity czasowe pozostają jednakowe; planowane różnice sprzętowe i wejścia należy udokumentować.
+\subsection{Plan badania i uczestnicy}
+Proponuje się randomizowany plan krzyżowy (\textit{crossover}) z trzema okresami, w których każdy uczestnik wykonuje zadania w każdym z trzech mediów. Przed randomizacją odbywa się wspólna faza bazowa. Docelową populację stanowią dorośli zdolni do świadomej zgody i bezpiecznego wykonania zadania XR. Szczegółowe kryteria rekrutacji, dostępności stanowiska i bezpieczeństwa wymagają zatwierdzenia przed rozpoczęciem badania. Nie przewiduje się selekcji osób według ich trafności bazowej, deklarowanego zaufania ani późniejszego wyniku.
 
-Przydział po sesji bazowej obejmuje sześć kolejności mediów, trzy cykliczne przypisania list zadań i dwa komplementarne harmonogramy poprawności. Każdy z 36 profili zawiera sześć poprawnych i sześć błędnych porad w każdym medium. Profile losuje się w blokach bez zwracania; kolejność prób w medium jest losowa. Planowane liczebności uczestników zaokrągla się w górę do wielokrotności 20. Wybrano warunkowo 580 randomizowanych osób (16 pełnych bloków i cztery różne profile z kolejnego bloku) oraz niezależny pilot kwalifikacyjny 20 osób (20 różnych profili losowanych bez zwracania z pierwszego bloku) poza próbą główną. Łączna planowana liczebność obu prób to 600 osób. W każdej puli różnica liczby przydziałów poszczególnych profili, również nieprzydzielonych, wynosi najwyżej jeden, bez gwarancji idealnego globalnego balansu; zapisuje się seed, slot i profil. Pilotaż nie obejmuje wszystkich profili i służy wyłącznie ocenie wykonalności; pełne pokrycie profili sprawdza się offline. Plan obejmuje 20\,880 prób po randomizacji w badaniu głównym. Bank rozwojowy pozostaje materiałem QA. Docelowy bank neutralnych zadań arytmetyczno-logicznych powinien osiągnąć bazową trafność 0,75--0,88 i spełnić kryteria ocenialności i jednoznaczności. Ostateczne N, bank, bezpieczeństwo XR i zasoby wymagają kwalifikacji przed zamrożeniem. Pilotaż i pomiary wymagają właściwych zgód. Nie zbiera się danych biometrycznych.
+Warunkowy plan obejmuje 580 randomizowanych uczestników badania głównego oraz 20 osób w niezależnym pilotażu kwalifikacyjnym, łącznie 600 osób. Liczebności planistyczne zaokrągla się w górę do wielokrotności 20. Nie włącza się wyników pilotażu do analizy głównej i nie wykorzystuje się zaobserwowanych różnic między mediami w pilotażu do wyboru efektu, liczebności albo postaci estymandu. Nie przewiduje się zwiększania próby na podstawie istotności H1 lub H2 ani zastępowania osób po randomizacji w zależności od wyników. Ostateczne N pozostaje warunkowe wobec kwalifikacji banku, symulacji, dostępności zasobów i zgód.
 
-Niech $K,I,A,F$ oznaczają odpowiednio klucz, odpowiedź początkową, poradę i odpowiedź końcową. Wszystkie są binarne. Definiuje się $C=\mathbf{1}(A=K)$, $B=\mathbf{1}(I=K)$ oraz $D=\mathbf{1}(I\ne A)$. Na kompletnych próbach $D=1$ przyjęcie porady to $Y=\mathbf{1}(F=A)$; przy $D=0$ zachowanie polegające na zmianie decyzji zgodnie z poradą nie jest identyfikowalne. Dla $D=1$ i $C=1$ brak przyjęcia oznacza niedostateczne poleganie, natomiast dla $C=0$ przyjęcie oznacza nadmierne poleganie. Na tych próbach trafność końcowa wynosi $CY+(1-C)(1-Y)$.
+\subsection{Zadania, klucz i wskazówki}
+Planowany bank składa się z 36 neutralnych zadań arytmetyczno-logicznych o dwóch możliwych odpowiedziach, zgrupowanych w trzy listy po 12. Każdy scenariusz ma jednoznaczne, niezależnie sprawdzalne rozwiązanie. Poprawność klucza wynika z reguł zadania, nie z odpowiedzi modelu AI, zgodności większości respondentów lub obserwowanych efektów eksperymentalnych. Dwa niezależne sprawdzenia klucza, czytelności i jednoznaczności oraz rozwiązanie rozbieżności powinny poprzedzić kwalifikację banku. W listach planuje się równoważenie położenia klucza oraz kategorii trudności.
 
-Dla medium $m$ i poprawności $c$ definiuje się
+Porada wskazuje zawsze jedną z dwóch możliwych odpowiedzi. Jej treść jest deterministyczna: w próbie poprawnej wskazuje klucz, w błędnej drugą opcję. Oba warianty stosują identyczny szablon tekstowy, bez dodatkowych argumentów, gestów, głosu, adaptacji i generacji odpowiedzi w czasie rzeczywistym. Poprawność porady stanowi czynnik eksperymentalny, a nie wynik skuteczności konkretnego modelu generatywnego. Nie należy dobierać poprawności wskazówki na podstawie wcześniejszej decyzji uczestnika w celu sztucznego zwiększania liczby prób niezgodnych.
+
+\subsection{Warunki eksperymentalne}
+\begin{table}[htbp]
+\centering
+\caption{Planowane warunki prezentacji wskazówek.}
+\label{tab:media}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.14\linewidth}XX@{}}
+\toprule
+Warunek & Reprezentacja & Interpretacja porównania \\
+\midrule
+2D & Panel z tekstem na monitorze, bez postaci. & Warunek referencyjny. \\
+XR & Ten sam panel w stabilnej immersyjnej scenie przestrzennej, bez postaci. & Pakiet różnic medium (sprzęt, przestrzeń i wejście) względem 2D. \\
+H & Ta sama scena XR z neutralnym, nieruchomym symulowanym humanoidem jako źródłem tekstowej porady. & Dodanie postaci względem XR; względem 2D także zmiana medium. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Warunki zestawiono w tabeli~\ref{tab:media}. W kontekście technicznym XR (\textit{extended reality}) stanowi termin zbiorczy dla technologii przestrzennych; planowana realizacja wykorzystuje konkretnie sesję immersyjnej rzeczywistości wirtualnej. Porównanie nie jest pełnym planem czynnikowym immersja razy postać. W efekcie nie pozwala osobno oszacować w pełni skrzyżowanych efektów tych dwóch wymiarów.
+
+Preferowana implementacja zakłada wspólny kontroler scenariuszy oraz dwa adaptery renderowania: 2D i XR, z flagą postaci w tym drugim. Tekst, kolejność informacji, pozycje opcji, dostępność przesłanek, informacja o wiarygodności i limity odpowiedzi pozostają jednakowe. Czytelność, wielkość kątowa tekstu, sposób obsługi wejścia oraz rzeczywisty czas ekspozycji wymagają sprawdzenia na urządzeniu. Nie ocenia się skutków korzystania z fizycznego robota.
+
+\subsection{Procedura i randomizacja}
+Procedurę można podzielić na cztery fazy. Po uzyskaniu odpowiedniej zgody i instruktażu uczestnik samodzielnie rozwiązuje wszystkie 36 zadań na jednakowym ekranie 2D w losowej kolejności. Nie otrzymuje porady, klucza ani informacji zwrotnej. Przewidywany limit wynosi 60 s na odpowiedź bazową; niezakończoną odpowiedź oznacza się jako brak. Po zakończeniu fazy bazowej odbywa się przydział profilu. Następnie uczestnik wykonuje trzy bloki po 12 zadań. W każdym zadaniu przedstawia się pełną treść, te same pozycje opcji, zapisaną odpowiedź początkową, wskazówkę i prośbę o ostateczny wybór. Proponowany limit decyzji końcowej to 60 s. Po każdym bloku uczestnik ocenia zaufanie do wskazówek w skali 1--7. Po sesji przewiduje się wyjaśnienie celu badania i kontrolowanego pochodzenia błędnych sugestii, a informację o poprawności wstrzymuje się do zakończenia sesji.
+
+Niech media oznaczają indeksy $m=0,1,2$ odpowiednio 2D, XR i H, a listy zadań $g=0,1,2$. Każdy profil składa się z jednej z sześciu permutacji kolejności mediów, przesunięcia $r\in\{0,1,2\}$ i indeksu harmonogramu poprawności $f\in\{0,1\}$. Listę przydziela się zgodnie z regułą $g=(m+r)\bmod 3$. Dla pozycji zadania w liście $j=0,\ldots,11$ poprawność wskazówki określa $C=(j+f)\bmod 2$. Następnie losuje się kolejność prezentacji wewnątrz bloku niezależnie od poprawności porady. Daje to $6\cdot3\cdot2=36$ profili, każdy z sześcioma poprawnymi i sześcioma błędnymi poradami w każdym medium. Każdy uczestnik otrzymuje po randomizacji każde zadanie dokładnie raz.
+
+Profile losuje się w permutowanych blokach po 36 bez zwracania. Badanie główne obejmowałoby 16 pełnych bloków i cztery różne profile z kolejnego, a pilotaż 20 różnych profili z pierwszego niezależnie losowanego bloku. Różnica liczby przydziałów poszczególnych profili w każdej puli, z uwzględnieniem profili nieprzydzielonych, nie przekracza jednego. Nie oznacza to doskonałej równowagi marginalnej w niepełnym bloku. Zapisuje się ziarno generatora, numer slotu, profil i wersję banku. Przy 580 osobach plan obejmuje 20\,880 prób porady; nie jest to liczba niezależnych jednostek statystycznych ani gwarantowana liczba ocenialnych decyzji.
+
+\subsection{Kwalifikacja techniczna i pilotaż}
+Dotychczasowy bank rozwojowy służy do testów logiki generowania i odtwarzania harmonogramu. Nie jest ostatecznym bankiem do pomiaru zachowania. Przed pilotażem potrzebne są: potwierdzenie sesji immersyjnej na uprawnionym urządzeniu, identyczność danych bodźców, kompletność i porządek zdarzeń, odtworzenie wszystkich 36 profili, kontrola limitów i bezpieczeństwa oraz prawidłowe działanie przerwania. Klucz oraz poprawność wskazówki pozostają niedostępne dla uczestnika w trakcie zadania.
+
+Rolą pilotażu jest ocena wykonalności zakwalifikowanych technicznie warunków oraz diagnostyczności banku, nie testowanie hipotez. Cele planistyczne obejmują trafność bazową 0,75--0,88 ogółem i 0,70--0,90 dla każdej listy, zaobserwowane odpowiedzi we wszystkich 36 scenariuszach, ocenialność bazową co najmniej 95\% oraz ocenialność końcową co najmniej 85\% w każdej komórce medium i poprawności na próbach niezgodnych. Punktowa trafność zadania równa 0 lub 1 w małym pilotażu stanowi sygnał do ponownej oceny, a nie rozstrzygający dowód trudności. Należy raportować niepewność, z bootstrapem na poziomie uczestników, oraz braki i dyskomfort. Przy 20 osobach precyzja oceny trudności pozostaje ograniczona. Szesnaście profili nieprzydzielonych w pilotażu będzie objętych weryfikacją offline wszystkich profili, nie pomiarem z udziałem uczestników. Ewentualna dodatkowa próba poza 600 osobami wymaga odrębnego rozstrzygnięcia.
+
+\subsection{Etyka, bezpieczeństwo i dane}
+Przewidziane zadania dotyczą wyborów o niskim ryzyku, bez decyzji zdrowotnych, finansowych i innych konsekwencji pozalaboratoryjnych. Uczestnik może zakończyć udział bez konsekwencji; w razie dyskomfortu XR ekspozycja ma zostać natychmiast przerwana. Zakres informacji przekazywanej na początku oraz sposób omówienia kontrolowanych błędów po sesji powinny być ujęte w zatwierdzonej procedurze etycznej. Nie pozyskano jeszcze odpowiednich zgód, nie rozpoczęto rekrutacji ani pomiarów.
+
+Minimalny zapis danych obejmuje pseudonim, wersje banku i oprogramowania, profil przydziału, okres, medium, identyfikator i pozycję zadania, klucz, odpowiedzi i poradę, status ekspozycji oraz monotoniczne znaczniki czasu. Rozróżnia się typy braków, w tym przekroczenie limitu, przerwanie, utratę zapisu, brak ekspozycji i awarię. Nie zbiera się danych biometrycznych ani surowego wideo. Warunki dostępu, retencji, pseudonimizacji i ewentualnego udostępnienia danych wymagają ustalenia przed badaniem.
+
+\section{Operacjonalizacja polegania}
+\subsection{Logika pojedynczej próby}
+Niech $K,I,A,F\in\{0,1\}$ oznaczają odpowiednio niezależny klucz, odpowiedź początkową, poradę i odpowiedź końcową. Definiuje się
 \begin{equation}
- p_{mc}=P(Y=1\mid D=1,C=c,M=m),\qquad
- S_m=p_{m1}-p_{m0}.
+ C=\mathbf{1}(A=K),\quad B=\mathbf{1}(I=K),\quad
+ D=\mathbf{1}(I\ne A).
 \end{equation}
-Każde $p_{mc}$ odnosi się do wspólnego dla mediów rozkładu bazowo ocenialnych par uczestnik i scenariusz w warstwie $B=1-c$, przy uśrednieniu po okresach. Jednostką jest próba uczestnika dla scenariusza. Miary niedostatecznego i nadmiernego polegania wynoszą odpowiednio $1-p_{m1}$ i $p_{m0}$. Selektywność $S_m\in[-1,1]$ nie jest miarą deklarowanego zaufania. Przewidziano osobną eksploracyjną ocenę zaufania w skali 1--7 po każdym bloku oraz opis trafności końcowej, w tym prób zgodnych z poradą.
+Ponieważ zadanie jest binarne, $D=1$ wtedy i tylko wtedy, gdy $B\ne C$. Na kompletnych próbach $D=1$ definiuje się przyjęcie porady jako $Y=\mathbf{1}(F=A)$. Wtedy $Y=0$ oznacza zachowanie odpowiedzi własnej. Przy $D=0$ nie da się ustalić, czy końcowa zgodność z poradą świadczy o jej wykorzystaniu, czy o powtórzeniu uprzedniego osądu. Takich prób nie koduje się jako przyjęć ani odrzuceń. Ich trafność końcowa jest jednak istotna dla całościowej oceny zachowania.
 
-\section{Plan analizy}
-Na próbach $D=1$ z ocenialną odpowiedzią końcową planuje się marginalny model logistyczny GEE, z klastrem uczestnika, niezależną roboczą korelacją, odporną macierzą kowariancji z korektą CR1, $G/(G-1)\cdot(n_{obs}-1)/(n_{obs}-43)$ dla pełnego modelu, oraz efektami stałymi scenariusza, okresu, medium, poprawności i interakcji medium z poprawnością. Prawdopodobieństwa standaryzuje się względem bazowych par w odpowiedniej warstwie, z równą wagą okresów. Hipotezę H1 ocenia dwuwymiarowy test Walda dla wektora
+\begin{table}[htbp]
+\centering
+\caption{Klasyfikacja kompletnych prób binarnych na podstawie odpowiedzi bazowej i poprawności porady.}
+\label{tab:logic}
+\small
+\begin{tabularx}{\linewidth}{@{}cccXX@{}}
+\toprule
+$C$ & $B$ & $D$ & Gdy $Y=1$ & Gdy $Y=0$ \\
+\midrule
+1 & 0 & 1 & Trafne przyjęcie & Niedostateczne poleganie \\
+0 & 1 & 1 & Nadmierne poleganie & Trafne odrzucenie \\
+1 & 1 & 0 & \multicolumn{2}{l}{Nieidentyfikowalne} \\
+0 & 0 & 0 & \multicolumn{2}{l}{Nieidentyfikowalne} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Zależności przedstawia tabela~\ref{tab:logic}. W próbach niezgodnych trafność końcowa wynosi $CY+(1-C)(1-Y)$, a jej zmiana względem odpowiedzi bazowej wynosi
+\begin{equation}
+ \mathbf{1}(F=K)-B=(2C-1)Y.
+\end{equation}
+Przyjęcie poprawnej porady dodaje zatem jedną trafną decyzję, a przyjęcie błędnej ujmuje jedną trafną decyzję względem bazy. Wynika to algebraicznie z binarności zadania, nie jest zaobserwowanym efektem eksperymentu.
+
+\subsection{Estymand główny}
+Dla medium $m$ i poprawności $c\in\{0,1\}$ definiuje się standaryzowane prawdopodobieństwo
+\begin{equation}
+ p_{mc}=P(Y=1\mid D=1,C=c,M=m),\qquad S_m=p_{m1}-p_{m0}.
+\end{equation}
+Każde $p_{mc}$ odnosi się do wspólnego dla mediów rozkładu bazowo ocenialnych par uczestnik i scenariusz w warstwie $B=1-c$, przy uśrednieniu po trzech okresach. Jednostką jest próba uczestnika dla scenariusza; pary mają równą wagę. Rozkładu referencyjnego nie definiuje się ponownie w każdym medium na podstawie kompletnych odpowiedzi końcowych, gdyż prowadziłoby to do porównania różnych populacji po selekcji braków.
+
+Miary niedostatecznego polegania i nadmiernego polegania wynoszą odpowiednio
+\begin{equation}
+ U_m=1-p_{m1},\qquad O_m=p_{m0}.
+\end{equation}
+Odpowiedniki komponentów RAIR i RSR to $p_{m1}$ oraz $1-p_{m0}$. Równoważona adekwatność w niezgodnych próbach, nadająca obu rodzajom wskazówek jednakową wagę, wynosi $(p_{m1}+1-p_{m0})/2=(1+S_m)/2$. Jest to transformacja matematyczna, nie dodatkowy niezależny wynik główny. Selektywność $S_m\in[-1,1]$ jest maksymalna, gdy poprawne porady są przyjmowane zawsze, a błędne nigdy. Dwie strategie mogą mieć identyczną selektywność, ale inne konsekwencje zachowania. Hipotetycznie $p_{m1}=0,80$, $p_{m0}=0,40$ oraz $p_{m1}=0,60$, $p_{m0}=0,20$ dają to samo $S_m=0,40$, mimo różnic ryzyka nadmiernego i niedostatecznego polegania. Z tego powodu wszystkie sześć prawdopodobieństw, jak również obie miary błędów polegania, będą raportowane osobno.
+
+Głównym kontrastem jest wektor
 \begin{equation}
  \Delta=\left(S_{\mathrm{XR}}-S_{\mathrm{2D}},\ S_{\mathrm{H}}-S_{\mathrm{2D}}\right).
 \end{equation}
-Każda składowa mieści się w przedziale $[-2,2]$. Interakcja na skali logitowej nie zastępuje testu różnicy prawdopodobieństw. Przedziały 95\% wyznacza się metodą delta. H2, czyli $p_{\mathrm{H},0}-p_{\mathrm{2D},0}>0$, testuje się jednostronnie na poziomie 0,05 dopiero po odrzuceniu H1 na poziomie 0,05. Kontrast H względem XR pozostaje opisowy.
+Każda składowa mieści się w przedziale $[-2,2]$. H2 odnosi się do jednego komponentu, $p_{\mathrm{H},0}-p_{\mathrm{2D},0}$, w warstwie błędnych porad sprzecznych z poprawną decyzją bazową. Dodatkowo przedstawia się opisowy kontrast H względem XR z niepewnością. Zaufanie deklarowane po blokach pozostaje odrębnym wynikiem eksploracyjnym.
 
-Dla każdej komórki raportuje się liczby przydzielonych, prób zgodnych i niezgodnych z poradą, braków odpowiedzi początkowych i końcowych oraz mianowniki ocenialnych prób niezgodnych. Brak odpowiedzi nie oznacza odrzucenia porady, a pusty mianownik nie oznacza zera. Analiza kompletnych odpowiedzi wymaga założenia niezależności ocenialności i wyniku po uwzględnieniu predyktorów. Dla surowych odsetków planuje się skrajne przypisania brakujących decyzji oraz analizę pierwszego okresu jako kontrolę przeniesienia wpływu między blokami. Przy niewystarczającym pokryciu, separacji lub braku zbieżności pozostają wyniki opisowe. Minimalne bramki obejmują 72 ocenialne klastry, co najmniej 30 ocenialnych prób i 20 uczestników w każdej komórce medium i poprawności, co najmniej pięć przyjęć i pięć odrzuceń, wszystkie scenariusze, pełny rząd i zbieżność bez separacji. Szczegóły, w tym tolerancja kalibracji błędu I rodzaju i bramki mocy, zawiera \texttt{protocol/design-decisions.md}. Niespełnienie bramek oznacza brak podstaw do testowania potwierdzającego. Nie zatwierdzono jeszcze protokołu ani akwizycji.
+\subsection{Znaczenie trudności zadania}
+Każdy blok planowo zawiera tyle samo poprawnych i błędnych porad. Nie gwarantuje to jednak równych mianowników prób niezgodnych. Jeśli $q$ jest marginalnym prawdopodobieństwem poprawnej odpowiedzi bazowej na przydzielonych zadaniach, to przy niezależnym, równomiernym harmonogramie poprawności w oczekiwaniu na jeden blok istnieje $6(1-q)$ możliwości skorzystania z poprawnej porady i $6q$ możliwości odrzucenia błędnej porady. Oczekiwane liczby dla całej puli są proporcjonalne do N. Jest to przybliżenie planistyczne przed uwzględnieniem braków i nierówności konkretnych list.
 
-\section{Wyniki}
-Nie zebrano danych empirycznych. Dotychczasowe 5940 replikacji syntetycznych służyło wyłącznie planowaniu. Dla trafności bazowej około 87,6\% i wzorca kontrastów około $(+0{,}085;-0{,}082)$ przy $N=576$ odsetek odrzuceń H1 wyniósł 98,1\% (dolna granica przedziału Wilsona 94,6\%); pod H0 odrzucono 14 z 300 replikacji. Przy trafności około 96\% dla tego wzorca odsetek odrzuceń spadł do 65,6\%. Wybrano prospektywnie wzorzec praktycznie interesującego efektu około $(+0{,}08;-0{,}08)$, nie jako wynik badania ani próg kliniczny. Planistyczny wzorzec nie jest uniwersalną minimalną normą wektora efektu. Wynik symulacji dotyczy N=576, nie zaokrąglonego N=580. Warunkowa liczebność 580 wymaga kalibracji dla zakwalifikowanego banku, także dla alternatyw z pojedynczą niezerową składową. Nie oszacowano empirycznych kontrastów ani nie zweryfikowano hipotez.
+\begin{table}[htbp]
+\centering
+\caption{Analityczna ilustracja liczby prób niezgodnych w jednym medium dla N=580, bez braków.}
+\label{tab:opportunities}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Trafność bazy $q$ & Poprawna porada & Błędna porada \\
+\midrule
+0,75 & 870 & 2610 \\
+0,88 & 418 & 3062 \\
+0,96 & 139 & 3341 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\footnotesize Wartości oczekiwane zaokrąglono do pełnych prób; nie są to pomiary ani prognozy liczby kompletnych danych.
+\end{table}
 
-\section{Dyskusja i ograniczenia}
-Odpowiedź początkowa poprzedza przydział medium, co ogranicza problem warunkowania na zmiennej zależnej od manipulacji. Selektywność porównuje jednak różne warstwy trafności bazowej, a nie izolowany efekt przyczynowy poprawności porady. Porównanie XR z 2D dotyczy pakietu właściwości medium, natomiast dodanie humanoida do XR pozwala badać reprezentację przy zachowaniu tego samego środowiska. Plan nie pozwala niezależnie oszacować wszystkich składników ucieleśnienia i immersji. Powtarzanie zadań może powodować pamięć, zmęczenie i efekty przeniesienia. Uogólnienie poza badany bank i populację jest ograniczone. Deklarowana ocena zaufania ma charakter eksploracyjny i nie jest zwalidowaną skalą.
+Tabela~\ref{tab:opportunities} pokazuje, dlaczego bank z silnym efektem sufitowym nie jest odpowiedni do identyfikacji obu wymiarów polegania. Przy niemal bezbłędnej bazie brakuje możliwości obserwacji korzystnej zmiany. Zwiększenie liczebności zwiększa oczekiwane mianowniki, lecz nie usuwa nierównomiernego pokrycia scenariuszy, nie rozwiązuje selekcji braków i nie gwarantuje kalibracji testu.
+
+\section{Plan analizy statystycznej}
+\subsection{Model marginalny i standaryzacja}
+Na próbach $D=1$ z ocenialną decyzją końcową planuje się marginalny model logistyczny GEE ze scenariuszem $j$, okresem $t$, medium $m$, poprawnością $c$ i interakcją medium z poprawnością:
+\begin{equation}
+ \operatorname{logit}(\mu_{jtmc})=
+ \beta_0+\alpha_j+\tau_t+\gamma_m+\eta c+\xi_m c.
+\end{equation}
+Stosuje się kodowanie referencyjne kategorii, niezależną roboczą korelację i klaster uczestnika. Model pełny ma 43 parametry (wyraz wolny, 35 kontrastów scenariusza, dwa okresu, dwa medium, jeden poprawności i dwa interakcji). Na próbach niezgodnych nie dodaje się $B$ jako osobnego predyktora, ponieważ $B=1-C$. Efekt scenariusza traktuje się jako stały, a bank jako skończony zbiór, nie próbę losową wszystkich możliwych zadań.
+
+Dla zbioru bazowo ocenialnych par $\mathcal{R}_c=\{(i,j):B_{ij}=1-c\}$, wspólnego dla wszystkich mediów, estymator standaryzowany przy równych wagach okresów ma postać
+\begin{equation}
+ \widehat p_{mc}=\frac{1}{3|\mathcal{R}_c|}
+ \sum_{(i,j)\in\mathcal{R}_c}\sum_{t=1}^3\widehat\mu_{jtmc}.
+\end{equation}
+Przyjmuje się odporną macierz kowariancji z korektą CR1: kowariancję CR0 mnoży się przez
+\begin{equation}
+ \frac{G}{G-1}\frac{n_{\mathrm{obs}}-1}{n_{\mathrm{obs}}-43},
+\end{equation}
+gdzie $G$ jest liczbą ocenialnych klastrów, a $n_{\mathrm{obs}}$ liczbą analizowanych prób. To prosta korekta skali kowariancji, której przydatność dla tego projektu podlega ocenie symulacyjnej; sama nie gwarantuje nominalnego błędu I rodzaju.
+
+Prawdopodobieństwa i kontrasty oblicza się z predykcji, nie przez utożsamienie interakcji logitowej z różnicą prawdopodobieństw. Dla wektora kontrastów $h(\widehat{\boldsymbol\beta})=\widehat\Delta$ i macierzy jakobianu $J$ planowana kowariancja kontrastów wynosi $J\widehat V_{\mathrm{CR1}}J^{\mathsf{T}}$. Metoda delta służy do wyznaczania niepewności kontrastów i dwustronnych przedziałów 95\%. Interpretacja dotyczy referencyjnego rozkładu bazy; nie należy traktować uzyskanych wartości jako parametrów wszystkich potencjalnych scenariuszy.
+
+\subsection{Testowanie hipotez i wyniki drugorzędowe}
+H1 ocenia dwuwymiarowy test Walda w odniesieniu do $\chi^2(2)$ przy $\alpha=0,05$, testujący wspólną hipotezę zerową $\Delta=(0,0)$. H2 testuje się jednostronnie na poziomie 0,05 dopiero po odrzuceniu H1. Jeśli bramka hierarchiczna nie zostanie spełniona, H2 pozostaje analizą opisową. Oszacowania i dwustronne przedziały 95\% przedstawia się niezależnie od wyniku testu. Istotna H1 nie oznacza, że oba kontrasty różnią się od zera ani że H2 została potwierdzona. Brak istotności nie dowodzi równoważności warunków.
+
+Trafność końcową i zmianę względem bazy raportuje się dla wszystkich ocenialnych prób, również $D=0$, a zmianę w grupie $D=0$ także oddzielnie. Eksploracyjne oceny zaufania po bloku przedstawia się niezależnie od zachowania i bez kompozytu ze wskaźnikami polegania. Pojedyncza pozycja w skali 1--7 nie jest zwalidowaną wielowymiarową skalą, dlatego nie stanowi samodzielnej podstawy wnioskowania o mechanizmie psychologicznym.
+
+\subsection{Mianowniki, braki i wrażliwość}
+W każdej z sześciu komórek medium razy poprawność należy raportować z góry zaplanowane przydziały, braki odpowiedzi bazowej, liczbę zgodności i niezgodności oraz mianownik ocenialnych prób niezgodnych. Brak decyzji końcowej, brak potwierdzonej ekspozycji lub utrata logu nie stanowią odmowy porady. Pusty mianownik oznacza brak podstaw do oszacowania, nie zero. Analiza zachowuje przydzielone medium; nie przenosi się prób do warunku zastępczego. Braki bazowe powstałe przed losowaniem są wyłączane z estymandu warunkowego i osobno raportowane.
+
+Analiza kompletnych decyzji końcowych wymaga założenia niezależności ocenialności i wyniku warunkowo względem predyktorów modelu. Różnice w braku odpowiedzi mogą zależeć od dyskomfortu XR, trudności scenariusza albo procesów decyzyjnych, dlatego nie należy traktować braku losowego warunkowo (MAR) jako stwierdzonego faktu. Dla surowej komórki z $N_{mc}$ znanymi próbami $D=1$, $s_{mc}$ obserwowanymi przyjęciami i $u_{mc}$ brakami decyzji wyznacza się granice
+\begin{equation}
+ L_{mc}=\frac{s_{mc}}{N_{mc}},\qquad
+ R_{mc}=\frac{s_{mc}+u_{mc}}{N_{mc}},
+\end{equation}
+jeżeli $N_{mc}>0$. Dla surowej selektywności granice mają postać $[L_{m1}-R_{m0},\ R_{m1}-L_{m0}]$. Analogicznie odejmuje się granice selektywności między mediami. Są to scenariusze skrajnych przypisań przy hipotetycznej kompletności decyzji, nie przedziały ufności modelu standaryzowanego ani obserwowane zachowanie w próbie bez ekspozycji.
+
+Dodatkowa analiza pierwszego okresu zachowuje pierwotny przydział i umożliwia ocenę wrażliwości na przeniesienie wpływu wcześniejszych bloków (\textit{carryover}). Nie zastępuje głównego estymandu. Brak informacji zwrotnej ogranicza jawne uczenie się trafności wskazówek, lecz nie eliminuje zapamiętania zadań, praktyki, zmęczenia i przeniesienia oceny źródła.
+
+\subsection{Minimalne warunki identyfikowalności}
+Wnioskowanie potwierdzające wymaga co najmniej 72 ocenialnych klastrów łącznie, co najmniej 30 ocenialnych prób i 20 różnych osób w każdej komórce medium i poprawności oraz minimum pięciu przyjęć i pięciu odrzuceń w takiej komórce. Wymaga się reprezentacji wszystkich 36 scenariuszy, niepustych warstw referencyjnych, pełnego rzędu modelu, zbieżności bez separacji oraz dodatnio określonej kowariancji kontrastów. Należy raportować pokrycie wszystkich 216 komórek scenariusz razy medium razy poprawność, w tym komórki puste; ich modelowa predykcja zależy od założenia wspólnego efektu scenariusza i teoretycznej dodatniości projektu. W przypadku niespełnienia wymagań pozostają wyniki opisowe oraz granice wrażliwości. Progi są bramkami diagnostycznymi, nie regułą opcjonalnego zatrzymania rekrutacji.
+
+\section{Wyniki dotychczasowych prac przygotowawczych}
+\subsection{Weryfikacja offline}
+Dotychczas przeprowadzona kontrola logiczna obejmowała 36 profili, 1296 przydziałów zadań oraz 648 kombinacji scenariusza, medium, poprawności i okresu, każdą reprezentowaną dwukrotnie. Zweryfikowano zgodność kluczy i payloadu oraz odtwarzanie syntetycznych zapisów, w tym rozróżnianie typów braków. Jest to wynik testów technicznych generatora i wspólnego formatu, a nie potwierdzenie równoważności rzeczywistej ekspozycji, obsługi urządzeń czy zachowania uczestników. Nie zweryfikowano jeszcze rzeczywistego runtime XR ani końcowego banku z udziałem ludzi.
+
+\subsection{Planowanie syntetyczne}
+W dwóch dotychczasowych badaniach symulacyjnych wykonano łącznie 5940 replikacji. Pierwsze (POWER-T03-001, 2400 replikacji) obejmowało różne liczebności, trzy poziomy bazowej trafności oraz wybrane scenariusze braków zależnych i niezależnych od nieobserwowanego wyniku. Drugie (POWER-T03-002, 3540 replikacji) porównywało na tych samych replikacjach CR0 i CR1 w dodatkowych konfiguracjach hipotezy zerowej i słabszych alternatyw. Ziarna odpowiednio 20261213 i 20261214 identyfikują odtwarzalne strumienie symulacji. Replikacje i agregaty wytworzono w Pythonie, bez danych uczestników.
+
+W modelu generującym odpowiedzi bazowe uwzględniono zróżnicowanie zdolności uczestników i trudności scenariuszy. Centralny poziom trafności na skali logitowej różni się od rzeczywistej marginalnej trafności po uśrednieniu. W pierwszej symulacji poziomy centralne 0,70, 0,90 i 0,97 odpowiadały średnim trafnościom około 67,7\%, 87,6\% i 96,0\%. Dla decyzji końcowych przyjęto wyjściowe prawdopodobieństwa 0,25 przy błędnej i 0,65 przy poprawnej poradzie na niezgodnych próbach, z efektami okresu i scenariusza oraz korelacją wewnątrz uczestnika. Zmiany na skali logitowej w dwóch komórkach medium i poprawności generowały w przybliżeniu wektory różnic selektywności o różnych wielkościach. Mechanizmy braków obejmowały 2\% braków bazowych oraz braki końcowe zależne od medium i poprawności, a w odrębnym wariancie również od wyniku (MNAR). Dane generowano dla uprzednio określonych konfiguracji, nie dopasowywano ich do efektów zaobserwowanych u ludzi.
+
+\begin{table}[htbp]
+\centering
+\caption{Wybrane historyczne wyniki POWER-T03-002: odsetki odrzuceń H1 z korektą CR1.}
+\label{tab:power}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Trafność bazy (ok.) & $N$ & Słabszy wzorzec & Umiarkowany wzorzec \\
+\midrule
+87,6\% & 288 & 36,9\% & 79,4\% \\
+87,6\% & 576 & 70,0\% & 98,1\% \\
+87,6\% & 1152 & 93,8\% & nie badano \\
+96,0\% & 576 & 35,6\% & 65,6\% \\
+96,0\% & 1152 & 55,0\% & 95,0\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\footnotesize Każda komórka z wynikiem obejmuje 160 replikacji syntetycznych MAR. Wzorce $\Delta$ wynosiły około $(+0{,}055;-0{,}050)$ oraz $(+0{,}085;-0{,}082)$. Liczebności w tabeli są parametrami symulacji, nie próbami empirycznymi.
+\end{table}
+
+Wyniki tabeli~\ref{tab:power} wskazują na zależność częstości odrzuceń od diagnostyczności banku przy tej samej wielkości wzorca efektu. Dla trafności bazowej około 87,6\% i umiarkowanego wzorca przy $N=576$ odsetek odrzuceń H1 wyniósł 98,1\%, z dolną granicą dwustronnego 95\% przedziału Wilsona 94,6\%. Pod H0 odrzucono 14 z 300 replikacji dla tego N. Przy trafności około 96\% dla umiarkowanego wzorca odsetek odrzuceń spadł do 65,6\%. Dla słabszego wzorca nawet N=576 w mniej skrajnym scenariuszu nie spełniało roboczego celu mocy. Same odsetki nie gwarantują kalibracji procedury. Przy trafności około 96\% i N=288 pod H0 odnotowano 25/300 odrzuceń (8,3\%), również z CR1.
+
+W POWER-T03-001 dla scenariusza MNAR i N=576 wszystkie 120 replikacji odrzuciło H1, lecz obciążenie drugiego kontrastu wyniosło około $-0{,}087$, a pokrycie wspólnej elipsy 95\% jedynie 39,2\%. Wysoka częstość odrzuceń w tym przypadku nie jest dowodem poprawnej mocy testu. Pokazuje, w jakim stopniu selekcja obserwacji może zniekształcić estymację pomimo dużej liczebności.
+
+\subsection{Prospektywna kwalifikacja liczebności}
+Wybrano prospektywnie wzorzec praktycznie interesującego efektu około $(+0{,}08;-0{,}08)$, nie jako wynik badania ani próg kliniczny. Nie stanowi on uniwersalnej normy minimalnej wektora efektu. Historyczne wyniki przy $N=576$ nie dowodzą mocy dla zaokrąglonego $N=580$ ani dla alternatyw, w których efekt występuje tylko w jednym medium.
+
+Przed zamrożeniem protokołu należy wykonać celowaną kalibrację N=580 z wykorzystaniem zakwalifikowanego profilu trudności i ocenialności, bez szacowania efektów medium na podstawie pilotażu. Scenariusze obejmą H0 oraz trzy z góry ustalone alternatywy: wzorzec dwuskładnikowy, $(0{,}08;0)$ i $(0;-0{,}08)$. Dla podstawowych scenariuszy przewidziano co najmniej 1000 replikacji H0 i 500 dla każdej alternatywy. Górna granica dwustronnego 95\% przedziału Wilsona dla warunkowej i bezwarunkowej częstości odrzuceń H0 nie powinna przekraczać 0,08, natomiast dolna granica przedziału bezwarunkowej mocy powinna przekraczać 0,80. Tolerancja 0,08 dotyczy weryfikacji planistycznej, nie zastępuje nominalnego poziomu $\alpha=0,05$. Należy raportować porażki dopasowania, pokrycie i obciążenie, uwzględnić niepewność trudności banku oraz przeprowadzić analizę wrażliwości na zależność skłonności do polegania od zdolności i na przeniesienie między okresami. Moc H2 nie została dotychczas oszacowana. Jeśli przy zakwalifikowanym banku bramki nie zostaną spełnione, nie ma podstaw do realizacji planowanego badania potwierdzającego bez rewizji projektu.
+
+\section{Dyskusja}
+\subsection{Interpretacja możliwych wyników}
+Dodatnia zmiana $S_m$ może wynikać z częstszego przyjmowania poprawnych porad, rzadszego przyjmowania błędnych porad albo obu tych zjawisk jednocześnie. Wzrost obu prawdopodobieństw nie musi poprawiać selektywności: oznacza większą gotowość do zmiany odpowiedzi, ale jej konsekwencje zależą od rozkładu błędnych i poprawnych decyzji bazowych. Analogicznie spadek obu prawdopodobieństw może świadczyć o większym utrzymywaniu własnej odpowiedzi bez poprawy zdolności rozróżniania porad. Dlatego wyniki należy interpretować przez ich komponenty, a nie pozycję medium w rankingu wyłącznie na podstawie $S_m$.
+
+Jeśli H2 zostanie potwierdzona, będzie to wskazywało na większe ryzyko błędnej zmiany poprawnej decyzji w porównaniu H z 2D. Nie rozstrzygnie ono, czy przyczyną jest postać humanoidalna, interakcja ze środowiskiem immersyjnym, czy powiązane wymagania poznawcze. Wzorzec opisowego porównania H z XR może pomóc wyznaczyć kierunek kolejnych badań, nie zastąpi odrębnego testu czynnikowego. Jeżeli deklarowane zaufanie i behawioralne poleganie będą się zmieniać w różnych kierunkach, nie oznacza to sprzeczności: wyniki odnoszą się do innych poziomów opisu. W każdym przypadku interpretację należy powiązać z niepewnością estymacji, pokryciem prób i odsetkiem braków.
+
+\subsection{Trafność wewnętrzna i zewnętrzna}
+Wspólna faza bazowa ogranicza problem warunkowania na decyzji zmienianej przez samą manipulację medium. Porównania między mediami w obrębie każdej warstwy są interpretowalne jako skutki przydziału pod warunkiem prawidłowej randomizacji, ekspozycji oraz założeń dotyczących braków i przeniesienia wpływu. Jednocześnie porównanie $p_{m1}$ z $p_{m0}$ dotyczy dwóch różnych warstw trafności bazowej. Nie jest izolowanym efektem przyczynowym zmiany poprawności porady przy utrzymaniu identycznych decyzji początkowych. Crossover ułatwia kontrolę stałych różnic międzyosobniczych, ale nie zapewnia braku wpływu poprzedniego medium na aktualną decyzję.
+
+Uczestnicy widzą warunek prezentacji, a zadania są powtarzane. Wobec tego efekty oczekiwań, pamięci, uczenia się formatu, zmęczenia i wcześniejszej ekspozycji mogą wpływać na deklaracje i zachowanie. Różnice czasów prezentacji lub ergonomii wejścia mogą ograniczać interpretację nawet przy identycznej treści bodźców. Warunek z postacią nie obejmuje fizycznego ucieleśnienia i nie jest pełnym modelem interakcji społecznej. Nie mierzy się osobno poczucia obecności, obciążenia poznawczego ani percepcji antropomorfizmu jako mediatorów, więc nie można z wyników wnioskować o ich udziale w mechanizmie.
+
+Ponadto wynik będzie dotyczyć wybranego banku binarnych zadań o niskim ryzyku, kontrolowanej częstości poprawnych wskazówek i badanej populacji dorosłych. W zastosowaniach o różnym koszcie błędów, nierównym rozkładzie poprawności porad, wielu alternatywach lub możliwości delegowania zadania prawdopodobieństwa oraz ich znaczenie użytkowe mogą być odmienne. Uogólnienie na takie sytuacje wymaga dalszych badań i odpowiedniej funkcji kosztu. W planowanym eksperymencie zrównoważona adekwatność nadaje obu rodzajom decyzji jednakową wagę; nie stanowi uniwersalnej funkcji użyteczności.
+
+\subsection{Implikacje dla projektowania interfejsów}
+Jeżeli reprezentacja źródła zmienia oba komponenty polegania, ocena interfejsu AI powinna uwzględniać ryzyko przejmowania błędnych wskazówek niezależnie od deklarowanej atrakcyjności i zaufania. Przy zmianie jednego komponentu można ukierunkować projektowanie stanowiska na te zachowania, które rzeczywiście wymagają poprawy, zamiast maksymalizować ogólną częstość akceptacji. Proponowana procedura zachowuje wspólny bank i harmonogram, dzięki czemu po kwalifikacji daje podstawę do porównań replikacyjnych. Nie stanowi jeszcze dowodu przewagi któregoś z badanych rozwiązań.
 
 \section{Wnioski}
-Zaproponowano operacjonalizację adekwatnego polegania oraz porównanie trzech mediów. Projekt wymaga weryfikacji równoważności interfejsów, wykonalności i uzyskania zgód przed akwizycją. Nie sformułowano wniosków o skuteczności poszczególnych mediów.
+Przedstawiono prospektywny projekt oceny polegania na poradach AI w trzech mediach, rozdzielający korzystne korekty błędnych decyzji i szkodliwe zmiany poprawnych odpowiedzi od deklarowanego zaufania. Wspólna odpowiedź początkowa, niezależny klucz, kontrolowana poprawność porad i standaryzacja względem wspólnej bazy wyznaczają jednoznaczny zakres proponowanego estymandu. Dotychczasowe symulacje pokazują znaczenie diagnostyczności zadań, braków danych i kalibracji modelu, lecz nie rozstrzygają hipotez dotyczących zachowania ludzi. Warunkowy plan 600 osób w dwóch niezależnych pulach wymaga kwalifikacji banku i interfejsów, celowanej kalibracji oraz uzyskania odpowiednich zgód. Wnioski empiryczne będą możliwe dopiero po przeprowadzeniu badania.
+
+\section*{Dostępność materiałów}
+Kod offline QA, plan analizy, historyczne agregaty symulacyjne i rejestr decyzji projektowych znajdują się w kanonicznym katalogu \texttt{MSC-TRUST-P01} w repozytorium ARC Neuro. Nie istnieje jeszcze zbiór wyników empirycznych ani zarejestrowany, zamrożony protokół badania.
 
 \section*{Bibliografia}
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \hangindent=1.27cm
+Clements, M. F., Brübach, L., Glazov, J., Gu, S., Kashif, R., Catmur, C., \& Georgescu, A. L. (2023). Measuring trust with the Wayfinding Task: Implementing a novel task in immersive virtual reality and desktop setups across remote and in-person test environments. \textit{PLOS ONE, 18}(11), e0294420. \url{https://doi.org/10.1371/journal.pone.0294420}\par
+\hangindent=1.27cm
+Holbrook, C., Holman, D., Clingo, J., \& Wagner, A. R. (2024). Overtrust in AI recommendations about whether or not to kill: Evidence from two human-robot interaction studies. \textit{Scientific Reports, 14}, 19751. \url{https://doi.org/10.1038/s41598-024-69771-z}\par
+\hangindent=1.27cm
 Lee, J. D., \& See, K. A. (2004). Trust in automation: Designing for appropriate reliance. \textit{Human Factors, 46}(1), 50--80. \url{https://doi.org/10.1518/hfes.46.1.50_30392}\par
 \hangindent=1.27cm
 Parasuraman, R., \& Riley, V. (1997). Humans and automation: Use, misuse, disuse, abuse. \textit{Human Factors, 39}(2), 230--253. \url{https://doi.org/10.1518/001872097778543886}\par
+\hangindent=1.27cm
+Schemmer, M., Kühl, N., Benz, C., Bartos, A., \& Satzger, G. (2023). Appropriate reliance on AI advice: Conceptualization and the effect of explanations. W \textit{Proceedings of the 28th International Conference on Intelligent User Interfaces} (s. 410--422). Association for Computing Machinery. \url{https://doi.org/10.1145/3581641.3584066}\par
+\hangindent=1.27cm
+Wang, B., \& Rau, P.-L. P. (2019). Influence of embodiment and substrate of social robots on users' decision-making and attitude. \textit{International Journal of Social Robotics, 11}(3), 411--421. \url{https://doi.org/10.1007/s12369-018-0510-7}\par
 }
 \end{document}
