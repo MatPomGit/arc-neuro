@@ -19,3 +19,11 @@ R01–R02 (recenzja 6321244427): reguła wielokrotności 20, warunkowe N=580 i p
 ## 2026-12-13: manuskrypt 0.2.3
 
 Decyzja właściciela: N=580, pilot 20, łącznie 600. Pilot losuje 20 z 36 profili; pełne pokrycie sprawdza QA offline. Doprecyzowano ograniczenia pilotażu i test niepełnego bloku. Historyczne symulacje bez zmian. HOLD.
+
+## 2026-12-15: manuskrypt 0.3.0
+
+Rozbudowano podstawy teoretyczne, precedensy badań, procedurę, formalny estymand, wnioskowanie, analizę braków, opis historycznych symulacji, ograniczenia i interpretację możliwych wyników. Zachowano H1/H2, D01–D07 oraz N=580 + 20 jako plan warunkowy. Tabele planistyczna i symulacyjna zostały wyraźnie odróżnione od danych empirycznych. Nie powtarzano symulacji, nie zmieniono protokołu, zgód ani statusu publikacji.
+
+Weryfikacja źródeł (2026-12-15): Lee i See (2004), s. 53–55, definicja i rozróżnienie postawy/zachowania; Parasuraman i Riley (1997), sekcja Misuse of Automation; Schemmer i in. (2023), pełnotekstowy preprint arXiv:2302.02187, sekcja 3.2, równania 1–3; Clements i in. (2023), pełny tekst PMC10683989, Study 4 i General discussion; Holbrook i in. (2024), pełny tekst wydawcy, Results i Discussion. Wang i Rau (2019): zweryfikowany abstrakt wydawcy oraz metadane; brak przeglądu pełnego tekstu, wniosek ograniczony do opisu projektu. Weryfikowano DOI wszystkich sześciu pozycji. Bibliografia w main.tex i references.bib zgodna. Decyzja redakcyjna REVISE: kwalifikacja T03 przed badaniem, bez nowych danych.
+
+Kontrola lokalna: Tectonic (XeTeX), 12 stron A4, brak brakujących znaków i przepełnień; sprawdzono render wszystkich stron, zgodność sześciu DOI oraz limit ROADMAP. Zachowano wariant pdfLaTeX dla CI; jego lokalny format nie był dostępny. Wymagany wynik CI na dokładnym HEAD.

@@ -1,6 +1,6 @@
 # ROADMAP — MSC-TRUST-P01
 
-Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zastępuje źródłowego protokołu, nie zmienia statusu naukowego ani zgód. Przed realizacją uzgodnić aktualne Issues i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zastępuje źródłowego protokołu, nie zmienia statusu naukowego ani zgód. Przed realizacją uzgodnić aktualne Issues i dowody. 
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
@@ -53,3 +53,4 @@ T02: [study.md](study.md) (protokół 0.1.0), [study.yaml](study.yaml), [main.te
 ## T03. Planowanie syntetyczne
 
 [POWER-T03-001](analysis/README.md): 2400 replikacji, 3/3 testy PASS; kod i CSV zgodne z lokalnymi hashami. [POWER-T03-002](analysis/README.md): 3540 replikacji, [D01–D07](protocol/design-decisions.md): CR1, N=580 warunkowo, pilot 20 (łącznie 600), efekt ok. 8 p.p.; N niezamrożone; test niepełnych bloków w CI. HOLD.
+Manuskrypt 0.3.0: [zmiany redakcyjne](CHANGELOG.md).
