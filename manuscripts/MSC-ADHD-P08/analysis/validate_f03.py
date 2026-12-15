@@ -66,6 +66,33 @@ def case_configs(config, plan=None):
     return [cases[name] for name in plan['scenarios']]
 
 
+def bootstrap_kinds(plan, j):
+    """Legacy domains are preserved unless the qualification plan opts in."""
+    if not 0 <= j < plan["b"]:
+        raise ValueError("invalid bootstrap index")
+    if plan.get("rng_domains") == "disjoint_v1":
+        if plan["b"] > 10000:
+            raise ValueError("bootstrap exceeds disjoint RNG domains")
+        return 10000+j, 20000+j
+    return 1000+j, 2000+j
+
+
+def dataset_sha256(data):
+    """Hash the exact array inputs to the estimator, not just missingness."""
+    h = hashlib.sha256()
+    for key in sorted(data):
+        a = np.asarray(data[key])
+        if a.dtype.hasobject:
+            raise ValueError("object arrays have no deterministic byte encoding")
+        a = np.ascontiguousarray(a)
+        header = json.dumps([key, a.dtype.str, list(a.shape)], separators=(",", ":")).encode()
+        raw = a.tobytes(order="C")
+        for part in (header, raw):
+            h.update(len(part).to_bytes(8, "big"))
+            h.update(part)
+    return h.hexdigest()
+
+
 def one(job):
     cfg, i, *optional = job
     plan = optional[0] if optional else PLAN
@@ -79,8 +106,9 @@ def one(job):
     boots = {k: [] for k in centers}
     early = {k: [] for k in centers}
     for j in range(b):
-        sampled = resample(data, stream(seed, family, i, 1000+j))
-        d = points(sampled, stream(seed, family, i, 2000+j), m,
+        resample_kind, impute_kind = bootstrap_kinds(plan, j)
+        sampled = resample(data, stream(seed, family, i, resample_kind))
+        d = points(sampled, stream(seed, family, i, impute_kind), m,
                    plan=plan, diagnostics=diag, phase='bootstrap')
         for k in d:
             if np.isfinite(d[k]).all():
@@ -104,6 +132,10 @@ def one(job):
                          point_imputation_failures=int((~np.isfinite(centers[k])).sum()),
                          bootstrap_failures=b-len(boots[k]),
                          errors=dict(diag[k]['errors']), warnings=dict(diag[k]['warnings'])))
+    if plan.get("dataset_fingerprint"):
+        fingerprint = dataset_sha256(data)
+        for row in rows:
+            row["dataset_sha256"] = fingerprint
     return rows
 
 
