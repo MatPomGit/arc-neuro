@@ -1,68 +1,157 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
-
 \usepackage[polish]{babel}
-
 \usepackage{lmodern}
-
 \usepackage{geometry}
-
 \geometry{margin=27mm}
-
+\usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 
 \title{Przedziały niepewności synchronizacji smartfon--EEG przy dryfie i utracie pakietów}
-
-\author{Mateusz Pomianek}
-
-\date{Szkic naukowy, wersja 1.0.2 | 13 grudnia 2026}
+\author{Mateusz Pomianek\\\small \texttt{m.pomianek@prz.edu.pl}}
+\date{Szkic naukowy, wersja 1.1.0 | 15 grudnia 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-
-Proponowana miara główna to różnica bezwzględnych odchyleń pokrycia od nominalnych 95 procent.
-
+Łączenie zdarzeń rejestrowanych przez smartfon z sygnałem elektroencefalograficznym wymaga oszacowania nie tylko przesunięcia zegarów, lecz także niepewności czasu pojedynczych zdarzeń. Celem niniejszego opracowania koncepcyjnego jest określenie, w jaki sposób ocenić kalibrację nominalnych 95-procentowych przedziałów predykcji, uwzględniając względny dryf zegarów, zmienność opóźnień i utratę pakietów. Rozpatrzono model stałego przesunięcia oraz model afiniczny z estymacją względnej szybkości zegarów. Proponowany kontrast główny stanowi różnica bezwzględnych odchyleń pokrycia od wartości nominalnej, oszacowana na wspólnym zbiorze niezależnie zweryfikowanych zdarzeń, dla których oba modele wyznaczają przedziały. Dopełnienie oceny stanowią szerokość przedziałów, dostępność predykcji oraz błąd punktowy. Rozróżniono utratę danych kalibracyjnych od utraty zdarzeń lub próbek EEG, a także niepewność predykcji od niepewności samej referencji. Z analizy metodycznej wynika, że ocena pokrycia bez raportowania dostępności może premiować procedury pomijające trudne zdarzenia. Wobec nakładania się aparatury i procedur z MSC-ADHD-P05 proponowane kryteria mają wartość przede wszystkim jako możliwe rozszerzenie jego walidacji technicznej, nie jako niezależne badanie. Nie przeprowadzono nowych eksperymentów ani symulacji.
 \end{abstract}
+
+\noindent\textbf{Słowa kluczowe:} EEG, synchronizacja, dryf zegara, niepewność pomiaru, pokrycie przedziału predykcji, utrata pakietów
 
 \section{Wprowadzenie}
 
-Dokumentowanie synchronizacji jest częścią reprodukowalnego przebiegu badań EEG (Pernet et al., 2020). Różnice względem wspólnej referencji pozwalają opisać obciążenie i rozrzut zgodności (Bland \& Altman, 1986).
+W eksperymentach łączących dane behawioralne i fizjologiczne interpretacja sygnałów zależy od poprawnego umieszczenia zdarzeń na wspólnej osi czasu. Zarejestrowanie reakcji w aplikacji mobilnej nie oznacza jeszcze, że odpowiadający jej znacznik został przyporządkowany do właściwej próbki EEG. Znacznik może odnosić się do chwili wywołania funkcji programu, dostarczenia zdarzenia do kolejki systemowej, jego fizycznej prezentacji albo odbioru komunikatu przez inny proces. Rozróżnienie tych chwil jest niezbędne: różnica między zegarami nie jest tym samym co opóźnienie urządzenia lub transmisji. Zalecenia COBIDAS MEEG podkreślają znaczenie dokumentowania akwizycji i przetwarzania danych EEG oraz udostępniania informacji potrzebnych do odtworzenia analiz (Pernet et al., 2020).
+
+Dryf względny powstaje, gdy zegary dwóch urządzeń nie odmierzają czasu w identycznym tempie. Nawet przy poprawnym ustaleniu przesunięcia początkowego błąd może narastać wraz z czasem od kalibracji. Dodatkowo zmienna dostępność pakietów synchronizacyjnych ogranicza możliwość aktualizowania parametrów mapowania. Kothe et al. (2025) opisują w kontekście Lab Streaming Layer rozróżnienie pomiędzy przesunięciem, powolnymi zmianami czasu i składową losową oraz wskazują na opóźnienia toru akwizycji niedostępne dla samej synchronizacji programowej. Nie wynika z tego, że w badanym układzie zastosowano LSL ani że jego dokładność została potwierdzona. Praca stanowi podstawę dla rozdzielenia źródeł błędu.
+
+Niski średni błąd czasu nie jest wystarczającym dowodem poprawnej kalibracji przedziałów predykcji. Przedział może być zbyt wąski mimo niewielkiego błędu średniego lub nadmiernie szeroki mimo wysokiego pokrycia. Metoda oceny zgodności Bland i Altman (1986) uzasadnia analizę różnic pomiędzy sparowanymi pomiarami zamiast ograniczenia się do korelacji. W przypadku synchronizacji należy natomiast dodatkowo sprawdzić, czy przedział wyznaczony indywidualnie dla zdarzenia zawiera jego czas odniesienia z częstością odpowiadającą deklarowanemu poziomowi.
 
 \section{Cel i pytania badawcze}
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+Przedmiotem pracy jest metrologiczna ocena niepewności czasu pojedynczego zdarzenia po przekształceniu znacznika smartfonu do wspólnej osi odniesienia. Główne pytanie dotyczy tego, czy uwzględnienie względnej szybkości zegarów pozwoli uzyskać pokrycie bliższe wartości nominalnej niż korekcja samego przesunięcia. Pytania uzupełniające obejmują zmianę szerokości przedziałów w funkcji czasu od ostatniego dostępnego znacznika kalibracyjnego oraz rozróżnienie degradacji dokładności od spadku dostępności predykcji przy losowej i blokowej utracie pakietów.
 
-\paragraph{H1.} W scenariuszach z monotonicznym dryfem przedziały wyznaczone przez model z estymacją nachylenia relacji zegarów będą miały pokrycie bliższe nominalnym 95 procentom niż przedziały modelu stałego przesunięcia.
+Hipoteza robocza H1 zakłada, że w scenariuszach z monotonicznym dryfem przedziały wyznaczone przez model z estymacją nachylenia relacji zegarów będą miały pokrycie bliższe nominalnym 95 procentom niż przedziały modelu stałego przesunięcia. Hipoteza dotyczy kalibracji predykcyjnej na danych niewykorzystanych do dopasowania, nie istotności statystycznej parametru nachylenia. Przy braku dryfu model prostszy może mieć przewagę ze względu na mniejszą liczbę estymowanych parametrów. Przy bardzo ograniczonej ilości informacji kalibracyjnej estymacja nachylenia może być niestabilna. Kierunek efektu w tych warunkach pozostaje pytaniem otwartym.
 
-\section{Materiał i metody}
+\section{Podstawy modelu synchronizacji}
 
-Pierwszorzędowy wskaźnik: różnica bezwzględnych odchyleń pokrycia od nominalnych 95 procent.
+\subsection{Wielkość mierzona i mapa czasu}
 
-Wyłącznie po odrębnej autoryzacji wznowienia lub integracji z MSC-ADHD-P05 można rozważyć symulację z zadaną mapą czasu, porównanie pokrycia i szerokości na zdarzeniach niewykorzystanych do dopasowania oraz osobną ocenę losowej i blokowej utraty pakietów. Nie stanowi to planu aktywnego eksperymentu; obowiązuje STOP i nie ustalono liczebności.
+Niech $x_i$ oznacza monotoniczny znacznik czasu zdarzenia w smartfonie, $y_i$ jego odpowiadający czas na niezależnej osi referencyjnej, a $x_0$ początek lokalnego układu współrzędnych. Wszystkie czasy i różnice wyrażane są w sekundach, chyba że podano inną jednostkę. W przypadku zdarzeń fizycznych referencja musi rejestrować tę samą fazę zdarzenia, która jest przedmiotem predykcji. Czas odbioru pakietu nie stanowi samodzielnie referencji chwili powstania zdarzenia.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Dla odcinka o stabilnym tempie zegarów model obserwacji można zapisać jako
+\begin{equation}
+ y_i = a+b(x_i-x_0)+\varepsilon_i,
+ \label{eq:clock}
+\end{equation}
+gdzie $a$ jest czasem referencyjnym odpowiadającym $x_0$, $b$ jest bezwymiarowym przelicznikiem tempa zegarów, a $\varepsilon_i$ obejmuje nieujęte w mapie różnice czasowe. Parametr $a$ nie jest opóźnieniem sieciowym. Odchylenie tempa od jedności można wyrazić w milionowych częściach jako $10^6(b-1)$ ppm. Zmienność systematyczna $\varepsilon_i$, np. po restarcie urządzenia, świadczy o niedopasowaniu modelu, a nie automatycznie o zwiększeniu wariancji losowej.
 
-\section{Plan analizy}
+Rozważane są dwa modele zagnieżdżone:
+\begin{align}
+ M_0:\quad \widehat y_i &= \widehat a_0+(x_i-x_0),\\
+ M_1:\quad \widehat y_i &= \widehat a_1+\widehat b(x_i-x_0).
+\end{align}
+W najprostszym wariancie $M_0$ jest dopasowywany przez średnią różnicę między sparowanymi znacznikami po uwzględnieniu $x_0$, natomiast $M_1$ przez regresję liniową. Oba wykorzystują te same dostępne pary kalibracyjne. Dopasowanie wymaga nie tylko odpowiedniej liczby par, ale także rozpiętości czasowej pozwalającej rozróżnić przesunięcie i tempo. Dodatnie nachylenie jest warunkiem zachowania porządku czasowego w danym segmencie. Zmiana urządzenia lub dyskontynuacja zegara wymaga identyfikacji nowego segmentu i nie powinna być traktowana jako dalszy przebieg jednego modelu.
 
-Jeżeli właściciel odrębnie zatwierdzi wznowienie lub integrację, warunkiem analizy będzie prospektywne zamrożenie estymandu, reguł jakości i obsługi braków. Dopiero wtedy można raportować kontrast z przedziałem niepewności i pełnymi mianownikami oraz ustalić kontrolę wielokrotności, jeśli będzie potrzebna. Przy obecnej decyzji STOP nie uruchamia się analiz ani nie ustala fikcyjnej liczebności.
+Przy prawidłowo znanym przesunięciu w chwili $x_0$ i stałym $b$, pominięcie dryfu prowadzi do systematycznej różnicy
+\begin{equation}
+ \widehat y_0-y=(1-b)(x-x_0).
+ \label{eq:drift}
+\end{equation}
+Dla przykładowej, założonej wyłącznie ilustracyjnie różnicy tempa 20 ppm i odcinka 600 s moduł różnicy wynosi 0,012 s (12 ms). Jest to bezpośrednia ilustracja równania, nie wynik pomiaru aparatury. W modelu, w którym przesunięcie estymowane jest na całym odcinku kalibracyjnym, punkt zerowego błędu może przypadać blisko średniej czasu kalibracji.
 
-\section{Wyniki}
+\subsection{Niepewność pojedynczego zdarzenia}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Przedział ufności średniej mapy czasu opisuje niepewność parametrów modelu. Nie służy on bezpośrednio do oceny czasu nowego zdarzenia. Przedział predykcji musi uwzględniać również zmienność nowego pomiaru, w tym jitter i inne składniki odpowiednie dla zdefiniowanego celu predykcji. Przy założeniu niezależności, normalności i stałej wariancji reszt oraz pomijalnego błędu osi $x$, klasyczny przedział predykcji z regresji liniowej ma postać
+\begin{align}
+ I_1(x)&=[\widehat y(x)-h_1(x),\widehat y(x)+h_1(x)],\\
+ h_1(x)&=t_{n-2,0{,}975}\,s_1
+ \sqrt{1+\frac{1}{n}+\frac{(x-\overline x)^2}
+ {\sum_{j=1}^n(x_j-\overline x)^2}},
+ \label{eq:pi}
+\end{align}
+gdzie $n>2$ jest liczbą par kalibracyjnych, $s_1$ jest odchyleniem standardowym reszt z mianownikiem $n-2$, a $t_{\nu,p}$ oznacza kwantyl rozkładu Studenta. Zakłada się dodatnią sumę kwadratów odchyleń znaczników od średniej. Dla modelu $M_0$ analogiczny półzakres pod tymi samymi założeniami wynosi $h_0=t_{n-1,0{,}975}s_0\sqrt{1+1/n}$, gdzie $s_0$ opisuje rozrzut reszt względem ustalonego nachylenia jednostkowego. Wyrażenia są propozycją prostych modeli odniesienia, nie potwierdzonymi regułami kwalifikacji zdarzeń.
+
+W równaniu \eqref{eq:pi} składnik zależny od odległości od średniej czasu par kalibracyjnych odzwierciedla wzrost niepewności estymacji nachylenia podczas ekstrapolacji. Nie obejmuje natomiast dowolnego przyszłego dryfu nieliniowego, nagłego przesunięcia zegara ani zmiany wariancji opóźnień. Gdy założenia rozkładowe nie są spełnione, nominalny poziom pokrycia nie stanowi gwarancji; bez niezależnej oceny nie należy zastępować empirycznego sprawdzenia samym wzorem.
+
+Niezależna referencja również ma określoną rozdzielczość i niepewność. Jeżeli $y_i$ oznacza odczyt referencyjny, powyższy przedział przewiduje odczyt w jednostkach tej referencji, a nie niedostępny bezpośrednio czas fizyczny. W bilansie niepewności fizycznego czasu zdarzenia należałoby uwzględnić rozdzielczość znacznika, niepewność referencji, ewentualne opóźnienie toru i ich współzależności. Składników już zawartych w empirycznych resztach nie wolno sumować ponownie. Jeżeli prawdziwy czas jest jedynie ograniczony do przedziału referencyjnego, pełne zawieranie tego przedziału w predykcji oraz ich niepuste przecięcie dostarczają odpowiednio dolnego i górnego ograniczenia wskaźnika pokrycia zgodnego z tym ograniczeniem referencyjnym. Nie są to dwa dodatkowe oszacowania nominalnego pokrycia.
+
+\section{Materiał i metody: rozważany wariant rozszerzenia}
+
+Poniższe założenia opisują potencjalne rozszerzenie istniejącej walidacji synchronizacji. Nie stanowią zatwierdzonego protokołu, aktywacji eksperymentu, wyboru aparatury ani ustalenia liczebności. Stan MSC-SYNC-P04 pozostaje \texttt{STOP\_STANDALONE}. Dalsza realizacja wymagałaby odrębnej decyzji o integracji z MSC-ADHD-P05 lub wznowieniu.
+
+\subsection{Referencja, jednostka obserwacji i podział informacji}
+
+Jednostką oceny byłoby zdarzenie o jednoznacznej tożsamości i czasie wyrównanym do niezależnego układu odniesienia. Potencjalny zapis obejmowałby identyfikator zdarzenia i sesji, znacznik monotoniczny smartfonu, czas referencyjny, identyfikator segmentu, znacznik kompletności danych oraz informację, czy zdarzenie należy do zbioru kalibracyjnego czy walidacyjnego. Znaczniki systemowe, czasy transmisji i czasy akwizycji powinny być przechowywane oddzielnie. Niezależność referencji oznacza tutaj, że jej odczyt nie jest wyprowadzony z testowanej mapy zegarowej.
+
+Pary służące estymacji oraz ustalaniu reguł jakości musiałyby być rozłączne z parami przeznaczonymi do oceny pokrycia. Podział powinien uwzględniać strukturę czasową i granice sesji. Losowe mieszanie sąsiednich zdarzeń może zaniżać błąd ekstrapolacji. W przypadku wykorzystania online predykcja może używać wyłącznie informacji dostępnej w chwili jej wyznaczenia; analiza retrospektywna, która korzysta również z późniejszych znaczników, wymaga odrębnego oznaczenia. Porównanie $M_0$ i $M_1$ powinno przebiegać w tym samym trybie informacyjnym.
+
+\subsection{Mechanizmy utraty informacji}
+
+Utrata pakietów nie zawsze powoduje tę samą konsekwencję metrologiczną. Brak par kalibracyjnych ogranicza informację o związku zegarów, natomiast brak znacznika zdarzenia może uniemożliwić identyfikację jego czasu. Brak próbek EEG może z kolei uniemożliwić wykorzystanie zdarzenia w analizie neurofizjologicznej nawet wtedy, gdy jego przedział czasu jest dostępny. Rozdzielenie tych przypadków zapobiega utożsamieniu poprawności mapowania z kompletnością całego rejestru.
+
+Jeżeli zatwierdzono by symulację, znana mapa czasu pozwalałaby przetestować działanie modeli bez danych uczestników. Warunki porównania obejmowałyby brak dryfu i dryf monotoniczny, brak utraty pakietów, pojedyncze utraty o charakterze losowym oraz serie kolejnych braków. Scenariusze o różnych długościach luk mogą mieć odmienne skutki mimo identycznego udziału brakujących pakietów. Wspólne realizacje zakłóceń dla modeli ograniczyłyby nieporównywalność wyników. Odrębnie należałoby ocenić model, w którym prawdopodobieństwo utraty zależy od obciążenia systemu lub opóźnienia. Nie ustalono zakresów parametrów, liczby scenariuszy, liczby replikacji ani progów dopuszczalności.
+
+\section{Plan analizy metrologicznej}
+
+\subsection{Pokrycie, szerokość i dostępność}
+
+Niech $V$ oznacza zbiór zdarzeń z niezależnie ustalonym i dostępnym czasem referencyjnym, który spełnia prospektywnie określone wymagania jakości. Dla metody $m$ niech $V_m\subseteq V$ obejmuje te zdarzenia, dla których wyznaczono skończony przedział $I_{mi}=[L_{mi},U_{mi}]$ o uporządkowanych końcach. Definicje warunkowego pokrycia i dostępności to
+\begin{align}
+ C_m&=\frac{1}{|V_m|}\sum_{i\in V_m}
+     \mathbf{1}\{L_{mi}\le y_i\le U_{mi}\},\\
+ A_m&=\frac{|V_m|}{|V|}.
+\end{align}
+Gdy $V_m$ jest pusty, pokrycie i szerokość nie są określone. Nie należy przypisywać im zera. Jeżeli $V$ jest pusty, także dostępność jest nieokreślona. Osobno należy odnotować liczbę zdarzeń bez dostępnej niezależnej referencji względem wszystkich zaplanowanych lub zidentyfikowanych zdarzeń, o ile znany jest taki mianownik.
+
+Pokrycie $C_m$ odnosi się do zdarzeń, dla których metoda dostarczyła predykcję. Uzupełniający wskaźnik $A_m C_m$, gdy $|V_m|>0$, jest udziałem zdarzeń referencyjnych, które zarówno otrzymały przedział, jak i zostały przez niego pokryte. Wartość ta wynosi zero przy dodatnim $|V|$ i pustym $V_m$. Nie jest ona estymatorem warunkowego pokrycia nominalnego. Dostarcza natomiast informacji o praktycznej kompletności poprawnych predykcji.
+
+Bezpośrednie sparowane porównanie wymaga wspólnego zbioru $V_*=V_0\cap V_1$. Niech $C_m^*$ będzie pokryciem obliczonym dla metody $m$ w tym samym zbiorze $V_*$. Pierwszorzędowy kontrast przewidziany w H1 można zapisać jako
+\begin{equation}
+ \Delta=|C_0^*-0{,}95|-|C_1^*-0{,}95|.
+\end{equation}
+Dodatnia wartość oznacza większą bliskość pokrycia modelu afinicznego do poziomu nominalnego. Kontrast raportowany byłby w punktach procentowych po przemnożeniu przez 100. Wspólny mianownik pozwala porównać metody na tych samych zdarzeniach, ale ogranicza wniosek do zdarzeń obsłużonych przez obie metody. Różnice dostępności, indywidualne pokrycia $C_m$, liczebności $|V|$, $|V_m|$, $|V_*|$ i przyczyny braku predykcji muszą towarzyszyć temu kontrastowi.
+
+Szerokość $W_{mi}=U_{mi}-L_{mi}$ byłaby raportowana w milisekundach, z rozkładem i miarą położenia. Pokrycie i szerokość odpowiadają odpowiednio kalibracji i precyzji przedziału, dlatego żadna z tych miar rozpatrywana osobno nie wystarcza do wyboru modelu. Pomocniczo można rozważyć wynik przedziałowy (Gneiting \& Raftery, 2007), którego mniejsza wartość jest korzystniejsza:
+\begin{equation}
+ S_q=(U-L)+\frac{2}{q}\max(0,L-y)
+                     +\frac{2}{q}\max(0,y-U),
+ \label{eq:score}
+\end{equation}
+gdzie $q=0{,}05$ dla centralnego przedziału 95-procentowego. Miara obciąża zarówno jego szerokość, jak i odległość od referencji w przypadku niepokrycia. Nie zastępuje planowanego kontrastu głównego.
+
+\subsection{Diagnostyka błędów i niepewność estymacji}
+
+Błąd punktowy $\widehat y_i-y_i$ powinien być analizowany oddzielnie od pokrycia. Wartość średnia opisuje obciążenie, średni błąd bezwzględny opisuje typową skalę odchylenia, a rozkład reszt w czasie pozwala uwidocznić trend oraz zmianę wariancji. Dodatkowe wykresy pokrycia i szerokości w funkcji odległości od dostępnych znaczników kalibracyjnych mogłyby ujawnić problemy ukryte przez agregację. W ocenie online istotna jest odległość od ostatniego dostępnego znacznika, a nie od znacznika przyszłego.
+
+Zdarzenia w obrębie jednej sesji nie muszą być niezależne: współdzielą parametry zegara i zakłócenia transmisji. Przedział ufności dla kontrastu $\Delta$ powinien uwzględniać parowanie metod oraz zależność między zdarzeniami. Jeżeli w przyszłości dostępne będą niezależne sesje, jedną z możliwości jest resampling całych sesji z ponownym obliczaniem obu pokryć i kontrastu, a nie niezależne losowanie pojedynczych znaczników. W badaniu symulacyjnym analogiczną jednostką może być niezależna realizacja procesu. Nie ustalono jeszcze sposobu ważenia sesji lub scenariuszy, oczekiwanej precyzji estymacji, granic równoważności ani reguł wnioskowania wielokrotnego. Ich określenie musi poprzedzać ocenę danych.
+
+\section{Wynik opracowania koncepcyjnego i odrębność naukowa}
+
+Rezultatem oceny metodycznej T01 jest identyfikacja trzech odrębnych aspektów jakości synchronizacji: błędu punktowego, kalibracji przedziału predykcji oraz dostępności informacji umożliwiającej predykcję. Wzory określają ich znaczenie i zależności, lecz nie dostarczają empirycznych wartości dla żadnego urządzenia. Dodatnia wartość $\Delta$ nie przesądza o przydatności modelu do EEG, jeśli poprawę pokrycia uzyskano kosztem nadmiernej szerokości albo utraty dostępności.
+
+Rozważono trzy sposoby wykorzystania tego podejścia. Samodzielny benchmark MSC-SYNC-P04 odpowiadałby na pytanie o kalibrację niepewności czasu, lecz wymagałby powtórzenia znaczącej części infrastruktury i procedur synchronizacyjnych. Włączenie do MSC-SYNC-P01 rozszerzałoby analizę punktowego błędu czasu, ale tam właściwym celem jest propagacja błędu do wyniku recovery. MSC-ADHD-P05 obejmuje natomiast walidację mapy zegarów, referencję i kwalifikację okien EEG. Wspólna walidacja umożliwiałaby raportowanie błędu, szerokości, pokrycia i dostępności bez tworzenia drugiego niezależnego eksperymentu.
+
+Przyjęte rozstrzygnięcie \texttt{STOP\_STANDALONE} nie neguje potencjalnej wartości odrębnego estymandu. Oznacza, że w ramach aktualnej organizacji badań preferowaną formą wykorzystania tej koncepcji jest ewentualny komponent MSC-ADHD-P05. Szczegóły decyzji i jej podstawę źródłową zawiera \texttt{ROADMAP.md}. Nie uzyskano danych empirycznych ani wyników symulacyjnych i nie zmieniono innych prac.
 
 \section{Dyskusja i ograniczenia}
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Podstawową trudnością jest odróżnienie niepewności czasu fizycznego zdarzenia od niepewności dopasowania relacji dwóch zegarów. Dokładna matematycznie mapa czasu nie usuwa automatycznie opóźnienia między wywołaniem bodźca a jego rzeczywistą prezentacją. Trafność zależy od zdefiniowania właściwej wielkości mierzonej oraz kwalifikacji referencji. W przypadku opóźnienia zależnego od urządzenia, obciążenia lub sposobu rejestracji, jedna wspólna dystrybucja reszt może nie być adekwatna dla wszystkich warunków.
+
+Model afiniczny jest metodą o niewielkiej liczbie parametrów i przejrzystej interpretacji. Jego zaletą jest możliwość oddzielenia przesunięcia i względnej szybkości zegarów. Ograniczeniem pozostaje założenie stałego tempa w modelowanym segmencie. Nieciągłości, nieliniowy dryf, autokorelacja błędów i zależność strat pakietów od warunków pracy mogą naruszać założenia użyte do konstrukcji przedziału. Nominalne 95 procent jest własnością zadeklarowanego modelu, nie wynikiem walidacji. W szczególności pokrycie uśrednione w wielu scenariuszach nie oznacza prawidłowej kalibracji w każdym stanie urządzenia.
+
+Dla badań EEG ważna jest również relacja niepewności czasu do częstotliwości próbkowania oraz do wymagań konkretnego okna analizy. Przesunięcie o $\delta$ sekund odpowiada przesunięciu o $\delta f_s$ okresów próbkowania przy częstotliwości $f_s$ wyrażonej w Hz. Nie wynika stąd uniwersalny próg poprawności, ponieważ dopuszczalna rozbieżność zależy od badanego zjawiska, definicji okna i przetwarzania sygnału. Ocena wykonana na syntetycznej mapie czasu mogłaby weryfikować zachowanie estymatora przy znanych założeniach, lecz nie potwierdzałaby opóźnień fizycznej aparatury, poprawności klinicznej ani jakości danych uczestników.
 
 \section{Wnioski}
 
-Ocena T01 prowadzi do utrzymania decyzji \texttt{STOP\_STANDALONE}. Rozważono trzy warianty: odrębny benchmark metrologiczny, rozszerzenie analizy błędu czasu w MSC-SYNC-P01 oraz włączenie oceny niepewności do walidacji synchronizacji w MSC-ADHD-P05. Ostatni wariant jest preferowany ze względu na wspólne modele zegara, niezależną referencję i aparaturę, bez powielania eksperymentu. Pokrycie i szerokość przedziałów predykcji czasu pojedynczego zdarzenia są odrębne od błędu punktowego i przedziałów ufności parametrów zegara; mianownik pokrycia powinien dotyczyć niezależnie zweryfikowanych zdarzeń, a brak wyznaczenia przedziału być raportowany oddzielnie. Jest to uzasadnienie decyzji projektowej T01, nie aktywacja T02 ani zatwierdzenie przyszłego rozszerzenia. Nie zmieniono innych prac i nie uzyskano nowych wyników. Szczegóły decyzji zawiera \texttt{ROADMAP.md}.
+Ocena niepewności synchronizacji smartfon--EEG wymaga równoczesnego określenia kalibracji przedziałów predykcji, ich szerokości oraz odsetka zdarzeń, dla których predykcja jest dostępna. Model stałego przesunięcia i model afiniczny można porównać na rozłącznych względem dopasowania zdarzeniach, pod warunkiem użycia wspólnej, niezależnej referencji i jawnych mianowników. Przy obecnym stanie dowodów nie można stwierdzić przewagi żadnego modelu ani potwierdzić fizycznego pokrycia. Decyzja \texttt{STOP\_STANDALONE} pozostaje w mocy; preferowana jest ewentualna integracja tej metrologicznej oceny z MSC-ADHD-P05 po odrębnej decyzji właściciela, a nie reaktywacja osobnego eksperymentu.
+
+\section*{Dostępność danych i kwestie etyczne}
+Opracowanie ma charakter koncepcyjny. Nie wykorzystano danych uczestników ani pomiarów aparaturowych. Przed badaniem z udziałem ludzi wymagane jest zatwierdzenie właściwych procedur etycznych, zasad zgody i ochrony danych. Nie ustalono liczebności, nie potwierdzono kwalifikacji aparatury i nie rozpoczęto badania.
 
 \section*{Bibliografia}
 
@@ -70,6 +159,10 @@ Ocena T01 prowadzi do utrzymania decyzji \texttt{STOP\_STANDALONE}. Rozważono t
 \setlength{\parskip}{5pt}
 \hangindent=1.27cm
 Bland, J. M., \& Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. \textit{The Lancet, 327}(8476), 307--310. \url{https://doi.org/10.1016/S0140-6736(86)90837-8}\par
+\hangindent=1.27cm
+Gneiting, T., \& Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. \textit{Journal of the American Statistical Association, 102}(477), 359--378. \url{https://doi.org/10.1198/016214506000001437}\par
+\hangindent=1.27cm
+Kothe, C., Shirazi, S. Y., Stenner, T., Medine, D., Boulay, C., Grivich, M. I., Artoni, F., Mullen, T., Delorme, A., \& Makeig, S. (2025). The lab streaming layer for synchronized multimodal recording. \textit{Imaging Neuroscience, 3}, IMAG.a.136. \url{https://doi.org/10.1162/IMAG.a.136}\par
 \hangindent=1.27cm
 Pernet, C., Garrido, M. I., Gramfort, A., Maurits, N., Michel, C. M., Pang, E., Salmelin, R., Schoffelen, J.-M., Valdes-Sosa, P. A., \& Puce, A. (2020). Issues and recommendations from the OHBM COBIDAS MEEG committee for reproducible EEG and MEG research. \textit{Nature Neuroscience, 23}(12), 1473--1483. \url{https://doi.org/10.1038/s41593-020-00709-0}\par
 }
