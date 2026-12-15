@@ -84,3 +84,11 @@ xvfb-run -a python -m unittest discover -s manuscripts/MSC-AAL-P02/tests -v
 Odbiór lokalny: 22/22 PASS (7 testów symulatora, 6 interfejsu, 9 akwizycji; 3 testy GUI) w izolowanym środowisku Python 3.13.5, SQLite 3.46.1, Tk 8.6, Xvfb. [Testy akwizycji](tests/test_acquisition.py) obejmują rzeczywiste przerwanie procesu, awarię transakcji, odtworzenie i brak duplikatów, zegar testowy, deadline oraz spójność rekordów. Zgodność sześciu blobów z lokalnie uruchomionymi plikami na rewizji [921112b](https://github.com/MatPomGit/arc-neuro/commit/921112b0e71d91b87f1be5ff8e8e653487e4fce1): simulator 013f49c2af5684bdaee4259d94e0c23a00aff7f5; acquisition eaeba0010613e4e0b72d69ba7e0b60fb83f9512f; interface abd544694600de40a0c4fb83a8f3d1ece2ef00f3; test_simulator 1f75c19082280cdee03b3d1ef6e549d0dc455c63; test_acquisition 6a5da872afdeec4af39f7b3043ea9bc3ff6c8590; test_interface fe171a04323009aee1d86379bc28c6355407c826. Bez ekranu testy GUI są jawnie pomijane. Pełne CI osobno; audit-live UNAVAILABLE.
 
 Przed pilotażem: kwalifikacja stanowiska i latencji, zatwierdzenie planu danych (dostęp, retencja, pseudonimizacja), kalibracja scenariuszy, skali, limitów i parametrów modelu oraz wymagane zgody. Nie wykonano pomiarów uczestników ani testów odporności na fizyczną utratę zasilania. T04 pozostaje BLOCKED dla badań z uczestnikami.
+
+### Techniczna sesja syntetyczna (2026-12-14)
+
+Dodano [session.py](protocol/session.py) wykorzystujący generator przydziału, Trial i Journal, z czterema próbami, przerwą 30 s, oceną co 5 pkt lub brakiem, utrwalonym planem oraz raportem prób nierozpoczętych i odzyskanych. [Dowody i ograniczenia](protocol/T04_qualification.md#7-techniczny-mechanizm-sesji-2026-12-14): 8/8 nowych testów lokalnych PASS, bez GUI sesyjnego, bez rzeczywistych uczestników. Nie zastępuje kwalifikacji stanowiska, zatwierdzenia danych i zgód.
+
+### Integracja sesji z panelem technicznym (2026-12-14)
+
+[Session i Panel](protocol/T04_qualification.md#8-integracja-sesji-z-gui-2026-12-14) współdzielą istniejący interfejs i akwizycję. Cztery próby, minimalne przerwy, ocena co 5 pkt, brak oceny i obsługa zakończenia sesji. 6/6 nowych testów integracyjnych GUI PASS lokalnie pod Xvfb na zegarze testowym. Bez danych uczestników; pozostałe warunki dopuszczenia pilotażu niezmienione.

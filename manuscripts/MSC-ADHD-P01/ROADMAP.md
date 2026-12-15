@@ -17,6 +17,8 @@ T02: [projekt](study.md), SAP i manuskrypt 0.1.1; granice braków sond w SAP (`c
 
 T02 (13 XII): [kalibracja, §11.1–11.2](contracts/docs/recovery_metric_calibration_plan.md), [PR #138](https://github.com/MatPomGit/arc-neuro/pull/138): E5-138-01/02, braki końcówki, skrajne bramki siatki; 9 testów syntetycznych PASS. Bez zamrożenia.
 
+T02 (14 XII): [§16 planu kalibracji](contracts/docs/recovery_metric_calibration_plan.md) — syntetyczne obliczenie obwiedni 30 s, Python PASS; 10 prób nominalnie i 11 po pojedynczej delecji. Sekwencyjne 1800 ms nie spełnia minimum. Rzeczywisty dry-run i bezpieczeństwo nadal wymagane; PARTIAL.
+
 ## Ustalenia historyczne (2026-11-30/12-01)
 
 Wstępny audyt NOT_VERIFIED: Signal Gate, dzieci 8–12 lat, kandydat EDI Reactivity, GO koncepcyjne. Pierwotna macierz niedostępna. Polska walidacja, zamrożenie i pomiary niepotwierdzone.

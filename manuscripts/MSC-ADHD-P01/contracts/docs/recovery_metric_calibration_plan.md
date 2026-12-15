@@ -264,3 +264,45 @@ Synthetic tests validate implementation behavior only. They do not establish psy
 ## Decyzja audytu 2026-12-13
 
 Retain B as the default behavioral feature model, delta=0.50 and w=3 as the nominated engineering candidate; the existing six-pair and four-model gates remain authoritative, not a freeze. Timing enrichment requires a demonstrated measurement failure that it resolves. Nominate a 30 s monitoring-anchored horizon, conditional on a dry-run proving eight valid trials and three consecutive computable updates can occur strictly before closure, the common probe budget and safety approval. If timing cannot be supported, revise the horizon prospectively before an independent round, not based on observed recovery. Plan 20 child-caregiver dyads in Phase 0 (two rounds of 10, subject to safety stop), 40 children for Phase 1 feasibility, neither an efficacy sample. Select caregiver-rated EDI Reactivity as the single provisional external endpoint for later trial planning, with independent teacher or blinded behavioral corroboration where feasible; not ERICA, BRIEF2 ERI or broad CBCL dysregulation as interchangeable substitutes. The published EDI evidence supports the candidate (10.1002/aur.1947; 10.1080/15374416.2019.1703710); Polish ADHD-specific measurement and longitudinal responsiveness are not established by those studies. Before endpoint freeze verify rights, exact version, scoring, Polish adaptation, age-specific validity, responsiveness and burden; absent adequate evidence defer definitive trial rather than substitute a score after seeing outcomes. Phase 2/3 N depends on endpoint qualification and precision. No recruitment or freeze.
+
+## 16. T02: synthetic timing-envelope check (2026-12-14)
+
+This is a deterministic contract-level calculation, not an application replay, device test or participant observation. Inputs: `core_task.signal_gate.example.json` blob `621e07a2dbabe3eb0bc9155d25a45e2ae7fc69fa` at base `c12b8232d636cf45b60ac387959f4cf346fd4dfc`; 1000 ms stimulus, 500 ms intertrial interval, 1200/1500/1800 ms response windows; candidate horizon 30000 ms from monitoring onset. The configuration does not settle whether stimulus and response intervals overlap. Evaluate both interpretations rather than assume the favorable one. Assume first trial starts at monitoring onset, fixed full windows and no overhead, missing records or interruption.
+
+| Response window (ms) | Timing | 10th close (ms) | 11th close (ms) | Closed trials strictly before horizon |
+| --- | --- | ---: | ---: | ---: |
+| 1200 | overlap | 16500 | 18200 | 17 |
+| 1200 | sequential | 26500 | 29200 | 11 |
+| 1500 | overlap | 19500 | 21500 | 15 |
+| 1500 | sequential | 29500 | 32500 | 10 |
+| 1800 | overlap | 22500 | 24800 | 13 |
+| 1800 | sequential | 32500 | 35800 | 9 |
+
+Eight valid trials, stride one and w=3 imply at least ten valid trials for three computable updates; eleven are necessary for the same opportunity after any single valid-trial deletion. Neither count is sufficient for valid class composition, timing-feature coverage or recovery. For example, an alternating synthetic GO/NO-GO stream of 11 valid trials has three remaining windows after any single deletion and each has at least three GO and three NO-GO trials, so B has a structural opportunity; V may still lack four correct GO observations. Alternation is a test fixture, not a proposed change to stimulus distribution.
+
+Reproduce with Python 3.13.5 (no randomness or seed required):
+```python
+H = 30000
+for response in (1200, 1500, 1800):
+    for mode in ("overlap", "sequential"):
+        duration = (max(1000, response) if mode == "overlap"
+                    else 1000 + response)
+        period = duration + 500
+        close = [duration + i * period for i in range(30)]
+        n = sum(t < H for t in close)
+        assert all(t < H for t in close[:n]) and close[n] >= H
+        print(response, mode, close[9], close[10], n)
+for n in (10, 11):
+    counts = []
+    for dropped in range(n):
+        kept = [i for i in range(n) if i != dropped]
+        windows = [kept[i-8:i] for i in range(8, len(kept)+1)]
+        assert all(sum(i % 2 == 0 for i in w) >= 3 and
+                   sum(i % 2 == 1 for i in w) >= 3 for w in windows)
+        counts.append(len(windows))
+    assert min(counts) == n - 8
+```
+
+Local arithmetic and structural assertions PASS on synthetic inputs. At 1500 ms sequential pacing the tenth close has only 500 ms ideal slack, and the deletion opportunity fails; at 1800 ms sequential pacing even the nominal opportunity fails. For overlap pacing at 1800 ms the eleventh close has 5200 ms ideal slack. These are upper-bound capacities under the assumptions, not guaranteed measured opportunities.
+
+Before ratifying the 30 s candidate, obtain an authorized technical dry-run trace with monitoring onset, trial start, response-window close, feature-update availability and closure timestamps under the locked task profile. Check actual response-window semantics, initial latency, overhead, class composition, valid-record counts, the final w computable updates, and opportunities after deletion on the common interval. Require the third computable update (not merely the tenth response close) strictly before closure; report all grid pairs under the existing gates. Record budget for regulation sequence plus common observation plus persistence/transition, and independent safety approval. No extension of child-facing exposure is authorized. If the technical opportunity is absent, prospectively revise pacing/horizon and requalify before data collection, not after outcome inspection. T02 remains PARTIAL; actual dry-run, empirical calibration, endpoint rights/validation and freeze remain unverified.
