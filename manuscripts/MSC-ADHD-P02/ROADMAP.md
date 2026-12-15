@@ -74,3 +74,5 @@ T1: odbiór dokumentacyjny PASS (CI 47002018964, f3f0517d7934273cfd0a2a8cac026ae
 13.12: kontrola pary predykcji i 4 nowe testy, [dowód](analysis/timing_audit.md). E4/CI NOT_RUN; T2 PARTIAL.
 
 Decyzja projektowa 2026-12-13: minimalny przyrost log-loss 0,02 nata/okazję jako cel praktyczny; dolny 95% CI >0, estymata >=0,02, pokrycie >=90% wśród zgadzających się na kamerę, zaprezentowanych i kwalifikowanych bazowo okazji (pełne mianowniki osobno); kontrola availability-only. Preferować ridge logistic. [Analiza](sections/04_analysis.tex). T2 nadal PARTIAL, brak kalibracji, sprzętu, N i zamrożenia.
+
+14.12 T2: PR #139 historycznie scalony, CI 49104675296 PASS (HEAD/merge). Dodano [porównanie par przebiegów BYOD](analysis/timing_benchmark.py), siedem testów syntetycznych i [opis](analysis/timing_audit.md). E4/CI nowych zmian NOT_RUN. T2 PARTIAL; kwalifikacja urządzeń, źródłowy rejestr i progi nadal NOT_VERIFIED/UNSET.
