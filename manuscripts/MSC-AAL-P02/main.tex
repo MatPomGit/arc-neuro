@@ -34,9 +34,11 @@
 
 \begin{abstract}
 
-Projekt dotyczy warunków, w których kontekstowa adaptacja interfejsu inteligentnego domu może zmieniać subiektywne wymagania umysłowe użytkownika. Rozpatrzono dwa konkurencyjne mechanizmy: ograniczenie wyszukiwania informacji oraz zwiększenie kosztów ponownej orientacji po zmianach układu. Na podstawie wybranych badań nad adaptacyjnymi menu, ergonomią interfejsów Smart Home i obciążeniem zadaniem przedstawiono projekt eksperymentu w symulacji 2D. Proponowane porównanie interfejsu statycznego i adaptacyjnego uwzględnia złożoność zadania, poprawność kontekstu i stabilność kontrolek. Omówiono hipotezy, możliwe wskaźniki, plan analiz oraz ograniczenia trafności wnioskowania. Przedstawiono również wyniki technicznej weryfikacji demonstratora 2D i wstępnej analizy precyzji. Nie przeprowadzono badania z uczestnikami; proponowany protokół i punkt końcowy Mental Demand NASA-TLX wymagają zatwierdzenia.
+Celem projektowanego badania jest oszacowanie wpływu adaptacji kontekstowej interfejsu inteligentnego domu na subiektywne wymagania umysłowe użytkownika. Model teoretyczny uwzględnia dwa konkurencyjne mechanizmy poznawcze: ograniczenie kosztu wyszukiwania informacji oraz zwiększenie kosztu ponownej orientacji po zmianie organizacji interfejsu. Zaproponowano eksperyment wewnątrzosobniczy w schemacie $2\times 2$, obejmujący wariant interfejsu i złożoność zadania. Proponowanym wskaźnikiem pierwszorzędowym jest ocena wymagań umysłowych (Mental Demand) narzędzia NASA-TLX. Wskaźniki drugorzędowe obejmują czas wykonania, liczbę błędów krytycznych oraz ukończenie zadania. Przeprowadzono techniczną weryfikację demonstratora oraz wstępną symulacyjną analizę precyzji estymacji. Wszystkie 29 testów automatycznych zakończyło się powodzeniem. Nie przeprowadzono badania z udziałem uczestników; protokół i miara pierwszorzędowa wymagają zatwierdzenia.
 
 \end{abstract}
+
+\noindent\textbf{Słowa kluczowe:} inteligentny dom, interfejs adaptacyjny, obciążenie poznawcze, wymagania umysłowe, NASA-TLX, interakcja człowiek--komputer.
 
 \section{Wprowadzenie}
 
@@ -112,7 +114,7 @@ W projekcie MSC-AAL-P02 istotne jest rozróżnienie kontroli nad sposobem person
 
 \subsection{Inteligencja interfejsu, wiek i charakter zadania}
 
-\textcite{ref11} analizowali projekt interfejsu inteligentnego domu z uwzględnieniem wieku użytkownika, rodzaju zadania i poziomu inteligencji interfejsu. W ich badaniu wyższy poziom inteligencji interfejsu wiązał się ze wzrostem odczuwanego obciążenia podczas niektórych zadań wykonywanych przez starszych użytkowników. Wynik ten wskazuje, że stopień automatyzacji należy interpretować łącznie z charakterem czynności i właściwościami użytkowników. Sama etykieta interfejsu jako inteligentnego nie pozwala przewidzieć wielkości ani kierunku obciążenia.
+\textcite{ref11} analizowali projekt interfejsu inteligentnego domu z uwzględnieniem wieku użytkownika, rodzaju zadania i poziomu inteligencji interfejsu. W ich badaniu wyższy poziom inteligencji interfejsu wiązał się ze wzrostem odczuwanego obciążenia podczas niektórych zadań wykonywanych przez starszych użytkowników. Wynik ten wskazuje, że stopień automatyzacji należy interpretować łącznie z charakterem czynności i właściwościami użytkowników. Sama określenie interfejsu jako inteligentnego nie pozwala przewidzieć wielkości ani kierunku zmian obciążenia.
 
 W odróżnieniu od ogólnego porównania poziomów inteligencji, planowany projekt zakłada analizę ściśle określonej zmiany prezentacji funkcji zależnej od kontekstu zadania. Nie rozstrzygnięto jednak jeszcze, czy i w jaki sposób manipulowana będzie trafność rozpoznania kontekstu. Bez tej decyzji nie będzie możliwe odróżnienie wpływu mechanizmu adaptacji od wpływu jej jakości technicznej.
 
@@ -141,7 +143,7 @@ Celem planowanego badania jest oszacowanie wpływu kontekstowej adaptacji sposob
 \subsection{Pytania badawcze}
 
 \begin{description}
-\item[PB1.] Czy poprawna kontekstowo adaptacja przy zachowaniu stabilności kluczowych kontrolek zmniejsza deklarowane wymagania umysłowe względem interfejsu statycznego?
+\item[PB1.] Czy adaptacja zgodna z kontekstem zadania przy zachowaniu stabilności kluczowych kontrolek zmniejsza deklarowane wymagania umysłowe względem interfejsu statycznego?
 \item[PB2.] Czy różnica między tymi wariantami zależy od złożoności scenariusza?
 \item[PB3a.] Czy nietrafne wyróżnianie funkcji zwiększa deklarowane wymagania umysłowe względem trafnego wyróżniania przy niezmienionym układzie?
 \item[PB3b.] Czy zmiana położenia kontrolek zwiększa deklarowane wymagania umysłowe względem stabilnego układu przy jednakowej trafności kontekstowej?
@@ -161,9 +163,9 @@ Niech $\mu_{S,c}$ oznacza oczekiwaną ocenę wymagań umysłowych w warunku stat
 \item[H3b.] $\mu_{\mathrm{trafna,zmienna}}-\mu_{\mathrm{trafna,stabilna}}>0$. Zmiana położenia kontrolek zwiększa wymagania umysłowe przy zachowaniu trafności adaptacji.
 \end{description}
 
-Kontrasty H3a i H3b, łącznie odpowiadające hipotezie H3, wymagają porównywalnych scenariuszy i zachowania pozostałych właściwości prezentacji. Bez odpowiedniej manipulacji dany kontrast nie będzie testowalny potwierdzająco. H1 jest jedyną hipotezą pierwszorzędową; H2 jest drugorzędowa, z nominalnym 95-procentowym przedziałem ufności bez odrębnej deklaracji potwierdzenia. H3a i H3b pozostają poza eksperymentem podstawowym.
+Kontrasty H3a i H3b, łącznie odpowiadające hipotezie H3, wymagają porównywalnych scenariuszy i zachowania pozostałych właściwości prezentacji. Bez odpowiedniej manipulacji dany kontrast nie będzie możliwe jego testowanie w analizie konfirmacyjnej. H1 jest jedyną hipotezą pierwszorzędową; H2 jest drugorzędowa, z nominalnym 95-procentowym przedziałem ufności bez odrębnej deklaracji potwierdzenia. H3a i H3b pozostają poza eksperymentem podstawowym.
 
-Przewidywania H1 i H2 wynikają z postulowanej oszczędności wyszukiwania oraz ograniczeń zasobów poznawczych \parencite{ref01,ref10}. Przewidywania H3a i H3b nawiązują do badań nad trafnością i przewidywalnością adaptacji oraz zachowaniem położenia elementów menu \parencite{ref05,ref03}. Kierunek efektu w inteligentnym domu pozostaje jednak hipotezą. Konkurencyjne wyjaśnienie H1 zakłada, że koszt orientacji przewyższy oszczędność wyszukiwania. W przypadku H2 większa złożoność może nasilać niekorzystny wpływ adaptacji. W przypadku H3 użytkownik może kompensować utrudnienia kosztem czasu bez zwiększenia deklarowanych wymagań umysłowych. Dla PB4 nie zakłada się obligatoryjnej zgodności wszystkich miar ani dodatkowej hipotezy potwierdzającej.
+Przewidywania H1 i H2 wynikają z postulowanej oszczędności wyszukiwania oraz ograniczeń zasobów poznawczych \parencite{ref01,ref10}. Przewidywania H3a i H3b nawiązują do badań nad trafnością i przewidywalnością adaptacji oraz zachowaniem położenia elementów menu \parencite{ref05,ref03}. Kierunek efektu w inteligentnym domu pozostaje jednak hipotezą. Konkurencyjne wyjaśnienie H1 zakłada, że koszt orientacji przewyższy oszczędność wyszukiwania. W przypadku H2 większa złożoność może nasilać niekorzystny wpływ adaptacji. W przypadku H3 użytkownik może kompensować utrudnienia kosztem czasu bez zwiększenia deklarowanych wymagań umysłowych. Dla PB4 nie zakłada się koniecznej zgodności wszystkich miar ani dodatkowej hipotezy potwierdzającej.
 
 \subsection{Konstrukty i proponowana operacjonalizacja}
 
@@ -181,7 +183,7 @@ Dla każdego testowalnego kontrastu należy przedstawić oszacowanie i przedzia�
 
 Znaczenie praktyczne należy oceniać oddzielnie od zgodności statystycznej. Dla H1 proponuje się ustalenie minimalnej korzystnej różnicy $\delta>0$ w jednostkach wybranej skali. Przedział ufności leżący w całości poniżej $-\delta$ przemawiałby za efektem przekraczającym tę granicę. Wartość $\delta$ wymaga uzasadnienia przed badaniem, podobnie jak ewentualne granice akceptowalnego pogorszenia wykonania. Brak istotności nie będzie dowodem równoważności ani bezpieczeństwa. Jeżeli niższym wymaganiom umysłowym towarzyszyć będzie pogorszenie wykonania, należy rozpatrywać ten kompromis oddzielnie, bez automatycznego wniosku o ogólnej korzyści.
 
-Przyjęto projektowo punkt końcowy, estymand, zasady obsługi braków, minimalną różnicę praktyczną 5 punktów i wstępną liczebność próby. Ostateczne N oraz zamrożenie protokołu wymagają kalibracji i wymaganych zgód. Wyniki symulacji nie będą samodzielnym dowodem skuteczności w rzeczywistym mieszkaniu ani w populacji klinicznej.
+Przyjęto projektowo punkt końcowy, estymand, zasady obsługi braków, minimalną różnicę praktyczną 5 punktów i wstępną liczebność próby. Ostateczne N oraz zamrożenie protokołu wymagają kalibracji oraz uzyskania odpowiednich zgód. Wyniki symulacji nie będą samodzielnym dowodem skuteczności w rzeczywistym mieszkaniu ani w populacji klinicznej.
 
 \section{Materiał i metody}
 
@@ -197,13 +199,13 @@ Proponuje się podstawowy schemat $2\times2$ z pomiarami powtarzanymi: interfejs
 
 Planowana populacja obejmuje osoby dorosłe zdolne do samodzielnego korzystania z podstawowego interfejsu ekranowego i rozumienia instrukcji zadania. Rekrutacja może mieć charakter dogodnościowy, co wymaga jawnego wskazania ograniczonej reprezentatywności próby. Przed jej rozpoczęciem należy określić przedział wieku, kryteria włączenia i wyłączenia, potrzeby związane z dostępnością, doświadczenie w korzystaniu z systemów Smart Home oraz sposób dokumentowania ewentualnej rezygnacji. Nie zakłada się automatycznie, że wyniki dla młodych dorosłych będą dotyczyć osób starszych albo osób z trudnościami poznawczymi.
 
-Pilotaż obejmie 20 osób niezależnych od próby głównej (dwie lub trzy na slot, 80 planowanych prób). Punktem odniesienia jest kompletne dane 48 uczestników badania głównego i planowana rekrutacja 60 osób (siedem pełnych bloków i cztery zrównoważone sloty). Finalne N ustala się przed zamrożeniem na podstawie pilotażu i symulacji modelu docelowego. Nie są to dane empiryczne ani zatwierdzona ostateczna liczebność próby.
+Pilotaż obejmie 20 osób niezależnych od próby głównej (dwie lub trzy na slot, 80 planowanych prób). Punktem odniesienia są kompletne dane 48 uczestników badania głównego i planowana rekrutacja 60 osób (siedem pełnych bloków i cztery zrównoważone sloty). Ostateczną liczebność próby ustala się przed zamrożeniem na podstawie pilotażu i symulacji modelu docelowego. Nie są to dane empiryczne ani zatwierdzona ostateczna liczebność próby.
 
 Proponuje się rekrutację osób pełnoletnich zdolnych do świadomego wyrażenia zgody i wykonania zadania z przewidzianymi dostosowaniami. Kryteria powinny dotyczyć możliwości funkcjonalnych, nie automatycznego wykluczania na podstawie diagnozy. Uczestnicy pilotażu nie powinni wchodzić do próby głównej.
 
 \subsection{Zmienne i kontrola warunków}
 
-Główną zmienną niezależną jest wariant interfejsu. W S wszystkie funkcje mają neutralną prezentację. W A funkcja zgodna z jawną regułą stanu i celu zostaje wyróżniona bez przemieszczania kontrolek, ukrywania funkcji ani skracania ścieżki nawigacji. Treść, geometria, dostępność działań i stany początkowe są identyczne dla porównywanych wariantów scenariusza.
+Główną zmienną niezależną jest wariant interfejsu. W S wszystkie funkcje są prezentowane w sposób neutralny. W A funkcja zgodna z jawną regułą stanu i celu zostaje wyróżniona bez przemieszczania kontrolek, ukrywania funkcji ani skracania ścieżki nawigacji. Treść, geometria, dostępność działań i stany początkowe są identyczne dla porównywanych wariantów scenariusza.
 
 Proste zadanie wymaga jednej decyzji, a złożone co najmniej trzech zależnych decyzji. Równoważność wariantów w obrębie poziomu wymaga kalibracji. Poprawność kontekstu będzie oznaczać zgodność wybranego wariantu prezentacji z wcześniej ustaloną regułą referencyjną dla danego scenariusza. Stabilność układu można opisać udziałem podstawowych kontrolek, których położenie pozostaje niezmienne. Należy rejestrować wersję interfejsu i reguł adaptacji, kolejność zadań, znajomość systemów Smart Home, typ urządzenia wejściowego oraz wszelkie odstępstwa od protokołu.
 
@@ -213,13 +215,13 @@ Każdy scenariusz powinien definiować stan początkowy, cel, zbiór dostępnych
 
 Zakłada się wykorzystanie symulatora Smart Home 2D działającego na komputerze z ekranem i standardowym urządzeniem wskazującym. Zaimplementowano lokalny demonstrator referencyjny w Pythonie z interfejsem Tkinter, deterministycznym odtwarzaniem zdarzeń, monotonicznym zegarem oraz transakcyjnym zapisem SQLite. Konfiguracja docelowego stanowiska nie została jeszcze zakwalifikowana. Dokumentacja przyszłej aparatury powinna obejmować parametry ekranu, rozdzielczość, sposób obsługi, wersję symulatora, opis scenariuszy i zestaw jawnych reguł adaptacji. Przed użyciem konieczne będą testy zgodności rejestrowanych zdarzeń z faktycznymi działaniami użytkownika oraz ocena dostępności i równoważności obu interfejsów.
 
-Przewidywany eksperyment nie wymaga z definicji EEG, okulografii, kamer ani czujników biometrycznych. Ewentualne użycie takich urządzeń stanowiłoby osobną decyzję metodologiczną, wymagającą wskazania uzasadnienia, walidacji technicznej i dodatkowej oceny prywatności. Nie deklaruje się dostępności ani zweryfikowanego działania żadnego urządzenia pomiarowego.
+Przewidywany eksperyment nie wymaga z definicji EEG, okulografii, kamer ani czujników biometrycznych. Ewentualne użycie takich urządzeń stanowiłoby osobną decyzję metodologiczną, wymagającą przedstawienia uzasadnienia, walidacji technicznej i dodatkowej oceny prywatności. Nie deklaruje się dostępności ani zweryfikowanego działania żadnego urządzenia pomiarowego.
 
 Przed badaniem należy sprawdzić osiągalność celu w każdym wariancie, zgodność prezentacji z regułami, stabilność kontrolek w S, A i B, reset symulacji oraz poprawność pomiaru czasu. Symulator powinien rozdzielać model urządzeń, reguły kontekstowe, prezentację i rejestr zdarzeń. Dla podstawowych wariantów S i A wykonano automatyczne testy symulatora, interfejsu, akwizycji i kwalifikacji programowej; ich zakres i ograniczenia przedstawiono w sekcji wyników. Warianty dodatkowe B i C nie należą do odebranego demonstratora.
 
 \subsection{Pomiary i jakość danych}
 
-Proponowany punkt końcowy to ocena \textit{mental demand} NASA-TLX \parencite{ref06} w skali 0--100 co 5 punktów, bezpośrednio po każdej rozpoczętej próbie, również nieukończonej, o ile uczestnik chce i może odpowiedzieć. Pomiar poprzedza informację zwrotną. Polskie brzmienie i kotwice skali należy zweryfikować na podstawie źródła, a przy braku odpowiedniej wersji udokumentować tłumaczenie i weryfikację dwujęzyczną. Nie deklaruje się walidacji językowej bez dowodu ani nie oblicza globalnego NASA-TLX. Oceny nie utożsamia się z całym obciążeniem poznawczym.
+Proponowany punkt końcowy to ocena \textit{mental demand} NASA-TLX \parencite{ref06} w skali 0--100 co 5 punktów, bezpośrednio po każdej rozpoczętej próbie, również nieukończonej, o ile uczestnik chce i może odpowiedzieć. Pomiar poprzedza informację zwrotną. Polskie brzmienie i kotwice skali należy zweryfikować na podstawie źródła, a przy braku odpowiedniej wersji udokumentować tłumaczenie i weryfikację dwujęzyczną. Nie deklaruje się walidacji językowej bez dowodu ani nie oblicza ogólnego wyniku NASA-TLX. Oceny nie utożsamia się z całym obciążeniem poznawczym.
 
 Wyniki drugorzędowe obejmują odsetek ukończonych scenariuszy, liczbę błędów krytycznych oraz czas. Logi zdarzeń mogą wspierać interpretację kosztu wyszukiwania i ponownej orientacji, lecz nie wystarczą do potwierdzenia mediacji. Odrębnej skali użyteczności nie włącza się do podstawowego protokołu.
 
@@ -237,7 +239,7 @@ Proponuje się losowe przypisanie do zrównoważonych sekwencji wariantów i rot
 
 \subsection{Ochrona uczestników i ograniczenia etyczne}
 
-Przed rekrutacją należy ustalić, czy projekt wymaga opinii właściwej komisji etycznej oraz jakie zgody i obowiązki prawne są niezbędne w danej jednostce. Brak potwierdzonego rozstrzygnięcia nie może być przedstawiany jako uzyskana zgoda. Uczestnictwo powinno być dobrowolne, z możliwością przerwania zadania bez negatywnych konsekwencji. Instrukcje muszą ograniczać presję osiągnięć i uwzględniać ryzyko zmęczenia, frustracji oraz niedostępności interfejsu.
+Przed rekrutacją należy ustalić, czy projekt wymaga opinii właściwej komisji etycznej oraz jakie zgody i obowiązki prawne są niezbędne w danej jednostce. Brak potwierdzonego rozstrzygnięcia nie może być przedstawiany jako uzyskana zgoda. Uczestnictwo powinno być dobrowolne, z możliwością przerwania zadania bez negatywnych konsekwencji. Instrukcje muszą ograniczać presję na osiągnięcie dobrego wyniku i uwzględniać ryzyko zmęczenia, frustracji oraz niedostępności interfejsu.
 
 Projekt ochrony danych powinien opierać się na minimalizacji zakresu informacji, rozdzieleniu danych kontaktowych od pseudonimizowanych zapisów sesji, ograniczeniu dostępu i określeniu retencji. Należy ustalić podstawę prawną przetwarzania oraz procedurę realizowania praw uczestników. Jeżeli zbierane byłyby dane dotyczące zdrowia lub inne szczególne kategorie danych osobowych, wymagałoby to odrębnego uzasadnienia i zabezpieczeń. Nie ma obecnie udokumentowanego zbioru danych uczestników ani potwierdzonej zgody etycznej.
 
@@ -257,7 +259,7 @@ Kontrola jakości będzie obejmować sprawdzenie unikalności identyfikatorów p
 
 \subsection{Pierwszorzędowy punkt końcowy i estymand}
 
-Proponowanym wynikiem pierwszorzędowym jest ocena wymagań umysłowych NASA-TLX (\textit{mental demand}, 0--100). Estymand stanowi średnia różnica A minus S dla przypisanych prób przy prawidłowej adaptacji i stabilnym układzie. Ujemny kontrast oznacza niższe deklarowane wymagania umysłowe, nie automatycznie niższe całe obciążenie poznawcze. Wersja językowa narzędzia pozostaje do zatwierdzenia.
+Proponowanym wynikiem pierwszorzędowym jest ocena wymagań umysłowych NASA-TLX (\textit{mental demand}, 0--100). Estymand stanowi średnia różnica A minus S dla przypisanych prób przy prawidłowej adaptacji i stabilnym układzie. Ujemny kontrast oznacza niższe deklarowane wymagania umysłowe, nie automatycznie mniejsze ogólne obciążenie poznawcze. Wersja językowa narzędzia pozostaje do zatwierdzenia.
 
 Proponowana populacja obejmuje pełnoletnie osoby zdolne do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami. Przyjęto równe wagi uczestników i scenariuszy w obrębie poziomu złożoności. Przed akwizycją trzeba uzasadnić minimalną różnicę praktyczną, liczebność i założenia dotyczące braków danych.
 
@@ -326,7 +328,7 @@ Kod, parametry i dowody powyższych obliczeń zachowano w dokumentacji techniczn
 
 \subsection{Stan dowodów empirycznych}
 
-Artykuł pozostaje szkicem koncepcyjnym (IDEA / SOURCE\_PLANNED\_ARTICLE). Nie udokumentowano obserwacji uczestników, kwalifikacji docelowego stanowiska, zamrożenia protokołu ani wymaganych zgód. Kwalifikacja wymaga 30 prób technicznych i 5 rozgrzewkowych na parę scenariusz--wariant, p95 callback--idle nie więcej niż 50~ms, bezwzględnej różnicy median A--S nie więcej niż 10~ms w każdym scenariuszu, zera utraconych rekordów oraz wiarygodnego pomiaru fizycznego z budżetem błędu nie większym niż 100~ms (10\% roboczej różnicy czasu 1~s). Wyniki historyczne nie zastępują tej kwalifikacji. Nie ma podstaw do oszacowania efektu adaptacji na Mental Demand, błędy lub czas wykonania przez użytkownika ani do rozstrzygnięcia H1 i H2.
+Artykuł pozostaje szkicem koncepcyjnym (IDEA / SOURCE\_PLANNED\_ARTICLE). Nie udokumentowano obserwacji uczestników, kwalifikacji docelowego stanowiska, zamrożenia protokołu ani wymaganych zgód. Kwalifikacja wymaga 30 prób technicznych i 5 rozgrzewkowych na parę scenariusz--wariant, p95 callback--idle nie więcej niż 50~ms, bezwzględnej różnicy median A--S nie więcej niż 10~ms w każdym scenariuszu, zera utraconych rekordów oraz wiarygodnego pomiaru fizycznego z budżetem błędu nie większym niż 100~ms (10\% roboczej różnicy czasu 1~s). Wyniki historyczne nie zastępują tej kwalifikacji. Nie ma podstaw do oszacowania wpływu adaptacji na wymagania umysłowe (Mental Demand), błędy lub czas wykonania przez użytkownika ani do rozstrzygnięcia H1 i H2.
 
 \section{Dyskusja i ograniczenia}
 
