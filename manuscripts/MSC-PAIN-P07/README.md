@@ -22,6 +22,18 @@ Symulacja wykonana w Pythonie 3.12.14, NumPy 2.3.5 i SciPy 1.17.0. Ziarno 202611
 
 Sprawdzono cztery testy regresyjne symulacji, dwa testy spójności katalogu ARC oraz kompilację LaTeX z BibTeX. Przejrzano sześć stron PDF, w tym dwa rysunki TikZ, tabelę mocy i bibliografię. Lokalna kompilacja użyła stylu natbib abbrvnat. Ostateczne formatowanie należy dostosować do wybranego czasopisma.
 
+## Shared research resources
+
+[Kanoniczny rejestr zasobów](../../docs/arc-pain/resource-register.csv) określa rolę, źródło i proweniencję każdego odnośnika. Powiązania dokumentują kontekst lub odtwarzalność, nie nowe wyniki empiryczne. Zob. [granice wkładów programu](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).
+
+- [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
+- [Historical survey design options](../../docs/arc-pain/legacy/docs/ONLINE_SURVEY_EXTENSION_MATRIX.md) (`PAIN-R044`).
+- [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).
+- [P02 historical choice-study option](../MSC-PAIN-P02/ONLINE_CHOICE_STUDY_OPTION.md) (`PAIN-R118`).
+- [P02 draft model-identification protocol](../MSC-PAIN-P02/protocol.yaml) (`PAIN-R119`).
+
+Wykorzystanie kontekstu naukowego nie zastępuje odrębnego protokołu, danych ani walidacji planowanego badania.
+
 ## Aktualny stan (2026-12-05)
 
 Szkic prerejestracji, instrukcje i słownik danych; 9000 syntetycznych replikacji mocy. N=320/640 robocze, pilotaż N=20 niewykonany. Bez rekrutacji, zgód i rejestracji. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P07.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

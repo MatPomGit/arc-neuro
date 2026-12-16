@@ -8,7 +8,7 @@
 
 
 **Publication classification:** **EMPIRICAL — SECONDARY ONLY, planned conditional meta-analysis**.  
-**Current stage:** Conditional secondary-data meta-analysis protocol; no extracted effect dataset or pooled analysis. Not submitted.  
+**Current stage:** Secondary-evidence review protocol; qualitative synthesis selected on 2026-12-13, quantitative pooling deferred pending a comparable-effect audit. No extracted effect dataset or pooled analysis. Not submitted.  
 **Human participant recruitment:** **NO**.  
 **New human empirical results in this paper:** **NONE**.
 
@@ -40,7 +40,7 @@ Does the apparent failure of arguments concern factual updating, normative posit
 
 ## Revised methods
 
-Secondary meta-analysis from existing publications (conditional), preregistered coding, dependent-effect modeling, risk-of-bias and sensitivity; no recruitment.
+Structured qualitative synthesis from published studies, independent screening, risk-of-bias assessment and sensitivity to inclusion decisions. Paired-effect meta-analysis remains conditional on verified comparable effects; no recruitment.
 
 ## Novelty and boundaries
 
@@ -50,6 +50,23 @@ See [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERA
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
 
+## Shared research resources
+
+The [canonical resource register](../../docs/arc-pain/resource-register.csv) specifies the role, source and provenance of each linked resource. Links provide context or technical traceability, not new empirical results. See the [programme contribution boundaries](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).
+
+- [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
+- [Targeted literature review](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md) (`PAIN-R018`).
+- [Literature and evidence matrix](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) (`PAIN-R019`).
+- [Historical survey design options](../../docs/arc-pain/legacy/docs/ONLINE_SURVEY_EXTENSION_MATRIX.md) (`PAIN-R044`).
+- [Statistical reporting policy](../../docs/arc-pain/legacy/docs/statistical_reporting_policy.md) (`PAIN-R059`).
+- [Historical source statistics](../../docs/arc-pain/legacy/docs/statistics/EVIDENCE_STATISTICS.csv) (`PAIN-R060`).
+- [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).
+- [Legacy claim ledger](../../docs/arc-pain/legacy/research/claim_ledger.yaml) (`PAIN-R069`).
+- [Legacy evidence registry](../../docs/arc-pain/legacy/research/evidence_registry.yaml) (`PAIN-R075`).
+- [Legacy literature search ledger](../../docs/arc-pain/legacy/research/literature_search_log.yaml) (`PAIN-R076`).
+- [P04 historical correction-study option](ONLINE_CORRECTION_STUDY_OPTION.md) (`PAIN-R121`).
+- [P08 prospective correction experiment](../MSC-PAIN-P08/study.md) (`PAIN-R127`).
+
 ## Aktualny stan (2026-12-05)
 
-Protokół i warunkowa bramka wykonalności; schemat ekstrakcji bez rekordów. Brak metaanalizy; P08 posiada własny eksperyment. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P04.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
+Protokół i warunkowa bramka wykonalności; schemat ekstrakcji bez rekordów. Brak metaanalizy; P08 posiada odrębny plan eksperymentu, jeszcze niewykonany. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P04.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

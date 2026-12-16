@@ -56,7 +56,7 @@ The full manuscripts live in distinct folders. P01–P06 use separate LaTeX sect
 1. P01: odbiór istniejącej teorii, niezależna nowość i pozostałe pełne teksty.
 2. P02: odbiór wykonanych audytów i normalizacji, tylko brakujące kontrole oraz reprodukcja wydaniowa.
 3. P03: formalne wyszukiwanie i selekcja, wykorzystanie wykonanych ekstrakcji.
-4. P04: ocena wykonalności sparowanych efektów; synteza ilościowa wyłącznie po GO.
+4. P04: synteza jakościowa zgodnie z decyzją 2026-12-13; ocena wykonalności sparowanych efektów i ewentualna synteza ilościowa wyłącznie po GO.
 5. P05: wypełnienie macierzy dowodowej i odbiór krytycznej syntezy.
 6. P06: wykorzystanie istniejącej siatki polityk i prototypu; ODD, brakujące ablacje i odporność.
 

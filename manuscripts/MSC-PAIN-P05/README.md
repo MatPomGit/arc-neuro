@@ -50,6 +50,21 @@ See [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERA
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
 
+## Shared research resources
+
+The [canonical resource register](../../docs/arc-pain/resource-register.csv) specifies the role, source and provenance of each linked resource. Links provide context or technical traceability, not new empirical results. See the [programme contribution boundaries](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).
+
+- [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
+- [Literature and evidence matrix](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) (`PAIN-R019`).
+- [Statistical reporting policy](../../docs/arc-pain/legacy/docs/statistical_reporting_policy.md) (`PAIN-R059`).
+- [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).
+- [Citation verification records](../../docs/arc-pain/legacy/research/citation_verification.csv) (`PAIN-R068`).
+- [Legacy claim ledger](../../docs/arc-pain/legacy/research/claim_ledger.yaml) (`PAIN-R069`).
+- [Legacy evidence registry](../../docs/arc-pain/legacy/research/evidence_registry.yaml) (`PAIN-R075`).
+- [P01 theory and construct distinctions](../MSC-PAIN-P01/study.md) (`PAIN-R117`).
+- [P05 contrast-by-construct evidence-matrix template](evidence_matrix.csv) (`PAIN-R123`).
+- [P10 prospective rubric validation](../MSC-PAIN-P10/study.md) (`PAIN-R129`).
+
 ## Aktualny stan (2026-12-05)
 
 Szkic krytycznej syntezy; macierz dowodowa jest szablonem bez rekordów. P10 waliduje rubrykę, nie zastępuje syntezy P05. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P05.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
