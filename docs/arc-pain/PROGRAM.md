@@ -8,6 +8,10 @@ Ten plik jest kanonicznym indeksem dziesięciu artykułów P01–P10, niezależn
 
 Bez zmian w danych, modelach, hipotezach, autorstwie i decyzjach naukowych. Historyczne ścieżki i identyfikatory w rejestrach dowodowych zachowano; rozwiązuje je [audyt ścieżek](legacy/scripts/audit_research.py). Wersje sprzed przeniesienia są dostępne w [migawce Git 3811bce](https://github.com/MatPomGit/arc-neuro/tree/3811bcee84951cb98197af4019de7bd72582c784). Z dawnego katalogu zachowano wszystkie 104 pozostałe pliki; jedyny identyczny duplikat to pełny tekst CC BY 4.0, dostępny w [głównej licencji repozytorium](../../LICENSES/CC-BY-4.0.txt). Testy obu współdzielonych zestawów pozostają w obowiązkowym CI; zob. [runbook](legacy/docs/runbook.md).
 
+### Rejestr zasobów (v1.0.0, 2026-12-16)
+
+[Rejestr powiązań zasobów](resource-register.csv) obejmuje 104 przeniesione pliki oraz 12 dokumentów dodanych w PR #168. Jest to kanoniczny indeks lokalizacji i zakresów, nie nowy rejestr twierdzeń ani dowodów. `applicable_articles` wskazuje uzasadniony zakres tematyczny, także historyczny, a nie potwierdzone wykorzystanie ani wynik badania. Statusy opisują rolę zasobu; status dowodu pozostaje w jego źródle. Identyfikatory zasobów są trwałe. Puste pola źródłowe oznaczają nowy dokument programu; przy kontynuacjach wskazują oryginalny plik rodzicielski i jego Git blob SHA sprzed migracji. [Historyczny indeks artefaktów](legacy/docs/RESEARCH_ARTIFACT_INDEX.md) zachowuje datowaną proweniencję i nie jest drugim aktualnym rejestrem. Sam CSV nie jest pozycją inwentarza.
+
 ## Fundamental question
 
 How can experience or expectation of suffering produce (i) self-punitive norms, (ii) demands for unnecessarily painful treatment of innocent others, (iii) justified justice restoration toward wrongdoers, or (iv) compassion and burden relief? **Self-directed suffering deservingness (SSD) -> moralized hardship (MH) -> interpersonal suffering norms (ISN) -> avoidable suffering imposition (OSI)** is one *untested candidate path*, not a law.
