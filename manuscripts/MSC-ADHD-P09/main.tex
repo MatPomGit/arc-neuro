@@ -34,6 +34,9 @@ Proponowana miara główna to różnica między kontekstami w medianie bezwzglę
 
 Analiza zgodności metod pomiaru wymaga jawnego oszacowania różnic między pomiarami (Bland \& Altman, 1986). Pomiar w różnych kontekstach wymaga rozdzielenia wpływu urządzenia od zmian badanego zachowania (Shiffman et al., 2008).
 
+\subsection{Znaczenie dotychczasowych badań dla projektu}
+Bland i Altman odróżniają zgodność metod od korelacji wyników: dwie metody mogą dawać silnie skorelowane wyniki mimo rozbieżności ważnych praktycznie. W projekcie przyjęto analogiczny cel pomiarowy, lecz zdefiniowano własny kontrast na podstawie bezwzględnych rozbieżności sparowanych czasów. Nie należy utożsamiać go z klasycznymi granicami zgodności ani uznawać jednego toru za wzorzec kliniczny bez odrębnej kwalifikacji.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -44,11 +47,14 @@ H1. Bezwzględna różnica czasu wznowienia wyznaczanego na dwóch urządzeniach
 
 Pierwszorzędowy wskaźnik: różnica między kontekstami w medianie bezwzględnych rozbieżności czasów wznowienia.
 
-Te same dwa tory pomiarowe mają rejestrować równocześnie ten sam epizod u danego uczestnika, w obu kontekstach, z porównywalnymi zadaniami i równoważoną kolejnością warunków. Czas recovery oznacza czas od początku monitorowania do pierwszego wejścia w sekwencję stabilnego powrotu, potwierdzonego retrospektywnie, w milisekundach. Czas potwierdzenia jest odrębną miarą. Oba tory muszą stosować tę samą definicję wyniku i wspólną skalę czasu. W testach syntetycznych planuje się wspólny horyzont 20000 ms, aktualizacje co 1000 ms i trzy kolejne kwalifikujące aktualizacje; ostatnie potwierdzalne wejście następuje w 18000 ms. Zmiana częstotliwości próbkowania nie zmienia definicji stabilności. Zmiany definicji analizuje się oddzielnie. Populacja, liczebność, sprzęt i parametry pomiaru pozostają nieustalone.
+Te same dwa tory pomiarowe mają rejestrować równocześnie ten sam epizod u danego uczestnika, w obu kontekstach, z porównywalnymi zadaniami i równoważoną kolejnością warunków. Czas powrotu do celu wyraża się w milisekundach od rozpoczęcia monitorowania do pierwszego wejścia w sekwencję stabilnego powrotu, stwierdzanego retrospektywnie. Czas potwierdzenia jest odrębną miarą. Oba tory muszą stosować tę samą definicję wyniku i wspólną skalę czasu. W testach syntetycznych planuje się wspólny horyzont 20000 ms, aktualizacje co 1000 ms i trzy kolejne kwalifikujące aktualizacje; ostatnie potwierdzalne wejście następuje w 18000 ms. Zmiana częstotliwości próbkowania nie zmienia definicji stabilności. Zmiany definicji analizuje się oddzielnie. Populacja, liczebność, sprzęt i parametry pomiaru pozostają nieustalone.
 
 Dla ważnej pary oznaczono różnicę $d=T_B-T_A$. Kontrast główny to $D=M_1-M_0$, gdzie $M_c$ jest ważoną medianą $|d|$ w kontekście $c$ (0: kontrolowany, 1: mobilny). Uczestnicy z co najmniej jedną ważną parą obserwowanych czasów w obu kontekstach mają jednakowe wagi, rozdzielone równo między ich ważne pary w każdym kontekście. Estymand jest warunkowy względem dostępności tych par.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+
+\subsection{Porównywalność obserwacji}
+Para dotyczy wspólnego epizodu, a nie dwóch pomiarów z podobnych prób. Porównywalny czas wymaga zgodności skali czasu oraz identycznej reguły wykrywania i potwierdzania stabilnego powrotu. Różnice wynikające z pominiętych aktualizacji mogą odzwierciedlać dostępność lub rozdzielczość pomiaru, a nie różnicę w rzeczywistym zachowaniu uczestnika.
 
 \section{Plan analizy}
 
@@ -56,7 +62,10 @@ Planowany dwustronny 95\% przedział ufności dla $D$ wykorzystuje 5000 replikac
 
 Roboczy margines do testów syntetycznych wynosi 500 ms dla różnic bezwzględnych i 250 ms dla zmiany mediany. Są to parametry projektowe, nie zatwierdzone progi badania. Udział zgodnych par szacuje się jako średnią udziałów u uczestników. Przy niezależnych, reprezentatywnie dobranych blokach uczestników i $n\geq2$ stosuje się konserwatywny 95\% przedział Hoeffdinga o promieniu $\sqrt{\log(40)/(2n)}$, ograniczony do przedziału $[0,1]$. Kryterium kandydackie wymaga dolnej granicy tego przedziału co najmniej 0,95 w obu kontekstach oraz niezdegenerowanego 90\% przedziału dla $D$ wewnątrz drugiego marginesu. Dodatkowe bramki opisowe w każdym kontekście to dostępność dwóch ważnych statusów co najmniej 90\% kwalifikowanych epizodów i rozbieżność obserwowany/cenzorowany najwyżej 5\% par z dwoma ważnymi statusami. Zerowy mianownik nie spełnia bramki. Kryteria dotyczą stabilności czasów w ważnych parach, nie pełnej wymienności systemów. Przed akwizycją progi wymagają uzasadnienia i zamrożenia.
 
-Cenzorowanie, brak lub nieważność pomiaru oraz przerwanie bezpieczeństwa są odrębnymi statusami. Przerwanie bezpieczeństwa jest również niezależną flagą po obserwowanym powrocie. Nie imputuje się czasów cenzorowanych ani brakujących w analizie głównej. Raport obejmie pełne mianowniki, dostępność par i analizę wrażliwości na selekcję oraz jakość. Projekt pozostaje prospektywny; szczegółowy plan, kryteria kwalifikacji i decyzje przed badaniem określa dokumentacja projektu.
+Cenzorowanie, brak lub nieważność pomiaru oraz przerwanie bezpieczeństwa są odrębnymi statusami. Przerwanie bezpieczeństwa odnotowuje się również za pomocą odrębnego wskaźnika po zaobserwowanym powrocie. Nie imputuje się czasów cenzorowanych ani brakujących w analizie głównej. Raport obejmie pełne mianowniki, dostępność par i analizę wrażliwości na selekcję oraz jakość. Projekt pozostaje prospektywny; szczegółowy plan, kryteria kwalifikacji i decyzje przed badaniem określa dokumentacja projektu.
+
+\section{Eksperyment i zakres weryfikacji}
+W syntetycznym odtworzeniu T03 sprawdzono między innymi parowanie, mianowniki, ważenie uczestników i nierozstrzygającą sytuację ze zdegenerowaną niepewnością. Są to dowody wykonania procedury na kontrolowanym śladzie. Nie uzyskano wyniku porównania urządzeń. Tolerancji roboczych z symulacji nie należy traktować jako zwalidowanych progów praktycznych.
 
 \section{Wyniki}
 

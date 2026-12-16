@@ -34,6 +34,8 @@ Proponowana miara główna to różnica makro-F1 między dwoma poziomami oświet
 
 Mobilny pomiar spojrzenia wykorzystuje obraz z kamery przedniej (Krafka et al., 2016). Przenoszenie modelu między warunkami wymaga osobnej oceny klasyfikacji i jej pewności (Guo et al., 2017).
 
+Praca Krafki i współautorów (2016) dotyczy estymacji współrzędnych spojrzenia; w grze odpowiednikiem decyzji jest jednak przypisanie do regionu. Odchylenie tej samej wielkości może pozostawić klasyfikację bez zmian w środku obszaru albo zmienić ją tuż przy granicy. Praca Guo i współautorów (2017) dodatkowo uzasadnia osobne traktowanie trafności decyzji i jej pewności. Żadna z tych prac nie dostarcza wyniku dla regionów ani urządzeń ocenianych w P03.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -46,16 +48,22 @@ Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfik
 
 Pierwszorzędowy wskaźnik: różnica makro-F1 między dwoma poziomami oświetlenia.
 
-Rozkład prób i przypisanie regionów ustali się względem zsynchronizowanej referencji. Główny kontrast obejmie wszystkie uprzednio kwalifikowane próby, z raportowaniem braku klasyfikacji oraz przedziałami otrzymanymi przez bootstrap po osobach. Trudność rozróżnienia regionów sąsiadujących będzie analizowana oddzielnie.
+Rozkład prób i przypisanie regionów ustali się względem zsynchronizowanej referencji. Główny kontrast obejmie wszystkie uprzednio kwalifikowane próby, z raportowaniem braku klasyfikacji oraz przedziałami otrzymanymi przez bootstrap na poziomie uczestników. Trudność rozróżnienia regionów sąsiadujących będzie analizowana oddzielnie.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+
+\subsection{Uzasadnienie operacjonalizacji}
+Regiony, przypisania graniczne i referencyjny układ współrzędnych ustala się przed oceną, aby zmiana oświetlenia nie prowadziła do zmiany definicji zadania. Synchronizacja łączy przewidywanie z regionem wynikającym z niezależnego pomiaru. Raport odróżnia zamianę dwóch klas od niewydania klasyfikacji. Rozkład błędów pomiędzy regionami sąsiadującymi pomaga opisać, czy pomyłki skupiają się przy granicach.
 
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
 
 \subsection{Decyzja projektowa}
-Wybrano różnicę makro-F1 (słabe minus dobre oświetlenie) na telefonie rozwojowym, ale odłożonych osobach, jako główny kontrast H1. H2 to różnica tych kontrastów między telefonem odłożonym i rozwojowym; dwa egzemplarze nie reprezentują populacji modeli telefonów. ROI i regułę granic zamrozić przed dopasowaniem. Referencję uzyskać niezależnie od ocenianego gaze, z synchronizacją; brak prawdziwej etykiety pozostaje nieocenialnością, natomiast abstencja przy ważnej etykiecie stanowi FN dla tej klasy i nie jest usuwana z mianownika makro-F1. Raportować pełną macierz z kolumną abstencji, pokrycie, przypadki braków i per-klasowe F1. Niezależne osoby w teście, zrównoważona kolejność warunków, bootstrap osób z całymi warunkami; nie estymować CI z klatek. Poziomy oświetlenia mierzyć fizycznie i ustalić podczas kwalifikacji, bez arbitralnych progów lux na podstawie wyników. Odrębność od punktowego błędu P01 i selekcji P02 pozostaje warunkiem T01.
+Wybrano różnicę makro-F1 (słabe minus dobre oświetlenie) na telefonie używanym na etapie rozwoju, lecz u osób wyłączonych z tego etapu, jako główny kontrast H1. H2 to różnica tych kontrastów między telefonem odłożonym i rozwojowym; dwa egzemplarze nie reprezentują populacji modeli telefonów. ROI i regułę granic zamrozić przed dopasowaniem. Referencję uzyskać niezależnie od ocenianego pomiaru spojrzenia, z synchronizacją; brak prawdziwej etykiety pozostaje nieocenialnością, natomiast abstencja przy ważnej etykiecie stanowi FN dla tej klasy i nie jest usuwana z mianownika makro-F1. Raportować pełną macierz z kolumną abstencji, pokrycie, przypadki braków i per-klasowe F1. Niezależne osoby w teście, zrównoważona kolejność warunków, bootstrap osób z całymi warunkami; nie estymować CI z klatek. Poziomy oświetlenia mierzyć fizycznie i ustalić podczas kwalifikacji, bez arbitralnych progów lux na podstawie wyników. Odrębność od punktowego błędu P01 i selekcji P02 pozostaje warunkiem T01.
+
+\subsection{Zakres planowanej weryfikacji}
+Kontrast H1 zdefiniowano dla poziomów oświetlenia na jednym określonym urządzeniu i dla osób nieuwzględnionych przy dopasowaniu. Kontrast H2 odnosi różnicę między oświetleniami do drugiego egzemplarza, a nie do populacji telefonów. Makro-F1 podsumowuje wyniki z jednakowym znaczeniem poszczególnych klas, dlatego obok niego interpretuje się liczebności klas oraz przypadki bez rozstrzygnięcia. Nie uzyskano dotąd danych potrzebnych do oszacowania tych kontrastów.
 
 \section{Wyniki}
 

@@ -26,13 +26,18 @@
 
 \begin{abstract}
 
-Tematem pracy jest Nasilenie objawów pourazowych a deklarowane korzystanie z generatywnej AI do wsparcia emocjonalnego: badanie przekrojowe. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wskaźnik: Asocjacyjny OR z dwustronnym 95\% CI na 1 SD PCL-5 wobec binarnego Y\_E w zdefiniowanej populacji A\_X, zgodnie z SAP pracy. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+Celem planowanego badania przekrojowego jest ocena związku między nasileniem objawów pourazowych a deklarowanym korzystaniem z generatywnej AI w celu uzyskania wsparcia emocjonalnego. Przedstawiono uzasadnienie badania, hipotezę i sposób jej weryfikacji. Zgodnie z planem analizy statystycznej główną miarą związku będzie iloraz szans dla binarnego wyniku $Y_E$, przypadający na różnicę jednego odchylenia standardowego w wyniku PCL-5 w populacji analitycznej $A_X$. Oszacowaniu będzie towarzyszył dwustronny 95-procentowy przedział ufności. Nie przedstawiono wyników empirycznych.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-PCL-5 mierzy nasilenie objawów pourazowych (Blevins et al., 2015). Badanie ustrukturyzowanego agenta tekstowego pokazuje precedens użycia narzędzia konwersacyjnego w obszarze zdrowia psychicznego (Fitzpatrick et al., 2017). Dotyczy odrębnej technologii i populacji, więc stanowi wyłącznie kontekst dla hipotezy o generatywnej AI.
+PCL-5 mierzy nasilenie objawów pourazowych (Blevins et al., 2015). Badanie ustrukturyzowanego agenta tekstowego jest przykładem wykorzystania narzędzia konwersacyjnego w obszarze zdrowia psychicznego (Fitzpatrick et al., 2017). Dotyczy odrębnej technologii i populacji, więc stanowi wyłącznie kontekst dla hipotezy o generatywnej AI.
+
+\subsection{Korzystanie ze wsparcia a efekt interwencji}
+W badaniu Woebota przydział do warunków dotyczył kontaktu z ustrukturyzowanym programem samopomocowym opartym na zasadach terapii poznawczo-behawioralnej (Fitzpatrick et al., 2017). Taki projekt pozwala pytać o wynik przypisanej interwencji, ale nie odpowiada na pytanie o to, kto sam decyduje się skorzystać z ogólnodostępnego narzędzia generatywnego. W przekrojowym badaniu młodych dorosłych w Stanach Zjednoczonych deklarowane korzystanie z generatywnych chatbotów w celu wsparcia psychicznego wiązało się z nasileniem objawów depresyjnych i lękowych (Russell et al., 2026). Związki w tej populacji nie wyznaczają jednak związku z nasileniem objawów pourazowych ani nie przesądzają o jego kierunku przyczynowym.
+
+PCL-5 jest samoopisowym pomiarem objawów, a nie niezależnym rozpoznaniem klinicznym. Początkowa ocena właściwości psychometrycznych objęła osoby studiujące z doświadczeniem zdarzeń urazowych (Blevins et al., 2015). Dostarcza ona uzasadnienia do pomiaru nasilenia objawów, lecz nie gwarantuje identycznych właściwości skali w każdej populacji. Pytanie badawcze dotyczy konkretnego związku między stopniem nasilenia objawów a deklaracją zachowania, nie tego, czy chatbot jest skuteczną terapią.
 
 \section{Cel i pytania badawcze}
 
@@ -42,21 +47,26 @@ Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfik
 
 \section{Materiał i metody}
 
-Pierwszorzędowy wskaźnik: iloraz szans deklarowanego użycia na jedno odchylenie standardowe wyniku PCL-5.
+Pierwszorzędowy wskaźnik: iloraz szans deklarowanego użycia przypadający na różnicę jednego odchylenia standardowego w wyniku PCL-5.
 
 Estymandem pozostaje asocjacyjny iloraz szans z dwustronnym 95-procentowym przedziałem ufności. Definicje populacji, ekspozycji i wyniku pozostają zgodne z zamrożoną specyfikacją pracy. Deklaracja użycia oraz nasilenie objawów dotyczą pomiaru przekrojowego.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
+\subsection{Schemat pomiaru i granice badania}
+Za jednostkę analizy przyjęto osobę spełniającą definicję populacji $A_X$. W jednej obserwacji przekrojowej schemat łączy samoopisowe nasilenie objawów z binarną deklaracją korzystania z generatywnej AI w celu wsparcia emocjonalnego. Źródłem operacyjnych definicji, okien odniesienia i współzmiennych jest plan analizy pracy magisterskiej. Brak odpowiedzi nie jest sam w sobie informacją o niekorzystaniu. Artykuł nie dodaje odrębnych kryteriów kwalifikacji.
+
+Schemat nie zawiera losowego przydziału, ekspozycji na rozmowę z chatbotem ani warunku kontrolnego. Nie jest eksperymentem porównującym wsparcie ze strony AI ze wsparciem człowieka. Główny kontrast dotyczy deklarowanego korzystania przy różnicy nasilenia objawów w tej samej populacji analitycznej, a nie różnicy w zmianie objawów między interwencjami. Z tego względu stwierdzony związek podlegałby również wyjaśnieniom opartym na doborze próby, pamięci i alternatywnych formach poszukiwania pomocy.
+
 \section{Plan analizy}
 
-Model regresji logistycznej oszacuje współczynnik dla standaryzowanego PCL-5 z zestawem zmiennych towarzyszących określonym w planie analizy pracy magisterskiej.
+Model regresji logistycznej szacuje współczynnik dla standaryzowanego wyniku PCL-5 z uwzględnieniem współzmiennych określonych w planie analizy pracy magisterskiej. Eksponenta współczynnika określa iloraz szans przy różnicy jednego odchylenia standardowego i ustalonych wartościach współzmiennych. Iloraz szans nie jest różnicą prawdopodobieństw ani ryzykiem względnym. Raport rozdziela liczebność populacji analitycznej od liczby osób z wyznaczonym wynikiem, aby nie interpretować braków jako niekorzystania.
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób korekty uwzględniającej wielokrotne testowanie.
 
 \section{Wyniki}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+W niniejszym pliku nie przedstawiono wyników empirycznych ani statystyk; analiz jeszcze nie przeprowadzono. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
 
 \section{Dyskusja i ograniczenia}
 
@@ -74,6 +84,8 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 Blevins, C. A., Weathers, F. W., Davis, M. T., Witte, T. K., \& Domino, J. L. (2015). The Posttraumatic Stress Disorder Checklist for DSM-5 (PCL-5): Development and initial psychometric evaluation. \textit{Journal of Traumatic Stress, 28}(6), 489--498. \url{https://doi.org/10.1002/jts.22059}\par
 \hangindent=1.27cm
 Fitzpatrick, K. K., Darcy, A., \& Vierhile, M. (2017). Delivering cognitive behavior therapy to young adults with symptoms of depression and anxiety using a fully automated conversational agent (Woebot): A randomized controlled trial. \textit{JMIR Mental Health, 4}(2), Article e19. \url{https://doi.org/10.2196/mental.7785}\par
+\hangindent=1.27cm
+Russell, A. M., Bergman, B. G., Donaldson, S. I., \& Allem, J.-P. (2026). Generative AI chatbot use for mental health support, symptoms, and help-seeking in young adults. \textit{JAMA Network Open, 9}(11), e2647599. \url{https://doi.org/10.1001/jamanetworkopen.2026.47599}\par
 }
 
 \end{document}

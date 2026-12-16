@@ -26,12 +26,15 @@
 \maketitle
 
 \begin{abstract}
-Przedstawiono koncepcję randomizowanego badania podłużnego oceniającego przeniesienie umiejętności doboru strategii regulacyjnych do nowego zadania poza grą. Proponowany wynik główny to marginalna różnica prawdopodobieństw samodzielnego poprawnego wznowienia czynności 14 dni po planowym zakończeniu treningu. Aktywna gra kontrolna pozwoli ograniczyć wpływ nieswoistych składników ekspozycji. Zaplanowano osobne kontrasty transferu bezpośredniego i trwałości względnego efektu oraz ocenę braków obserwacji. Nie zebrano danych, nie zwalidowano zadania i nie zamrożono protokołu.
+Przedstawiono koncepcję randomizowanego badania podłużnego oceniającego transfer umiejętności doboru strategii regulacyjnych do nowego zadania poza grą. Proponowany wynik główny to marginalna różnica prawdopodobieństw samodzielnego poprawnego wznowienia czynności 14 dni po planowym zakończeniu treningu. Aktywna gra kontrolna pozwoli ograniczyć wpływ nieswoistych składników ekspozycji. Zaplanowano osobne kontrasty transferu bezpośredniego i trwałości względnego efektu oraz ocenę braków obserwacji. Nie zebrano danych, nie zwalidowano zadania i nie zamrożono protokołu.
 \end{abstract}
 
 \section{Wprowadzenie}
 
 Taksonomia transferu rozróżnia zmianę zadania, kontekstu i odstępu czasowego (Barnett \& Ceci, 2002). Dopasowanie strategii do warunków stanowi potencjalny mechanizm transferu (Bonanno \& Burton, 2013). Metaanaliza treningu poznawczego w ADHD wskazuje na ograniczone efekty kliniczne (Westwood et al., 2023). Badania gier wskazują na znaczenie nieswoistych składników i ryzyka błędu systematycznego (Dovis et al., 2015; Schultz et al., 2025). Uzasadnia to aktywną kontrolę i ostrożną interpretację wyniku poza grą.
+
+\subsection{Znaczenie dotychczasowych badań dla projektu}
+Metaanaliza Westwooda i współpracowników (2023) zestawia wyniki neuropsychologiczne i kliniczne, które nie są wymienne. Efekt ćwiczenia w grze nie może pełnić funkcji dowodu przeniesienia umiejętności na nową czynność bez wsparcia. Z tego względu główny kontrast dotyczy odroczonego pomiaru poza grą, a nie zmiany wskaźnika rejestrowanego w interfejsie treningowym.
 
 \section{Cel i pytania badawcze}
 
@@ -46,6 +49,9 @@ Proponuje się równoległe badanie randomizowane 1:1 u dzieci z ADHD w wieku 8-
 Pomiar wyjściowy poprzedzi randomizację. Pomiar bezpośredni zaplanowano na 0--2 dni, a odroczony na 14 dni (okno 12--16 dni) od planowego zakończenia treningu, niezależnie od adherencji. Kandydackie zadanie obejmuje neutralne porządkowanie kart po standaryzowanym przerwaniu (10 s), bez punktacji i wskazówek dotyczących następnego kroku. Trzy formy o odmiennej treści i wspólnej strukturze obejmą po osiem zaplanowanych prób; kolejność form będzie równoważona niezależnie od ramienia. Stan celu nie będzie jawnie wyświetlany po przerwaniu, a pozycje alternatyw będą losowane. Osobny blok czterech prób bez przerwania pozwoli opisać ogólną sprawność, ale ze względu na kolejność nie identyfikuje czystego kosztu przerwania. Praktyka może zależeć od ramienia i pozostaje częściowo nierozróżnialna od czasu. Równoważność psychometryczna, trafność i progi wymagają odrębnej walidacji.
 
 Jedna rejestracja do 45 s (lub wcześniejszego rozstrzygnięcia wszystkich progów albo stopu) pozwoli obliczyć $Y_h$ dla $h=20,30,45$ s. Wynik $Y_h=1$ oznacza poprawne pierwsze zatwierdzenie wyboru karty w przedziale $[0,h]$ od odblokowania, bez wcześniejszej podpowiedzi; $Y_h=0$ oznacza błędną pierwszą akcję lub kompletny zapis do $h$ bez akcji. Nie zalicza się późniejszej korekty. Braki przed rozstrzygnięciem klasyfikuje się osobno; wcześniej ważne rozstrzygnięcia 0/1 zachowuje się, jeżeli wolno użyć danych. Nie wymusza się kontynuacji po odmowie lub stopie bezpieczeństwa. Szczegółowe reguły zdarzeń i kodów braków pozostają w planie badania. Główny próg 30 s nie zależy od przewagi ramienia.
+
+\subsection{Porównywalność obserwacji}
+Porównanie po dwóch tygodniach utrzymuje odrębność warunków treningowych i procedury pomiaru transferu. Zadanie poza grą nie zawiera podpowiedzi. Formy zadania i sloty należy oznaczać niezależnie od ramienia, ponieważ zmiana formy może zmienić trudność pomiaru bez zmiany umiejętności. Brak możliwej do zdefiniowania oceny nie jest zwykłym brakiem obserwacji, który można uzupełnić imputacją.
 
 \section{Plan analizy}
 
@@ -70,6 +76,9 @@ Braki będą raportowane według przyczyny, ramienia i czasu, z pełnymi mianown
 
 \subsection{Prospektywna decyzja metodologiczna}
 Preferowany kandydat do następnej kwalifikacji: marginalny GEE bez dodatkowego losowego efektu w modelu imputacji (GEE no RE w dotychczasowym porównaniu), z MI i bootstrapem całych dzieci w ramionach i warstwach; zachować dokładnie zdefiniowany Delta14 i standaryzację. Uzasadnienie: prostszy model marginalny bez całkowania efektów losowych; wyniki R=24 nie rozstrzygają przewagi, żadna metoda nie spełnia wszystkich bramek. GLMM z MI pozostaje komparatorem, IPW analizą wrażliwości. Następna niezależna kwalifikacja: co najmniej 1000 replikacji finalnych scenariuszy null i MAR (MCSE pokrycia około 0,7 pp przy 95 procent), docelowe M=20/B=1000 i kontrola M=40/B=2000 na osobnym podzbiorze; zachować wcześniejsze kryteria, sprawdzić również MNAR jako wrażliwość, nie jako identyfikowalny MAR. Jeśli prostszy kandydat nie przejdzie, porównać wcześniej wskazany GLMM, nie obniżać progów. Nie zamrażać estymatora, N ani protokołu, nie imputować UNDEFINED.
+
+\section{Eksperyment i zakres weryfikacji}
+W analizach syntetycznych porównano zachowanie modeli w warunkach zdefiniowanych przez generator, z uwzględnieniem braków i struktury pomiarów. Nie są badaniem transferu u dzieci. Przyszła kwalifikacja ma oszacować pokrycie i stabilność przewidzianego kontrastu, a nie zastąpić niezależny pomiar podłużny.
 
 \section{Wyniki}
 

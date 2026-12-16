@@ -28,11 +28,14 @@
 \maketitle
 
 \begin{abstract}
-Badanie ma ocenić, czy cechy kinematyczne dłoni poprawiają predykcję eksperymentalnie zadanych wymagań poznawczych ponad podstawowe parametry ruchu. Proponuje się powtarzane, randomizowane próby u 1--3 osób oraz walidację na odłożonych sesjach. Wyniki empiryczne nie są dostępne.
+Badanie ma ocenić, czy cechy kinematyczne dłoni poprawiają przewidywanie eksperymentalnie określonych wymagań poznawczych względem modelu opartego na podstawowych parametrach ruchu. Proponuje się powtarzane, randomizowane próby u 1--3 osób oraz walidację na odłożonych sesjach. Wyniki empiryczne nie są dostępne.
 \end{abstract}
 
 \section{Wprowadzenie}
 Dodatkowe wymagania poznawcze mogą pogarszać wykonanie ruchu bez analogicznego wpływu na adaptację wzrokowo-motoryczną \parencite{langsdorf2022}. W zadaniach wymagających podzielności uwagi obserwowano również zmianę synchronizacji głowy i ręki \parencite{lustig2023}. Nie wynika z tego, że kinematyka samej dłoni jest swoistą miarą obciążenia poznawczego. Przedmiotem pracy jest dodatkowa wartość predykcyjna ponad prostsze wyjaśnienia ruchowe.
+
+\subsection{Znaczenie dotychczasowych badań dla projektu}
+W eksperymencie Langsdorf i współpracowników oddzielono pogorszenie bieżącego wykonania ruchu od adaptacji do transformacji wzrokowo-ruchowej. Wskazuje to, że cechy ruchu mogą reagować na wymagania dodatkowego zadania, ale ten związek zależy od operacjonalizacji. Nie dowodzi swoistości cech dłoni dla obciążenia poznawczego. W projekcie podstawowy model ruchowy ma stanowić punkt odniesienia dla oceny wartości dodatkowych cech.
 
 \section{Cel i pytania badawcze}
 Hipoteza robocza zakłada, że model rozszerzony o cechy kinematyczne osiągnie mniejszą stratę logarytmiczną niż model odniesienia na tych samych odłożonych próbach. Zmienna docelowa oznacza przypisaną instrukcję eksperymentalną, a nie ukryty stan poznawczy.
@@ -40,11 +43,17 @@ Hipoteza robocza zakłada, że model rozszerzony o cechy kinematyczne osiągnie 
 \section{Materiał i metody}
 Przewiduje się randomizowane próby o dopasowanych wymaganiach ruchowych w powtarzanych sesjach u 1--3 osób. Kontrole obejmują długość trajektorii, prędkość, czas i liczbę gestów, dominację ręki, znajomość zadania, kolejność i jakość śledzenia. Planowana aparatura to Leap Motion Controller 2; identyfikacja modelu nie potwierdza sprawności ani praw do akwizycji. Przed pomiarami wymagane są weryfikacja SDK, kwalifikacja aparatury i odpowiednie zgody.
 
+\subsection{Porównywalność obserwacji}
+Porównanie dotyczy prób o porównywalnych wymaganiach ruchowych, w których etykietą jest przypisana instrukcja. Cechy ruchowe i dodatkowe cechy kinematyczne muszą odnosić się do tego samego fragmentu próby. Spadek jakości śledzenia lub zmiana ręki używanej do wykonania zadania nie są same w sobie wskaźnikami wymagań poznawczych, a nierównowaga tych warunków może wyjaśnić pozorny przyrost jakości.
+
 \section{Plan analizy}
-Model odniesienia i rozszerzony wykorzystają regularyzowaną regresję logistyczną; drugi dodatkowo uwzględni kandydackie cechy jerk, entropii pozy i dynamiki czasowej. Proponowany estymand to różnica log-loss obu modeli na identycznych odłożonych próbach, agregowana najpierw wewnątrz sesji, następnie równoważnie między sesjami. Walidacja ma być wewnątrzosobnicza, z odłożeniem całych sesji; walidacja między typami zadań wymaga obu warunków w każdym typie. Dopasowanie przekształceń i parametrów nastąpi wyłącznie na danych treningowych. Definicje cech i progi jakości wymagają zamrożenia przed akwizycją. Przy niewystarczającej liczbie niezależnych sesji analiza pozostanie opisowa.
+Model odniesienia i rozszerzony wykorzystają regularyzowaną regresję logistyczną; drugi dodatkowo uwzględni kandydackie cechy jerk, entropii pozy i dynamiki czasowej. Proponowany estymand to różnica strat logarytmicznych obu modeli na identycznych odłożonych próbach, uśredniana najpierw w obrębie sesji, a następnie między sesjami z równymi wagami. Walidacja ma być wewnątrzosobnicza, z odłożeniem całych sesji; walidacja między typami zadań wymaga obu warunków w każdym typie. Dopasowanie przekształceń i parametrów nastąpi wyłącznie na danych treningowych. Definicje cech i progi jakości wymagają zamrożenia przed akwizycją. Przy niewystarczającej liczbie niezależnych sesji analiza pozostanie opisowa.
 
 \subsection{Decyzja projektowa}
 Zachowano techniczny charakter wielosesyjnego studium przypadków, nie badania populacyjnego. Preferowany scenariusz to trzy osoby i sześć rozdzielnych sesji na osobę, z randomizacją wymagań poznawczych w każdym typie zadania i dopasowaniem ruchowym. Walidacja wewnątrzosobnicza leave-one-session-out; hiperparametry wyłącznie w wewnętrznych podziałach sesji treningowych, wspólne testy obu modeli. Pierwszorzędowy log-loss bazowy minus rozszerzony, osobno dla osób, równoważne sesje; roboczy cel 0,02 nata na próbę, nie próg kliniczny. Kontrola jakości śledzenia i przerw jako wspólne cechy; nie uznawać efektu samej dostępności za informację kinematyczną. Raportować wyniki każdej odłożonej sesji i pokrycie; bez p-wartości opartych na traktowaniu prób jako niezależnych osób i bez generalizacji populacyjnej. Badanie potwierdzające na niezależnych osobach wymaga osobnego planu mocy i liczebności. Zgody, SDK, sprzęt i wykonalność niepotwierdzone.
+
+\section{Eksperyment i zakres weryfikacji}
+Zaplanowano ocenę dwóch modeli na tych samych próbach odłożonej sesji. Przetwarzanie i wybór hiperparametrów wykonuje się w sesjach treningowych, aby próbki z jednej sesji nie przenosiły do testu informacji o aparaturze, osobie lub przebiegu ćwiczenia. Wynik może uzasadnić kolejny test techniczny, nie walidację populacyjną miernika ani kwalifikację urządzenia do nowych zastosowań.
 
 \section{Wyniki}
 

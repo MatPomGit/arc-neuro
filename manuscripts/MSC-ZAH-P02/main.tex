@@ -13,7 +13,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Czy realizm wyglądu postaci oraz naturalność jej ruchu niezależnie i interakcyjnie determinują oceny niesamowitości? Przedstawiono prospektywny projekt badania oparty na wspólnej platformie ST-08, wykorzystujący archiwalne nagrania zachowań odtwarzane na syntetycznych postaciach o kontrolowanym wyglądzie. Pierwszorzędowy wskaźnik: Interakcja A i B na skali latentnej modelu porządkowego; marginalna powierzchnia ocen jako odrębny estymand. Badanie nie dostarczyło dotąd danych ani wyników empirycznych.
+Czy realizm wyglądu postaci i naturalność jej ruchu mają niezależne efekty w ocenach niesamowitości i czy wchodzą ze sobą w interakcję? Przedstawiono prospektywny projekt badania oparty na wspólnej platformie ST-08, wykorzystujący archiwalne nagrania zachowań odtwarzane na syntetycznych postaciach o kontrolowanym wyglądzie. Pierwszorzędowy wskaźnik: interakcja czynników A i B na skali zmiennej ukrytej w modelu porządkowym. Marginalna powierzchnia ocen stanowi odrębny estymand. Badanie nie dostarczyło dotąd danych ani wyników empirycznych.
 \end{abstract}
 \section{Wprowadzenie}
 Zależność między wyglądem jednostki a widocznym przebiegiem jej zachowania jest zasadniczym elementem społecznej percepcji. W kontaktach z robotami społecznymi i realistycznymi awatarami nieoczekiwana mimika, gest, kontakt wzrokowy i dynamika wypowiedzi mogą wpływać na reakcje odbiorcy. Nie oznacza to jednak, że każda atypowa ekspresja musi być oceniana negatywnie, ani że jest uprawnione utożsamianie ekspresji z intensywnością doświadczanych emocji.
@@ -24,9 +24,11 @@ Hipoteza doliny niesamowitości zakłada możliwość niemonotonicznej zależno�
 
 Projekt rozróżnia trzy konkurencyjne struktury: addytywność, interakcję bez maksimum wewnętrznego oraz interakcję z maksimum wewnętrznym. Rozbieżność między wyglądem i zachowaniem jest hipotezą mechanistyczną, której nie można utożsamiać z samym statystycznym odrzuceniem addytywności. Oceny niesamowitości należy odróżniać od atrakcyjności, znajomości i przypisywanej sprawczości. Badanie nie obejmuje bezpośredniego pomiaru neuronalnego błędu predykcji.
 
+Saygin et al. (2012) porównali człowieka, robota i androida w trzech kombinacjach wyglądu i ruchu. Takie porównanie uzasadnia pytanie o niedopasowanie, lecz nie lokalizuje maksimum na dwuwymiarowej powierzchni. W projekcie P02 kilka stopni każdego czynnika pozwala odróżnić podwyższenie ocen w jednym kierunku od lokalnego maksimum zdefiniowanego wobec sąsiadów. Sposób kodowania skali ma tu znaczenie: nieliniowe przejście od skali latentnej do oczekiwanej kategorii oceny może zmieniać kształt powierzchni marginalnej, dlatego test rodziny interakcji i test położenia maksimum są odrębne.
+
 \section{Cel i hipotezy}
-Czy realizm wyglądu postaci oraz naturalność jej ruchu niezależnie i interakcyjnie determinują oceny niesamowitości?
-\paragraph{H1.} Realizm wyglądu i naturalność ruchu oddziałują na subiektywną ocenę niesamowitości ponad ich niezależne efekty.
+Czy realizm wyglądu postaci i naturalność jej ruchu mają niezależne efekty w ocenach niesamowitości i czy wchodzą ze sobą w interakcję?
+\paragraph{H1.} W ocenie niesamowitości wystąpi interakcja realizmu wyglądu i naturalności ruchu, wykraczająca poza sumę ich efektów.
 \paragraph{H2.} Powierzchnia ocen może mieć lokalne maksima dyskomfortu, lecz istnienie takiej struktury nie jest przyjmowane z góry.
 Przed badaniem potwierdzającym konieczne jest ustalenie estymandu, sposobu kodowania efektu, kryteriów jakości, mocy oraz procedury radzenia sobie z wielokrotnymi porównaniami.
 \section{Materiał i metody}
@@ -34,7 +36,11 @@ Wspólne zwalidowane klipy ST-08 z niezależną manipulacją wyglądu A i kinema
 
 Randomizowany eksperyment ekranowy z kilkoma poziomami A i B; kalibracja percepcyjna, kilka postaci i źródłowych interakcji, efekty wewnątrzosobnicze.
 
-Pierwszorzędowy wskaźnik: Interakcja A i B na skali latentnej modelu porządkowego; marginalna powierzchnia ocen jako odrębny estymand. Jednostką analizy jest ocena konkretnej sekwencji przez konkretnego obserwatora; należy uwzględnić zależność prób od źródłowej osoby, scenariusza i postaci. Zbieranie odpowiedzi behawioralnych nie wymaga EEG ani okulografii. Szacowana orientacja spojrzenia w archiwalnym filmie nie jest laboratoryjnym pomiarem eye trackingu.
+Pierwszorzędowy wskaźnik: interakcja czynników A i B na skali zmiennej ukrytej w modelu porządkowym. Marginalna powierzchnia ocen stanowi odrębny estymand. Jednostką analizy jest ocena konkretnej sekwencji przez konkretnego obserwatora; należy uwzględnić zależność prób od źródłowej osoby, scenariusza i postaci. Zbieranie odpowiedzi behawioralnych nie wymaga EEG ani okulografii. Szacowana orientacja spojrzenia w archiwalnym filmie nie jest laboratoryjnym pomiarem eye trackingu.
+\subsection{Kalibracja niezależności manipulacji}
+
+Każda komórka układu zawiera określone połączenie realizmu i naturalności. Podwyższenie realizmu obrazu powinno zmieniać ocenę wyglądu także wtedy, gdy naturalność ruchu jest niska; analogicznie różnica naturalności powinna być czytelna przy każdym poziomie wyglądu. Dodatkowo ocenia się, czy zmiana jednego czynnika mieści się w dopuszczalnym zakresie wpływu na ocenę drugiego. Sam brak istotności efektu krzyżowego nie potwierdza równoważności. Klipy muszą zachować akceptowalną jakość renderowania w całym układzie, aby wada rekonstrukcji nie występowała tylko w komórce o określonej kombinacji A i B.
+
 \section{Plan analizy}
 Podstawowy model konfirmacyjny jest kumulacyjnym modelem porządkowym z interakcją czynników A i B. Modele GAMM pozostają eksploracyjne.
 
@@ -42,6 +48,12 @@ Zamrożenie estymandu i planu porównań nastąpi po pilotażu technicznym i prz
 \input{design.tex}
 \subsection{Prospektywna decyzja metodologiczna}
 Zachować cztery poziomy każdego czynnika i globalną rodzinę dziewięciu interakcji latentnych; nie wybierać po danych najkorzystniejszej komórki. Kalibracja na dwóch oddzielnych skalach 1–5. Robocze kryteria: dla każdego sąsiedniego poziomu zamierzonego wymiaru punktowa różnica oczekiwanych ocen co najmniej 0,5 pkt i jednoczesna dolna granica 95-procentowa powyżej zera; dla krzyżowych efektów sąsiednich poziomów jednoczesne przedziały 90-procentowe całkowicie w granicach ±0,25 pkt. Ocenić kontrasty we wszystkich poziomach drugiego czynnika, nie maskować niepowodzenia przez agregację. Pilot 80 obserwatorów jako scenariusz do symulacji precyzji; każdy widzi po jednym klipie na komórkę z odrębnych sekwencji, przy zrównoważonych źródłach i awatarach. Jeżeli obciążenie nieakceptowalne, z góry zrównoważone bloki niepełne i ponowna symulacja. Główny model kumulacyjny: utrzymać istniejącą rodzinę przedziałów a posteriori z korektą Bonferroniego jako kandydata, sprawdzić częstość fałszywych decyzji pod pełnym H0 i przy efektach addytywnych oraz pokrycie. Marginalne maksima są wtórne; cztery komórki wewnętrzne, 16 kontrastów z sąsiadami, jednoczesna rodzina. Progi i N wymagają kwalifikacji, HOLD bez zmian.
+
+\section{Eksperymenty obliczeniowe}
+
+W rozwojowej symulacji ciągłej wygenerowano cztery scenariusze na siatce $4\times4$: brak efektów, efekty addytywne, interakcję i lokalny szczyt. Interakcję testowano po odjęciu średnich wierszy i kolumn od odpowiedzi. Szum bodźców jest w tym generatorze niezależny między osobami, dlatego symulacja nie odtwarza współdzielenia klipów ani porządkowej skali pomiaru. W zapisanym przebiegu kontrolnym wykonano po dziesięć replikacji na scenariusz, z zerową składową szumu bodźców. Nie jest to podstawa oceny liczebności.
+
+W odrębnym przebiegu technicznym generatora porządkowego wykonano po pięć replikacji dla scenariusza zerowego i scenariusza interakcji; w każdym zapisano po trzy prawidłowe dopasowania. Są to dane syntetyczne. Tak mały przebieg służy wykrywaniu problemów z dopasowaniem i agregacją wyników. Ocenę reguły decyzji należy przeprowadzić odrębnie dla scenariusza bez interakcji, addytywności i alternatyw, z uwzględnieniem niepowodzeń dopasowania oraz niepewności Monte Carlo.
 
 \section{Wyniki}
 Nie zebrano jeszcze danych empirycznych i nie wykonano analiz potwierdzających. W niniejszym opracowaniu nie przypisuje się wartości statystycznych, wyników skal, skuteczności diagnostycznej ani dowodów występowania doliny niesamowitości.

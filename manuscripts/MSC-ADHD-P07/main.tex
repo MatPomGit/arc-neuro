@@ -24,6 +24,9 @@ Trudności regulacji emocji współwystępują z ADHD również w dorosłości (
 
 Mikrorandomizowane badania (ang. \textit{micro-randomized trials}, MRT) pozwalają oceniać bliskie w czasie efekty przydziału interwencji i ich moderację (Boruvka et al., 2018; Klasnja et al., 2015; Qian et al., 2021). Sama predykcja wyniku nie dowodzi jednak przewagi decyzji podejmowanej na jej podstawie. Rozpatrywany tu wkład polega na prospektywnej operacjonalizacji naprawialności błędu, porównaniu strategii przy równym czasie oceny oraz oddzieleniu kontrastu przyczynowego od wartości polityki doboru podpowiedzi. Jest to hipoteza dotycząca określonego zadania, nie deklaracja pierwszeństwa w badaniach personalizacji. Wskaźnik powrotu odzwierciedla zachowanie zadaniowe, a nie bezpośrednio zmianę emocji; krótka pauza i zmiana działania nie są pełnymi interwencjami psychoterapeutycznymi.
 
+\subsection{Znaczenie dotychczasowych badań dla projektu}
+Mikrorandomizacja koncentruje wnioskowanie na krótkoterminowej odpowiedzi po okazji kwalifikującej się do przydziału. Dodatni efekt średni nie dowodzi, że można skutecznie wybierać inną strategię dla każdej osoby. Szacunek efektu przydziału i wartość reguły wyboru po aktualizacji są zatem w tym projekcie różnymi problemami.
+
 \section{Cel i pytania badawcze}
 Pytanie główne dotyczy tego, czy naprawialność błędu moderuje efekt losowego przydziału podpowiedzi na poprawny powrót do wspólnego celu bez przerwania bezpieczeństwa do 30 s. Pytanie eksploracyjne dotyczy dodatkowej wartości aktualizacji indywidualnej względem tej samej polityki populacyjnej bez aktualizacji, przy identycznym rozkładzie historii oceny. Ocena syntetyczna drugiego pytania nie stanowi testu pierwszego.
 
@@ -44,6 +47,9 @@ Szczegóły protokołu, klasyfikacji zdarzeń i bramek wykonalności znajdują s
 
 \subsection{Preferowana rewizja przed badaniem z ludźmi}
 Rewizja projektowa T04 z 14 grudnia 2026 r. określa $W$ jako kandydat głównego wyniku przyszłego MRT. Udokumentowany STOP po sukcesie nadal oznacza $W=0$. Sukces bez potwierdzenia bezpieczeństwa do końca okna pozostaje nieobserwowany. Okazje niedostępne i niewykonane nie są porażkami; nieznany przydział stanowi incydent integralności. Awaria samego logu może powodować brak dobrze zdefiniowanego $W$. Jeżeli awaria wykonania bez STOP uniemożliwiła ustalenie wyniku, proponowany cel hipotetyczny odnosi się do sprawnej aparatury i wymaga jawnego założenia identyfikacyjnego oraz akceptacji G1/G5. Nie koduje się tego przypadku jako zera. Wyniki behawioralne i przerwania raportuje się osobno. Historyczne symulacje T03 i T05 dotyczą $Y$, a nie $W$; nie stanowią kwalifikacji nowego estymandu. Zaimplementowano mechanizm generowania danych uwzględniający STOP, utratę logu, dostępność, rezygnację i harmonogram dwóch sesji, bez kwalifikacji statystycznej. Cel hipotetyczny w tym modelu dotyczy jedynie bieżącego okna przy historii referencyjnej generowanej również z awariami; utajony wynik steruje dostępnością, lecz nie jest obserwowaną historią analityczną. Przy nieznanych $Y$ i STOP bez znanego incydentu wykonania status pozostaje nierozstrzygnięty. Informatywna obserwowalność wynikająca z awarii zależnej od braku STOP oznacza, że prosty model obserwacji w tym scenariuszu jest wyłącznie komparatorem diagnostycznym. Zgody oraz G5 pozostają niepotwierdzone.
+
+\subsection{Porównywalność obserwacji}
+Za punkt zerowy dla efektu proksymalnego przyjęto okazję kwalifikującą się do randomizacji, a nie moment pierwszej zaobserwowanej odpowiedzi. Interwencję ocenia się według przydziału. Przerwanie ze względów bezpieczeństwa i techniczną utratę obserwacji rejestruje się rozdzielnie, ponieważ pierwszy przypadek dotyczy konstrukcji wyniku, a drugi ogranicza możliwość jego ustalenia.
 
 \section{Plan analizy prospektywnej}
 \subsection{Estymand główny}
@@ -91,12 +97,15 @@ Prawdopodobieństwo faktycznego przydziału wynosi 0,5. Wkład przy $R=0$ wynosi
 \subsection{Wykonanie i niepewność}
 Rozszerzony przebieg T05 obejmował 100 replikacji w każdym z czterech scenariuszy heterogeniczności i 20 w każdym z 15 scenariuszy wrażliwości (700 łącznie). Powtórzono 200 dopasowań z kwadraturą rzędu 15 na tych samych ziarnach oraz 80 dopasowań dla czterech ustawień na 20 sparowanych zbiorach. Wykonano obliczenia w Pythonie 3.13.5, NumPy 2.3.5 i SciPy 1.17.0, z ziarnem 20261203. Średnie i błędy standardowe Monte Carlo (MCSE) obliczano między replikacjami, a przedziały średniej z rozkładu $t$. Nie są to przedziały efektu empirycznego. Kod, konfiguracje, polecenia, manifest i wyciągi wyników znajdują się w materiałach towarzyszących. Pełne wyniki per replikacja można odtworzyć z CLI; nie są przechowywane w zdalnym wyciągu.
 
+\section{Eksperyment i zakres weryfikacji}
+Jako punkt odniesienia dla aktualizacji w ocenie syntetycznej przyjęto politykę populacyjną bez uczenia się o danej osobie. Porównanie sprawdza dodatkową wartość historii w ramach tych samych założeń generatora. Sygnał powodzenia optymalizatora, niepewność numeryczna i różnica wartości polityk to odrębne dowody. Żaden nie rozstrzyga, czy podobną heterogeniczność można wykryć po rzeczywistych sesjach.
+
 \section{Wyniki syntetyczne}
 \subsection{Kontrole estymacji T03}
 W 80 replikacjach kontrolnych (osiem scenariuszy po 10, 39 bootstrapów, referencyjna populacja syntetyczna 500 osób) w scenariuszu referencyjnym oszacowanie prawdy $\theta$ wyniosło 0,11961, błąd systematyczny (średnia różnica estymaty i prawdy referencyjnej) 0,00327, pierwiastek średniego błędu kwadratowego (RMSE) 0,03237, a historyczna reguła H1 dla $Y$ była spełniona w 6/10 replikacji. Dla MNAR odpowiednio 0,11923, 0,03961, 0,05547 i 8/10. Są to testy działania kodu, nie wiarygodne szacunki mocy, błędu pierwszego rodzaju ani pokrycia. Pełny przebieg T03 pozostaje niewykonany (\texttt{results/REVIEW\_SMOKE.md}).
 
 \subsection{Wartość indywidualnej aktualizacji T05}
-W tabeli~\ref{tab:gain} i na rysunku~\ref{fig:gain} zestawiono dodatkową wartość indywidualnej aktualizacji względem modelu populacyjnego bez aktualizacji. Dla umiarkowanej i dużej heterogeniczności wykorzystano wyniki rzędu 15, dla pozostałych rzędu 7. Wszystkie 980 dopasowań zakończyło się flagą sukcesu optymalizatora; maksymalny projektowany gradient przebiegu podstawowego wyniósł 0,114. Flaga sukcesu nie dowodzi identyfikowalności ani dokładności kwadratury.
+W tabeli~\ref{tab:gain} i na rysunku~\ref{fig:gain} zestawiono dodatkową wartość indywidualnej aktualizacji względem modelu populacyjnego bez aktualizacji. Dla umiarkowanej i dużej heterogeniczności wykorzystano wyniki rzędu 15, dla pozostałych rzędu 7. Optymalizator zgłosił powodzenie wszystkich 980 dopasowań; maksymalny projektowany gradient przebiegu podstawowego wyniósł 0,114. Taki komunikat nie dowodzi identyfikowalności ani dokładności kwadratury.
 \begin{table}[H]
 \centering\small
 \caption{Przyrost chwilowej wartości polityki (punkty procentowe).}

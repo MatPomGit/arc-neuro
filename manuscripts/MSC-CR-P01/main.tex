@@ -26,32 +26,43 @@
 
 \begin{abstract}
 
-Tematem pracy jest Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wskaźnik: Zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+Praca dotyczy zagadnienia „Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu”. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wskaźnik: zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. Zagadnienie Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. Analiza zagadnienia „Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu” wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+
+
+W kontrolowanych debatach indywidualnych Salvi i współpracownicy (2025) mierzyli zmianę stanowiska po rozmowie z człowiekiem lub GPT-4. Taki wynik dotyczy perswazji w konkretnym zadaniu, nie tego, czy odbiorca właściwie rozpoznaje siłę dowodu. Dwie odpowiedzi mogą zatem wywoływać podobną zmianę stanowiska mimo różnej wartości informacyjnej. Z kolei przy tej samej wartości informacyjnej zmiana formy może przesunąć próg akceptacji, nie zwiększając wrażliwości osądu na jakość przesłanek. Projekt rozdziela te możliwości, pytając o interakcję jakości dowodu i retoryki na skali prawdopodobieństwa, a nie o samą zmianę przekonania.
 
 \section{Cel i pytania badawcze}
 
-Celem pracy jest rozstrzygnięcie zagadnienia: Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu. Proponowany wskaźnik: Zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Celem pracy jest weryfikacja hipotez dotyczących zagadnienia „Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu”. Proponowany wskaźnik: zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
 
 \section{Materiał i metody}
 
-Plan czynnikowy manipulujący niezależnie jakością dowodów i perswazyjnością języka LLM. Pierwszorzędowy wskaźnik: interakcja diagnostyczności dowodu i retoryki na prawdopodobieństwo uznania przesłanek za wystarczające; trafność i kalibracja są wtórne. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
+W planie czynnikowym jakość dowodów i perswazyjność języka LLM będą zmieniane niezależnie. Pierwszorzędowy wskaźnik: interakcja diagnostyczności dowodu i retoryki w odniesieniu do prawdopodobieństwa uznania przesłanek za wystarczające; trafność i kalibracja są wtórne. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
+
+
+\subsection{Bodziec, jednostka i klucz}
+Jednostką prezentacji jest odrębne twierdzenie z uzasadnieniem. W planie skrzyżowano dwa poziomy diagnostyczności przesłanek z neutralną albo perswazyjną formą wypowiedzi. Każda osoba otrzymuje jedną wersję twierdzenia, więc różnica między wariantami nie wymaga ponownego oceniania tej samej treści przez tę samą osobę. Niezależny klucz dotyczy wystarczalności dowodu. Nie utożsamia się poprawności tego osądu ani z prawdziwością konkluzji, ani z decyzją o jej akceptacji. Osobny zapis pewności pozwala badać kalibrację bez przypisywania uczestnikowi prawdopodobieństwa, którego nie podał.
 
 \section{Plan analizy}
 
 Proponowany plan analityczny: model czynnikowy z interakcją i zaślepionym kodowaniem jakości dowodów. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
 
 \subsection{Decyzja metodologiczna}
-Wybrano główny kontrast interakcji jakości dowodu i retoryki: różnica czułości osądu na diagnostyczność przesłanek przy formie perswazyjnej i neutralnej. Wynik binarny to odpowiedź uczestnika (1 = uznanie dowodu za wystarczający, 0 = niewystarczający); niezależny klucz wyznacza prawidłową ocenę, a nie wartość odpowiedzi; prawdziwość twierdzenia pozostaje osobną zrównoważoną cechą. Estymand na skali różnic prawdopodobieństw: (p wysokiej jakości minus p niskiej jakości) dla retoryki perswazyjnej minus analogiczny kontrast dla neutralnej. Hipoteza dwustronna, bez założenia kierunku. Trafność względem klucza, akceptacja twierdzenia, pewność i Brier wtórne. Brier: średni kwadrat różnicy między osobno zebraną deklarowaną szansą wystarczalności dowodu (0–100 przeskalowane do 0–1) a binarnym niezależnym kluczem wystarczalności. Brak deklaracji nie zastępuje się odpowiedzią binarną; raportować mianownik. Randomizacja 2 × 2 na próbach, kontrbalansowanie treści, jedna wersja danego twierdzenia na osobę. Niezależni oceniający sprawdzają rozdzielność manipulacji i zrozumiałość. GLMM z interceptami osób i twierdzeń, marginalna standaryzacja; bootstrap uczestników dla wnioskowania warunkowego względem banku. Symulacja docelowego kontrastu, pilotaż 20 osób i końcowe N wielokrotności 20 przed zamrożeniem; brak podstaw do przyjęcia wielkości efektu z badań perswazji.
+Wybrano główny kontrast interakcji jakości dowodu i retoryki: różnica czułości osądu na diagnostyczność przesłanek przy formie perswazyjnej i neutralnej. Wynik binarny to odpowiedź uczestnika (1 = uznanie dowodu za wystarczający, 0 = niewystarczający); niezależny klucz wyznacza prawidłową ocenę, a nie wartość odpowiedzi; prawdziwość twierdzenia pozostaje osobną zrównoważoną cechą. Estymand na skali różnic prawdopodobieństw: (p wysokiej jakości minus p niskiej jakości) dla retoryki perswazyjnej minus analogiczny kontrast dla neutralnej. Hipoteza dwustronna, bez założenia kierunku. Trafność względem klucza, akceptacja twierdzenia, pewność i wynik Briera są wskaźnikami drugorzędowymi. Wynik Briera to średni kwadrat różnicy między osobno zebraną deklarowaną szansą wystarczalności dowodu (0–100 przeskalowane do 0–1) a binarnym niezależnym kluczem wystarczalności. Braku deklaracji nie zastępuje się odpowiedzią binarną. W raporcie należy podać mianownik. Randomizacja 2 × 2 na próbach, kontrbalansowanie treści, jedna wersja danego twierdzenia na osobę. Niezależni oceniający sprawdzają rozdzielność manipulacji i zrozumiałość. GLMM z interceptami osób i twierdzeń, marginalna standaryzacja; bootstrap uczestników dla wnioskowania warunkowego względem banku. Symulacja docelowego kontrastu, pilotaż 20 osób i końcowa liczebność będąca wielokrotnością 20 przed zamrożeniem; brak podstaw do przyjęcia wielkości efektu z badań perswazji.
 
 \section{Wyniki}
 
 W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+
+
+\subsection{Plan eksperymentu i kwalifikacja}
+W pilotażu niezależni oceniający sprawdzają, czy modyfikacja siły dowodu nie zmienia systematycznie perswazyjności i odwrotnie. Rozdzielność dwóch manipulacji jest warunkiem interpretacji kontrastu, nie przewidywanym wynikiem pilotażu. Raport z badania głównego rozróżnia cztery komórki schematu oraz liczbę odpowiedzi z dostępną miarą pewności. Na podstawie istniejącego projektu nie można oszacować interakcji ani przypisać zmian trafności samej retoryce; nie ma jeszcze danych z pilotażu ani eksperymentu.
 
 \section{Dyskusja i ograniczenia}
 
@@ -63,7 +74,10 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 
 \section*{Bibliografia}
 
-Weryfikacja literatury i przypisanie cytowań do stwierdzeń są kolejnym etapem prac.
+{\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\hangindent=1.27cm Salvi, F., Horta Ribeiro, M., Gallotti, R., \& West, R. (2025). On the conversational persuasiveness of GPT-4. \textit{Nature Human Behaviour, 9}, 1645--1653. \url{https://doi.org/10.1038/s41562-025-02194-6}\par
+}
 
 \end{document}
 
