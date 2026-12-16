@@ -1,5 +1,9 @@
 # Historia zmian MSC-PAIN-P01
 
+## 2026-12-16: reorganizacja zasobów programu ARC-PAIN
+
+Przeniesiono [kanoniczny program P01–P10](../../docs/arc-pain/PROGRAM.md) i [wspólne zasoby historyczne](../../docs/arc-pain/legacy/README.md) poza katalog P01. Zaktualizowano odwołania, konfigurację testów i narzędzia śledzenia dowodów. Zachowano wszystkie źródła LaTeX, bibliografię, wyniki syntetyczne, status naukowy oraz wersję manuskryptu.
+
 ## 2026-12-15: 0.1.0, rozbudowa porównawczej syntezy teoretycznej
 
 Wprowadzono pierwszy jawny identyfikator wersji szkicu w LaTeX. Zrealizowano decyzję zakresową z 2026-12-13: opisowa taksonomia ról, siedmiu trybów działania, klas dowodu i niepewności klasyfikacji; porównanie modeli rywali z rozszerzeniem o SSD i ISN; rozdzielenie taksonomii, predykcji i identyfikacji przyczynowej; rozszerzona macierz rywali oraz hipotetyczny przykład klasyfikacji. Ponownie sprawdzono wskazane sekcje pełnych tekstów Wang, Kim, Celniker i Koo oraz abstrakt Yu, z adnotacjami w macierzy. Nie zmieniono ośmiu propozycji, liczby siedmiu przypadków A--G, protokołu empirycznego ani bibliografii współdzielonej. Brak nowych danych, symulacji i dowodu nowości mechanizmu. Niezależny odbiór naukowy i kompletny audyt źródeł pozostają do wykonania.

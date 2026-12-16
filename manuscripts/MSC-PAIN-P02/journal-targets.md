@@ -11,7 +11,7 @@ Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu; rozdzieln
 1. [Journal of Mathematical Psychology](https://shop.elsevier.com/journals/journal-of-mathematical-psychology/0022-2496). Warunek: Formalna identyfikowalność modeli, odzyskiwanie i konkurencyjne generatory.
 2. [Computational Brain & Behavior](https://link.springer.com/journal/42113/aims-and-scope). Warunek: Reprodukowalna analiza obliczeniowa i wkład teoretyczny.
 
-Źródło: [historyczny audyt P01–P06](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+Źródło: [historyczny audyt P01–P06](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
 
 ## Dodatkowe propozycje rezerwowe
 

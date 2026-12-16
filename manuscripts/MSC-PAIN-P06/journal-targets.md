@@ -11,7 +11,7 @@ Model agentowy karania i współczucia; kalibracja i warunki identyfikowalności
 1. [Journal of Artificial Societies and Social Simulation](https://www.jasss.org/). Warunek: Kompletny ODD, porównanie polityk, ablacje i odporność sieci.
 2. [Journal of Computational Social Science](https://link.springer.com/journal/42001/aims-and-scope). Warunek: Weryfikowalny wkład modelowania dynamiki społecznej.
 
-Źródło: [historyczny audyt P01–P06](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+Źródło: [historyczny audyt P01–P06](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
 
 ## Dodatkowe propozycje rezerwowe
 

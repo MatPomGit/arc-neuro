@@ -23,14 +23,14 @@
 
 **Submission gate:** Reuse the executed finite-grid recovery and stress analyses (temperature, utility-scale nonidentifiability, correlated cue error and out-of-family mixture). Remaining gates: justified normalization, necessary broader sensitivity and uncertainty-interval coverage, clear novelty, complete reporting and reproducibility on the release revision. Never describe programmatic recovery as human validation.
 
-Historical P01–P06 [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Historical P01–P06 [journal selection and publisher sources](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Protocol and scientific traceability
 
 - [M02 manuscript-specific draft protocol](protocol.yaml)
-- [Evidence and claim ownership registry](../MSC-PAIN-P01/all_pain_manuscripts/research/claim_ledger.yaml)
-- [Research governance and publication gates](../MSC-PAIN-P01/all_pain_manuscripts/docs/research_quality_readme.md)
-- [Paper submission checklist](../MSC-PAIN-P01/all_pain_manuscripts/docs/publication_release_checklist.md)
+- [Evidence and claim ownership registry](../../docs/arc-pain/legacy/research/claim_ledger.yaml)
+- [Research governance and publication gates](../../docs/arc-pain/legacy/docs/research_quality_readme.md)
+- [Paper submission checklist](../../docs/arc-pain/legacy/docs/publication_release_checklist.md)
 
 The protocol is not externally preregistered and the article is not submission-ready.
 
@@ -46,26 +46,26 @@ Focused critical synthesis and reproducible comparison of mathematical choice mo
 
 Do not present a simulation as confirmation of a psychological mechanism; examine cultural variance in aversion to happiness.
 
-See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../MSC-PAIN-P01/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
+See [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../../docs/arc-pain/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
 
 ## Reproducible computational prototype
 
-- [Competing choice models and unit tests](../MSC-PAIN-P01/all_pain_manuscripts/simulations/README.md)
-- [Synthetic, non-human benchmark report](../MSC-PAIN-P01/all_pain_manuscripts/docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md)
-- [Deterministic design-rank and observational-equivalence audit (2026-10-10)](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_AUDIT_NOTE_2026-10-10.md)
-- [Executable audit source](../MSC-PAIN-P01/all_pain_manuscripts/simulations/m02_identifiability_audit.py)
+- [Competing choice models and unit tests](../../docs/arc-pain/legacy/simulations/README.md)
+- [Synthetic, non-human benchmark report](../../docs/arc-pain/legacy/docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md)
+- [Deterministic design-rank and observational-equivalence audit (2026-10-10)](../../docs/arc-pain/legacy/docs/M02_AUDIT_NOTE_2026-10-10.md)
+- [Executable audit source](../../docs/arc-pain/legacy/simulations/m02_identifiability_audit.py)
 
-This is an executable model-identifiability control, not validation of psychological causation. The [2026-10-19 stress audit](../MSC-PAIN-P01/all_pain_manuscripts/docs/M02_COVARIATE_STRESS_2026-10-19.md) reports six temperature values on a finite grid, 1728 fits, a mixture generator, correlated measurement error and byte-identical historical replay. It does not establish continuous-parameter identification or interval coverage.
+This is an executable model-identifiability control, not validation of psychological causation. The [2026-10-19 stress audit](../../docs/arc-pain/legacy/docs/M02_COVARIATE_STRESS_2026-10-19.md) reports six temperature values on a finite grid, 1728 fits, a mixture generator, correlated measurement error and byte-identical historical replay. It does not establish continuous-parameter identification or interval coverage.
 
 ## Weryfikacja liczbowa
 
-- [Przegląd FoH, lęku i nietolerancji niepewności](../MSC-PAIN-P01/all_pain_manuscripts/docs/statistics/FOH_ANXIETY_DEEP_DIVE.md)
-- [Dane źródłowe do sześciu manuskryptów](../MSC-PAIN-P01/all_pain_manuscripts/docs/statistics/EVIDENCE_STATISTICS.csv)
+- [Przegląd FoH, lęku i nietolerancji niepewności](../../docs/arc-pain/legacy/docs/statistics/FOH_ANXIETY_DEEP_DIVE.md)
+- [Dane źródłowe do sześciu manuskryptów](../../docs/arc-pain/legacy/docs/statistics/EVIDENCE_STATISTICS.csv)
 
 **Ostrożność:** FoH ≠ niezasługiwanie na szczęście; korelacje przekrojowe nie ustalają kierunku. Wynik g=.999 pochodzi z preprintu, I²=97.13%, po korekcie efektów małych prób nieistotny. Nastolatkowie w Kock et al. (2023) nie wykazali niezależnej prospektywnej predykcji depresji.
 
 ## Aktualny stan (2026-12-05)
 
-Zachowano eksploracyjne wyniki modelowania: ledger 2304 wierszy i audyt stresowy 1728 dopasowań. Brak pełnego zamrożenia i ludzkiej walidacji. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../MSC-PAIN-P01/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P02.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
+Zachowano eksploracyjne wyniki modelowania: ledger 2304 wierszy i audyt stresowy 1728 dopasowań. Brak pełnego zamrożenia i ludzkiej walidacji. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P02.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

@@ -16,9 +16,19 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ("requirements-ci.txt", "requirements-lock.txt", "requirements.txt")
 
 
-def discover(root):
-    return sorted({p.parent for p in (root / "manuscripts").rglob("test_*.py")
-                   if p.is_file()})
+def discover(root, policy=None):
+    if policy is None:
+        config = root / "config/manuscript-ci.json"
+        policy = json.loads(config.read_text(encoding="utf-8")) if config.is_file() else {}
+    suites = {p.parent for p in (root / "manuscripts").rglob("test_*.py") if p.is_file()}
+    for relative in policy.get("shared_suites", []):
+        suite = root / relative
+        if (not suite.resolve().is_relative_to(root.resolve())
+                or not suite.is_dir()
+                or not any(p.is_file() for p in suite.glob("test_*.py"))):
+            raise ValueError(f"Missing or invalid shared manuscript suite: {relative}")
+        suites.add(suite)
+    return sorted(suites)
 
 
 def requirements(path):
@@ -57,7 +67,7 @@ def suite_workdirs(root, policy, suites):
 
 def main():
     policy = json.loads((ROOT / "config/manuscript-ci.json").read_text(encoding="utf-8"))
-    suites = discover(ROOT)
+    suites = discover(ROOT, policy)
     if not suites:
         raise ValueError("No manuscript test suites discovered")
     shared_manifest = ROOT / policy["shared_requirements"]

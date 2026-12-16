@@ -9,7 +9,7 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 **Przedmiot:** Od zasługiwania na cierpienie do narzucania wyrzeczeń innym: teoria.
 
 - **Wkład główny:** konkurencyjne DAG, definicje SSD/MH/ISN/OSI i falsyfikowalne przewidywania odróżniające przenoszenie norm cierpienia od kompensacji, sprawiedliwości i wartości wysiłku.
-- **Zakres i odrębność:** integracyjna teoria zgodna z [protokołem](protocol.yaml); P02–P10 mają własne wkłady określone w [programie](PROGRAM.md).
+- **Zakres i odrębność:** integracyjna teoria zgodna z [protokołem](protocol.yaml); P02–P10 mają własne wkłady określone w [programie](../../docs/arc-pain/PROGRAM.md).
 - **Metodologia:** Krytyczna integracja źródeł, konkurencyjne DAG, kontrprzykłady i falsyfikowalne przewidywania; brak estymacji empirycznej.
 - **Powiązane MSC:** P02–P10 zgodnie z PROGRAM.md.
 

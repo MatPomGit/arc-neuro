@@ -6,7 +6,7 @@ Status: scoping review planned; historical targeted map is not systematic screen
 
 ## Full-text quality gate (2026-10-28; PR #27)
 
-- [x] Identify original McKay (2011) and Laurin (2012) PDF versions and record SHA-256 fingerprints in [M03_NUMERICAL_PROVENANCE_AUDIT_2026-10-28.md](../MSC-PAIN-P01/all_pain_manuscripts/docs/M03_NUMERICAL_PROVENANCE_AUDIT_2026-10-28.md).
+- [x] Identify original McKay (2011) and Laurin (2012) PDF versions and record SHA-256 fingerprints in [M03_NUMERICAL_PROVENANCE_AUDIT_2026-10-28.md](../../docs/arc-pain/legacy/docs/M03_NUMERICAL_PROVENANCE_AUDIT_2026-10-28.md).
 - [x] Distinguish McKay's second-party punishment from Laurin's third-party and state-punishment outcomes.
 - [x] Flag **Laurin Study 4a**: published N=25 is incompatible with reported t(112). Do not silently adjust N/df or use as a quantitatively weighted effect pending corroboration.
 - [x] Flag **McKay**: N=304 refers to all game participants, not necessarily the punishment-outcome analysis sample (player B).
@@ -32,7 +32,7 @@ Status: scoping review planned; historical targeted map is not systematic screen
 - [ ] P0: check source notices/retractions and Laurin 4a unresolved `N=25` versus `t(112)`. No downstream quantitative use until adjudicated.
 - [ ] P1: evaluate whether agency ontology (personal God vs impersonal karma), culpability, punisher role and sanction avoidability jointly define a genuinely new evidence map; if not, consolidate the contribution with M01.
 
-Source audit: [M03_EXTERNAL_EVIDENCE_AND_GAPS_2026-10-28.md](../MSC-PAIN-P01/all_pain_manuscripts/docs/M03_EXTERNAL_EVIDENCE_AND_GAPS_2026-10-28.md). Status remains **targeted discovery, not systematic review**.
+Source audit: [M03_EXTERNAL_EVIDENCE_AND_GAPS_2026-10-28.md](../../docs/arc-pain/legacy/docs/M03_EXTERNAL_EVIDENCE_AND_GAPS_2026-10-28.md). Status remains **targeted discovery, not systematic review**.
 
 ## Karma victim-helping full-text gate (2026-10-28)
 
@@ -53,9 +53,9 @@ Source audit: [M03_EXTERNAL_EVIDENCE_AND_GAPS_2026-10-28.md](../MSC-PAIN-P01/all
 ## New mechanistic discrimination and source data integrity (2026-10-28)
 
 - [x] Publisher-abstract verify C013 Goyal & Miller 2023 DOI 10.1002/ejsp.2933 (inevitable self-sanction and revenge; four studies, reported N=1114) and C014 Willard et al. 2020 DOI 10.1016/j.evolhumbehav.2020.07.001 (afterlife versus ancestral cues; two preregistered studies N=582/830).
-- [x] Separate possible external delegation, anticipated **self**-punishment, norm activation, parochial giving, victim blaming and victim helping in [M03_COMPETING_MECHANISMS_2026-10-28.md](../MSC-PAIN-P01/all_pain_manuscripts/docs/M03_COMPETING_MECHANISMS_2026-10-28.md).
+- [x] Separate possible external delegation, anticipated **self**-punishment, norm activation, parochial giving, victim blaming and victim helping in [M03_COMPETING_MECHANISMS_2026-10-28.md](../../docs/arc-pain/legacy/docs/M03_COMPETING_MECHANISMS_2026-10-28.md).
 - [x] Preserve 5 audit findings in [source_discrepancy_ledger.csv](source_discrepancy_ledger.csv), including 3 **unresolved** original-source issues, 1 non-contradictory model-dependent result, and 1 reconciled recruited/analytic N distinction.
-- [x] Add [validate_m03_evidence_map.py](../MSC-PAIN-P01/all_pain_manuscripts/scripts/validate_m03_evidence_map.py) and 8 synthetic-fixture unit tests, and wire cross-register validation into `make check` (historical test-execution status; consolidated CI PR #117 subsequently passed manuscript tests).
+- [x] Add [validate_m03_evidence_map.py](../../docs/arc-pain/legacy/scripts/validate_m03_evidence_map.py) and 8 synthetic-fixture unit tests, and wire cross-register validation into `make check` (historical test-execution status; consolidated CI PR #117 subsequently passed manuscript tests).
 - [ ] Independently examine C013 and C014 full texts, preregistration, sample-level nulls and overlap before PCC eligibility decision.
 - [ ] Run exact-HEAD tests on an authorized complete repository checkout and then release a PR slot; structural checks alone cannot authorize merge.
 

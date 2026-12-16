@@ -23,20 +23,20 @@
 
 **Submission gate:** Complete a sustained nonredundant theory with competing causal graphs, measurable construct definitions, discriminating predictions, source audit and prospective falsification criteria. If this collapses to a familiar theory, reframe as an integrative review instead.
 
-Historical P01–P06 [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Historical P01–P06 [journal selection and publisher sources](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Full manuscript and publication-readiness records
 
 - [Ten-section LaTeX theory manuscript](main.tex)
 - [Conceptual pathway figure](figures/conditional_paths.tex)
-- [Source-specific SciSpace audit and research questions](../MSC-PAIN-P01/all_pain_manuscripts/docs/M01_SCISPACE_LITERATURE_2026-10-08.md)
+- [Source-specific SciSpace audit and research questions](../../docs/arc-pain/legacy/docs/M01_SCISPACE_LITERATURE_2026-10-08.md)
 - [Scientific claim and bibliography evidence map](claim_evidence_matrix.csv)
-- [Bibliographic metadata ledger with M01's 26 currently cited references with verified bibliographic metadata](../MSC-PAIN-P01/all_pain_manuscripts/research/citation_verification.csv)
+- [Bibliographic metadata ledger with M01's 26 currently cited references with verified bibliographic metadata](../../docs/arc-pain/legacy/research/citation_verification.csv)
 - [Readiness checklist and unresolved gates](READINESS.md)
 - [Internal adversarial peer-review preparation, R1–R7](PEER_REVIEW_PREP.md)
 - [Point-by-point responses, with remaining scientific gates](REVIEW_RESPONSE_R1_R7.md)
-- [Second-pass novelty assessment](../MSC-PAIN-P01/all_pain_manuscripts/docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md)
-- [Follow-up novelty/source audit](../MSC-PAIN-P01/all_pain_manuscripts/docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md)
+- [Second-pass novelty assessment](../../docs/arc-pain/legacy/docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md)
+- [Follow-up novelty/source audit](../../docs/arc-pain/legacy/docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md)
 - [Current source recheck, including access limits](SOURCE_RECHECK_2026-10-09.csv)
 - [Historical 25-source claim-boundary audit](SOURCE_CLAIM_AUDIT_2026-10-09.csv)
 - [Editorial PDF and journal preflight](EDITORIAL_PREFLIGHT_2026-10-09.md)
@@ -47,9 +47,9 @@ The manuscript is now substantially drafted but its new causal bridge remains un
 ## Protocol and scientific traceability
 
 - [M01 manuscript-specific draft protocol](protocol.yaml)
-- [Evidence and claim ownership registry](../MSC-PAIN-P01/all_pain_manuscripts/research/claim_ledger.yaml)
-- [Research governance and publication gates](../MSC-PAIN-P01/all_pain_manuscripts/docs/research_quality_readme.md)
-- [Paper submission checklist](../MSC-PAIN-P01/all_pain_manuscripts/docs/publication_release_checklist.md)
+- [Evidence and claim ownership registry](../../docs/arc-pain/legacy/research/claim_ledger.yaml)
+- [Research governance and publication gates](../../docs/arc-pain/legacy/docs/research_quality_readme.md)
+- [Paper submission checklist](../../docs/arc-pain/legacy/docs/publication_release_checklist.md)
 
 The protocol is not externally preregistered and the article is not submission-ready.
 
@@ -65,10 +65,10 @@ Critical integrative theory, construct differentiation, competing DAGs and expli
 
 Primary contribution is conditional theorizing; a literature map is not a completed systematic review.
 
-See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../MSC-PAIN-P01/PROGRAM.md), [LaTeX entrypoint](main.tex), [ten separate TeX sections](sections/), and [shared bibliography](../references.bib).
+See [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../../docs/arc-pain/PROGRAM.md), [LaTeX entrypoint](main.tex), [ten separate TeX sections](sections/), and [shared bibliography](../references.bib).
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
 
 ## Aktualny stan (2026-12-05)
 
-Rozbudowany szkic teorii, macierz twierdzeń, audyty źródeł i konkurencyjnych wyjaśnień. Wymaga niezależnego odbioru nowości i pełnych tekstów. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P01.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
+Rozbudowany szkic teorii, macierz twierdzeń, audyty źródeł i konkurencyjnych wyjaśnień. Wymaga niezależnego odbioru nowości i pełnych tekstów. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P01.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
