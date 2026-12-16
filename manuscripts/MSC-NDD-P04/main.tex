@@ -38,7 +38,7 @@ Raporty rodziców i nauczycieli dostarczają informacji z różnych kontekstów 
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
 
-\paragraph{H1.} Model wykorzystujący oba raporty poprawi predykcję niezależnej obserwacji zachowania względem lepszego z modeli jednoźródłowych w walidacji na nowych dzieciach.
+\paragraph{H1.} Model wykorzystujący oba raporty poprawi predykcję niezależnej obserwacji zachowania w porównaniu z lepszym z modeli opartych na jednym źródle podczas walidacji na danych nowych dzieci.
 
 \paragraph{H2.} Przyrost będzie większy dla kryterium obserwowanego równolegle w domu i w szkole niż dla kryterium ograniczonego do jednego środowiska.
 
@@ -46,7 +46,7 @@ Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfik
 
 Pierwszorzędowy wskaźnik: różnica średnich bezwzględnych błędów predykcji.
 
-Ocenę dorosłych należy zebrać w tym samym tygodniu, a niezależną obserwację wykonać bez dostępu do raportów. Główna miara to błąd bezwzględny prognozy ujednoliconego wyniku obserwacji. Niekompletne pary i współzależność dzieci w klasach wymagają analizy wrażliwości.
+Oceny dorosłych należy zebrać w tym samym tygodniu, a niezależną obserwację wykonać bez dostępu do raportów. Główna miara to błąd bezwzględny prognozy ujednoliconego wyniku obserwacji. Niekompletne pary i współzależność dzieci w klasach wymagają analizy wrażliwości.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
@@ -55,7 +55,7 @@ Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
 
 \subsection{Prospektywna decyzja metodologiczna}
-Wybrano wspólne kryterium: średnia dwóch równoważonych wyników niezależnej obserwacji w domu i szkole, uzyskanych bez dostępu do raportów, w tym samym tygodniu. Jeśli nie ma porównywalnej skali i obu kontekstów, nie testować H1 na zastępczym wyniku. Modele ridge regression: te same bazowe współzmienne, rodzic, nauczyciel, oboje. Najlepszy jednoźródłowy wybrać wyłącznie na danych rozwojowych w grupowych podziałach placówek, zamrozić przed testem. Główny kontrast sparowany MAE zamrożonego najlepszego modelu minus MAE modelu obu raportów na tych samych nowych dzieciach; równoważne wagi, bootstrap placówek (lub jednostek wyższego poziomu przy współdzielonych informatorach). Dodatni dolny 95-procentowy PU wspiera H1; przyrost 0,10 SD kryterium (skala wyznaczona w rozwoju) jako roboczy cel planowania, nie próg kliniczny. Wtórnie H2 w poszczególnych środowiskach i brakujące raporty, z osobną oceną pokrycia; nie porównywać różnych populacji testowych. T01/HOLD bez zmiany. Przed akwizycją kwalifikacja narzędzi, inwariancji, praw i niezależnego kryterium; odrębność od P03, które bada niezgodność, nie predykcję.
+Wybrano wspólne kryterium: średnia dwóch równoważonych wyników niezależnej obserwacji w domu i szkole, uzyskanych bez dostępu do raportów, w tym samym tygodniu. Jeśli nie ma porównywalnej skali i obu kontekstów, nie testować H1 na zastępczym wyniku. Modele regresji grzbietowej: te same bazowe współzmienne, rodzic, nauczyciel, oboje. Najlepszy model oparty na jednym źródle należy wybrać wyłącznie na danych rozwojowych w grupowych podziałach placówek, zamrozić przed testem. Główny kontrast sparowany MAE zamrożonego najlepszego modelu minus MAE modelu obu raportów na tych samych nowych dzieciach; równoważne wagi, bootstrap placówek (lub jednostek wyższego poziomu przy współdzielonych informatorach). Dodatnia dolna granica 95-procentowego przedziału wspiera H1; przyrost 0,10 SD kryterium (skala wyznaczona w rozwoju) jako roboczy cel planowania, nie próg kliniczny. Wtórnie H2 w poszczególnych środowiskach i brakujące raporty, z osobną oceną pokrycia; nie porównywać różnych populacji testowych. T01/HOLD bez zmiany. Przed akwizycją kwalifikacja narzędzi, inwariancji, praw i niezależnego kryterium; odrębność od P03, które bada niezgodność, nie predykcję.
 
 \section{Wyniki}
 

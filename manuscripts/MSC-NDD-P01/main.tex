@@ -26,28 +26,28 @@
 
 \begin{abstract}
 
-Tematem pracy jest Architektura kontekstowej fuzji multimodalnej dla NDD. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wynik główny: Przyrost predykcji niezależnie kodowanego powrotu do zadania. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+W pracy przedstawiono architekturę kontekstowej fuzji multimodalnej w badaniach nad zaburzeniami neurorozwojowymi (NDD). Opisano uzasadnienie, hipotezy i sposób ich weryfikacji. Główną miarą jest planowana ocena poprawy trafności predykcji powrotu do zadania, kodowanego niezależnie. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Kontekst obserwacji i wieloźródłowość ocen są kluczowe w interpretacji zachowania i zjawisk neurorozwojowych. Zagadnienie Architektura kontekstowej fuzji multimodalnej dla NDD wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+Kontekst obserwacji i wieloźródłowość ocen są kluczowe w interpretacji zachowania i zjawisk neurorozwojowych. Ocena tej architektury wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
 
 \section{Cel i pytania badawcze}
 
-Celem pracy jest rozstrzygnięcie zagadnienia: Architektura kontekstowej fuzji multimodalnej dla NDD. Proponowany wynik główny: Przyrost predykcji niezależnie kodowanego powrotu do zadania. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Celem pracy jest ocena architektury kontekstowej fuzji multimodalnej w badaniach nad NDD. Główna miara dotyczy poprawy trafności predykcji powrotu do zadania, kodowanego niezależnie. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
 
 \section{Materiał i metody}
 
-Strumienie multimodalne z kontrolą wyrównania czasu i jakości sygnału w różnych kontekstach NDD. Pierwszorzędowy wskaźnik: Przyrost jakości predykcji zdarzenia po dodaniu kontekstu i kolejnych modalności. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
+Strumienie multimodalne z kontrolą synchronizacji i jakości sygnału w różnych kontekstach NDD. Pierwszorzędowy wskaźnik: przyrost jakości predykcji zdarzenia po dodaniu kontekstu i kolejnych modalności. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
 
 \section{Plan analizy}
 
-Proponowany plan analityczny: walidacja rozdzielona po osobie i sesji oraz ablacja modalności. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
+Proponowany plan analityczny: walidacja z podziałem według osób i sesji oraz analiza ablacyjna modalności. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
 
 \subsection{Prospektywna decyzja metodologiczna}
-Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany. Predykcja wyłącznie na podstawie informacji dostępnej w chwili zakłócenia; znaczniki synchronizacji i maski jakości rejestrowane. Modele ridge logistic: telemetria bazowa, telemetria z kontekstem, następnie z pojedynczymi modalnościami i pełna fuzja; wspólne maski dostępności i identyczny zbiór testowy. Główny kontrast log-loss telemetrii z kontekstem minus pełna fuzja, z równą wagą osób; przyrost 0,02 nata jako cel projektowy. Odrębnie efekt samego kontekstu, ablacją każda modalność, kontrola availability-only i rzeczywiste pokrycie. Podziały po osobach, dodatkowo test odłożonego kontekstu bez strojenia; nie deklarować generalizacji na nowe konteksty, jeśli nie ma ich niezależnego testu. P05 dotyczy różnic profili, P01 architektury predykcji zdarzenia. Najpierw syntetyczna kwalifikacja, następnie legalny zbiór i niezależna kwalifikacja pomiaru; bez diagnozowania NDD, bez nowej akwizycji. T01 wymaga audytu źródeł i proweniencji.
+Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany. Predykcja wyłącznie na podstawie informacji dostępnej w chwili zakłócenia; znaczniki synchronizacji i maski jakości rejestrowane. Modele regresji logistycznej z regularyzacją grzbietową: telemetria bazowa, telemetria z kontekstem, następnie z pojedynczymi modalnościami i pełna fuzja; wspólne maski dostępności i identyczny zbiór testowy. Główny kontrast log-loss telemetrii z kontekstem minus pełna fuzja, z równą wagą osób; przyrost 0,02 nata jako cel projektowy. Odrębnie efekt samego kontekstu, analiza ablacyjna każdej modalności, kontrola availability-only i rzeczywiste pokrycie. Podziały według osób, dodatkowo test odłożonego kontekstu bez strojenia; nie deklarować generalizacji na nowe konteksty, jeśli nie ma ich niezależnego testu. P05 dotyczy różnic profili, P01 architektury predykcji zdarzenia. Najpierw syntetyczna kwalifikacja, następnie legalny zbiór i niezależna kwalifikacja pomiaru; bez diagnozowania NDD i bez pozyskiwania nowych danych. T01 wymaga audytu źródeł i proweniencji.
 
 \section{Wyniki}
 

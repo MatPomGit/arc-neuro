@@ -26,13 +26,13 @@
 
 \begin{abstract}
 
-Proponowana miara główna to różnica korelacji rang z ocenami ekspertów między dwoma predyktorami.
+Proponowaną miarą główną jest różnica między korelacjami rangowymi obu predyktorów z ocenami ekspertów.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Ocena argumentacji obejmuje wymiary z teorii i kryteria używane w praktyce (Wachsmuth et al., 2017). Zadania predykcji przekonującego stylu dostarczają odrębnego punktu odniesienia (Habernal \& Gurevych, 2016).
+Ocena argumentacji obejmuje wymiary wyróżniane w teorii i kryteria używane w praktyce (Wachsmuth et al., 2017). Zadania przewidywania siły perswazyjnej wypowiedzi dostarczają odrębnego punktu odniesienia (Habernal \& Gurevych, 2016).
 
 \section{Cel i pytania badawcze}
 
@@ -42,19 +42,19 @@ Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfik
 
 \section{Materiał i metody}
 
-Pierwszorzędowy wskaźnik: różnica korelacji rang z ocenami ekspertów między dwoma predyktorami.
+Pierwszorzędowym wskaźnikiem jest różnica między korelacjami rangowymi obu predyktorów z ocenami ekspertów.
 
-Jednostką obserwacji jest odpowiedź argumentacyjna dla jednego twierdzenia. Eksperci osobno zakodują jakość dowodu ($Q$) i retorykę ($R$); $Q_{ref}$ będzie średnią dwóch pełnych niezależnych ocen $Q$. Oba predyktory zostaną ocenione na wspólnej puli kompletnych odpowiedzi. Tematy, rodziny parafraz i współdzielone źródła tworzą rozłączne komponenty zbiorów. Bootstrap obejmie niezależne tematy lub połączone komponenty. Wrażliwość zbada podział według modeli generujących. Prospektywny cel to 60 niezależnych klastrów testowych po co najmniej cztery odpowiedzi (240 kompletnych odpowiedzi), nie uzyskana liczebność. Planowany schemat 2 na 2 krzyżuje wsparcie dowodowe i formę retoryczną. Plan kalibracji, uczenia, strojenia i testu obejmuje odpowiednio 10, 30, 15 i 60 niezależnych komponentów (460 planowanych odpowiedzi łącznie). Szczegóły określa kanoniczny protokół \texttt{protocol/benchmark.md} i rejestr decyzji \texttt{protocol/design-decisions.md}.
+Jednostką obserwacji jest odpowiedź argumentacyjna dla jednego twierdzenia. Eksperci osobno zakodują jakość dowodu ($Q$) i retorykę ($R$); $Q_{ref}$ będzie średnią dwóch pełnych niezależnych ocen $Q$. Oba predyktory zostaną ocenione na wspólnej puli kompletnych odpowiedzi. Tematy, rodziny parafraz i współdzielone źródła tworzą rozłączne komponenty zbiorów. Bootstrap obejmie niezależne tematy lub połączone komponenty. W analizie wrażliwości uwzględnimy podział według modeli generujących. Plan zakłada 60 niezależnych klastrów testowych po co najmniej cztery odpowiedzi (240 kompletnych odpowiedzi). Jest to docelowa, a nie osiągnięta liczebność. Planowany schemat 2 na 2 krzyżuje wsparcie dowodowe i formę retoryczną. Plan kalibracji, uczenia, strojenia i testu obejmuje odpowiednio 10, 30, 15 i 60 niezależnych komponentów (460 planowanych odpowiedzi łącznie). Szczegóły określa kanoniczny protokół \texttt{protocol/benchmark.md} i rejestr decyzji \texttt{protocol/design-decisions.md}.
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
 \section{Plan analizy}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie różnicę korelacji Spearmana obu predyktorów z $Q_{ref}$, sparowany percentylowy 95\% przedział ufności z 5000 replikacji klastrowych i pełne mianowniki. Zgodność ekspertów jest kontrolą jakości, nie głównym wynikiem. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie różnicę korelacji Spearmana obu predyktorów z $Q_{ref}$, 95-procentowy przedział ufności wyznaczony metodą percentylową na podstawie 5000 sparowanych replikacji klastrowych i pełne mianowniki. Zgodność ekspertów jest kontrolą jakości, nie głównym wynikiem. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
 
 \section{Wyniki}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Na tym etapie nie przedstawiono wyników empirycznych ani wyników analiz. Zostaną one przedstawione po uzyskaniu i weryfikacji materiału badawczego.
 
 \section{Dyskusja i ograniczenia}
 

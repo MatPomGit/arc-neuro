@@ -26,28 +26,28 @@
 
 \begin{abstract}
 
-Tematem pracy jest Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wskaźnik: Zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+Praca dotyczy zagadnienia „Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu”. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wskaźnik: zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. Zagadnienie Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. Analiza zagadnienia „Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu” wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
 
 \section{Cel i pytania badawcze}
 
-Celem pracy jest rozstrzygnięcie zagadnienia: Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu. Proponowany wskaźnik: Zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Celem pracy jest weryfikacja hipotez dotyczących zagadnienia „Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu”. Proponowany wskaźnik: zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
 
 \section{Materiał i metody}
 
-Plan czynnikowy manipulujący niezależnie jakością dowodów i perswazyjnością języka LLM. Pierwszorzędowy wskaźnik: interakcja diagnostyczności dowodu i retoryki na prawdopodobieństwo uznania przesłanek za wystarczające; trafność i kalibracja są wtórne. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
+W planie czynnikowym jakość dowodów i perswazyjność języka LLM będą zmieniane niezależnie. Pierwszorzędowy wskaźnik: interakcja diagnostyczności dowodu i retoryki w odniesieniu do prawdopodobieństwa uznania przesłanek za wystarczające; trafność i kalibracja są wtórne. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
 
 \section{Plan analizy}
 
 Proponowany plan analityczny: model czynnikowy z interakcją i zaślepionym kodowaniem jakości dowodów. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
 
 \subsection{Decyzja metodologiczna}
-Wybrano główny kontrast interakcji jakości dowodu i retoryki: różnica czułości osądu na diagnostyczność przesłanek przy formie perswazyjnej i neutralnej. Wynik binarny to odpowiedź uczestnika (1 = uznanie dowodu za wystarczający, 0 = niewystarczający); niezależny klucz wyznacza prawidłową ocenę, a nie wartość odpowiedzi; prawdziwość twierdzenia pozostaje osobną zrównoważoną cechą. Estymand na skali różnic prawdopodobieństw: (p wysokiej jakości minus p niskiej jakości) dla retoryki perswazyjnej minus analogiczny kontrast dla neutralnej. Hipoteza dwustronna, bez założenia kierunku. Trafność względem klucza, akceptacja twierdzenia, pewność i Brier wtórne. Brier: średni kwadrat różnicy między osobno zebraną deklarowaną szansą wystarczalności dowodu (0–100 przeskalowane do 0–1) a binarnym niezależnym kluczem wystarczalności. Brak deklaracji nie zastępuje się odpowiedzią binarną; raportować mianownik. Randomizacja 2 × 2 na próbach, kontrbalansowanie treści, jedna wersja danego twierdzenia na osobę. Niezależni oceniający sprawdzają rozdzielność manipulacji i zrozumiałość. GLMM z interceptami osób i twierdzeń, marginalna standaryzacja; bootstrap uczestników dla wnioskowania warunkowego względem banku. Symulacja docelowego kontrastu, pilotaż 20 osób i końcowe N wielokrotności 20 przed zamrożeniem; brak podstaw do przyjęcia wielkości efektu z badań perswazji.
+Wybrano główny kontrast interakcji jakości dowodu i retoryki: różnica czułości osądu na diagnostyczność przesłanek przy formie perswazyjnej i neutralnej. Wynik binarny to odpowiedź uczestnika (1 = uznanie dowodu za wystarczający, 0 = niewystarczający); niezależny klucz wyznacza prawidłową ocenę, a nie wartość odpowiedzi; prawdziwość twierdzenia pozostaje osobną zrównoważoną cechą. Estymand na skali różnic prawdopodobieństw: (p wysokiej jakości minus p niskiej jakości) dla retoryki perswazyjnej minus analogiczny kontrast dla neutralnej. Hipoteza dwustronna, bez założenia kierunku. Trafność względem klucza, akceptacja twierdzenia, pewność i wynik Briera są wskaźnikami drugorzędowymi. Wynik Briera to średni kwadrat różnicy między osobno zebraną deklarowaną szansą wystarczalności dowodu (0–100 przeskalowane do 0–1) a binarnym niezależnym kluczem wystarczalności. Braku deklaracji nie zastępuje się odpowiedzią binarną. W raporcie należy podać mianownik. Randomizacja 2 × 2 na próbach, kontrbalansowanie treści, jedna wersja danego twierdzenia na osobę. Niezależni oceniający sprawdzają rozdzielność manipulacji i zrozumiałość. GLMM z interceptami osób i twierdzeń, marginalna standaryzacja; bootstrap uczestników dla wnioskowania warunkowego względem banku. Symulacja docelowego kontrastu, pilotaż 20 osób i końcowa liczebność będąca wielokrotnością 20 przed zamrożeniem; brak podstaw do przyjęcia wielkości efektu z badań perswazji.
 
 \section{Wyniki}
 
