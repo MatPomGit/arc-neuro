@@ -1,11 +1,11 @@
 \section{Standardized Closed-Loop Development Experiment}
 
-To separate observation-design effects from the additional gating and trait-dependent terms of the historical ARC-inspired simulator, a second benchmark uses a standardized dimensionless feedback plant. This complements the previous simulator; it neither replaces ARC nor represents a fitted model of people. At unit latent time steps,
+To separate observation-design effects from the additional gating and trait-dependent terms of the historical ARC-inspired simulator, a second benchmark used a standardized, dimensionless feedback plant. The benchmark complemented the earlier simulator. It neither replaces ARC nor represents a model fitted to human observations. At unit latent time steps,
 \[
  e_t=r_t-x_t,\qquad x_{t+1}=x_t+b a_t+\eta_t,\qquad
  a_t=\operatorname{clip}\{f_k(e_{\leq t},a_{<t})+\xi_t,-A,A\}.
 \]
-The target $r_t=0.12\sin(t/13)+\zeta_t$ provides persistent excitation. Independent Gaussian target, process and action noise have SD 0.04, 0.003 and 0.005, respectively. These are computational settings, not calibrated human measurement properties. The plant state is not clipped. Feedback strength $b$ and action bound $A$ are design factors.
+The target $r_t=0.12\sin(t/13)+\zeta_t$ provides persistent excitation. Independent Gaussian target, process and action noise have SD 0.04, 0.003 and 0.005, respectively. These are computational settings, not calibrated human measurement properties. The plant state is not clipped. Feedback strength $b$ and action bound $A$ were varied as design factors.
 
 The eight generators are zero-intercept noise, AR(1), P, PI, PID, ARX, a fixed-width hyperbolic-tangent response and a sign-dependent switching-slope response. The controller regressors use $I_t=0.85I_{t-1}+e_t$ and $D_t=e_t-e_{t-1}$, initialized at zero. Regular gains are $k_P=0.6$, $k_I=0.06$, $k_D=0.08$; AR persistence is 0.65, nonlinear amplitude is 0.15 with width 0.12, and positive/negative switching slopes are 0.75/0.25. The switching boundary is the known discrepancy zero, not an estimated hidden regime. Knowing nonlinear width and switching boundary is an optimistic benchmark assumption.
 
