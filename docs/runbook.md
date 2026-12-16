@@ -19,6 +19,8 @@ git diff --exit-code -- site/projects.md
 ```
 ## Budowa PDF-ów
 
+W Windows można uruchomić `build-pdfs.bat`; na Linux/POSIX `./build-pdfs.sh`. Oba launchery budują wszystkie manuskrypty i zapisują PDF-y obok źródeł.
+
 ```bash
 python scripts/compile_manuscripts.py
 python scripts/compile_manuscripts.py --pdf-dir build/manuscript-pdfs

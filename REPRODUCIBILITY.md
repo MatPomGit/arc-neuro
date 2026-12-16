@@ -13,10 +13,16 @@ Dla programów otwartych publikuj wyłącznie przefiltrowany katalog i publiczne
 
 ## Lokalna kompilacja PDF
 
-Na Windows lub Linux uruchom kanonicznie:
+Na Windows uruchom `build-pdfs.bat` dwuklikiem lub w terminalu:
 
 ```powershell
-python scripts\compile_manuscripts.py
+.\build-pdfs.bat
+```
+
+Launcher buduje wszystkie manuskrypty i zapisuje PDF-y obok źródeł jako `<MSC-ID>.pdf`. Równoważne polecenie bez launchera:
+
+```powershell
+python scripts\compile_manuscripts.py --in-place
 ```
 
 Opcjonalny eksport kandydatów poza źródłami:
@@ -37,4 +43,4 @@ Kompilowane są wszystkie katalogowe pliki `manuscripts/MSC-*/main.tex`. `latexm
 
 Domyślne uruchomienie pozostawia PDF-y w katalogu tymczasowym i nie tworzy docelowych plików. Przy `--pdf-dir` eksportem jest nowy bezpośredni katalog pod `build/` z plikami `<MSC-ID>.pdf`. Przy `--in-place` wszystkie PDF-y są zastępowane atomowo dopiero po sukcesie całego zbioru; poprzednie PDF-y pozostają bez zmian po częściowym błędzie. Pliki pomocnicze powstają w katalogach tymczasowych i są usuwane. Lokalny eksport nie publikuje dokumentów w Pages ani nie zmienia ich statusu naukowego.
 
-Na systemach z powłoką POSIX istnieje też launcher `./build-pdfs.sh`; wywołuje on identyczny tryb `--in-place`.
+Na systemach z powłoką POSIX użyj launchera `./build-pdfs.sh`; on również wywołuje tryb `--in-place`.
