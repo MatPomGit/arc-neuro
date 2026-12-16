@@ -34,6 +34,9 @@ Projekt dotyczy związku między ujawnianiem przesłanek w naturalnych promptach
 
 Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. W analizie tego związku należy odróżnić badany konstrukt od sposobu jego pomiaru i od źródeł zmienności związanych z kontekstem. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
 
+\subsection{Argumentacja a samodzielny wynik}
+Habernal i Gurevych (2016) przeanalizowali różne cechy przekonujących argumentów internetowych. Ich miara dotyczy przekonującej formy, nie trafności odpowiedzi ucznia. W P08 osobno koduje się przesłanki ujawnione przed odpowiedzią AI i jakość samodzielnego uzasadnienia po interakcji. Dzięki temu rozbudowana wiadomość do systemu nie jest sama w sobie dowodem rozumienia, a spójna odpowiedź po interakcji nie dowodzi, że ujawnienie przesłanki ją spowodowało.
+
 \section{Cel i pytania badawcze}
 
 Celem jest ocena związku ujawniania przesłanek w pierwszym naturalnym prompcie z jakością bezpośredniego uzasadnienia własnego rozwiązania. Prospektywna hipoteza H1 zakłada, że wyższy odsetek ujawnionych przesłanek $p$ współwystępuje z wyższą jakością uzasadnienia $Q$. Nie jest to hipoteza przyczynowa ani potwierdzony wynik.
@@ -41,6 +44,9 @@ Celem jest ocena związku ujawniania przesłanek w pierwszym naturalnym prompcie
 \section{Materiał i metody}
 
 Jednostką analizy jest para złożona z ucznia i zadania. Dwóch niezależnych koderów ocenia pseudonimizowane prompty oraz bezpośrednie uzasadnienia sporządzone bez dostępu do AI. W kompletnym kluczu obejmującym $K>0$ przesłanek $A$ oznacza liczbę ujawnionych przesłanek, $p=A/K$, a $U=K-A$. Wynik $Q$ to suma czterech ocen (0–2), o zakresie 0–8, bez imputacji. Zgodność koderów stanowi kontrolę jakości, nie główny wynik badania. Szczegółową rubrykę zawiera kanoniczny protokół \texttt{protocol/coding.md}. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
+
+\subsection{Klucz i granice kodowania}
+Protokół \texttt{protocol/coding.md} rozróżnia przesłanki konieczne, wspólne dla dopuszczonych strategii rozwiązania, od przesłanek swoistych dla pojedynczej strategii. Ocena główna obejmuje tylko pierwszą grupę. Jednoznaczna parafraza może otrzymać kod ujawnienia; obecność przesłanki tylko w treści zadania nie wystarcza. Kolejne prompty nie wchodzą do miary głównej. Brak wiadomości lub samodzielnego uzasadnienia oznacza brak obserwacji, a nie brak kompetencji. Kodowanie nie przypisuje uczniowi nieujawnionych intencji.
 
 \section{Plan analizy}
 
@@ -50,6 +56,9 @@ Pierwszorzędowy estymand to współczynnik regresji $Q$ na wzrost $p$ o 0,10 w 
 
 \paragraph{Decyzja projektowa (2026-12-13).}
 Wybrano prospektywnie uczniów dwóch sąsiednich poziomów edukacji (klasy VII–VIII, orientacyjnie 13–15 lat), a nie mieszaninę młodzieży i dorosłych. Sześć krótkich zadań z trzech domen (po dwa: ocena informacji, interpretacja danych, decyzja z ograniczeniami), z kluczem koniecznych przesłanek wspólnych dla strategii, losowa kolejność i ten sam dostęp do AI; niezależne uzasadnienie bez AI. Pilotaż 40 (20 na klasę) odrębny od próby głównej, z pełnym podwójnym kodowaniem. Główny estymand i rubryka pozostają bez zmian. Roboczy cel planowania: częściowa korelacja 0,20 w uproszczonym modelu niezależnych osób; przy trzech stopniach swobody współzmiennych przybliżenie Fishera daje 197 kompletnych osób, z 15 procent braków scenariusz 240 rekrutowanych (120 na klasę). Nie jest to moc docelowej regresji z klastrowaniem szkół. Przed zamrożeniem symulować docelowy współczynnik i pokrycie z rzeczywistym rozkładem p, Q, zagnieżdżeniem w uczniach, szkołach i zadaniach oraz brakami; szkoła jako klaster wnioskowania przy wieloszkolnym projekcie, a przy niewielu szkołach ograniczyć wniosek do badanych placówek. Najmniejsze wystarczające N w wielokrotnościach 20, bez strojenia efektu na pilotażu. Ocena treści, zgodność koderów, zgody i ochrona danych małoletnich pozostają warunkami.
+
+\section{Testy procedury analitycznej}
+Skrypty \texttt{analysis/t02\_scoring.py} i \texttt{analysis/t02\_bootstrap.py} sprawdzają odpowiednio reguły tworzenia wskaźników z zakodowanych rekordów i procedurę próbkowania klastrowego. Towarzyszące testy dotyczą syntetycznych wejść; nie sprawdzają jakości rzeczywistego klucza ani zgodności niezależnych ocen. Do empirycznej kwalifikacji potrzeba panelu oceniającego klucz, pilotażu i weryfikacji kompletności danych na poziomie szkoły.
 
 \section{Wyniki}
 
@@ -65,7 +74,7 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 
 \section*{Bibliografia}
 
-Weryfikacja literatury i przypisanie cytowań do stwierdzeń są kolejnym etapem prac.
+Habernal, I., \& Gurevych, I. (2016). What makes a convincing argument? Empirical analysis and detecting attributes of convincingness in Web argumentation. \textit{Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing}, 1214--1223. \url{https://doi.org/10.18653/v1/D16-1129}.
 
 \end{document}
 

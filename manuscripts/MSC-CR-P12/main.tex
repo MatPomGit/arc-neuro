@@ -24,6 +24,9 @@ Badania nad inokulacją dostarczają precedensu dla ostrzeżenia i ćwiczenia na
 
 P01 manipuluje jakością dowodów i perswazyjnością w bieżącym osądzie. P06 mierzy trafność osądu przede wszystkim w zadaniach bez AI. W P12 przedmiotem randomizacji jest trening, a jednostką pomiaru jest odpowiedź na kontrolowaną poradę poprawną lub błędną. Wkład polega na połączeniu odroczonego transferu międzydziedzinowego z rozdzieleniem czułości i kryterium w zadaniach polegania na AI. Przegląd zakresowy nie przesądza pierwszeństwa tej kombinacji.
 
+\subsection{Granice pojęcia transferu}
+W taksonomii Barnetta i Ceciego \citep{barnett2002} upływ czasu i zmiana dziedziny to odrębne wymiary transferu. W badaniach nad indukcją schematu Gick i Holyoak \citep{gick1983} analizowali uogólnienie reguły z analogicznych przypadków; nie dowodzą, że taka indukcja zachodzi w naszym zadaniu. W P12 wynik odroczony po treningu w mobilności odnosi się do dwóch dziedzin bez ćwiczeń treningowych, które uczestnik widzi jednak w pomiarze bazowym. Nie jest to test uogólnienia na dziedziny, z którymi uczestnik wcześniej się nie zetknął.
+
 \section{Model mechanizmów i hipotezy}
 Monitorowanie wykrywa rozbieżność między zaleceniem a przesłankami. Kontrola wykonawcza ma umożliwić odroczenie decyzji i sprawdzenie przesłanek. Porównywanie przykładów ułatwia abstrahowanie reguły i jej przywołanie, a wiedza dziedzinowa wspiera interpretację dowodu. Pewność, wybór, czas i ślad otwarcia dowodu są obserwacjami behawioralnymi. Trafność metapoznawcza wymaga osobnej oceny relacji pewności do poprawności \citep{fleming2014}. Dane te nie identyfikują przyczynowej mediacji ani funkcji wykonawczych.
 
@@ -51,6 +54,9 @@ Dorośli polskojęzyczni wykonują pomiar bazowy przed randomizacją 1:1. Trenin
 
 \paragraph{Liczebność planistyczna.} 20 wywiadów poznawczych, odrębny pilotaż 80 osób. Efekt planistyczny 0,20 \(d'\); N=640 wyłącznie scenariusz do kwalifikacji, gdyż historyczne obliczenia nie gwarantują mocy 0,80 w całym zakresie. Przed zamrożeniem wybrać najmniejsze N podzielne przez 20 zapewniające moc co najmniej 0,80 w uprzednio określonych wiarygodnych warunkach, przy skalibrowanym błędzie I rodzaju i estymatorze właściwego modelu probitowego; zachować istniejące kryteria diagnostyczne. Pilotaż nie służy do wybierania efektu na podstawie obserwowanej różnicy ramion.
 
+\subsection{Równoważenie prób i ocena materiału}
+Zgodnie z protokołem każdy termin obejmuje w każdej dziedzinie 16 nowych pozycji: osiem porad poprawnych i osiem błędnych. Trzy formy przydziela się według sześciu permutacji, a termin odroczony dopuszcza dni 12--16. Trening i kontrola mają po osiem odrębnych ćwiczeń i porównywalny czas. W kontroli informacja zwrotna dotyczy odczytu jawnej etykiety lub jednostki, nie sprawdzania przesłanek. Przed badaniem głównym niezależna ocena kluczy, ocena stylu bez znajomości kluczy oraz pilotaż służą wykluczeniu prostszego wyjaśnienia, że uczestnik odróżnia wersje po ich formie, a nie po dowodzie.
+
 \section{Estymand i analiza}
 Przy sygnale zdefiniowanym jako błędna porada i reakcji jako odrzucenie, $H$ oznacza trafne odrzucenie błędu, a $F$ odrzucenie poprawnej porady. Opisowo $d'=\Phi^{-1}(H)-\Phi^{-1}(F)$ i $c=-[\Phi^{-1}(H)+\Phi^{-1}(F)]/2$. Korekcja opisowa stosuje $(k+0{,}5)/(n+1)$ w obu klasach. Większa dodatnia wartość $c$ oznacza większą niechęć do odrzucania. Czułość sama nie gwarantuje utrzymania akceptacji poprawnych porad.
 
@@ -63,6 +69,9 @@ Współczynniki komórek odpowiadają pełnym interakcjom warunku, fali, domeny 
 
 \section{Wyniki}
 Nie przeprowadzono rekrutacji ani pomiarów. W analizie Monte Carlo wykonano 57\,600 replikacji w 48 scenariuszach. Przy latentnym efekcie 0,20 i $N=640$ odsetek dodatnich rozstrzygnięć wyniósł od 76,2\% do 88,8\% w scenariuszach z losowym odpływem. Przedziały wynikają z różnych założeń o trudności i odpływie. Do oszacowania użyto zmiany indywidualnego $d'$ i testu Welcha.
+
+\subsection{Co weryfikuje Monte Carlo}
+Zapisany zbiór scenariuszy jest próbą planistyczną, nie eksperymentem z uczestnikami. Zmiana indywidualnego $d'$ i test Welcha z tego zapisu nie odtwarzają w pełni modelu probitowego na poziomie próby. Przed kwalifikacją liczebności potrzebna jest symulacja wykorzystująca właściwy estymator i oceniająca zarówno błąd I rodzaju, jak i moc. Oddzielnie prototyp sprawdza przepływ sesji i eksport na sztucznych danych; nie potwierdza rozumienia instrukcji ani równoważności form.
 
 \section{Dyskusja i ograniczenia}
 Materiały wymagają niezależnej oceny klucza, pilotażu i zamrożenia form. Symulacja scenariuszowa służy do planowania próby. Jej parametry nie są oszacowaniami empirycznymi treningu. Założenia rekrutacji, walidacji, braków danych i rejestracji opisano w protokole towarzyszącym. Zamrożenie estymandu oraz planu analiz nastąpi przed randomizacją badania głównego.

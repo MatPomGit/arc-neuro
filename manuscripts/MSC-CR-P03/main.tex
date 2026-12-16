@@ -34,6 +34,9 @@ Praca dotyczy zagadnienia „Językowa dyfuzja norm w sieciach społecznych z AI
 
 Postawy społeczne, przywiązanie i normy moralne wymagają rozróżnienia deklaracji, zachowania i sytuacji społecznej. Analiza zagadnienia „Językowa dyfuzja norm w sieciach społecznych z AI” wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
 
+
+Eksperyment sieciowy Centoli (2010) pokazał, że sposób rozmieszczenia kontaktów społecznych może zmieniać dyfuzję zachowania w kontrolowanym środowisku internetowym. Nie wynika z tego, że w obserwowanej sieci współwystępowanie wypowiedzi dowodzi wpływu sąsiedzkiego. Wspólne komunikaty mogą docierać do wielu osób bez transmisji przez krawędzie, a homofilia może powodować podobieństwo już w momencie formowania więzi. Perswazja w indywidualnych rozmowach z LLM opisana przez Salviego i współpracowników (2025) stanowi uzasadnienie wyodrębnienia bezpośredniej ekspozycji, nie źródło kalibracji parametrów sieciowych.
+
 \section{Cel i pytania badawcze}
 
 Celem pracy jest weryfikacja hipotez dotyczących zagadnienia „Językowa dyfuzja norm w sieciach społecznych z AI”. Pierwszorzędowym wskaźnikiem jest sparowana różnica końcowej częstości wariantu docelowego przy włączonym i wyłączonym wpływie sąsiadów. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
@@ -41,6 +44,10 @@ Celem pracy jest weryfikacja hipotez dotyczących zagadnienia „Językowa dyfuz
 \section{Materiał i metody}
 
 Plan zakłada symulację rozpowszechniania norm w sieciach o stałej topologii, w których pojawiają się teksty tworzone przez ludzi i AI. Pierwszorzędowy wskaźnik: sparowana różnica końcowej adopcji; trajektoria adopcji i segregacja wariantów są wtórne. Nie przedstawia się przeprowadzonych analiz ani uzyskanych wyników. Przed realizacją konieczne jest określenie źródeł materiału, kryteriów jakości, zasad reprodukowalności i licencji.
+
+
+\subsection{Poziomy generowania danych}
+Krawędź określa możliwość ekspozycji na wariant przyjęty przez sąsiada. Węzeł i iteracja wyznaczają obserwację procesu, ale nie stanowią niezależnej replikacji. Sparowanie dotyczy całej sieci i niezależnej inicjalizacji: stan początkowy, ekspozycja na AI i strumień losowy są wspólne w parze, a wpływ sąsiadów jest włączony tylko w jednej wersji. Różnica końcowego udziału wariantu dotyczy więc tego modelowego przełączenia, nie efektu zmiany rzeczywistej sieci społecznej.
 
 \section{Plan analizy}
 
@@ -53,6 +60,10 @@ Ujednolicono estymand z decyzją T01: różnica końcowej częstości wariantu d
 
 W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
 
+
+\subsection{Plan doświadczenia symulacyjnego}
+Warunki zerowe oddzielają przypadek bez obu mechanizmów od przypadków samej ekspozycji, samego wpływu i współwystępowania mechanizmów. Wspólna ekspozycja grupowa i homofilia są wariantami sprawdzającymi, czy podobny rozkład końcowy można uzyskać bez postulowanej transmisji. Trajektorie nie są niezależnymi testami na każdym kroku, lecz opisem przebiegu względem głównego kontrastu końcowego. Status projektu oznacza decyzję o kontynuacji opracowania symulacji, nie zakończony benchmark; w tej wersji nie raportuje się przebiegów ani wielkości efektu.
+
 \section{Dyskusja i ograniczenia}
 
 Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
@@ -63,7 +74,11 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 
 \section*{Bibliografia}
 
-Weryfikacja literatury i przypisanie cytowań do stwierdzeń są kolejnym etapem prac.
+{\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\hangindent=1.27cm Centola, D. (2010). The spread of behavior in an online social network experiment. \textit{Science, 329}(5996), 1194--1197. \url{https://doi.org/10.1126/science.1185231}\par
+\hangindent=1.27cm Salvi, F., Horta Ribeiro, M., Gallotti, R., \& West, R. (2025). On the conversational persuasiveness of GPT-4. \textit{Nature Human Behaviour, 9}, 1645--1653. \url{https://doi.org/10.1038/s41562-025-02194-6}\par
+}
 
 \end{document}
 

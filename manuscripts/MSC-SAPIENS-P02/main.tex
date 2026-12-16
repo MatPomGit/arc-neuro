@@ -34,6 +34,8 @@ Proponowana miara główna to różnica logarytmicznych ocen prognoz odpowiedzi 
 
 Sprawczość i zdolność do doświadczania dają się rozdzielić w badaniach percepcji umysłu (Gray et al., 2007). Godspeed dostarcza miar pokrewnych konstruktów, w tym antropomorfizacji i inteligencji (Bartneck et al., 2009).
 
+W badaniu Gray et al. (2007) zebrano sądy porównawcze o zdolnościach różnych postaci, w tym robota Kismet. Rozróżnienie dwóch wymiarów stanowi punkt wyjścia teoretycznego, ale nie przesądza, że jednolity zestaw polskich pozycji odtworzy tę strukturę w populacji ocen humanoida. Pięć skal Godspeed dotyczy antropomorfizacji, wrażenia ożywienia, sympatii, przypisywanej inteligencji i bezpieczeństwa (Bartneck et al., 2009). Nie można zatem traktować wyniku inteligencji jako zamiennika sprawczości ani zakładać, że sympatia mierzy doświadczanie. Trafność wymaga zarówno rozdzielenia treści, jak i sprawdzenia zachowania odpowiedzi w niezależnej próbie.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -50,6 +52,10 @@ W próbie konstrukcyjnej należy przeprowadzić analizę treści i eksplorację,
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
+\subsection{Adaptacja i podział materiału}
+
+Jako pierwszy krok zaplanowano audyt treści, praw i polskiej adaptacji dostępnych miar. Przypisanie pozycji do konstruktów ma poprzedzać modelowanie. Wywiady poznawcze, jeśli pełna adaptacja okaże się potrzebna, służą ocenie rozumienia pozycji, a nie ich ocenie predykcyjnej. Dobór pozycji, progów i postaci modelu odbywa się w części rozwojowej; w próbie testowej porównuje się te same odpowiedzi dla obu konkurencyjnych struktur. Niezależność dotyczy osób, dlatego rozdzielanie pozycji tej samej osoby między zbiory nie zastępuje podziału na próby.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
@@ -57,13 +63,17 @@ Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed d
 \subsection{Prospektywna decyzja metodologiczna}
 Wybrano adaptację istniejących miar postrzeganej sprawczości i doświadczania przed opracowaniem nowych pozycji. W pierwszej kolejności audyt treści, praw i polskiej adaptacji, w tym odrębności od DERA-HRI, antropomorfizacji i zaufania. Główny kontrast to różnica marginalnego log-score modelu dwóch skorelowanych czynników i jednego czynnika na identycznych odpowiedziach niezależnych osób; całkowanie po czynnikach latentnych, bez dopasowania ich do ocenianych odpowiedzi. Wynik na pozycję uśredniany wewnątrz osoby, następnie między osobami; bootstrap osób. Preferowany scenariusz 400 osób rozwojowych i 400 niezależnych testowych oraz 20 odrębnych wywiadów poznawczych, wyłącznie jeżeli potrzebna pełna walidacja nowej lub istotnie adaptowanej miary. W przypadku istniejącej adekwatnej miary rozważyć krótszy protokół replikacji CFA bez tworzenia nowej skali. Scenariusze wymagają kwalifikacji modelu dla danych porządkowych w Pythonie, symulacji rozróżnialności przy wysokiej korelacji czynników i liczebności w wielokrotnościach 20. H2 wtórna, inwariancję ocenić osobno przed porównaniem mediów; HOLD i prawa pozostają bez zmian.
 
+\section{Plan eksperymentu obliczeniowego}
+
+Kwalifikacja modelu porządkowego wymaga symulacji scenariuszy, w których dwa czynniki są silnie skorelowane. Istotne jest odróżnienie braku przewagi predykcyjnej od sytuacji, w której procedura nie rozróżnia struktur przy dostępnej liczbie osób i pozycji. W każdej porównywanej strukturze interesuje nas rozkład odpowiedzi nowej osoby po scałkowaniu po czynnikach, a nie przewidywanie odpowiedzi z jej wcześniej dopasowanymi wartościami czynników. Niepewność kontrastu ocenia bootstrap osób, ponieważ odpowiedzi tej samej osoby na pozycje nie są niezależnymi replikacjami. Przewaga predykcyjna w H1 nie zastępuje osobnej oceny niezmienniczości między formami prezentacji ani związku z kryterium w H2.
+
 \section{Wyniki}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Nie ma wyników walidacji polskiej miary ani porównania prognoz w niezależnej próbie. Przytoczone badania uzasadniają odrębność rozważanych konstruktów, ale nie stanowią dowodu trafności proponowanej adaptacji.
 
 \section{Dyskusja i ograniczenia}
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Niska rozróżnialność czynników może wynikać zarówno z nakładających się treści pozycji, jak i z ograniczonej zmienności ocen robotów. Dobre przewidywanie odpowiedzi w jednej populacji nie dowodzi przenoszalności struktury na inne media, języki lub typy robotów. Związki z oceną zdolności osiągania celu są związkami między ocenami, nie pomiarami skuteczności systemu.
 
 \section{Wnioski}
 

@@ -34,6 +34,9 @@ Projekt dotyczy związku między etapem edukacji a odroczonym transferem samodzi
 
 Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. Badanie tego związku wymaga odróżnienia badanego konstruktu od sposobu jego pomiaru i od źródeł zmienności związanych z kontekstem. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
 
+\subsection{Transfer między terminami a porównywalność skali}
+Barnett i Ceci (2002) ujmują odległość transferu jako wielowymiarową: zmiana terminu, zmiana treści i zmiana kontekstu to różne osie. W P10 nowa forma i odstęp czasu nie są same w sobie dowodem dalekiego transferu. Zależność od etapu edukacji można interpretować dopiero wtedy, gdy wynik odroczony ma porównywalne znaczenie w obu grupach i formach. Dlatego kwalifikacja psychometryczna stanowi warunek interpretacji, a nie ocenę skuteczności warunku AI.
+
 \section{Cel i pytania badawcze}
 
 Celem pracy jest ustalenie, czy etap edukacji modyfikuje odroczony efekt uczenia się z AI na samodzielny osąd uczniów. Na wspólnej skali wyników ocenimy, czy efekt transferu zależy od etapu lub typu edukacji. Hipoteza dwustronna zakłada różnicę efektu przydziału do uczenia z AI pomiędzy klasami VII--VIII szkoły podstawowej a I--II szkoły ponadpodstawowej. Interakcja nie identyfikuje przyczynowego wpływu zmiany etapu edukacji.
@@ -42,9 +45,15 @@ Celem pracy jest ustalenie, czy etap edukacji modyfikuje odroczony efekt uczenia
 
 Plan obejmuje randomizację 1:1 wewnątrz klas, pomiar wyjściowy bez AI oraz pomiar odroczony bez AI po 14 dniach. Dwie formy z nowymi winietami zostaną losowo kontrbalansowane. Każda forma ma obejmować 12 winiet w czterech domenach osądu, punktowanych od 0 do 2. Plan przewiduje kontrbalansowanie form w obu warunkach i zaślepienie osób kodujących odpowiedzi. Warunkiem porównania etapów jest empirycznie potwierdzona równoważność form i niezmienniczość pomiaru. Pierwszorzędowy wskaźnik: Jakość odroczonego transferu samodzielnego osądu. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
 
+\subsection{Przebieg trzech terminów}
+T0 i T1 przypadają na dzień 0, a T2 na dzień 14 z tolerancją dwóch dni. T0 i T2 obejmują równoległe formy A/B bez AI; T1 obejmuje wspólną treść lekcji, z kontrolowanym wsparciem AI tylko w przypisanym ramieniu. Zaplanowano współrównoważenie kolejności form oraz przydział w obrębie klas. Każda forma ma 12 pozycji. Nieudzielenie decyzji oznacza brak pozycji; zaznaczenie poprawnej decyzji bez adekwatnego uzasadnienia nie jest brakiem, lecz wynikiem częściowym. Publiczny bank jest materiałem projektowym, a nie zabezpieczonym bankiem przyszłego badania.
+
 \section{Plan analizy}
 
 Plan analityczny obejmuje wielopoziomową ANCOVA z interakcją warunku i etapu, korektą poziomu bazowego oraz uwzględnieniem klas i szkół. Główny kontrast ITT to różnica efektów pomiędzy etapami na wspólnej skali wynikowej. Planowanie mocy jest warunkowe względem założeń o odpływie, korelacji bazowej i heterogeniczności efektu między klasami; wybrano warunkowo efekt interakcji 0,25 SD wspólnej skali T0, jako kompromis między czułością na umiarkowanie mały efekt a wykonalnością, nie jako oszacowanie empiryczne. Przy 0,15 SD plan niezależnych klas w scenariuszu referencyjnym wymagałby 5952 uczniów, przy 0,35 SD 1152, a przy 0,25 SD 2160. Rozszerzenie uwzględniające odmowy i szkoły wymaga referencyjnie 48 szkół głównych i 2592 oczekiwanych randomizowanych uczniów. Dla niezależnego pilotażu psychometrycznego referencyjnie 34 szkoły i 1224 oczekiwanych uczniów przed odpływem. Warunkowe cele rekrutacyjne po zaokrągleniu w górę to odpowiednio 2600 i 1240 (3840 łącznie), przy osobnej weryfikacji liczby niezależnych szkół, klas i pełnych par; zaokrąglenie nie potwierdza mocy. Realizację odracza się do potwierdzenia tych zasobów. Nie zastępuje się interakcji testami podgrup ani nie podwyższa zakładanego efektu dla obniżenia kosztu. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników empirycznych. Obliczenia planistyczne oraz syntetyczne testy modelu pomiarowego służą wyłącznie ocenie technicznej, nie stanowią dowodu równoważności pomiaru. Główny wynik to suma 12 pozycji w T2 na wspólnej skali SD pomiaru bazowego, a diagnostyka latentna nie zastępuje kontrastu ITT. Do diagnostyki ordinalnej wybrano warunkowo WLSMV w zakwalifikowanej implementacji Python obsługującej planowany układ braków strukturalnych i zależności szkolne; prototyp ULS nie jest zamiennikiem inferencyjnym. Jeżeli nie można zakwalifikować estymatora lub obronić wspólnej skali, odracza się porównanie etapów. W głównej analizie brak choć jednej pozycji oznacza brak sumy, wielopoziomowa imputacja MAR obejmuje zarówno niepełne T0, jak i brak T2 z zachowaniem interakcji i zakresu punktacji; analiza pełnych przypadków i przesunięcia MNAR są wrażliwością. Brak kwalifikacji implementacji nie uprawnia do prostego zastąpienia braków zerami.
+
+\section{Sprawdzenia syntetyczne przed badaniem}
+Sprawdzono 24 pozycje oraz przydział w 50 syntetycznych klasach obejmujących 650 fikcyjnych uczniów (\texttt{results/qa\_t03.txt}). W osobnej kontroli na danych syntetycznych sprawdzono maski braków strukturalnych i rangę macierzy w modelach z różnymi ograniczeniami (\texttt{results/identification\_t03.txt}). Pełna ranga wystąpiła w badanym wariancie zakotwiczonym i powiązanym; nie zastępuje jednak obserwacyjnego sprawdzenia niezmienniczości ani rzetelności form. Nie przeprowadzono badania szkolnego.
 
 \section{Wyniki}
 
@@ -60,7 +69,7 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 
 \section*{Bibliografia}
 
-Weryfikacja literatury i przypisanie cytowań do stwierdzeń są kolejnym etapem prac.
+Barnett, S. M., \& Ceci, S. J. (2002). When and where do we apply what we learn? A taxonomy for far transfer. \textit{Psychological Bulletin, 128}(4), 612--637. \url{https://doi.org/10.1037/0033-2909.128.4.612}.
 
 \end{document}
 

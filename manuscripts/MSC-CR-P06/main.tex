@@ -38,6 +38,9 @@ Barnett i Ceci (2002) podkreślają, że transfer należy określać względem p
 
 Zakładany mechanizm polega na nabyciu procedury: sformułowanie problemu, identyfikacja przesłanek, poszukiwanie brakujących warunków i rozważenie alternatywnego wyjaśnienia przed wydaniem decyzji. Procedura ma być stosowana również wtedy, gdy rekomendacja AI nie jest dostępna. Rywalizujące wyjaśnienia obejmują efekt nowości, oczekiwania uczestnika, większy wysiłek i ogólny trening rozumowania. Randomizacja pozwoli oszacować efekt całego pakietu edukacyjnego, ale nie zidentyfikuje samodzielnie udziału każdego mechanizmu.
 
+
+Istotnym punktem odniesienia jest rozróżnienie między umiejętnością deklarowaną, jakością wykonania podczas używania narzędzia i późniejszym wynikiem osiąganym samodzielnie. W terenowym eksperymencie z matematyką szkolną Bastani i współpracownicy (2025) rozdzielili etapy korzystania z generatywnej AI i testowania bez niej; ich interwencja nie jest odpowiednikiem krótkiego szkolenia dorosłych, a uzyskanych efektów nie używa się jako założeń mocy. W badaniu projektowanym tutaj różnica trafności bez bieżącej porady jest bliższa pytaniu o kompetencję, podczas gdy kalibracja pewności stanowi odrębny sygnał: wzrost pewności bez poprawy trafności nie wystarcza do wniosku o uczeniu.
+
 \section{Cel i hipotezy}
 Pytanie główne brzmi: czy krótka edukacja o ograniczeniach AI i krytycznej weryfikacji poprawia trafność osądu w nowych zadaniach bez wsparcia AI w porównaniu z neutralną lekcją o porównywalnej długości?
 
@@ -95,6 +98,10 @@ W pilotażu dla każdej formy obliczymy odsetki poprawnych odpowiedzi z przedzia
 
 \paragraph{Liczebność planistyczna.} Minimalny efekt H1 = 8 punktów procentowych (około dwóch pozycji z 24), bez utożsamiania go z d=0,35 przy dowolnym SD. Scenariusz rekrutacji 320 (304 zaokrąglone w górę); niezależne pilotaże 20 poznawczy i 60 ilościowy. Przed zamrożeniem sprawdzić moc dla 8 pp z rozrzutem, brakami i estymatorem ANCOVA/HC3/MI; wybrać najmniejsze wystarczające N podzielne przez 20. Nie dobierać efektu na podstawie różnicy ramion w pilotażu. Randomizacja 1:1 z uwzględnieniem form i warstw; dopuszczalne końcowe niepełne bloki, bez zmiany wcześniejszych przydziałów.
 
+
+\subsection{Ślad pomiaru i granice banku roboczego}
+Forma testu określa zestaw pozycji, a identyfikator pozycji pozostaje stały mimo losowej kolejności ekranów i odpowiedzi. Każda obserwacja wiąże odpowiedź U/S/N lub brak z punktem T0, T1 albo T2. Pewność nie jest warunkiem zaliczenia poprawnej odpowiedzi: jej zapis służy ocenie kalibracji na pozycjach z kompletną parą. Bank roboczy jest jawny i zawiera klucz, toteż pozwala sprawdzić strukturę procedury i punktowanie, ale nie stanowi zamrożonego testu głównego. Niezależna kwalifikacja odrębnych form obejmuje porównywalność trudności i ocenę różnic obciążenia między lekcjami.
+
 \section{Plan analizy}
 \subsection{Estymand i analiza pierwszorzędowa}
 Populacyjny estymand stanowi różnica średniej proporcji poprawnych odpowiedzi bezpośrednio po interwencji między warunkami losowego przydziału. Interesuje nas efekt przydziału do szkolenia, niezależnie od stopnia zaangażowania w materiał. Główna analiza wykorzysta regresję liniową z korektą wyniku bazowego (Vickers i Altman, 2001):
@@ -119,6 +126,10 @@ Rekrutacja rozpocznie się dopiero po uzyskaniu właściwej oceny etycznej i zat
 
 \section{Wyniki}
 Nie rozpoczęto akwizycji danych na potrzeby opisanego eksperymentu. Nie oszacowano efektu, nie przeprowadzono testów hipotez i nie potwierdzono wykonalności procedury. Po zakończeniu badania sekcja obejmie przepływ uczestników, charakterystykę próby, statystyki opisowe, oszacowania efektów oraz wyniki analiz wrażliwości.
+
+
+\subsection{Weryfikacja obliczeniowa a badanie główne}
+Kod punktowania, referencyjne obliczenia ANCOVA i repozytoryjny generator imputacji służą kontroli, czy procedura poprawnie przetwarza zaplanowane zapisy. Generator przeznaczony do sprawdzenia braków maskuje bezpośredni wynik trafności, dlatego nie obejmuje wszystkich następstw opuszczenia całej sesji. Macierz scenariuszy określa plan badań symulacyjnych, nie potwierdzony wynik tej macierzy. Miary obciążenia i pokrycia przedziałów sprawdzają własności estymacji przy zadanym generatorze i mechanizmie braków. Nie są danymi o działaniu interwencji; do takiej oceny potrzebne są pomiary uczestników.
 
 \section{Dyskusja i ograniczenia}
 Potwierdzenie H1 wskazywałoby, że szkolenie może zwiększyć trafność decyzji bez bieżącej rekomendacji AI w obrębie zdefiniowanych zadań. Potwierdzenie H2 dostarczyłoby dodatkowej informacji o utrzymaniu efektu przez tydzień. Poprawa jedynie wiedzy deklaratywnej lub wzrost pewności bez wzrostu trafności nie uzasadniałaby wniosku o poprawie niezależności poznawczej. W przypadku braku oczekiwanej różnicy należy rozważyć zarówno nieskuteczność interwencji, jak i nieprecyzyjny pomiar lub niedostateczny transfer.

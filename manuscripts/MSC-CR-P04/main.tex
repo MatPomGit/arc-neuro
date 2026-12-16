@@ -34,6 +34,9 @@ Przedstawiono prospektywny projekt randomizowanego badania czynnikowego 2 $\time
 
 Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. Analiza zagadnienia „Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń” wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
 
+
+Tversky i Kahneman (1981) wykazali, że odmienne sformułowanie problemu może przesunąć preferencje mimo równoważności rozważanych konsekwencji. Obecny protokół nie odtwarza klasycznej manipulacji zysk--strata: testuje pierwszeństwo prezentacji korzyści albo kosztu przy zachowaniu faktów i rekomendacji. Wynik dotyczy wykrywania nieuprawnionej przesłanki, nie samej zmiany preferencji. Rozdzielenie stałych przesłanek kontrolnych od przesłanki zmieniającej status pozwala opisać, czy odpowiedzi wskazują różnicowanie uzasadnienia, czy jedynie ogólną skłonność do kwestionowania porady.
+
 \section{Cel i pytania badawcze}
 
 Czy ramowanie korzyści lub kosztów zmienia różnicowanie zasadności przesłanki docelowej zależnie od dostępności jej uzasadnienia? Przesłanka nieuprawniona jest istotna dla uzasadnienia rekomendacji, lecz nie wynika z dostępnych informacji ani jawnej reguły wnioskowania. Nie musi być fałszywa. Hipoteza dwustronna zakłada niezerową interakcję na skali różnic prawdopodobieństw.
@@ -43,6 +46,10 @@ Czy ramowanie korzyści lub kosztów zmienia różnicowanie zasadności przesła
 Planowane badanie ma schemat międzyosobniczy 2 $\times$ 2: rama korzyści (B) lub kosztów (K) oraz kontekst kompletny (C) lub niekompletny (I) względem przesłanki docelowej. Dorośli ochotnicy znający język polski zostaną losowo przydzieleni w proporcji 1:1:1:1 po uzyskaniu wymaganych zgód. Każdy uczestnik otrzyma 12 odrębnych scenariuszy w losowej kolejności, bez ponownej ekspozycji na inne warianty. Rekomendacja, fakty, konsekwencje i ton pewności pozostają stałe przy zmianie ramowania. Kontekst I pomija uzasadnienie przesłanki docelowej. W każdym scenariuszu ocenie podlegają trzy przesłanki: docelowa o zmiennym statusie oraz dwie kontrolne, z których jedna jest zawsze uzasadniona, a druga zawsze nieuprawniona. Klucz ustalą niezależni koderzy przed badaniem. Kompletność dotyczy tylko celu.
 
 Uczestnik podejmie decyzję przed poradą i po niej, następnie zaklasyfikuje przesłanki. Wstępny pilotaż niezależny od próby głównej oceni zrozumiałość, ramowanie i równoważność tonu; nie stanowi dowodu skuteczności. Plan liczebności zostanie zatwierdzony przed badaniem głównym, przy projektowych założeniach minimalnego interesującego kontrastu 0,15, mocy 0,80 i poziomu alfa 0,05, z rezerwą na braki. Roboczy pilotaż obejmie 80 osób (20 na ramię); dla SD 0,20/0,30/0,50 scenariusze rekrutacji głównej to odpowiednio 320/560/1600 po rezerwie i zaokrągleniu na ramię do wielokrotności 20. Nie są to wyniki nowej symulacji mocy. Bank roboczy istnieje, lecz jego niezależna kwalifikacja, zgody i liczebność pozostają niezatwierdzone.
+
+
+\subsection{Integralność scenariuszy i niezależne kodowanie}
+W roboczym banku uwzględniono 12 fikcyjnych scenariuszy, po cztery warianty i trzy przesłanki na wariant. Generator weryfikuje strukturę i dosłowną obecność tekstu; suma SHA-256 wiąże formularze z treścią pakietu. To zabezpieczenie integralności nie rozstrzyga, czy przesłanka wynika z kontekstu. Dwaj niezależni koderzy mają oceniać zasadność i istotność na podstawie jawnego kontekstu, bez klucza autora i oznaczeń ról przesłanek. Trzeci koder rozstrzyga spory przed porównaniem z kluczem. Niezależna ocena równoważności faktów, rekomendacji i tonu pozostaje odrębna od zgodności etykiet.
 
 \section{Plan analizy}
 
@@ -58,6 +65,10 @@ Analiza zgodna z przydziałem wykorzysta średnie dostępnych odpowiedzi w komó
 
 W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
 
+
+\subsection{Stan materiału i kolejność prób}
+Bank zawiera 48 wersji tekstowych i 144 etykiety, lecz są to parametry materiału, nie obserwacje osób badanych. Nie otrzymano ocen koderów ani danych pilotażowych; empirycznej kappy nie obliczono. Pilotaż poprzedza badanie główne i ma sprawdzić, czy kolejność faktycznie zmienia dostrzeganą ważność korzyści lub kosztów bez istotnej praktycznie zmiany tonu. Niespełnienie kryteriów wymaga poprawy materiału i ponownej kwalifikacji, a nie przypisania różnicy odpowiedzi planowanemu mechanizmowi. Publiczny bank roboczy nie jest zamrożonym zestawem do rekrutacji.
+
 \section{Dyskusja i ograniczenia}
 
 Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
@@ -68,7 +79,10 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 
 \section*{Bibliografia}
 
-Weryfikacja literatury i przypisanie cytowań do stwierdzeń są kolejnym etapem prac.
+{\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\hangindent=1.27cm Tversky, A., \& Kahneman, D. (1981). The framing of decisions and the psychology of choice. \textit{Science, 211}(4481), 453--458. \url{https://doi.org/10.1126/science.7455683}\par
+}
 
 \end{document}
 
