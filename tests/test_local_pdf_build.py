@@ -2,9 +2,9 @@
 import json
 import os
 import shutil
+import sys
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -122,6 +122,8 @@ class LocalPDFTests(unittest.TestCase):
             self.assertEqual(compile_all(self.root, in_place=True), [])
 
     def test_launcher_is_executable_and_has_valid_shell_syntax(self):
+        if os.name == "nt":
+            self.skipTest("The POSIX build-pdfs.sh launcher is not executable on Windows")
         launcher = ROOT / "build-pdfs.sh"
         self.assertTrue(launcher.stat().st_mode & 0o111)
         subprocess.run(["sh", "-n", str(launcher)], check=True)
@@ -129,6 +131,8 @@ class LocalPDFTests(unittest.TestCase):
 
 
 class LauncherTests(unittest.TestCase):
+    @unittest.skipIf(os.name == "nt",
+                     "Launcher integration requires a POSIX shell")
     def test_headless_terminal_failure_and_explicit_terminal(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)

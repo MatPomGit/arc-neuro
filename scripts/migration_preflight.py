@@ -67,8 +67,11 @@ def audit(root: Path = ROOT) -> dict:
     # Freeze the ID list to the original Git blob, not only a 63-ID count.
     # Any edited list requires an explicit new migration decision.
     historical_bytes = (root / HISTORICAL_IDS_PATH).read_bytes()
-    blob_header = f"blob {len(historical_bytes)}\0".encode("ascii")
-    manifest_git_blob = sha1(blob_header + historical_bytes).hexdigest()
+    # Git may check out text manifests with CRLF on Windows. Compare their
+    # normalized line-ending form, the bytes that the frozen blob stores.
+    normalized_historical_bytes = historical_bytes.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    blob_header = f"blob {len(normalized_historical_bytes)}\0".encode("ascii")
+    manifest_git_blob = sha1(blob_header + normalized_historical_bytes).hexdigest()
     if manifest_git_blob != HISTORICAL_MANIFEST_GIT_BLOB_SHA:
         findings.append("historical_63_snapshot_modified")
     historical_lines = [

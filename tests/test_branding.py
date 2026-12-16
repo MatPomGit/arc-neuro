@@ -40,7 +40,7 @@ class BrandingTests(unittest.TestCase):
     def test_without_logo_uses_text_header(self):
         expected, logo = expected_config(self.root)
         self.assertIsNone(logo)
-        self.assertEqual((self.root / "mkdocs.yml").read_text(), expected)
+        self.assertEqual((self.root / "mkdocs.yml").read_text(encoding="utf-8"), expected)
         self.assertEqual([], check_pages(self.root))
 
     def test_approved_programme_logo_appears_in_every_page_header(self):
