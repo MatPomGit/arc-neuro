@@ -1,6 +1,6 @@
 # Manuskrypty ARC Neuro
 
-Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz własny szkic `main.tex`. Tytuły i etapy prac pochodzą z centralnej macierzy portfolio. Katalog obejmuje **70 pozycji** w pięciu obszarach naukowych.
+Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz własny szkic `main.tex`. Tytuły i etapy prac pochodzą z centralnej macierzy portfolio. Katalog obejmuje **73 pozycje** w pięciu obszarach naukowych.
 
 ## [Neurorozwój i neuroróżnorodność](ndd/README.md) (17)
 
@@ -31,7 +31,7 @@ Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz
 - [MSC-INTERO-P01 — Świadomość interoceptywna i aleksytymia jako korelaty trudności w regulacji emocji u osób dorosłych](MSC-INTERO-P01/README.md)
 
 
-## [Poznanie, pamięć, uwaga i relacje człowiek–AI](cognition/README.md) (15)
+## [Poznanie, pamięć, uwaga i relacje człowiek–AI](cognition/README.md) (18)
 
 - [MSC-AAL-P02 — Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home](MSC-AAL-P02/README.md)
 - [MSC-AAL-P08 — Pamięć prospektywna po przerwaniu zadania: przypomnienia kontekstowe wobec czasowych](MSC-AAL-P08/README.md)
@@ -50,6 +50,10 @@ Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz
 
 - [MSC-FAT-P01 — Dynamika zmęczenia poznawczego a efektywność uwagi podtrzymywanej i kontrola wykonawcza u młodych dorosłych](MSC-FAT-P01/README.md)
 
+
+- [MSC-AD-P01: Cyfrowe wspomaganie pamięci epizodycznej i prospektywnej osób z chorobą Alzheimera](MSC-AD-P01/README.md)
+- [MSC-APH-P02: Adaptacyjny trening nazywania obiektów u osób z afazją anomiczną](MSC-APH-P02/README.md)
+- [MSC-STROKE-P02: Cyfrowe wspomaganie treningu zaniedbywania stronnego po udarze z wykorzystaniem eye trackingu](MSC-STROKE-P02/README.md)
 
 ## [Relacje, przywiązanie i zachowania społeczne](social/README.md) (25)
 
