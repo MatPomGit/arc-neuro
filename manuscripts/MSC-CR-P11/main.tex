@@ -34,6 +34,9 @@ Proponowaną miarą główną jest różnica między korelacjami rangowymi obu p
 
 Ocena argumentacji obejmuje wymiary wyróżniane w teorii i kryteria używane w praktyce (Wachsmuth et al., 2017). Zadania przewidywania siły perswazyjnej wypowiedzi dostarczają odrębnego punktu odniesienia (Habernal \& Gurevych, 2016).
 
+\subsection{Ocena jakości nie jest oceną stylu}
+Wachsmuth i współpracownicy (2017) porównują teoretyczne wymiary jakości argumentu z uzasadnieniami potocznych ocen porównawczych. Zależność między ocenami nie oznacza ich tożsamości. Habernal i Gurevych (2016) traktują przekonujący charakter argumentu jako przedmiot odrębnego zadania predykcyjnego. W P11 ocena ekspercka dowodu stanowi niezależny punkt odniesienia, a styl nie jest zastępczą definicją jego jakości. Zmierzymy różnicę trafności rangowania dwóch predyktorów na tej samej puli odpowiedzi, nie przyrost kompetencji rozumowania u czytelnika.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -48,9 +51,15 @@ Jednostką obserwacji jest odpowiedź argumentacyjna dla jednego twierdzenia. Ek
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
+\subsection{Izolowanie informacji w zbiorze testowym}
+Powiązania przez wspólny temat, parafrazę lub materiał źródłowy wyznaczają komponenty. Jeśli odpowiedzi są powiązane pośrednio, również należą do jednego komponentu; rozdzielenie samych wierszy nie zapobiega przeciekowi. Rozłączne komponenty przydziela się do kalibracji, uczenia, strojenia lub testu. Obie korelacje wyznacza się na tych samych odpowiedziach, a w bootstrapie obie są ponownie liczone po wylosowaniu tej samej listy klastrów. Pozwala to zachować ich zależność.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie różnicę korelacji Spearmana obu predyktorów z $Q_{ref}$, 95-procentowy przedział ufności wyznaczony metodą percentylową na podstawie 5000 sparowanych replikacji klastrowych i pełne mianowniki. Zgodność ekspertów jest kontrolą jakości, nie głównym wynikiem. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+
+\section{Częściowy eksperyment planistyczny}
+W zapisie \texttt{protocol/precision-checkpoint.md} utrwalono zaokrąglone wyniki syntetyczne dla czterech odpowiedzi na klaster i 5000 sparowanych losowań w każdym bootstrapie. Zachowane komórki obejmują 12 wygenerowanych zbiorów na scenariusz. Dla 40 klastrów od 7 do 10 z 12 odtworzonych w zapisie przedziałów osiąga założoną połowę szerokości co najwyżej 0,20, zależnie od scenariusza. Pełnego pliku wyników nie zapisano przed limitem czasu; nie zachowała się jedna komórka dla 160 klastrów. Odczyt nie rozstrzyga precyzji na rzeczywistych danych ani nie zmienia planu banku testowego.
 
 \section{Wyniki}
 

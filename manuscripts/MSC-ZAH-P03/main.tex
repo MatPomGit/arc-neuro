@@ -24,6 +24,8 @@ Hipoteza doliny niesamowitości (Mori et al., 2012) opisuje potencjalną niemono
 
 W niniejszym projekcie oczekiwanie jest manipulowanym kontekstem poprzedzającym bodziec. Konkurencyjne wyjaśnienia obejmują torowanie semantyczne, nowość, walencję i charakterystykę wymagań eksperymentalnych. Interakcja kontekstu i kierunku niedopasowania może wspierać hipotezę zależności od oczekiwań, ale nie identyfikuje samodzielnie mechanizmu neuronalnego. Niezależna kalibracja powinna sprawdzić, czy kontekst rzeczywiście zmienia przewidywania dotyczące ruchu.
 
+W badaniu Saygin et al. (2012) kombinacja ludzkiego wyglądu z mechanicznym ruchem była oceniana w odrębnym protokole neuroobrazowym. Projekt nie testował obu przeciwnych kierunków niedopasowania w skrzyżowaniu z kontekstem poprzedzającym identyczny klip. P03 wykorzystuje tę lukę w konkretnym planie porównawczym: zmienia opis poprzedzający ten sam klip w obrębie każdego kierunku niedopasowania. Pozwala to odróżnić zmianę oceny przypisywaną przydziałowi kontekstu od prostych różnic między klipami. Nie odróżnia automatycznie efektu oczekiwania od wpływu informacji o charakterze wartościującym.
+
 \section{Cel i hipotezy}
 Czy ocena tego samego klipu docelowego różni się zależnie od kontekstu kształtującego oczekiwania? Czy różnica ta zależy od kierunku niedopasowania wyglądu do ruchu?
 \paragraph{H1.} Manipulacja oczekiwaniem społecznym zmieni ocenę niesamowitości dla identycznego docelowego zachowania.
@@ -35,6 +37,10 @@ Identyczne klipy docelowe na różnych awatarach, poprzedzone kontekstami przewi
 Schemat czynnikowy łączy kierunek niedopasowania ze zgodnością ruchu z uprzednio wywołanym oczekiwaniem. Kontrolowane są powtórzenia, ekspozycja i nowość.
 
 Pierwszorzędowy wskaźnik: Interakcja kontekstu oczekiwań oraz kierunku niedopasowania w ocenie niesamowitości klipu docelowego. Jednostką analizy jest ocena konkretnej sekwencji przez konkretnego obserwatora; należy uwzględnić zależność prób od źródłowej osoby, scenariusza i postaci. Zbieranie odpowiedzi behawioralnych nie wymaga EEG ani okulografii. Szacowana orientacja spojrzenia w archiwalnym filmie nie jest laboratoryjnym pomiarem eye trackingu.
+\subsection{Kontrola treści i momentu pomiaru}
+
+Identyczność bodźca oznacza, że w warunkach zgodności i niezgodności używa się tego samego pliku docelowego dla danego klipu, nie że bodźce w dwóch kierunkach niedopasowania są takie same. Pomiar przewidywanego ruchu wykonuje się w odrębnej próbie przed prezentacją bodźca. W eksperymencie głównym podstawą porównania jest przydzielony kontekst, nie późniejsza deklaracja obserwatora; wyłączenia według deklarowanego oczekiwania zmieniałyby populację porównania już po przydziale. Wyrównanie walencji, pobudzenia i wiarygodności ogranicza główne alternatywy, ale nie dowodzi neuronalnego mechanizmu.
+
 \section{Plan analizy}
 Model mieszany różnic różnic z efektami uczestnika, klipu i kontekstu; osobno zweryfikować skuteczność manipulacji i kontrolować alternatywne wyjaśnienia.
 
@@ -53,10 +59,14 @@ Robocza implementacja Python/PyMC wykorzystuje przedział kwantylowy a posterior
 \subsection{Prospektywna decyzja metodologiczna}
 Rozstrzygnięcie hierarchii: interakcja zgodności kontekstu i kierunku niedopasowania jest jedynym wynikiem głównym; efekty główne kontekstu i kierunku są wtórne. Niezależna kalibracja przed klipem: binarna prognoza naturalnego lub mechanicznego ruchu, dodatkowo pewność, walencja, pobudzenie i wiarygodność na skalach 1–5. Roboczy cel manipulacji to co najmniej 0,20 różnicy prawdopodobieństwa przewidywanego ruchu w oczekiwanym kierunku, dolna jednoczesna granica 95-procentowa powyżej zera; dla zmiennych zakłócających jednoczesne przedziały 90-procentowe w granicach ±0,25 pkt. Długość i format kontekstów wyrównać konstrukcyjnie. Scenariusz 80 niezależnych obserwatorów do kalibracji, ostateczna liczebność na podstawie symulacji precyzji i liczby odrębnych kontekstów. Nie wykluczać uczestników badania głównego według skuteczności manipulacji ani nie korygować głównego efektu o ocenę po alokacji. W każdej parze kontekstów identyczny klip; kalibracja istniejącego modelu porządkowego i reguły przedziałowej przed zamrożeniem. HOLD, prawa i zgody bez zmian.
 
+\section{Plan eksperymentu symulacyjnego}
+
+Generator porządkowy przypisuje kierunek na poziomie klipu i zmienia zgodność kontekstu między obserwatorami tego klipu. Wytwarza pięć kategorii odpowiedzi, powtarzane konteksty, losowe nachylenia zgodności dla obserwatora i klipu oraz 5\% losowo pomijanych odpowiedzi. Ten mechanizm nie sprawdza jeszcze selektywnego pomijania zależnego od oceny. W roboczym dopasowaniu rozbieżności próbkowania, wartość $\widehat R$ powyżej 1,01 lub efektywna liczebność poniżej 400 wskazują niedopuszczalne dopasowanie. Zapis liczby wszystkich replikacji i dopasowań pozwala odróżnić częstość decyzji w poprawnych dopasowaniach od wrażliwości wniosków na te nieudane. Dostępność generatora nie przesądza o precyzji ani o liczebności eksperymentu z obserwatorami.
+
 \section{Wyniki}
 Nie zebrano jeszcze danych empirycznych i nie wykonano analiz potwierdzających. W niniejszym opracowaniu nie przypisuje się wartości statystycznych, wyników skal, skuteczności diagnostycznej ani dowodów występowania doliny niesamowitości.
 \section{Dyskusja i ograniczenia}
-Praca testuje mechanizm predykcyjny, a nie tylko opisuje nieliniową powierzchnię ocen P02. Prawa do korzystania z oryginalnych nagrań i rozpowszechniania pochodnych animacji nie wynikają automatycznie z publicznej dostępności bazy. Rekonstrukcja mimiki i ruchu z pojedynczej kamery może zawierać systematyczne błędy. Dla badań z udziałem nowych obserwatorów konieczne są właściwa kwalifikacja etyczna, ochrona danych i jasno określona procedura zgody.
+Projekt służy testowi zależności ocen od kontekstu kształtującego oczekiwania, a nie ponownemu wyznaczaniu powierzchni ocen P02 ani pomiarowi neuronalnego mechanizmu predykcji. Prawa do korzystania z oryginalnych nagrań i rozpowszechniania pochodnych animacji nie wynikają automatycznie z publicznej dostępności bazy. Rekonstrukcja mimiki i ruchu z pojedynczej kamery może zawierać systematyczne błędy. Dla badań z udziałem nowych obserwatorów konieczne są właściwa kwalifikacja etyczna, ochrona danych i jasno określona procedura zgody.
 
 Wyniki negatywne oraz niejednoznaczne mają znaczenie naukowe, jeśli kontrolowano jakość bodźców, precyzję analizy i heterogeniczność kontekstu. Szczególnie w przypadku różnorodności komunikacji nie można wywodzić wewnętrznych stanów psychicznych z nietypowej ekspresji widocznej na twarzy ani sprowadzać zróżnicowania do jednolitej cechy klinicznej.
 \section{Wnioski}

@@ -35,6 +35,9 @@ Proponowana miara główna to bezwzględne obciążenie oszacowania skumulowanej
 
 Zdarzenie konkurencyjne zmienia interpretację prawdopodobieństwa zdarzenia docelowego (Austin et al., 2016). Wynik Briera pozwala oceniać jakość prognoz przeżycia przy odpowiedniej korekcie cenzorowania (Graf et al., 1999).
 
+\subsection{Znaczenie dotychczasowych badań dla projektu}
+Rozróżnienie między ryzykiem netto a skumulowaną częstością zdarzenia jest istotą porównania. Gdy porzucenie uniemożliwia późniejszy powrót w danym epizodzie, cenzorowanie porzucenia nie jest neutralnym wyborem technicznym. Skumulowana częstość odpowiada na pytanie o powrót w obecności takiego zdarzenia konkurencyjnego, podczas gdy dopełnienie Kaplana i Meiera służy innemu celowi interpretacyjnemu.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -60,6 +63,9 @@ Marginalną wartość referencyjną wyznacza średnia względem rozkładu $X$. P
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
+\subsection{Porównywalność obserwacji}
+Mechanizm generowania oddziela czas powrotu, czas porzucenia i proces obserwacji. Znana granica okna administracyjnego nie zastępuje informacji utraconej wcześniej. Przy danych przedziałowych w głównej analizie wykorzystuje się informację, czy zdarzenie na pewno przypada przed granicą horyzontu lub po niej; środek przedziału nie jest obserwowanym czasem zdarzenia.
+
 \section{Plan analizy}
 
 Porównanie obejmuje dopełnienie estymatora Kaplana i Meiera (ryzyko netto), estymator Aalena i Johansena (CIF przy niezależnym cenzorowaniu) oraz jego wariant IPCW przy warunkowej niezależności cenzorowania, dodatniości i adekwatnym modelu wag. Model wag będzie ponownie dopasowywany w każdej próbie bootstrapowej. W scenariuszu bez konkurencji pierwsze dwa estymatory powinny być zgodne na tych samych dokładnych danych.
@@ -70,6 +76,9 @@ Przedział czasu $(L,U]$ zachowuje się bez imputacji punktowej w analizie głó
 
 \paragraph{Prospektywna decyzja metodologiczna.}
 Wybór estymatora zależy od założeń identyfikacyjnych. Jeśli typy i czasy zdarzeń są znane dokładnie, a utrata obserwacji jest niezależna, należy użyć estymatora Aalena i Johansena (AJ). Jeśli utrata obserwacji jest niezależna warunkowo względem obserwowanej zmiennej $X$, zachodzi założenie dodatniości, a model cenzorowania spełnia kryteria kwalifikacji, należy użyć IPCW-AJ. Estymator 1-KM służy wyłącznie jako punkt odniesienia dla ryzyka netto. W przypadku informacyjnej utraty obserwacji zależnej od nieobserwowanych czynników należy podać granice dla ustalonego horyzontu i jawne założenia analizy wrażliwości, a nie pojedynczą zidentyfikowaną wartość. Dla przedziałów lub luk w obserwacji należy stosować istniejące granice dla horyzontu bez imputacji punktów środkowych. Przy intensywnościach zdarzeń ze scenariusza S02 analityczna wartość CIF wynosi 0.5191750127, a hipotetyczne ryzyko marginalne po wyeliminowaniu porzucenia zadania wynosi 0.6522516436 (różnica 0.1330766308, obliczona bezpośrednio w Pythonie). Druga wartość nie musi odpowiadać marginalnej granicy estymatora 1-KM przy heterogenicznych ryzykach. Estymandy zatem różnią się jeszcze przed porównaniem metodą Monte Carlo. Należy zachować H1 i sparowany kontrast obciążeń bezwzględnych. Należy uzupełnić siatkę punktów kontrolnych, nie powtarzając poprawnych partii, oraz oddzielnie podać empiryczne pokrycie z uwzględnieniem nieudanych dopasowań w mianowniku, błąd standardowy Monte Carlo (MCSE) i diagnostykę dodatniości. Dotychczasowe niepełne punkty kontrolne nie potwierdzają zaliczenia testu porównawczego. W tym badaniu punkt końcowy obejmuje także zdarzenia w 30 s, w odróżnieniu od ostrej granicy potwierdzenia w P01.
+
+\section{Eksperyment i zakres weryfikacji}
+Pilotaż T04 udokumentowano dla 10 replikacji i 39 prób bootstrapowych dla kanonicznych scenariuszy i liczebności, z 120 próbami łącznie. Zweryfikowano też zgodność obliczeń z referencją skalarną na 360 porównaniach przy tolerancji bezwzględnej 1e-12. Pilotaż sprawdza wykonalność obliczeń, ale niska precyzja Monte Carlo nie pozwala potraktować go jako końcowego benchmarku ani potwierdzenia H1.
 
 \section{Wyniki}
 

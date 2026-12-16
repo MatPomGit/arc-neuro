@@ -34,6 +34,9 @@ Proponowana miara główna to różnica prawdopodobieństw trafnej eskalacji w H
 
 Model zaufania do automatyzacji uzasadnia rozdzielenie decyzji o eskalacji od deklarowanego zaufania (Lee \& See, 2004). Autonomia opisuje możliwość działania zgodnie z własną decyzją (Patrick et al., 2007). Badanie dotyczy węższego konstruktu postrzeganej kontroli nad przekazaniem informacji, nie ogólnej autonomii.
 
+\subsection{Znaczenie dotychczasowych badań dla projektu}
+Przegląd Lee i See ujmuje zaufanie jako jeden z poprzedników polegania na automatyzacji. Nie zrównuje obu konstruktów: ta sama deklaracja może prowadzić do innego działania przy zmianie kontekstu lub skutków błędu. W tym projekcie uzasadnienie komunikatu jest częścią interfejsu, a nie manipulacją historią niezawodności. Trafność eskalacji oraz postrzegana kontrola pozostają odrębnymi wynikami.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -52,9 +55,15 @@ Bank rozwojowy obejmuje 16 scenariuszy H1 i 8 H2. Przed badaniem należy opracow
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
+\subsection{Porównywalność obserwacji}
+Projekt rozdziela dwa rodzaje prób według konsekwencji błędu. Dla alarmów wymagających interwencji bank porównuje uzasadnienie z komunikatem ogólnym przy tym samym priorytecie. Dla alarmów niepilnych odrębne porównanie dotyczy potwierdzenia przez użytkownika i automatycznego przekazania. Panel ocenia klucz i równoważność wersji niezależnie od decyzji uczestników; pozorna zgoda osiągnięta przez usunięcie ocen niejednoznacznych nie jest dopuszczalna.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. H1 jest jedynym wynikiem pierwszorzędowym. Estymator komórkowy uśrednia różnice ryzyka w poszczególnych scenariuszach i wymaga niezależności obserwacji wyniku od jego wartości warunkowo względem komunikatu i scenariusza. Złożony GLMM nie jest konieczny do wnioskowania o ustalonym banku. Symulacje 1000 replik na konfigurację wskazały dla efektu 10 p.p. warunkowo 160 opiekunów: dolna granica 95\% przedziału Monte Carlo mocy osiągnęła 0{,}90 w czterech profilach bez MNAR. Efekt 10 p.p. to pragmatyczny cel projektowy (około jedna dodatkowa trafna eskalacja na dziesięć prób), nie próg kliniczny. Przy 5 p.p. nie osiągnięto mocy 0{,}80 w badanej siatce do 320 osób; 15 p.p. wymagałoby mniej osób, lecz jest bardziej optymistyczne. Przy MNAR sam wzrost liczebności nie usuwa obciążenia; raport obejmuje skrajne granice, przesunięcia logitu i analizę punktu odwrócenia oraz wrażliwość na fałszywe alarmy. H2 zachowuje status wtórnego testu w ustalonej hierarchii (test po dodatnim istotnym H1 i kwalifikacji SPKP-3, inaczej estymacja opisowa). Dla różnicy 0{,}4 punktu na skali 1--5 wybrano warunkowo 320 osób starszych; w trudniejszych zapisanych scenariuszach moc marginalna wynosiła 0{,}825 i 0{,}873, nie jest to moc łączna hierarchii. Pilotaż planuje się oddzielnie po 20 osób z każdej populacji, bez włączania do prób głównych. Łącznie plan warunkowy obejmuje 520 uczestników. Przed zamrożeniem wymagane są walidacja banku i skali, ponowna ocena mocy i braków na finalnym projekcie oraz zgody. Nie zwiększać liczebności na podstawie obserwowanego efektu.
+
+\section{Eksperyment i zakres weryfikacji}
+Zaplecze syntetyczne obejmuje warianty estymatora marginalnego, modelu mieszanego i mechanizmów braków danych opisane w protokole analitycznym. Analizy te sprawdzają własności procedury w narzuconych scenariuszach, nie trafność treści banku ani reakcje użytkowników. Przyszły eksperyment ocenia efekt przydzielonego komunikatu, natomiast porównanie metod statystycznych nie rozstrzyga H1 ani H2.
 
 \section{Wyniki}
 

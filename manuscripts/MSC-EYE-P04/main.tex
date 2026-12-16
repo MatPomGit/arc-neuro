@@ -34,6 +34,8 @@ Proponowana miara główna to różnica odsetków zbędnych podpowiedzi na wszys
 
 Pomiar spojrzenia na urządzeniach mobilnych dostarcza sygnału o niepewnej trafności (Krafka et al., 2016). Odpowiednie poleganie na automatyzacji zależy od powiązania działania z jakością informacji (Lee \& See, 2004).
 
+Krafka i współautorzy (2016) opisują źródło sygnału używanego w projekcie, a Lee i See (2004) ujmują odpowiednie poleganie na automatyzacji jako dopasowanie użycia do jej właściwości. W tym badaniu ta perspektywa uzasadnia pytanie, kiedy nie używać sygnału spojrzenia. Trafność pomiaru sygnału nie przesądza bowiem, że polityka podpowiedzi będzie użyteczna. Konieczne są osobne kryteria dotyczące zbędnych podpowiedzi i poprawnego ukończenia zadania.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -50,6 +52,9 @@ Randomizację trzech warunków należy skrzyżować z kolejnością. To, czy pod
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
+\subsection{Uzasadnienie operacjonalizacji}
+Elementem wspólnym dla trzech polityk jest zaplanowana okazja decyzyjna. Niezależny klucz interpretuje stan gry w danym momencie i nie korzysta z informacji o przypisanej polityce. Dla bramki rozróżnia się sytuację, w której podpowiedź nie jest potrzebna, od sytuacji, w której potrzebna podpowiedź nie zostaje wydana. Drugi przypadek może stanowić koszt ograniczenia podpowiedzi i wymaga osobnego mianownika.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
@@ -59,6 +64,9 @@ Wybrano trzy polityki w randomizowanym zrównoważonym schemacie: statyczna, rea
 
 \subsection{Mianowniki, zakończenie prób i zakres wnioskowania}
 Przed randomizacją zamrozić wspólną dla polityk liczbę K punktów kontrolnych na próbę oraz ich czasy względem startu i maksymalny czas próby. Punkty istnieją również po wcześniejszym ukończeniu lub przerwaniu; harmonogram nie zależy od stanu śledzenia spojrzenia, wcześniejszych podpowiedzi ani zachowania. W każdym punkcie zapisać stan gry, potrzebę podpowiedzi według niezależnego klucza (gdy zadanie aktywne), wydanie podpowiedzi i status obserwacji. Znana nieobecność podpowiedzi, również po udokumentowanym ukończeniu lub przerwaniu z potwierdzonym wyłączeniem podpowiedzi, daje 0 dla zbędnej podpowiedzi; wydanie po zakończeniu jest zbędne. Nieznany stan lub niepotwierdzony zapis wydania, w tym przy awarii, oznacza brak, chyba że informacja o wydaniu jednoznacznie ustala wynik. Nie definiować potrzeby po zakończeniu. Koszt abstencji raportować jako odsetek niewydanych podpowiedzi wśród obserwowanych aktywnych punktów z potrzebą, z oddzielnym mianownikiem, liczbą nieobserwowalnych punktów i zakresem wrażliwości; to wynik opisowy zależny od historii polityki. H1 dotyczy liczby zbędnych podpowiedzi podzielonej przez wszystkie zaplanowane K punktów we wszystkich przydzielonych próbach, z równą wagą osób. H2 dotyczy poprawnego ukończenia wszystkich przydzielonych prób: udokumentowane nieukończenie jest 0, brak informacji o wyniku jest nieznany. Przy brakach podać granice kontrastów dla wszystkich przydzielonych prób przez podstawienie 0 i 1 w skrajnych kierunkach, nie jako imputację główną; przedziały granic przez bootstrap całych uczestników w stratach kolejności (5000 replik), po kwalifikacji pokrycia. H1 wymaga górnej jednostronnej 95-procentowej granicy dla różnicy bramka minus reaktywna poniżej zera, H2 dolnej jednostronnej granicy dla bramka minus statyczna powyżej minus 0,05; przy brakach stosować odpowiednio najbardziej niekorzystne granice kontrastów. Koniunkcja jest warunkiem rekomendacji wyłącznie w zakresie obu kontrastów: nie dowodzi zachowania ukończenia względem polityki reaktywnej ani globalnej przewagi. Nie zmieniać hipotez, marginesu i kolejności po obejrzeniu danych.
+
+\subsection{Zakres planowanej weryfikacji}
+Porównanie polityki z bramką z polityką reaktywną odpowiada na pytanie o zbędne podpowiedzi. Porównanie ze statyczną polityką odpowiada na odrębne pytanie o poprawne ukończenie. Wsparcie pierwszego kontrastu bez wsparcia drugiego nie wystarcza do rekomendacji. Zestawienie ma charakter prospektywny; szczególnie nie należy interpretować oszczędniejszej polityki jako skuteczniejszej wyłącznie na podstawie mniejszej liczby wydanych komunikatów.
 
 \section{Wyniki}
 

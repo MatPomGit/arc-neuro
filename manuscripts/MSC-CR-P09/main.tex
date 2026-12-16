@@ -20,6 +20,9 @@ Przedstawiono prospektywny projekt eksperymentu nad wpływem etykiety źródła 
 \end{abstract}
 \section{Wprowadzenie}
 Porady generowane przez AI mogą wpływać na ocenę dylematów moralnych \parencite{krugel2023}. Przypisywanie odpowiedzialności po decyzji podjętej na podstawie rady i wybór reakcji wobec decydenta nie są jednak równoważnymi konstruktami \parencite{leib2025}. W odmiennych kontekstach eksperymentalnych analizowano również sprawstwo i odpowiedzialność w warunkach wsparcia AI \parencite{salatino2025}. Badania nad zaufaniem do informacji przekazywanej przez roboty wskazują na znaczenie wieku \parencite{flanagan2024}, a model przetwarzania informacji społecznych u dzieci dostarcza ram rozróżnienia oceny sytuacji i wyboru reakcji \parencite{crick1994}. Żadne z tych ustaleń nie przesądza o kierunku interakcji w neutralnych relacjach rówieśniczych młodzieży.
+\subsection{Etykieta porady a ocena odpowiedzialności}
+W eksperymencie Krügla i współpracowników \parencite{krugel2023} ujawnienie, że porady udzielił chatbot, nie znosiło jego wpływu na osąd moralny. Nie jest to dowód, że młodzież przypisze AI więcej odpowiedzialności za fikcyjną decyzję rówieśniczą. W P09 odbiorca ocenia następstwa decyzji bohatera, który zastosował identyczną poradę we wszystkich wersjach danej winiety. Odpowiedzialność przypisywana bohaterowi oraz hipotetyczna reakcja wobec niego są analizowane oddzielnie. Konstrukcja wyodrębnia efekt etykiety i ramy narracji, ale nie porównuje skuteczności różnych doradców.
+
 \section{Cel i pytania badawcze}
 Celem jest ocena wpływu etykiety źródła identycznej porady (AI lub człowiek) oraz ramy narracji (własna decyzja lub udział doradcy) na przypisywanie odpowiedzialności decydentowi. Hipoteza główna jest dwustronna: interakcja obu czynników różni się od zera. Wybór hipotetycznej reakcji naprawczej i przyjęcie porady stanowią wyniki wtórne. Projekt jest kontekstowym rozszerzeniem badań nad odpowiedzialnością; nie zakłada bezwzględnej nowości ani efektu w rzeczywistych relacjach.
 \section{Materiał i metody}
@@ -28,12 +31,18 @@ Wynik główny \(Y\) to liczba punktów odpowiedzialności przypisanych decydent
 Przed badaniem należy uzyskać wymagane zgody, przeprowadzić ocenę ekspercką materiałów oraz pilotaż poznawczy. Projekt zakłada dobrowolność, możliwość pominięcia pytania, pseudonimizację, rozdzielenie dokumentacji zgód od danych analitycznych i brak realnych opisów konfliktów. Liczebność próby głównej pozostaje nieustalona do czasu planowania precyzji i zamrożenia protokołu.
 \paragraph{Liczebność planistyczna.} Pilotaż poznawczy 40 osób, po 20 w każdej grupie wieku (pięć pełnych bloków czteroosobowych na grupę). Próba główna: co najmniej 30 kompletnych bloków, docelowa połowa szerokości CI kontrastu 0,10; po uwzględnieniu ryzyka niekompletnych bloków wybrać najmniejszą wystarczającą wielokrotność pięciu bloków (20 uczestników). Kalibracja wariancji blokowej i pokrycia CI przed zamrożeniem; bez uznawania 120 osób za potwierdzone minimum mocy. Zgody pozostają warunkiem.
 
+\subsection{Tworzenie i kontrola bodźców}
+W protokole T02 każda z ośmiu fikcyjnych sytuacji (np. przydział zadań przy plakacie lub uzgodnienie godziny spotkania) generuje cztery warianty, czyli 32 warianty w całym banku. Zmieniają się wyłącznie określenie nadawcy rady i zdanie akcentujące decyzję bohatera lub udział doradcy; zalecenie, zastosowanie się do niego i opis następstw pozostają identyczne. Rama narracyjna nie instruuje respondenta, któremu podmiotowi przydzielić punkty. Rozłożenie etykiet i ram po winietach oddziela kontrasty od cech scenariusza.
+
 \section{Plan analizy}
 Niech \(A=1\) oznacza etykietę AI, a \(B=1\) ramę udziału doradcy. Estymand główny to
 \[
 D=(\mu_{11}-\mu_{10})-(\mu_{01}-\mu_{00}).
 \]
 Kontrast oblicza się dla każdej winiety w kompletnym bloku, uśrednia najpierw względem ośmiu winiet, a następnie względem bloków. Przedział ufności 95\% opiera się na odchyleniu standardowym kontrastów blokowych i przybliżeniu normalnym przy odpowiednio licznych niezależnych blokach. Analiza kompletnych bloków wymaga jawnego raportowania braków i analizy wrażliwości z przypisaniami skrajnymi 0/1. Zaufanie po ekspozycji nie jest zmienną kontrolną. Zależność uczestników w obrębie klasy, jeśli występuje, wymaga uwzględnienia przed zamrożeniem protokołu.
+\section{Techniczna kontrola eksperymentu}
+Kod T02 rozdziela kontrolę kompletności przydziału i strukturę kontrastu. Testy z syntetycznymi odpowiedziami pozwalają sprawdzić, czy porównywane są cztery wersje tych samych winiet i czy niekompletny blok nie jest traktowany jako kompletny. Nie zebrano odpowiedzi na pytania sprawdzające rozpoznanie etykiety i interpretację ramy. Sprawdzeń tych nie interpretuje się jako pomiaru odpowiedzialności ani jako podstawy do wykluczania odpowiedzi tylko dlatego, że nie zgadzają się z hipotezą.
+
 \section{Stan dowodów}
 Nie przeprowadzono badań z uczestnikami. Własny bank bodźców i kod analizy są prospektywnymi materiałami badawczymi, a testy syntetyczne nie są wynikami psychologicznymi. Ocena treściowa i pilotaż pozostają niezrealizowane.
 \section{Dyskusja i ograniczenia}

@@ -29,6 +29,9 @@ Proponowana miara główna to różnica wyników Briera pomiędzy modelem multim
 
 Zalecenia dla EEG wskazują znaczenie udokumentowania artefaktów i synchronizacji \parencite{source2}, a literatura kalibracji odróżnia trafność klasyfikacji od zgodności prognozowanych prawdopodobieństw z częstością zdarzeń \parencite{source1}.
 
+\subsection{Znaczenie dotychczasowych badań dla projektu}
+Pomiar sygnału nie oznacza jeszcze trafnej prognozy. Niższa wartość wyniku Briera w porównaniu sparowanym bada, czy dodanie sygnałów poprawia jakość przewidywanych prawdopodobieństw, ale nie identyfikuje mechanizmu fizjologicznego ani klinicznego. Podobnie prawidłowe znaczniki EEG i mimiki umożliwiają łączenie danych, lecz nie gwarantują wartości predykcyjnej tych modalności.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -43,6 +46,9 @@ Porównanie obejmie epizody bez wznowienia przed 5. sekundą. Wszystkie predykto
 
 Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
 
+\subsection{Porównywalność obserwacji}
+Każdy rozpatrywany epizod rozdziela okno predyktorów od okna wyniku. Epizod ze wznowieniem przed punktem prognostycznym nie należy do populacji celu. Wznawianie dokładnie w punkcie granicznym jest natomiast etykietą, a nie cechą. Jeżeli ostatnia próbka jest zarejestrowana odpowiednio wcześnie, ale wyprowadzona cecha staje się dostępna później, nie jest to informacja użyteczna dla zdefiniowanego punktu prognozy.
+
 \section{Plan analizy}
 
 Modalności należy rejestrować równolegle i przed właściwą analizą sprawdzić dopuszczalny błąd synchronizacji. W walidacji z wyłączeniem całego uczestnika dobór cech, strojenie i kalibracja korzystają wyłącznie z danych treningowych. Projekt pozostaje odroczony.
@@ -51,6 +57,9 @@ Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed d
 
 \subsection{Decyzja o fuzji i czasie predykcji}
 Za punkt odniesienia przyjmujemy chwilę zakłócenia, a nie początek monitorowania, aby nie zmieniać H1 i badać wczesną prognozę użyteczną także podczas sekwencji regulacji. Oba znaczniki zapisujemy osobno. Poprawne wznowienie nie oznacza potwierdzonej stabilności P01. Oprócz telemetrii (T) porównujemy T+mimikę, T+EEG i T+oba sygnały, stosując identyczne epizody, podziały osób, dostępne predyktory czasowe i regularyzowaną regresję logistyczną z kalibracją na danych treningowych. Znaczniki dostępności, końca okna i ostatniej próbki wraz z budżetem błędu muszą poprzedzać 5. sekundę. Główny kontrast pozostaje pełny minus T. Warunkowa decyzja o dodatkowej modalności wymaga co najmniej 0,01 poprawy Briera (cel projektowy) i 95-procentowego przedziału wykluczającego brak poprawy względem T oraz przewagi nad każdym pojedynczym rozszerzeniem (dwa wtórne kontrasty, Holm). W razie braku przewagi nad prostszym modelem preferujemy ten ostatni; nie nazywamy samego przyrostu synergizmem. Miary jakości i dostępności sygnałów będą wspólnymi predyktorami. Pokrycie zostanie przeanalizowane oddzielnie. Projekt odroczony do kwalifikacji P02/P05 i sprzętu; nie ustalono N.
+
+\section{Eksperyment i zakres weryfikacji}
+Planowany eksperyment predykcyjny porównuje konfiguracje na tym samym zbiorze epizodów i z tym samym podziałem uczestników. Wyłączenie modalności ma pozwolić odróżnić przyrost dzięki pojedynczemu kanałowi od dodatkowej wartości pełnej fuzji. Epizody utracone z powodu wymogu dostępności kanałów trzeba ujawnić osobno: poprawa na podzbiorze kompletnym nie dowodzi poprawy we wszystkich rozpatrywanych epizodach.
 
 \section{Wyniki}
 Brak danych empirycznych i wyników analiz. Nie należy interpretować projektu porównań modeli jako dowodu synergii.
