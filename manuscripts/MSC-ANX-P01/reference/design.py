@@ -60,9 +60,17 @@ def _candidate(seed, attempt):
                 candidates = [x for x in candidates if (x == prev["stimulus"]) == repeat_stimulus]
             # Balance global marginal strata; the explicit repeat schedule has
             # exactly twelve identical-stimulus transitions in each condition.
-            number = min(candidates, key=lambda x: sum(
-                counts[k] for k in _strata(change, prev, rule, mapping, x)
-                if k[1] != "repeat"))
+            number = candidates[0]
+            number_score = sum(
+                counts[k] for k in _strata(change, prev, rule, mapping, number)
+                if k[1] != "repeat")
+            for candidate in candidates[1:]:
+                score = sum(
+                    counts[k] for k in _strata(change, prev, rule, mapping, candidate)
+                    if k[1] != "repeat")
+                if score < number_score:
+                    number = candidate
+                    number_score = score
             counts.update(_strata(change, prev, rule, mapping, number))
             row = dict(task="switching", block=block, trial_index=t, mixed=mixed,
                        rule=rule, cue=cue, stimulus=number, mapping=list(mapping),
