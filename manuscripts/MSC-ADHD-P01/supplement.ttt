@@ -1,0 +1,43 @@
+\begin{table*}[hbt]
+\ifnextchar[{\eatarg}{}
+[htbp]
+\centering
+\small
+\caption{Core claims and corresponding reproducibility artifacts}
+\begin{tabular}{p{3.2cm}p{5.0cm}p{4.5cm}}
+\toprule
+Research component & Authoritative repository artifact & Freeze point \\
+\midrule
+Challenge-regulation-recovery state sequence & \nolinkurl{docs/state_machine_specification.md} and machine-readable state-machine contract & Before participant-facing Phase 0 execution \\
+Eligible challenge event & \nolinkurl{docs/challenge_event_operationalization.md}, machine-readable eligibility rule, and deterministic evaluator & Logical contract before Phase 0; remaining pacing/safety values before recruitment; inferential version before Phase 1 \\
+Recovery event representation & \nolinkurl{schemas/recovery_event.schema.json} & Before Phase 0 telemetry collection \\
+Recovery metric construction & \nolinkurl{docs/recovery_feature_operationalization.md}, candidate-space configuration, and calibration plan & Candidate space before Phase 0; final feature model and parameters before Phase 1 inferential use \\
+Core task & \nolinkurl{docs/core_task_specification.md} and \nolinkurl{config/core_task.signal_gate.example.json} & Final task definition before Phase 0 implementation lock \\
+Controller behavior & \nolinkurl{docs/telemetry_specification.md}, controller replay cases, and replay script & Before participant-facing adaptive use \\
+Active control & \nolinkurl{docs/active_control_specification.md} and later frozen control manifest & Before randomized pilot \\
+Safety and overload rules & \nolinkurl{docs/safety_interaction_rules.md} and machine-readable safety configuration & Before participant-facing Phase 0 \\
+BYOD qualification & \nolinkurl{docs/device_profile_specification.md}, benchmark protocol, and qualification policy & Final thresholds after real-device benchmark and before participant-facing deployment \\
+Clinical/functional outcome definition & Outcome audit and preregistration record & Before pilot database lock; confirmatory endpoint before Phase 3 registration \\
+Intervention version & \nolinkurl{config/intervention_manifest.template.yaml} instantiated for a study build & Before each participant-facing study stage \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\efloatseparator
+ 
+\begin{table*}[hbt]
+\ifnextchar[{\eatarg}{}
+[htbp]
+\centering
+\small
+\caption{Minimum methodological freeze by stage}
+\begin{tabular}{p{2.3cm}p{9.8cm}}
+\toprule
+Stage & Minimum items that must be fixed before inferential use \\
+\midrule
+Phase 0 & Session state machine, candidate task, challenge-event recording, recovery telemetry schema, safety/stop rules, BYOD execution policy, child-facing materials for the current round, and predefined measurement-calibration grid \\
+Phase 1 & Recovery feature set, normalization, weights, reference-window rule, \(\delta\), \(w\), \(c_e\), challenge eligibility rule, safety rules, supported device/runtime policy, and feasibility progression criteria \\
+Phase 2 & Intervention and active-control builds, randomization, external pilot outcome, independent near-transfer outcomes, analysis populations, statistical models, missing-data strategy, multiplicity labels, and all primary mechanistic definitions \\
+Phase 3 & Single confirmatory primary endpoint, minimally important effect, intervention/control manifests, complete SAP, multiplicity strategy, sample-size assumptions, registration record, and reporting plan \\
+\bottomrule
+\end{tabular}
+\end{table*}
