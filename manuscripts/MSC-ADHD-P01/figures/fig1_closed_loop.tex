@@ -1,28 +1,66 @@
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
+\begin{singlespace}
 \begin{tikzpicture}[
-node distance=8mm and 6mm,
-box/.style={draw, rounded corners, align=center, minimum height=8mm, text width=2.0cm},
-arrow/.style={-{Latex[length=2mm]}, thick}
+  node distance=4mm,
+  process/.style={
+    draw,
+    rounded corners=2pt,
+    align=center,
+    text width=7cm,
+    minimum height=7mm,
+    inner sep=3pt,
+    font=\small
+  },
+  outcome/.style={
+    draw,
+    rounded corners=2pt,
+    align=center,
+    text width=3.2cm,
+    minimum height=11mm,
+    inner sep=3pt,
+    font=\small
+  },
+  override/.style={
+    draw,
+    dashed,
+    rounded corners=2pt,
+    align=center,
+    text width=12.8cm,
+    inner sep=4pt,
+    font=\small
+  },
+  flow/.style={-{Latex[length=2mm]}, thick},
+  branch/.style={-{Latex[length=2mm]}, thick}
 ]
-\node[box] (challenge) {Challenge};
-\node[box, right=of challenge] (destab) {Destabili-\\zation};
-\node[box, right=of destab] (pause) {Pause};
-\node[box, right=of pause] (orient) {Orient};
-\node[box, below=of orient] (strategy) {Select strategy};
-\node[box, left=of strategy] (regulate) {Regulate};
-\node[box, left=of regulate] (recover) {Recover};
-\node[box, left=of recover] (resume) {Resume goal};
+\node[override] (safety) {\textbf{Global safety priority at every stage:} a child request or safety concern leads to a protocol-governed safe stop.};
+\node[process, below=of safety] (baseline) {\textbf{Baseline task}\\Same goal and task context};
+\node[process, below=of baseline] (eligibility) {\textbf{Pre-challenge eligibility}\\If ineligible, continue baseline; independent of any later response};
+\node[process, below=of eligibility] (challenge) {\textbf{Controlled challenge}\\A \(\leftrightarrow\) B rule switch};
+\node[process, below=of challenge] (pause) {\textbf{Pause}\\Reduce unnecessary stimulation};
+\node[process, below=of pause] (orient) {\textbf{Orient}\\Attend to current state and context};
+\node[process, below=of orient] (strategy) {\textbf{Select and perform a strategy}\\Selected, not assumed universally optimal};
+\node[process, below=of strategy] (monitor) {\textbf{Recovery monitoring}\\Lock measurement context; suspend ordinary adaptation};
 
-\draw[arrow] (challenge) -- (destab);
-\draw[arrow] (destab) -- (pause);
-\draw[arrow] (pause) -- (orient);
-\draw[arrow] (orient) -- (strategy);
-\draw[arrow] (strategy) -- (regulate);
-\draw[arrow] (regulate) -- (recover);
-\draw[arrow] (recover) -- (resume);
-\draw[arrow] (resume.west) |- ++(-5mm,-8mm) -| (challenge.south);
+\node[outcome, below left=7mm and 0.4cm of monitor] (observed) {\textbf{OBSERVED}\\Criterion confirmed before horizon};
+\node[outcome, below=7mm of monitor] (censored) {\textbf{CENSORED}\\No confirmation by horizon; valid observation complete};
+\node[outcome, below right=7mm and 0.4cm of monitor] (invalid) {\textbf{INVALID}\\Technical or context failure; reason recorded};
+\node[process, below=9mm of censored] (resume) {\textbf{Resume the same goal}\\When permitted; recheck eligibility before the next challenge};
+
+\draw[flow] (baseline) -- (eligibility);
+\draw[flow] (eligibility) -- (challenge);
+\draw[flow] (challenge) -- (pause);
+\draw[flow] (pause) -- (orient);
+\draw[flow] (orient) -- (strategy);
+\draw[flow] (strategy) -- (monitor);
+\draw[branch] (monitor.south) -- (observed.north);
+\draw[branch] (monitor.south) -- (censored.north);
+\draw[branch] (monitor.south) -- (invalid.north);
+\draw[branch] (observed.south) |- (resume.west);
+\draw[branch] (censored.south) -- (resume.north);
+\draw[branch] (invalid.south) |- (resume.east);
 \end{tikzpicture}
-\caption{Core ARC-ADHD regulation loop. A successful episode may contain destabilization or error; the target is recovery and return to the interrupted goal.}
+\end{singlespace}
+\caption{Prospective ARC-ADHD intervention flow. Challenge eligibility precedes the rule switch and is independent of subsequent responses. Monitoring distinguishes confirmed recovery, no confirmation by the horizon under complete valid observation (administrative censoring), and invalid measurement; none of these categories alone establishes clinical efficacy. Child requests and safety concerns take priority at every stage.}
 \label{fig:closed-loop}
 \end{figure}
