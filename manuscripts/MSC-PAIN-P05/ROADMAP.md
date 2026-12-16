@@ -1,6 +1,6 @@
 # ROADMAP — MSC-PAIN-P05
 
-Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: PLAN; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
+Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: PLAN; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](README.md#shared-research-resources).
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | --- | --- | --- | --- | --- | --- |
 | T01.1 | Zakres krytyki i odrębność | Opis kontrastu, ograniczeń i właściciela P10 | — | PASS | [protokół](protocol.yaml), [study](study.md) |
 | T01.2 | Ocena nowości i GO | Uzasadniona odrębność syntezy względem P01/P10 | T01.1 | NOT_VERIFIED | [TODO](TODO.md) |
-| T02.1 | Struktura macierzy | Pola zadania, kontrastu, konstruktu i ryzyka istnieją | — | PASS | [szablon](evidence_matrix.csv); wyłącznie nagłówek |
+| T02.1 | Struktura macierzy | Pola zadania, kontrastu, konstruktu i ryzyka istnieją | — | PASS | [szablon](evidence_matrix.csv); wyłącznie nagłówek. [Macierz literatury](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) pomaga wskazać źródła, nie zastępuje ekstrakcji |
 | T02.2 | Ekstrakcja i weryfikacja źródeł | Macierz z rekordami, stronami źródłowymi i alternatywami | T01.2, T02.1 | BLOCKED | Brak właściwej ekstrakcji |
 | T03.1 | Szkic krytycznej argumentacji | Wstępny opis konkurencyjnych interpretacji | — | PASS | [model](sections/03_model.tex), [szkic](main.tex) |
 | T03.2 | Porównanie mechanizmów | Rozliczone kontrasty, swoistość, częstości bazowe i dowody przyczynowe | T02.2, T03.1 | BLOCKED | Wypełniona macierz jako podstawa |

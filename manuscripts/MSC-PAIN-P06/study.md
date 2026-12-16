@@ -13,6 +13,10 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 - **Metodologia:** Model agentowy opisany w ODD, porównanie sześciu polityk, wspólne seedy, alternatywne sieci i ablacje; dotychczasowe wyniki eksploracyjne.
 - **Powiązane MSC:** [P09](../MSC-PAIN-P09/study.md), [P01](../MSC-PAIN-P01/study.md).
 
+## Współdzielone zasoby badawcze
+
+Reguły polityk i ich reprodukcję dokumentują [kod agentów](../../docs/arc-pain/legacy/simulations/arc_pain/agent_model.py) i [siatka wyników syntetycznych](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv). [P09](../MSC-PAIN-P09/study.md) wykorzystuje reguły jako punkt odniesienia dla winiet, nie dane empiryczne. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
+
 ## Stanowisko badawcze
 
 Symulacja Python bez rekrutacji; historyczne ST-07 nie jest wymaganiem.

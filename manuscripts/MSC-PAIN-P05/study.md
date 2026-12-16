@@ -13,6 +13,10 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 - **Metodologia:** Macierz kontrast × konstrukt, ocena swoistości, częstości bazowej, danych wielowymiarowych i dowodów przyczynowych.
 - **Powiązane MSC:** [P01](../MSC-PAIN-P01/study.md), [P10](../MSC-PAIN-P10/study.md).
 
+## Współdzielone zasoby badawcze
+
+W ocenie swoistości i twierdzeń o mechanizmach P01 punktem odniesienia są [macierz literatury](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) oraz [weryfikacja cytowań](../../docs/arc-pain/legacy/research/citation_verification.csv). [Macierz kontrast × konstrukt](evidence_matrix.csv) jest szablonem: nie stanowi niezależnego zbioru walidacyjnego P10. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
+
 ## Stanowisko badawcze
 
 Przegląd źródeł, bez nowych pomiarów EEG/fMRI; historyczne ST-07 nie jest wymaganiem.

@@ -10,6 +10,10 @@ ST-07 pozostaje historycznym przypisaniem PROPOSED_BY_SCOPE z kwalifikacją NOT_
 
 Robocza decyzja naukowa: REVISE przed rejestracją. Warunki: pilotaż rozumienia i ujawnienia, budżet realnych konsekwencji, weryfikacja mocy dla wybranego projektowo efektu 0,25, potwierdzenie procedury etycznej, odpowiedniego terminu rekrutacji i granic analogii z pełnym protokołem P02. P07 jest właścicielem prospektywnego eksperymentu koszt × obserwowalność × korzyść. Historyczna [opcja P02](../MSC-PAIN-P02/ONLINE_CHOICE_STUDY_OPTION.md) jest materiałem wejściowym, nie drugim badaniem; P07 nie identyfikuje wszystkich czterech generatorów P02. [Projekt prerejestracji](preregistration.md) określa polskojęzycznych dorosłych 18+, osobny pilotaż N=20 i warunkowy plan N=640 randomizowanych + 20 pilotażowych (660 łącznie); liczebność niezamrożona.
 
+## Współdzielone zasoby badawcze
+
+Do uzasadnienia projektu służą [protokół modeli P02](../MSC-PAIN-P02/protocol.yaml) i [historyczna macierz wariantów online](../../docs/arc-pain/legacy/docs/ONLINE_SURVEY_EXTENSION_MATRIX.md). Symulacje P02 nie stanowią dowodu skuteczności manipulacji ani walidacji psychologicznej P07. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
+
 ## Stan realizacji (2026-12-05)
 
 Szkic prerejestracji, instrukcje i słownik danych; 30 kombinacji × 300 replikacji (9000) symulacji mocy. Warunkowo wybrano N=640 dla efektu 0,25, pilotaż N=20 niewykonany. Bez rekrutacji, zgód i rejestracji. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Zatwierdzenie efektu, budżetu, pilotażu i etyki, następnie prerejestracja. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.

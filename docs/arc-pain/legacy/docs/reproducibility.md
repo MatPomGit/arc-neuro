@@ -3,9 +3,9 @@
 Status: reproducibility policy plus executable exploratory code; **no independently reproduced confirmatory study**.
 
 ## Computational runs (M02 and M06)
-- Python 3.10+ and standard library for simulations; run from simulations/ with python -m unittest discover -s tests -v and python run_benchmarks.py.
-- Source-of-truth files: simulations/arc_pain/choice_models.py and simulations/arc_pain/agent_model.py.
-- Toy outputs are reported in docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md. Their presence in source control does **not** establish a clean-room reproducibility check.
+- Use Python 3.10+ and the standard library. From the ARC repository root, enter `docs/arc-pain/legacy/simulations/` and run `python -m unittest discover -s tests -v`. See the [runbook](runbook.md) and [simulation README](../simulations/README.md). Run `python run_benchmarks.py` only in an isolated checkout of the pinned revision from `docs/arc-pain/legacy/simulations/`; it replaces baseline output files. The deterministic verifier below does not overwrite the baselines.
+- Source-of-truth files: [choice models](../simulations/arc_pain/choice_models.py) and [agent model](../simulations/arc_pain/agent_model.py).
+- Toy outputs are reported in [the historical prototype report](SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md). Their presence in source control does **not** establish a clean-room reproducibility check.
 - For every reportable run retain: model revision, source commit, exact command, seed list, parameter config and SHA-256 checksums. Run multiple independent seeds for variability and preserve unsuccessful valid parameter regimes.
 - Regenerate reported figures/tables from scripts, not hand transcription. Model-family recovery is a software-identifiability control, not evidence about actual human motivation.
 
@@ -25,10 +25,10 @@ No current software-only result is promoted to level 3 or 4.
 ## Deterministic controls and checksum snapshots
 
 - `python docs/arc-pain/legacy/scripts/verify_synthetic_baselines.py` recomputes M02/M06 toy JSON/CSV controls in memory and refuses numerical drift. This is a software-level consistency check, not external human validity.
-- `python docs/arc-pain/legacy/scripts/create_evidence_manifest.py` creates a local non-overwriting checksum manifest under the gitignored `simulations/results/_local/` directory.
+- `python docs/arc-pain/legacy/scripts/create_evidence_manifest.py` creates a local non-overwriting checksum manifest under the gitignored `docs/arc-pain/legacy/simulations/results/_local/` directory.
 - [Result artifact pipeline](result_artifact_pipeline.md) specifies source-to-claim lineage and publication evidence gates.
 
 ## Publication snapshot
 Before submission, freeze a release branch/tag, record verified commit SHA, exact run commands and software versions, checksums, independent reproduction log and article-specific eligibility. The same input, method and finding must be traceable from manuscript to evidence registry. Never rename a protocol retroactively as preregistered.
 
-See research/quality_manifest.yaml and docs/publication_release_checklist.md.
+See the [quality manifest](../research/quality_manifest.yaml) and [publication checklist](publication_release_checklist.md).

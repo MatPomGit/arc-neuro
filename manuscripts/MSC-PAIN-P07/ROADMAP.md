@@ -1,6 +1,6 @@
 # ROADMAP — MSC-PAIN-P07
 
-Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: PROSPECTIVE / REVISE; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
+Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: PROSPECTIVE / REVISE; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](README.md#shared-research-resources).
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
 | --- | --- | --- | --- | --- | --- |
 | T01.1 | Projekt i estymand | 24 próby 2×2×2, interakcja koszt × widoczność uśredniona po korzyści | — | PASS | [main.tex](main.tex), [study](study.md) |
-| T01.2 | Ocena nowości i wykonalności | Odrębność od P02 i decyzja GO/REVISE/STOP | T01.1 | PASS | [evidence](evidence.md), [model P02](../MSC-PAIN-P02/sections/03_model.tex): inne manipulacje i estymand; GO dokumentacyjne, bez GO do rekrutacji |
+| T01.2 | Ocena nowości i wykonalności | Odrębność od P02 i decyzja GO/REVISE/STOP | T01.1 | PASS | [evidence](evidence.md), [model P02](../MSC-PAIN-P02/sections/03_model.tex), [historyczna opcja P02](../MSC-PAIN-P02/ONLINE_CHOICE_STUDY_OPTION.md): inne manipulacje i estymand; GO dokumentacyjne, bez GO do rekrutacji |
 | T02.1 | Symulacja mocy | 30 kombinacji × 300 replikacji, wynik 9000 i kod | — | PASS | [CSV](analysis/power.csv), [kod](analysis/power.py), [README](README.md) |
 | T02.2 | Wybór efektu i budżet | Uzasadniony najmniejszy efekt, koszty, wariant finansowy/hipotetyczny i wstępne N | T01.2, T02.1 | PARTIAL | N=640 + 20 warunkowo, efekt 0,25, realne konsekwencje; dodatkowa moc i budżet otwarte ([study](study.md), [preregistration](preregistration.md)) |
 | T02.3 | Zgody na pilotaż i materiały | Właściwa decyzja etyczna, instrukcje i ochrona danych | T02.2 | BLOCKED | Bez kontaktu z uczestnikami przed zgodami |

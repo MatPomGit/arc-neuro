@@ -1,11 +1,11 @@
 # ROADMAP — MSC-PAIN-P10
 
-Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: IDEA_REVIEW; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
+Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: IDEA_REVIEW; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](README.md#shared-research-resources).
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Utrzymać IDEA_REVIEW; rozdzielić otwarty benchmark audytu od syntezy P05 i ustalić kryteria błędów. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex), [karta](study.md): różnica alf Krippendorffa, odrębność od syntezy P05; GO i kryteria otwarte. |
-| T02 | Zdefiniować reprodukowalny korpus, prawa do materiałów, rubrykę kodowania i niezależną ocenę zgodności koderów. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED | Brak opracowanego korpusu, rubryki, klucza kontrolnego i praw/zgód. |
+| T02 | Zdefiniować reprodukowalny korpus, prawa do materiałów, rubrykę kodowania i niezależną ocenę zgodności koderów. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED | Brak opracowanego korpusu, rubryki, klucza kontrolnego i praw/zgód. [Szablon P05](../MSC-PAIN-P05/evidence_matrix.csv) służy wyłącznie rozwojowi rubryki, nie walidacji. |
 | T03 | Po GO wykonać audyt, zachować przypadki niejednoznaczne, porównać oceny z niezależnym kluczem. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED | Brak niezależnego kodowania i walidacji. |
 | T04 | Udostępnić dozwolone metadane, kod i rejestr błędów; raportować mianowniki, niepewność i granice generalizacji. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED | Brak wyników, udokumentowanych mianowników i dopuszczonych metadanych. |
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI kompilacja szkicu PASS; odbiór naukowy otwarty. |

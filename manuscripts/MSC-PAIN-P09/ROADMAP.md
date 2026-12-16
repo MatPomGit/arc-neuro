@@ -1,11 +1,11 @@
 # ROADMAP — MSC-PAIN-P09
 
-Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: IDEA_REVIEW; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
+Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: IDEA_REVIEW; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](README.md#shared-research-resources).
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Utrzymać IDEA_REVIEW, wykazać odrębność od P06; zdefiniować odpowiedzialność sprawcy, koszt i polityki decyzji. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex), [karta](study.md) i [program](../../docs/arc-pain/PROGRAM.md) określają kontrast sankcji i odrębność P06; GO otwarte. |
-| T02 | Porównać modele wrażliwe i niewrażliwe na odpowiedzialność w symulacji z kontrolą konsekwencji czynu. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED | Brak osobnej implementacji rozróżnialności polityk P09; P06 nie jest wynikiem P09. |
+| T02 | Porównać modele wrażliwe i niewrażliwe na odpowiedzialność w symulacji z kontrolą konsekwencji czynu. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED | Brak osobnej implementacji rozróżnialności polityk P09; [ODD P06](../MSC-PAIN-P06/ODD.md) jest punktem odniesienia dla reguł, nie wynikiem P09. |
 | T03 | Ocenić identyfikowalność parametrów i warunkowe GO dla empirycznych winiet; udział ludzi wyłącznie po zgodach. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED | Brak symulacyjnego odbioru, zamrożonych winiet i zgód. |
 | T04 | Raportować różnice predykcji, niepewność i granice interpretacji moralnych motywów. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED | Brak wyników symulacji P09 lub danych ludzkich. |
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI kompilacja szkicu PASS; odbiór naukowy otwarty. |

@@ -15,6 +15,8 @@ python docs/arc-pain/legacy/scripts/verify_synthetic_baselines.py
 make -C manuscripts/MSC-PAIN-P01
 ```
 
+W datowanych raportach M01–M06 katalogi `simulations/`, `docs/` i `research/` są względne wobec `docs/arc-pain/legacy/`. Dawne ścieżki `protocols/Mxx/` i `manuscripts/` rozwiązuje [audyt](../scripts/audit_research.py). Weryfikuj bazowe wyniki bez nadpisywania; odtwarzanie przez `run_benchmarks.py` wykonuj tylko w osobnym katalogu na przypiętej rewizji.
+
 Aktualny program: [P01–P10](../../PROGRAM.md). Pełny zestaw kontroli zgodnie z nadrzędną polityką CI; polecenia powyżej nie zastępują bramek HEAD i merge. Kompilacja wymaga LaTeX, apa7, BibLaTeX i Biber. Audyt i syntetyczne prototypy nie dowodzą trafności empirycznej. Przed analizą lub rekrutacją zweryfikuj protokół i zgodę etyczną.
 
 ## Diagnostyka i zatrzymanie

@@ -13,6 +13,10 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 - **Metodologia:** Krytyczna integracja źródeł, konkurencyjne DAG, kontrprzykłady i falsyfikowalne przewidywania; brak estymacji empirycznej.
 - **Powiązane MSC:** P02–P10 zgodnie z PROGRAM.md.
 
+## Współdzielone zasoby badawcze
+
+Do kontroli macierzy twierdzeń służą [rejestr twierdzeń](../../docs/arc-pain/legacy/research/claim_ledger.yaml) i [audyt źródeł z grudnia](../../docs/arc-pain/legacy/docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05.md). P02, P03, P05 i P06 wykorzystują rozróżnienia pojęciowe P01, a nie wyniki własnych badań P01. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
+
 ## Stanowisko badawcze
 
 Teoria i audyt literatury, bez rekrutacji lub pomiarów; ST-07 nie jest wymaganiem.

@@ -9,12 +9,16 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 **Przedmiot:** Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu.
 
 - **Wynik główny:** macierz odzyskiwania i pomyłek modeli, log loss w scenariuszach odłożonych, błąd parametrów oraz przedziały niepewności w niezależnie inicjalizowanych symulacjach.
-- **Zakres i odrębność:** cztery generatory (niepewność, antycypowana strata, moralne zasługiwanie, niemoralna wartość wysiłku) i model zerowy; odrębność od P07 pozostaje do sprawdzenia.
+- **Zakres i odrębność:** cztery generatory (niepewność, antycypowana strata, moralne zasługiwanie, niemoralna wartość wysiłku) i model zerowy; odrębność zakresu od P07 uzasadniono w decyzji projektowej z 2026-12-13; niezależny odbiór pozostaje otwarty.
 - **Metodologia:** zgodnie z [protokołem](protocol.yaml) krzyżować nagrodę, koszt, niepewność, stratę i zasługiwanie. Wykonane audyty obejmują skończoną siatkę temperatur, nierozpoznawalność skali użyteczności, skorelowany błąd cech, generator mieszany, liczbę powtórzeń i predykcję poza próbą. Uzasadnienie normalizacji, szersza identyfikowalność i pokrycie przedziałów pozostają otwarte.
 - **Kryterium NO-GO:** nierozróżnialność generatorów lub parametrów jest wynikiem formalnym, nie dowodem mechanizmu psychologicznego.
 - **Dowody:** [TODO](TODO.md) i [ROADMAP](ROADMAP.md) dokumentują historyczny prototyp i audyty eksploracyjne. Odtwarzalność aktualnego SHA, zamrożenie projektu i nowość nadal wymagają odbioru.
 - **Powiązane MSC:** P07, porównanie zakresów wymagane przed GO.
 
+
+## Współdzielone zasoby badawcze
+
+Punktem wyjścia jest [taksonomia P01](../MSC-PAIN-P01/study.md); [ledger odzyskiwania modeli](../../docs/arc-pain/legacy/simulations/results/m02_multiseed_ledger.csv) i [manifest audytu stresowego](../../docs/arc-pain/legacy/simulations/results/m02_stress/manifest.json) dokumentują wyłącznie wyniki syntetyczne. [P07](../MSC-PAIN-P07/study.md) korzysta z ograniczeń identyfikowalności P02, lecz odpowiada na odrębne pytanie. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
 
 ## Stanowisko badawcze
 

@@ -13,6 +13,10 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 - **Metodologia:** Ustrukturyzowana synteza jakościowa, niezależna kwalifikacja, ryzyko błędu i analiza wrażliwości; kontrast sparowany pozostaje warunkową ścieżką ilościową; bez własnej rekrutacji.
 - **Powiązane MSC:** `MSC-PAIN-P08`.
 
+## Współdzielone zasoby badawcze
+
+Do syntezy jakościowej służą [macierz literatury](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) i [zasady raportowania statystycznego](../../docs/arc-pain/legacy/docs/statistical_reporting_policy.md). [P08](../MSC-PAIN-P08/study.md) wykorzystuje koncepcję korekty z P04, nie zbiór własnych danych P04. Aktualny wybór jakościowy dokumentuje [bramka wykonalności](feasibility_gate.md). Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
+
 ## Stanowisko badawcze
 
 Przegląd źródeł, bez rekrutacji; historyczne ST-07 nie jest wymaganiem.
@@ -31,6 +35,6 @@ Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytori�
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
 
-## Stan realizacji (2026-12-05)
+## Stan realizacji (2026-12-05, aktualizacja decyzji 2026-12-13)
 
-Protokół i warunkowa bramka wykonalności; schemat ekstrakcji bez rekordów. Brak metaanalizy; P08 jest właścicielem planowanego eksperymentu, który nie został jeszcze wykonany. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Wykonalność kontrastów sparowanych i decyzja GO/NO-GO. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+Protokół i warunkowa bramka wykonalności; schemat ekstrakcji bez rekordów. Decyzja jakościowa z 2026-12-13 nie oznacza ukończenia syntezy. Brak metaanalizy; P08 jest właścicielem planowanego eksperymentu, który nie został jeszcze wykonany. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Systematyczna selekcja, kodowanie, ocena ryzyka i synteza jakościowa zgodnie z decyzją z 2026-12-13; ilościowa DEFER do audytu porównywalnych efektów. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.

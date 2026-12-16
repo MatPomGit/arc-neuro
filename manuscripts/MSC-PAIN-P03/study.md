@@ -12,8 +12,12 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 - **Zakres i odrębność:** religijność, treść norm, współczucie i karanie; odrębnie sprawcy, niewinni i ofiary. W razie braku odrębnej literatury rozważyć konsolidację z P01 zgodnie z protokołem.
 - **Metodologia:** przegląd zakresowy PCC według [protokołu](protocol.yaml) i [planu wyszukiwania](SEARCH_PLAN.md); zapisać wykonane zapytania i eksporty, deduplikację, selekcję tytułów/abstraktów i pełnych tekstów, przyczyny wykluczeń oraz ekstrakcję kraju, miar, norm, celu i wyników. Raportować zbieżności i rozbieżności bez zbiorczego wnioskowania przyczynowego.
 - **Dowody:** częściowy audyt literatury i macierze opisane w [ROADMAP](ROADMAP.md); formalne wyszukiwanie i pełna selekcja pozostają do wykonania. PRISMA-ScR wymaga rzeczywistych uzgodnionych liczebności.
-- **Powiązane MSC:** P01, warunkowa konsolidacja przy braku odrębnego wkładu.
+- **Powiązane MSC:** P01, warunkowa konsolidacja przy braku odrębnego wkładu; P09, kontekst ról i sankcji.
 
+
+## Współdzielone zasoby badawcze
+
+W formalnej selekcji należy rozliczyć [audyt pełnych tekstów](../../docs/arc-pain/legacy/docs/M03_FULLTEXT_COMPARATIVE_AUDIT_2026-10-28.md) oraz [rejestr wyszukiwań](../../docs/arc-pain/legacy/research/literature_search_log.yaml). [P09](../MSC-PAIN-P09/study.md) korzysta z kontekstu ról moralnych, nie z danych uczestników P03. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
 
 ## Stanowisko badawcze
 

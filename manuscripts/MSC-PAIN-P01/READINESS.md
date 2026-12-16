@@ -12,7 +12,7 @@
 - [x] Counterfactual fair low-harm feasibility criterion for classifying OSI.
 - [x] Eight rival-discriminating propositions (P1-P8), seven conceptual stress-test cases, and additional noncircular construct and SSD-by-compensation comparison tables.
 - [x] Nonempirical theory-development method, discussion, limitations and conclusion.
-- [x] Eight question-led SciSpace searches documented in `docs/M01_SCISPACE_LITERATURE_2026-10-08.md`.
+- [x] Eight question-led SciSpace searches documented in [docs/M01_SCISPACE_LITERATURE_2026-10-08.md](../../docs/arc-pain/legacy/docs/M01_SCISPACE_LITERATURE_2026-10-08.md).
 - [x] All 26 currently cited M01 references have bibliographic metadata entered as verified; the follow-up adds two guilt-related self-punishment sources and excludes Twardawski from current citations. The historical snapshot had 25 references; a 25-row source-to-claim audit classifies the actual inspection level from bibliography only through open full text. Bastian 2014 correction considered, along with Qi et al. 2020. The other correction/retraction searches and independent full-text audit remain open.
 - [x] Thirteen claim-to-source/claim-to-hypothesis tracking rows in `claim_evidence_matrix.csv`.
 - [x] Historical citation-level claim-boundary audit completed for the then-cited 25 works, with full-text versus abstract-only evidence categories documented in [SOURCE_CLAIM_AUDIT_2026-10-09.csv](SOURCE_CLAIM_AUDIT_2026-10-09.csv).

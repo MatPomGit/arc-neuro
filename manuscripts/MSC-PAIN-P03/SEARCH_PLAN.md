@@ -1,6 +1,6 @@
 # M03 reproducible search plan — prospective, not executed
 
-Status: **DRAFT / NOT EXECUTED** (2026-10-27). Complements `protocols/M03/protocol.yaml`, `SCREENING_MANUAL.md`, and Issue #16. Queries below are candidates for recording *before* the first retrieval. Do not enter invented timestamps, hit counts, export hashes, or PRISMA flow totals.
+Status: **DRAFT / NOT EXECUTED** (2026-10-27). Complements [protocols/M03/protocol.yaml](protocol.yaml), [SCREENING_MANUAL.md](SCREENING_MANUAL.md), and Issue #16. Queries below are candidates for recording *before* the first retrieval. Do not enter invented timestamps, hit counts, export hashes, or PRISMA flow totals.
 
 ## Search architecture and risk of selection bias
 
