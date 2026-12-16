@@ -1,18 +1,26 @@
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-node distance=6mm,
-phase/.style={draw, rounded corners, align=center, minimum height=10mm, text width=3.0cm},
+node distance=8mm,
+phase/.style={
+  draw,
+  rounded corners=2pt,
+  align=center,
+  text width=3.05cm,
+  minimum height=27mm,
+  inner sep=4pt,
+  font=\small
+},
 arrow/.style={-{Latex[length=2mm]}, thick}
 ]
-\node[phase] (p0) {Phase 0\\Co-design and construct validation};
-\node[phase, right=of p0] (p1) {Phase 1\\Feasibility};
-\node[phase, right=of p1] (p2) {Phase 2\\Pilot RCT};
-\node[phase, right=of p2] (p3) {Phase 3\\Confirmatory RCT};
-\draw[arrow] (p0) -- node[above,align=center]{freeze\\measurement} (p1);
-\draw[arrow] (p1) -- node[above,align=center]{progression\\criteria} (p2);
-\draw[arrow] (p2) -- node[above,align=center]{power and\\protocol freeze} (p3);
+\node[phase] (p0) {\textbf{Phase 0}\\Co-design and construct validation\\[2pt]\textit{Gate: measurement, safety, and design coverage}};
+\node[phase, right=of p0] (p1) {\textbf{Phase 1}\\Feasibility study\\[2pt]\textit{Decision: prespecified GO, AMEND, or STOP}};
+\node[phase, right=of p1] (p2) {\textbf{Phase 2}\\Pilot randomized trial\\[2pt]\textit{Estimate design parameters, not efficacy}};
+\node[phase, right=of p2] (p3) {\textbf{Phase 3}\\Confirmatory randomized trial\\[2pt]\textit{Requires qualified endpoint and frozen, adequately powered protocol}};
+\draw[arrow] (p0) -- (p1);
+\draw[arrow] (p1) -- (p2);
+\draw[arrow] (p2) -- (p3);
 \end{tikzpicture}
-\caption{Staged research programme. The pilot estimates design parameters; the later confirmatory trial tests the frozen clinical hypothesis.}
+\caption{Prospective, conditional research pathway. Arrows do not imply that any phase has started or that progression is automatic. Progression decisions may lead to amendment or stopping; the pilot estimates design parameters rather than efficacy. A confirmatory trial requires a qualified endpoint and a prespecified, adequately powered protocol. No recruitment or completed phase is implied.}
 \label{fig:programme}
 \end{figure}
