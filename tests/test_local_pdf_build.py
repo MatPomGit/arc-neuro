@@ -102,6 +102,25 @@ class LocalPDFTests(unittest.TestCase):
             run.assert_not_called()
         self.assertEqual(target.read_bytes(), b"untouched")
 
+    def test_latexmk_windows_crash_falls_back_to_direct_build(self):
+        def build(command, **kwargs):
+            if command and command[0].endswith("latexmk"):
+                return subprocess.CompletedProcess(
+                    command, 4294967295,
+                    "Corrupted regexp opcode 240 > 111 at latexmk.pl")
+            out = Path(next(a.split("=", 1)[1] for a in command
+                            if a.startswith("-output-directory=")))
+            (out / "main.pdf").write_bytes(b"%PDF-1.4\n" + b"x" * 400)
+            (out / "main.log").write_text("complete")
+            if "biber" not in command:
+                (out / "main.aux").write_text("temporary")
+            return subprocess.CompletedProcess(command, 0, "")
+
+        with patch("compile_manuscripts.shutil.which",
+                   side_effect=lambda name: f"/fake/{name}") , \
+             patch("compile_manuscripts.subprocess.run", side_effect=build):
+            self.assertEqual(compile_all(self.root, in_place=True), [])
+
     def test_launcher_is_executable_and_has_valid_shell_syntax(self):
         launcher = ROOT / "build-pdfs.sh"
         self.assertTrue(launcher.stat().st_mode & 0o111)

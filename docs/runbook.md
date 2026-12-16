@@ -17,6 +17,12 @@ python -m unittest discover -s tests -v
 python scripts/build_public_catalog.py
 git diff --exit-code -- site/projects.md
 ```
+## Budowa PDF-ów
+
+```bash
+python scripts\compile_manuscripts.py
+python scripts\compile_manuscripts.py --pdf-dir build\manuscript-pdfs
+```
 
 CI działa na przypiętym SHA PR oraz syntetycznej rewizji scalającej, bez sekretów. Wyniki kontroli źródeł nie potwierdzają skuteczności metod, rzeczywistej recenzji właściciela ani poprawności aktualnego ustawienia ruleset.
 
