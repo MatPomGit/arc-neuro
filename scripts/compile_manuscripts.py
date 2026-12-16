@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run_direct_build(src: Path, dest: Path, bibliography: bool) -> subprocess.CompletedProcess:
+def run_direct_build(src: Path, dest: Path, bibliography: bool, timeout: int) -> subprocess.CompletedProcess:
     """Build without latexmk for Windows TeX distributions affected by latexmk crashes."""
     common = ["-no-shell-escape", "-halt-on-error", "-file-line-error",
               "-interaction=nonstopmode", f"-output-directory={dest}", "main.tex"]
@@ -30,14 +30,17 @@ def run_direct_build(src: Path, dest: Path, bibliography: bool) -> subprocess.Co
     result = subprocess.run(
         [pdflatex, *common], cwd=src.parent, stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT, text=True, errors="replace", check=False,
+        timeout=timeout,
     )
     if result.returncode != 0:
         return result
 
     if bibliography:
         result = subprocess.run(
-            [biber, "main"], cwd=dest, stdout=subprocess.PIPE,
+            [biber, f"--output-directory={dest}", "main"], cwd=src.parent,
+            stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, text=True, errors="replace", check=False,
+            timeout=timeout,
         )
         if result.returncode != 0:
             return result
@@ -47,6 +50,7 @@ def run_direct_build(src: Path, dest: Path, bibliography: bool) -> subprocess.Co
         result = subprocess.run(
             [pdflatex, *common], cwd=src.parent, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, text=True, errors="replace", check=False,
+            timeout=timeout,
         )
         if result.returncode != 0:
             return result
@@ -115,7 +119,7 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                     or "Corrupted regexp opcode" in result.stdout
                 )
                 if latexmk_crashed:
-                    result = run_direct_build(src, dest, bibliography)
+                    result = run_direct_build(src, dest, bibliography, max(timeout, 180))
                 if result.returncode != 0 or not pdf.is_file() or pdf.stat().st_size < 300:
                     lines = result.stdout.splitlines()
                     detail = next((line.strip() for line in lines if line.startswith("!") or re.search(r":\d+:\s*(?:LaTeX|Package|Undefined|Missing|Extra|Emergency)", line) or "ERROR -" in line), "")
