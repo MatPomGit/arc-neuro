@@ -69,6 +69,27 @@ See [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERA
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
 
+## Shared research resources
+
+The [canonical resource register](../../docs/arc-pain/resource-register.csv) specifies the role, source and provenance of each linked resource. Links provide context or technical traceability, not new empirical results. See the [programme contribution boundaries](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).
+
+- [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
+- [Targeted literature review](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md) (`PAIN-R018`).
+- [Second-pass novelty assessment](../../docs/arc-pain/legacy/docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md) (`PAIN-R022`).
+- [October source and novelty audit](../../docs/arc-pain/legacy/docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md) (`PAIN-R023`).
+- [Search/access trace](../../docs/arc-pain/legacy/docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09_TRACE.md) (`PAIN-R024`).
+- [December source recheck](../../docs/arc-pain/legacy/docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05.md) (`PAIN-R025`).
+- [December decision record](../../docs/arc-pain/legacy/docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05_DECISION.md) (`PAIN-R026`).
+- [SciSpace source audit](../../docs/arc-pain/legacy/docs/M01_SCISPACE_LITERATURE_2026-10-08.md) (`PAIN-R027`).
+- [Source-audit continuation](../../docs/arc-pain/legacy/docs/M01_SCISPACE_LITERATURE_2026-10-08_REVIEW.md) (`PAIN-R028`).
+- [Historical artifact index](../../docs/arc-pain/legacy/docs/RESEARCH_ARTIFACT_INDEX.md) (`PAIN-R046`).
+- [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).
+- [Citation audit procedure](../../docs/arc-pain/legacy/research/CITATION_AUDIT.md) (`PAIN-R066`).
+- [Citation verification records](../../docs/arc-pain/legacy/research/citation_verification.csv) (`PAIN-R068`).
+- [Legacy claim ledger](../../docs/arc-pain/legacy/research/claim_ledger.yaml) (`PAIN-R069`).
+- [Legacy evidence registry](../../docs/arc-pain/legacy/research/evidence_registry.yaml) (`PAIN-R075`).
+- [Legacy artifact quality manifest](../../docs/arc-pain/legacy/research/quality_manifest.yaml) (`PAIN-R078`).
+
 ## Aktualny stan (2026-12-05)
 
 Rozbudowany szkic teorii, macierz twierdzeń, audyty źródeł i konkurencyjnych wyjaśnień. Wymaga niezależnego odbioru nowości i pełnych tekstów. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P01.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

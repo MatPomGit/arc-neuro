@@ -57,6 +57,27 @@ See [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERA
 
 **Scope limitation:** a deterministic-seed synchronous networked-agent toy has now been added, with separate states per synthetic agent and observations of neighbors' previous actions. Interpersonal parameters, agent roles and networks are stipulated, not independently calibrated; this is not evidence about real dyads.
 
+## Shared research resources
+
+The [canonical resource register](../../docs/arc-pain/resource-register.csv) specifies the role, source and provenance of each linked resource. Links provide context or technical traceability, not new empirical results. See the [programme contribution boundaries](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).
+
+- [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
+- [Literature and evidence matrix](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) (`PAIN-R019`).
+- [Exploratory synthetic prototype report](../../docs/arc-pain/legacy/docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md) (`PAIN-R049`).
+- [Reproducibility guidance](../../docs/arc-pain/legacy/docs/reproducibility.md) (`PAIN-R054`).
+- [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).
+- [Legacy claim ledger](../../docs/arc-pain/legacy/research/claim_ledger.yaml) (`PAIN-R069`).
+- [Legacy evidence registry](../../docs/arc-pain/legacy/research/evidence_registry.yaml) (`PAIN-R075`).
+- [Deterministic baseline verification](../../docs/arc-pain/legacy/scripts/verify_synthetic_baselines.py) (`PAIN-R090`).
+- [Synthetic reproducibility package](../../docs/arc-pain/legacy/simulations/README.md) (`PAIN-R091`).
+- [Agent policy model source](../../docs/arc-pain/legacy/simulations/arc_pain/agent_model.py) (`PAIN-R093`).
+- [Policy-grid results (synthetic)](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv) (`PAIN-R110`).
+- [Synthetic benchmark runner](../../docs/arc-pain/legacy/simulations/run_benchmarks.py) (`PAIN-R111`).
+- [Choice/agent regression tests](../../docs/arc-pain/legacy/simulations/tests/test_models.py) (`PAIN-R116`).
+- [P01 theory and construct distinctions](../MSC-PAIN-P01/study.md) (`PAIN-R117`).
+- [P06 agent-model description (ODD)](ODD.md) (`PAIN-R125`).
+- [P09 prospective vignette experiment](../MSC-PAIN-P09/study.md) (`PAIN-R128`).
+
 ## Aktualny stan (2026-12-05)
 
 Prototyp sześciu polityk, 32 konteksty, sieć 12 agentów i 40 rund oraz roboczy ODD. Pełne ablacje i walidacja pozostają otwarte. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P06.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
