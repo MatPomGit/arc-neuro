@@ -11,7 +11,7 @@ Teoria zasługiwania na cierpienie i narzucania wyrzeczeń innym; odrębne mecha
 1. [New Ideas in Psychology](https://shop.elsevier.com/journals/new-ideas-in-psychology/0732-118X). Warunek: Oryginalny, falsyfikowalny wkład teoretyczny ponad konkurencyjne mechanizmy.
 2. [Theory & Psychology](https://journals.sagepub.com/author-instructions/tap). Warunek: Odrębna, krytyczna integracja teoretyczna.
 
-Źródło: [historyczny audyt P01–P06](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+Źródło: [historyczny audyt P01–P06](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
 
 ## Dodatkowe propozycje rezerwowe
 

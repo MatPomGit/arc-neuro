@@ -16,4 +16,4 @@ Syntetyczne dane i testy oprogramowania nie są dowodem empirycznej skutecznośc
 
 ## Program MSC-PAIN
 
-[Program P01–P10](manuscripts/MSC-PAIN-P01/PROGRAM.md) opisuje aktualny zakres i rozdzielenie dziesięciu lokalnych manuskryptów. Stan realizacji i dowody są w indywidualnych ROADMAP.md, a status publikacji w paper.json. Nie jest to wpis do zatwierdzonego publicznego portfolio ani zgoda na rekrutację lub publikację.
+[Program P01–P10](docs/arc-pain/PROGRAM.md) opisuje aktualny zakres i rozdzielenie dziesięciu lokalnych manuskryptów. Stan realizacji i dowody są w indywidualnych ROADMAP.md, a status publikacji w paper.json. Nie jest to wpis do zatwierdzonego publicznego portfolio ani zgoda na rekrutację lub publikację.

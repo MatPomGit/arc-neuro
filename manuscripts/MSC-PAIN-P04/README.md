@@ -23,14 +23,14 @@
 
 **Submission gate:** Verify enough truly matched correction-vs-comparator experiments with comparable accuracy and normative outcomes; cross-outcome covariance or prespecified bounds; preregistration, ROB appraisal, dependency model and transparent study list. If insufficient, do not promise this venue for a meta-analysis; consider an independent qualitative communication study or cancel the stand-alone paper.
 
-Historical P01–P06 [journal selection and publisher sources](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
+Historical P01–P06 [journal selection and publisher sources](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.
 
 ## Protocol and scientific traceability
 
 - [M04 manuscript-specific draft protocol](protocol.yaml)
-- [Evidence and claim ownership registry](../MSC-PAIN-P01/all_pain_manuscripts/research/claim_ledger.yaml)
-- [Research governance and publication gates](../MSC-PAIN-P01/all_pain_manuscripts/docs/research_quality_readme.md)
-- [Paper submission checklist](../MSC-PAIN-P01/all_pain_manuscripts/docs/publication_release_checklist.md)
+- [Evidence and claim ownership registry](../../docs/arc-pain/legacy/research/claim_ledger.yaml)
+- [Research governance and publication gates](../../docs/arc-pain/legacy/docs/research_quality_readme.md)
+- [Paper submission checklist](../../docs/arc-pain/legacy/docs/publication_release_checklist.md)
 
 The protocol is not externally preregistered and the article is not submission-ready.
 
@@ -46,10 +46,10 @@ Secondary meta-analysis from existing publications (conditional), preregistered 
 
 Anger and disagreement are not equivalent to aggression; do not promise quantitative aggregation before verifying comparable effects.
 
-See [comprehensive critical evidence map](../MSC-PAIN-P01/all_pain_manuscripts/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../MSC-PAIN-P01/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
+See [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../../docs/arc-pain/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
 
 ## Aktualny stan (2026-12-05)
 
-Protokół i warunkowa bramka wykonalności; schemat ekstrakcji bez rekordów. Brak metaanalizy; P08 posiada własny eksperyment. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../MSC-PAIN-P01/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P04.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
+Protokół i warunkowa bramka wykonalności; schemat ekstrakcji bez rekordów. Brak metaanalizy; P08 posiada własny eksperyment. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P04.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

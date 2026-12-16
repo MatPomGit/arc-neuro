@@ -18,8 +18,8 @@
 - [x] Historical citation-level claim-boundary audit completed for the then-cited 25 works, with full-text versus abstract-only evidence categories documented in [SOURCE_CLAIM_AUDIT_2026-10-09.csv](SOURCE_CLAIM_AUDIT_2026-10-09.csv).
 - [ ] Exhaustive independent **full-text** source-to-claim validation and correction/retraction audit for all 26 currently cited references.
 - [x] Internal adversarial novelty critique recorded in [PEER_REVIEW_PREP.md](PEER_REVIEW_PREP.md), including victim entitlement and generalized compensation rivals.
-- [x] Second-pass critical literature desk assessment (AI-assisted, not human peer review) documented in [M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md](all_pain_manuscripts/docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md); new competitor Celniker et al. 2023 integrated.
-- [x] Follow-up [novelty/source recheck](all_pain_manuscripts/docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md) corrects Wang first-party coverage, acknowledges prior self-deservingness and atonement, and splits compassion results. The [27-row recheck](SOURCE_RECHECK_2026-10-09.csv) includes one excluded source; not every article was retrieved in full.
+- [x] Second-pass critical literature desk assessment (AI-assisted, not human peer review) documented in [M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md](../../docs/arc-pain/legacy/docs/M01_NOVELTY_DESK_ASSESSMENT_2026-10-09.md); new competitor Celniker et al. 2023 integrated.
+- [x] Follow-up [novelty/source recheck](../../docs/arc-pain/legacy/docs/M01_NOVELTY_SOURCE_RECHECK_2026-10-09.md) corrects Wang first-party coverage, acknowledges prior self-deservingness and atonement, and splits compassion results. The [27-row recheck](SOURCE_RECHECK_2026-10-09.csv) includes one excluded source; not every article was retrieved in full.
 - [ ] Independent external human scholarly novelty review remains required.
 - [x] Internal methodological revisions for circularity, fairness ambiguity, causal identification and sensitivity documented in [responses](REVIEW_RESPONSE_R1_R7.md).
 - [ ] Independent scholarly assessment of construct circularity, fairness and cross-cultural validity.
@@ -52,21 +52,21 @@ Local `make check` passed all 20 unit tests, governance/citation contracts, dete
 
 ## Current technical evidence (2026-12-05)
 
-[CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) passed manuscript tests and isolated LaTeX compilation on the consolidated HEAD and merge. Historical page counts and page-specific inspections above refer to their recorded revisions, not the current committed PDF. Independent novelty, complete source-to-claim verification, final author review and current release PDF inspection remain open. See [ROADMAP](ROADMAP.md) and [PROGRAM](PROGRAM.md).
+[CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) passed manuscript tests and isolated LaTeX compilation on the consolidated HEAD and merge. Historical page counts and page-specific inspections above refer to their recorded revisions, not the current committed PDF. Independent novelty, complete source-to-claim verification, final author review and current release PDF inspection remain open. See [ROADMAP](ROADMAP.md) and [PROGRAM](../../docs/arc-pain/PROGRAM.md).
 
 ## Navigation
 
 - [Manuscript entrypoint](main.tex)
-- [Publisher/source discovery audit](all_pain_manuscripts/docs/M01_SCISPACE_LITERATURE_2026-10-08.md)
+- [Publisher/source discovery audit](../../docs/arc-pain/legacy/docs/M01_SCISPACE_LITERATURE_2026-10-08.md)
 - [Claim-by-claim traceability](claim_evidence_matrix.csv)
 - [Point-by-point response R1–R7](REVIEW_RESPONSE_R1_R7.md)
 - [Protocol, explicitly draft](protocol.yaml)
-- [Legacy P01–P06 evidence state](all_pain_manuscripts/PROJECT_STATE.yaml)
-- [Journal-target decision](all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md)
+- [Legacy P01–P06 evidence state](../../docs/arc-pain/legacy/PROJECT_STATE.yaml)
+- [Journal-target decision](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md)
 
 ## T01.3: updated novelty assessment (2026-12-05)
 
-[Comparative desk audit](all_pain_manuscripts/docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05.md) identifies achievement-value protection, perceived difficulty and target moral-character appraisal as additional material rivals. Recommendation REVISE / DEFER; independent scholarly assessment remains required. Historical counts and earlier source-inspection levels above are unchanged. Five additional references are now integrated into the LaTeX draft and shared bibliography (Kim, Ruttan, Koo, Yu, Cimino); the scope of source inspection is recorded in the citation ledger. Full-text and notice checks remain open for the appropriate sources. No submission readiness granted.
+[Comparative desk audit](../../docs/arc-pain/legacy/docs/M01_NOVELTY_SOURCE_RECHECK_2026-12-05.md) identifies achievement-value protection, perceived difficulty and target moral-character appraisal as additional material rivals. Recommendation REVISE / DEFER; independent scholarly assessment remains required. Historical counts and earlier source-inspection levels above are unchanged. Five additional references are now integrated into the LaTeX draft and shared bibliography (Kim, Ruttan, Koo, Yu, Cimino); the scope of source inspection is recorded in the citation ledger. Full-text and notice checks remain open for the appropriate sources. No submission readiness granted.
 
 
 ## Decyzja audytu 2026-12-13

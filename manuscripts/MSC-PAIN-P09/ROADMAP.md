@@ -4,7 +4,7 @@ Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). St
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |
-| T01 | Utrzymać IDEA_REVIEW, wykazać odrębność od P06; zdefiniować odpowiedzialność sprawcy, koszt i polityki decyzji. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex), [karta](study.md) i [program](../MSC-PAIN-P01/PROGRAM.md) określają kontrast sankcji i odrębność P06; GO otwarte. |
+| T01 | Utrzymać IDEA_REVIEW, wykazać odrębność od P06; zdefiniować odpowiedzialność sprawcy, koszt i polityki decyzji. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex), [karta](study.md) i [program](../../docs/arc-pain/PROGRAM.md) określają kontrast sankcji i odrębność P06; GO otwarte. |
 | T02 | Porównać modele wrażliwe i niewrażliwe na odpowiedzialność w symulacji z kontrolą konsekwencji czynu. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED | Brak osobnej implementacji rozróżnialności polityk P09; P06 nie jest wynikiem P09. |
 | T03 | Ocenić identyfikowalność parametrów i warunkowe GO dla empirycznych winiet; udział ludzi wyłącznie po zgodach. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED | Brak symulacyjnego odbioru, zamrożonych winiet i zgód. |
 | T04 | Raportować różnice predykcji, niepewność i granice interpretacji moralnych motywów. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED | Brak wyników symulacji P09 lub danych ludzkich. |

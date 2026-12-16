@@ -11,7 +11,7 @@ Religijność, normy moralne, karanie i współczucie; kontrola alternatywnych w
 1. [Psychology of Religion and Spirituality](https://www.apa.org/pubs/journals/rel). Warunek: Pełny, reprodukowalny przegląd zakresowy; potwierdzić przyjmowany typ artykułu.
 2. [The International Journal for the Psychology of Religion](https://www.tandfonline.com/journals/hjpr20/about-this-journal). Warunek: Odrębna synteza religijności, treści norm i delegowania sankcji.
 
-Źródło: [historyczny audyt P01–P06](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+Źródło: [historyczny audyt P01–P06](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
 
 ## Dodatkowe propozycje rezerwowe
 

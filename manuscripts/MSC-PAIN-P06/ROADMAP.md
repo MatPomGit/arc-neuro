@@ -5,7 +5,7 @@ Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). St
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować reguły agentów, topologię sieci i mechanizmy karania oraz współczucia. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [ODD](ODD.md) i [protokół](protocol.yaml): opis reguł i topologii; zakres parametrów i GO otwarte. |
-| T02 | Zweryfikować model bazowy i implementację; porównać reguły alternatywne i modele zerowe przy wspólnych seedach. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [Siatka polityk](../MSC-PAIN-P01/all_pain_manuscripts/simulations/results/m06_policy_grid.csv), [kod i testy](../MSC-PAIN-P01/all_pain_manuscripts/simulations/README.md); sześć polityk, 32 konteksty, sieć pierścieniowa i pełna. |
+| T02 | Zweryfikować model bazowy i implementację; porównać reguły alternatywne i modele zerowe przy wspólnych seedach. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [Siatka polityk](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv), [kod i testy](../../docs/arc-pain/legacy/simulations/README.md); sześć polityk, 32 konteksty, sieć pierścieniowa i pełna. |
 | T03 | Przeprowadzić analizę wrażliwości na parametry, topologię, warunki początkowe i stochastyczność; walidacja syntetyczna. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [ODD](ODD.md) dokumentuje ograniczenia; wieloseedowe ablacje, niepewność i identyfikowalność otwarte. |
 | T04 | Raportować rozkłady wyników, nieidentyfikowalność i ograniczenia; nie przypisywać wynikom statusu zachowań ludzi. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Szkic](main.tex) rozróżnia polityki i ograniczenia prototypu; pełny raport wymaga T03. |
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI testy i kompilacja PASS; reprodukcja pełna, manifest i odbiór naukowy otwarte. |
@@ -26,8 +26,8 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | --- | --- | --- | --- | --- | --- |
 | T01.1 | Opis modelu i topologii | Roboczy ODD i reguły bazowe opisane | — | PASS | [ODD](ODD.md), [protokół](protocol.yaml) |
 | T01.2 | Odrębność i decyzja naukowa | Zakres parametrów, rywale, GO/DEFER/STOP | T01.1 | NOT_VERIFIED | [TODO](TODO.md); nie powtarzać P09 |
-| T02.1 | Historyczna siatka polityk | 6 polityk × 32 konteksty, zachowane wyniki syntetyczne | — | PASS | [CSV](../MSC-PAIN-P01/all_pain_manuscripts/simulations/results/m06_policy_grid.csv) |
-| T02.2 | Implementacja sieci | Kod reguł i opis synchronicznej sieci pierścieniowej/pełnej | — | PASS | [ODD](ODD.md), [kod](../MSC-PAIN-P01/all_pain_manuscripts/simulations/arc_pain/agent_model.py) |
+| T02.1 | Historyczna siatka polityk | 6 polityk × 32 konteksty, zachowane wyniki syntetyczne | — | PASS | [CSV](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv) |
+| T02.2 | Implementacja sieci | Kod reguł i opis synchronicznej sieci pierścieniowej/pełnej | — | PASS | [ODD](ODD.md), [kod](../../docs/arc-pain/legacy/simulations/arc_pain/agent_model.py) |
 | T02.3 | Weryfikacja wydaniowa i kontrakt | Sprawdzone bazowe artefakty, zamrożone brakujące scenariusze i seedy | T01.2, T02.1, T02.2 | BLOCKED | Odtworzenie nie jest nowym wynikiem |
 | T03.1 | Brakujące ablacje | Wieloseedowe porównanie bez obserwacji, topologii, parametrów i dynamiki | T02.3 | BLOCKED | [ODD](ODD.md); wykorzystać siatkę bazową |
 | T03.2 | Analiza odporności | Niepewność, alternatywne mechanizmy i granice identyfikacji | T03.1 | BLOCKED | Raport z wynikami i nieudanymi próbami |

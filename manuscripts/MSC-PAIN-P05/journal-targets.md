@@ -11,7 +11,7 @@ Neuronaukowe wyjaśnianie krzywdy i ograniczenia wnioskowania odwrotnego; typ ar
 1. [Neuroscience & Biobehavioral Reviews](https://shop.elsevier.com/journals/neuroscience-and-biobehavioral-reviews/0149-7634). Warunek: Istotna integracja neurokognitywna, pełna macierz i niezależna nowość.
 2. [Brain and Cognition](https://shop.elsevier.com/journals/brain-and-cognition/0278-2626). Warunek: Odrębna krytyczna synteza związków mózg–zachowanie.
 
-Źródło: [historyczny audyt P01–P06](../MSC-PAIN-P01/all_pain_manuscripts/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+Źródło: [historyczny audyt P01–P06](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
 
 ## Dodatkowe propozycje rezerwowe
 

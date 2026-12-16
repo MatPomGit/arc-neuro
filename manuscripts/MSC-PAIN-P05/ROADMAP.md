@@ -7,7 +7,7 @@ Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). St
 | T01 | Zdefiniować zakres neuronaukowych twierdzeń o krzywdzie oraz warunki uzasadnionego wnioskowania odwrotnego. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Protokół](protocol.yaml), [model](sections/03_model.tex) definiują zakres; GO i odrębność wobec P10 otwarte. |
 | T02 | Zbudować macierz twierdzenie–dowód–alternatywna interpretacja; uwzględnić swoistość, prawdopodobieństwa bazowe i ograniczenia metod. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [evidence_matrix.csv](evidence_matrix.csv) ma tylko nagłówek: przygotowano strukturę, ale ekstrakcja źródeł do macierzy pozostaje niewykonana; PARTIAL dotyczy przygotowania schematu. |
 | T03 | Porównać konkurencyjne mechanizmy na podstawie źródeł; rozdzielić aktywację korelacyjną od dowodów przyczynowych. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [Szkic](main.tex) zawiera szkic argumentacji, nie odebraną analizę kontrastów; T03 wymaga wypełnionej i zweryfikowanej macierzy T02. |
-| T04 | Opracować krytyczną syntezę i reguły ograniczania wniosków; rozdzielić wkład od audytu P10. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Dyskusja](sections/06_discussion.tex) i [program](../MSC-PAIN-P01/PROGRAM.md) rozdzielają zakres P05/P10 i stanowią szkic reguł interpretacji; końcowa synteza zależy od T02–T03. |
+| T04 | Opracować krytyczną syntezę i reguły ograniczania wniosków; rozdzielić wkład od audytu P10. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Dyskusja](sections/06_discussion.tex) i [program](../../docs/arc-pain/PROGRAM.md) rozdzielają zakres P05/P10 i stanowią szkic reguł interpretacji; końcowa synteza zależy od T02–T03. |
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI kompilacja PASS; kontrola źródeł, nowość i PDF otwarte. |
 
 ## Odbiór istniejących artefaktów (2026-12-05)
@@ -30,7 +30,7 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T02.2 | Ekstrakcja i weryfikacja źródeł | Macierz z rekordami, stronami źródłowymi i alternatywami | T01.2, T02.1 | BLOCKED | Brak właściwej ekstrakcji |
 | T03.1 | Szkic krytycznej argumentacji | Wstępny opis konkurencyjnych interpretacji | — | PASS | [model](sections/03_model.tex), [szkic](main.tex) |
 | T03.2 | Porównanie mechanizmów | Rozliczone kontrasty, swoistość, częstości bazowe i dowody przyczynowe | T02.2, T03.1 | BLOCKED | Wypełniona macierz jako podstawa |
-| T04.1 | Szkic reguł interpretacji | Dyskusja ograniczeń i rozdzielenie P05/P10 | — | PASS | [dyskusja](sections/06_discussion.tex), [PROGRAM](../MSC-PAIN-P01/PROGRAM.md) |
+| T04.1 | Szkic reguł interpretacji | Dyskusja ograniczeń i rozdzielenie P05/P10 | — | PASS | [dyskusja](sections/06_discussion.tex), [PROGRAM](../../docs/arc-pain/PROGRAM.md) |
 | T04.2 | Finalna synteza | Źródłowo uzasadniony wkład i ograniczenia, niezależna ocena | T03.2, T04.1 | BLOCKED | Bez własnych pomiarów EEG/fMRI |
 | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
 | T05.2 | Odbiór końcowy | Weryfikacja źródeł, tekstu, PDF i decyzja autora | T04.2, T05.1 | BLOCKED | Zgłoszenie osobno |
