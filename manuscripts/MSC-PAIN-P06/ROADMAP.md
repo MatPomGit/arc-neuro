@@ -1,11 +1,11 @@
 # ROADMAP — MSC-PAIN-P06
 
-Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: SYNTHETIC_ONLY; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac.
+Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). Stan źródłowy: SYNTHETIC_ONLY; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](README.md#shared-research-resources).
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować reguły agentów, topologię sieci i mechanizmy karania oraz współczucia. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [ODD](ODD.md) i [protokół](protocol.yaml): opis reguł i topologii; zakres parametrów i GO otwarte. |
-| T02 | Zweryfikować model bazowy i implementację; porównać reguły alternatywne i modele zerowe przy wspólnych seedach. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [Siatka polityk](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv), [kod i testy](../../docs/arc-pain/legacy/simulations/README.md); sześć polityk, 32 konteksty, sieć pierścieniowa i pełna. |
+| T02 | Zweryfikować model bazowy i implementację; porównać reguły alternatywne i modele zerowe przy wspólnych seedach. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [Siatka polityk](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv), [kod i testy](../../docs/arc-pain/legacy/simulations/README.md), [weryfikacja bazowa](../../docs/arc-pain/legacy/scripts/verify_synthetic_baselines.py); sześć polityk, 32 konteksty, sieć pierścieniowa i pełna. |
 | T03 | Przeprowadzić analizę wrażliwości na parametry, topologię, warunki początkowe i stochastyczność; walidacja syntetyczna. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [ODD](ODD.md) dokumentuje ograniczenia; wieloseedowe ablacje, niepewność i identyfikowalność otwarte. |
 | T04 | Raportować rozkłady wyników, nieidentyfikowalność i ograniczenia; nie przypisywać wynikom statusu zachowań ludzi. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Szkic](main.tex) rozróżnia polityki i ograniczenia prototypu; pełny raport wymaga T03. |
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI testy i kompilacja PASS; reprodukcja pełna, manifest i odbiór naukowy otwarte. |

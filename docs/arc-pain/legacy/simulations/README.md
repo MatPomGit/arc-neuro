@@ -2,13 +2,14 @@
 
 Python 3.10+; standard library only. **All observations here are simulated; no human data or calibrated psychological mechanisms.** The weights, feedback and parameter grids are explicitly stipulated.
 
-Run from the arc-neuro repository root:
+From the arc-neuro repository root, verify the saved results without overwriting tracked artifacts:
 
 ```sh
-cd docs/arc-pain/legacy/simulations
-python -m unittest discover -s tests -v
-python run_benchmarks.py
+(cd docs/arc-pain/legacy/simulations && python -m unittest discover -s tests -v)
+python docs/arc-pain/legacy/scripts/verify_synthetic_baselines.py
 ```
+
+To regenerate benchmark files, use an isolated checkout of the pinned source revision. In that checkout, enter `docs/arc-pain/legacy/simulations/` and run `python run_benchmarks.py`. This replaces the benchmark outputs, so do not run it in the canonical working tree during verification.
 
 Outputs in `results/`: M02 generator/model recovery and held-out negative log-likelihood; M06 per-policy factorial rates of avoidable harm to innocent targets, sanctions of culpable agents, victim help and restitution; one stylized time series with recursively updated learned norms. These outputs are **sanity checks under the specified generating assumptions**, not estimates of human prevalence, model validation on human decisions, or independent evidence for SSD -> MH -> ISN -> OSI.
 

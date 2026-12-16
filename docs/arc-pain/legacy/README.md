@@ -35,6 +35,7 @@ Przyjmujemy interdyscyplinarne ramy psychologii osobowości, poznania społeczne
 - [Sześć roboczych protokołów M01–M06](protocols/README.md)
 - [Warunki ukończenia i zgłoszenia publikacji](docs/publication_release_checklist.md)
 - [Zasady odtwarzalności i kontroli danych](docs/reproducibility.md)
+- [Zasady przechowywania danych i rozróżnienia danych syntetycznych](data/README.md)
 - [Ścieżka od źródła do wyniku, testy odtwarzalności i manifesty SHA-256](docs/result_artifact_pipeline.md)
 - [Macierz odpowiedzialności za wkład sześciu prac](manuscripts/publication_matrix.yaml)
 

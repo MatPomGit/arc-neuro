@@ -13,6 +13,10 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 - **Metodologia:** Losowy przydział instrukcji niezależnym koderom, identyczny korpus, bootstrap skrzyżowany publikacja × koder oraz niezależny klucz trafności. Rekomendacja wymaga poprawy alfy i niepogorszenia trafności w roboczym marginesie 5 pp; szczegóły main.tex i study.yaml. Przed rozpoczęciem potwierdzić prawa do korpusu i wymagane zgody. Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
 - **Powiązane MSC:** `MSC-PAIN-P05`.
 
+## Współdzielone zasoby badawcze
+
+[Macierz P05](../MSC-PAIN-P05/evidence_matrix.csv) i [zakres syntezy P05](../MSC-PAIN-P05/study.md) są materiałami wejściowymi do rozwoju rubryki. Macierz jest szablonem, a zbiór walidacyjny P10 musi być odrębny od materiałów rozwojowych. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.

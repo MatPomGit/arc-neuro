@@ -11,7 +11,11 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 - **Wynik główny:** różnica prawdopodobieństw wyboru sankcji dla intencji umyślnej i nieumyślnej przy tej samej szkodzie (H1).
 - **Zakres i odrębność:** [P06](../MSC-PAIN-P06/study.md) bada sieci syntetyczne, P09 decyzje ludzi zależne od odpowiedzialności; [P03](../MSC-PAIN-P03/study.md) syntetyzuje religijność i delegowanie sankcji.
 - **Metodologia:** Najpierw symulacyjna ocena rozróżnialności polityk; następnie warunkowy eksperyment intencja × szkoda × naprawa, po GO i zgodach. Sankcję, naprawę i współczucie mierzyć oddzielnie. Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
-- **Powiązane MSC:** `MSC-PAIN-P06`.
+- **Powiązane MSC:** `MSC-PAIN-P06` (reguły polityk), `MSC-PAIN-P03` (kontekst teoretyczny).
+
+## Współdzielone zasoby badawcze
+
+[Opis ODD P06](../MSC-PAIN-P06/ODD.md) stanowi punkt odniesienia dla porównania polityk. [Karta P03](../MSC-PAIN-P03/study.md) dostarcza kontekstu ról moralnych; żaden z tych zasobów nie jest wynikiem symulacji P09 ani danymi uczestników P09. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
 
 ## Stanowisko badawcze
 
