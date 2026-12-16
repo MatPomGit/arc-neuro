@@ -44,6 +44,8 @@ W planie weryfikacji wyodrębniono trzy zadania: sprawdzenie faz akwizycji i kom
 W przypiętym kodzie Neurolyze wykonano siedem testów dotyczących kwalifikacji wejść, powtórzonych znaczników czasu i ciągłości indeksu. Wszystkie przeszły. Testy wykrywają między innymi podanie syntetycznego archiwum jako pomiaru, zachowanie zdublowanych znaczników z danych oznaczonych jako mierzone oraz rozróżnienie wadliwej ramki od przerwy w indeksie. Karta kwalifikacji M03 wskazuje brak wykonanych pomiarów dla pełnej macierzy. W tym etapie nie uruchamiano urządzenia i nie oszacowano parametrów toru fizycznego.
 
 \section{Dyskusja i ograniczenia}
+
+Zgodność kolejności pakietów nie oznacza jeszcze, że znacznik przypada w chwili fizycznego bodźca. Z kolei stwierdzenie przesunięcia czasu nie pozwala wnioskować o błędnym mapowaniu kanałów. Ocena stanowiska wymaga udokumentowania wyniku osobno dla kompletności zapisu, przypisania kanałów i odniesienia czasowego lub amplitudowego. Wniosek dotyczy dokładnie zbadanej konfiguracji, ponieważ zmiana urządzenia lub sterownika może zmienić każdy z tych elementów niezależnie.
 Przerwa powiadomień hosta może wynikać z kolejkowania, opóźnienia wywołania albo zachowania transportu. Powtórzone znaczniki mogą być skutkiem działania źródła programowego. Interpretacja ubytku próbek wymaga ustalenia semantyki liczników i mianownika. Różnica liczby rekordów z oddzielnych sesji dwóch backendów opisuje odrębne przebiegi. Kwalifikacja całej ścieżki wymaga dodatkowo sprawdzenia kanałów, powtarzalności i niezależnego pomiaru czasu. Poprawność pliku EEG-BIDS wymaga uruchomienia walidatora dla konkretnego zbioru.
 \bibliographystyle{apalike}
 \bibliography{references}

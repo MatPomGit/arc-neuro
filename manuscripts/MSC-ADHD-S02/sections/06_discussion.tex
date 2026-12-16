@@ -1,5 +1,7 @@
 \section{Discussion}
 
+The telemetry literature treats inference as a chain from logged behavior to a defensible performance claim. The implemented replay tests exercised one narrower link in that chain: whether an identical event stream reproduces the specified classification, including changes in measurement context and right censoring. The corpus therefore supports an implementation claim at the record level. It does not show that labels represent recovery in children or that the event schema is insensitive to artifacts introduced by other acquisition systems.
+
 The central distinction is between a log that records application activity and an evidence object that supports scientific reconstruction. The latter must preserve not only what happened but which prespecified rules made the event eligible, how time was measured, why the system adapted, and why an observation was treated as recovered, censored, invalid, or missing.
 
 \subsection{What conformance can falsify}
