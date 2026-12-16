@@ -13,6 +13,28 @@ Dla programów otwartych publikuj wyłącznie przefiltrowany katalog i publiczne
 
 ## Lokalna kompilacja PDF
 
-W systemie Linux uruchom dwuklikiem wykonywalny plik `build-pdfs.sh` w katalogu głównym repozytorium lub poleceniem `./build-pdfs.sh`. Menedżer plików musi zezwalać na uruchamianie skryptów; w środowisku z `x-terminal-emulator` skrypt spróbuje otworzyć terminal. W razie błędu uruchomienia emulatora lub kompilacji zwróci niezerowy kod i komunikat diagnostyczny (także powiadomienie, jeśli dostępne jest `notify-send`). Nie ponawia automatycznie kompilacji po błędzie emulatora. Wymagania: Python 3, pdflatex, latexmk, biber i pakiety TeX Live zgodne z workflow ARC. Skrypt nie instaluje zależności.
+Na Windows lub Linux uruchom kanonicznie:
 
-Kompilacja wieloprzebiegowa przez latexmk rozwiązuje odwołania i cytowania, a ich niezdefiniowane wartości blokują eksport. Kompilowane są wszystkie katalogowe pliki `manuscripts/MSC-*/main.tex`. Wyniki `MSC-...pdf` zapisują się obok źródeł dopiero po poprawnej kompilacji całego zbioru; każdy PDF jest zastępowany atomowo. Pliki pomocnicze powstają w katalogach tymczasowych, automatycznie usuwanych także przy zwykłym błędzie kompilacji. Zachowane zostają pliki źródłowe, grafiki, wcześniejsze wersjonowane PDF i pliki istniejące przed uruchomieniem. W razie błędu kompilacji wcześniejsze PDF-y pozostają bez zmian. Lokalny eksport nie publikuje dokumentów w Pages ani nie zmienia statusu naukowego.
+```powershell
+python scripts\compile_manuscripts.py
+```
+
+Opcjonalny eksport kandydatów poza źródłami:
+
+```powershell
+python scripts\compile_manuscripts.py --pdf-dir build\manuscript-pdfs
+```
+
+Normalizacja `--in-place` zapisuje wynik `<MSC-ID>.pdf` obok każdego `main.tex`:
+
+```powershell
+python scripts\compile_manuscripts.py --in-place
+```
+
+Wymagania: Python 3, `pdflatex`, `latexmk` i dla manuskryptów z bibliografią `biber`. Pakiety TeX muszą zawierać używane klasy i biblioteki. Skrypt nie instaluje zależności.
+
+Kompilowane są wszystkie katalogowe pliki `manuscripts/MSC-*/main.tex`. `latexmk` rozwiązuje odwołania i cytowania; przy awarii MiKTeX/Windows, komunikacie `Corrupted regexp opcode` lub kodzie 4294967295 skrypt przełącza się na bezpośrednią sekwencję `pdflatex -> biber -> pdflatex`. Niezdefiniowane odwołania i cytowania blokują eksport.
+
+Domyślne uruchomienie pozostawia PDF-y w katalogu tymczasowym i nie tworzy docelowych plików. Przy `--pdf-dir` eksportem jest nowy bezpośredni katalog pod `build/` z plikami `<MSC-ID>.pdf`. Przy `--in-place` wszystkie PDF-y są zastępowane atomowo dopiero po sukcesie całego zbioru; poprzednie PDF-y pozostają bez zmian po częściowym błędzie. Pliki pomocnicze powstają w katalogach tymczasowych i są usuwane. Lokalny eksport nie publikuje dokumentów w Pages ani nie zmienia ich statusu naukowego.
+
+Na systemach z powłoką POSIX istnieje też launcher `./build-pdfs.sh`; wywołuje on identyczny tryb `--in-place`.

@@ -20,9 +20,12 @@ git diff --exit-code -- site/projects.md
 ## Budowa PDF-ów
 
 ```bash
-python scripts\compile_manuscripts.py
-python scripts\compile_manuscripts.py --pdf-dir build\manuscript-pdfs
+python scripts/compile_manuscripts.py
+python scripts/compile_manuscripts.py --pdf-dir build/manuscript-pdfs
+python scripts/compile_manuscripts.py --in-place
 ```
+
+Pierwsza komenda wykonuje kontrolną kompilację bez trwałego eksportu. `--pdf-dir` tworzy `build/manuscript-pdfs/<MSC-ID>.pdf`; `--in-place` zapisuje `<MSC-ID>/<MSC-ID>.pdf`. Na Windows `latexmk` może zostać zastąpiony bezpośrednim przebiegiem `pdflatex -> biber -> pdflatex`, jeśli wystąpi znana awaria interpretera `latexmk`.
 
 CI działa na przypiętym SHA PR oraz syntetycznej rewizji scalającej, bez sekretów. Wyniki kontroli źródeł nie potwierdzają skuteczności metod, rzeczywistej recenzji właściciela ani poprawności aktualnego ustawienia ruleset.
 

@@ -14,6 +14,16 @@ def category(rule, number):
     return number % 2 if rule == 0 else int(number > 5)
 
 
+def _strata(change, prev, rule, mapping, number):
+    congruent = (category(0, number) ^ mapping[0]) == (category(1, number) ^ mapping[1])
+    repeat = prev is not None and number == prev["stimulus"]
+    response_repeat = prev is not None and (
+        category(rule, number) ^ mapping[rule]) == prev["correct_key"]
+    return [(change, "stimulus", number), (change, "congruence", congruent),
+            (change, "repeat", repeat), (change, "response_repeat", response_repeat),
+            (change, "rule", rule, "key", category(rule, number) ^ mapping[rule])]
+
+
 def _candidate(seed, attempt):
     rng = Random(seed if attempt == 0 else f'{seed}:{attempt}')
     mapping = [seed % 2, (seed // 2) % 2]
@@ -43,13 +53,6 @@ def _candidate(seed, attempt):
             if prev is not None and prev["cue"] in cues:
                 cues.remove(prev["cue"])
             cue = rng.choice(cues)
-            def strata(number):
-                congruent = (category(0, number) ^ mapping[0]) == (category(1, number) ^ mapping[1])
-                repeat = prev is not None and number == prev["stimulus"]
-                response_repeat = prev is not None and (category(rule, number) ^ mapping[rule]) == prev["correct_key"]
-                return [(change, "stimulus", number), (change, "congruence", congruent),
-                        (change, "repeat", repeat), (change, "response_repeat", response_repeat),
-                        (change, "rule", rule, "key", category(rule, number) ^ mapping[rule])]
             candidates = list(NUMBERS)
             rng.shuffle(candidates)
             if mixed and prev is not None:
@@ -57,8 +60,10 @@ def _candidate(seed, attempt):
                 candidates = [x for x in candidates if (x == prev["stimulus"]) == repeat_stimulus]
             # Balance global marginal strata; the explicit repeat schedule has
             # exactly twelve identical-stimulus transitions in each condition.
-            number = min(candidates, key=lambda x: sum(counts[k] for k in strata(x) if k[1] != "repeat"))
-            counts.update(strata(number))
+            number = min(candidates, key=lambda x: sum(
+                counts[k] for k in _strata(change, prev, rule, mapping, x)
+                if k[1] != "repeat"))
+            counts.update(_strata(change, prev, rule, mapping, number))
             row = dict(task="switching", block=block, trial_index=t, mixed=mixed,
                        rule=rule, cue=cue, stimulus=number, mapping=list(mapping),
                        transition="undefined" if change is None else "switch" if change else "repeat",

@@ -100,7 +100,7 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 source = src.read_text(encoding="utf-8")
                 apa = bool(re.search(r"\\documentclass\s*(?:\[[^\]]*\])?\s*\{apa7\}", source))
                 bibliography = apa or r"\bibliography{" in source or r"\addbibresource{" in source
-                if apa and shutil.which("biber") is None:
+                if bibliography and shutil.which("biber") is None:
                     errors.append(f"{rel}: biber unavailable")
                     continue
                 # latexmk resolves cross-references even without a bibliography.

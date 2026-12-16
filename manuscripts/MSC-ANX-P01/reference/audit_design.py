@@ -1,5 +1,6 @@
 """Deterministic seed-sweep audit for the prospective stimulus reference."""
 import argparse
+import gc
 import json
 from design import switching, balance_metrics, balance_violations, STIMULUS_VERSION
 
@@ -23,6 +24,8 @@ def sweep(start, count):
                     ranges[key] = [min(lo, *values), max(hi, *values)]
         except RuntimeError as exc:
             failures.append(dict(seed=seed, error=str(exc)))
+        if (seed - start + 1) % 128 == 0:
+            gc.collect()
     return dict(stimulus_version=STIMULUS_VERSION, start=start, count=count,
                 passed=count-len(failures), failures=failures, ranges=ranges)
 
