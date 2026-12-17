@@ -18,6 +18,10 @@ Czy spersonalizowane wskazówki kontekstowe poprawiają realizację odroczonych 
 Spersonalizowane wskazówki zwiększają odsetek poprawnie wykonanych zaplanowanych intencji względem przypomnień o tej samej częstotliwości.
 \section{Proponowana metoda}
 Prospektywne porównanie wewnątrzosobnicze w bezpiecznych, równoważnych zadaniach; kontrbalansowanie kolejności i treści wskazówek. Najpierw ocena wykonalności i dostępności poznawczej. Osoby z rozpoznaną chorobą Alzheimera; etap i kryteria kliniczne do ustalenia z zespołem klinicznym
+\subsection{Procedura eksperymentalna}
+Po kwalifikacji klinicznej i ocenie dostępności interfejsu uczestnik wykonuje równoważne zestawy bezpiecznych intencji w dwóch kontrbalansowanych warunkach. Przed rozpoczęciem zadania rejestruje się treść intencji i okno wykonania. Przypomnienia neutralne i kontekstowe mają równą częstotliwość; różnice treści są jawnie kodowane. Obserwator odnotowuje wykonanie, pomoc zewnętrzną i przyczynę przerwania. Próby bez pomocy oraz zadania pamięci epizodycznej stanowią odrębne pomiary.
+\subsection{Architektura i analiza}
+Moduły systemu obejmują rejestr intencji, zegar, źródło kontekstu, generator przypomnień i dziennik wykonania. Dane kontekstowe ogranicza się do informacji niezbędnych do zadania. Proponowany model logistyczny uwzględnia warunek, okres, typ intencji i losowy efekt uczestnika; efekt zadania można uwzględnić, jeśli zadania są współdzielone. Główny estymand to marginalna różnica prawdopodobieństw poprawnego wykonania w oknie czasowym. Pomoc opiekuna jest zdarzeniem po przydziale i nie powinna automatycznie stanowić współzmiennej głównego modelu. Analizy dodatkowe rozróżniają wykonanie samodzielne i wspomagane. Braki obserwacji wymagają analizy wrażliwości. Liczebność i czas odroczenia pozostają do ustalenia po pilotażu.
 \section{Wskaźnik i analiza}
 Poprawna realizacja odroczonych intencji. Odsetek zaplanowanych intencji wykonanych poprawnie w zdefiniowanym oknie, z oddzielnym kodowaniem braków obserwacji. Porównanie sparowane na poziomie osoby z przedziałami niepewności; uwzględnić okres i równoważność zadań oraz braki danych.
 \section{Zakres i ograniczenia}
