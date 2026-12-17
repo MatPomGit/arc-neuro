@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-IRT-P04",
+  "study_type": "simulation",
+  "research_question": "Can anchored dynamic IRT distinguish stable ability from transient state?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The proposed method improves the primary outcome relative to prespecified comparators.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Prospective simulation; empirical extension subject to separate approval",
+    "unit_of_analysis": "Independent simulated participant or trajectory",
+    "population": "Synthetic participants",
+    "sample_size": "To be determined by precision analysis before confirmatory runs"
+  },
+  "outcomes": {
+    "primary": {
+      "name": "RMSE of simulated state trajectory difference",
+      "unit": "latent scale",
+      "definition": "RMSE of simulated state trajectory difference"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Use anchored item parameters and zero-mean stationary AR(1) state; assess identifiability and online grid filtering.",
+      "Comparators: Static EAP and dynamic IRT with response time"
+    ],
+    "validation": "Independent development and evaluation seeds; empirical participant-level splits; no frozen protocol."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

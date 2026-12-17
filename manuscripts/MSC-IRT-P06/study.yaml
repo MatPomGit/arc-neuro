@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-IRT-P06",
+  "study_type": "simulation",
+  "research_question": "Does partial pooling improve 2D/XR transfer?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Improvement over prespecified comparators",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Simulation with conditional empirical validation",
+    "unit_of_analysis": "Independent participant",
+    "population": "Synthetic participants",
+    "sample_size": "Pending precision analysis"
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Held-out XR log loss",
+      "unit": "nats",
+      "definition": "Held-out XR log loss"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Regularized interface difficulty shifts; compare shared, separate and group DIF calibration; counterbalanced crossover."
+    ],
+    "validation": "Independent evaluation seeds and participant splits"
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

@@ -1,6 +1,6 @@
 # Manuskrypty ARC Neuro
 
-Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz własny szkic `main.tex`. Tytuły i etapy prac pochodzą z centralnej macierzy portfolio. Katalog obejmuje **73 pozycje** w pięciu obszarach naukowych.
+Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz własny szkic `main.tex`. Tytuły i etapy prac pochodzą z centralnej macierzy portfolio. Katalog obejmuje **77 pozycji** w pięciu obszarach naukowych.
 
 ## [Neurorozwój i neuroróżnorodność](ndd/README.md) (17)
 
@@ -85,7 +85,7 @@ Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz
 - [MSC-ZAH-P03 — Błędy predykcji społecznej i asymetria niedopasowania wyglądu i zachowania](MSC-ZAH-P03/README.md)
 - [MSC-ZAH-P04 — Odbiór rzeczywistych zachowań osób neuroróżnorodnych po przeniesieniu na syntetyczne awatary](MSC-ZAH-P04/README.md)
 
-## [Psychometria i metody pomiarowe](psychometrics/README.md) (8)
+## [Psychometria i metody pomiarowe](psychometrics/README.md) (12)
 
 - [MSC-DERA-P01 — Struktura czynnikowa i trafność narzędzia DERA-HRI do oceny doświadczenia interakcji z humanoidem](MSC-DERA-P01/README.md)
 - [MSC-EEG-P01 — Kandydat: publikacja metod oprogramowania EEG Neurolyze](MSC-EEG-P01/README.md)
@@ -95,6 +95,11 @@ Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz
 - [MSC-EYE-P03 — Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków](MSC-EYE-P03/README.md)
 - [MSC-EYE-P04 — Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia](MSC-EYE-P04/README.md)
 - [MSC-SYNC-P04 — Przedziały niepewności synchronizacji smartfon–EEG przy dryfie i utracie pakietów](MSC-SYNC-P04/README.md)
+
+- [MSC-IRT-P03](MSC-IRT-P03/README.md)
+- [MSC-IRT-P04](MSC-IRT-P04/README.md)
+- [MSC-IRT-P06](MSC-IRT-P06/README.md)
+- [MSC-IRT-P08](MSC-IRT-P08/README.md)
 
 Historyczny zbiór 63 artykułów, indeksowanych w `site/`, jest przypięty w [`config/historical-manuscripts-63.txt`](../config/historical-manuscripts-63.txt) do katalogu z commitu `3c831449dd2f88dc1ec0280b61ae5910ad84e836`. Wpisy `MSC-ANX-P01`, `MSC-FAT-P01` i `MSC-INTERO-P01` pozostają prospektywnymi szkicami poza 63-elementową projekcją Pages; nie zmieniają historycznej migracji. Nie oznacza to przyznania praw do publikacji ani potwierdzenia kanonicznego właściciela naukowego. Przydział projektowy i ewentualną migrację trzeba zatwierdzić oddzielnie.
 
