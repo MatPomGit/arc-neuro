@@ -49,6 +49,8 @@ Marginalna różnica prawdopodobieństw poprawnego nazywania: $H_0:\Delta=0$, $H
 \subsection{Planowanie liczebności}
 Referencyjny test sparowany dla $d_z=0{,}30;0{,}40;0{,}50$ wymaga odpowiednio 90, 52 i 34 analizowalnych osób. Przy założeniu 15\% utraty i zaokrągleniu do 20 daje to 120, 80 i 40 rekrutowanych. Pilotaż 20 osób jako propozycja, odrębny od analizy potwierdzającej. Ostateczne N wymaga symulacji GLMM.
 Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
+\subsection{Wstępna symulacja Monte Carlo}
+Referencyjna symulacja dwóch warunków z 20 próbami binarnymi na osobę w każdym warunku, wyjściowym logitem 0, odchyleniem efektu losowego osoby 0,8 i kontrastem logitowym 0,3 dała dla N=60 moc 0,9211 oraz empiryczny błąd pierwszego rodzaju 0,0506 (po 10000 replikacji). Zastosowano test sparowanych średnich uczestników, nie docelowy GLMM. Przy 15\% utraty i zaokrągleniu do 20 orientacyjna rekrutacja wynosi 80 osób plus odrębny pilotaż 20. Efekty bodźców, okresu i braki wymagają dalszej symulacji. Liczebność nie jest ostateczna.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
