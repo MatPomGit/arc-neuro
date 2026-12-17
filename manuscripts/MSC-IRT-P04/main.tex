@@ -3,7 +3,7 @@
 \addbibresource{references.bib}
 \title{Dynamic State-Space Item Response Models for Cognitive State Estimation}
 \author{Mateusz Pomianek}
-\date{Version 0.1.0, 17 December 2026}
+\date{Version 0.2.0, 17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -11,10 +11,15 @@ Can anchored dynamic IRT distinguish stable ability from transient state? This p
 \end{abstract}
 \section{Research question}
 Can anchored dynamic IRT distinguish stable ability from transient state?
+\section{Related work and candidate contribution}
+Dynamic item response models already use state-space representations for repeated observations \parencite{wang2013}. Joint accuracy and speed modeling also predates this study \parencite{linden2007}. The proposed extension targets online within-session estimation rather than a claim of inventing dynamic IRT.
+
+Let $\theta$ denote a stable trait and $s_t$ a stationary zero-mean AR(1) deviation. The response logit is $a_i(\theta+s_t-b_i)$. Anchored item parameters and a stationary prior constrain the scale but do not guarantee practical identifiability. Evaluate recovery across session lengths, state persistence and item information, including a no-state scenario. Compare static EAP, a dynamic response-only baseline and a response-time extension. Compare causal filtering only with other causal methods; smoothing is a separate offline upper benchmark. Report state RMSE, interval coverage, trait-state error correlation and update latency. If separation is unreliable, report the combined latent trajectory rather than attributing it to attention. Independent task manipulation and external measures are required for empirical interpretation.
 \section{Methods}
 Use anchored item parameters and zero-mean stationary AR(1) state; assess identifiability and online grid filtering. Comparators: Static EAP and dynamic IRT with response time. Primary outcome: RMSE of simulated state trajectory difference. Independent evaluation seeds and participant-level validation are required.
 \section{Limitations}
 Novelty, sample size, ethics and empirical validity remain to be established. No diagnostic claims are made.
 \section{Results}
 No benchmark or empirical study has been executed.
+\printbibliography
 \end{document}
