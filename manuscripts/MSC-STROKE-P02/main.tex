@@ -18,6 +18,10 @@ Czy wskazówki dostosowane do rozkładu spojrzenia poprawiają eksplorację prze
 Adaptacyjne wskazówki zwiększają odsetek poprawnie odnalezionych celów w zaniedbywanej półprzestrzeni w niezależnej próbie bez wskazówek.
 \section{Proponowana metoda}
 Porównanie z wyrównaną liczbą zadań i wskazówek, kontrolą kolejności oraz niezależną próbą bez podpowiedzi. Wstępnie walidować kalibrację, jakość śledzenia i mapowanie pola widzenia. Osoby po udarze z potwierdzonym klinicznie zaniedbywaniem stronnym
+\subsection{Procedura eksperymentalna}
+Kwalifikacja obejmuje kliniczną ocenę zaniedbywania, pola widzenia i zdolności wykonania zadania. Przed każdym blokiem należy sprawdzić kalibrację okulografu. Warunki adaptacyjny i kontrolny wykorzystują równoważne zestawy celów oraz jednakową liczbę wskazówek; kolejność podlega kontrbalansowaniu. Próba transferowa nie zawiera wskazówek i nie może zasilać algorytmu adaptacji. Należy rejestrować przerwy, zmęczenie i przyczyny zakończenia.
+\subsection{Architektura i analiza}
+System składa się z akwizycji spojrzenia, kontroli jakości, mapowania współrzędnych, polityki wskazówek i rejestratora odpowiedzi. Utrata sygnału nie jest interpretowana jako brak uwagi. Model logistyczny wykrycia celu uwzględnia warunek, stronę przestrzeni, ich interakcję, okres i wyjściową sprawność oraz efekty losowe osoby i bodźca. Główny kontrast dotyczy marginalnej różnicy wykrywania celów po stronie zaniedbywanej w próbie bez pomocy. Wskaźniki okulograficzne są wynikami pomocniczymi. Należy ocenić wrażliwość na kryteria jakości sygnału i możliwe pogorszenie po stronie niezaniedbywanej. Progi kalibracji, odroczenie i liczebność wymagają pilotażu.
 \section{Wskaźnik i analiza}
 Poprawne wykrywanie celów w zaniedbywanej półprzestrzeni bez wskazówek. Liczba poprawnie wykrytych celów podzielona przez liczbę zaplanowanych celów w niezależnej próbie; osobno utrata śledzenia i niewykonanie próby. Analiza sparowanych zmian na poziomie osoby; kontrola asymetrii wyjściowej, jakości sygnału i braków. Decyzję o liczebności podjąć po pilotażu.
 \section{Zakres i ograniczenia}
