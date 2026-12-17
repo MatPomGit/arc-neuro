@@ -19,3 +19,15 @@ Next: targeted XR-specific and state-aware CAT searches, full-text extraction, b
 
 ## E1 iteration 2
 All four main.tex files now include related work, contribution boundaries and printed APA bibliographies. Verified sources: Man et al. 2022 (10.1177/01466216221089344), Holmqvist et al. 2012 (10.1145/2168556.2168563), van der Linden 2007 (10.1007/s11336-006-1478-z), Wang et al. 2013 (10.1214/12-AOAS608), Makransky and Glas 2013 (10.1016/j.measurement.2013.06.020), van der Linden 2008 (10.3102/1076998607302626), Liu et al. 2026 (publisher URL https://www.jcatpub.net/index.php/jcat/article/view/135). Liu DOI in initial table not independently confirmed; use publisher URL. Search also located XR/PC cognitive assessment comparison PMID 41056132, candidate for next iteration. Full-text systematic screening, internal ARC overlap and compilation remain pending. No empirical results.
+
+## E1 iteration 3: internal overlap
+Screened manuscript indexes of arc-neuro, arc-ai, arc-xr and arc-robo; read eight study plans. ARC-MUSIC excluded from changes and not screened in this iteration.
+
+| IRT | Related project | Boundary |
+|---|---|---|
+| P03 | EYE-P02; AFFECT-P02; POLICY-P02 | EYE owns quality calibration; AFFECT owns supervised affect prediction; POLICY owns intervention-induced missingness bounds. IRT owns latent response likelihood and recovery. |
+| P04 | FAT-P01; AFFECT-P03 | FAT owns empirical fatigue effects; AFFECT owns between-session supervised drift. IRT owns within-session latent trajectory identifiability. |
+| P06 | AR-P27 | AR owns HUD watchdog and replay; IRT owns item calibration transfer and held-out response prediction. |
+| P08 | POLICY-P01; ADHD-P07 | POLICY owns cross-domain abstention costs; ADHD owns randomized intervention effects. IRT owns sequential item selection and measurement precision. |
+
+P08 must compare engagement-aware CAT (doi:10.1186/s40536-023-00177-5), not claim first use of engagement. Choe et al. (2018), doi:10.3102/1076998617723642, motivates exposure and overlap reporting. P06 must distinguish ecological validity from invariance: Miskowiak et al. (2022), doi:10.1016/j.jpsychires.2021.12.002. These sources verified via publisher abstracts. No duplicate data or results claims; shared infrastructure is not a second contribution. Screening is targeted, not exhaustive. Compilation and CI still require evidence.
