@@ -16,3 +16,7 @@ Wykonano niezależny wektorowy benchmark NumPy, nie jest to wykonanie kodu core.
 ## Dalsze bramki
 
 GO dla rozwoju baseline; E0.1 pozostaje otwarte: sprawdzić aktualne CI, odzyskać historyczny kod, wykonać testy numeryczne na dokładnym HEAD, zweryfikować bibliografię i niezależnie ocenić nowość. ARC-MUSIC bez zmian. Brak zgody na rekrutację i brak wyników empirycznych.
+
+## Reprodukcja historyczna
+
+Odzyskano kod rozdziału 2 raportu Psychometria cyfrowa v1.7.0 (10.12.2026), akapity 959-1032 (indeks od zera). Uruchomiono bez zmian funkcje bank, cat dla R20 i I20. Bank 200, długość 20, a~U(.7,1.8), b~U(-2.5,2.5), theta~N(0,1), siatka -5..5 (81), float32, ziarna 20261210-20261212, N=10000 na replikację. RMSE R20: .445055634, .444101095, .434903622; I20: .290924698, .286859244, .291465104. Średnie .44135344 i .28974968 odtwarzają raport po zaokrągleniu. Pokrycie R20 .9489/.9421/.9514; I20 .9474/.9485/.9465. Wykonano sześć warunków, nie pełne 48. Kod historyczny różni się od core.py siatką, dyskretyzacją Fishera i generowaniem wspólnych odpowiedzi. Wynik nie waliduje bezpośrednio core.py. Niezależny benchmark opisany wcześniej nie ma zachowanego skryptu ani logu wykonania, więc jego liczby nie są zweryfikowanym dowodem.
