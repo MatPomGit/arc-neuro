@@ -41,6 +41,14 @@ Niech $h_{it}$ oznacza historię odpowiedzi osoby $i$ przed próbą $t$, a $a_{i
 Jednostką obserwacji jest odpowiedź na obraz. Zmienna $Y_{ij}$ przyjmuje wartość 1 dla poprawnej samodzielnej nazwy i 0 dla odpowiedzi niepoprawnej w obserwowalnej próbie. Proponowany model uwzględnia efekt warunku, okresu i wyjściowej trudności oraz losowe efekty uczestnika i bodźca. Pierwszorzędowy kontrast należy przedstawić jako marginalną różnicę prawdopodobieństw poprawnej odpowiedzi, niezależnie od współczynnika na skali logitowej. Osobna próba nietrenowanych obrazów pozwala ocenić transfer. Brak odpowiedzi wskutek awarii nie jest błędem językowym. Szczegółowe reguły punktacji, odroczenie i liczebność pozostają do ustalenia przed rejestracją protokołu.
 \section{Hipotezy mechanistyczne i wkład naukowy}
 Mechanistyczna hipoteza adaptacji zakłada interakcję rodzaju wskazówki z aktualną dostępnością reprezentacji leksykalnej. Niech $p_i(a,h)$ oznacza prawdopodobieństwo poprawnej odpowiedzi przy wskazówce $a$ i historii $h$. Polityka wybierająca wskazówkę maksymalizującą to prawdopodobieństwo może jednak optymalizować wykonanie doraźne kosztem samodzielnego wydobywania informacji. Dlatego poprawność treningowa nie jest wystarczającą funkcją celu. Wkład metodologiczny polega na ocenie odroczonego kontrastu adaptacji i stałej hierarchii, z rozdzieleniem retencji oraz transferu. Brak przewagi w odroczonym pomiarze podważa hipotezę korzyści adaptacji nawet przy poprawie podczas treningu. Literatura \cite{python2021cueing,blackett2025} uzasadnia ten kontrast, lecz jego pierwszeństwo wymaga osobnej kwerendy.
+\section{Plan analiz statystycznych (SAP)}
+\subsection{Operacjonalizacja zmiennych}
+Poprawność odroczonego nazywania bez wskazówki (0/1); warunek adaptacyjny lub stały; okres i trudność wyjściowa; uczestnik i obraz jako jednostki grupowania. Wyniki drugorzędowe: transfer, latencja poprawnej odpowiedzi i liczba wskazówek.
+\subsection{Hipotezy i estymandy}
+Marginalna różnica prawdopodobieństw poprawnego nazywania: $H_0:\Delta=0$, $H_1:\Delta\ne0$; oczekiwany kierunek dodatni. GLMM logistyczny z efektami osoby i obrazu; marginalizacja względem wspólnego rozkładu bodźców. Braki techniczne oddzielić od błędów; analiza wrażliwości na braki i przeniesienie.
+\subsection{Planowanie liczebności}
+Referencyjny test sparowany dla $d_z=0{,}30;0{,}40;0{,}50$ wymaga odpowiednio 90, 52 i 34 analizowalnych osób. Przy założeniu 15\% utraty i zaokrągleniu do 20 daje to 120, 80 i 40 rekrutowanych. Pilotaż 20 osób jako propozycja, odrębny od analizy potwierdzającej. Ostateczne N wymaga symulacji GLMM.
+Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
