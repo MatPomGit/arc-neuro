@@ -1,0 +1,18 @@
+# MSC-IRT: E1.0 literature audit
+
+17 December 2026. Targeted search, not a systematic review. Sources verified at abstract/metadata level; novelty remains provisional.
+
+| Paper | Prior art | Candidate contribution |
+|---|---|---|
+| P03 | Man et al. (2022), doi:10.1177/01466216221089344: joint accuracy, time and gaze counts; Ulitzsch et al. (2020), doi:10.1080/00273171.2019.1643699: response/omission modeling | Independently calibrated sensor-quality mixture likelihood, graceful fallback and sensitivity to informative sensor loss |
+| P04 | Wang et al. (2013), doi:10.1214/12-AOAS608: dynamic IRT state-space models | Online separation of stable trait and transient within-session state, with explicit identifiability and latency evaluation |
+| P06 | Makransky and Glas (2013), doi:10.1016/j.measurement.2013.06.020: group-specific DIF in CAT | Budget-matched transfer from 2D to XR using regularized interface-specific item shifts |
+| P08 | Liu et al. (2026), doi:10.7333/2602-1301001: time-aware adaptive selection | Posterior variance reduction with uncertain cognitive state, workload constraints and pause/stop actions |
+
+## Decisions
+P03 owns sensor observation reliability; P04 owns temporal latent inference; P06 owns interface calibration; P08 owns sequential policy. No duplicate contribution claims. Compare P03 with ungated joint models and response-only fallback; P04 with existing dynamic IRT, not only static EAP; P06 with group DIF and separate calibration at identical XR calibration budget; P08 with time-aware CAT and identical constraints without state. All started tests enter policy evaluation. Synthetic truth is not empirical cognitive validity.
+
+## Search record
+Queries: item response theory eye tracking response time joint model measurement error missing data psychometrics; dynamic item response theory state space cognitive assessment Wang 2013; virtual reality computerized assessment measurement invariance differential item functioning Makransky Glas; computerized adaptive testing cognitive fatigue response time constrained item selection Bayesian.
+
+Next: targeted XR-specific and state-aware CAT searches, full-text extraction, backward/forward citation tracing, overlap audit against ARC-NEURO and ARC-XR. No claim of first-ever method. No recruitment or results.
