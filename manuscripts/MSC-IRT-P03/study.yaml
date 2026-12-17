@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-IRT-P03",
+  "study_type": "simulation",
+  "research_question": "Does quality-aware gaze likelihood improve latent trait estimation under sensor corruption?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The proposed method improves the primary outcome relative to prespecified comparators.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Prospective simulation; empirical extension subject to separate approval",
+    "unit_of_analysis": "Independent simulated participant or trajectory",
+    "population": "Synthetic participants",
+    "sample_size": "To be determined by precision analysis before confirmatory runs"
+  },
+  "outcomes": {
+    "primary": {
+      "name": "RMSE of theta difference at matched item budget",
+      "unit": "latent scale",
+      "definition": "RMSE of theta difference at matched item budget"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Calibrated mixture likelihood q times signal plus (1-q) times noise; marginalize missing gaze and assess informative missingness.",
+      "Comparators: 2PL EAP, response-time model, ungated multimodal fusion"
+    ],
+    "validation": "Independent development and evaluation seeds; empirical participant-level splits; no frozen protocol."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
