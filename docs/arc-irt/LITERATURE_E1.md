@@ -1,6 +1,6 @@
 # MSC-IRT: E1.0 literature audit
 
-17 December 2026. Targeted search, not a systematic review. Sources verified at abstract/metadata level; novelty remains provisional.
+17 December 2026. Targeted search, not a systematic review. Selected sources verified at abstract/metadata level on 2026-12-17; novelty remains provisional. Ulitzsch DOI in initial table is an unverified candidate, not used in manuscripts.
 
 | Paper | Prior art | Candidate contribution |
 |---|---|---|
@@ -16,3 +16,6 @@ P03 owns sensor observation reliability; P04 owns temporal latent inference; P06
 Queries: item response theory eye tracking response time joint model measurement error missing data psychometrics; dynamic item response theory state space cognitive assessment Wang 2013; virtual reality computerized assessment measurement invariance differential item functioning Makransky Glas; computerized adaptive testing cognitive fatigue response time constrained item selection Bayesian.
 
 Next: targeted XR-specific and state-aware CAT searches, full-text extraction, backward/forward citation tracing, overlap audit against ARC-NEURO and ARC-XR. No claim of first-ever method. No recruitment or results.
+
+## E1 iteration 2
+All four main.tex files now include related work, contribution boundaries and printed APA bibliographies. Verified sources: Man et al. 2022 (10.1177/01466216221089344), Holmqvist et al. 2012 (10.1145/2168556.2168563), van der Linden 2007 (10.1007/s11336-006-1478-z), Wang et al. 2013 (10.1214/12-AOAS608), Makransky and Glas 2013 (10.1016/j.measurement.2013.06.020), van der Linden 2008 (10.3102/1076998607302626), Liu et al. 2026 (publisher URL https://www.jcatpub.net/index.php/jcat/article/view/135). Liu DOI in initial table not independently confirmed; use publisher URL. Search also located XR/PC cognitive assessment comparison PMID 41056132, candidate for next iteration. Full-text systematic screening, internal ARC overlap and compilation remain pending. No empirical results.
