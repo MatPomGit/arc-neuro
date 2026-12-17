@@ -39,6 +39,14 @@ Pamięć prospektywna obejmuje utworzenie intencji, utrzymanie jej podczas aktyw
 Dla intencji $j$ osoby $i$ definiuje się okno realizacji $W_{ij}$ oraz kryterium poprawnego działania. Wskaźnik $Y_{ij}=1$ oznacza poprawne wykonanie w tym oknie. Porównanie wskazówek kontekstowych i neutralnych powinno zachować tę samą częstotliwość przypomnień. Dodatkowo należy rejestrować czas reakcji, liczbę ponowień, pomoc opiekuna oraz wykonanie przed przypomnieniem. Różnica udziałów poprawnych realizacji opisuje skuteczność kompensacji w warunkach badania, nie zmianę przebiegu choroby. Zadania powinny być bezpieczne i nie obejmować decyzji medycznych. Ocena odtwarzania kontekstu zdarzeń stanowi odrębny wynik drugorzędowy. Stopień trudności, czas obserwacji i kryteria kliniczne wymagają ustalenia z zespołem klinicznym.
 \section{Hipotezy mechanistyczne i wkład naukowy}
 Realizację intencji można opisać jako koniunkcję wykrycia okazji $D$, wydobycia treści $M$ i wykonania $E$: $P(Y=1)=P(D)P(M\mid D)P(E\mid D,M)$. Rozkład ten nie zakłada niezależności komponentów. Wskazówka kontekstowa może wpływać na każdy z nich, jednak sam wynik końcowy nie identyfikuje mechanizmu. Rejestracja etapów wykonania pozwoli formułować hipotezy pomocnicze. Wkład badania względem treningu semantycznego \cite{smith2024sr,oren2014sr} dotyczy kompensacji odroczonych intencji przy wyrównanej częstotliwości przypomnień. Brak różnicy w wykonaniu intencji nie może być zastąpiony korzystnym wynikiem rozpoznawania faktów. Oryginalność tego kontrastu pozostaje do potwierdzenia.
+\section{Plan analiz statystycznych (SAP)}
+\subsection{Operacjonalizacja zmiennych}
+Poprawna realizacja intencji w oknie czasowym (0/1); wskazówka kontekstowa lub neutralna; okres i typ intencji. Drugorzędowo czas realizacji, pomoc opiekuna i odtwarzanie kontekstu.
+\subsection{Hipotezy i estymandy}
+$H_0:\Delta=0$, $H_1:\Delta\ne0$ dla marginalnej różnicy prawdopodobieństw realizacji intencji; oczekiwany kierunek dodatni. GLMM logistyczny z efektem osoby. Pomoc opiekuna raportować osobno, bez automatycznej korekty o zmienną po przydziale. Analiza wrażliwości na brak obserwacji i przerwania.
+\subsection{Planowanie liczebności}
+Referencyjne N sparowane: 90, 52, 34 dla $d_z=0{,}30;0{,}40;0{,}50$. Przy 15\% utraty i zaokrągleniu do 20: 120, 80, 40. Pilotaż 20 jako propozycja. Wymagana symulacja binarnego modelu mieszanego i ocena wykonalności klinicznej.
+Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
