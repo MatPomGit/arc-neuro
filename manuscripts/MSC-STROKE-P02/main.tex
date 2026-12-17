@@ -38,6 +38,14 @@ Zaniedbywanie przestrzenne może dotyczyć reprezentacji przestrzeni względem o
 Niech $T_L$ i $T_R$ oznaczają czas prawidłowo zarejestrowanych fiksacji w dwóch uprzednio określonych półprzestrzeniach. Wskaźnik asymetrii $A=(T_R-T_L)/(T_R+T_L)$ jest obliczalny wyłącznie przy dodatnim mianowniku i wystarczającej jakości sygnału. Kierunek zaniedbywania należy kodować klinicznie, niezależnie od znaku wskaźnika. Polityka adaptacyjna może wykorzystywać historię eksploracji, a warunek kontrolny stosować wskazówki niezależne od spojrzenia przy wyrównanej liczbie wskazówek. W niezależnej próbie głównym wynikiem pozostaje udział wykrytych celów po stronie zaniedbywanej. Należy dodatkowo raportować wykrywanie celów po stronie przeciwnej, fałszywe wskazania oraz utratę śledzenia. Zmiana asymetrii nie stanowi samodzielnego kryterium sukcesu terapeutycznego.
 \section{Hipotezy mechanistyczne i wkład naukowy}
 Model mechanistyczny rozróżnia dostępność bodźca w polu widzenia, skierowanie uwagi i poprawną identyfikację celu. Zmiana asymetrii fiksacji może wpływać na drugi komponent, ale nie gwarantuje zmiany pozostałych. Hipoteza przewiduje dodatni kontrast $\Delta=P(Y=1\mid A)-P(Y=1\mid K)$ w niezależnej próbie bez wskazówek, gdzie $A$ i $K$ oznaczają wcześniejszy trening adaptacyjny i kontrolny. Poprawa samej asymetrii przy braku transferu nie potwierdza hipotezy głównej. Wkład względem badań diagnostycznych i ekranów zależnych od spojrzenia \cite{vrneglect2024,gazecontingentneglect} polega na ocenie transferu funkcjonalnego przy wyrównanej ekspozycji. Pierwszeństwo rozwiązania wymaga dalszej weryfikacji.
+\section{Plan analiz statystycznych (SAP)}
+\subsection{Operacjonalizacja zmiennych}
+Wykrycie celu po stronie zaniedbywanej bez wskazówki (0/1); warunek, okres, strona, wyjściowa sprawność. Drugorzędowo asymetria fiksacji, fałszywe wskazania i wykrycie po stronie niezaniedbywanej.
+\subsection{Hipotezy i estymandy}
+$H_0:\Delta=0$, $H_1:\Delta\ne0$ dla marginalnego kontrastu wykrywania po stronie zaniedbywanej; oczekiwany kierunek dodatni. GLMM z interakcją warunku i strony oraz efektami osoby i bodźca. Analiza wrażliwości na utratę śledzenia, braki i efekty okresu.
+\subsection{Planowanie liczebności}
+Referencyjne N sparowane: 90, 52, 34 dla $d_z=0{,}30;0{,}40;0{,}50$. Przy 15\% utraty i zaokrągleniu do 20: 120, 80, 40. Pilotaż 20 jako propozycja; docelowe N wymaga symulacji GLMM.
+Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
