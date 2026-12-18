@@ -7,7 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Cyfrowe wspomaganie pamięci epizodycznej i prospektywnej osób z chorobą Alzheimera}
 \author{Mateusz Pomianek}
-\date{Szkic koncepcyjny, wersja 0.1.0, 2026-12-16}
+\date{Szkic koncepcyjny, wersja 0.2.0, 2026-12-18}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -43,12 +43,18 @@ Realizację intencji można opisać jako koniunkcję wykrycia okazji $D$, wydoby
 \subsection{Operacjonalizacja zmiennych}
 Poprawna realizacja intencji w oknie czasowym (0/1); wskazówka kontekstowa lub neutralna; okres i typ intencji. Drugorzędowo czas realizacji, pomoc opiekuna i odtwarzanie kontekstu.
 \subsection{Hipotezy i estymandy}
-$H_0:\Delta=0$, $H_1:\Delta\ne0$ dla marginalnej różnicy prawdopodobieństw realizacji intencji; oczekiwany kierunek dodatni. GLMM logistyczny z efektem osoby. Pomoc opiekuna raportować osobno, bez automatycznej korekty o zmienną po przydziale. Analiza wrażliwości na brak obserwacji i przerwania.
+$H_0:\Delta=0$, $H_1:\Delta\ne0$ dla marginalnej różnicy prawdopodobieństw realizacji intencji; oczekiwany kierunek dodatni. GLMM logistyczny z efektami losowymi osoby i intencji. Pomoc opiekuna raportować osobno, bez automatycznej korekty o zmienną po przydziale. Analiza wrażliwości na brak obserwacji i przerwania.
 \subsection{Planowanie liczebności}
-Referencyjne N sparowane: 90, 52, 34 dla $d_z=0{,}30;0{,}40;0{,}50$. Przy 15\% utraty i zaokrągleniu do 20: 120, 80, 40. Pilotaż 20 jako propozycja. Wymagana symulacja binarnego modelu mieszanego i ocena wykonalności klinicznej.
+Referencyjne N sparowane: 90, 52, 34 dla $d_z=0{,}30;0{,}40;0{,}50$. Przy 15\% utraty i zaokrągleniu do 20: 120, 80, 40. Pilotaż 20 jako propozycja. Wynik kalibracji modelu mieszanego przedstawiono poniżej; konieczna jest ocena wykonalności klinicznej.
 Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
 \subsection{Wstępna symulacja Monte Carlo}
 Referencyjna symulacja dwóch warunków z 20 próbami binarnymi na osobę w każdym warunku, wyjściowym logitem 0, odchyleniem efektu losowego osoby 0,8 i kontrastem logitowym 0,3 dała dla N=60 moc 0,9211 oraz empiryczny błąd pierwszego rodzaju 0,0506 (po 10000 replikacji). Zastosowano test sparowanych średnich uczestników, nie docelowy GLMM. Przy 15\% utraty i zaokrągleniu do 20 orientacyjna rekrutacja wynosi 80 osób plus odrębny pilotaż 20. Efekty bodźców, okresu i braki wymagają dalszej symulacji. Liczebność nie jest ostateczna.
+\subsection{Kalibracja planowanego modelu mieszanego}
+W symulacji E1.18 zastosowano logistyczny GLMM z losowymi wyrazami wolnymi uczestnika i bodźca (odchylenia standardowe 0,7 i 0,4), 20 próbami łącznie na osobę, kontrbalansowaniem warunku i okresu oraz współzmienną trudności bodźca. Przyjęto logit bazowy $-0{,}3$, efekt warunku $\beta=0{,}4$ (warunkowy iloraz szans ok. 1,49), efekt okresu 0,2 i współczynnik trudności 0,25. Uwzględniono dodatkowy losowy efekt zadania (intencji) obok efektu osoby; nie modelowano interwencji opiekuna. Model wykorzystuje przybliżenie wariacyjne; statystyka $|\widehat\beta/\widehat{\mathrm{SD}}(\beta)|$ nie jest interpretowana jako standardowy test Walda. Próg wyznaczono jako empiryczny 95. percentyl pod hipotezą zerową, a błąd pierwszego rodzaju i moc oceniono na dwóch odrębnych zbiorach replikacji (po 10000 na etap).
+
+W raporcie obliczeń pierwsza kwalifikująca się liczebność na siatce co 20 wynosi $N=60$. Próg to 2,8197; oszacowany błąd pierwszego rodzaju wyniósł 0,0478 (dokładny 95\% CI: [0,0437; 0,0522]), a moc 0,8917 (95\% CI: [0,8854; 0,8977]). Nie zgłoszono nieudanych dopasowań. Kryterium: cały przedział błędu pierwszego rodzaju w zakresie 0,04--0,06 oraz dolna granica przedziału mocy co najmniej 0,80. Średni estymowany efekt pod alternatywą wyniósł 0,4023. Przy założeniu 15\% utraty i zaokrągleniu w górę do 20 kandydat rekrutacyjny to 80 osób, dodatkowo odrębny pilotaż 20 osób.
+
+Wynik dotyczy wyłącznie określonego generatora danych, nie stanowi pomiaru klinicznego. W SAP należy rozróżnić warunkowy kontrast logitowy, stanowiący podstawę skalibrowanego testu, oraz marginalną różnicę prawdopodobieństw raportowaną po standaryzacji. Odporność progu trzeba sprawdzić dla efektów 0,2 i 0,3, heterogeniczności osób i bodźców, zmiennej liczby prób, braków oraz ich kombinacji. Przed zamrożeniem protokołu należy ocenić także przeniesienie między okresami i adekwatność modelu efektów losowych; liczebność pozostaje kandydatem.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
