@@ -53,6 +53,6 @@ sensitivity_smoke.json records 12 replicates per null and alternative in
 three scenarios across four projects (288 fits; no fit failures). Its
 estimates are smoke-test outputs only, not qualified power or calibration.
 The smoke run used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, statsmodels
-0.14.5. Full sensitivity calculations remain to run on Andromeda.
+0.14.5. A separate all-scenario smoke run (all_scenarios_smoke.json) executed 37 project/scenario combinations with two replicates per null and alternative (148 fits, zero failures). The two smoke runs overlap in their seed streams and must not be pooled as independent evidence. Checkpoint replay with a different worker count reproduced the 12-replicate JSON byte for byte. Full sensitivity calculations remain to run on Andromeda (37 combinations x two phases x 10,000 = 740,000 fits).
 The design is prospective; no participant data or clinical effects are
 claimed. Do not apply these thresholds to the other four manuscripts.
