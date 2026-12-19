@@ -76,7 +76,7 @@ JSON is a different file and remains outstanding.
 
 Run from this directory on Andromeda:
 
-    python glmm_e121_optimize.py --workers 16 --screen 200 --validate 10000 --budget 600 --db optimize_e121.sqlite --out optimize_e121.json
+    python glmm_e121_optimize.py --workers 8 --screen 200 --validate 10000 --budget 600 --db optimize_e121.sqlite --out optimize_e121.json
 
 To run only the initial screen, add `--screen-only`; remove that flag to
 resume and independently validate the shortlisted designs. Keep the same
@@ -118,3 +118,36 @@ clinical minimum important effects; beta values are hypothetical.
 Do not freeze a clinical protocol or guarantee adequacy from simulations.
 
 Local smoke evidence: eight screened designs and seven independently validated finalists at B=4 in each stream, 412 actual VB-GLMM fits, zero failures. All four projects exercised. Replay using 2 instead of 8 workers produced byte-identical JSON. No configuration is qualified at B=4. Two separate numerical orchestration tests with mocked GLMM fits also pass; they test seed separation, checkpointing, Pareto selection and recruitment budget only.
+
+
+### E1.21 process-pool recovery (Windows)
+
+An abrupt worker exit reported on Andromeda produced BrokenProcessPool after
+seven completed screening designs. The native/OS cause has not been established.
+The scheduler now limits outstanding tasks, commits every 16 results, flushes
+partial batches on exceptions, and recycles the pool after at least 1,024 completed
+fits. A broken pool is restarted at half the workers (minimum one) with at
+most four retries per batch. Only results not yet yielded are retried; the
+GLMM, random streams, threshold and qualification rules are unchanged.
+
+For the existing pre-recovery SQLite database, back it up while the runner
+is stopped and use:
+
+    python glmm_e121_optimize.py --workers 8 --screen 200 --validate 10000 --budget 600 --resume-e121 --db optimize_e121.sqlite --out optimize_e121.json
+
+Keep the same seed and NumPy/SciPy/statsmodels versions. The explicit legacy
+resume flag accepts exactly one matching database configuration, with source
+hashes checked against archived LF/CRLF variants. JSON records both the
+executing code configuration and the checkpoint configuration. Use the same
+flag on future restarts of this legacy DB; omit it for a fresh database.
+Do not delete the previous DB if the compatibility check fails.
+The completed screening lines may be printed again from the checkpoint;
+they do not imply recomputation. Uncommitted/in-flight fits may be retried.
+
+Local verification: five orchestration tests pass, including a real abrupt
+worker exit using the spawn start method (4 workers reduced to 2, all 24
+results delivered in order), partial-batch persistence, and legacy key
+validation. Replay of a copy of the archived 412-fit smoke database produced
+identical project and portfolio results with no extra database rows.
+An additional fresh 28-fit VB-GLMM smoke run had zero recorded failures.
+This does not validate the full 10,000-fit runs on Windows or establish power.

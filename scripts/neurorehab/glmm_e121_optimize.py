@@ -6,6 +6,8 @@ import argparse
 import json
 import sqlite3
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
+from itertools import islice
 from itertools import product
 from math import ceil
 from pathlib import Path
@@ -16,6 +18,82 @@ np = model.np
 PROJECTS = model.PROJECTS
 EFFECTS = (.2, .3, .4)
 LOSSES = (0., .15)
+# Only scheduling/checkpoint transport changed. These are exact LF and CRLF
+# hashes of the previous E1.21 code and its two unchanged model sources.
+LEGACY_CODE = ("30a911f4b405cd05288590c2273cdf36b64b5bd1de263ee93a35cec411a9485c",
+               "4169b45254ac1fd28f3451bbdd4b949d1f0b7437e59f17a0a833e95dbe219b44")
+LEGACY_GENERATOR = ("11049856554f7d8cb14238c24b1eca4bcdd48a23142395eb33f1ca2962e3d478",
+                    "b7e8323ebf49affe5dbf092b7d7a942402c5bb72320a335062d8d1d4889019d9")
+LEGACY_BASELINE = ("75608fa31e4dddde623abc09f8acf7230034a0fdd137332cce10f77e9e8ddff2",
+                   "e82b854a6c5a375f9ebae59b1808af8dc9161b3727abe493f35f8941ec20370e")
+
+
+class RecoveringPool:
+    """Bound outstanding work and restart a damaged pool without changing seeds."""
+    def __init__(self, workers, retries=4, recycle=1024, factory=ProcessPoolExecutor):
+        self.workers = workers
+        self.retries = retries
+        self.recycle = recycle
+        self.factory = factory
+        self.pool = None
+        self.completed = 0
+
+    def close(self):
+        if self.pool is not None:
+            self.pool.shutdown(wait=True, cancel_futures=True)
+            self.pool = None
+        self.completed = 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def map(self, fn, tasks, chunksize=4):
+        source = iter(tasks)
+        while True:
+            pending = list(islice(source, max(1, self.workers*4)))
+            if not pending:
+                return
+            failures = 0
+            while pending:
+                if self.pool is None:
+                    self.pool = self.factory(max_workers=self.workers)
+                try:
+                    for result in self.pool.map(fn, tuple(pending),
+                                                chunksize=min(chunksize,self.workers)):
+                        pending.pop(0)
+                        self.completed += 1
+                        yield result
+                except BrokenProcessPool as exc:
+                    self.close()
+                    self.workers = max(1,self.workers//2)
+                    failures += 1
+                    print(f"Process pool interrupted; restarting with {self.workers} workers "
+                          f"({failures}/{self.retries} retries, {len(pending)} pending).",
+                          flush=True)
+                    if failures > self.retries:
+                        raise RuntimeError("Repeated process loss; committed results retained. "
+                                           "Restart with fewer workers.") from exc
+                if self.completed >= self.recycle:
+                    self.close()
+
+
+def checkpoint_key(db, config, resume_legacy):
+    if not resume_legacy:
+        return json.dumps(config,sort_keys=True)
+    if (config["generator"] not in LEGACY_GENERATOR
+            or config["baseline"] not in LEGACY_BASELINE):
+        raise ValueError("Archived model sources differ; legacy resume is unsafe")
+    candidates = [json.dumps(dict(config,code=code),sort_keys=True)
+                  for code in LEGACY_CODE]
+    found = [key for key in candidates if db.execute(
+        "SELECT 1 FROM fits WHERE config=? LIMIT 1",(key,)).fetchone()]
+    if len(found)!=1:
+        raise ValueError("Expected exactly one compatible E1.21 checkpoint. "
+                         "Check seed, NumPy/SciPy/statsmodels versions and DB path.")
+    return found[0]
 
 
 def fit(task):
@@ -39,15 +117,17 @@ def get_fits(db, pool, config, project, n, trials, loss, beta, stage, phase, B, 
     tasks = ((project,n,trials,loss,beta,stage,phase,b,seed)
              for b in range(B) if b not in done)
     batch = []
-    for row in pool.map(fit, tasks, chunksize=4):
-        batch.append((*prefix,*row))
-        if len(batch) >= 64:
+    try:
+        for row in pool.map(fit, tasks, chunksize=4):
+            batch.append((*prefix,*row))
+            if len(batch) >= 16:
+                db.executemany("INSERT INTO fits VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",batch)
+                db.commit()
+                batch.clear()
+    finally:
+        if batch:
             db.executemany("INSERT INTO fits VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",batch)
             db.commit()
-            batch.clear()
-    if batch:
-        db.executemany("INSERT INTO fits VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",batch)
-        db.commit()
     rows = db.execute("SELECT est,z,error FROM fits WHERE "+where+
                       " AND b<? ORDER BY b",(*prefix,B)).fetchall()
     if len(rows) != B:
@@ -153,6 +233,8 @@ def main():
     parser.add_argument("--validate",type=int,default=10000)
     parser.add_argument("--screen-only",action="store_true")
     parser.add_argument("--budget",type=int,default=600,help="Recruitment cap including separate pilots")
+    parser.add_argument("--resume-e121",action="store_true",
+                        help="Use exact compatible checkpoint from pre-recovery E1.21")
     parser.add_argument("--workers",type=int,default=8)
     parser.add_argument("--seed",type=int,default=20261220)
     parser.add_argument("--db",type=Path,default=Path("optimize_e121.sqlite"))
@@ -169,19 +251,20 @@ def main():
             "baseline":model.digest(path/"glmm_e118.py"),"seed":a.seed,
             "numpy":np.__version__,"scipy":model.scipy.__version__,
             "statsmodels":model.statsmodels.__version__}
-    key=json.dumps(config,sort_keys=True)
     output={"config":config,"screen_B":a.screen,"validate_B":a.validate,"screen_only":a.screen_only,
             "budget":a.budget,"projects":{},"portfolio":{}}
     def save():
         temp=a.out.with_suffix(a.out.suffix+".tmp")
         temp.write_text(json.dumps(output,indent=2)+"\n")
         temp.replace(a.out)
-    with sqlite3.connect(a.db) as db, ProcessPoolExecutor(max_workers=a.workers) as pool:
+    with sqlite3.connect(a.db) as db, RecoveringPool(a.workers) as pool:
         db.execute("""CREATE TABLE IF NOT EXISTS fits
             (config TEXT,project TEXT,n INTEGER,trials INTEGER,loss REAL,beta REAL,
             stage INTEGER,phase INTEGER,b INTEGER,est REAL,z REAL,error TEXT,
             PRIMARY KEY(config,project,n,trials,loss,beta,stage,phase,b))""")
         db.commit()
+        key=checkpoint_key(db,config,a.resume_e121)
+        output["checkpoint_config"]=json.loads(key)
         # Clearly distinguish full planned grid and incomplete output.
         for p in dict.fromkeys(a.projects):
             grid=a.grid or ([60,80,100,120,160,200,240] if p==PROJECTS[3]

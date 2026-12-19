@@ -1,5 +1,10 @@
 """Numerical orchestration tests. Mock GLMM fits; never evidence of GLMM power."""
 import hashlib
+import multiprocessing
+import os
+import tempfile
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 import importlib.util
 import sqlite3
 import sys
@@ -48,6 +53,19 @@ class SerialPool:
         return map(fn,tasks)
 
 
+def crash_once(task):
+    value, marker = task
+    if value == 3:
+        try:
+            with open(marker, "x"):
+                pass
+        except FileExistsError:
+            pass
+        else:
+            os._exit(9)
+    return value
+
+
 class Tests(unittest.TestCase):
     def setUp(self):
         seen.clear()
@@ -71,6 +89,47 @@ class Tests(unittest.TestCase):
         self.assertEqual(a["scheduled_trials"],1600)
         opt.assess(self.db,pool,"config",stub.PROJECTS[0],60,20,0,100,20261220)
         self.assertEqual(len(set(seen)),1400)  # independent screening
+
+    def test_spawn_pool_recovers_abrupt_worker_exit(self):
+        factory = partial(ProcessPoolExecutor,
+                          mp_context=multiprocessing.get_context("spawn"))
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = str(Path(tmp) / "crashed")
+            with opt.RecoveringPool(4, factory=factory) as pool:
+                results = list(pool.map(crash_once,
+                               ((i,marker) for i in range(24)),chunksize=1))
+                self.assertEqual(results, list(range(24)))
+                self.assertEqual(pool.workers,2)
+            self.assertTrue(Path(marker).exists())
+
+    def test_partial_checkpoint_is_flushed(self):
+        class PartialPool:
+            def map(self, fn, tasks, chunksize):
+                for i, task in enumerate(tasks):
+                    if i == 3:
+                        raise RuntimeError("interrupted")
+                    yield fn(task)
+        args=("config",stub.PROJECTS[0],60,20,0.,.3,1,2,10,20261220)
+        with self.assertRaises(RuntimeError):
+            opt.get_fits(self.db,PartialPool(),*args)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM fits").fetchone()[0],3)
+        rows=opt.get_fits(self.db,SerialPool(),*args)
+        self.assertEqual(len(rows),10)
+        self.assertEqual(len(seen),10)
+
+    def test_legacy_checkpoint_requires_exact_config(self):
+        import json
+        config={"code":"new","generator":opt.LEGACY_GENERATOR[0],
+                "baseline":opt.LEGACY_BASELINE[0],"seed":123}
+        old=json.dumps(dict(config,code=opt.LEGACY_CODE[0]),sort_keys=True)
+        self.db.execute("INSERT INTO fits VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (old,stub.PROJECTS[0],60,20,0.,.3,1,2,0,.3,1.,None))
+        self.assertEqual(opt.checkpoint_key(self.db,config,True),old)
+        self.assertNotEqual(opt.checkpoint_key(self.db,config,False),old)
+        with self.assertRaises(ValueError):
+            opt.checkpoint_key(self.db,dict(config,seed=456),True)
+        with self.assertRaises(ValueError):
+            opt.checkpoint_key(self.db,dict(config,generator="changed"),True)
 
     def test_pareto_and_budget(self):
         def row(n,t,passed=True):
