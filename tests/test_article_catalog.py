@@ -13,7 +13,7 @@ from build_public_catalog import render_articles, render_pdf_section
 from validate_pages import reviewed_pdf, valid_pdf_registry
 CATALOG = json.loads((ROOT / "manuscripts/catalog.json").read_text(encoding="utf-8"))
 AREAS = {line["id"] for line in json.loads((ROOT / "config/research-lines.json").read_text(encoding="utf-8"))["lines"]}
-HEADING = re.compile(r"^### (MSC-[A-Z0-9]+-[PRS][0-9]+) — (.+)$", re.MULTILINE)
+HEADING = re.compile(r"^### \*\*(MSC-[A-Z0-9]+-[PRS][0-9]+) — (.+)\*\*$", re.MULTILINE)
 
 
 def curated_articles(root, papers, areas):
@@ -26,7 +26,14 @@ def curated_articles(root, papers, areas):
         page = (root / "site" / (area + ".md")).read_text(encoding="utf-8")
         if re.search(r"slot-[0-9]+", page):
             raise AssertionError("Anonymous article slot")
-        for heading in re.finditer(r"^### .+$", page, re.MULTILINE):
+        headings = list(re.finditer(r"^### .+$", page, re.MULTILINE))
+        if page.count("\n---\n\n") != len(headings) + 1:
+            raise AssertionError("Missing or extra public article separator: " + area)
+        if "\n---\n\n[Pozostałe obszary]" not in page:
+            raise AssertionError("Missing separator before area navigation: " + area)
+        for heading in headings:
+            if not page[:heading.start()].endswith("\n---\n\n"):
+                raise AssertionError("Missing separator before public article heading")
             match = HEADING.fullmatch(heading.group())
             if not match:
                 raise AssertionError("Invalid public article heading")

@@ -19,3 +19,7 @@ Opcjonalne logo programu znajduje się w `site/assets/brand/logo.png` (lub WebP/
 ## Manuskrypty PDF
 
 Decyzja właściciela 2026-12-01: wszystkie lokalne publiczne manuskrypty z poprawnym PDF, w tym szkice, z rzeczywistym etapem z paper.json. Eksport kandydatów: `python scripts/compile_manuscripts.py --pdf-dir build/manuscript-pdfs` (nowy katalog). Wyniki mają nazwy `<MSC-ID>.pdf`, nie `main.pdf`. Przed umieszczeniem w `site/pdf/MSC-*.pdf` sprawdzić aktualność, treść, metadane, prawa i brak materiałów wrażliwych lub uwag redakcyjnych. Rejestr public_files i approved_pdf_sha256 musi zawierać dokładne przejrzane pliki; `python scripts/build_public_catalog.py` generuje sekcję PDF. Test źródła i wynikowej witryny weryfikuje sumy. Eksport i kompilacja nie są publikacją ani dowodem empirycznym. Istniejące opisy kierunków badań zachowano.
+
+## Układ katalogu artykułów
+
+Każda pozycja w pięciu obszarach ma pogrubiony nagłówek z identyfikatorem i tytułem, krótki opis oraz poziomy separator. Separator poprzedza także nawigację powrotną. Test `test_article_catalog.py` sprawdza ten układ i zgodność identyfikatorów oraz tytułów z katalogiem. Standardowy Markdown zachowuje działanie wyszukiwania bez dodatkowych skryptów i arkuszy stylów.
