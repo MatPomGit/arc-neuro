@@ -53,6 +53,101 @@ sensitivity_smoke.json records 12 replicates per null and alternative in
 three scenarios across four projects (288 fits; no fit failures). Its
 estimates are smoke-test outputs only, not qualified power or calibration.
 The smoke run used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, statsmodels
-0.14.5. A separate all-scenario smoke run (all_scenarios_smoke.json) executed 37 project/scenario combinations with two replicates per null and alternative (148 fits, zero failures). The two smoke runs overlap in their seed streams and must not be pooled as independent evidence. Checkpoint replay with a different worker count reproduced the 12-replicate JSON byte for byte. Full sensitivity calculations remain to run on Andromeda (37 combinations x two phases x 10,000 = 740,000 fits).
+0.14.5. A separate all-scenario smoke run (all_scenarios_smoke.json) executed 37 project/scenario combinations with two replicates per null and alternative (148 fits, zero failures). The two smoke runs overlap in their seed streams and must not be pooled as independent evidence. Checkpoint replay with a different worker count reproduced the 12-replicate JSON byte for byte. The author reported completion of all 37 combinations on Andromeda on 2026-12-19 (37 combinations x two phases x 10,000 = 740,000 fits).
 The design is prospective; no participant data or clinical effects are
 claimed. Do not apply these thresholds to the other four manuscripts.
+
+## E1.20 full sensitivity console report
+
+The author provided the terminal output, retained in sensitivity_e119_console.txt. Run `python summarize_sensitivity_console.py` in this directory to reconstruct the exact Clopper–Pearson intervals in sensitivity_e119_console.json. Of 37 combinations, 31 meet the alpha interval criterion, 21 meet the power interval criterion and 18 meet both. The four reference combinations meet both. This is a rate-only evaluation: the raw JSON and SQLite were not provided, so fit failures, runtime hashes and final qualification flags remain unknown. The reported rates already use the conservative failure accounting of the runner if the archived source was executed unchanged.
+
+At beta 0.3 or 0.2, none reaches the power criterion at the current N and 20 trials. Forty trials at beta 0.4 produce power above 0.99 for each project, but the fixed stroke threshold fails the alpha interval gate. Do not extrapolate to 40 trials at smaller effects without new simulations. Recalibrate independent null threshold per N and trial count; validate on independent null and alternative streams, including loss and adverse scenarios. Keep recruitment candidates unchanged pending this work and assessment of fatigue and session burden.
+
+## E1.21 design optimization
+
+The original author-provided E1.18 file is archived as
+`calibration_e118_author.json` (SHA-256
+`b79f9bce70267dde2e1183c214dd906373eaa49376af0594b00ca76bbd5ffe70`).
+All 15 rows and the configuration match the reconstructed report; the
+maximum difference in confidence-interval endpoints is 1.06e-15.
+All reported E1.18 fit failures are zero. Keep the reconstructed file in
+place to preserve E1.19 checkpoint provenance. The E1.19 raw sensitivity
+JSON is a different file and remains outstanding.
+
+Run from this directory on Andromeda:
+
+    python glmm_e121_optimize.py --workers 8 --screen 200 --validate 10000 --budget 600 --db optimize_e121.sqlite --out optimize_e121.json
+
+To run only the initial screen, add `--screen-only`; remove that flag to
+resume and independently validate the shortlisted designs. Keep the same
+DB, code and seed. The full grid defaults to N=40,60,80,100,120,160,200
+for APH, AGN and AD, and N=60,80,100,120,160,200,240 for STROKE.
+Both 20 and 40 total trials per person are considered. For a custom
+grid use e.g. `--grid 40 60 80 100 120 --trials 20 40`.
+
+For each design, use the same generator and VB-GLMM as E1.19. Independently
+estimate the 95th percentile of the absolute test statistic under the null
+and evaluate type-I error on new null samples. Reuse that null result for
+beta 0.20, 0.30 and 0.40, rather than recalibrating for each alternative.
+Screen 56 designs with 200 replicates in five streams (56,000 fits).
+For each effect select up to two candidates: minimum N and minimum planned
+main-trial workload, among candidates meeting heuristic screen criteria.
+If none meets the screen criteria, validate the largest observed power
+candidate as a fallback; it has no implied qualification.
+A finalist has nine independent validation streams of 10,000 fits each:
+one calibration, two null and six alternatives across MCAR loss 0 and 0.15.
+Every finalist uses its own threshold; the no-loss threshold is also
+stress-tested at 15% trial loss. No recalibration on alternative data.
+
+Qualification requires zero fit failures, alpha 95% exact interval inside
+[0.04,0.06], and lower 95% power bound >=0.80 in both loss conditions.
+The screen is only a heuristic; the final Pareto frontier covers validated
+finalists, not the entire grid. A missing frontier does not prove that no
+feasible design exists. Independent reconfirmation of the chosen design
+with a new seed is recommended after selection.
+
+Report candidate recruitment as N/0.85 rounded up to 20; add a separate
+20-person pilot per study. Minimize recruitment and trials per person
+without collapsing them into an arbitrary weighted score. The portfolio
+frontier also minimizes total recruited people and scheduled main trials
+subject to a 600-person cap for the four modeled studies, including pilots.
+This is a planning assumption, not a confirmed allocation for all eight
+manuscripts. Participant attrition and within-person MCAR are distinct.
+The model does not simulate fatigue, random slopes, informative dropout or
+clinical minimum important effects; beta values are hypothetical.
+Do not freeze a clinical protocol or guarantee adequacy from simulations.
+
+Local smoke evidence: eight screened designs and seven independently validated finalists at B=4 in each stream, 412 actual VB-GLMM fits, zero failures. All four projects exercised. Replay using 2 instead of 8 workers produced byte-identical JSON. No configuration is qualified at B=4. Two separate numerical orchestration tests with mocked GLMM fits also pass; they test seed separation, checkpointing, Pareto selection and recruitment budget only.
+
+
+### E1.21 process-pool recovery (Windows)
+
+An abrupt worker exit reported on Andromeda produced BrokenProcessPool after
+seven completed screening designs. The native/OS cause has not been established.
+The scheduler now limits outstanding tasks, commits every 16 results, flushes
+partial batches on exceptions, and recycles the pool after at least 1,024 completed
+fits. A broken pool is restarted at half the workers (minimum one) with at
+most four retries per batch. Only results not yet yielded are retried; the
+GLMM, random streams, threshold and qualification rules are unchanged.
+
+For the existing pre-recovery SQLite database, back it up while the runner
+is stopped and use:
+
+    python glmm_e121_optimize.py --workers 8 --screen 200 --validate 10000 --budget 600 --resume-e121 --db optimize_e121.sqlite --out optimize_e121.json
+
+Keep the same seed and NumPy/SciPy/statsmodels versions. The explicit legacy
+resume flag accepts exactly one matching database configuration, with source
+hashes checked against archived LF/CRLF variants. JSON records both the
+executing code configuration and the checkpoint configuration. Use the same
+flag on future restarts of this legacy DB; omit it for a fresh database.
+Do not delete the previous DB if the compatibility check fails.
+The completed screening lines may be printed again from the checkpoint;
+they do not imply recomputation. Uncommitted/in-flight fits may be retried.
+
+Local verification: five orchestration tests pass, including a real abrupt
+worker exit using the spawn start method (4 workers reduced to 2, all 24
+results delivered in order), partial-batch persistence, and legacy key
+validation. Replay of a copy of the archived 412-fit smoke database produced
+identical project and portfolio results with no extra database rows.
+An additional fresh 28-fit VB-GLMM smoke run had zero recorded failures.
+This does not validate the full 10,000-fit runs on Windows or establish power.

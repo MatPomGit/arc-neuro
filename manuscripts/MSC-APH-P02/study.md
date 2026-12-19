@@ -43,3 +43,21 @@ Logistyczny GLMM z efektami losowymi osoby i bodźca oraz stałymi efektami waru
 E1.18: N=60, moc 0.9011, empiryczny błąd I rodzaju 0.0530, próg 2.7385475990. 10000 replikacji na etap, trzy niezależne etapy. Liczebność robocza 80 + odrębny pilotaż 20. Dane pochodzą z raportu autora; SHA-256 źródła zgodny. Surowe checkpointy nie zostały niezależnie odtworzone.
 
 Scenariusze E1.19: efekty 0,2 i 0,3, SD osób 1,1, SD bodźców 0,8, liczba prób 12/40, 15% braków prób MCAR, dodatkowo 10% awarii dla AGN oraz scenariusz łączny niekorzystny. Ocena niezależnych replikacji przy zamrożonym progu E1.18, przed ponowną kalibracją. Źródło wspólne: [kod i raport kalibracji](../../scripts/neurorehab). Protokół nadal niezamrożony.
+
+## Wyniki analizy wrażliwości E1.20
+
+Raport autora z 19.12.2026: 9 scenariuszy, po 10000 replikacji pod H0 i H1. 4/9 spełnia oba kryteria na podstawie częstości i przedziałów Cloppera–Pearsona; brak pełnego JSON oznacza, że liczba nieudanych dopasowań i flagi kwalifikacji pozostają niepotwierdzone.
+
+| Scenariusz | Błąd I rodzaju | Moc | Kryteria na podstawie CI |
+| --- | ---: | ---: | --- |
+| reference | 0.0519 | 0.9037 | PASS |
+| effect_030 | 0.0527 | 0.6860 | Niespełnione |
+| effect_020 | 0.0524 | 0.3775 | Niespełnione |
+| person_sd_110 | 0.0540 | 0.8711 | PASS |
+| item_sd_080 | 0.0571 | 0.8783 | Niespełnione |
+| trials_12 | 0.0583 | 0.7084 | Niespełnione |
+| trials_40 | 0.0550 | 0.9966 | PASS |
+| loss_015 | 0.0504 | 0.8533 | PASS |
+| joint_adverse | 0.0554 | 0.3639 | Niespełnione |
+
+Nie zmieniono roboczego N. Dalsza analiza obejmie 20 i 40 prób, efekty 0,3 i 0,2 oraz ponowną kalibrację na siatce N co 20. Należy odrębnie sprawdzić obciążenie i zmęczenie uczestników. Raport: [wyniki E1.20](../../scripts/neurorehab/sensitivity_e119_console.json).

@@ -7,7 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Cyfrowe wspomaganie treningu zaniedbywania stronnego po udarze z wykorzystaniem eye trackingu}
 \author{Mateusz Pomianek}
-\date{Szkic koncepcyjny, wersja 0.2.0, 2026-12-18}
+\date{Szkic koncepcyjny, wersja 0.3.0, 2026-12-19}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -53,7 +53,11 @@ W symulacji E1.18 zastosowano logistyczny GLMM z losowymi wyrazami wolnymi uczes
 
 W raporcie obliczeń pierwsza kwalifikująca się liczebność na siatce co 20 wynosi $N=120$. Próg to 3,9422; oszacowany błąd pierwszego rodzaju wyniósł 0,0527 (dokładny 95\% CI: [0,0484; 0,0573]), a moc 0,8813 (95\% CI: [0,8748; 0,8876]). Nie zgłoszono nieudanych dopasowań. Kryterium: cały przedział błędu pierwszego rodzaju w zakresie 0,04--0,06 oraz dolna granica przedziału mocy co najmniej 0,80. Średni estymowany efekt pod alternatywą wyniósł 0,3952. Przy założeniu 15\% utraty i zaokrągleniu w górę do 20 kandydat rekrutacyjny to 160 osób, dodatkowo odrębny pilotaż 20 osób.
 
-Wynik dotyczy wyłącznie określonego generatora danych, nie stanowi pomiaru klinicznego. W SAP należy rozróżnić warunkowy kontrast logitowy, stanowiący podstawę skalibrowanego testu, oraz marginalną różnicę prawdopodobieństw raportowaną po standaryzacji. Odporność progu trzeba sprawdzić dla efektów 0,2 i 0,3, heterogeniczności osób i bodźców, zmiennej liczby prób, braków oraz ich kombinacji. Przed zamrożeniem protokołu należy ocenić także przeniesienie między okresami i adekwatność modelu efektów losowych; liczebność pozostaje kandydatem.
+Wynik dotyczy wyłącznie określonego generatora danych, nie stanowi pomiaru klinicznego. W SAP należy rozróżnić warunkowy kontrast logitowy, stanowiący podstawę skalibrowanego testu, oraz marginalną różnicę prawdopodobieństw raportowaną po standaryzacji. Odporność progu oceniono w analizie wrażliwości opisanej poniżej. Przed zamrożeniem protokołu należy ocenić także przeniesienie między okresami i adekwatność modelu efektów losowych; liczebność pozostaje kandydatem.
+\subsection{Analiza wrażliwości planowanego badania}
+W analizie wrażliwości E1.19 przeprowadzonej przez autora (raport konsolowy z 19.12.2026) zastosowano próg E1.18 bez ponownej kalibracji, po 10000 replikacji pod hipotezą zerową i alternatywną dla każdego scenariusza. Dla $N=120$ w scenariuszu referencyjnym moc wyniosła 0,8770 (dokładny 95\% CI: [0,8704; 0,8834]), a błąd I rodzaju 0,0545 (95\% CI: [0,0501; 0,0591]). Na podstawie przekazanych częstości 3 z 9 scenariuszy spełniło oba kryteria przedziałowe. Liczby nieudanych dopasowań i pełna konfiguracja obliczeń wymagają jeszcze potwierdzenia w pliku wynikowym.
+
+Przy zmianie efektu na 0,3 i 0,2 uzyskano odpowiednio moc 0,6509 i 0,3447. Zmiana liczby prób z 20 do 12 oraz 40 dała odpowiednio 0,6770 i 0,9926. W scenariuszu 15\% brakujących prób MCAR moc wyniosła 0,8209, w łącznym scenariuszu niekorzystnym 0,3250. Przedział błędu I rodzaju przekroczył ustalony zakres w scenariuszach: effect\_030, person\_sd\_110, trials\_40.  Zwiększenie liczby prób wymaga oceny wykonalności i efektów zmęczenia. Nie zmieniono roboczego N: dalsza symulacja powinna skalibrować próg oddzielnie dla liczebności i liczby prób, a następnie ocenić moc dla efektu 0,3 oraz 0,2, także w warunkach braków.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

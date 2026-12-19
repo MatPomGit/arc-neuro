@@ -1,0 +1,1005 @@
+{
+  "provenance": "Author-supplied terminal output, 2026-12-19; reconstructed exact binomial CIs from reported bounded rates. Raw sensitivity.json and SQLite not provided; failures, fit estimates, runtime hash and final qualified flags not independently verified.",
+  "command": "python glmm_e119_sensitivity.py --workers 16 --replications 10000 --db sensitivity.sqlite --out sensitivity.json",
+  "results": [
+    {
+      "project": "MSC-APH-P02",
+      "scenario": "reference",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0519,
+        "count_for_rate": 519,
+        "ci": [
+          0.04763333849631037,
+          0.05642994456938688
+        ]
+      },
+      "power": {
+        "rate": 0.9037,
+        "count_for_rate": 9037,
+        "ci": [
+          0.8977499137349223,
+          0.9094137648627213
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-APH-P02",
+      "scenario": "effect_030",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0527,
+        "count_for_rate": 527,
+        "ci": [
+          0.048401574275936804,
+          0.057261210678066325
+        ]
+      },
+      "power": {
+        "rate": 0.686,
+        "count_for_rate": 6860,
+        "ci": [
+          0.6768002891336442,
+          0.6950912751382629
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-APH-P02",
+      "scenario": "effect_020",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0524,
+        "count_for_rate": 524,
+        "ci": [
+          0.0481134525746662,
+          0.0569495190826086
+        ]
+      },
+      "power": {
+        "rate": 0.3775,
+        "count_for_rate": 3775,
+        "ci": [
+          0.36798567046942476,
+          0.3870857236404399
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-APH-P02",
+      "scenario": "person_sd_110",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.054,
+        "count_for_rate": 540,
+        "ci": [
+          0.04965055460134518,
+          0.05861142249304879
+        ]
+      },
+      "power": {
+        "rate": 0.8711,
+        "count_for_rate": 8711,
+        "ci": [
+          0.864374185722146,
+          0.8776088686887645
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-APH-P02",
+      "scenario": "item_sd_080",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0571,
+        "count_for_rate": 571,
+        "ci": [
+          0.05263174394394033,
+          0.06182831397497901
+        ]
+      },
+      "power": {
+        "rate": 0.8783,
+        "count_for_rate": 8783,
+        "ci": [
+          0.871731741983186,
+          0.8846470486350049
+        ]
+      },
+      "alpha_ci_pass": false,
+      "power_ci_pass": true,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-APH-P02",
+      "scenario": "trials_12",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0583,
+        "count_for_rate": 583,
+        "ci": [
+          0.05378678143194527,
+          0.0630725361073587
+        ]
+      },
+      "power": {
+        "rate": 0.7084,
+        "count_for_rate": 7084,
+        "ci": [
+          0.6993821956295772,
+          0.7172962912135595
+        ]
+      },
+      "alpha_ci_pass": false,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-APH-P02",
+      "scenario": "trials_40",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.055,
+        "count_for_rate": 550,
+        "ci": [
+          0.050611798225377924,
+          0.05964955870092172
+        ]
+      },
+      "power": {
+        "rate": 0.9966,
+        "count_for_rate": 9966,
+        "ci": [
+          0.9952520517274261,
+          0.9976442868052112
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-APH-P02",
+      "scenario": "loss_015",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0504,
+        "count_for_rate": 504,
+        "ci": [
+          0.04619367608728965,
+          0.05487054303978316
+        ]
+      },
+      "power": {
+        "rate": 0.8533,
+        "count_for_rate": 8533,
+        "ci": [
+          0.846212707486977,
+          0.8601808612041171
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-APH-P02",
+      "scenario": "joint_adverse",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0554,
+        "count_for_rate": 554,
+        "ci": [
+          0.05099641209565305,
+          0.060064697058575145
+        ]
+      },
+      "power": {
+        "rate": 0.3639,
+        "count_for_rate": 3639,
+        "ci": [
+          0.35446098343201293,
+          0.3734183410200594
+        ]
+      },
+      "alpha_ci_pass": false,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "reference",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0481,
+        "count_for_rate": 481,
+        "ci": [
+          0.043988255824181526,
+          0.05247740433863587
+        ]
+      },
+      "power": {
+        "rate": 0.8706,
+        "count_for_rate": 8706,
+        "ci": [
+          0.8638635005016174,
+          0.8771198497490135
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "effect_030",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0501,
+        "count_for_rate": 501,
+        "ci": [
+          0.04590586860245088,
+          0.05455853808000886
+        ]
+      },
+      "power": {
+        "rate": 0.6403,
+        "count_for_rate": 6403,
+        "ci": [
+          0.6308041036322188,
+          0.6497141225599687
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "effect_020",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0451,
+        "count_for_rate": 451,
+        "ci": [
+          0.04111562938186299,
+          0.0493519221146289
+        ]
+      },
+      "power": {
+        "rate": 0.3403,
+        "count_for_rate": 3403,
+        "ci": [
+          0.3310111094207612,
+          0.34968198001835615
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "person_sd_110",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0449,
+        "count_for_rate": 449,
+        "ci": [
+          0.04092429147397735,
+          0.04914338663111447
+        ]
+      },
+      "power": {
+        "rate": 0.8313,
+        "count_for_rate": 8313,
+        "ci": [
+          0.823813986880582,
+          0.8385925368124287
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "item_sd_080",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0463,
+        "count_for_rate": 463,
+        "ci": [
+          0.042264112754743045,
+          0.050602680500642705
+        ]
+      },
+      "power": {
+        "rate": 0.8385,
+        "count_for_rate": 8385,
+        "ci": [
+          0.8311391343374477,
+          0.8456631535994937
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "trials_12",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0457,
+        "count_for_rate": 457,
+        "ci": [
+          0.04168977418726417,
+          0.04997739789127418
+        ]
+      },
+      "power": {
+        "rate": 0.6538,
+        "count_for_rate": 6538,
+        "ci": [
+          0.6443815728171127,
+          0.6631287794540699
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "trials_40",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0522,
+        "count_for_rate": 522,
+        "ci": [
+          0.04792139356936677,
+          0.056741702615110114
+        ]
+      },
+      "power": {
+        "rate": 0.9927,
+        "count_for_rate": 9927,
+        "ci": [
+          0.9908299775560216,
+          0.9942737267480083
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "loss_015",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0495,
+        "count_for_rate": 495,
+        "ci": [
+          0.04533038147060661,
+          0.05393440067933991
+        ]
+      },
+      "power": {
+        "rate": 0.8151,
+        "count_for_rate": 8151,
+        "ci": [
+          0.8073497291607247,
+          0.822666313058869
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "agn_failure_010",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0469,
+        "count_for_rate": 469,
+        "ci": [
+          0.042838641507346835,
+          0.05122777349902947
+        ]
+      },
+      "power": {
+        "rate": 0.8125,
+        "count_for_rate": 8125,
+        "ci": [
+          0.8047094244193991,
+          0.8201081441078227
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AGN-P01",
+      "scenario": "joint_adverse",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0513,
+        "count_for_rate": 513,
+        "ci": [
+          0.04705734992501141,
+          0.0558063072286345
+        ]
+      },
+      "power": {
+        "rate": 0.2828,
+        "count_for_rate": 2828,
+        "ci": [
+          0.27398738147026497,
+          0.29173927131202043
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AD-P01",
+      "scenario": "reference",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0486,
+        "count_for_rate": 486,
+        "ci": [
+          0.04446747591583614,
+          0.05299787035418335
+        ]
+      },
+      "power": {
+        "rate": 0.8924,
+        "count_for_rate": 8924,
+        "ci": [
+          0.8861618966197875,
+          0.898408520754868
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AD-P01",
+      "scenario": "effect_030",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0485,
+        "count_for_rate": 485,
+        "ci": [
+          0.044371621979675153,
+          0.0528937870402655
+        ]
+      },
+      "power": {
+        "rate": 0.6701,
+        "count_for_rate": 6701,
+        "ci": [
+          0.6607861819115086,
+          0.679314661065861
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AD-P01",
+      "scenario": "effect_020",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0464,
+        "count_for_rate": 464,
+        "ci": [
+          0.04235985443445193,
+          0.05070687573986627
+        ]
+      },
+      "power": {
+        "rate": 0.3606,
+        "count_for_rate": 3606,
+        "ci": [
+          0.3511804773929884,
+          0.3701007715411988
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AD-P01",
+      "scenario": "person_sd_110",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.047,
+        "count_for_rate": 470,
+        "ci": [
+          0.0429344145449017,
+          0.05133193747462399
+        ]
+      },
+      "power": {
+        "rate": 0.8492,
+        "count_for_rate": 8492,
+        "ci": [
+          0.8420346168918768,
+          0.8561613691024748
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AD-P01",
+      "scenario": "item_sd_080",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0478,
+        "count_for_rate": 478,
+        "ci": [
+          0.0437007836878469,
+          0.052165064984417905
+        ]
+      },
+      "power": {
+        "rate": 0.8667,
+        "count_for_rate": 8667,
+        "ci": [
+          0.8598812543621507,
+          0.8733044023754887
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AD-P01",
+      "scenario": "trials_12",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0471,
+        "count_for_rate": 471,
+        "ci": [
+          0.04303019275338635,
+          0.05143609629473473
+        ]
+      },
+      "power": {
+        "rate": 0.692,
+        "count_for_rate": 6920,
+        "ci": [
+          0.6828465410287414,
+          0.7010415210412856
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AD-P01",
+      "scenario": "trials_40",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0464,
+        "count_for_rate": 464,
+        "ci": [
+          0.04235985443445193,
+          0.05070687573986627
+        ]
+      },
+      "power": {
+        "rate": 0.9957,
+        "count_for_rate": 9957,
+        "ci": [
+          0.9942122516069378,
+          0.9968863731751536
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AD-P01",
+      "scenario": "loss_015",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.049,
+        "count_for_rate": 490,
+        "ci": [
+          0.044850940815360466,
+          0.05341415459614056
+        ]
+      },
+      "power": {
+        "rate": 0.8371,
+        "count_for_rate": 8371,
+        "ci": [
+          0.8297144095453576,
+          0.8442887022944443
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-AD-P01",
+      "scenario": "joint_adverse",
+      "n": 60,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.051,
+        "count_for_rate": 510,
+        "ci": [
+          0.046769417099720156,
+          0.05549442726461984
+        ]
+      },
+      "power": {
+        "rate": 0.3426,
+        "count_for_rate": 3426,
+        "ci": [
+          0.3332953699362127,
+          0.351996377780017
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-STROKE-P02",
+      "scenario": "reference",
+      "n": 120,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0545,
+        "count_for_rate": 545,
+        "ci": [
+          0.0501311240363692,
+          0.05913054284056458
+        ]
+      },
+      "power": {
+        "rate": 0.877,
+        "count_for_rate": 8770,
+        "ci": [
+          0.8704027727293739,
+          0.883376788274077
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-STROKE-P02",
+      "scenario": "effect_030",
+      "n": 120,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0594,
+        "count_for_rate": 594,
+        "ci": [
+          0.05484604820151323,
+          0.06421259180231138
+        ]
+      },
+      "power": {
+        "rate": 0.6509,
+        "count_for_rate": 6509,
+        "ci": [
+          0.641464239706113,
+          0.6602478041338626
+        ]
+      },
+      "alpha_ci_pass": false,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-STROKE-P02",
+      "scenario": "effect_020",
+      "n": 120,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0543,
+        "count_for_rate": 543,
+        "ci": [
+          0.04993888361554702,
+          0.05892290731590974
+        ]
+      },
+      "power": {
+        "rate": 0.3447,
+        "count_for_rate": 3447,
+        "ci": [
+          0.33538121088781153,
+          0.3541093118212166
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-STROKE-P02",
+      "scenario": "person_sd_110",
+      "n": 120,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0556,
+        "count_for_rate": 556,
+        "ci": [
+          0.051188743637969054,
+          0.060272241691938386
+        ]
+      },
+      "power": {
+        "rate": 0.8435,
+        "count_for_rate": 8435,
+        "ci": [
+          0.8362290236123033,
+          0.8505703206222288
+        ]
+      },
+      "alpha_ci_pass": false,
+      "power_ci_pass": true,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-STROKE-P02",
+      "scenario": "item_sd_080",
+      "n": 120,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.054,
+        "count_for_rate": 540,
+        "ci": [
+          0.04965055460134518,
+          0.05861142249304879
+        ]
+      },
+      "power": {
+        "rate": 0.8517,
+        "count_for_rate": 8517,
+        "ci": [
+          0.8445820155176149,
+          0.8586124966908764
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-STROKE-P02",
+      "scenario": "trials_12",
+      "n": 120,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0497,
+        "count_for_rate": 497,
+        "ci": [
+          0.045522191449518315,
+          0.05414246549116655
+        ]
+      },
+      "power": {
+        "rate": 0.677,
+        "count_for_rate": 6770,
+        "ci": [
+          0.6677342101484579,
+          0.6861626065820283
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-STROKE-P02",
+      "scenario": "trials_40",
+      "n": 120,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0568,
+        "count_for_rate": 568,
+        "ci": [
+          0.05234307220028343,
+          0.06151717102488157
+        ]
+      },
+      "power": {
+        "rate": 0.9926,
+        "count_for_rate": 9926,
+        "ci": [
+          0.9907187670037917,
+          0.9941850707654758
+        ]
+      },
+      "alpha_ci_pass": false,
+      "power_ci_pass": true,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-STROKE-P02",
+      "scenario": "loss_015",
+      "n": 120,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0552,
+        "count_for_rate": 552,
+        "ci": [
+          0.050804096930127524,
+          0.05985713608945346
+        ]
+      },
+      "power": {
+        "rate": 0.8209,
+        "count_for_rate": 8209,
+        "ci": [
+          0.8132416923995983,
+          0.8283709436937265
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": true,
+      "rate_criteria_pass": true,
+      "fit_failures": null,
+      "qualified": null
+    },
+    {
+      "project": "MSC-STROKE-P02",
+      "scenario": "joint_adverse",
+      "n": 120,
+      "B_per_phase": 10000,
+      "alpha": {
+        "rate": 0.0489,
+        "count_for_rate": 489,
+        "ci": [
+          0.0447550672458314,
+          0.053310090859184395
+        ]
+      },
+      "power": {
+        "rate": 0.325,
+        "count_for_rate": 3250,
+        "ci": [
+          0.31582207206112023,
+          0.3342799441250497
+        ]
+      },
+      "alpha_ci_pass": true,
+      "power_ci_pass": false,
+      "rate_criteria_pass": false,
+      "fit_failures": null,
+      "qualified": null
+    }
+  ]
+}
