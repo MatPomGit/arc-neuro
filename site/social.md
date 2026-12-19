@@ -4,135 +4,135 @@ Przywiązanie, normy moralne, relacje i percepcja sprawczości.
 
 ---
 
-### **MSC-AAL-P06 — Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL**
+#### **MSC-AAL-P06 — Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL**
 
-Analiza wpływu eskalacji alarmów AAL na autonomię użytkownika, zaufanie i obciążenie opiekuna.
-
----
-
-### **MSC-ATTACH-P01 — Teoria dynamicznej regulacji przywiązania u dorosłych**
-
-Teoretyczne ujęcie przywiązania jako dynamicznej regulacji bliskości i bezpieczeństwa.
+Praca analizuje konsekwencje stopniowego zwiększania poziomu alarmów w systemach wspierających samodzielne życie. Celem jest ocena zależności między sposobem eskalacji, autonomią użytkownika, jego zaufaniem do systemu i obciążeniem osoby sprawującej opiekę.
 
 ---
 
-### **MSC-ATTACH-P02 — Identyfikowalność mechanizmów regulacji relacyjnej**
+#### **MSC-ATTACH-P01 — Teoria dynamicznej regulacji przywiązania u dorosłych**
 
-Ocena, czy dane o relacjach pozwalają rozróżnić konkurencyjne mechanizmy regulacji.
-
----
-
-### **MSC-ATTACH-P03 — Opracowanie i walidacja skali regulacji relacyjnej**
-
-Projekt walidacji skali regulacji relacyjnej, obejmujący jej strukturę i rzetelność.
+Artykuł proponuje dynamiczne ujęcie regulacji przywiązania u osób dorosłych, koncentrujące się na zmianach bliskości i poczucia bezpieczeństwa. Model teoretyczny ma umożliwić analizę relacji jako procesu zachodzącego w czasie oraz zależnego od sytuacji.
 
 ---
 
-### **MSC-ATTACH-P04 — Badanie podłużne predykcji zachowania w relacjach**
+#### **MSC-ATTACH-P02 — Identyfikowalność mechanizmów regulacji relacyjnej**
 
-Badanie wartości predykcyjnej zmian w regulacji relacyjnej w kolejnych pomiarach.
-
----
-
-### **MSC-ATTACH-P05 — Informacyjne braki danych i nieregularne interwały pomiaru przywiązania**
-
-Analiza wpływu nieregularnych interwałów pomiaru i braków danych na wnioski o przywiązaniu.
+Praca dotyczy identyfikowalności mechanizmów regulacji relacyjnej na podstawie obserwacji zachowania. Celem jest określenie, czy dostępne dane pozwalają rozróżnić konkurencyjne wyjaśnienia zmian w relacjach i jakie ograniczenia mają ich interpretacje.
 
 ---
 
-### **MSC-ATTACH-P06 — Rozdzielność bliskości i autonomii w różnych kontekstach**
+#### **MSC-ATTACH-P03 — Opracowanie i walidacja skali regulacji relacyjnej**
 
-Badanie odrębności bliskości i autonomii jako wymiarów regulacji zależnych od kontekstu.
-
----
-
-### **MSC-CR-P03 — Językowa dyfuzja norm w sieciach społecznych z AI**
-
-Modelowanie rozprzestrzeniania norm i sposobów formułowania ocen powstałych z udziałem AI.
+Projekt obejmuje opracowanie narzędzia pomiarowego do oceny regulacji w relacjach oraz analizę jego właściwości psychometrycznych. Szczególne znaczenie mają struktura mierzonego konstruktu, rzetelność uzyskiwanych wyników i zasadność ich interpretacji.
 
 ---
 
-### **MSC-CR-P09 — Porady AI, odpowiedzialność i relacje rówieśnicze**
+#### **MSC-ATTACH-P04 — Badanie podłużne predykcji zachowania w relacjach**
 
-Badanie związku porad AI z przypisywaniem odpowiedzialności i relacjami rówieśniczymi.
-
----
-
-### **MSC-PAIN-P01 — Od zasługiwania na cierpienie do narzucania wyrzeczeń innym: teoria**
-
-Analiza przejścia od akceptacji własnego cierpienia do oczekiwania wyrzeczeń od innych.
+Praca analizuje wartość zmian w regulacji relacyjnej rejestrowanych w kolejnych pomiarach jako predyktorów późniejszego zachowania. Badanie koncentruje się na zależnościach czasowych i możliwościach odróżniania zmian przejściowych od bardziej trwałych.
 
 ---
 
-### **MSC-PAIN-P02 — Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu**
+#### **MSC-ATTACH-P05 — Informacyjne braki danych i nieregularne interwały pomiaru przywiązania**
 
-Badanie związku lęku przed szczęściem i przyszłością z unikaniem osobistego kosztu.
-
----
-
-### **MSC-PAIN-P03 — Religijność, normy moralne, karanie i współczucie**
-
-Analiza związku religijności z normami moralnymi, współczuciem i skłonnością do karania.
+Badanie dotyczy wpływu nieregularnych odstępów między pomiarami oraz braków danych na wnioskowanie o procesach przywiązania. Analiza uwzględnia możliwość, że brak obserwacji sam w sobie wiąże się z mierzonym zachowaniem i wpływa na szacowane zależności.
 
 ---
 
-### **MSC-PAIN-P04 — Korekta faktów a normy moralne: warunkowa metaanaliza**
+#### **MSC-ATTACH-P06 — Rozdzielność bliskości i autonomii w różnych kontekstach**
 
-Synteza badań nad wpływem korekty faktów na oceny moralne, zależna od porównywalności źródeł.
-
----
-
-### **MSC-PAIN-P05 — Neuronaukowe wyjaśnianie krzywdy i granice wnioskowania odwrotnego**
-
-Analiza ograniczeń neuronaukowego wyjaśniania krzywdy, w tym wnioskowania odwrotnego.
+Praca bada, czy bliskość i autonomia stanowią rozdzielne wymiary regulacji relacyjnej oraz czy ich znaczenie zmienia się zależnie od sytuacji. Celem jest ocena, w jakim zakresie oba procesy można modelować niezależnie i interpretować w kontekście relacji.
 
 ---
 
-### **MSC-PAIN-P06 — Model agentowy karania i współczucia w sieciach społecznych**
+#### **MSC-CR-P03 — Językowa dyfuzja norm w sieciach społecznych z AI**
 
-Symulacja powstawania norm karania i współczucia w sieci oddziałujących agentów.
-
----
-
-### **MSC-PAIN-P07 — Eksperymentalne odróżnianie motywów ponoszenia osobistego kosztu**
-
-Projekt eksperymentu odróżniającego dobrowolne ponoszenie kosztu od presji społecznej.
+Projekt dotyczy modelowania rozprzestrzeniania norm oraz językowych sposobów formułowania ocen w sieciach społecznych z udziałem AI. Celem jest zrozumienie, w jaki sposób treści pochodzące z systemów AI mogą uczestniczyć w procesach społecznego przekazu norm.
 
 ---
 
-### **MSC-PAIN-P08 — Rozbieżność aktualizacji faktów i norm moralnych**
+#### **MSC-CR-P09 — Porady AI, odpowiedzialność i relacje rówieśnicze**
 
-Porównanie aktualizowania wiedzy o faktach oraz zmiany normatywnych ocen moralnych.
-
----
-
-### **MSC-PAIN-P09 — Polityki decyzyjne zależne od odpowiedzialności sprawcy**
-
-Analiza wpływu przypisanej odpowiedzialności sprawcy na wybór kary, pomocy lub przebaczenia.
+Badanie analizuje związek korzystania z porad AI z przypisywaniem odpowiedzialności za decyzje podejmowane w kontekście relacji rówieśniczych. Istotne jest rozróżnienie roli samej rekomendacji od oceny własnego udziału w decyzji oraz jej społecznych następstw.
 
 ---
 
-### **MSC-PAIN-P10 — Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji**
+#### **MSC-PAIN-P01 — Od zasługiwania na cierpienie do narzucania wyrzeczeń innym: teoria**
 
-Metodologiczny audyt błędów wnioskowania o poznaniu na podstawie danych neuronaukowych.
-
----
-
-### **MSC-SAPIENS-P01 — Reakcje psychologiczne na ucieleśnioną autonomię humanoida**
-
-Analiza psychologicznych reakcji na autonomię i sprawczość humanoida.
+Artykuł teoretyczny analizuje możliwe przejście od przekonania o zasadności własnego cierpienia do oczekiwania, że inni również powinni ponosić wyrzeczenia. Praca porządkuje mechanizmy powiązane z oceną kosztu, krzywdy i normatywnych obowiązków.
 
 ---
 
-### **MSC-SAPIENS-P02 — Walidacja miary postrzeganej sprawczości humanoida**
+#### **MSC-PAIN-P02 — Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu**
 
-Projekt narzędzia pomiaru postrzeganej sprawczości humanoida z oceną trafności.
+Projekt bada, jak lęk przed szczęściem i niepewność dotycząca przyszłości wiążą się z decyzjami wymagającymi poniesienia osobistego kosztu. Analiza ma pomóc odróżnić obawy związane z przewidywanymi konsekwencjami od ogólnej tendencji do unikania kosztów.
 
 ---
 
-### **MSC-SAPIENS-P03 — Odbiór zachowania humanoida na nagraniu wideo**
+#### **MSC-PAIN-P03 — Religijność, normy moralne, karanie i współczucie**
 
-Porównanie interpretacji zachowania humanoida podczas prezentacji nagrań wideo.
+Praca dotyczy związków religijności z ocenami moralnymi, współczuciem i skłonnością do karania. Celem jest rozpoznanie zależności między tymi konstruktami z uwzględnieniem ich odrębności, zamiast traktowania ich jako jednolitego wymiaru postaw.
+
+---
+
+#### **MSC-PAIN-P04 — Korekta faktów a normy moralne: warunkowa metaanaliza**
+
+Projekt syntezy badań dotyczy związku korekty błędnych informacji z ocenami moralnymi. Możliwość przeprowadzenia metaanalizy zależy od porównywalności dostępnych badań, stosowanych operacjonalizacji oraz jakości danych potrzebnych do oszacowania efektu.
+
+---
+
+#### **MSC-PAIN-P05 — Neuronaukowe wyjaśnianie krzywdy i granice wnioskowania odwrotnego**
+
+Praca analizuje możliwości i ograniczenia wykorzystywania danych neuronaukowych do wyjaśniania reakcji na krzywdę. Szczególną uwagę poświęca wnioskowaniu odwrotnemu, czyli wyprowadzaniu wniosków o procesach psychicznych z obserwowanych sygnałów neuronalnych.
+
+---
+
+#### **MSC-PAIN-P06 — Model agentowy karania i współczucia w sieciach społecznych**
+
+Projekt modeluje powstawanie i rozprzestrzenianie norm karania oraz współczucia w sieci oddziałujących agentów. Symulacje mają służyć analizie zależności między lokalnymi regułami podejmowania decyzji, strukturą interakcji i zbiorowymi wzorcami zachowania.
+
+---
+
+#### **MSC-PAIN-P07 — Eksperymentalne odróżnianie motywów ponoszenia osobistego kosztu**
+
+Praca przedstawia koncepcję eksperymentu pozwalającego odróżnić dobrowolne ponoszenie osobistego kosztu od decyzji podejmowanych pod wpływem presji społecznej. Celem jest rozpoznanie odmiennych motywów prowadzących do pozornie podobnych zachowań.
+
+---
+
+#### **MSC-PAIN-P08 — Rozbieżność aktualizacji faktów i norm moralnych**
+
+Badanie porównuje skłonność do aktualizowania przekonań o faktach ze zmianą ocen i norm moralnych po uzyskaniu nowych informacji. Projekt koncentruje się na rozdzieleniu modyfikacji wiedzy o sytuacji od zmiany sposobu jej normatywnego wartościowania.
+
+---
+
+#### **MSC-PAIN-P09 — Polityki decyzyjne zależne od odpowiedzialności sprawcy**
+
+Praca analizuje, jak przypisywany sprawcy zakres odpowiedzialności wiąże się z wyborem reakcji na krzywdę, takich jak kara, pomoc lub przebaczenie. Celem jest opis zależności między oceną odpowiedzialności a regułami podejmowania decyzji społecznych.
+
+---
+
+#### **MSC-PAIN-P10 — Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji**
+
+Audyt metodologiczny dotyczy błędów wnioskowania odwrotnego w interpretacji badań neurokognitywnych. Analiza ma pomóc rozróżniać dowody na związek sygnałów neuronalnych z procesami psychicznymi od nadmiernie szczegółowych wniosków o ich przyczynach.
+
+---
+
+#### **MSC-SAPIENS-P01 — Reakcje psychologiczne na ucieleśnioną autonomię humanoida**
+
+Projekt analizuje reakcje psychologiczne człowieka na zachowanie humanoida postrzeganego jako autonomiczny podmiot. Praca koncentruje się na związku sposobu działania robota z przypisywaniem mu sprawczości i interpretacją jego zachowania przez obserwatora.
+
+---
+
+#### **MSC-SAPIENS-P02 — Walidacja miary postrzeganej sprawczości humanoida**
+
+Praca dotyczy opracowania i walidacji miary postrzeganej sprawczości humanoida. Celem jest ocena, czy narzędzie pozwala mierzyć sposób, w jaki ludzie przypisują robotowi zdolność samodzielnego działania, oraz czy uzyskiwane wyniki są trafne i rzetelne.
+
+---
+
+#### **MSC-SAPIENS-P03 — Odbiór zachowania humanoida na nagraniu wideo**
+
+Badanie analizuje sposób odbioru zachowania humanoida prezentowanego na nagraniach wideo. Celem jest porównanie interpretacji obserwowanych działań i ocena, jak informacje dostępne w materiale wizualnym wpływają na przypisywanie robotowi sprawczości.
 
 ---
 

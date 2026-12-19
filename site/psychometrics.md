@@ -4,51 +4,51 @@ Rzetelność narzędzi, EEG, okulometria i synchronizacja danych.
 
 ---
 
-### **MSC-DERA-P01 — Struktura czynnikowa i trafność narzędzia DERA-HRI do oceny doświadczenia interakcji z humanoidem**
+#### **MSC-DERA-P01 — Struktura czynnikowa i trafność narzędzia DERA-HRI do oceny doświadczenia interakcji z humanoidem**
 
-Psychometryczna ocena skali doświadczeń interakcji z humanoidem, obejmująca trafność i rzetelność.
-
----
-
-### **MSC-EEG-P01 — Kandydat: publikacja metod oprogramowania EEG Neurolyze**
-
-Ocena odtwarzalności przetwarzania EEG i pochodzenia danych w oprogramowaniu analitycznym.
+Projekt dotyczy właściwości psychometrycznych narzędzia DERA-HRI, służącego do oceny doświadczenia interakcji człowieka z humanoidem. Analiza obejmuje strukturę czynnikową, trafność interpretacji wyników oraz rzetelność pomiaru poszczególnych wymiarów.
 
 ---
 
-### **MSC-EEG-P02 — Kandydat: walidacja techniczna urządzeń EEG w EEG Neurolyze**
+#### **MSC-EEG-P01 — Kandydat: publikacja metod oprogramowania EEG Neurolyze**
 
-Badanie technicznej jakości rejestracji EEG, stabilności próbkowania i błędów akwizycji.
-
----
-
-### **MSC-EYE-P01 — Trafność punktowego pomiaru spojrzenia z kamery Android: kalibracja i powtarzalność**
-
-Ocena trafności szacowania punktu spojrzenia z kamery telefonu przy zmianie kalibracji.
+Koncepcja publikacji metod opisuje sposób przetwarzania danych EEG w oprogramowaniu EEG Neurolyze. Nacisk położono na odtwarzalność analizy, możliwość prześledzenia pochodzenia danych i jednoznaczne dokumentowanie operacji wykonywanych na sygnale.
 
 ---
 
-### **MSC-EYE-P02 — Selektor jakości gaze przy zmianie telefonu i warunków**
+#### **MSC-EEG-P02 — Kandydat: walidacja techniczna urządzeń EEG w EEG Neurolyze**
 
-Projekt selektora jakości pomiarów spojrzenia przy zmianie telefonu i oświetlenia.
-
----
-
-### **MSC-EYE-P03 — Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków**
-
-Analiza stabilności klasyfikacji regionów spojrzenia w mobilnej grze 2D.
+Projekt dotyczy technicznej walidacji urządzeń EEG używanych z oprogramowaniem EEG Neurolyze. Analizuje stabilność próbkowania, jakość rejestracji oraz błędy akwizycji, które mogą wpływać na późniejsze przetwarzanie i interpretację sygnałów.
 
 ---
 
-### **MSC-EYE-P04 — Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia**
+#### **MSC-EYE-P01 — Trafność punktowego pomiaru spojrzenia z kamery Android: kalibracja i powtarzalność**
 
-Badanie wstrzymywania podpowiedzi w interfejsie przy niepewnych danych okulometrycznych.
+Badanie dotyczy trafności punktowego szacowania spojrzenia na podstawie obrazu z kamery telefonu z systemem Android. Analiza koncentruje się na wpływie kalibracji oraz powtarzalności pomiarów, istotnych dla zastosowania mobilnego śledzenia wzroku.
 
 ---
 
-### **MSC-SYNC-P04 — Przedziały niepewności synchronizacji smartfon–EEG przy dryfie i utracie pakietów**
+#### **MSC-EYE-P02 — Selektor jakości gaze przy zmianie telefonu i warunków**
 
-Ocena niepewności synchronizacji smartfonu i EEG przy dryfie zegara oraz utracie pakietów.
+Projekt obejmuje opracowanie selektora jakości pomiarów spojrzenia uzyskiwanych za pomocą telefonu. Celem jest ocena, czy można rozpoznać pomiary obarczone większą niepewnością przy zmianie urządzenia i oświetlenia oraz ograniczyć ich wpływ na dalszą analizę.
+
+---
+
+#### **MSC-EYE-P03 — Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków**
+
+Praca bada zgodność klasyfikacji obszarów spojrzenia w mobilnej grze 2D przy zmieniających się warunkach pomiaru. Istotne jest ustalenie, czy różnice techniczne wpływają na przypisanie punktu spojrzenia do regionu i porównywalność uzyskiwanych wyników.
+
+---
+
+#### **MSC-EYE-P04 — Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia**
+
+Projekt dotyczy adaptacyjnego interfejsu 2D wykorzystującego pomiar spojrzenia do proponowania podpowiedzi. Celem jest określenie, kiedy jakość dostępnych informacji uzasadnia reakcję interfejsu, a kiedy bardziej odpowiednie jest wstrzymanie adaptacji.
+
+---
+
+#### **MSC-SYNC-P04 — Przedziały niepewności synchronizacji smartfon–EEG przy dryfie i utracie pakietów**
+
+Badanie dotyczy wyznaczania przedziałów niepewności synchronizacji danych ze smartfonu i EEG przy dryfie zegarów oraz utracie pakietów. Celem jest ocena dokładności czasowego dopasowania zdarzeń i ograniczeń w analizie zależności między sygnałami.
 
 ---
 

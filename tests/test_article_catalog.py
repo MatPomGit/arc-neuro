@@ -13,7 +13,7 @@ from build_public_catalog import render_articles, render_pdf_section
 from validate_pages import reviewed_pdf, valid_pdf_registry
 CATALOG = json.loads((ROOT / "manuscripts/catalog.json").read_text(encoding="utf-8"))
 AREAS = {line["id"] for line in json.loads((ROOT / "config/research-lines.json").read_text(encoding="utf-8"))["lines"]}
-HEADING = re.compile(r"^### \*\*(MSC-[A-Z0-9]+-[PRS][0-9]+) — (.+)\*\*$", re.MULTILINE)
+HEADING = re.compile(r"^#### \*\*(MSC-[A-Z0-9]+-[PRS][0-9]+) — (.+)\*\*$", re.MULTILINE)
 
 
 def curated_articles(root, papers, areas):
@@ -26,7 +26,7 @@ def curated_articles(root, papers, areas):
         page = (root / "site" / (area + ".md")).read_text(encoding="utf-8")
         if re.search(r"slot-[0-9]+", page):
             raise AssertionError("Anonymous article slot")
-        headings = list(re.finditer(r"^### .+$", page, re.MULTILINE))
+        headings = list(re.finditer(r"^#{2,6} .+$", page, re.MULTILINE))
         if page.count("\n---\n\n") != len(headings) + 1:
             raise AssertionError("Missing or extra public article separator: " + area)
         if "\n---\n\n[Pozostałe obszary]" not in page:
@@ -38,6 +38,9 @@ def curated_articles(root, papers, areas):
             if not match:
                 raise AssertionError("Invalid public article heading")
             ident, title = match.groups()
+            description = page[heading.end():].split("\n---\n\n", 1)[0].strip()
+            if not 200 <= len(description) <= 300 or len(description) <= len(title) or "\n" in description:
+                raise AssertionError("Invalid public article description length or paragraph: " + ident)
             record = by_id.get(ident)
             if ident in seen or not record or (record["area"], record["title"]) != (area, title):
                 raise AssertionError("Inconsistent public article: " + ident)
