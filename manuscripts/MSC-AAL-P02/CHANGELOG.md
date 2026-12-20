@@ -1,5 +1,10 @@
 # Historia zmian MSC-AAL-P02
 
+## 0.2.0 (2026-12-20)
+
+- Rozszerzenie manuskryptu o formalną analizę wrażliwości informacji GLS, pięć liczebności i trzy hipotetyczne poziomy SD; 40 000 losowań projektu.
+- Zachowano protokół, H1/H2, planistyczne 20/60 i status koncepcji; finalne N wymaga pilotażu oraz kalibracji REML.
+
 ## 0.1.14 (2026-12-15)
 
 - Częściowa korekta językowa A1–A3 i typograficzna A4: neutralny tytuł, składnia, terminologia, zapis jednostek.

@@ -128,3 +128,7 @@ Generator allocation_schedule i jego testy już istnieją w main. Wykonano pierw
 ## T04. Integracja sesji z GUI (2026-12-14)
 
 [Panel i Session](protocol/T04_qualification.md#8-integracja-sesji-z-gui-2026-12-14), [testy](tests/test_session_gui.py): 6/6 PASS lokalnie bez pominięć, cztery próby, stała geometria, odblokowanie po 30 s, oceny co 5 pkt/null, zamknięcie w trzech fazach, timeout, awaria transakcji i odzyskanie. Pełny CI nowego HEAD wymagany. Pozostają trening, ukrycie przydziału, język skali, plan danych, ST-06, zgody, pilotaż i finalna kalibracja. T04 nieukończone; LMM-01 bez zmian.
+
+## T04. Wrażliwość precyzji GLS-01 (2026-12-20)
+
+[Kalibracja i odtwarzanie](protocol/T04_calibration.md#t04-analiza-wrażliwości-precyzji-gls-01-2026-12-20), [wyniki](protocol/T04_precision_oracle01.json): 40 000 hipotetycznych układów przydziału i braków; 60 komórek wrażliwości. Przy SD 20 pkt i utracie 20% osób / 5% ocen model o znanej kowariancji wskazuje 100 zamiast 60 rekrutowanych jako najmniejszą rozpatrywaną liczebność spełniającą robocze kryterium. Nie jest to finalny dobór N. Manuskrypt 0.2.0, T04 bez zmiany statusu. Następny krok: odbiór treningu i ukrycia przydziału, weryfikacja języka Mental Demand, kwalifikacja ST-06 i zgody; po niezależnym pilotażu kalibracja docelowego REML z niepewnością parametrów oraz kontrolą pokrycia. Bez nowych danych empirycznych.

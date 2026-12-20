@@ -26,7 +26,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.14, 2026-12-15}
+\date{Szkic naukowy, wersja 0.2.0, 2026-12-20}
 
 \begin{document}
 
@@ -34,7 +34,7 @@
 
 \begin{abstract}
 
-Celem projektowanego badania jest oszacowanie wpływu adaptacji kontekstowej interfejsu inteligentnego domu na subiektywne wymagania umysłowe użytkownika. Model teoretyczny uwzględnia dwa konkurencyjne mechanizmy poznawcze: ograniczenie kosztu wyszukiwania informacji oraz zwiększenie kosztu ponownej orientacji po zmianie organizacji interfejsu. Zaproponowano eksperyment wewnątrzosobniczy w schemacie $2\times 2$, obejmujący wariant interfejsu i złożoność zadania. Proponowanym wskaźnikiem pierwszorzędowym jest ocena wymagań umysłowych (Mental Demand) narzędzia NASA-TLX. Wskaźniki drugorzędowe obejmują czas wykonania, liczbę błędów krytycznych oraz ukończenie zadania. Przeprowadzono techniczną weryfikację demonstratora oraz wstępną symulacyjną analizę precyzji estymacji. Wszystkie 29 testów automatycznych zakończyło się powodzeniem. Nie przeprowadzono badania z udziałem uczestników; protokół i miara pierwszorzędowa wymagają zatwierdzenia.
+Celem projektowanego badania jest oszacowanie wpływu adaptacji kontekstowej interfejsu inteligentnego domu na subiektywne wymagania umysłowe użytkownika. Model teoretyczny uwzględnia dwa konkurencyjne mechanizmy poznawcze: ograniczenie kosztu wyszukiwania informacji oraz zwiększenie kosztu ponownej orientacji po zmianie organizacji interfejsu. Zaproponowano eksperyment wewnątrzosobniczy w schemacie $2\times 2$, obejmujący wariant interfejsu i złożoność zadania. Proponowanym wskaźnikiem pierwszorzędowym jest ocena wymagań umysłowych (Mental Demand) narzędzia NASA-TLX. Wskaźniki drugorzędowe obejmują czas wykonania, liczbę błędów krytycznych oraz ukończenie zadania. Przeprowadzono techniczną weryfikację demonstratora oraz analizę wrażliwości precyzji. Przy hipotetycznym odchyleniu standardowym kontrastu 15 punktów plan 60 rekrutowanych osób spełniał robocze kryterium precyzji w modelu o znanej kowariancji; przy odchyleniu 20 punktów i założonej utracie danych konieczne było rozważenie większej liczebności. We wcześniejszej weryfikacji technicznej wszystkie 29 testów automatycznych zakończyło się powodzeniem. Nie przeprowadzono badania z udziałem uczestników; protokół i miara pierwszorzędowa wymagają zatwierdzenia.
 
 \end{abstract}
 
@@ -331,6 +331,39 @@ W zachowanym zbiorze 480 czasów kroków technicznych mediany w ośmiu komórkac
 Dla kompletnych obserwacji przyjęto uproszczony kontrast uczestnika równy średniej różnic A minus S w obu poziomach złożoności. W symulacji rozkładu wariancji tego kontrastu (20\,000 iteracji na kombinację, ziarno 20261209) przy hipotetycznym odchyleniu standardowym 15 punktów i kompletnych danych 48 uczestników mediana oraz 90. percentyl połowy szerokości 95-procentowego przedziału ufności wyniosły 4,32 i 4,91 punktu. Przy odchyleniu standardowym 20 punktów nawet 64 kompletne obserwacje uczestników dawały 90. percentyl 5,55 punktu. Nie są to dane uczestników, oszacowania efektu ani zatwierdzone liczebności próby. Próg 5 punktów przyjęto następnie jako roboczą różnicę projektową i cel precyzji, nie zwalidowaną granicę kliniczną. Symulacja zakłada niezależne normalne kontrasty, kompletność danych i nie obejmuje pełnej struktury modelu mieszanego.
 
 Kod, parametry i dowody powyższych obliczeń zachowano w dokumentacji technicznej badania i protokole kalibracji projektowej T04 (rewizja 2dcd91a72b12 z 13 grudnia 2026 r.). Wyniki pochodzą z udokumentowanych prac technicznych i obliczeń projektowych, nie z nowej akwizycji.
+
+\subsection{Wrażliwość precyzji na zmienność i braki obserwacji}
+
+Aby ocenić odporność planowanej liczebności na założenia projektowe, przeanalizowano informację statystyczną dla kontrastu H1 przy znanej macierzy kowariancji. Dla uczestnika $i$ niech $X_i$ oznacza macierz efektów stałych ograniczoną do dostępnych ocen, a $V_i$ odpowiadającą macierz kowariancji. Wówczas projektowa wariancja kontrastu $\boldsymbol{h}^{\mathsf T}\widehat{\boldsymbol{\beta}}$ wynosi
+\[
+\operatorname{Var}_{\mathrm{GLS}}(\widehat{\Delta}\mid X,V)=
+\boldsymbol{h}^{\mathsf T}
+\left(\sum_i X_i^{\mathsf T} V_i^{-1}X_i\right)^{-1}
+\boldsymbol{h},
+\]
+gdzie $\boldsymbol{h}$ przypisuje wagę 1 współczynnikowi adaptacji oraz $1/2$ interakcji adaptacji ze złożonością, a pozostałym współczynnikom wagę 0. W modelu odniesienia $V_i=64\boldsymbol{1}\boldsymbol{1}^{\mathsf T}+64\boldsymbol{a}_i\boldsymbol{a}_i^{\mathsf T}+161I$ w jednostkach pkt$^2$, co odpowiada SD kontrastu uczestnika równemu 15 punktów przed zaokrągleniem i obcięciem ocen. Dla SD 20 i 25 punktów wszystkie składniki wariancji skalowano proporcjonalnie.
+
+Wylosowano 40\,000 konfiguracji projektowych z wykorzystaniem istniejącego generatora bloków Williamsa i rotacji scenariuszy. Uwzględniono pięć liczebności rekrutowanych (40, 60, 80, 100, 120) oraz cztery kombinacje niezależnej utraty całych osób i pojedynczych ocen wśród pozostałych uczestników (MCAR), po 2000 replikacji na kombinację. Dla każdej konfiguracji porównano trzy hipotetyczne poziomy SD. Oceniano odsetek replikacji, w których obliczona połowa szerokości normalnego 95-procentowego przedziału ufności nie przekroczyła 5 punktów.
+
+\begin{table}[htbp]
+\centering
+\caption{Najmniejsze N w rozważanej siatce osiągające cel precyzji w co najmniej 90\% replikacji przy znanej kowariancji.}
+\label{tab:precision-oracle}
+\begin{tabular}{lrrr}
+\hline
+Brak osób / ocen & SD 15 & SD 20 & SD 25 \\
+\hline
+0\% / 0\%   & 40 & 80 & 100 \\
+20\% / 0\%  & 60 & 100 & $>120$ \\
+10\% / 3\%  & 60 & 80 & 120 \\
+20\% / 5\%  & 60 & 100 & $>120$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Przy utracie 20\% osób i 5\% ocen oraz N=60, 90. percentyl połowy szerokości przedziału wyniósł odpowiednio 4,59; 6,12 i 7,65 pkt dla SD 15, 20 i 25. Przy SD 20 pkt i N=80 kryterium spełniło 791 z 2000 replikacji, a przy N=100 wszystkie 2000. Przy SD 25 pkt i N=120 kryterium spełniło jedynie 228 z 2000 replikacji. Analiza ta wskazuje warunki, w których plan rekrutacji 60 osób wymaga ponownego rozpatrzenia, nie zaś końcową liczebność.
+
+Znana macierz kowariancji jest założeniem upraszczającym. Analiza nie obejmuje estymacji komponentów wariancji, korekty stopni swobody, ograniczenia i zaokrąglenia skali ani mechanizmów MAR i MNAR. Nie wyznacza mocy testu H1 i nie stanowi gwarancji rzeczywistej precyzji. Ostateczne N zostanie wyznaczone przed badaniem głównym na podstawie parametrów niezależnego pilotażu oraz symulacji docelowego modelu mieszanego z kontrolą pokrycia przedziałów.
 
 \subsection{Stan dowodów empirycznych}
 

@@ -87,3 +87,31 @@ Parametry wyłącznie hipotetyczne: SD interceptu 8, niezależnego nachylenia A 
 | 10% / 3% | 19/20 | 48 | 4,094 / 4,565 | 19/20 |
 
 Odtworzenie: OPENBLAS_NUM_THREADS=1 python manuscripts/MSC-AAL-P02/protocol/precision_lmm.py --n 60 --reps 20 --seed 20261214. Nie sumować próby technicznej 5 replikacji ani przerwanego przebiegu 100 replikacji z partią 01. Wynik wstępny potwierdza wykonalność procedury, nie kryterium doboru N. Małe B, dwa nieudane dopasowania, brak parametrów pilotażowych, ograniczenie do MCAR i przedziałów Walda. Przed finalnym N wymagana kalibracja po pilotażu, ocena niepewności parametrów i docelowa metoda CI. Nie powtarzać tej partii dla uzyskania większego B; następne partie powinny mieć odrębne ziarna i zachować checkpointy. T04 nadal nieukończone; bez zmiany statusu, zgód i hipotez.
+
+
+## T04. Analiza wrażliwości precyzji GLS-01 (2026-12-20)
+
+Celem jest ocena, czy plan 20/60 pozostaje realistyczny przy większej hipotetycznej zmienności i utracie ocen. To pomocniczy benchmark projektowy przed pilotażem, a nie zastąpienie estymacji REML, wybór ostatecznego N ani weryfikacja H1. Zachowano hierarchię hipotez, estymand i status protokołu.
+
+Wykorzystano dokładnie macierz efektów stałych i generator przydziału z partii LMM-01. Dla każdej osoby i maski dostępnych obserwacji obliczono informację X_iᵀ V_i⁻¹ X_i, z macierzami ograniczonymi do dostępnych okresów. Założono niezależne efekty losowe interceptu i nachylenia A (SD=8 i 8) oraz reszty o wariancji 161 pkt². Macierz V = 64·11ᵀ + 64·aaᵀ + 161·I odtwarza SD kontrastu D równy 15 pkt przed zaokrągleniem i obcięciem skali. Dla SD 20 i 25 wszystkie składniki wariancji pomnożono przez (SD/15)²; proporcje pozostają stałe. Połowa szerokości normalnego 95% CI to 1,96·sqrt(hᵀ (Σ X_iᵀ V_i⁻¹ X_i)⁻¹ h), gdzie h definiuje kontrast H1. Macierz ma obejmować okres, sekwencję, doświadczenie i dwa kontrasty scenariuszy; przy braku zmienności doświadczenia pomija się wyłącznie tę kolumnę. Nie generowano ocen uczestników. Wartości średnich efektów nie mają wpływu na informację w tym modelu, lecz nie wolno przenosić tej własności na ograniczoną skalę lub nieignorowalne braki.
+
+Siatka: N rekrutowanych 40, 60, 80, 100, 120; SD(D) 15, 20, 25 pkt; niezależna utrata całej osoby 0%, 20%, 10%, 20% oraz ocen wśród pozostałych uczestników 0%, 0%, 3%, 5% odpowiednio. Na każdą parę N i mechanizmu braków losowano 2000 projektów (łącznie 40 000), z odrębnymi losowaniami przydziału i doświadczeniem Bernoulli(0,5). Te same maski stosowano dla trzech SD, aby uzyskać porównywalną analizę wrażliwości. Nieudana identyfikacja kontrastu oznacza nieosiągnięcie celu. W 40 000 losowaniach nie stwierdzono deficytu rzędu. Kryterium: połowa CI ≤5 pkt w co najmniej 90% replikacji (w rekordach również 95% przedział Wilsona dla niepewności Monte Carlo).
+
+Najmniejsze N w badanej siatce osiągające kryterium w modelu o znanej kowariancji (nie finalne N):
+
+| Brak osób / ocen | SD 15 | SD 20 | SD 25 |
+| --- | ---: | ---: | ---: |
+| 0% / 0% | 40 | 80 | 100 |
+| 20% / 0% | 60 | 100 | >120 |
+| 10% / 3% | 60 | 80 | 120 |
+| 20% / 5% | 60 | 100 | >120 |
+
+W przypadku 20% utraty osób i 5% utraty pojedynczych ocen przy N=60 p90 połowy CI wyniosły 4,59; 6,12; 7,65 pkt dla SD 15, 20, 25. Dla SD 20, N=80 cel osiągnięto w 791/2000, a N=100 w 2000/2000 replikacjach. Dla SD 25, N=120 cel osiągnięto tylko w 228/2000. Wniosek: 60 rekrutowanych stanowi roboczy punkt odniesienia jedynie w zakresie mniejszej zmienności. W większej zmienności rozważyć rozszerzenie rekrutacji, zmianę projektu lub jawne ograniczenie celu precyzji przed badaniem głównym. Warunki T04 bez zmian.
+
+Model zna prawdziwą kowariancję, pomija jej estymację, zaokrąglenie i ograniczenie ocen 0–100 oraz braki MAR/MNAR. Nie stanowi gwarantowanej dolnej granicy empirycznej szerokości CI. Przed ustaleniem N wymagane są SD i rozkład ocen z niezależnego pilotażu, symulacja docelowego REML z niepewnością parametrów, weryfikacja pokrycia CI i braki zależne od obserwowanych danych oraz analiza wrażliwości MNAR. Niezależnie od wyniku nie zmieniać liczebności na podstawie istotności H1.
+
+Reprodukcja (Python 3.12.16; NumPy 2.3.5; SciPy 1.17.0; bez statsmodels w tym trybie):
+```sh
+OPENBLAS_NUM_THREADS=1 python manuscripts/MSC-AAL-P02/protocol/precision_lmm.py --oracle-grid --reps 2000 --seed 20261220 > /tmp/aal-oracle.json
+```
+[Pełne wyniki](T04_precision_oracle01.json), SHA-256 `5d3fe5412997ea2d04fd965dab9eed07b0dec4e4a822a2eef78fbaac12f39d1b`. Odczyt kodu bazowego na SHA `2d52cf69520509a3c412d040b99ba5f75415a611`; sprawdzono 240 niepustych macierzy informacji względem bezpośredniego XᵀV⁻¹X, osobliwość i stałe doświadczenie, kontrast z bezpośredniego odwrócenia pełnej macierzy, deterministyczność małej partii i kompletność 60 komórek: PASS. Historycznej partii REML nie powtarzano (statsmodels niedostępny lokalnie).
