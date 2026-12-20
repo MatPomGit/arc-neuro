@@ -128,3 +128,27 @@ Generator allocation_schedule i jego testy już istnieją w main. Wykonano pierw
 ## T04. Integracja sesji z GUI (2026-12-14)
 
 [Panel i Session](protocol/T04_qualification.md#8-integracja-sesji-z-gui-2026-12-14), [testy](tests/test_session_gui.py): 6/6 PASS lokalnie bez pominięć, cztery próby, stała geometria, odblokowanie po 30 s, oceny co 5 pkt/null, zamknięcie w trzech fazach, timeout, awaria transakcji i odzyskanie. Pełny CI nowego HEAD wymagany. Pozostają trening, ukrycie przydziału, język skali, plan danych, ST-06, zgody, pilotaż i finalna kalibracja. T04 nieukończone; LMM-01 bez zmian.
+
+## T04. Wrażliwość precyzji GLS-01 (2026-12-20)
+
+[Kalibracja i odtwarzanie](protocol/T04_calibration.md#t04-analiza-wrażliwości-precyzji-gls-01-2026-12-20), [wyniki](protocol/T04_precision_oracle01.json): 40 000 hipotetycznych układów przydziału i braków; 60 komórek wrażliwości. Przy SD 20 pkt i utracie 20% osób / 5% ocen model o znanej kowariancji wskazuje 100 zamiast 60 rekrutowanych jako najmniejszą rozpatrywaną liczebność spełniającą robocze kryterium. Nie jest to finalny dobór N. Manuskrypt 0.2.0, T04 bez zmiany statusu. Następny krok: odbiór treningu i ukrycia przydziału, weryfikacja języka Mental Demand, kwalifikacja ST-06 i zgody; po niezależnym pilotażu kalibracja docelowego REML z niepewnością parametrów oraz kontrolą pokrycia. Bez nowych danych empirycznych.
+
+
+## E1.1–E1.6. Rozbudowa manuskryptu (2026-12-20)
+
+Wersja 0.3.0: N=60 i niezależny pilotaż 20, bez dalszego doboru N (zastępuje wcześniejsze wskazania zwiększania N). E1.1: formalizacja kontekstu i mechanizmu selekcji; E1.2: model kosztów i warunków brzegowych; E1.3: architektura i maszyna stanów z niezmiennikami; E1.4: algorytm i scenariusze, dwie grafiki wektorowe w main.tex; E1.5: kowariancja LMM, interpretacja kontrastów i braków; E1.6: dyskusja, ograniczenia i bibliografia (15 źródeł). Bez modyfikacji hipotez, protokołu poza ustaleniem N, kodu demonstratora lub dowodów historycznych. Stan IDEA, protocol_frozen=false. Następny etap: E1.7 – kompilacja, kontrola wizualna i recenzja merytoryczna oraz kwalifikacja przed pilotażem; bez kolejnej optymalizacji N.
+
+
+## E1.7. Pogłębienie podstaw naukowych i weryfikacja operacjonalizacji (2026-12-20)
+
+Wersja 0.4.0. Pełne teksty sprawdzone w zakresie konkretnych twierdzeń (nie pełny przegląd systematyczny):
+
+| Źródło i lokator | Zweryfikowana przesłanka i granica zastosowania |
+| --- | --- |
+| [Findlater i in. 2009](https://www.cs.ubc.ca/labs/edapt/papers/findlater2009.pdf), Study 2, Discussion, s. 1662–1663 | Wyróżnienie bez relokacji, preferencje i brak wyraźnej ogólnej przewagi czasowej względem statycznego menu; nie Mental Demand. |
+| [Gajos i in. 2008](https://www.eecs.harvard.edu/~kgajos/papers/2008/kgajos-chi08-predictability.pdf), Experiment/Results, Table 1 | Trafność i przewidywalność jako różne manipulacje, 50/70%, satysfakcja i czas. Nie potwierdzają H1 w domu. |
+| [Hollender i in. 2010](https://doi.org/10.1016/j.chb.2010.05.031), s. 1284–1285, rys. 1–2 | Rozróżnienie wymagań wynikających z narzędzia i zadania w dydaktyce; analogia do Smart Home, nie pomiar składowych obciążenia. |
+| [Horvitz 1999](https://www.erichorvitz.com/chi99horvitz.pdf), Principles for mixed-initiative UI | Znaczenie niepewności intencji i kosztów automatycznej pomocy; inspiracja do osobnego modelu selekcji i korzyści netto. |
+| [NASA-TLX v1.0](https://www.nasa.gov/wp-content/uploads/2026/03/nasa-tlx-v1-0-searchable-text-and-forms.pdf), dodatek A, s. 13, sekcja 2.3 | Definicja Mental Demand i kotwice; polski projekt instrukcji wymaga odbioru językowego. |
+
+Rozwinięto formalizację i interpretację kontrastów oraz przygotowano roboczą instrukcję w T04_qualification.md. Poprzednia wersja 0.3.0: [CI #50659736928](https://github.com/MatPomGit/arc-neuro/actions/runs/50659736928), oba zadania HEAD/merge PASS, w tym kompilacja wszystkich szkiców i testy GUI. Nie dowodzi to poprawności wizualnej PDF ani wyników empirycznych. Ponowny CI dla 0.4.0 konieczny. N=60, pilotaż 20, brak optymalizacji N. Decyzja REVISE redakcyjna do odbioru składu, HOLD naukowa dla pomiarów do kwalifikacji, odbioru językowego i zgód. Następny etap E1.8: odbiór treningu/ukrycia przydziału i techniczna kwalifikacja przed pilotażem; bez uczestników do zatwierdzenia bramek.
