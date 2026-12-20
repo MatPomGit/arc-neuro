@@ -1,5 +1,11 @@
 # Historia zmian MSC-AAL-P02
 
+## 0.4.0 (2026-12-20)
+
+- E1.7: pogłębiono analizę mechanizmu selekcji przy nierównych priorytetach i nietrafnych wskazówkach, wyprowadzono próg selekcji oraz macierz kontrastów i ich kowariancji.
+- Zweryfikowano pełne teksty Findlater i in., Gajos i in., Hollender i in., Horvitz oraz podręcznik NASA-TLX (lokatory w ROADMAP). Uzupełniono bibliografię do 18 pozycji oraz rozróżnienie między satysfakcją, przewidywalnością, wydajnością i wymaganiami umysłowymi.
+- Opracowano roboczą instrukcję Mental Demand do niezależnego odbioru językowego przed pilotażem. Bez zmiany hipotez, estymandu, N=60, pilotażu 20 ani statusu badania. 
+
 ## 0.3.0 (2026-12-20)
 
 - E1.1–E1.6: formalny model selekcji, bilans kosztów, maszyna stanów, architektura, algorytm, dwie grafiki TikZ, tabela scenariuszy i interpretacja rozbieżnych wyników.

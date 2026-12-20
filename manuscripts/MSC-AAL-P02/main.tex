@@ -28,7 +28,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.3.0, 2026-12-20}
+\date{Szkic naukowy, wersja 0.4.0, 2026-12-20}
 
 \begin{document}
 
@@ -36,7 +36,7 @@
 
 \begin{abstract}
 
-Celem projektowanego badania jest oszacowanie wpływu adaptacji kontekstowej interfejsu inteligentnego domu na subiektywne wymagania umysłowe użytkownika. Model teoretyczny uwzględnia dwa konkurencyjne mechanizmy poznawcze: ograniczenie kosztu wyszukiwania informacji oraz zwiększenie kosztu ponownej orientacji po zmianie organizacji interfejsu. Zaproponowano eksperyment wewnątrzosobniczy w schemacie $2\times 2$, obejmujący wariant interfejsu i złożoność zadania. Proponowanym wskaźnikiem pierwszorzędowym jest ocena wymagań umysłowych (Mental Demand) narzędzia NASA-TLX. Wskaźniki drugorzędowe obejmują czas wykonania, liczbę błędów krytycznych oraz ukończenie zadania. Przeprowadzono techniczną weryfikację demonstratora oraz analizę wrażliwości precyzji. Badanie główne zaplanowano dla 60 osób, a niezależny pilotaż dla 20. Formalizacja obejmuje deterministyczną maszynę stanów, regułę wyróżniania i ilustracyjny model selekcji wzrokowej. Wcześniejsza analiza precyzji wskazuje na zależność niepewności oszacowań od zmienności kontrastu i braków danych przy ustalonej liczebności. We wcześniejszej weryfikacji technicznej wszystkie 29 testów automatycznych zakończyło się powodzeniem. Nie przeprowadzono badania z udziałem uczestników; protokół i miara pierwszorzędowa wymagają zatwierdzenia.
+Celem projektowanego badania jest oszacowanie wpływu adaptacji kontekstowej interfejsu inteligentnego domu na subiektywne wymagania umysłowe użytkownika. Model teoretyczny uwzględnia dwa konkurencyjne mechanizmy poznawcze: ograniczenie kosztu wyszukiwania informacji oraz zwiększenie kosztu kontroli wskazówki i ponownej orientacji. Zaproponowano eksperyment wewnątrzosobniczy w schemacie $2\times 2$, obejmujący wariant interfejsu i złożoność zadania. Proponowanym wskaźnikiem pierwszorzędowym jest ocena wymagań umysłowych (Mental Demand) narzędzia NASA-TLX. Wskaźniki drugorzędowe obejmują czas wykonania, liczbę błędów krytycznych oraz ukończenie zadania. Przeprowadzono techniczną weryfikację demonstratora oraz analizę wrażliwości precyzji. Badanie główne zaplanowano dla 60 osób, a niezależny pilotaż dla 20. Formalizacja obejmuje deterministyczną maszynę stanów, regułę wyróżniania i ilustracyjny model selekcji wzrokowej. Wcześniejsza analiza precyzji wskazuje na zależność niepewności oszacowań od zmienności kontrastu i braków danych przy ustalonej liczebności. We wcześniejszej weryfikacji technicznej wszystkie 29 testów automatycznych zakończyło się powodzeniem. Nie przeprowadzono badania z udziałem uczestników; protokół i miara pierwszorzędowa wymagają zatwierdzenia.
 
 \end{abstract}
 
@@ -73,6 +73,8 @@ Ograniczona pojemność krótkotrwałego przechowywania informacji, analizowana 
 Teoria zasobów wielorakich Wickensa (\citeyear{ref10}) pozwala rozpatrywać konkurencję między czynnościami angażującymi podobne zasoby przetwarzania. W proponowanym zastosowaniu wyszukiwanie wzrokowe, interpretacja stanu urządzenia i wybór polecenia mogą konkurować o zasoby uwagowe. Zmniejszenie liczby widocznych elementów nie musi jednak zmniejszać tej konkurencji, jeżeli wymaga dodatkowego przeszukiwania kolejnych ekranów. Jest to przewidywanie wynikające z zastosowania teorii do projektowanego zadania, a nie wynik pomiaru zasobów uwagowych w Smart Home.
 
 \textcite{ref07} opisują odciążenie poznawcze jako wykorzystanie działań i zasobów zewnętrznych do zmiany wymagań poznawczych czynności. Kontekstowe eksponowanie istotnych funkcji może umożliwiać użytkownikowi korzystanie z informacji dostępnej w środowisku zamiast samodzielnego utrzymywania sekwencji operacji w pamięci. Automatyczne dostosowanie interfejsu nie jest jednak samo w sobie dowodem zachowania polegającego na odciążeniu poznawczym. Weryfikacja tego mechanizmu wymagałaby obserwacji strategii użytkownika oraz porównania wymagań poznawczych przy równoważnych celach zadania.
+
+W pracach integrujących teorię obciążenia poznawczego (CLT) z projektowaniem interakcji \textcite{ref16} rozróżniają obciążenie związane z konstrukcją materiału dydaktycznego i obciążenie wynikające z obsługi samego narzędzia. W środowisku inteligentnego domu analogiczne rozróżnienie dotyczy konieczności ustalenia celu i wykonania sekwencji działań oraz dodatkowej pracy związanej z odnalezieniem właściwych funkcji. Analogia ma charakter funkcjonalny: obsługa urządzeń nie jest zadaniem uczenia się w ścisłym sensie CLT. Nie można z różnicy ocen Mental Demand wyznaczyć osobno żadnej z tych składowych. Projekt kontroluje wymagania formalne zadania w obrębie scenariusza, a nie indywidualną trudność poznawczą. Doświadczony użytkownik może bowiem wykonywać trzy połączone czynności jako jeden opanowany schemat, podczas gdy początkujący musi osobno ustalać znaczenie kolejnych kontrolek. W tym sensie złożoność strukturalna jest manipulacją eksperymentalną, a nie bezpośrednim pomiarem wykorzystania pamięci roboczej.
 
 \subsection{Adaptacja interfejsu i przewidywalność działania}
 
@@ -135,6 +137,26 @@ Dla zadania o $m$ kolejnych etapach można zapisać postulowany bilans różnic 
 
 W przyszłym systemie z niepewnym rozpoznaniem kontekstu można rozpatrywać prawdopodobieństwo trafności $\rho$, korzyść trafnej sugestii $B>0$, koszt błędnej sugestii $C>0$ i koszt samego wyróżnienia $k\geq0$. Oczekiwana korzyść w uproszczonym modelu wynosi $\rho B-(1-\rho)C-k$, dodatnia dla $\rho>(C+k)/(B+C)$. Gdy $k\geq B$, wyróżnienie nie daje dodatniej oczekiwanej korzyści nawet przy pełnej trafności. To argument projektowy dotyczący H3a, nie algorytm wdrożony w demonstratorze ani estymowana funkcja użyteczności.
 
+\subsection{Selekcja trafna i nietrafna przy nierównych priorytetach}
+
+Model \eqref{eq:selection} można uogólnić bez zakładania jednakowych użyteczności kontrolek. Niech $p=p_S(j^*)$ będzie wyjściowym prawdopodobieństwem wyboru właściwego elementu, a $h=p_S(j_w)$ prawdopodobieństwem wyboru innego elementu. Dla $z=e^\lambda$ otrzymujemy
+\[
+ p_T=\frac{zp}{1+(z-1)p},\qquad
+ p_W=\frac{p}{1+(z-1)h},
+\]
+gdzie $p_T$ jest prawdopodobieństwem wyboru celu po jego wyróżnieniu, a $p_W$ po wyróżnieniu niewłaściwego elementu $j_w\ne j^*$. Dla $\lambda>0$, $0<p<1$ i $h>0$ zachodzi $p_T>p>p_W$. Jeżeli wskazówka jest trafna z prawdopodobieństwem $\rho$, a przy błędzie wyróżnia ustalony element $j_w$, to średnia szansa wyboru celu wynosi
+\[
+ \bar p_A=\rho p_T+(1-\rho)p_W .
+\]
+Przewaga nad statycznym interfejsem zachodzi, gdy
+\[
+ \rho>\rho_{\mathrm{sel}}=\frac{p-p_W}{p_T-p_W}
+ =\frac{h[1+(z-1)p]}{h+(1-p)+(z-1)h}.
+\]
+W przypadku jednakowych priorytetów czterech elementów ($p=h=1/4$) próg wynosi $1/4$ dla każdego $\lambda>0$. Przy $\lambda=0$ wszystkie trzy prawdopodobieństwa są równe i próg nie jest określony. Dla $p=0{,}7$, $h=0{,}1$ i $\lambda=\ln 3$ otrzymujemy $p_T=0{,}875$, $p_W\approx0{,}583$ oraz $\rho_{\mathrm{sel}}=0{,}4$. Wartości są przykładem rachunkowym, nie pomiarami trafności w badaniu.
+
+Próg selekcji i próg korzyści netto z poprzedniego modelu odpowiadają różnym kryteriom. Pierwszy dotyczy szansy wyboru właściwej kontrolki; drugi uwzględnia koszt przetworzenia wskazówki i konsekwencje pomyłki. Poprawa selekcji może współwystępować z większym kosztem poznawczym. Z perspektywy interfejsów łączących inicjatywę systemu z bezpośrednią kontrolą człowieka \textcite{ref17} wskazuje na konieczność uwzględnienia niepewności co do intencji, wartości pomocy oraz kosztów inicjowania działania. W projekcie A cel jest znany z instrukcji i stanu zadania, dlatego $\rho=1$ w sensie poprawności reguły programowej. Nie wynika z tego, że użytkownik zauważy lub zaakceptuje wskazówkę. Wzory wyznaczają warunki brzegowe modelu, a nie estymowane parametry H1 lub H3a.
+
 \section{Prace powiązane i luka badawcza}
 
 \subsection{Personalizacja interfejsu a kontrola użytkownika}
@@ -148,6 +170,10 @@ Porównanie trzech adaptacyjnych interfejsów z wersją nieadaptacyjną w dwóch
 \textcite{ref05} rozdzielili trafność przewidywań algorytmu i przewidywalność jego zachowania w eksperymencie dotyczącym adaptacyjnego interfejsu. W badanej konfiguracji wzrost obu właściwości poprawiał satysfakcję, natomiast większa trafność predykcji poprawiała również wykonanie zadania i wykorzystanie adaptacji. Wynik uzasadnia osobne uwzględnienie jakości predykcji oraz przewidywalności, ale nie rozstrzyga ich wpływu na subiektywne wymagania umysłowe podczas obsługi urządzeń domowych.
 
 \textcite{ref03} badali adaptację polegającą na różnicowaniu momentu pojawiania się elementów menu bez zmiany ich położenia. W dwóch eksperymentach, obejmujących łącznie 48 użytkowników, rozwiązanie skracało czas wyboru względem menu statycznego przy dużej trafności predykcji; przy małej trafności nie wykazano istotnego wydłużenia czasu. Brak istotnej różnicy nie jest dowodem równoważności. Badanie pokazuje jednak, że adaptacja nie musi polegać na reorganizacji przestrzennej, a jej skutki zależą od konkretnej techniki prezentacji. W planowanym badaniu wyróżnienie właściwej funkcji przy stałym położeniu kontrolek i reorganizacja układu powinny być traktowane jako różne warianty interwencji.
+
+Szczególnie istotnym punktem odniesienia do wariantu A jest drugi eksperyment \textcite{ref03}, w którym porównano menu z opóźnionym pojawianiem się elementów, menu z wyróżnieniem oraz statyczny komparator. Wyróżnienie było preferowane przez część badanych, chociaż w ujęciu wszystkich prób nie uzyskano wyraźnej przewagi czasowej nad statycznym menu. Rozdzielenie prób zgodnych i niezgodnych z predykcją ujawniło odmienne zależności czasowe. Ten wynik jest bezpośrednio ważniejszy dla projektu niż wykazana przewaga techniki stopniowego pojawiania się elementów, której w MSC-AAL-P02 nie stosuje się. Pozwala również uzasadnić pomiar subiektywnych wymagań jako odrębny od szybkości, lecz satysfakcja z menu nie jest oceną Mental Demand. Próby w projekcie domowym będą miały jawny kontekst i trafną regułę, co ograniczy wpływ nietrafnych wskazówek, ale nie rozstrzygnie ich kosztu.
+    
+W badaniu \textcite{ref05} (23 osoby, trafność 50\% lub 70\%) poprawa trafności skróciła czas dostępu do funkcji na adaptacyjnym pasku narzędzi; nie wykazano analogicznego efektu przewidywalności dla czasu. Przewidywalność strategii, trafność oraz niezmienność położenia elementów są zatem trzema różnymi właściwościami. W projekcie zachowano stałe położenie, zastosowano deterministyczną regułę oraz kontroluje się jej zgodność z referencyjnym stanem, ale przewidywalność z perspektywy konkretnego uczestnika nie stanowi odrębnej manipulacji ani pomiaru.
 
 \subsection{Inteligencja interfejsu, wiek i charakter zadania}
 
@@ -341,6 +367,8 @@ Sukces oznacza osiągnięcie uprzednio określonego stanu docelowego. Błąd kry
 
 Minimalny zapis próby obejmowałby losowy kod uczestnika, scenariusz, wariant, złożoność, kolejność, wersję reguł, stan początkowy i końcowy, status ukończenia oraz ocenę wymagań umysłowych, jeżeli została udzielona. Log zdarzeń powinien zawierać względny czas, typ zdarzenia, identyfikator kontrolki i zmianę stanu. Czas wykonania proponuje się liczyć od udostępnienia interaktywnego ekranu do osiągnięcia celu. Rezygnacja, limit czasu i awaria wymagają odrębnych kodów. Brak oceny nie oznacza zera. Dane techniczne pozostają odrębne; zgody i klucz kodów przechowuje się oddzielnie, w postaci szyfrowanej, z kontrolą dostępu i sprawdzeniem odtworzenia kopii. Retencja, administrator i podstawa prawna wymagają decyzji instytucjonalnej. Przed pilotażem konieczna jest implementacja identyfikacji sesji.
 
+Instrukcja skali jest oparta na definicji Mental Demand zawartej w dodatku A podręcznika NASA-TLX \parencite{ref18}, gdzie uwzględniono aktywność umysłową i percepcyjną, w tym wyszukiwanie, zapamiętywanie i podejmowanie decyzji. Projekt polskiego brzmienia, kotwic i sposobu weryfikacji językowej znajduje się w protokole T04. Uczestnik ocenia właśnie zakończony lub przerwany scenariusz, a nie preferowany interfejs, ocenę własnej sprawności ani poziom trudności hipotetycznej czynności. Ekran oceny jest jednakowy w każdym warunku. Przed rozpoczęciem badania należy potwierdzić, że udostępnia dokładnie 21 odpowiedzi, nie wymusza zaznaczenia wartości domyślnej i pozwala zrezygnować z oceny. Instrukcja nie powinna sugerować, że niższa ocena jest pożądana. Te właściwości są warunkami porównywalności procedury, nie dowodem trafności psychometrycznej tłumaczenia.
+
 \subsection{Proponowana procedura}
 
 Po uzyskaniu odpowiednich rozstrzygnięć etycznych i organizacyjnych uczestnik otrzyma informację o badaniu, warunkach udziału i zasadach przetwarzania danych. Po udokumentowaniu świadomej zgody zostaną zebrane wyłącznie niezbędne informacje dotyczące doświadczenia z interfejsami oraz potrzeb związanych z dostępnością. Następnie przewiduje się jednakowe przeszkolenie w korzystaniu z obu wariantów i krótki zestaw zadań treningowych, które nie wejdą do analizy głównej.
@@ -419,6 +447,18 @@ Model ujmuje wspólny poziom indywidualnych ocen oraz zmienność indywidualnej 
 eliminuje losowy wyraz wolny. Po warunkowaniu względem ustalonego projektu ma wariancję $\sigma_b^2+\sigma_e^2$ przy powyższych założeniach, ponieważ cztery współczynniki błędów wynoszą $\pm1/2$. Prosta średnia $D_i$ nie koryguje jednak potencjalnej nierównowagi okresów i scenariuszy po utracie obserwacji. Docelowy model mieszany pozostaje analizą podstawową, natomiast $D_i$ pełni funkcję opisowej analizy wrażliwości lub ograniczonej analizy awaryjnej zgodnie z protokołem.
 
 Niech $R_{ik}=1$ oznacza dostępną ocenę. Założenie MAR oznacza, że po uwzględnieniu dostępnych danych prawdopodobieństwo $R_{ik}=1$ nie zależy od nieobserwowanej wartości $Y_{ik}$. Nie można potwierdzić tego założenia na podstawie samych obserwacji. W analizie wrażliwości brakujące oceny imputowane pod MAR przesuwa się w A względem S o ustalone wartości, po czym ogranicza do dopuszczalnego zakresu. Wielkość przesunięcia nie jest estymowana z obserwowanych braków. Zmiana wniosków między scenariuszami imputacji będzie informacją o zależności interpretacji od założeń, a nie testem mechanizmu braków.
+
+\subsection{Wspólna interpretacja kontrastów i ich niepewności}
+
+Oznaczmy przez $\widehat{\boldsymbol\theta}=(\widehat\beta_A,\widehat\beta_{AC})^{\mathsf T}$ wektor oszacowań efektu adaptacji w zadaniu prostym i zmiany efektu wraz ze złożonością, a przez $V_\theta$ odpowiadającą macierz kowariancji oszacowań. Efekt w zadaniu prostym, złożonym, średni kontrast H1 oraz kontrast H2 można obliczyć jednocześnie jako
+\[
+ \widehat{\boldsymbol\delta}=C\widehat{\boldsymbol\theta},
+ \quad C=\begin{pmatrix}1&0\\1&1\\1&1/2\\0&1\end{pmatrix},
+ \quad \operatorname{Cov}(\widehat{\boldsymbol\delta})=CV_\theta C^{\mathsf T}.
+\]
+W szczególności błąd standardowy kontrastu H1 jest pierwiastkiem z sumy $V_{11}+V_{22}/4+V_{12}$. Nie można więc obliczać przedziału dla uśrednionego efektu przez uśrednienie granic dwóch oddzielnych przedziałów dla poziomów złożoności. Wnioskowanie o H2 wymaga przedziału dla interakcji, a nie zestawienia istotności kontrastów prostych. Te kontrasty nie wprowadzają nowych testów pierwszorzędowych; służą czytelnemu raportowaniu istniejącego modelu. Po dopasowaniu trzeba zachować kolejność wyrazów macierzy, spójność kodowania S/A i skalę wyniku w punktach.
+
+Dla ilustracji rachunku, jeśli $\widehat\beta_A=-2$ i $\widehat\beta_{AC}=-6$ pkt, kontrast w zadaniu złożonym wynosi $-8$ pkt, H1 $-5$ pkt, a H2 $-6$ pkt. Znak i wielkość oszacowań nie rozstrzygają hipotez bez przedziałów ufności. Nie są to dane ani oczekiwane efekty do obliczania liczebności.
 
 \subsection{Wyniki drugorzędowe i analizy wrażliwości}
 
@@ -513,7 +553,7 @@ Interakcja rodzaju interfejsu ze złożonością zadania może pomóc ocenić, w
 
 \subsection{Znaczenie niepewności i rozbieżności wskaźników}
 
-Rozpatrzenie samego znaku oszacowanego kontrastu byłoby niewystarczające. Dla przedziału $[L,U]$ kontrastu H1, jeżeli $U<-5$ pkt, cały przedział wskazuje korzyść większą od roboczego progu praktycznego; jeżeli $-5<U<0$ oraz $L<-5$, kierunek jest zgodny z H1, lecz wielkość praktyczna pozostaje niepewna. Jeżeli $L<0<U$, dane dopuszczają oba kierunki efektu. Nawet przedział mieszczący się w $[-5,5]$ należy interpretować jako ograniczenie wielkości efektu przy przyjętym modelu, a nie formalny wynik testu równoważności. Przy stałym $N=60$ szerokość przedziału jest właściwością uzyskanych danych, nie powodem wznowienia rekrutacji.
+Rozpatrzenie samego znaku oszacowanego kontrastu byłoby niewystarczające. Dla przedziału $[L,U]$ kontrastu H1, jeżeli $U<-5$ pkt, cały przedział wskazuje korzyść większą od roboczego progu praktycznego; jeżeli $U<0$, całe oszacowanie przedziałowe wskazuje mniejsze wymagania w A. Gdy ponadto $L\leq-5\leq U$, nie można rozstrzygnąć, czy efekt przewyższa roboczy próg praktyczny; gdy $-5<L$, cały przedział wskazuje korzyść mniejszą niż ten próg. Jeżeli $L<0<U$, dane dopuszczają oba kierunki efektu, a jeżeli $L>0$, oszacowanie przedziałowe wskazuje większe wymagania w A. Przypadki, w których granica przedziału jest dokładnie równa zeru lub progowi, należy raportować z uwzględnieniem dokładności obliczeń. Nawet przedział mieszczący się w $[-5,5]$ należy interpretować jako ograniczenie wielkości efektu przy przyjętym modelu, a nie formalny wynik testu równoważności. Przy stałym $N=60$ szerokość przedziału jest właściwością uzyskanych danych, nie powodem wznowienia rekrutacji.
 
 \begin{table}[htbp]
 \centering
