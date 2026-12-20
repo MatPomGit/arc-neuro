@@ -22,10 +22,10 @@
     }
   ],
   "design": {
-    "type": "Schemat wewnątrzosobniczy 2 × 2 (S/A × proste/złożone); jedna sesja, cztery oceniane próby, 8 slotów Williams × rotacja; losowe permutacje pełnych bloków 8 oraz z góry losowany ostatni blok 4 z jedną osobą na sekwencję i dwiema na rotację, trening obu interfejsów na odrębnych zadaniach, reset, przerwy 30 s. A wyróżnia funkcję według jawnej reguły kontekstu bez zmiany geometrii, treści, dostępnych działań lub ścieżki; S neutralny. Każdy scenariusz występuje w S i A u różnych uczestników bez powtórzenia u tej samej osoby. Pilotaż 20 niezależnych osób; planistycznie co najmniej 48 kompletnych uczestników i rekrutacja 60; finalne N po pilotażu i symulacji modelu (sample_size pozostaje null).",
+    "type": "Schemat wewnątrzosobniczy 2 × 2 (S/A × proste/złożone); jedna sesja, cztery oceniane próby, 8 slotów Williams × rotacja; losowe permutacje pełnych bloków 8 oraz z góry losowany ostatni blok 4 z jedną osobą na sekwencję i dwiema na rotację, trening obu interfejsów na odrębnych zadaniach, reset, przerwy 30 s. A wyróżnia funkcję według jawnej reguły kontekstu bez zmiany geometrii, treści, dostępnych działań lub ścieżki; S neutralny. Każdy scenariusz występuje w S i A u różnych uczestników bez powtórzenia u tej samej osoby. Pilotaż 20 niezależnych osób (80 planowanych prób); stała rekrutacja główna N=60 (240 planowanych prób), bez dalszej optymalizacji N. Zachować dostępne oceny także od niekompletnych uczestników.",
     "unit_of_analysis": "Oceny po scenariuszu z zależnością obserwacji wewnątrz uczestnika; cztery scenariusze jako ustalony zestaw.",
     "population": "Proponowana próba dogodnościowa pełnoletnich osób zdolnych do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami.",
-    "sample_size": null
+    "sample_size": 60
   },
   "outcomes": {
     "primary": {
@@ -57,7 +57,7 @@
       "H2 drugorzędowa: różnica kontrastów A minus S między poziomami złożoności; nominalne 95% CI bez odrębnej deklaracji potwierdzenia. H3a/b poza eksperymentem.",
       "MAR dla dostępnych ocen z rozpoczętych prób według przydziału; model porządkowy i wielokrotna imputacja z przesunięciem brakujących ocen A względem S o ±5/±10 pkt (0–100), kontrast D kompletnych uczestników. Ukończenie, błędy i czas łącznie; niepewność na poziomie uczestnika; czas wśród sukcesów warunkowy."
     ],
-    "validation": "Decyzje T04: study.md i protocol/T04_calibration.md oraz T04_qualification.md. Pilotaż N=20, limity 60/180 s; kryteria wykonalności i progi kwalifikacji w procedurze. Cel precyzji: połowa 95% CI <=5 pkt w >=90% powtórzeń; plan co najmniej 48 kompletnych/60 rekrutowanych, finalne N rekrutowanych jako wielokrotność 20 z kontrolą pełnych i częściowych bloków po kalibracji SD (minimum planistyczne 15) i symulacji docelowego LMM z brakami. Przed akwizycją pełny rząd, krzyżowanie, bez dublowania okresu/numeru próby; usunąć doświadczenie przy braku zmienności. Weryfikacja języka, sesji, ST-06, danych i zgód; protokół niezamrożony."
+    "validation": "Decyzje T04: study.md i protocol/T04_calibration.md oraz T04_qualification.md. Pilotaż N=20, limity 60/180 s; kryteria wykonalności i progi kwalifikacji w procedurze. Cel precyzji: połowa 95% CI <=5 pkt w >=90% powtórzeń; N=60 ustalone 2026-12-20, pilotaż 20 niezależnych osób; cel precyzji jest odniesieniem, nie gwarancją ani podstawą zwiększania próby. Bez dalszej optymalizacji N. Przed akwizycją pełny rząd, krzyżowanie, bez dublowania okresu/numeru próby; usunąć doświadczenie przy braku zmienności. Weryfikacja języka, sesji, ST-06, danych i zgód; protokół niezamrożony."
   },
   "evidence": {
     "empirical_results": "not_available",

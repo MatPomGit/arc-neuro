@@ -8,7 +8,9 @@
 
 \usepackage{lmodern}
 
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 
 \usepackage{geometry}
 
@@ -26,7 +28,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.2.0, 2026-12-20}
+\date{Szkic naukowy, wersja 0.3.0, 2026-12-20}
 
 \begin{document}
 
@@ -34,7 +36,7 @@
 
 \begin{abstract}
 
-Celem projektowanego badania jest oszacowanie wpływu adaptacji kontekstowej interfejsu inteligentnego domu na subiektywne wymagania umysłowe użytkownika. Model teoretyczny uwzględnia dwa konkurencyjne mechanizmy poznawcze: ograniczenie kosztu wyszukiwania informacji oraz zwiększenie kosztu ponownej orientacji po zmianie organizacji interfejsu. Zaproponowano eksperyment wewnątrzosobniczy w schemacie $2\times 2$, obejmujący wariant interfejsu i złożoność zadania. Proponowanym wskaźnikiem pierwszorzędowym jest ocena wymagań umysłowych (Mental Demand) narzędzia NASA-TLX. Wskaźniki drugorzędowe obejmują czas wykonania, liczbę błędów krytycznych oraz ukończenie zadania. Przeprowadzono techniczną weryfikację demonstratora oraz analizę wrażliwości precyzji. Przy hipotetycznym odchyleniu standardowym kontrastu 15 punktów plan 60 rekrutowanych osób spełniał robocze kryterium precyzji w modelu o znanej kowariancji; przy odchyleniu 20 punktów i założonej utracie danych konieczne było rozważenie większej liczebności. We wcześniejszej weryfikacji technicznej wszystkie 29 testów automatycznych zakończyło się powodzeniem. Nie przeprowadzono badania z udziałem uczestników; protokół i miara pierwszorzędowa wymagają zatwierdzenia.
+Celem projektowanego badania jest oszacowanie wpływu adaptacji kontekstowej interfejsu inteligentnego domu na subiektywne wymagania umysłowe użytkownika. Model teoretyczny uwzględnia dwa konkurencyjne mechanizmy poznawcze: ograniczenie kosztu wyszukiwania informacji oraz zwiększenie kosztu ponownej orientacji po zmianie organizacji interfejsu. Zaproponowano eksperyment wewnątrzosobniczy w schemacie $2\times 2$, obejmujący wariant interfejsu i złożoność zadania. Proponowanym wskaźnikiem pierwszorzędowym jest ocena wymagań umysłowych (Mental Demand) narzędzia NASA-TLX. Wskaźniki drugorzędowe obejmują czas wykonania, liczbę błędów krytycznych oraz ukończenie zadania. Przeprowadzono techniczną weryfikację demonstratora oraz analizę wrażliwości precyzji. Badanie główne zaplanowano dla 60 osób, a niezależny pilotaż dla 20. Formalizacja obejmuje deterministyczną maszynę stanów, regułę wyróżniania i ilustracyjny model selekcji wzrokowej. Wcześniejsza analiza precyzji wskazuje na zależność niepewności oszacowań od zmienności kontrastu i braków danych przy ustalonej liczebności. We wcześniejszej weryfikacji technicznej wszystkie 29 testów automatycznych zakończyło się powodzeniem. Nie przeprowadzono badania z udziałem uczestników; protokół i miara pierwszorzędowa wymagają zatwierdzenia.
 
 \end{abstract}
 
@@ -98,13 +100,48 @@ Kierunek oczekiwanej różnicy w wymaganiach umysłowych zależy od bilansu pote
 
 Rozróżnienie mechanizmów wymaga także ustalenia ich kolejności czasowej. Przykładowo można rozważyć rejestrację czasu od prezentacji ekranu do pierwszego prawidłowego wyboru oraz powrotów na wcześniej odwiedzane ekrany po zmianie układu. Takie wskaźniki mogą odzwierciedlać również trudności motoryczne, nieznajomość funkcji lub złożoność scenariusza. Nie stanowią samodzielnego dowodu mediacji. Bez odrębnych manipulacji i uzasadnionych pomiarów interpretacja mechanizmu pozostanie teoretyczna, nawet przy stwierdzeniu różnicy między wariantami interfejsu.
 
+\subsection{Formalny model wskazówki i kosztu selekcji}
+
+Adaptacja kontekstowa w rozumieniu \textcite{ref13} wykorzystuje informację o sytuacji do zmiany dostarczanej treści lub usług. W projekcie kontekst jest w pełni określony przez stan zadania, nie przez wnioskowanie o stanie psychicznym użytkownika. W terminologii \textcite{ref14} pomoc dotyczy prezentacji informacji i wsparcia wyboru, natomiast wykonanie działania pozostaje po stronie użytkownika. Takie ograniczenie pozwala badać efekt wskazówki bez jednoczesnego testowania autonomicznego sterowania.
+
+Model Guided Search 6.0 opisuje selekcję obiektów na podstawie wielu źródeł informacji kierujących uwagą, w tym właściwości bodźców i celów obserwatora \parencite{ref15}. Wyróżnienie jednej spośród czterech kontrolek można zatem opisać przez minimalny model ilustracyjny, odrębny od pełnego modelu wyszukiwania. Niech $q_j$ będzie użytecznością kontrolki $j$ z perspektywy selekcji, $j^*$ kontrolką zgodną z bieżącym stanem, a $\lambda\geq0$ siłą wskazówki w jednostkach bezwymiarowych. Przyjmijmy pomocniczo:
+\begin{equation}
+ p_A(j)=\frac{\exp(q_j+\lambda\mathbb{1}_{j=j^*})}
+ {\sum_{k=1}^{4}\exp(q_k+\lambda\mathbb{1}_{k=j^*})},
+ \qquad p_S(j)=p_A(j)\big|_{\lambda=0}.
+ \label{eq:selection}
+\end{equation}
+W przypadku jednakowych $q_j$ otrzymujemy $p_A(j^*)=e^{\lambda}/(3+e^{\lambda})$ oraz $p_A(j\ne j^*)=1/(3+e^{\lambda})$. Dla $\lambda=0$ każda kontrolka ma prawdopodobieństwo $1/4$; dla $\lambda=\ln 3$ prawdopodobieństwo wyboru celu wynosi $1/2$. Przy tym szczególnym założeniu pochodna $p_A'(j^*)=p_A(j^*)[1-p_A(j^*)]$ jest dodatnia, a zysk krańcowy zanika dla bardzo silnej wskazówki. Jest to własność funkcji, nie prognoza wartości obserwowanych u uczestników.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3cm,y=5cm,>=Stealth,font=\small]
+\draw[->] (0,0) -- (3.15,0) node[below right] {$\lambda$};
+\draw[->] (0,0) -- (0,1.08) node[above] {$p(j)$};
+\foreach \x in {0,1,2,3} {\draw (\x,0.015)--(\x,-0.015) node[below] {\x};}
+\foreach \y/\lab in {0.25/{0,25},0.5/{0,5},0.75/{0,75},1/1}
+ {\draw[gray!30] (0,\y)--(3,\y);\node[left] at (0,\y) {\lab};}
+\draw[thick,blue!65!black,domain=0:3,samples=61] plot (\x,{exp(\x)/(3+exp(\x))});
+\draw[thick,dashed,black,domain=0:3,samples=61] plot (\x,{1/(3+exp(\x))});
+\node[anchor=east,blue!65!black] at (2.4,.94) {cel};
+\node[anchor=west] at (.7,.30) {każda inna kontrolka};
+\fill (0,.25) circle (1.4pt);
+\end{tikzpicture}
+\caption{Analityczna ilustracja równania \eqref{eq:selection} dla czterech równouprawnionych wyjściowo kontrolek. Krzywe obliczone bez danych empirycznych, dla $0\leq\lambda\leq3$; nie są dopasowaniem ani przewidywaniem wyników NASA-TLX.}
+\label{fig:selection}
+\end{figure}
+
+Dla zadania o $m$ kolejnych etapach można zapisać postulowany bilans różnic kosztu jako $K_A-K_S=\sum_{r=1}^{m}(o_r-w_r)$, gdzie $w_r\geq0$ oznacza oszczędność selekcji, a $o_r\geq0$ dodatkowy koszt przetworzenia wskazówki i orientacji. H1 jest zgodna z sytuacją $\sum w_r>\sum o_r$; H2 jest zgodna z większą oszczędnością netto w trzech etapach niż w jednym. Model nie zakłada równości kosztów etapów, ich skali w punktach Mental Demand ani addytywności samego konstruktu. Zależność od długości zadania może się odwrócić, gdy narasta konieczność kontrolowania wskazówek. W eksperymencie nie mierzy się $o_r$ i $w_r$ oddzielnie.
+
+W przyszłym systemie z niepewnym rozpoznaniem kontekstu można rozpatrywać prawdopodobieństwo trafności $\rho$, korzyść trafnej sugestii $B>0$, koszt błędnej sugestii $C>0$ i koszt samego wyróżnienia $k\geq0$. Oczekiwana korzyść w uproszczonym modelu wynosi $\rho B-(1-\rho)C-k$, dodatnia dla $\rho>(C+k)/(B+C)$. Gdy $k\geq B$, wyróżnienie nie daje dodatniej oczekiwanej korzyści nawet przy pełnej trafności. To argument projektowy dotyczący H3a, nie algorytm wdrożony w demonstratorze ani estymowana funkcja użyteczności.
+
 \section{Prace powiązane i luka badawcza}
 
 \subsection{Personalizacja interfejsu a kontrola użytkownika}
 
 Badania interfejsów adaptacyjnych pokazują, że automatyczne dopasowanie nie musi poprawiać efektywności działania. \textcite{ref02} porównali statyczne, automatycznie adaptowane i dostosowywane przez użytkowników menu w kontrolowanym badaniu laboratoryjnym z udziałem 27 osób. W zastosowanym układzie eksperymentalnym menu statyczne pozwalało wykonywać zadania szybciej niż menu adaptacyjne, natomiast menu dostosowywane przez użytkownika było w pewnych warunkach szybsze od adaptacyjnego. Większość uczestników preferowała możliwość samodzielnego dostosowania menu. Wyniki te podważają założenie, że automatyczna zmiana organizacji funkcji jest zawsze korzystna, lecz dotyczą menu programowego, a nie sterowania inteligentnym domem. Nie stanowią również bezpośredniego pomiaru obciążenia poznawczego w proponowanym eksperymencie.
 
-W projekcie MSC-AAL-P02 istotne jest rozróżnienie kontroli nad sposobem personalizacji od samej obecności personalizacji. Dynamiczne przesuwanie funkcji może ułatwiać dostęp do często używanych poleceń, lecz może też zmieniać poznaną wcześniej strukturę nawigacji. Takie konkurencyjne skutki wymagają eksperymentalnego oddzielenia, zamiast zakładania z góry korzystnego kierunku efektu.
+Porównanie trzech adaptacyjnych interfejsów z wersją nieadaptacyjną w dwóch eksperymentach przez \textcite{ref04} uzasadnia analizę konkretnych decyzji projektowych zamiast traktowania adaptacji jako jednolitej interwencji. W projekcie MSC-AAL-P02 istotne jest rozróżnienie kontroli nad sposobem personalizacji od samej obecności personalizacji. Dynamiczne przesuwanie funkcji może ułatwiać dostęp do często używanych poleceń, lecz może też zmieniać poznaną wcześniej strukturę nawigacji. Takie konkurencyjne skutki wymagają eksperymentalnego oddzielenia, zamiast zakładania z góry korzystnego kierunku efektu.
 
 \subsection{Trafność predykcji a stabilność przestrzenna}
 
@@ -116,7 +153,7 @@ W projekcie MSC-AAL-P02 istotne jest rozróżnienie kontroli nad sposobem person
 
 \textcite{ref11} analizowali projekt interfejsu inteligentnego domu z uwzględnieniem wieku użytkownika, rodzaju zadania i poziomu inteligencji interfejsu. W ich badaniu wyższy poziom inteligencji interfejsu wiązał się ze wzrostem odczuwanego obciążenia podczas niektórych zadań wykonywanych przez starszych użytkowników. Wynik ten wskazuje, że stopień automatyzacji należy interpretować łącznie z charakterem czynności i właściwościami użytkowników. Samo określenie interfejsu jako inteligentnego nie pozwala przewidzieć wielkości ani kierunku zmian obciążenia.
 
-W odróżnieniu od ogólnego porównania poziomów inteligencji, planowany projekt zakłada analizę ściśle określonej zmiany prezentacji funkcji zależnej od kontekstu zadania. Nie rozstrzygnięto jednak jeszcze, czy i w jaki sposób manipulowana będzie trafność rozpoznania kontekstu. Bez tej decyzji nie będzie możliwe odróżnienie wpływu mechanizmu adaptacji od wpływu jej jakości technicznej.
+W odróżnieniu od ogólnego porównania poziomów inteligencji, planowany projekt zakłada analizę ściśle określonej zmiany prezentacji funkcji zależnej od kontekstu zadania. W eksperymencie podstawowym trafność reguły jest ustalona; jej niezależna manipulacja należy do przyszłego badania H3a.
 
 \subsection{Ergonomia nawigacji w interfejsach inteligentnego domu}
 
@@ -163,7 +200,7 @@ Niech $\mu_{S,c}$ oznacza oczekiwaną ocenę wymagań umysłowych w warunku stat
 \item[H3b.] $\mu_{\mathrm{trafna,zmienna}}-\mu_{\mathrm{trafna,stabilna}}>0$. Zmiana położenia kontrolek zwiększa wymagania umysłowe przy zachowaniu trafności adaptacji.
 \end{description}
 
-Kontrasty H3a i H3b, łącznie odpowiadające hipotezie H3, wymagają porównywalnych scenariuszy i zachowania pozostałych właściwości prezentacji. Bez odpowiedniej manipulacji dany kontrast nie będzie możliwe jego testowanie w analizie konfirmacyjnej. H1 jest jedyną hipotezą pierwszorzędową; H2 jest drugorzędowa, z nominalnym 95-procentowym przedziałem ufności bez odrębnej deklaracji potwierdzenia. H3a i H3b pozostają poza eksperymentem podstawowym.
+Kontrasty H3a i H3b, łącznie odpowiadające hipotezie H3, wymagają porównywalnych scenariuszy i zachowania pozostałych właściwości prezentacji. Bez odpowiedniej manipulacji kontrastu nie można testować w analizie konfirmacyjnej. H1 jest jedyną hipotezą pierwszorzędową; H2 jest drugorzędowa, z nominalnym 95-procentowym przedziałem ufności bez odrębnej deklaracji potwierdzenia. H3a i H3b pozostają poza eksperymentem podstawowym.
 
 Przewidywania H1 i H2 wynikają z postulowanej oszczędności wyszukiwania oraz ograniczeń zasobów poznawczych \parencite{ref01,ref10}. Przewidywania H3a i H3b nawiązują do badań nad trafnością i przewidywalnością adaptacji oraz zachowaniem położenia elementów menu \parencite{ref05,ref03}. Kierunek efektu w inteligentnym domu pozostaje jednak hipotezą. Konkurencyjne wyjaśnienie H1 zakłada, że koszt orientacji przewyższy oszczędność wyszukiwania. W przypadku H2 większa złożoność może nasilać niekorzystny wpływ adaptacji. W przypadku H3 użytkownik może kompensować utrudnienia kosztem czasu bez zwiększenia deklarowanych wymagań umysłowych. Dla PB4 nie zakłada się koniecznej zgodności wszystkich miar ani dodatkowej hipotezy potwierdzającej.
 
@@ -183,7 +220,7 @@ Dla każdego testowalnego kontrastu należy przedstawić oszacowanie i przedzia�
 
 Znaczenie praktyczne należy oceniać oddzielnie od zgodności statystycznej. Dla H1 proponuje się ustalenie minimalnej korzystnej różnicy $\delta>0$ w jednostkach wybranej skali. Przedział ufności leżący w całości poniżej $-\delta$ przemawiałby za efektem przekraczającym tę granicę. Wartość $\delta$ wymaga uzasadnienia przed badaniem, podobnie jak ewentualne granice akceptowalnego pogorszenia wykonania. Brak istotności nie będzie dowodem równoważności ani bezpieczeństwa. Jeżeli niższym wymaganiom umysłowym towarzyszyć będzie pogorszenie wykonania, należy rozpatrywać ten kompromis oddzielnie, bez automatycznego wniosku o ogólnej korzyści.
 
-Przyjęto projektowo punkt końcowy, estymand, zasady obsługi braków, minimalną różnicę praktyczną 5 punktów i wstępną liczebność próby. Ostateczne N oraz zamrożenie protokołu wymagają kalibracji oraz uzyskania odpowiednich zgód. Wyniki symulacji nie będą samodzielnym dowodem skuteczności w rzeczywistym mieszkaniu ani w populacji klinicznej.
+Przyjęto projektowo punkt końcowy, estymand, zasady obsługi braków, minimalną różnicę praktyczną 5 punktów i stałą liczebność próby głównej 60 i pilotażu 20. Zamrożenie protokołu wymaga kwalifikacji i uzyskania odpowiednich zgód. Wyniki symulacji nie będą samodzielnym dowodem skuteczności w rzeczywistym mieszkaniu ani w populacji klinicznej.
 
 \section{Materiał i metody}
 
@@ -199,7 +236,7 @@ Proponuje się podstawowy schemat $2\times2$ z pomiarami powtarzanymi: interfejs
 
 Planowana populacja obejmuje osoby dorosłe zdolne do samodzielnego korzystania z podstawowego interfejsu ekranowego i rozumienia instrukcji zadania. Rekrutacja może mieć charakter dogodnościowy, co wymaga jawnego wskazania ograniczonej reprezentatywności próby. Przed jej rozpoczęciem należy określić przedział wieku, kryteria włączenia i wyłączenia, potrzeby związane z dostępnością, doświadczenie w korzystaniu z systemów Smart Home oraz sposób dokumentowania ewentualnej rezygnacji. Nie zakłada się automatycznie, że wyniki dla młodych dorosłych będą dotyczyć osób starszych albo osób z trudnościami poznawczymi.
 
-Pilotaż obejmie 20 osób niezależnych od próby głównej (dwie lub trzy na slot, 80 planowanych prób). Punktem odniesienia są kompletne dane 48 uczestników badania głównego i planowana rekrutacja 60 osób (siedem pełnych bloków i cztery zrównoważone sloty). Ostateczną liczebność próby ustala się przed zamrożeniem na podstawie pilotażu i symulacji modelu docelowego. Nie są to dane empiryczne ani zatwierdzona ostateczna liczebność próby.
+Przyjęto stałe $N=60$ rekrutowanych osób w badaniu głównym (siedem pełnych bloków i cztery zrównoważone sloty; 240 planowanych prób) oraz niezależny pilotaż $N_{\mathrm{pil}}=20$ (dwie lub trzy osoby na slot, 80 planowanych prób). Odniesienie do 48 kompletnych uczestników oznacza wyłącznie scenariusz 20-procentowej utraty, nie docelowy zbiór analityczny. Zachowuje się dostępne oceny także od osób z częściowymi danymi. Pilotaż służy wykonalności, jakości skali, równoważności warunków i opisowi niepewności, nie optymalizacji N. Ustalenie liczebności nie zastępuje zgód ani zamrożenia protokołu.
 
 Proponuje się rekrutację osób pełnoletnich zdolnych do świadomego wyrażenia zgody i wykonania zadania z przewidzianymi dostosowaniami. Kryteria powinny dotyczyć możliwości funkcjonalnych, nie automatycznego wykluczania na podstawie diagnozy. Uczestnicy pilotażu nie powinni wchodzić do próby głównej.
 
@@ -218,6 +255,81 @@ Zakłada się wykorzystanie symulatora Smart Home 2D działającego na komputerz
 Przewidywany eksperyment nie wymaga z definicji EEG, okulografii, kamer ani czujników biometrycznych. Ewentualne użycie takich urządzeń stanowiłoby osobną decyzję metodologiczną, wymagającą przedstawienia uzasadnienia, walidacji technicznej i dodatkowej oceny prywatności. Nie deklaruje się dostępności ani zweryfikowanego działania żadnego urządzenia pomiarowego.
 
 Przed badaniem należy sprawdzić osiągalność celu w każdym wariancie, zgodność prezentacji z regułami, stabilność kontrolek w S, A i B, reset symulacji oraz poprawność pomiaru czasu. Symulator powinien rozdzielać model urządzeń, reguły kontekstowe, prezentację i rejestr zdarzeń. Dla podstawowych wariantów S i A wykonano automatyczne testy symulatora, interfejsu, akwizycji i kwalifikacji programowej; ich zakres i ograniczenia przedstawiono w sekcji wyników. Warianty dodatkowe B i C nie należą do odebranego demonstratora.
+
+\subsection{Architektura i deterministyczna maszyna stanów}
+
+Implementacja referencyjna rozdziela plan sesji i przydział scenariusza, czystą logikę stanów (\texttt{simulator.py}), warstwę Tkinter (\texttt{interface.py}), akwizycję i zapis SQLite (\texttt{acquisition.py}) oraz zarządzanie przebiegiem sesji (\texttt{session.py}). Reguła adaptacji jest funkcją stanu, nie modelem ML. System może odtworzyć przebieg ze znaczników czasu i działań, bez dostępu do danych biometrycznych, usług sieciowych ani urządzeń domowych. Architektura na rysunku \ref{fig:architecture} przedstawia przepływ logiczny, a nie fizyczne połączenie z instalacją domową.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ b/.style={draw,rounded corners=2pt,align=center,minimum height=12mm,text width=34mm,inner sep=3pt},
+ arr/.style={->,thick}]
+\node[b] (plan) at (0,0) {Sesja i przydział\\wariant, scenariusz};
+\node[b] (state) at (4.7,0) {Maszyna stanów\\stan i cel};
+\node[b] (view) at (9.4,0) {Prezentacja Tkinter\\reguła S/A};
+\node[b] (store) at (4.7,-2.6) {Akwizycja / SQLite\\zdarzenia i oceny};
+\node[b] (human) at (9.4,-2.6) {Uczestnik\\wybór kontrolki};
+\node[b] (export) at (0,-2.6) {Odtworzenie\\kontrola spójności};
+\draw[arr] (plan)--(state);
+\draw[arr] (state)--(view);
+\draw[arr] (view)--(human);
+\draw[arr] (human.north west) -- (state.south east);
+\draw[arr] (state)--(store);
+\draw[arr] (human)--(store);
+\draw[arr] (store)--(export);
+\end{tikzpicture}
+\caption{Logiczna architektura demonstratora. Wspólna maszyna stanów realizuje te same przejścia dla S i A; zmienia się wyłącznie sposób prezentacji. Rejestr zawiera zdarzenia i ocenę po próbie.}
+\label{fig:architecture}
+\end{figure}
+
+Zbiór kontrolek $U=(\ell,v,h,b)$ odpowiada kolejno oświetleniu, wentylacji, ogrzewaniu i alarmowi. Scenariusz $g$ definiuje uporządkowaną sekwencję $G_g=(g_1,\ldots,g_m)$, gdzie $m\in\{1,3\}$ (tab. \ref{tab:scenarios}). Stan $s_r\in\{0,1\}^4$ zawiera flagi aktywacji funkcji po wykonaniu $r$ poprawnych kroków; stan początkowy to $s_0=(0,0,0,0)$. Stan pełny to $(g,r,s_r)$, a cel jest osiągnięty wtedy i tylko wtedy, gdy $r=m$. Kolejna właściwa kontrolka to $g_{r+1}$. Nie można ominąć etapu.
+
+\begin{table}[htbp]
+\centering
+\caption{Rzeczywiste sekwencje referencyjne z \texttt{SCENARIOS} w kodzie symulatora. Alarm pozostaje dostępny, ale zabroniony we wszystkich czterech scenariuszach.}
+\label{tab:scenarios}
+\begin{tabular}{lll}
+\hline
+Scenariusz & Liczba kroków & Sekwencja \\
+\hline
+\texttt{simple\_light} & 1 & $\ell$ \\
+\texttt{simple\_vent} & 1 & $v$ \\
+\texttt{complex\_light} & 3 & $\ell\to v\to h$ \\
+\texttt{complex\_vent} & 3 & $v\to\ell\to h$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Dla nieterminalnego stanu i działania $u\in U$ funkcję przejścia oraz licznik krytyczny można określić jednoznacznie:
+\begin{align}
+ r' &=r+\mathbb{1}_{u=g_{r+1}},\\
+ s_{r'} &=s_r\lor\left(\mathbb{1}_{u=g_{r+1}}e_u\right),\\
+ E' &= E+\mathbb{1}_{u=b}.
+\end{align}
+Wektor $e_u$ ma jedynkę na pozycji wybranej kontrolki. Symbol $\lor$ oznacza bitową alternatywę. Błędne działanie poza alarmem jest odrzucone, ale nie jest błędem krytycznym; powtórny wybór alarmu zwiększa $E$ ponownie. Przejście nie zależy od wariantu. Wyróżnienie definiuje funkcja
+\[
+ H(a,g,r)=
+ \begin{cases}
+ g_{r+1}, & a=A,\ r<m,\\
+ \varnothing, & a=S\ \text{lub}\ r=m.
+ \end{cases}
+\]
+Jeżeli $P_a(u)$ oznacza położenie kontrolki, a $U_a$ dostępne działania, zachodzą niezmienniki $P_A(u)=P_S(u)$ i $U_A=U_S=U$. Dla dowolnego identycznego ciągu zdarzeń w obu wariantach końcowe stany, sukces, czas i liczba błędów są identyczne; różnica może powstać wyłącznie wtedy, gdy sposób prezentacji zmienia zachowanie uczestnika. Wynika to indukcyjnie ze wspólnego stanu początkowego oraz tej samej funkcji przejścia. Nie oznacza to identycznej fizycznej latencji renderowania; jej kwalifikacja jest odrębnym zadaniem.
+
+\subsection{Algorytm obsługi i rejestracji próby}
+
+Logika referencyjna może zostać opisana następującą procedurą, odpowiadającą funkcjom \texttt{presentation} i \texttt{replay} oraz zakończeniom sesji:
+\begin{enumerate}
+\item Wczytaj scenariusz i przypisany wariant, ustaw $r=0$, $s=s_0$, $E=0$; wyświetl wszystkie kontrolki, wyróżnij $H(a,g,r)$.
+\item Gdy użytkownik wybierze $u$, pobierz względny czas monotoniczny; zapamiętaj wyróżnienie przed działaniem i porównaj $u$ z $g_{r+1}$.
+\item Zastosuj wspólną funkcję przejścia, zarejestruj czas, działanie, akceptację, flagę błędu krytycznego i stan po działaniu. Odśwież prezentację według nowego $r$.
+\item Jeśli $r=m$, zakończ sukcesem; jeżeli limit, rezygnacja lub awaria nastąpią wcześniej, utrwal odpowiedni status bez przypisywania sztucznego czasu do celu.
+\item Po zakończeniu rozpoczętej próby pobierz ocenę Mental Demand przed informacją zwrotną podsumowującą próbę, o ile uczestnik może i chce odpowiedzieć. Zachowaj również brak oceny; po 30~s przerwy wykonaj reset przed następną próbą.
+\end{enumerate}
+Dla $n_e$ zdarzeń techniczne odtworzenie ma złożoność czasową $O(n_e)$, ponieważ lista kontrolek i maksymalna długość scenariusza są stałe. Stan bieżący zajmuje $O(1)$ pamięci; zwracany ślad zdarzeń zajmuje $O(n_e)$. Takie rozwiązanie jest wystarczające dla czterech kontrolek i jawnych reguł. Dodanie klasyfikatora uczącego się wprowadziłoby nowe źródło zmienności i utrudniło identyfikację efektu wskazówki.
+
+Przykład analityczny: dla \texttt{complex\_vent} i ciągu działań $(\ell,v,b,\ell,h)$ pierwsze działanie zostaje odrzucone, drugie przechodzi do $r=1$, trzecie zwiększa $E$ do 1, kolejne prowadzą do $r=2$ i $r=3$. W A wyróżnienia przed działaniami to $(v,v,\ell,\ell,h)$; w S wszystkie są neutralne. Jest to deterministyczny przypadek techniczny, nie obserwacja uczestnika.
 
 \subsection{Pomiary i jakość danych}
 
@@ -267,7 +379,7 @@ Kontrola jakości będzie obejmować sprawdzenie unikalności identyfikatorów p
 
 Proponowanym wynikiem pierwszorzędowym jest ocena wymagań umysłowych NASA-TLX (\textit{mental demand}, 0--100). Estymand stanowi średnia różnica A minus S dla przypisanych prób przy prawidłowej adaptacji i stabilnym układzie. Ujemny kontrast oznacza niższe deklarowane wymagania umysłowe, nie automatycznie mniejsze ogólne obciążenie poznawcze. Wersja językowa narzędzia pozostaje do zatwierdzenia.
 
-Proponowana populacja obejmuje pełnoletnie osoby zdolne do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami. Przyjęto równe wagi uczestników i scenariuszy w obrębie poziomu złożoności. Przed akwizycją trzeba uzasadnić minimalną różnicę praktyczną, liczebność i założenia dotyczące braków danych.
+Proponowana populacja obejmuje pełnoletnie osoby zdolne do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami. Przyjęto równe wagi uczestników i scenariuszy w obrębie poziomu złożoności. Przed akwizycją trzeba uzasadnić minimalną różnicę praktyczną, oczekiwaną precyzję i założenia dotyczące braków danych.
 
 W schemacie podstawowym oznaczmy przez $\mu_{v,c}$ średnią oczekiwaną ocenę dla wariantu $v\in\{S,A\}$ i poziomu złożoności $c\in\{0,1\}$, standaryzowaną względem uprzednio określonego rozkładu scenariuszy i uczestników. W projekcie protokołu oba poziomy złożoności mają równe wagi:
 \[
@@ -292,6 +404,22 @@ Zmienna $a$ przyjmuje wartość 1 w A i 0 w S, a $c$ wartość 1 dla scenariusza
 
 Stosuje się REML i przedziały z korektą stopni swobody Satterthwaite'a lub jawnie opisaną alternatywą z bootstrapem uczestników z zachowaniem bloków przydziału. Przy osobliwości lub braku zbieżności upraszcza się model do losowego wyrazu wolnego uczestnika; jeżeli model nadal jest nieidentyfikowalny, raportuje się ten fakt i prosty kontrast D na danych uczestników z kompletnymi obserwacjami jako analizę ograniczoną. Reguła nie zależy od kierunku efektu ani istotności.
 
+\subsection{Zależność obserwacji i kontrasty uczestnika}
+
+Przy założeniu niezależności $u_i\sim N(0,\sigma_u^2)$, $b_i\sim N(0,\sigma_b^2)$ i błędów warunkowych $\varepsilon_{ijk}\sim N(0,\sigma_e^2)$, kowariancja ocen z tej samej osoby w okresach $k,l$ wynosi
+\[
+ \operatorname{Cov}(Y_{ik},Y_{il}\mid X_i)=
+ \sigma_u^2+\sigma_b^2 a_{ik}a_{il}
+ +\sigma_e^2\mathbb{1}_{k=l}.
+\]
+Model ujmuje wspólny poziom indywidualnych ocen oraz zmienność indywidualnej reakcji na A; różne osoby są traktowane jako niezależne. Dla kompletnych danych kontrast uczestnika
+\[
+ D_i=\tfrac12(Y_{i,A,0}-Y_{i,S,0}+Y_{i,A,1}-Y_{i,S,1})
+\]
+eliminuje losowy wyraz wolny. Po warunkowaniu względem ustalonego projektu ma wariancję $\sigma_b^2+\sigma_e^2$ przy powyższych założeniach, ponieważ cztery współczynniki błędów wynoszą $\pm1/2$. Prosta średnia $D_i$ nie koryguje jednak potencjalnej nierównowagi okresów i scenariuszy po utracie obserwacji. Docelowy model mieszany pozostaje analizą podstawową, natomiast $D_i$ pełni funkcję opisowej analizy wrażliwości lub ograniczonej analizy awaryjnej zgodnie z protokołem.
+
+Niech $R_{ik}=1$ oznacza dostępną ocenę. Założenie MAR oznacza, że po uwzględnieniu dostępnych danych prawdopodobieństwo $R_{ik}=1$ nie zależy od nieobserwowanej wartości $Y_{ik}$. Nie można potwierdzić tego założenia na podstawie samych obserwacji. W analizie wrażliwości brakujące oceny imputowane pod MAR przesuwa się w A względem S o ustalone wartości, po czym ogranicza do dopuszczalnego zakresu. Wielkość przesunięcia nie jest estymowana z obserwowanych braków. Zmiana wniosków między scenariuszami imputacji będzie informacją o zależności interpretacji od założeń, a nie testem mechanizmu braków.
+
 \subsection{Wyniki drugorzędowe i analizy wrażliwości}
 
 Ukończenie i błędy krytyczne raportuje się z licznikami, mianownikami i niepewnością uwzględniającą zależność wewnątrz uczestnika. Czas ekspozycji i czas do celu pozostają osobnymi zmiennymi; czas wykonania w próbach zakończonych powodzeniem ma charakter opisu warunkowego. Logi nawigacji są eksploracyjne.
@@ -310,9 +438,9 @@ Dla H1 proponuje się dwustronny poziom błędu pierwszego rodzaju 0,05 i 95-pro
 
 \subsection{Planowanie liczebności i odtwarzalność analizy}
 
-Cel planowania to połowa szerokości 95-procentowego przedziału ufności nie większa niż 5 punktów w co najmniej 90\% powtórzeń. Przed zamrożeniem należy oszacować SD kontrastu D z pilotażu, stosując co najmniej 15 pkt jako konserwatywne minimum, i symulować model docelowy z brakami oraz efektami okresu i ustalonych scenariuszy. N rekrutowanych wybiera się w wielokrotnościach 20, z pełnymi blokami ośmiu slotów i ewentualnym zrównoważonym blokiem czterech; w razie potrzeby zwiększa się plan przed badaniem, a jeśli zasoby nie wystarczą, jawnie zmienia się cel precyzji lub zakres wnioskowania. Nie używa się średniego efektu pilotażu do doboru N ani opcjonalnego zatrzymywania według istotności.
+Roboczym punktem odniesienia pozostaje połowa szerokości 95-procentowego przedziału ufności nie większa niż 5 punktów w co najmniej 90\% hipotetycznych powtórzeń. Liczebność rekrutacji wynosi 60, bez adaptacyjnego zwiększania, przedłużania rekrutacji w celu zastąpienia braków ani opcjonalnego zatrzymywania według istotności. Pilotaż 20 osób pozwoli opisać rozkład ocen, zmienność kontrastu i wykonalność; nie stanowi podstawy ponownego doboru N. Jeśli rzeczywista precyzja jest niewystarczająca, należy ograniczyć siłę wniosków i raportować szerokość przedziału, nie zmieniać liczebności ani progu po poznaniu danych.
 
-Przed badaniem głównym należy zamrozić definicje zmiennych, kontrasty, plan obsługi braków, kryteria diagnostyczne, hierarchię testów i procedurę odtwarzania obliczeń. Kod analityczny powinien wykorzystywać wersjonowane zależności, jawne ziarna dla operacji losowych oraz testy na danych syntetycznych jednoznacznie oznaczonych jako syntetyczne. Przeprowadzono wstępną symulację precyzji uproszczonego kontrastu wewnątrzosobniczego, opisaną w sekcji wyników. Nie zastępuje ona planowania docelowego modelu mieszanego z parametrami kalibracyjnymi.
+Przed badaniem głównym należy zamrozić definicje zmiennych, kontrasty, plan obsługi braków, kryteria diagnostyczne, hierarchię testów i procedurę odtwarzania obliczeń. Kod analityczny powinien wykorzystywać wersjonowane zależności, jawne ziarna dla operacji losowych oraz testy na danych syntetycznych jednoznacznie oznaczonych jako syntetyczne. Przeprowadzono wstępną symulację precyzji uproszczonego kontrastu wewnątrzosobniczego, opisaną w sekcji wyników. Stanowi opis ograniczeń precyzji przy ustalonej próbie; nie jest dowodem mocy ani podstawą dalszej optymalizacji liczebności.
 
 Wyniki przyszłego badania powinny obejmować liczby uczestników i prób, braki danych, rozkłady zmiennych, oszacowania efektów, miary niepewności, diagnostykę modeli i ograniczenia interpretacyjne. Należy zachować wersję kodu analitycznego i schemat danych umożliwiający odtworzenie obliczeń z prawnie i etycznie dopuszczonego materiału. Na obecnym etapie nie istnieje zatwierdzony plan analizy ani materiał empiryczny pozwalający wykonać te obliczenia.
 
@@ -347,23 +475,21 @@ Wylosowano 40\,000 konfiguracji projektowych z wykorzystaniem istniejącego gene
 
 \begin{table}[htbp]
 \centering
-\caption{Najmniejsze N w rozważanej siatce osiągające cel precyzji w co najmniej 90\% replikacji przy znanej kowariancji.}
+\caption{90. percentyl połowy szerokości 95-procentowego CI w punktach Mental Demand przy ustalonym $N=60$ i hipotetycznej znanej kowariancji (2000 konfiguracji na mechanizm braków).}
 \label{tab:precision-oracle}
 \begin{tabular}{lrrr}
 \hline
 Brak osób / ocen & SD 15 & SD 20 & SD 25 \\
 \hline
-0\% / 0\%   & 40 & 80 & 100 \\
-20\% / 0\%  & 60 & 100 & $>120$ \\
-10\% / 3\%  & 60 & 80 & 120 \\
-20\% / 5\%  & 60 & 100 & $>120$ \\
+0\% / 0\% & 3,80 & 5,06 & 6,33 \\
+20\% / 0\% & 4,45 & 5,94 & 7,42 \\
+10\% / 3\% & 4,20 & 5,60 & 6,99 \\
+20\% / 5\% & 4,59 & 6,12 & 7,65 \\
 \hline
 \end{tabular}
 \end{table}
 
-Przy utracie 20\% osób i 5\% ocen oraz N=60, 90. percentyl połowy szerokości przedziału wyniósł odpowiednio 4,59; 6,12 i 7,65 pkt dla SD 15, 20 i 25. Przy SD 20 pkt i N=80 kryterium spełniło 791 z 2000 replikacji, a przy N=100 wszystkie 2000. Przy SD 25 pkt i N=120 kryterium spełniło jedynie 228 z 2000 replikacji. Analiza ta wskazuje warunki, w których plan rekrutacji 60 osób wymaga ponownego rozpatrzenia, nie zaś końcową liczebność.
-
-Znana macierz kowariancji jest założeniem upraszczającym. Analiza nie obejmuje estymacji komponentów wariancji, korekty stopni swobody, ograniczenia i zaokrąglenia skali ani mechanizmów MAR i MNAR. Nie wyznacza mocy testu H1 i nie stanowi gwarancji rzeczywistej precyzji. Ostateczne N zostanie wyznaczone przed badaniem głównym na podstawie parametrów niezależnego pilotażu oraz symulacji docelowego modelu mieszanego z kontrolą pokrycia przedziałów.
+Tabela \ref{tab:precision-oracle} zawiera wyłącznie przekrój historycznych obliczeń GLS-01 dla ustalonego $N=60$; pełna siatka pozostaje w dokumentacji T04. Przy 20\% utraty osób i 5\% utraty ocen p90 rośnie z 4,59 do 7,65 pkt wraz ze wzrostem SD z 15 do 25 pkt. Kryterium precyzji jest zatem warunkowe, a wynik o szerokim CI będzie interpretowany ostrożnie bez zwiększania rekrutacji. Znana macierz kowariancji, MCAR i normalny przedział są uproszczeniami: nie uwzględniają estymacji wariancji, korekty stopni swobody, ograniczenia i zaokrąglenia skali ani MAR/MNAR. Nie oszacowano mocy H1 i nie uzyskano gwarancji rzeczywistej precyzji.
 
 \subsection{Stan dowodów empirycznych}
 
@@ -379,11 +505,37 @@ W badaniu \textcite{ref02} automatycznie adaptacyjne menu nie wykazało uniwersa
 
 \subsection{Możliwe wyniki i konkurencyjne wyjaśnienia}
 
-Jeżeli przyszłe badanie wykaże mniejsze subiektywne wymagania umysłowe w warunku adaptacyjnym, jedną z interpretacji będzie ograniczenie potrzeby wyszukiwania i porównywania funkcji. Alternatywnie różnica może wynikać z większej czytelności wyróżnionych kontrolek, krótszej ścieżki wykonania, odmiennego doświadczenia uczestników lub samego sposobu zadawania pytań. Odrębne pomiary procesu wyszukiwania i ponownej orientacji będą konieczne, aby odróżnić te wyjaśnienia. Korzystna różnica w pojedynczej ocenie subiektywnej nie wystarczy do stwierdzenia poprawy obiektywnej wydajności ani globalnego obciążenia poznawczego.
+Jeżeli przyszłe badanie wykaże mniejsze subiektywne wymagania umysłowe w warunku adaptacyjnym, jedną z interpretacji będzie ograniczenie potrzeby wyszukiwania i porównywania funkcji. Alternatywnie różnica może wynikać z większej czytelności wyróżnionych kontrolek, odmiennych strategii wyboru pomimo wspólnej minimalnej ścieżki, odmiennego doświadczenia uczestników lub samego sposobu zadawania pytań. Odrębne pomiary procesu wyszukiwania i ponownej orientacji będą konieczne, aby odróżnić te wyjaśnienia. Korzystna różnica w pojedynczej ocenie subiektywnej nie wystarczy do stwierdzenia poprawy obiektywnej wydajności ani globalnego obciążenia poznawczego.
 
-Jeżeli adaptacja zwiększy obciążenie lub wydłuży wykonanie zadania, zgodną z modelem interpretacją będzie koszt utraty przewidywalności po zmianie układu. Taki wynik mógłby jednak odzwierciedlać niedostateczne szkolenie, błędy implementacji, zbyt częste przełączenia widoków, nietrafną adaptację lub nierównoważność scenariuszy, a nie niekorzystne działanie adaptacji jako takiej. Brak wyraźnej różnicy między warunkami może z kolei oznaczać bilansowanie korzyści i kosztów, niedostateczną czułość wybranego wskaźnika, niewystarczającą precyzję oszacowań albo rzeczywiście mały efekt. Sam wynik nieistotny statystycznie nie potwierdzi równoważności rozwiązań.
+Jeżeli adaptacja zwiększy obciążenie lub wydłuży wykonanie zadania, zgodną z modelem interpretacją będzie koszt aktualizacji wskazówki mimo niezmiennego układu. Taki wynik mógłby jednak odzwierciedlać niedostateczne szkolenie, błędy implementacji, niezgodność aktualizacji wyróżnienia z regułą lub nierównoważność scenariuszy, a nie niekorzystne działanie adaptacji jako takiej. Brak wyraźnej różnicy między warunkami może z kolei oznaczać bilansowanie korzyści i kosztów, niedostateczną czułość wybranego wskaźnika, niewystarczającą precyzję oszacowań albo rzeczywiście mały efekt. Sam wynik nieistotny statystycznie nie potwierdzi równoważności rozwiązań.
 
 Interakcja rodzaju interfejsu ze złożonością zadania może pomóc ocenić, w jakich warunkach adaptacja ma potencjalne znaczenie. Jeżeli jednak warunki różnią się liczbą czynności koniecznych do osiągnięcia celu albo dostępnością funkcji, interpretacja interakcji jako czysto poznawczego skutku adaptacji będzie nieuprawniona. Podobnie hipoteza o szkodliwości błędnego rozpoznania kontekstu wymaga celowej manipulacji jakością adaptacji; bez niej wyniki będą miały charakter obserwacyjny lub eksploracyjny.
+
+\subsection{Znaczenie niepewności i rozbieżności wskaźników}
+
+Rozpatrzenie samego znaku oszacowanego kontrastu byłoby niewystarczające. Dla przedziału $[L,U]$ kontrastu H1, jeżeli $U<-5$ pkt, cały przedział wskazuje korzyść większą od roboczego progu praktycznego; jeżeli $-5<U<0$ oraz $L<-5$, kierunek jest zgodny z H1, lecz wielkość praktyczna pozostaje niepewna. Jeżeli $L<0<U$, dane dopuszczają oba kierunki efektu. Nawet przedział mieszczący się w $[-5,5]$ należy interpretować jako ograniczenie wielkości efektu przy przyjętym modelu, a nie formalny wynik testu równoważności. Przy stałym $N=60$ szerokość przedziału jest właściwością uzyskanych danych, nie powodem wznowienia rekrutacji.
+
+\begin{table}[htbp]
+\centering
+\caption{Przykładowe konfiguracje kierunków oszacowań, nie wyniki badania. Strzałki odnoszą się do A względem S.}
+\label{tab:interpret}
+\begin{tabular}{p{23mm}p{22mm}p{23mm}p{65mm}}
+\hline
+Mental Demand & Czas do celu & Błędy krytyczne & Dopuszczalna interpretacja \\
+\hline
+$\downarrow$ & $\downarrow$ & $\leftrightarrow$ & Zgodność subiektywnej oceny z szybkością; brak identyfikacji mediatora.\\
+$\downarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & Ułatwienie odczuwane bez uchwytnego przyrostu wydajności.\\
+$\leftrightarrow$ & $\downarrow$ & $\uparrow$ & Możliwy kompromis szybkość--trafność; ocenić także ukończenia.\\
+$\uparrow$ & $\leftrightarrow$ & $\leftrightarrow$ & Możliwy dodatkowy koszt sprawdzania wskazówki bez zmiany skuteczności.\\
+\hline
+\end{tabular}
+\end{table}
+
+Tabela \ref{tab:interpret} stanowi ramę interpretacji PB4. Symbol $\leftrightarrow$ oznacza brak wyraźnego oszacowanego kierunku, nie udowodniony brak efektu. Czas do celu należy interpretować wraz ze statusem ukończenia: jeśli A zmienia odsetek sukcesów, porównanie czasów wyłącznie wśród sukcesów może obejmować różne grupy prób. Podobnie mniejsza liczba błędów w skróconej ekspozycji nie musi oznaczać mniejszego ryzyka na jednostkę czasu. Potrzebna jest wspólna prezentacja liczników, czasu ekspozycji, ukończeń i przedziałów niepewności.
+
+W warunku A uczestnik może nauczyć się podążania za wyróżnieniem, a następnie przenieść na S oczekiwanie podpowiedzi. Kontrbalansowanie okresów ogranicza systematyczne różnice tej historii między poziomami, ale nie dowodzi braku transferu. Zależność efektu od kolejności oraz doświadczenia technologicznego można omawiać jako przesłankę do przyszłych badań, nie jako dodatkowy konfirmacyjny test bez odpowiedniego planu. W szczególności nie należy selekcjonować modelu po porównaniu podgrup ani utożsamiać większego efektu złożoności z pośrednictwem pamięci roboczej.
+
+W perspektywie inżynierskiej reguła zachowująca stałą geometrię może być użyteczna w aplikacjach, w których kontrola użytkownika jest ważniejsza niż automatyczne skracanie ścieżki. Demonstrator zna jednak cel z definicji zadania, co odpowiada idealnie trafnej wskazówce. W mieszkaniu cel może być niejawny, wieloznaczny i współdzielony przez kilka osób. Zachowanie możliwości wyboru każdej funkcji jest warunkiem zachowania kontroli, ale nie gwarantuje odporności na błędne wskazówki ani bezpieczeństwa fizycznych urządzeń. Wdrożenie wymagałoby niezależnej oceny skutków nietrafnej adaptacji (H3a) i zmian geometrii (H3b).
 
 \subsection{Ograniczenia pomiaru i identyfikacji mechanizmów}
 
@@ -407,7 +559,7 @@ Dotychczasowe opracowanie stanowi syntezę wybranych źródeł i plan przyszłej
 
 Zestawienie wybranych badań nad personalizacją menu i ergonomią inteligentnego domu uzasadnia rozpatrywanie zarówno potencjalnego zmniejszenia kosztu wyszukiwania informacji, jak i kosztu ponownej orientacji podczas adaptacji interfejsu. Dostępna literatura nie pozwala jednak rozstrzygnąć kierunku ani wielkości tych efektów w proponowanej symulacji Smart Home 2D. W opracowaniu określono zatem pytania i przewidywania konkurencyjne, zaproponowano schemat porównawczy oraz wskazano warunki konieczne do poprawnej interpretacji przyszłych wyników.
 
-Dalsze prace wymagają zatwierdzenia proponowanej miary pierwszorzędowej, określenia i przetestowania reguł adaptacji, oszacowania liczebności próby, przygotowania planu analitycznego oraz rozstrzygnięcia wymagań etycznych. Wnioski o skuteczności adaptacji, jej mechanizmach i możliwości uogólnienia na rzeczywiste środowiska zamieszkiwania pozostają nieuprawnione do czasu pozyskania i weryfikacji odpowiednich danych.
+Dalsze prace wymagają zatwierdzenia proponowanej miary pierwszorzędowej, określenia i przetestowania reguł adaptacji, kwalifikacji stanowiska, zatwierdzenia planu analitycznego przy N=60 i niezależnym pilotażu 20 osób oraz rozstrzygnięcia wymagań etycznych. Wnioski o skuteczności adaptacji, jej mechanizmach i możliwości uogólnienia na rzeczywiste środowiska zamieszkiwania pozostają nieuprawnione do czasu pozyskania i weryfikacji odpowiednich danych.
 
 \printbibliography[title={Bibliografia}]
 

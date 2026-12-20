@@ -132,3 +132,8 @@ Generator allocation_schedule i jego testy już istnieją w main. Wykonano pierw
 ## T04. Wrażliwość precyzji GLS-01 (2026-12-20)
 
 [Kalibracja i odtwarzanie](protocol/T04_calibration.md#t04-analiza-wrażliwości-precyzji-gls-01-2026-12-20), [wyniki](protocol/T04_precision_oracle01.json): 40 000 hipotetycznych układów przydziału i braków; 60 komórek wrażliwości. Przy SD 20 pkt i utracie 20% osób / 5% ocen model o znanej kowariancji wskazuje 100 zamiast 60 rekrutowanych jako najmniejszą rozpatrywaną liczebność spełniającą robocze kryterium. Nie jest to finalny dobór N. Manuskrypt 0.2.0, T04 bez zmiany statusu. Następny krok: odbiór treningu i ukrycia przydziału, weryfikacja języka Mental Demand, kwalifikacja ST-06 i zgody; po niezależnym pilotażu kalibracja docelowego REML z niepewnością parametrów oraz kontrolą pokrycia. Bez nowych danych empirycznych.
+
+
+## E1.1–E1.6. Rozbudowa manuskryptu (2026-12-20)
+
+Wersja 0.3.0: N=60 i niezależny pilotaż 20, bez dalszego doboru N (zastępuje wcześniejsze wskazania zwiększania N). E1.1: formalizacja kontekstu i mechanizmu selekcji; E1.2: model kosztów i warunków brzegowych; E1.3: architektura i maszyna stanów z niezmiennikami; E1.4: algorytm i scenariusze, dwie grafiki wektorowe w main.tex; E1.5: kowariancja LMM, interpretacja kontrastów i braków; E1.6: dyskusja, ograniczenia i bibliografia (15 źródeł). Bez modyfikacji hipotez, protokołu poza ustaleniem N, kodu demonstratora lub dowodów historycznych. Stan IDEA, protocol_frozen=false. Następny etap: E1.7 – kompilacja, kontrola wizualna i recenzja merytoryczna oraz kwalifikacja przed pilotażem; bez kolejnej optymalizacji N.

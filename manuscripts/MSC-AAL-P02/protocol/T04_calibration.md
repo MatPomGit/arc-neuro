@@ -58,7 +58,7 @@ print(hashlib.sha256(out.encode()).hexdigest())
 
 SHA-256 tekstowego wyniku (łącznie z końcowym LF): `b9c341be6a96e1777b17d1b7dbef51c88f8197a3511d11944a5eb183744da141`.
 
-## Decyzja o precyzji i liczebności (2026-12-13)
+## Historyczna decyzja o precyzji i liczebności (2026-12-13; zastąpiona w zakresie N przez decyzję 2026-12-20 poniżej)
 
 Przyjąć 5 pkt Mental Demand jako roboczą najmniejszą praktycznie interesującą różnicę projektową (nie MCID) i cel połowy szerokości 95% CI ≤5 pkt w co najmniej 90% powtórzeń. Pilotaż N=20 (2–3 osoby/slot, 80 zaplanowanych prób), niezależny od badania głównego. N=48 kompletnych uczestników stanowi plan odniesienia przy hipotetycznym SD kontrastu 15 pkt (p90 4,91 pkt); rekrutacja planistyczna 60 osób (7 pełnych bloków i blok 4, bufor 12). Nie usuwać uczestników z niekompletnymi danymi.
 
@@ -115,3 +115,8 @@ Reprodukcja (Python 3.12.16; NumPy 2.3.5; SciPy 1.17.0; bez statsmodels w tym tr
 OPENBLAS_NUM_THREADS=1 python manuscripts/MSC-AAL-P02/protocol/precision_lmm.py --oracle-grid --reps 2000 --seed 20261220 > /tmp/aal-oracle.json
 ```
 [Pełne wyniki](T04_precision_oracle01.json), SHA-256 `5d3fe5412997ea2d04fd965dab9eed07b0dec4e4a822a2eef78fbaac12f39d1b`. Odczyt kodu bazowego na SHA `2d52cf69520509a3c412d040b99ba5f75415a611`; sprawdzono 240 niepustych macierzy informacji względem bezpośredniego XᵀV⁻¹X, osobliwość i stałe doświadczenie, kontrast z bezpośredniego odwrócenia pełnej macierzy, deterministyczność małej partii i kompletność 60 komórek: PASS. Historycznej partii REML nie powtarzano (statsmodels niedostępny lokalnie).
+
+
+## Wiążąca decyzja projektowa o liczebności (2026-12-20)
+
+N=60 rekrutowanych w badaniu głównym (240 planowanych prób), pilotaż 20 niezależnych osób (80 planowanych prób). Zastępuje wcześniejszą regułę wyboru N po pilotażu, w tym sugestię zwiększenia rekrutacji z GLS-01. Bez ponownej optymalizacji, zastępowania braków lub adaptacyjnego zatrzymywania. Zachować dostępne oceny częściowo obserwowanych uczestników. Hipotezy, estymand, model, blokowanie i kryteria pilotażu bez zmian. Wcześniejsze analizy pozostają historycznym materiałem opisującym niepewność przy założeniach projektowych; nie gwarantują precyzji przy stałym N. Pilotaż służy wykonalności, pomiarowi i opisowi niepewności. Nie powtarzano symulacji liczebności. ST-06, zgody, pilotaż i zamrożenie protokołu nadal konieczne; NO-GO dla rekrutacji i pomiarów.

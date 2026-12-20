@@ -1,5 +1,12 @@
 # Historia zmian MSC-AAL-P02
 
+## 0.3.0 (2026-12-20)
+
+- E1.1–E1.6: formalny model selekcji, bilans kosztów, maszyna stanów, architektura, algorytm, dwie grafiki TikZ, tabela scenariuszy i interpretacja rozbieżnych wyników.
+- Ustalono N=60 oraz oddzielny pilotaż 20, bez dalszej optymalizacji liczebności. Uzgodniono main.tex, study.md, study.yaml i dokumentację T04. Zabezpieczono historyczne wyniki GLS i przedstawiono przekrój dla N=60.
+- Rozwinięto kowariancję LMM i kontrast uczestnika, interpretację braków, granice identyfikacji i znaczenie praktyczne. Zweryfikowano metadane 15 źródeł, w tym trzy dodatkowe publikacje. Ref09 dostępne na poziomie abstraktu; nie deklaruje się pełnego przeglądu systematycznego.
+- Zachowano H1, H2, H3, Mental Demand, 2 × 2 i status prospektywny. Bez nowych danych empirycznych, kwalifikacji lub zgód.
+
 ## 0.2.0 (2026-12-20)
 
 - Rozszerzenie manuskryptu o formalną analizę wrażliwości informacji GLS, pięć liczebności i trzy hipotetyczne poziomy SD; 40 000 losowań projektu.
