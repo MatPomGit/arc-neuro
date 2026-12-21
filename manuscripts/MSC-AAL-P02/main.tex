@@ -28,7 +28,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.4.0, 2026-12-20}
+\date{Szkic naukowy, wersja 0.5.0, 2026-12-21}
 
 \begin{document}
 
@@ -359,7 +359,15 @@ Przykład analityczny: dla \texttt{complex\_vent} i ciągu działań $(\ell,v,b,
 
 \subsection{Pomiary i jakość danych}
 
-Proponowany punkt końcowy to ocena \textit{mental demand} NASA-TLX \parencite{ref06} w skali 0--100 co 5 punktów, bezpośrednio po każdej rozpoczętej próbie, również nieukończonej, o ile uczestnik chce i może odpowiedzieć. Pomiar poprzedza informację zwrotną. Polskie brzmienie i kotwice skali należy zweryfikować na podstawie źródła, a przy braku odpowiedniej wersji udokumentować tłumaczenie i weryfikację dwujęzyczną. Nie deklaruje się walidacji językowej bez dowodu ani nie oblicza ogólnego wyniku NASA-TLX. Oceny nie utożsamia się z całym obciążeniem poznawczym.
+Proponowany punkt końcowy to ocena \textit{mental demand} NASA-TLX \parencite{ref06} w skali 0--100 co 5 punktów, bezpośrednio po każdej rozpoczętej próbie, również nieukończonej, o ile uczestnik chce i może odpowiedzieć. Pomiar poprzedza informację zwrotną. Polskojęzyczny poradnik CIOP-PIB opisuje sześć wymiarów NASA-TLX, każdy z 21 poziomami odpowiedzi, a wymagania umysłowe odnosi do aktywności poznawczej i percepcyjnej oraz charakteru wykonywanej czynności \parencite[s. 38]{ref19}. W projekcie wykorzystuje się wyłącznie ten wymiar. Dla próby $t$ uczestnika $i$ obserwowana odpowiedź ma postać $M_{it}=5k_{it}$, gdzie $k_{it}\in\{0,1,\ldots,20\}$. Wynik 0 oznacza niskie, a 100 wysokie wymagania umysłowe. Brak odpowiedzi pozostaje brakiem danych, nie wartością $k_{it}=0$.
+
+W klasycznym NASA-TLX oceny sześciu wymiarów $s_j$ łączy się według wag $w_j$ uzyskanych z 15 porównań parami, natomiast Raw NASA-TLX jest ich średnią bez ważenia \parencite{ref18,ref20}:
+\[
+  TLX_{\mathrm{w}}=\frac{\sum_{j=1}^{6}w_js_j}{15},
+  \qquad \sum_{j=1}^{6}w_j=15,
+  \qquad TLX_{\mathrm{raw}}=\frac{1}{6}\sum_{j=1}^{6}s_j.
+\]
+W tym badaniu nie przeprowadza się porównań parami i nie wyznacza żadnego z tych dwóch wskaźników. Wynik $M_{it}$ pozostaje bezpośrednią oceną pojedynczego wymiaru, a nie skróconym wynikiem globalnym. Różnica 5 punktów odpowiada jednemu krokowi skali i pozostaje roboczym odniesieniem projektowym, nie udokumentowaną minimalną istotną różnicą kliniczną.
 
 Wyniki drugorzędowe obejmują odsetek ukończonych scenariuszy, liczbę błędów krytycznych oraz czas. Logi zdarzeń mogą wspierać interpretację kosztu wyszukiwania i ponownej orientacji, lecz nie wystarczą do potwierdzenia mediacji. Odrębnej skali użyteczności nie włącza się do podstawowego protokołu.
 
@@ -367,7 +375,7 @@ Sukces oznacza osiągnięcie uprzednio określonego stanu docelowego. Błąd kry
 
 Minimalny zapis próby obejmowałby losowy kod uczestnika, scenariusz, wariant, złożoność, kolejność, wersję reguł, stan początkowy i końcowy, status ukończenia oraz ocenę wymagań umysłowych, jeżeli została udzielona. Log zdarzeń powinien zawierać względny czas, typ zdarzenia, identyfikator kontrolki i zmianę stanu. Czas wykonania proponuje się liczyć od udostępnienia interaktywnego ekranu do osiągnięcia celu. Rezygnacja, limit czasu i awaria wymagają odrębnych kodów. Brak oceny nie oznacza zera. Dane techniczne pozostają odrębne; zgody i klucz kodów przechowuje się oddzielnie, w postaci szyfrowanej, z kontrolą dostępu i sprawdzeniem odtworzenia kopii. Retencja, administrator i podstawa prawna wymagają decyzji instytucjonalnej. Przed pilotażem konieczna jest implementacja identyfikacji sesji.
 
-Instrukcja skali jest oparta na definicji Mental Demand zawartej w dodatku A podręcznika NASA-TLX \parencite{ref18}, gdzie uwzględniono aktywność umysłową i percepcyjną, w tym wyszukiwanie, zapamiętywanie i podejmowanie decyzji. Projekt polskiego brzmienia, kotwic i sposobu weryfikacji językowej znajduje się w protokole T04. Uczestnik ocenia właśnie zakończony lub przerwany scenariusz, a nie preferowany interfejs, ocenę własnej sprawności ani poziom trudności hipotetycznej czynności. Ekran oceny jest jednakowy w każdym warunku. Przed rozpoczęciem badania należy potwierdzić, że udostępnia dokładnie 21 odpowiedzi, nie wymusza zaznaczenia wartości domyślnej i pozwala zrezygnować z oceny. Instrukcja nie powinna sugerować, że niższa ocena jest pożądana. Te właściwości są warunkami porównywalności procedury, nie dowodem trafności psychometrycznej tłumaczenia.
+Instrukcja skali opiera się na definicji Mental Demand z dodatku A podręcznika NASA-TLX i polskim opisie CIOP-PIB \parencite{ref18,ref19}. Uwzględnia myślenie, decyzje, obliczenia, pamięć, obserwację i wyszukiwanie oraz rozróżnia łatwość, złożoność i wymaganą dokładność. Robocze polskie brzmienie, kotwice i sposób odbioru językowego określono w protokole T04. \textcite{ref21} przywołuje wcześniejsze opracowania dotyczące polskiej adaptacji NASA-TLX; ich pełne formularze i dane walidacyjne nie zostały tu zweryfikowane. Dlatego nie przypisuje się projektowanej instrukcji statusu standaryzowanego polskiego przekładu. Uczestnik ocenia właśnie zakończony lub przerwany scenariusz, a nie preferowany interfejs, ocenę własnej sprawności ani poziom trudności hipotetycznej czynności. Ekran oceny jest jednakowy w każdym warunku. Przed rozpoczęciem badania należy potwierdzić, że udostępnia dokładnie 21 odpowiedzi, nie wymusza zaznaczenia wartości domyślnej i pozwala zrezygnować z oceny. Instrukcja nie powinna sugerować, że niższa ocena jest pożądana. Te właściwości są warunkami porównywalności procedury, nie dowodem trafności psychometrycznej tłumaczenia.
 
 \subsection{Proponowana procedura}
 
@@ -579,7 +587,7 @@ W perspektywie inżynierskiej reguła zachowująca stałą geometrię może być
 
 \subsection{Ograniczenia pomiaru i identyfikacji mechanizmów}
 
-Proponowany pomiar \textit{mental demand} NASA-TLX dotyczy subiektywnej oceny wymagań umysłowych zadania. Nie pozwala bezpośrednio rozdzielić wysiłku wyszukiwania informacji, obciążenia pamięci roboczej i kosztu ponownej orientacji. Dodatkowe miary, takie jak czas, błędy i dzienniki nawigacji, mogą służyć triangulacji, lecz nie są zamiennymi wskaźnikami jednego konstruktu. Znaczenie będą miały również trafność językowej wersji narzędzia, częstotliwość pomiaru oraz to, czy pytania zadawane po kolejnych scenariuszach same wpływają na przebieg interakcji.
+Proponowany pomiar \textit{mental demand} NASA-TLX dotyczy subiektywnej oceny wymagań umysłowych zadania. Nie pozwala bezpośrednio rozdzielić wysiłku wyszukiwania informacji, obciążenia pamięci roboczej i kosztu ponownej orientacji. Dodatkowe miary, takie jak czas, błędy i dzienniki nawigacji, mogą służyć triangulacji, lecz nie są zamiennymi wskaźnikami jednego konstruktu. Znaczenie będą miały również trafność językowej wersji narzędzia, częstotliwość pomiaru oraz to, czy pytania zadawane po kolejnych scenariuszach same wpływają na przebieg interakcji. \textcite{ref20} oceniali obciążenie bezpośrednio po zadaniach n-back u 38 starszych osób. Dla nieważonej średniej sześciu wymiarów uzyskali ICC od 0,71 do 0,81 w trzech warunkach (tabela 1). Wynik wspiera wybór pomiaru po zadaniu, lecz nie dostarcza oszacowania rzetelności pojedynczego Mental Demand w interfejsie inteligentnego domu. Nie można zatem przenieść ICC ani minimalnej wykrywalnej zmiany dla wyniku globalnego na kontrast H1. Pilotaż sprawdzi rozumienie instrukcji, kierunek skali i wykonalność procedury, ale sam nie wyznaczy trafności konstruktu ani norm interpretacyjnych.
 
 W schemacie z powtarzanymi pomiarami należy uwzględnić uczenie się interfejsu, zmęczenie, kolejność warunków i przenoszenie strategii między zadaniami. Kontrbalansowanie może ograniczyć systematyczne zakłócenia, ale nie usuwa wszystkich efektów historii ekspozycji. Nawet kontrolowany kontrast interfejsu statycznego z adaptacyjnym umożliwia wnioskowanie o skutku całego zastosowanego wariantu, nie zaś automatycznie o przyczynowym znaczeniu każdego domniemanego mediatora. Interpretacja mechanizmów wymaga osobnych, uzasadnionych pomiarów i założeń identyfikacyjnych.
 

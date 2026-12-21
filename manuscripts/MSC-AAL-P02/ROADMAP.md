@@ -152,3 +152,12 @@ Wersja 0.4.0. Pełne teksty sprawdzone w zakresie konkretnych twierdzeń (nie pe
 | [NASA-TLX v1.0](https://www.nasa.gov/wp-content/uploads/2026/03/nasa-tlx-v1-0-searchable-text-and-forms.pdf), dodatek A, s. 13, sekcja 2.3 | Definicja Mental Demand i kotwice; polski projekt instrukcji wymaga odbioru językowego. |
 
 Rozwinięto formalizację i interpretację kontrastów oraz przygotowano roboczą instrukcję w T04_qualification.md. Poprzednia wersja 0.3.0: [CI #50659736928](https://github.com/MatPomGit/arc-neuro/actions/runs/50659736928), oba zadania HEAD/merge PASS, w tym kompilacja wszystkich szkiców i testy GUI. Nie dowodzi to poprawności wizualnej PDF ani wyników empirycznych. Ponowny CI dla 0.4.0 konieczny. N=60, pilotaż 20, brak optymalizacji N. Decyzja REVISE redakcyjna do odbioru składu, HOLD naukowa dla pomiarów do kwalifikacji, odbioru językowego i zgód. Następny etap E1.8: odbiór treningu/ukrycia przydziału i techniczna kwalifikacja przed pilotażem; bez uczestników do zatwierdzenia bramek.
+
+## E1.8. Pomiar Mental Demand, aktualizacja źródeł (2026-12-21)
+
+Wersja 0.5.0. Przegląd celowany, nie pełna walidacja językowa:
+- ref19, [Zużewicz i in. (2014)](https://www.ciop.pl/CIOPPortalWAR/file/93221/zuzewicz2.pdf#page=39), strona tytułowa i s. 38 (PDF s. 2 i 39), dostęp do indeksowanego tekstu stron; bez bezpośredniego pobrania PDF. Potwierdza 21 poziomów i zakres wymagań umysłowych. Nie potwierdza parametrów psychometrycznych polskiej adaptacji.
+- ref20, [Devos i in. (2020)](https://doi.org/10.3390/brainsci10120994), załączony pełny tekst, §2.2.3 i tabela 1. Pomiar bezpośrednio po n-back, 0–100 co 5, ICC 0,71–0,81 dla średniej sześciu wymiarów; brak transferu ICC/MDC na pojedynczy MD.
+- ref21, Kapica (2025), ISBN 978-83-7373-468-5, załączony podręcznik, §3.2.1.1 i bibliografia. Odsyła do polskiej adaptacji; jej formularza i pełnych publikacji walidacyjnych nie zweryfikowano.
+
+Zmieniono instrukcję i wyjaśniono punktację w main.tex, study.md, study.yaml i T04_qualification.md. Bez zmiany hipotez, estymandu, N=60, pilotażu 20, GUI ani bramek. Następny krok: pozyskać polski formularz, niezależny odbiór językowy, trening/ukrycie przydziału i kwalifikacja ST-06. T04 BLOCKED; HOLD dla pomiarów, REVISE redakcyjnie do odbioru PDF.
