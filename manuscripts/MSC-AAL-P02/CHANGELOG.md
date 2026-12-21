@@ -1,5 +1,10 @@
 # Historia zmian MSC-AAL-P02
 
+## 0.5.0 (2026-12-21)
+
+- Uzupełniono opis Mental Demand na podstawie poradnika CIOP-PIB (2014), rozróżniono punktację pojedynczego wymiaru, klasycznego i Raw NASA-TLX oraz zaktualizowano instrukcję T04. Dodano trzy źródła i ograniczenia transferu wyników psychometrycznych.
+- Zachowano hipotezy, estymand, 21 wartości skali, N=60, niezależny pilotaż 20 i dotychczasowe bramki kwalifikacji. Odbiór istniejącej polskiej adaptacji i GUI pozostaje do wykonania.
+
 ## 0.4.0 (2026-12-20)
 
 - E1.7: pogłębiono analizę mechanizmu selekcji przy nierównych priorytetach i nietrafnych wskazówkach, wyprowadzono próg selekcji oraz macierz kontrastów i ich kowariancji.
