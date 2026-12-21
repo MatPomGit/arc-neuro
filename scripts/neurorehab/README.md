@@ -151,3 +151,31 @@ validation. Replay of a copy of the archived 412-fit smoke database produced
 identical project and portfolio results with no extra database rows.
 An additional fresh 28-fit VB-GLMM smoke run had zero recorded failures.
 This does not validate the full 10,000-fit runs on Windows or establish power.
+
+
+### E1.21.2 full-process supervision
+
+The author reported 14 completed APH screening designs and one full
+validation at N=40, 40 trials. The console returned without the remaining
+projects. This is not a complete E1.21 result. The cause of the exit is unknown.
+
+Stop the previous runner before starting the supervisor. Keep the existing
+SQLite file and back it up while no process writes to it. Run:
+
+    python run_e121.py --workers 4
+
+The supervisor launches the unchanged optimizer with 200 screening and
+10,000 validation replicates, a 600-person budget and the legacy resume flag.
+It logs output and exit codes to optimize_e121.json.log. A premature
+successful exit or native crash triggers a bounded restart with fewer
+workers. A normal Python error or user interruption stops the supervisor.
+It checks that a new report contains all four completed projects and their
+portfolio results before reporting success. It does not change statistical
+qualification rules. Do not start multiple runners against the same DB.
+For a new checkpoint configuration only, use --fresh.
+
+Local process tests: four passed, including a real subprocess that exits
+early after a SQLite commit, then resumes at half the workers. Additional
+tests cover native exit code classification, retry limits and incomplete
+reports. These tests run with the standard library only. Windows native
+crash diagnosis and full simulation remain outstanding.
