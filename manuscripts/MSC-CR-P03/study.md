@@ -8,7 +8,7 @@
 
 - **Proponowany wynik główny:** Sparowana różnica końcowej adopcji wariantu przy włączonym i wyłączonym wpływie sąsiadów, jednostka niezależnej sieci. Trajektoria i segregacja są wtórne; zob. T01 i main.tex.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Metodologia:** synchroniczny model logistyczny, wycentrowany udział sąsiadów, kandydacko grafy ER/WS/SBM z N=200 i T=50, trzy częstości początkowe, siatka wpływu i ekspozycji, osobno homofilia i wspólny bodziec. Sparowane sieci, odrębne ziarna rozwoju/testu, liczba replik wg precyzji Monte Carlo; testy przy braku wpływu i izolacji. Bez wykonanych przebiegów.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
 ## Stanowisko badawcze

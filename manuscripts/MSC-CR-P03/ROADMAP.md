@@ -34,3 +34,5 @@ Następne zadanie: T02, protokół i symulacja syntetyczna. Statusy nie cofają 
 Odbiór T01: definicje, macierz dowodów i decyzja spełnione w zakresie projektowania syntetycznego. Status PROSPECTIVE pozostaje bez zmian. Nie wykonano audit-live ani testów repozytorium w tym środowisku; wymagane kontrole dokładnego SHA przed integracją.
 
 Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex oraz study.yaml. Wymagane niezależna kwalifikacja, plan/symulacja i odbiór przed zamrożeniem; bez danych, zgód i nowego wyniku.
+
+2026-12-22: formalizacja modelu i kontrastu, jawna kandydacka siatka ER/WS/SBM oraz plan precyzji MC i kontroli mechanizmów. T02 READY do implementacji i testów; bez wyników ani zmiany statusu.

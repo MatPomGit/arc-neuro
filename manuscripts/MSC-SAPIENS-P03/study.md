@@ -7,8 +7,8 @@
 **Przedmiot:** Odbiór zachowania humanoida na nagraniu wideo.
 
 - **Proponowany wynik główny:** Marginalna różnica prawdopodobieństwa rozpoznania celu ruchu. Prospektywna decyzja: main.tex i study.yaml.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Zakres i odrębność:** czytelność kierunkowej wskazówki na klipie, nie sprawczość P02 ani bezpośrednia interakcja P01; literatura Dragan et al. (2013).
+- **Metodologia:** kandydacko 24 niezależne ruchy × 2 wersje, jedna wersja na obserwatora, równoważenie stron; model logistyczny skrzyżowany i marginalna różnica poprawności w ustalonym banku. Bootstrap obserwatorów, pilot 20 i główne N po symulacji. HOLD do potwierdzenia materiału, praw i T01; bez wyników.
 - **Powiązane MSC:** `MSC-SAPIENS-P01`.
 
 ## Stanowisko badawcze

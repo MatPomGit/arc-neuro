@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -26,7 +27,7 @@
 
 \begin{abstract}
 
-Proponowana miara główna to różnica prawdopodobieństw trafnego wskazania celu ruchu.
+Czytelność ruchu robota można operacjonalizować jako trafność rozpoznania przyszłego celu na podstawie częściowej obserwacji. Zaproponowano porównanie dwóch wersji nagrań humanoida, różniących się informacją kierunkową w przygotowaniu ruchu, z odcięciem przed ruchem właściwym. Pierwszorzędowy estymand obejmuje marginalną różnicę prawdopodobieństwa poprawnej odpowiedzi przy ustalonym banku klipów. Rozdzielono rozpoznawanie celu od ocen przewidywalności i intencjonalności. Kwalifikacja bodźców, prawa do nagrań i symulacja liczebności pozostają warunkami dalszych badań.
 
 \end{abstract}
 
@@ -35,6 +36,14 @@ Proponowana miara główna to różnica prawdopodobieństw trafnego wskazania ce
 Ocena sprawczości wiąże się z przypisywaniem zdolności do zamierzonego działania (Gray et al., 2007). W animacji ruch przygotowawczy służy wskazaniu następującego po nim działania (Lasseter, 1987).
 
 Opis antycypacji w animacji u Lasseter (1987) dotyczy przygotowania obserwatora na następującą akcję. Nie jest to dowód, że dany ruch przygotowawczy humanoida niesie informację o jednym z dwóch celów. Z kolei dwa wymiary percepcji umysłu u Gray et al. (2007) dotyczą sądów o zdolnościach podmiotu, a nie trafności przewidywania trajektorii. Projekt rozdziela te poziomy: poprawną odpowiedź sprawdza się wobec faktycznego celu z pełnego klipu; ocenę intencjonalności rejestruje się jako osobny sąd obserwatora.
+
+\subsection{Czytelność ruchu i niepewność obserwatora}
+Dragan i współautorzy (2013) rozróżnili czytelność ruchu (wnioskowanie o celu z obserwowanego przebiegu) od przewidywalności przebiegu przy znanym celu. Odróżnienie ma znaczenie w eksperymencie z częściowym nagraniem. Jeżeli obserwator ma dwie możliwe odpowiedzi, wskazówka jest użyteczna wtedy, gdy zmienia relatywną wiarygodność hipotez o celu. W uproszczonym modelu obserwatora
+\[
+ P(G=g\mid X)=\frac{P(X\mid G=g)P(G=g)}
+ {\sum_{h\in\{L,R\}}P(X\mid G=h)P(G=h)}.
+\]
+$X$ oznacza widoczny fragment, zaś $G$ jeden z dwóch neutralnych celów ruchu. Przy równych prawdopodobieństwach a priori i symetrii kosztów decyzja odpowiada większemu prawdopodobieństwu a posteriori. Nie zakłada się żadnej konkretnej realizacji tego modelu w ludzkim mózgu. Przedmiotem H1 jest informacja kierunkowa w przygotowaniu ruchu, nie nieuwarunkowana sprawczość robota i nie nowość samego pojęcia czytelności. P01 dotyczył innego zakresu interakcji, P02 jest koncepcją pomiaru postrzeganej sprawczości; P03 ma zdefiniowaną poprawność względem pełnego nagrania i nie wymaga adaptacyjnego sterowania robotem ani kontaktu z nim.
 
 \section{Cel i pytania badawcze}
 
@@ -54,6 +63,11 @@ Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady 
 
 W schemacie bodźców oba warianty pary oparto na tym samym ruchu źródłowym. Różni je informacja o kierunku przed momentem odcięcia. Obserwator wskazuje jeden z dwóch celów, nie widząc wykonania ruchu. Klucz ustala się z pełnego nagrania niezależnie od odpowiedzi. Każdy ruch źródłowy jest prezentowany danej osobie tylko w jednej wersji, dzięki czemu nie można użyć pamięci drugiego wariantu. Równoważenie strony i celu ogranicza utożsamienie efektu przygotowania z częstszym wyborem jednej strony.
 
+\subsection{Warunki bodźców i ich niezależna kwalifikacja}
+Kandydat obejmuje 24 niezależne ruchy źródłowe, po 12 do każdej strony, w neutralnych zadaniach sięgania do przedmiotów. Każdy ruch ma dwa warianty, z informacją kierunkową zgodną z przyszłym celem albo bez takiej informacji w przygotowaniu; to 48 klipów w banku, lecz 24 jednostki źródłowe. Liczby są scenariuszem do kwalifikacji, nie istniejącą kolekcją. Preferować nagrania już legalnie dostępne lub kontrolowane animacje o tym samym wyglądzie humanoida; nie łączyć obu trybów w głównym porównaniu bez zaplanowanej warstwy. Pełny przebieg określa cel, a fragment testowy kończy się przed rozpoczęciem właściwego ruchu. Parę kwalifikuje się na identycznych wymiarach obrazu, długości, momencie odcięcia, tle, położeniu obiektów i statycznym kadrze. Pliki i klucz mają własne identyfikatory źródła, warunku, wersji i niejawnego w testowaniu celu. Rejestr musi potwierdzić prawa do przetworzenia i wyświetlania. W razie braku materiału nie zastępuje się go dowolnym wideo z sieci.
+
+Niezależna kontrola dwóch osób sprawdza każdą parę przed badaniem: poprawność klucza z pełnego przebiegu, zgodność długości i kadru, brak tekstowych oznaczeń celu i dodatkowych wskazówek. Warunek neutralny może zawierać ten sam czas przygotowania bez informacji kierunkowej. Dopuszczalny jest błąd kwalifikacji; w razie wykrycia różnicy innej niż planowana para wymaga poprawy przed testem. Pilot 20 dorosłych, odrębny od oceny głównej, może sprawdzić rozumienie zadania, rozkład czasu odpowiedzi i adekwatność klipów; nie wyklucza się materiału po uzyskaniu właściwego wyniku H1. Każdy obserwator otrzyma tylko jedną wersję danego ruchu. Zrównoważone listy przypisują równe liczby wersji i stron, a porządek jest losowy. Po odcięciu badany wskazuje stronę, następnie ewentualnie ocenia subiektywną pewność, przewidywalność i intencjonalność. Pełnego ruchu nie pokazuje się do końca całego zadania, aby nie dostarczać zwrotnej etykiety następnych prób. Odpowiedź przed upływem ustalonego limitu oznacza dokonaną decyzję; brak odpowiedzi i błąd wyświetlenia są osobnymi statusami.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
@@ -61,9 +75,24 @@ Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed d
 \subsection{Prospektywna decyzja metodologiczna}
 Wybrano zestaw sparowanych klipów przedstawiających ruchy ku dwóm celom reprezentowanym w równych proporcjach. Rzeczywisty cel rozpoznaje się na podstawie pełnego nagrania, którego nie wyświetla się obserwatorowi. Dwa warunki: przygotowanie zgodne kierunkowo i przygotowanie niedostarczające informacji kierunkowej, z identycznym kadrem i momentem odcięcia przed ruchem właściwym. Nie nazywać tego kontrastem naturalności ani intencjonalności. Obserwator otrzymuje jedną wersję danego ruchu; losowanie warunku i równoważenie celu/strony oraz źródła klipu. Niezależni oceniający sprawdzają brak niezamierzonej wskazówki, równoważność czasową i czytelność; pilotaż 20 osób wyłącznie po zgodach. Główny kontrast marginalnej różnicy poprawności, model logistyczny z efektami obserwatora i źródłowego ruchu, standaryzacja po banku i bootstrap osób dla wnioskowania warunkowego; generalizacja na nowe ruchy wymaga niezależnych klipów i osobnej kalibracji niepewności. Roboczy cel planowania 0,10 różnicy ryzyka; N po symulacji zależności, braków i liczby niezależnych klipów, w wielokrotnościach 20. Wtórnie przewidywalność i intencjonalność. Nie utożsamiać oceny nagrania z reakcją podczas interakcji fizycznej P01. HOLD i prawa do klipów bez zmian.
 
+\subsection{Model statystyczny i estymand}
+Niech $Y_{ij}$ oznacza poprawność decyzji obserwatora $i$ dla ruchu źródłowego $j$, $Z_{ij}=1$ informacyjne przygotowanie, $Z_{ij}=0$ neutralne. Dla efektu obserwatora $u_i$ i ruchu $v_j$:
+\[
+ \operatorname{logit}P(Y_{ij}=1\mid u_i,v_j)=
+ \alpha+\beta Z_{ij}+\gamma G_j+\eta o_{ij}+u_i+v_j,
+ \qquad
+ u_i\sim N(0,\sigma_u^2),\quad v_j\sim N(0,\sigma_v^2).
+\]
+$G_j$ koduje rzeczywisty cel/stronę, $o_{ij}$ uprzednio określony efekt kolejności. Główny estymand dla konkretnego banku ma postać
+\[
+ \Delta_{\cal B}=\frac1{J}\sum_{j=1}^J
+ \int [p(1,j,u)-p(0,j,u)]\,dF_u(u),
+\]
+przy wspólnym zrównoważonym rozkładzie pozycji w sekwencji. Różnica dodatnia wspiera H1; nie jest współczynnikiem logitu. Efekty ruchów pozostają warunkowe względem ustalonego banku; 95-procentowy przedział uzyska się przez bootstrap 5000 całych obserwatorów z ponownym dopasowaniem. Uwzględnienie różnych ruchów nie oznacza jeszcze generalizacji na nowe typy ruchów; uzupełniająca analiza bootstrapu skrzyżowanych osób i źródeł wymaga wystarczającej liczby niezależnych źródeł. W przypadku nieestymowalności raportuje się udział nieudanych dopasowań, nie przechodzi automatycznie do testu po klatkach. Raportuje się poprawność i pokrycie osobno, a także wrażliwość wyniku na uznanie braku decyzji za błąd w próbach technicznie ważnych. Modele ocen porządkowych przewidywalności i intencjonalności są wtórne; brak przypisywanej intencji nie unieważnia poprawnej decyzji.
+
 \section{Kwalifikacja materiału i planowanie eksperymentu}
 
-Przed pilotem odrębni oceniający sprawdzają, czy wersje zatrzymują się w tym samym punkcie czasowym, pozostają czytelne i nie zdradzają celu przez różnice kadru lub sygnały, które nie należą do manipulacji. Pilotaż i symulacja liczebności odpowiadają na różne pytania: pierwszy ma ocenić wykonalność procedury, druga wrażliwość planowanego kontrastu na braki i zależności w obrębie obserwatora oraz ruchu źródłowego. W projekcie zakłada się wnioskowanie dla ustalonego banku; większa liczba ocen tych samych klipów nie zastępuje powiększenia liczby niezależnych ruchów, gdy celem jest uogólnienie na inny materiał.
+Przed pilotem odrębni oceniający sprawdzają, czy wersje zatrzymują się w tym samym punkcie czasowym, pozostają czytelne i nie zdradzają celu przez różnice kadru lub sygnały, które nie należą do manipulacji. Pilotaż i symulacja liczebności odpowiadają na różne pytania: pierwszy ma ocenić wykonalność procedury, druga wrażliwość planowanego kontrastu na braki i zależności w obrębie obserwatora oraz ruchu źródłowego. W projekcie zakłada się wnioskowanie dla ustalonego banku; większa liczba ocen tych samych klipów nie zastępuje powiększenia liczby niezależnych ruchów, gdy celem jest uogólnienie na inny materiał. Generator syntetyczny ma odtwarzać zrównoważony przydział klipów, różnice między obserwatorami i ruchami oraz niepewność i braki. W scenariuszu zerowym $\beta=0$; alternatywę kalibruje się do kandydackiej marginalnej różnicy 0,10, a nie do współczynnika 0,10 na skali logit. Wrażliwość obejmuje skłonność do wyboru jednej strony, zależność jakości materiału od celu i większą wariancję między klipami. Plan N jako wielokrotność 20 dobiera się przed akwizycją według mocy i poprawności przedziałów, z rozłącznymi ziarnami kwalifikacji i walidacji. Testy deterministyczne sprawdzają kompletność par, odcięcie, identyczność etykiety celu w parze, brak przecieku drugiej wersji i równość kontrastu przy identycznych prawdopodobieństwach. T01 pozostaje HOLD do audytu odrębności, praw i dostępności materiału; nie przeprowadzono żadnego pokazu ani pomiarów.
 
 \section{Wyniki}
 
@@ -83,6 +112,8 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
+\hangindent=1.27cm
+Dragan, A. D., Lee, K. C. T., \& Srinivasa, S. S. (2013). Legibility and predictability of robot motion. \textit{Proceedings of the 8th ACM/IEEE International Conference on Human-Robot Interaction}. \url{https://doi.org/10.1109/HRI.2013.6483603}\par
 \hangindent=1.27cm
 Gray, H. M., Gray, K., \& Wegner, D. M. (2007). Dimensions of mind perception. \textit{Science, 315}(5812), 619. \url{https://doi.org/10.1126/science.1134475}\par
 \hangindent=1.27cm

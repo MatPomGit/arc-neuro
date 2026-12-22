@@ -12,3 +12,5 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: Marginalna różnica prawdopodobieństwa rozpoznania celu ruchu. [Manuskrypt](main.tex), [formalny plan](study.yaml). HOLD zachowany do audytu źródeł i kwalifikacji T01; nie zmienia statusu ani zgód.
+
+2026-12-22: rozwinięto model czytelności, kandydacki bank i kwalifikację, estymand logistyczny, plan symulacji; źródło Dragan et al. (2013). HOLD/NOT_VERIFIED bez zmian, brak praw i potwierdzonych klipów. T02 nadal BLOCKED.
