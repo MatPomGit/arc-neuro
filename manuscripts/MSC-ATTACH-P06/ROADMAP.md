@@ -39,3 +39,5 @@ GO wyłącznie dla przygotowania protokołu i symulacji syntetycznych T02; DEFER
 Odbiór T01: sprawdzono zgodność definicji, kontekstów i hipotez z main.tex oraz study.yaml, trzy identyfikatory DOI z publicznymi źródłami i zakres P01; macierz i decyzja spełniają kryterium naukowe T01. Brak danych, wyników empirycznych i nowych zgód. Ryzyko zmiany dokumentacyjnej R1. Pełny audit-live i lokalne walidatory repozytorium: UNAVAILABLE w tym środowisku; CI na nowym SHA wymaga sprawdzenia. Definicje poszczególnych E0-E8 nie są wyszczególnione w odczytanych AGENTS.md i roadmapie: UNAVAILABLE; kontynuacja według ID zadań.
 
 Decyzja T02 (2026-12-13): porządkowe modele czynnikowe, marginalny score na nowych osobach, osobna ocena inwariancji; scenariusz 400+20 do kwalifikacji syntetycznej. [Manuskrypt](main.tex). Bez zgód i akwizycji.
+
+2026-12-22: rozwinięto model porządkowy, marginalny estymand predykcji, inwariancję i projekt kwalifikacji. Doprecyzowano odrębność CA i sprawdzono jego design_config. T02 nadal NOT_VERIFIED: brak symulacji modelu winiet i kwalifikacji pozycji. Protokół CA bez zmian.

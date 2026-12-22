@@ -7,8 +7,8 @@
 **Przedmiot:** Rozdzielność bliskości i autonomii w różnych kontekstach.
 
 - **Proponowany wynik główny:** Różnica marginalnego log-score modeli jedno- i dwuczynnikowego na odłożonych osobach, z całkowaniem po czynnikach latentnych. Szczegóły main.tex i study.yaml.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Zakres i odrębność:** P06 dotyczy pomiarowej rozdzielności bliskości i dobrowolności w sytuacjach, nie dynamiki stanu/celu P01; pilotaż CA osobno.
+- **Metodologia:** osiem winiet 2 × 2 × 2, porządkowe modele 1/2 czynników, rozłączność osób 70/30, marginalna predykcja bloku, bootstrap osób, inwariancja i kontrasty H2 po kotwiczeniu. Symulacja korelacji, DIF, braków i fałszywego wyboru; 400+20 kandydacko, bez zmiany osobnego CA (12–18 wywiadów i 24 ESM). Nie uzyskano wyników.
 - **Powiązane MSC:** `MSC-ATTACH-P01`.
 
 ## Stanowisko badawcze

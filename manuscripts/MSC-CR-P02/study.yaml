@@ -1,16 +1,25 @@
-# Structured prospective concept record, not a complete protocol from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
-# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
 {
   "schema_version": 1,
   "paper_id": "MSC-CR-P02",
   "study_type": "empirical",
-  "research_question": null,
-  "hypotheses": [],
+  "research_question": "Czy uczenie z AI zmienia samodzielną trafność osądu dorosłych po tygodniu w nowych zadaniach bez AI?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Kontrast T2 po korekcie T0 różni się od zera; hipoteza dwustronna",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Kontrast przydziału T2 różni się od T1",
+      "status": "proposed_secondary"
+    }
+  ],
   "design": {
     "type": "Warunki korzystania z AI podczas uczenia i opóźnione zadania transferowe bez AI w dwóch terminach.",
     "unit_of_analysis": "uczestnik",
     "population": "dorośli",
-    "sample_size": null
+    "sample_size": "pilot 20; próba główna wielokrotność 20 po symulacji"
   },
   "outcomes": {
     "primary": {
@@ -18,14 +27,20 @@
       "unit": "proporcja poprawnych odpowiedzi",
       "definition": "Marginalna różnica między ramionami po 7 dniach, korekta o T0."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "T1 i czas × przydział",
+        "definition": "kontrast bezpośredni i różnica względem T2"
+      }
+    ]
   },
   "analysis": {
     "methods": [
       "model podłużny z kontrolą wiedzy wyjściowej i utraty pomiarów",
-      "Wybrano dwuramienny eksperyment równoległy: uczenie z AI versus samodzielna aktywna kontrola z tym samym materiałem, zadaniami i budżetem czasu. Pomiar T0 bez AI przed randomizacją, T1 bez AI bezpośrednio po uczeniu, T2 bez AI po 7 dniach (okno 6–8 dni). Główny estymand to różnica średniej trafności samodzielnego osądu w nowych zadaniach T2 między ramionami według przydziału, skorygowana o T0; nie jakość pracy podczas ekspozycji. Zadania z niezależnym kluczem, równe ważenie pozycji, oddzielne równoważne formy z kontrbalansowaniem; zaślepione punktowanie. ANCOVA T2 z korektą T0 i czynników randomizacji, odporne PU 95%; T1 i interakcja czasu wtórne. MAR z predyktorami wyjściowymi i T1, analiza MNAR oraz rejestr odpływu. Pilotaż 20 osób poza próbą główną; ocenić rzetelność i równoważność form oraz wariancję i symulować N wielokrotności 20 bez używania efektu pilotażu. Nie utożsamiać bliskiego transferu z ogólną autonomią poznawczą."
+      "Wybrano dwuramienny eksperyment równoległy: uczenie z AI versus samodzielna aktywna kontrola z tym samym materiałem, zadaniami i budżetem czasu. Pomiar T0 bez AI przed randomizacją, T1 bez AI bezpośrednio po uczeniu, T2 bez AI po 7 dniach (okno 6–8 dni). Główny estymand to różnica średniej trafności samodzielnego osądu w nowych zadaniach T2 między ramionami według przydziału, skorygowana o T0; nie jakość pracy podczas ekspozycji. Zadania z niezależnym kluczem, równe ważenie pozycji, oddzielne równoważne formy z kontrbalansowaniem; zaślepione punktowanie. ANCOVA T2 z korektą T0 i czynników randomizacji, odporne PU 95%; T1 i interakcja czasu wtórne. MAR z predyktorami wyjściowymi i T1, analiza MNAR oraz rejestr odpływu. Pilotaż 20 osób poza próbą główną; ocenić rzetelność i równoważność form oraz wariancję i symulować N wielokrotności 20 bez używania efektu pilotażu. Nie utożsamiać bliskiego transferu z ogólną autonomią poznawczą.",
+      "Kandydacko 24 pozycje na formę; randomizacja 1:1 i rotacja form, ANCOVA HC3, imputacja MAR i delta-MNAR; symulacja zerowa i alternatywy ±0,05/0,10, bez efektu z pilota."
     ],
-    "validation": "Prospektywna koncepcja: Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI. Brak zatwierdzonych hipotez, liczebności, reguł jakości i estymandu; wymagają opracowania, oceny źródeł i zamrożenia protokołu."
+    "validation": "Prospektywna; źródła, bank, symulacja, liczebność i procedura wymagają odbioru T02/T03 oraz zamrożenia."
   },
   "evidence": {
     "empirical_results": "not_available",
