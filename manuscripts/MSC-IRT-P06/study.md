@@ -1,3 +1,5 @@
 # Study
 
 Does partial pooling improve calibration transfer from 2D to XR at limited XR sample size? Primary contrast: held-out participant-weighted XR response log loss, partial pooling minus unregularized DIF, at 100 XR calibration participants with moderate uniform shifts and clean anchors. Individual context and target responses are disjoint. [main.tex](main.tex) specifies the model, comparison ladder, stress conditions, analysis and conditional crossover; [study.yaml](study.yaml) records the estimand. Numerical settings are development candidates. No protocol frozen or empirical study conducted.
+
+Exploratory subset executed (0.4.0): known reference 2PL, four bank seeds, six scenarios, 50/100/200/400 calibration participants, five estimators, held-out development tuning and distinct test samples. [Script](calibration_benchmark.py), [CSV](calibration-benchmark.csv). Nominal partial-pooling improvement over unregularized 0.0004365 nats per target; anchor contamination improved log loss but worsened scale recovery. No confirmatory analysis or empirical data.

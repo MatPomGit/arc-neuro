@@ -9,3 +9,5 @@
 | E4–E8 | Review results, PDF and journal fit; empirical crossover has separate protocol. | Planned |
 
 Next: freeze computational protocol. GO for concept development only; no human study authorized.
+
+22.12.2026 (0.4.0): E2/E3 exploratory subset executed. 4 banks × 6 scenarios × 4 calibration budgets × 5 methods; 480 records, 153600 participant-method evaluations, deterministic replay; analytic gradient, scalar optimum, fixed anchors, target leakage and grid refinement checked. Nominal 100: partial vs unregularized 0.47123 vs 0.47167 nats (small); contaminated anchors partial prediction improved with worse score RMSE 0.5772 vs shared 0.4629. Retain shared and common-shift comparators, latent-score-fidelity guard. Full E1/E3 confirmatory, independent calibration uncertainty, adaptive and construct-shift experiments remain planned; no recruitment. Next: focused replication with additional bank families and prospective score-fidelity tolerance; scientific review of publishable scope.

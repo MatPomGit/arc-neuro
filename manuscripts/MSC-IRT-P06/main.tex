@@ -4,11 +4,11 @@
 \addbibresource{references.bib}
 \title{Cross-Interface Calibration and Adaptive Cognitive Assessment in Extended Reality}
 \author{Mateusz Pomianek}
-\date{Version 0.3.0, 22 December 2026}
+\date{Version 0.4.0, 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Transferring psychometric tasks from a two-dimensional interface to extended reality (XR) can change item response probabilities even if the target characteristic remains the same. This prospective computational study compares shared, separate and regularized interface-specific item calibrations under restricted XR calibration samples. A partially pooled difficulty-shift model is evaluated against unregularized differential item functioning and common-item calibration using held-out XR response log loss. Simulated deviations from measurement invariance, anchor contamination, nonuniform shifts and changes of construct are explicit stress conditions. The study aims to delimit when transfer is statistically defensible rather than assume that comparable scores establish equivalent measurement.
+Transferring psychometric tasks from a two-dimensional interface to extended reality (XR) can change item response probabilities even if the target characteristic remains the same. We evaluated anchored difficulty-shift calibration in a known-reference synthetic 2PL benchmark: four 80-item banks, six scenarios, four XR calibration budgets (50--400), five estimators and disjoint context and target responses. At 100 calibration participants and moderate uniform shifts, held-out log loss was 0.47751 for shared calibration, 0.47167 for unregularized item shifts and 0.47123 for partially pooled shifts. The incremental improvement over unregularized estimation was small. When all anchors were contaminated, partially pooled calibration improved prediction relative to shared calibration (0.46681 versus 0.47928) while worsening latent-score RMSE (0.5772 versus 0.4629). A single common shift was competitive when shifts were nearly homogeneous. These exploratory simulations identify a dissociation between predictive transfer and score fidelity. They do not establish clinical or empirical equivalence of 2D and XR interfaces.
 \end{abstract}
 
 \section{Introduction}
@@ -16,7 +16,7 @@ The assessment interface is part of the measurement procedure. A two-dimensional
 
 For cognitive assessment, equivalence requires an explicit common scale and a test of whether an item has comparable response probabilities conditional on the target characteristic. Ecological resemblance to everyday tasks can be valuable, but does not demonstrate equivalence with a simpler laboratory task. \textcite{miskowiak2022}, for example, developed and investigated a naturalistic immersive cognitive assessment across several domains; that work motivates studying XR assessment but does not license a claim that arbitrary 2D and XR scores can be interchanged.
 
-\textcite{makransky2013} investigated differential item functioning (DIF) through group-specific item parameters in different test settings. Thus interface-dependent item calibration is an established measurement problem. Our candidate contribution is estimating the practical value of partially pooled interface shifts when a well-calibrated 2D bank is available but matched XR assessment observations are relatively scarce. The principal question concerns prediction under constrained calibration resources, rather than a new definition of DIF or an XR intervention effect.
+\textcite{makransky2013} investigated differential item functioning (DIF) through group-specific item parameters in different test settings. Thus interface-dependent item calibration is an established measurement problem. Regularized DIF estimation and anchor selection in the 2PL were also investigated by \textcite{belzak2020} using lasso penalties on group-specific item parameters. The present analysis does not claim regularization as a novel technique; it evaluates a narrower prediction problem under known reference parameters, small calibration budgets and intentionally incorrect anchors. Our contribution examines the practical value of partially pooled interface shifts when a well-calibrated 2D bank is available but matched XR assessment observations are relatively scarce. The principal question concerns prediction under constrained calibration resources, rather than a new definition of DIF or an XR intervention effect.
 
 \section{Psychometric framework}
 \subsection{Latent scale and item models}
@@ -66,6 +66,56 @@ Each participant receives equal weight regardless of the number of available tar
 
 Paired hierarchical bootstrap intervals resample independent banks and participants within banks. The evaluation must vary independent calibration cohorts as well as test participants so that the uncertainty includes calibration sampling. Development-only Monte Carlo precision analysis defines replicate counts; the smallest worthwhile log-loss improvement and a maximum acceptable increase in scale error must be prespecified before independent evaluation. If prediction improves despite substantial latent-scale distortion, conclude that a predictor transferred, not that an equivalent assessment was calibrated.
 
+
+\section{Exploratory computational benchmark}
+We implemented a bounded comparison of known-reference calibration rather than estimating a new 2D bank. The four independent bank seeds were 20261222--20261225. Each 80-item bank contained discriminations $a_i\sim U(0.7,1.8)$ and difficulties $b_i\sim U(-2.5,2.5)$; 16 anchors were selected uniformly without replacement before responses were generated. Within each difficulty quartile, five items were assigned to the context and a different five to the target, yielding fixed disjoint sets of 20 each. All calibration participants answered all 80 items. Each bank had a 400-person calibration stream and an independent 320-person test stream with standard-normal true abilities, using seed offsets 100,000 and 200,000 respectively. Prefixes of the calibration stream defined the four budgets; the same test cohort and initial random draws were reused across scenarios and methods for paired comparisons, not treated as independent replications.
+
+Six generators were compared. Invariance set $\delta_i=0$. Moderate and large shifts used independent standard-normal item deviations scaled by 0.4 and 0.8 for nonanchors. Near-common shifts used $0.6+0.1z_i$ for nonanchors, where $z_i\sim N(0,1)$. Anchor contamination added a true displacement of 0.6 to all 16 nominal anchors while retaining moderate nonanchor shifts. The nonuniform condition retained moderate shifts and multiplied nonanchor discriminations by $\exp(0.25z_i)$ using the same item deviations; this intentional coupled violation was not modeled by the fitted uniform-shift estimators. There was no additional XR-specific latent dimension in this exploratory implementation.
+
+The shared estimator left every shift at zero. A one-parameter common-shift baseline estimated the same shift for all nonanchors. The independent-shift estimator estimated every nonanchor shift without shrinkage. Partial pooling used the same parameters with a quadratic penalty centered at the mean nonanchor displacement; the center was profiled rather than fixed at zero. All estimated shifts were bounded to $[-3,3]$ trait units. The marginal calibration objective integrated a fixed standard-normal ability prior with 41-point Gauss--Hermite quadrature. The common-shift estimator used bounded scalar optimization; multivariate models used analytic-gradient L-BFGS-B. The first implementation used L-BFGS-B for the common model as well and produced two optimizer failures; the scalar solver removed these in the repeated benchmark, without changing its objective. The known-parameter oracle used true shifts and discriminations and served as a diagnostic comparator, not a practical method or a guaranteed finite-sample bound. Separate unconstrained 2PL estimation and uncertain reference calibration remain outside this benchmark.
+
+For partial pooling, the initial 75\% of the calibration cohort was used to fit each candidate penalty scale $\tau\in\{0.15,0.30,0.60,1.20\}$. Held-out context-to-target log loss on the remaining calibration-development participants selected $\tau$; the chosen model was refitted on all calibration participants. The shared, common and unregularized estimators received the same total calibration budget. The independent test cohort was not used for parameter or penalty selection. Test prediction used only context responses to infer individual ability; item parameters were plugged in rather than integrated over their uncertainty. Scoring used a dense normal-prior grid from $-6$ to $6$ with spacing 0.05, trapezoidal endpoint weights and interpolated posterior quantiles. The original discrete quadrature-node interval was replaced by continuous-grid quantiles on numerical grounds, not by optimizing empirical coverage. All interval estimates thus condition on fitted item parameters and are not full calibration-uncertainty intervals.
+
+The finite-difference gradient error was $2.88\times10^{-5}$ on the fixture; the anchor constraint, fixed disjoint item sets, shared zero-shift limit and target leakage control passed. Replacing target answers changed losses but did not change context posteriors or predictions. The largest probability change on refining 41 to 81 quadrature nodes was $1.12\times10^{-5}$; halving the scoring-grid step changed interval endpoints by at most 0.00204 on that fixture. The final replay produced an identical CSV. There were 96 bank-by-scenario-by-budget configurations, five estimators per configuration (480 rows), and 153,600 participant-method evaluations representing 3,072,000 held-out item predictions. Only 1,280 initial test persons and 1,600 initial calibration persons were independently generated across banks, with repeated conditions. All 672 final-benchmark optimizer attempts (384 tuning and 288 full fits) completed; 33 coefficients reached the specified bounds and are recorded. No failed fits were discarded.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean held-out log loss (nats) across four banks, moderate uniform shifts.}
+\begin{tabular}{rrrrrr}
+\hline
+$N_{\mathrm{cal}}$ & Shared & Common & Unreg. & Partial & Oracle \\
+\hline
+50 & 0.47751 & 0.47736 & 0.47562 & 0.47399 & 0.46710 \\
+100 & 0.47751 & 0.47742 & 0.47167 & 0.47123 & 0.46710 \\
+200 & 0.47751 & 0.47741 & 0.46922 & 0.46907 & 0.46710 \\
+400 & 0.47751 & 0.47732 & 0.46840 & 0.46845 & 0.46710 \\
+\hline
+\end{tabular}
+\end{table}
+
+At the designated budget of 100, partial pooling reduced log loss by 0.0004365 nats per target relative to unregularized fitting. All four paired bank differences favored pooling ($-0.000641$ to $-0.000243$), but the improvement was small and the within-bank paired Monte Carlo standard errors ranged from 0.000087 to 0.000698. At 50 the mean reduction was 0.001628; at 400 the direction reversed slightly. The unregularized and partial estimators had pooled latent-score RMSEs of 0.4459 and 0.4454 at 100. These four banks do not establish practically important incremental benefit; no confirmatory minimum effect or between-bank uncertainty criterion was frozen.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean held-out XR log loss (nats), 100 calibration participants and four banks.}
+\begin{tabular}{lrrrrr}
+\hline
+Scenario & Shared & Common & Unreg. & Partial & Oracle \\
+\hline
+Invariant & 0.46501 & 0.46510 & 0.47003 & 0.46654 & 0.46501 \\
+Moderate & 0.47751 & 0.47742 & 0.47167 & 0.47123 & 0.46710 \\
+Large shifts & 0.51199 & 0.51156 & 0.47335 & 0.47263 & 0.46853 \\
+Common shift & 0.46370 & 0.45776 & 0.46189 & 0.45812 & 0.45688 \\
+Anchor contamination & 0.47928 & 0.47181 & 0.46740 & 0.46681 & 0.46082 \\
+Nonuniform & 0.49727 & 0.49747 & 0.49085 & 0.49033 & 0.48406 \\
+\hline
+\end{tabular}
+\end{table}
+
+The invariant control favored keeping the shared calibration, whereas moderate and large shifts favored itemwise adaptation. For near-common shifts, a single displacement yielded log loss 0.45776, marginally below the partially pooled model's 0.45812, and reduced the shared model's mean trait bias from $-0.4024$ to 0.0186. The contaminated-anchor condition was more consequential: partial pooling improved log loss versus shared calibration by 0.01247 nats, but the pooled trait RMSE increased from 0.4629 to 0.5772; mean signed bias deteriorated from $-0.0886$ to $-0.3609$ and nominal 95\% interval coverage from 0.9336 to 0.8719. Even with the modeled standard-normal ability prior, erroneous anchors distorted the scale. In the nonuniform condition the oracle retained a predictive advantage over uniform-shift models. The evidence supports reporting discrimination mismatch and anchor integrity, not selecting a calibration by log loss alone.
+
+These results justify retaining both the shared and scalar common-shift baselines and prespecifying a score-fidelity guard before claiming equivalent measurement. They do not establish a general optimum calibration sample size, because only four bank seeds, known reference parameters, fixed forms and one family of generated shifts were used. A focused replication should test additional independent bank families, estimate or perturb reference parameters, vary anchor contamination patterns and report uncertainty across calibration cohorts. No participant recruitment, adaptive selection experiment, empirical XR assessment, full hierarchical Bayesian posterior or general construct-invariance claim is warranted on the basis of this benchmark.
+
 \section{Conditional empirical extension}
 An empirical version would use a randomized, counterbalanced crossover with matched parallel forms. Participants would be allocated to interface and form order before assessment, with equivalent stimuli, timing and scoring logic defined in a common task specification. A familiarization task and rest interval would limit practice and carryover, which would nevertheless enter the analysis as period and sequence terms. Record display geometry, input modality, tracking faults, task interruptions, prior XR exposure and a prespecified measure of symptoms or discomfort. Performance should not be attributed to ability if input demands differ systematically. A response-time analysis needs consistent event timestamps and a common definition of item start and response. These auxiliary outcomes do not replace the primary psychometric criterion.
 
@@ -74,6 +124,6 @@ In a crossover, repeated observations of a participant are dependent. Empirical 
 \section{Reproducibility and limitations}
 A Python benchmark requires bank and cohort generators, likelihood-based calibration, stable integration for posterior prediction, versioned parameter estimates and a fixed partition manifest. Tests cover the $\delta_i=0$ shared-calibration limit, recovery on an informative synthetic bank, anchor scale invariance, absence of target leakage, deterministic splits and probability normalization. A grid or independent numerical solution should verify a small reference problem before broad benchmarking. Reports distinguish simulation-derived precision from externally assessed construct validity.
 
-The primary model assumes one common construct and uniform difficulty shifts. Under anchor contamination or an XR-specific latent dimension, regularization may hide a failure of invariance instead of correcting it. Favorable results within one designed task family cannot justify the interchangeability of 2D and XR clinical scores. The prospective study isolates a feasible statistical question, and its contribution would lie in identifying the calibration budget and conditions under which transfer is worthwhile. No simulated or empirical findings are reported in this version.
+The primary model assumes one common construct and uniform difficulty shifts. Under anchor contamination or an XR-specific latent dimension, regularization may hide a failure of invariance instead of correcting it. Favorable results within one designed task family cannot justify the interchangeability of 2D and XR clinical scores. The exploratory benchmark isolates a feasible statistical question and demonstrates conditions where predictive transfer and latent-score recovery diverged. The broader design remains prospective; no empirical findings were obtained.
 \printbibliography
 \end{document}
