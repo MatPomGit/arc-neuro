@@ -13,7 +13,7 @@
     }
   ],
   "design": {
-    "type": "Koderzy otrzymają zrównoważone, niepowtarzające się zestawy fragmentów z równoległymi formami i losowym przydziałem instrukcji. Przedziały dla różnicy zgodności będą uwzględniać grupowanie fragmentów według publikacji. Klasyfikacja przypadków kontrolnych pozwoli odróżnić zgodność od trafności kodowania.",
+    "type": "Prospektywne porównanie instrukcji: identyczny zamrożony zbiór fragmentów dla obu ramion, losowy przydział niezależnych koderów, kolejność losowa. Odrębny wykonany benchmark syntetyczny.",
     "unit_of_analysis": "Fragment publikacji z ocenami koderów",
     "population": null,
     "sample_size": null
@@ -35,6 +35,7 @@
   },
   "evidence": {
     "empirical_results": "not_available",
-    "protocol_frozen": false
+    "protocol_frozen": false,
+    "technical_results": "100 konfiguracji Bayesa, 75 reguła czułości, 54 nadmiarowe, 5 pominiętych; 100 analiz przedziałowych: 13 wspieranych, 49 sprzecznych i 38 nierozstrzygniętych; 30 deterministycznych macierzy nominalnych plus przypadek jedno-klasowy; 5 testów PASS, JSON identyczny bajtowo."
   }
 }

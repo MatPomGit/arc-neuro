@@ -38,3 +38,9 @@ Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność proto
 ## Stan realizacji (2026-12-05)
 
 Szkic eksperymentu porównania instrukcji kodowania; brak gotowego korpusu, rubryki, klucza kontrolnego i ocen koderów. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Definicje błędów, korpus, rubryka i niezależny klucz trafności. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+
+## Benchmark syntetyczny (2026-12-22)
+
+Wykonano [analizę skończoną](analysis/audit_benchmark.py) i zapisano [raport](results/audit-benchmark.json). 100 konfiguracji Bayesa; z 75 decyzji reguły czułości 54 nie osiągnęły progu posteriori 0,8, a 5 przypadków spełniało go mimo niższej czułości. Parametry i próg ilustracyjne. 30 macierzy 100 fragmentów × 4 oceny, dwa rozkłady klas i pięć poziomów trudności. Wspólna permutacja kategorii zachowała alfę, trafność wobec klucza spadła do 0. Selektywne usunięcie 20 fragmentów: alfa 0,875→1, poprawność dostępnych ocen 0,95→1, poprawność wszystkich planowanych 0,95→0,80 (równy rozkład klas). Pięć testów PASS, JSON odtwarzalny bajtowo. Nie zmieniono H1, marginesu 5 pp, wymagań dotyczących korpusu ani protokołu empirycznego. Nie badano koderów, nie oszacowano mocy ani nie uzyskano zgód.
+
+Analiza przedziałowa: 100 dziedzin ilustracyjnych parametrów, 13 przypadków wsparcia progu, 49 sprzecznych i 38 nierozstrzygniętych; granice sprawdzone przez enumerację ośmiu narożników.

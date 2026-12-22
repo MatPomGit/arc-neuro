@@ -7,3 +7,9 @@ Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualiz
 ## 2026-11-29: punkt odniesienia dokumentacji
 
 Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-PAIN-P10). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+## 1.1.0 — syntetyczne kontrprzykłady audytu
+
+100 konfiguracji Bayesa, 30 deterministycznych macierzy ocen, kontrola alfy niezdefiniowanej; obliczenia Python, pięć testów i raport JSON. Wykonane wyniki oddzielono od prospektywnego protokołu. Nie zmieniono statusu IDEA_REVIEW ani zgód.
+
+Analiza przedziałowa: 100 dziedzin ilustracyjnych parametrów, 13 przypadków wsparcia progu, 49 sprzecznych i 38 nierozstrzygniętych; granice sprawdzone przez enumerację ośmiu narożników.

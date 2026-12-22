@@ -36,3 +36,9 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T05.2 | Odbiór publikacyjny | Zgodność wyników, PDF i decyzja autora | T04.1, T05.1 | BLOCKED | Zgłoszenie osobno |
 
 Decyzja projektowa 2026-12-13: Wybrano 5 kategorii nominalnych, wieloetykietowe flagi i jawny priorytet dla głównej alfy; niezależni koderzy losowani do instrukcji, wspólny zbiór testowy, bootstrap publikacji i koderów, niezależny klucz trafności. T01 PARTIAL; kwalifikacja praw, rubryki i liczebności przed kodowaniem. E4.0: jednostka fragmentu, niezależny klucz, bootstrap skrzyżowany, próg estymowalności 95 procent i roboczy margines niepogorszenia 5 pp do kwalifikacji przed zamrożeniem (main.tex, study.yaml).
+
+## 2026-12-22: benchmark metodologiczny
+
+Wykonano dodatkowy samodzielny benchmark [Python](analysis/audit_benchmark.py) / [JSON](results/audit-benchmark.json): 100 konfiguracji Bayesa i 30 macierzy syntetycznych oraz kontrola niezdefiniowanej alfy. Udokumentowano matematyczne rozróżnienie czułości/posteriori, zgodności/trafności/dostępności. Pięć testów PASS; identyczny replay JSON. Źródła Poldrack (2006, 2011), Yarkoni i in. (2011) i Krippendorff (1971). T01 PARTIAL, syntetyczny rezultat nie odblokowuje T02/T03; H1, niezależny klucz empiryczny, bootstrap i margines niepogorszenia zachowane w study.yaml. Zmieniono formę głównego artykułu na analizę wykonanych kontrprzykładów, nie raport empiryczny.
+
+Analiza przedziałowa: 100 dziedzin ilustracyjnych parametrów, 13 przypadków wsparcia progu, 49 sprzecznych i 38 nierozstrzygniętych; granice sprawdzone przez enumerację ośmiu narożników.
