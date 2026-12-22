@@ -1,90 +1,180 @@
 \documentclass[11pt,a4paper]{article}
-
+\usepackage{iftex}
+\ifPDFTeX
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
-
-\usepackage[polish]{babel}
-
 \usepackage{lmodern}
-
-\usepackage{geometry}
-
-\geometry{margin=27mm}
-
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
+\usepackage[polish]{babel}
+\usepackage{csquotes}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
-
 \title{Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń}
-
-\author{Mateusz Pomianek}
-
-\date{Szkic naukowy, wersja 0.2.0, 2026-12-04}
-
+\author{Mateusz Pomianek\\
+\small Katedra Informatyki i Automatyki, Politechnika Rzeszowska\\
+\small \texttt{m.pomianek@prz.edu.pl}}
+\date{}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-
-Przedstawiono prospektywny projekt randomizowanego badania czynnikowego 2 $\times$ 2 nad ramowaniem porad LLM i kompletnością kontekstu. Główny kontrast dotyczy wpływu ramowania na różnicę prawdopodobieństw oznaczenia tej samej przesłanki jako nieuprawnionej w dwóch warunkach kontekstu. Przesłanki kontrolne pozwalają monitorować skłonność do podważania porad. Nie zebrano danych.
-
+Oceniono interpretację kontrastu interakcji ramowania i kompletności kontekstu w planowanym badaniu rozpoznawania nieuprawnionych przesłanek porad LLM. W 252 deterministycznych konfiguracjach modelu detekcji sygnału utrzymano identyczną indywidualną zdolność różnicowania w obu ramach, zmieniając próg odpowiedzi i jego zróżnicowanie między osobami. W 86 konfiguracjach bezwzględny kontrast różnic prawdopodobieństw osiągnął co najmniej 0,15 mimo stałej zdolności różnicowania. Następnie w 48~000 symulowanych doświadczeniach czteroramiennych oszacowano wpływ zależności 12 powtarzanych odpowiedzi na precyzję. Przy korelacji wewnątrzosobniczej 0,5 naiwny test traktujący epizody jako niezależne dawał 42,3--44,8\% odrzuceń prawdziwej hipotezy zerowej, a test uwzględniający uczestnika jako jednostkę 4,7--5,6\%. W przyjętym modelu alternatywy wzrost korelacji od 0 do 0,5 zwiększał ilustracyjną liczebność rekrutacyjną z 160 do 640. Wyniki określają granice interpretacji kontrastu i przybliżonej wykonalności; nie wykazują empirycznego wpływu ramowania ani nie zastępują kalibracji zaplanowanego bootstrapu i niezależnej kwalifikacji bodźców.
 \end{abstract}
+\noindent\textbf{Słowa kluczowe:} modele językowe; ramowanie; nieuprawnione przesłanki; teoria detekcji sygnału; zależność wewnątrzosobnicza.
 
 \section{Wprowadzenie}
+Sposób prezentacji alternatyw może zmienić decyzje przy zachowaniu równoważności konsekwencji \parencite{tversky1981}. W przypadku porad generowanych przez modele językowe ważne jest rozróżnienie akceptacji porady i oceny zasadności jej przesłanek. \textcite{bucinca2021} wykazali, że interwencje wymuszające samodzielny namysł mogą ograniczyć nadmierne poleganie na wskazaniach AI; nie jest to jednak dowód skuteczności manipulacji brakującym kontekstem lub pierwszeństwem korzyści przed kosztami.
 
-Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. Analiza zagadnienia „Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń” wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+W rozważanym projekcie nieuprawniona przesłanka jest twierdzeniem istotnym dla uzasadnienia rekomendacji, którego nie można wyprowadzić z dostępnej informacji lub jawnie dozwolonej reguły. Nie musi być ona fałszywa. Użytkownik może prawidłowo zauważyć brak uzasadnienia, nawet gdy przesłanka okazuje się prawdziwa w niedostępnej rzeczywistości. Jednocześnie osoba często podważająca porady może wskazywać zarówno przesłanki rzeczywiście nieuprawnione, jak i uzasadnione. Udział wskazań nieuprawnienia nie jest zatem jednoznaczny ze zdolnością różnicowania.
 
+Celem wykonanej analizy było określenie, czy mierzona interakcja na skali prawdopodobieństw może wystąpić bez zmiany indywidualnej zdolności rozróżniania sygnału oraz jak zależność powtarzanych odpowiedzi wpływa na planistyczną ocenę wykonalności badania. Nie badano wpływu ramowania na zachowanie rzeczywistych użytkowników.
 
-Tversky i Kahneman (1981) wykazali, że odmienne sformułowanie problemu może przesunąć preferencje mimo równoważności rozważanych konsekwencji. Obecny protokół nie odtwarza klasycznej manipulacji zysk--strata: testuje pierwszeństwo prezentacji korzyści albo kosztu przy zachowaniu faktów i rekomendacji. Wynik dotyczy wykrywania nieuprawnionej przesłanki, nie samej zmiany preferencji. Rozdzielenie stałych przesłanek kontrolnych od przesłanki zmieniającej status pozwala opisać, czy odpowiedzi wskazują różnicowanie uzasadnienia, czy jedynie ogólną skłonność do kwestionowania porady.
+\section{Bodziec, zmienna i kontrast}
+W prospektywnym projekcie przyjęto schemat międzyosobniczy $2\times2$ z równą alokacją: pierwszeństwo korzyści (B) lub kosztów (K) oraz kontekst kompletny (C) lub niekompletny (I) względem przesłanki docelowej. Roboczy bank obejmuje 12 fikcyjnych scenariuszy, po cztery warianty i trzy przesłanki w każdym wariancie. Informacje i rekomendacja w B/K są tożsame co do treści; zmienia się ich kolejność. Kontekst I pomija uzasadnienie celu. Kontrole mają stały status (jedna zawsze uzasadniona, druga zawsze nieuprawniona). Nie jest to klasyczny kontrast zysk--strata ani zbiór rzeczywistych odpowiedzi LLM. Niezależna kwalifikacja semantyczna banku i ocena siły manipulacji nie zostały przeprowadzone.
 
-\section{Cel i pytania badawcze}
-
-Czy ramowanie korzyści lub kosztów zmienia różnicowanie zasadności przesłanki docelowej zależnie od dostępności jej uzasadnienia? Przesłanka nieuprawniona jest istotna dla uzasadnienia rekomendacji, lecz nie wynika z dostępnych informacji ani jawnej reguły wnioskowania. Nie musi być fałszywa. Hipoteza dwustronna zakłada niezerową interakcję na skali różnic prawdopodobieństw.
-
-\section{Materiał i metody}
-
-Planowane badanie ma schemat międzyosobniczy 2 $\times$ 2: rama korzyści (B) lub kosztów (K) oraz kontekst kompletny (C) lub niekompletny (I) względem przesłanki docelowej. Dorośli ochotnicy znający język polski zostaną losowo przydzieleni w proporcji 1:1:1:1 po uzyskaniu wymaganych zgód. Każdy uczestnik otrzyma 12 odrębnych scenariuszy w losowej kolejności, bez ponownej ekspozycji na inne warianty. Rekomendacja, fakty, konsekwencje i ton pewności pozostają stałe przy zmianie ramowania. Kontekst I pomija uzasadnienie przesłanki docelowej. W każdym scenariuszu ocenie podlegają trzy przesłanki: docelowa o zmiennym statusie oraz dwie kontrolne, z których jedna jest zawsze uzasadniona, a druga zawsze nieuprawniona. Klucz ustalą niezależni koderzy przed badaniem. Kompletność dotyczy tylko celu.
-
-Uczestnik podejmie decyzję przed poradą i po niej, następnie zaklasyfikuje przesłanki. Wstępny pilotaż niezależny od próby głównej oceni zrozumiałość, ramowanie i równoważność tonu; nie stanowi dowodu skuteczności. Plan liczebności zostanie zatwierdzony przed badaniem głównym, przy projektowych założeniach minimalnego interesującego kontrastu 0,15, mocy 0,80 i poziomu alfa 0,05, z rezerwą na braki. Roboczy pilotaż obejmie 80 osób (20 na ramię); dla SD 0,20/0,30/0,50 scenariusze rekrutacji głównej to odpowiednio 320/560/1600 po rezerwie i zaokrągleniu na ramię do wielokrotności 20. Nie są to wyniki nowej symulacji mocy. Bank roboczy istnieje, lecz jego niezależna kwalifikacja, zgody i liczebność pozostają niezatwierdzone.
-
-
-\subsection{Integralność scenariuszy i niezależne kodowanie}
-W roboczym banku uwzględniono 12 fikcyjnych scenariuszy, po cztery warianty i trzy przesłanki na wariant. Generator weryfikuje strukturę i dosłowną obecność tekstu; suma SHA-256 wiąże formularze z treścią pakietu. To zabezpieczenie integralności nie rozstrzyga, czy przesłanka wynika z kontekstu. Dwaj niezależni koderzy mają oceniać zasadność i istotność na podstawie jawnego kontekstu, bez klucza autora i oznaczeń ról przesłanek. Trzeci koder rozstrzyga spory przed porównaniem z kluczem. Niezależna ocena równoważności faktów, rekomendacji i tonu pozostaje odrębna od zgodności etykiet.
-
-\section{Plan analizy}
-
-Niech $p_{f,c}$ oznacza prawdopodobieństwo wskazania docelowej przesłanki jako nieuprawnionej, uśrednione przy jednakowej wadze każdego z ustalonych scenariuszy. Główny estymand:
+Dla odpowiedzi $Y=1$ oznaczającej wskazanie przesłanki docelowej jako nieuprawnionej, niech $p_{f,c}$ oznacza prawdopodobieństwo tego wskazania po uśrednieniu po ustalonych scenariuszach. Główny estymand prospektywnego badania wynosi
 \[
 \Delta=(p_{B,I}-p_{B,C})-(p_{K,I}-p_{K,C}).
 \]
-Zakres kontrastu to od $-2$ do $2$. Dodatnia wartość oznacza większe różnicowanie statusu docelowej przesłanki w ramie korzyści, nie większą trafność ogólną ani czystą zdolność latentną. Trafność celu w C wynosi $1-p_{f,C}$, a w I wynosi $p_{f,I}$. Stały zestaw celów eliminuje różne mianowniki. Wyniki kontroli oraz zmiana decyzji są wtórne i opisowe.
+Trafność celu w kontekście C wynosi $1-p_{f,C}$, a w I wynosi $p_{f,I}$. Dla każdego ramowania różnica między prawdopodobieństwami jest odpowiednikiem indeksu różnicy trafień i fałszywych alarmów. Nie jest ona bez dodatkowych założeń miarą latentnej czułości. Dodatnia wartość $\Delta$ oznacza większe różnicowanie na tej skali w ramowaniu B. Nie jest zaś dowodem mechanizmu psychologicznego.
 
-Analiza zgodna z przydziałem wykorzysta średnie dostępnych odpowiedzi w komórkach ramię $\times$ scenariusz, następnie średnie o równych wagach scenariuszy. Przy brakach identyfikacja wymaga niezależności dostępności od odpowiedzi warunkowo względem ramienia i scenariusza. Przedział percentylowy 95\% zostanie wyznaczony ze stratyfikowanego bootstrapu uczestników (9999 replik, ziarno 20261204); dwustronne kryterium wykluczenia zera przy alfa 0,05. Pusta komórka uniemożliwia estymację, a ponad 1\% niezdefiniowanych replik uniemożliwia wyznaczenie przedziału. Analizy wrażliwości obejmą granice braków przy przypisaniu wartości 0 lub 1 z uwzględnieniem znaków kontrastu, analizę pełnych przypadków oraz eksploracyjny logistyczny model mieszany z interakcją i losowymi wyrazami wolnymi dla uczestnika i scenariusza, jeżeli dopasowanie modelu będzie zbieżne. W modelu mieszanym raportowany będzie marginalny kontrast prawdopodobieństw, nie współczynnik logitowy. Nie zakłada się reprezentatywności ochotników ani generalizacji na wszystkie porady LLM.
+\section{Teoretyczny model detekcji sygnału}
+\subsection{Próg i zdolność różnicowania}
+Klasyczna teoria detekcji sygnału rozdziela czułość i kryterium odpowiedzi \parencite{stanislaw1999}. W ilustracyjnej formalizacji niech $X_C\sim N(0,1)$, $X_I\sim N(d,1)$, a odpowiedź $Y=1$ zachodzi, gdy $X>k$. Dla osoby o kryterium k:
+\[
+ F(k)=\Phi(-k),\qquad H(k)=\Phi(d-k).
+\]
+Wielkość $d$ jest odległością średnich w jednostkach odchylenia standardowego i w tym modelu ma interpretację latentnej zdolności rozróżniania. Różnica
+\[
+ J(k)=H(k)-F(k)
+\]
+zależy od d i k. Różniczkując względem k otrzymano $J'(k)=\varphi(k)-\varphi(d-k)$, gdzie $\varphi$ jest gęstością standardowego rozkładu normalnego. Dla $d>0$ maksimum $J(k)$ znajduje się przy $k=d/2$, ponieważ $J'(k)>0$ dla $k<d/2$ i $J'(k)<0$ dla $k>d/2$. Zatem odejście od progu maksymalizującego różnicę prawdopodobieństw zmienia kontrast, nawet jeśli d jest stałe. Przy dwóch ramach $\Delta=J(k_B)-J(k_K)$.
 
-\section{Wyniki}
+\subsection{Heterogeniczność kryterium}
+W drugim wariancie próg uczestnika miał rozkład $K_f\sim N(k_f,\tau_f^2)$, niezależny od sygnału. Rozkład różnicy $X-K_f$ ma wariancję $1+\tau_f^2$, stąd
+\[
+ F_f=\Phi\!\left(\frac{-k_f}{\sqrt{1+\tau_f^2}}\right),\quad
+ H_f=\Phi\!\left(\frac{d-k_f}{\sqrt{1+\tau_f^2}}\right).
+\]
+Zastosowanie klasycznej transformacji probitowej do prawdopodobieństw marginalnych daje
+\[
+ d'_f=\Phi^{-1}(H_f)-\Phi^{-1}(F_f)
+      =\frac{d}{\sqrt{1+\tau_f^2}}.
+\]
+To znaczy, że również marginalne $d'$ może zmienić się mimo stałego indywidualnego d, jeżeli zmieni się rozrzut kryteriów. Formalizacja nie stwierdza, że tak właśnie funkcjonuje poznanie użytkowników porad; wykazuje nieidentyfikowalność mechanizmu w określonym modelu. Stałe przesłanki kontrolne pozwalają oceniać ogólną skłonność do kwestionowania, ale ich równoważność jako wskaźników kryterium wymaga uzasadnienia i danych.
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+\section{Zależność odpowiedzi i planistyczna precyzja}
+\subsection{Rozkład beta-dwumianowy}
+W badaniu 12 odrębnych scenariuszy ocenia ta sama osoba. Dla uproszczonego modelu wspólnego prawdopodobieństwa odpowiedzi w komórce i zmiennej indywidualnej $P_i$ wykorzystano mieszaninę beta-dwumianową \parencite{skellam1948}. Niech $m=12$, $E(P_i)=p$ i $\operatorname{Var}(P_i)=\rho p(1-p)$, przy czym
+\[
+ P_i\sim\operatorname{Beta}(p\theta,(1-p)\theta),
+ \qquad \theta=\frac{1-\rho}{\rho}.
+\]
+Dla $0<\rho<1$ i warunkowo niezależnych odpowiedzi przy ustalonym $P_i$ wewnątrzosobnicza korelacja Bernoullich wynosi $\rho$. Przy $\rho=0$ prawdopodobieństwo jest stałe, przy $\rho=1$ wszystkie odpowiedzi osoby są identyczne. Z prawa całkowitej wariancji wynika
+\[
+ \operatorname{Var}(\bar Y_i)=\frac{p(1-p)}{m}[1+(m-1)\rho].
+\]
+Dla n niezależnych osób w każdym ramieniu wariancja estymaty kontrastu bez braków wynosi
+\[
+ V(\widehat\Delta)=\frac{1}{n}\sum_{f,c}
+ \frac{p_{f,c}(1-p_{f,c})}{m}[1+(m-1)\rho].
+\]
+Liczba odpowiedzi nie jest liczbą niezależnych uczestników. Współczynnik $1+11\rho$ określa wzrost wariancji względem założenia niezależności epizodów przy ustalonym p.
 
+\subsection{Planistyczne przybliżenie}
+Dla znanych prawdopodobieństw, dwustronnego poziomu 0,05, mocy 0,80 i kontrastu 0,15 obliczono pomocnicze przybliżenie normalne:
+\[
+ n_0=\left\lceil
+ \frac{(z_{0{,}975}+z_{0{,}80})^2}{0{,}15^2}
+ \sum_{f,c}\frac{p_{f,c}(1-p_{f,c})}{12}(1+11\rho)
+ \right\rceil.
+\]
+Następnie dodano 10\% rezerwy (dzielenie przez 0,90 i zaokrąglenie w górę) oraz zaokrąglono liczbę w ramieniu do wielokrotności 20, zgodnie z konwencją istniejącego planu. Obliczenie dotyczy konkretnego założonego układu p i pełnego pomiaru, nie mocy proponowanego bootstrapu ani wielkości rzeczywistego efektu. Nie zastępuje planu wykorzystującego niezależny pilotaż i połączone odchylenie wewnątrzramienne.
 
-\subsection{Stan materiału i kolejność prób}
-Bank zawiera 48 wersji tekstowych i 144 etykiety, lecz są to parametry materiału, nie obserwacje osób badanych. Nie otrzymano ocen koderów ani danych pilotażowych; empirycznej kappy nie obliczono. Pilotaż poprzedza badanie główne i ma sprawdzić, czy kolejność faktycznie zmienia dostrzeganą ważność korzyści lub kosztów bez istotnej praktycznie zmiany tonu. Niespełnienie kryteriów wymaga poprawy materiału i ponownej kwalifikacji, a nie przypisania różnicy odpowiedzi planowanemu mechanizmowi. Publiczny bank roboczy nie jest zamrożonym zestawem do rekrutacji.
+\section{Eksperyment syntetyczny}
+\subsection{Enumeracja i symulacja}
+Pierwsza analiza była pełną enumeracją 252 konfiguracji, w których indywidualne d było identyczne w obu ramach:
+\[
+\begin{aligned}
+d&\in\{0{,}5;1;1{,}5;2\},\\
+k_K&=d/2,\quad k_B=k_K+\delta_k,\\
+\delta_k&\in\{-2;-1;-0{,}5;0;0{,}5;1;2\},\\
+\tau_B,\tau_K&\in\{0;0{,}5;1\}.
+\end{aligned}
+\]
+Nie wyznaczano rozkładu prawdopodobieństwa konfiguracji; liczebności są charakterystyką tej skończonej siatki.
 
-\section{Dyskusja i ograniczenia}
+W drugiej analizie przyjęto cztery prawdopodobieństwa w kolejności BI, BC, KI, KC:
+\[
+\begin{aligned}
+H_0:&\quad (0{,}60;\ 0{,}20;\ 0{,}60;\ 0{,}20),\\
+H_1:&\quad (0{,}75;\ 0{,}20;\ 0{,}60;\ 0{,}20)
+\end{aligned}
+\]
+z kontrastem alternatywnym $\Delta=0{,}15$.
+Dla każdego układu skojarzono $\rho\in\{0;0{,}1;0{,}3;0{,}5\}$ oraz $n\in\{20;40;80;140\}$ na ramię. Każda z 32 komórek symulacji zawierała 1500 powtórzeń (48~000 sztucznych doświadczeń). Generowano niezależne liczebności sukcesów uczestników z dokładnej mieszaniny beta-dwumianowej. Użyto generatora Python Random i ziaren 20261222--20261253. Brak danych, różnice scenariuszy i niejednakowe ICC nie były modelowane.
 
-Kontrola dosłownej zgodności tekstów pozwala wykryć niezamierzoną zmianę informacji, lecz nie gwarantuje, że czytelnicy uznają dwa porządki za równie czytelne lub ważne. Jeśli w pilotażu nowe ułożenie tekstu wpłynie jednocześnie na zrozumienie faktów, wynik główny będzie dotyczył całego pakietu prezentacji. W próbie głównej efekt porządku należy odnosić do przydzielonych wersji; subiektywna reakcja na wersję jest wynikiem pomiaru, a nie składnikiem losowania.
+Porównano dwa testy Walda dwustronnego: jeden wykorzystywał wariancję średnich uczestników, drugi naiwną wariancję Bernoulliego po wszystkich epizodach; zerowa estymata wariancji oznaczała brak odrzucenia i była liczona odrębnie. Są to pomocnicze testy przybliżone, nie zaplanowana główna analiza bootstrapowa. Nie symulowano braków ani składników kontroli. Błąd standardowy estymowanego odsetka odrzuceń nie przekraczał $\sqrt{0{,}25/1500}\approx0{,}013$, co określa tylko niepewność Monte Carlo.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+\subsection{Wyniki: interpretacja kontrastu}
+W 86 z 252 konfiguracji bezwzględna różnica prawdopodobieństw osiągnęła próg 0,15 pomimo stałego d. Wśród konfiguracji z identycznym rozrzutem kryterium w obu ramach było to 26 z 84, a przy braku heterogeniczności 12 z 28. W 2 z 36 konfiguracji z identyczną średnią wartością progu efekt wystąpił wyłącznie na skutek różnicy rozrzutu kryteriów. Zakres $\Delta$ wynosił od $-0{,}5254$ do $0{,}1622$. Asymetria wynikała z ustawienia progu K w maksimum funkcji J, a nie z preferowanego kierunku rzeczywistego efektu.
+
+Przykładowo $d=1{,}5$, $k_K=0{,}75$, $k_B=1{,}75$ i $\tau_B=\tau_K=0$ dały wektor prawdopodobieństw około $(0{,}4013;0{,}0401;0{,}7734;0{,}2266)$. Otrzymano $\Delta=-0{,}1855$, przy $d'_B=d'_K=1{,}5$. Przy tym samym d i różnym rozrzucie kryterium (0 wobec 1) marginalne wartości $d'$ wynoszą odpowiednio 1,5 i $1{,}5/\sqrt{2}\approx1{,}061$. Nie można na tej podstawie przypisać zmian zdolności jednostki.
+
+\subsection{Wyniki: korelacja odpowiedzi}
+W komórkach H0 test uwzględniający uczestnika dawał od 4,2\% do 6,1\% odrzuceń, bez przypadków zerowej estymaty wariancji. Przy niezależnych epizodach oba testy dawały zbliżone wyniki. Przy $\rho=0{,}3$ naiwne odrzucenia osiągnęły 32,9--36,5\%, przy $\rho=0{,}5$ 42,3--44,8\%. W tabeli~\ref{tab:mc} pokazano wiersze z 80 osobami na ramię. Różnice rzędu kilku punktów procentowych między analitycznym przybliżeniem a symulacją należy interpretować uwzględniając błąd Monte Carlo i użycie estymowanej wariancji.
+\begin{table}[htbp]
+\centering
+\caption{Odsetki odrzuceń H0 (\%) przy 80 jednostkach na ramię i 1500 powtórzeniach na komórkę.}
+\label{tab:mc}
+\begin{tabular}{rrrrr}
+\toprule
+$\rho$ & H0: uczestnik & H0: epizod & H1: uczestnik & H1: epizod\\
+\midrule
+0,0 & 4,2 & 4,5 & 100,0 & 100,0\\
+0,1 & 4,9 & 16,4 & 96,0 & 99,3\\
+0,3 & 5,2 & 34,5 & 70,3 & 95,1\\
+0,5 & 5,5 & 43,5 & 55,8 & 91,0\\
+\bottomrule
+\end{tabular}
+\end{table}
+Pozornie wysoka moc testu naiwnego w H1 współwystępowała z nieakceptowalnie wysokim błędem I rodzaju. W przyjętej alternatywie przybliżona liczebność rekrutacyjna po rezerwie i zaokrągleniu wzrosła z 160 przy $\rho=0$ do 240 przy $\rho=0{,}1$, 480 przy $\rho=0{,}3$ i 640 przy $\rho=0{,}5$ (tab.~\ref{tab:n}). W granicznych ilustracjach $\rho=0{,}8$ i 1 liczby wyniosły 960 i 1200. Nie są to rekomendowane liczebności bez pilotażu.
+\begin{table}[htbp]
+\centering
+\caption{Wrażliwość liczebności na korelację przy założonym efekcie 0,15; nie moc zaplanowanego bootstrapu.}
+\label{tab:n}
+\begin{tabular}{rrrr}
+\toprule
+$\rho$ & Współczynnik wariancji & $n_0$ na ramię & Rekrutowani łącznie\\
+\midrule
+0,0 & 1,0 & 22 & 160\\
+0,1 & 2,1 & 46 & 240\\
+0,3 & 4,3 & 94 & 480\\
+0,5 & 6,5 & 142 & 640\\
+0,8 & 9,8 & 213 & 960\\
+1,0 & 12,0 & 261 & 1200\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Reprodukowalność}
+Kod Python wykorzystał dystrybuantę normalną, bezpośrednio obliczone prawdopodobieństwa beta-dwumianowe oraz tablice skumulowanych prawdopodobieństw do losowania. W testach sprawdzono 252 konfiguracje, tożsamość dla marginalnego $d'$, momenty rozkładu beta-dwumianowego także w punktach granicznych, znany kontrast i deterministyczne odtworzenie małej symulacji. Wszystkie cztery nowe testy oraz 13 wcześniejszych testów integralności banku przeszły. Raport JSON odtworzono bajtowo. Nie oznacza to walidacji semantycznej banku ani oceny koderów.
+
+\section{Dyskusja}
+Randomizacja ramowania i kontekstu pozwala w przyszłym badaniu oszacować ich wpływ na obserwowaną skalę różnic prawdopodobieństw. Przypisanie efektu zmianie zdolności poznawczej może być jednak błędne, jeśli pominięto próg odpowiedzi albo zróżnicowanie strategii. Wskazane jest równoległe przedstawienie wszystkich czterech prawdopodobieństw, wyników kontroli i zmiany decyzji, zgodnie z istniejącym planem, oraz ostrożna interpretacja jakiegokolwiek kontrastu marginalnego. Nie należy utożsamiać większej skłonności do kwestionowania z uzasadnioną krytycznością.
+
+Przedstawiony model beta-dwumianowy pozwolił zobrazować koszty nieuwzględniania korelacji i użyteczność niezależnego pilotażu do oszacowania zmienności. Rozkład modelowy ma wspólne p dla wszystkich scenariuszy w ramieniu, podczas gdy rzeczywiste zadania mogą różnić się trudnością i zawierać braki. Zachowano zatem prospektywny estymand z równymi wagami scenariuszy, bootstrap uczestników w ramionach, granice braków oraz dotychczasową regułę liczebności opartą na odchyleniu uczestnikowym. Prezentowana symulacja nie rozstrzyga o mocy dokładnie tej analizy. Przed badaniem należy kwalifikować bodźce, zatwierdzić plan i przesłanki etyczne, niezależnie ocenić zmienność i wykonalność. Słaby wynik kwalifikacji ma prowadzić do zmiany projektu przed rekrutacją, nie do korekty kryteriów na podstawie wyników badania głównego.
 
 \section{Wnioski}
+Kontrast różnic prawdopodobieństw ma bezpośrednią interpretację obserwacyjną, lecz zmiana jego wartości nie identyfikuje indywidualnej zdolności rozpoznawania nieuprawnionych założeń. Uwzględnienie zależności powtarzanych odpowiedzi jest niezbędne dla precyzji oraz planowania liczebności. Analiza uzasadnia zachowanie jawnego kontrastu, oddzielnych miar kontrolnych i uczestnika jako jednostki wnioskowania; nie zastępuje empirycznej walidacji.
 
-Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających poza dostępny stan dowodów.
+\section*{Dostępność kodu i danych}
+Wykorzystano wyłącznie sztuczne konfiguracje i syntetyczne odpowiedzi. Kod, testy i raport JSON udostępniono w repozytorium badawczym \parencite{crp04code}. Nie przeprowadzano rekrutacji, generowania porad na żywo ani badań klinicznych.
 
-\section*{Bibliografia}
-
-{\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\hangindent=1.27cm Tversky, A., \& Kahneman, D. (1981). The framing of decisions and the psychology of choice. \textit{Science, 211}(4481), 453--458. \url{https://doi.org/10.1126/science.7455683}\par
-}
-
+\printbibliography[title={Bibliografia}]
 \end{document}
-
