@@ -4,11 +4,11 @@
 \addbibresource{references.bib}
 \title{Dynamic State-Space Item Response Models for Cognitive State Estimation}
 \author{Mateusz Pomianek}
-\date{Version 0.3.0, 22 December 2026}
+\date{Version 0.4.0, 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A conventional item response model treats individual ability as stable during assessment. Transient changes in task performance, however, may arise from processes not represented by a time-invariant trait. This prospective simulation study proposes a constrained two-component latent model for stable ability and an autoregressive within-session deviation. Online estimates are contrasted with static expected-a-posteriori scoring and response-only dynamic filtering, with a response-time extension and a retrospective smoothing benchmark. The central objective is to quantify the conditions under which the two latent components are practically distinguishable rather than simply obtain a flexible fit to performance fluctuations.
+A conventional item response model treats individual ability as stable during assessment. Transient changes in task performance, however, may arise from processes not represented by a time-invariant trait. This simulation study investigates a constrained two-component latent model for stable ability and an autoregressive within-session deviation. Online estimates are contrasted with static expected-a-posteriori scoring and response-only dynamic filtering, with a response-time extension and a retrospective smoothing benchmark. In a known-parameter exploratory benchmark, joint filtering reduced state RMSE from 0.394 to 0.288, whereas a wrong-signed time loading increased it to 0.617. A time-only comparator recovered the state nearly as well as the joint model. These results identify a dependence on auxiliary-signal validity rather than establish empirical cognitive-state measurement.
 \end{abstract}
 
 \section{Introduction and research question}
@@ -70,7 +70,35 @@ The implementation requires deterministic Python simulation and reference filter
 
 The modeled deviation is an operational mathematical construct, not directly identified attention, fatigue or a diagnosis. Future human validation would require an independently manipulated task condition, reliable external state indicators, repeated sessions to identify baseline performance, and held-out participants. Alternative explanations including learning, fatigue, motor slowing and practice effects must be examined separately. Such a study is not required for the proposed computational feasibility analysis and has not been conducted.
 
+\section{Exploratory computational benchmark}
+The first experiment used fixed population and item parameters rather than estimating them from development data. Three independent banks (seeds 20261222--20261224), each comprising 120 items with $a\sim U(0.7,1.8)$, $b\sim U(-2.5,2.5)$ and $\mu\sim U(0.7,1.3)$, supplied a randomized common item order. There were 160 simulated participants per bank and scenario. Stable trait and speed were independent, with $v\sim N(0,0.6^2)$; log-time residual SD was 0.35. States and trajectories were continuous in the generator. The nominal setting used 40 observations, $\rho=0.6$, $\sigma_s=0.4$ and $\lambda=1$. The short condition used ten observations; persistent used $\rho=0.95$. The uninformative condition set the true and fitted loading to zero. The wrong-sign condition generated $\lambda=-1$ but fitted $+1$. The no-state stress condition generated $s_t=0$ and fitted the nominal dynamic variance and loading. Settings were fixed for the exploratory run, not estimated from human data.
+
+Four causal estimators were compared on the exact same observations within each bank and scenario: static response EAP with zero state, response-only dynamic filtering, time-only dynamic filtering and joint filtering. Time-only includes unknown stable speed but omits the response likelihood, hence it cannot identify the stable trait in this independent-prior setting. This extra control probes whether the response likelihood contributes to recovery beyond the auxiliary time signal.
+
+The posterior grid used 25 trait points on $[-4,4]$, 17 speed points on $[-2.4,2.4]$, and 25 state points on $[-1.6,1.6]$. Gaussian priors and transition rows integrated probability over midpoint-delimited bins with outer tails assigned to the boundary bins. Grid approximations used posterior means and discrete equal-tailed intervals. In a separate eight-person fixture, doubling each grid's interval count changed the maximum absolute trait/state posterior-mean difference by 0.004673 over eight steps. Prefix invariance, omission of all time observations and exact reduction to static scoring at fitted zero state variance passed numerical checks at $10^{-12}$ absolute tolerance. The benchmark did not use an offline smoother, estimate calibration parameters, or tune thresholds.
+
+\begin{table}[htbp]
+\centering
+\caption{Pooled exploratory state-trajectory RMSE across 480 simulated participants per scenario.}
+\begin{tabular}{lrrrr}
+\hline
+Scenario & Static & Response & Time & Joint \\
+\hline
+Nominal & .4012 & .3936 & .2897 & .2875 \\
+Short & .4021 & .3969 & .3278 & .3250 \\
+Persistent & .4037 & .3951 & .3256 & .3208 \\
+Uninformative & .4012 & .3936 & .4012 & .3936 \\
+Wrong sign & .4012 & .3936 & .6258 & .6169 \\
+No state & .0000 & .0793 & .1736 & .1746 \\
+\hline
+\end{tabular}
+\end{table}
+
+In the nominal setting, bank-specific joint-minus-response-only state RMSE differences ranged from $-0.1107$ to $-0.0983$; paired delta-method Monte Carlo standard errors within banks ranged from 0.0045 to 0.0047. Joint state interval coverage was 0.9446 versus 0.9474 for response-only; mean widths were 1.1127 and 1.5346. Joint final trait RMSE (0.3431) was close to static scoring (0.3475); the combined trajectory improved from 0.6254 to 0.5536. The time-only state RMSE (0.2897) was close to joint filtering, but its final trait RMSE (0.9768) was much higher. The uninformative signal reproduced response-only estimates at reported precision; with the wrong sign, joint state coverage fell to 0.6387 and RMSE exceeded the static null. Under the no-state generator, the fitted joint model produced apparent state variation of RMS 0.1746 even though all true states were zero. Interval coverage alone therefore does not establish a meaningful state.
+
+All 2,880 bank-by-scenario trajectories were processed by all four estimators (11,520 fits). Seed values were reused across scenarios; these are not 2,880 independent empirical observations, and no uncertainty interval across scenarios is implied. The per-bank CSV records all estimators, errors and paired Monte Carlo standard errors against response-only; static has no paired contrast in the output. The known-parameter synthetic benchmark used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0, with source and CSV adjacent to this manuscript. It supports the conditional feasibility of recovery, but only with a calibrated informative signal. A simpler time-only state estimator is consequently a necessary comparator for any future implementation. Before a confirmatory comparison, the practical accuracy requirement, unknown-parameter calibration regime and independent challenge seeds remain to be fixed.
+
 \section{Discussion}
-A successful benchmark would specify the observation density and state persistence under which individual state estimates are usable on an anchored measurement scale. A negative result would be equally informative: it would delineate the regime in which a simpler static or combined-trajectory estimator is more defensible. The simulated model cannot establish the validity of any cognitive-state interpretation in clinical or educational populations. No numerical results are reported at this conceptual stage.
+The exploratory benchmark demonstrated a conditional gain under correct auxiliary calibration and a marked failure under loading-sign misspecification. Its no-state stress test also illustrates false apparent variation. These results motivate a comparison with the simpler time-only estimator and independent calibration, rather than a larger human sample without an independent state reference. The simulated model cannot establish the validity of any cognitive-state interpretation in clinical or educational populations. No human data or confirmatory results were obtained.
 \printbibliography
 \end{document}

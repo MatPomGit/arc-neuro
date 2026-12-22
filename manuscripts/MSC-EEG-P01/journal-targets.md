@@ -15,3 +15,11 @@ Metoda oprogramowania EEG Neurolyze; reprodukowalne przetwarzanie i walidacja. �
 ## Warunki zgłoszenia
 
 Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+## Decyzja kierunkowa 2026-12-22
+
+Preferowany cel metodologiczny: [Journal of Neuroscience Methods](https://www.sciencedirect.com/journal/journal-of-neuroscience-methods), ścieżka subskrypcyjna bez opłaty publikacyjnej według aktualnej oficjalnej strony. Zakres obejmuje narzędzia obliczeniowe i przetwarzanie sygnałów pod warunkiem istotnego wkładu metodologicznego i odpowiedniej walidacji. Sam poprawny eksport i zgodność z referencją numeryczną mogą nie wystarczyć; nie deklaruje się gotowości do złożenia.
+
+Najkrótszy dalszy etap nie wymaga rekrutacji: porównać obliczenia widma i cechy wyznaczane przez Neurolyze z niezależnym przepływem MNE na tej samej, legalnie dostępnej rejestracji referencyjnej EEG, z identycznymi jednostkami, interpolacją, oknami i pasmami. Ocenić różnice i wykazać, gdzie uproszczona ścieżka zastępuje kosztowniejszą procedurę lub gdzie się z nią nie zgadza. Dane źródłowe poza repozytorium; konfiguracja, licencja, hash i wyniki zagregowane w manuskrypcie. Nie interpretować tego jako walidacji urządzenia Muse Athena. Weryfikacja fizyczna P02 pozostaje odrębna.
+
+[JOSS](https://joss.readthedocs.io/en/latest/submitting.html) jest bezpłatny, lecz obecnie nie spełniono minimalnej historii publicznego rozwoju. Repozytorium źródłowe [app-eeg-neurolyze](https://github.com/MatPomGit/app-eeg-neurolyze) utworzono 12.10.2026, ma licencję Apache-2.0 i na dzień weryfikacji brak opublikowanego GitHub Release. JOSS wymaga ponad sześciu miesięcy publicznej, aktywnej historii oraz dowodu użycia naukowego; najwcześniej po 12.04.2027 można ponownie sprawdzić warunek czasowy, a spełnienie pozostałych wymaga osobnego dowodu. Wersję źródła należy przypiąć i opisać przed zgłoszeniem. Nie dokonywano wydania, publikacji ani zgłoszenia.
