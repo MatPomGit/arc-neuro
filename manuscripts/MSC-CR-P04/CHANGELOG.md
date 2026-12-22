@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 0.2.0, 2026-12-04
 
 T02: prospektywny schemat 2 × 2, kontrast różnic prawdopodobieństw dla stałej przesłanki docelowej, dwie kontrole, plan analizy, braków i liczebności. Nie uzyskano danych ani zgód; protokół niezamrożony.
+
+## 0.3.0 — syntetyczna interpretacja kontrastu
+
+252 konfiguracje SDT oraz 48 000 sztucznych doświadczeń beta-dwumianowych; 4 nowe testy, raport JSON, pełny tekst metodologiczny, brak zmiany protokołu empirycznego.

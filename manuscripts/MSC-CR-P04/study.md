@@ -68,3 +68,7 @@ Przed kontaktem z ludźmi wymagana odrębna zgoda, ustalenie podstawy prawnej, m
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## 2026-12-22: analiza metodologiczna wykonana niezależnie od protokołu empirycznego
+
+[Python](analysis/criterion_benchmark.py), [raport](results/criterion-benchmark.json), cztery nowe testy. 252 konfiguracje modelu detekcji sygnału z identyczną indywidualną czułością w obu ramach, w 86 przypadkach |Delta| >= 0,15; zmieniał się próg i jego heterogeniczność. 32 konfiguracje beta-dwumianowe ×1500 powtórzeń (48 000 sztucznych doświadczeń). Dla korelacji 0,5 naiwny test epizodów pod H0 42,3–44,8% odrzuceń; uczestnikowy 4,7–5,6%. Planistyczna analiza normalna 160–640 osób rekrutowanych dla rho 0–0,5 przy założonych p, nie planowana liczebność ani moc bootstrapu. Wynik nie waliduje semantycznie banku ani wpływu ramowania. H1, Delta, równe wagi, bootstrap 9999, braki, kryteria T03, istniejąca reguła 320/560/1600 oraz PROSPECTIVE pozostają bez zmian. T04/T05 BLOCKED.
