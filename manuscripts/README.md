@@ -11,7 +11,7 @@ Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz
 - [MSC-ADHD-P06 — Synergia EEG, mimiki i zachowania w pomiarze recovery](MSC-ADHD-P06/README.md)
 - [MSC-ADHD-P07 — Indywidualny dobór strategii regulacji i skuteczność w kontekście](MSC-ADHD-P07/README.md)
 - [MSC-ADHD-P08 — Podłużny transfer uczenia regulacji poza grę](MSC-ADHD-P08/README.md)
-- [MSC-ADHD-P09 — Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami](MSC-ADHD-P09/README.md)
+- [MSC-ADHD-P09 — Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna](MSC-ADHD-P09/README.md)
 - [MSC-ADHD-P10 — Wnioskowanie o czasie recovery przy cenzorowaniu i niepełnej obserwacji](MSC-ADHD-P10/README.md)
 - [MSC-ADHD-R01 — Przegląd czasowych miar powrotu do regulacji](MSC-ADHD-R01/README.md)
 - [MSC-ADHD-R02 — Przegląd niskokanałowego i mobilnego EEG w interwencjach poznawczych](MSC-ADHD-R02/README.md)

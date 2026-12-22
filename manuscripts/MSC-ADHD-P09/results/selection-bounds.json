@@ -1,0 +1,150 @@
+{
+  "counterexamples": {
+    "complete": {
+      "complete_pair_D_ms": 1000,
+      "complete_pair_mobile_share": 0.48,
+      "episodes_per_context": 500,
+      "full_trace_D_ms": 1000,
+      "full_trace_bounds": {
+        "median_ms": [
+          1000,
+          1000
+        ],
+        "share_in_margin": [
+          0.48,
+          0.48
+        ]
+      },
+      "mobile_availability": 1.0,
+      "mobile_status_disagreement": 0.0,
+      "n_blocks": 20,
+      "observed_mobile_median_ms": 1000,
+      "true_mobile_median_ms": 1000,
+      "true_mobile_share": 0.48
+    },
+    "mask_delayed": {
+      "complete_pair_D_ms": 0,
+      "complete_pair_mobile_share": 0.5217391304347826,
+      "episodes_per_context": 500,
+      "full_trace_D_ms": 1000,
+      "full_trace_bounds": {
+        "median_ms": [
+          0,
+          1000
+        ],
+        "share_in_margin": [
+          0.48,
+          0.56
+        ]
+      },
+      "mobile_availability": 0.92,
+      "mobile_status_disagreement": 0.0,
+      "n_blocks": 20,
+      "observed_mobile_median_ms": 0,
+      "true_mobile_median_ms": 1000,
+      "true_mobile_share": 0.48
+    },
+    "mask_stable": {
+      "complete_pair_D_ms": 1000,
+      "complete_pair_mobile_share": 0.43478260869565216,
+      "episodes_per_context": 500,
+      "full_trace_D_ms": 1000,
+      "full_trace_bounds": {
+        "median_ms": [
+          1000,
+          1000
+        ],
+        "share_in_margin": [
+          0.4,
+          0.48
+        ]
+      },
+      "mobile_availability": 0.92,
+      "mobile_status_disagreement": 0.0,
+      "n_blocks": 20,
+      "observed_mobile_median_ms": 1000,
+      "true_mobile_median_ms": 1000,
+      "true_mobile_share": 0.48
+    },
+    "rare_masked_disagreement": {
+      "complete_pair_D_ms": 0,
+      "complete_pair_mobile_share": 1.0,
+      "episodes_per_context": 500,
+      "full_trace_D_ms": 0,
+      "full_trace_bounds": {
+        "median_ms": [
+          0,
+          0
+        ],
+        "share_in_margin": [
+          0.92,
+          1.0
+        ]
+      },
+      "mobile_availability": 0.92,
+      "mobile_status_disagreement": 0.0,
+      "n_blocks": 20,
+      "observed_mobile_median_ms": 0,
+      "true_mobile_median_ms": 0,
+      "true_mobile_share": 0.92
+    }
+  },
+  "definition": "synthetic full trace: all target times observed absent masking",
+  "engineering_binary_all_success_example": {
+    "exact_one_sided_binary_all_success_n": 59,
+    "hoeffding_two_sided_fractional_mean_n_at_all_success": 738,
+    "lower_exact_at_n": 0.950492390111773,
+    "lower_exact_at_n_minus_1": 0.9496606616695799,
+    "note": "Different estimand: every planned episode in independent block succeeds; not replacement for fractional participant mean or a recommended human sample size."
+  },
+  "finite_mask_grid": {
+    "0": {
+      "availability": 1.0,
+      "count_configurations": 26,
+      "exaggerated_median": 0,
+      "false_margin_point_estimate": 0,
+      "hidden_median": 0,
+      "median_not_identified": 0
+    },
+    "1": {
+      "availability": 0.96,
+      "count_configurations": 50,
+      "exaggerated_median": 0,
+      "false_margin_point_estimate": 1,
+      "hidden_median": 1,
+      "median_not_identified": 2
+    },
+    "2": {
+      "availability": 0.92,
+      "count_configurations": 72,
+      "exaggerated_median": 1,
+      "false_margin_point_estimate": 3,
+      "hidden_median": 1,
+      "median_not_identified": 6
+    },
+    "3": {
+      "availability": 0.88,
+      "count_configurations": 92,
+      "exaggerated_median": 1,
+      "false_margin_point_estimate": 5,
+      "hidden_median": 3,
+      "median_not_identified": 12
+    },
+    "4": {
+      "availability": 0.84,
+      "count_configurations": 110,
+      "exaggerated_median": 3,
+      "false_margin_point_estimate": 7,
+      "hidden_median": 3,
+      "median_not_identified": 20
+    },
+    "5": {
+      "availability": 0.8,
+      "count_configurations": 126,
+      "exaggerated_median": 3,
+      "false_margin_point_estimate": 9,
+      "hidden_median": 6,
+      "median_not_identified": 30
+    }
+  }
+}

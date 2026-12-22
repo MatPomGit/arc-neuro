@@ -38,6 +38,11 @@
         "name": "Dostępność i rozbieżność statusów",
         "unit": "proporcja",
         "definition": "Pełne mianowniki kwalifikowanych epizodów, statusy obu torów i udział ważnych par; osobno cenzorowanie, brak/nieważność i STOP (niezależna flaga także po powrocie)."
+      },
+      {
+        "name": "Granice pełnego syntetycznego śladu",
+        "unit": null,
+        "definition": "Oddzielny skończony estymand D* przy potencjalnie obserwowanych czasach; ważone mediany granic l/u, granice udziału w e; enumeracja maskowania bez wag probabilistycznych."
       }
     ]
   },
@@ -52,6 +57,7 @@
   },
   "evidence": {
     "empirical_results": "not_available",
-    "protocol_frozen": false
+    "protocol_frozen": false,
+    "technical_results": "4 deterministyczne kontrprzykłady i 476 konfiguracji liczebności. Wszystkie wartości prawdy w granicach; 148 konfiguracji przy dostępności >=90%, 2 ukrycia i 1 zawyżenie kontrastu median, 4 pozornie zgodne udziały punktowe. 11 wcześniejszych testów PASS; JSON replay byte-identical; brak empirycznych danych, DEFER zachowane."
   }
 }

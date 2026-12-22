@@ -46,9 +46,9 @@ Badanie dotyczy trwałości umiejętności samoregulacji rozwijanych podczas gry
 
 ---
 
-#### **MSC-ADHD-P09 — Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami**
+#### **MSC-ADHD-P09 — Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna**
 
-Praca analizuje stabilność pomiaru czasu powrotu do regulacji podczas zmian urządzenia oraz kontekstu wykonywania zadania. Celem jest rozpoznanie, w jakim zakresie różnice warunków technicznych i środowiskowych wpływają na porównywalność wskaźników.
+Praca bada wpływ selektywnych braków na porównywalność pomiarów czasu powrotu do celu. W 476 syntetycznych konfiguracjach sprawdzono, kiedy utrata danych może ukryć rozbieżność pomiarów, oraz wyznaczono granice zgodności bez zakładania losowości braków.
 
 ---
 

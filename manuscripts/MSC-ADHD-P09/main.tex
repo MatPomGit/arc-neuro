@@ -1,94 +1,139 @@
 \documentclass[11pt,a4paper]{article}
-
-\usepackage[utf8]{inputenc}
-
-\usepackage[T1]{fontenc}
-
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+\fi
 \usepackage[polish]{babel}
-
-\usepackage{lmodern}
-
-\usepackage{geometry}
-
-\geometry{margin=27mm}
-
+\usepackage{csquotes}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=25mm]{geometry}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
-
-\title{Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami}
-
-\author{Mateusz Pomianek}
-
-\date{Szkic naukowy, wersja 0.2.1 | 2 grudnia 2026}
-
+\title{Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna}
+\author{Mateusz Pomianek\\
+\small Katedra Informatyki i Automatyki, Politechnika Rzeszowska\\
+\small \texttt{m.pomianek@prz.edu.pl}}
+\date{}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-
-Proponowana miara główna to różnica między kontekstami w medianie bezwzględnych rozbieżności czasów wznowienia.
-
+Przedmiotem pracy była zgodność równoczesnych pomiarów czasu powrotu do celu przy niepełnej telemetrii. Porównano estymand warunkowy, obliczany na dostępnych parach, z estymandem pełnego śladu w kontrolowanych danych syntetycznych. Wyznaczono granice częściowej identyfikacji mediany i udziału zgodnych par, przy zachowaniu równych wag bloków. W kontrprzykładzie utrata 8\% pomiarów rozbieżnych dała obserwowany kontrast median równy 0 ms, mimo kontrastu pełnego śladu wynoszącego 1000 ms. W innym przypadku zgodność warunkowa wyniosła 1, choć zgodność pełnego śladu wynosiła 0,92. W wyczerpującej enumeracji 476 konfiguracji liczebności i maskowania, nawet pojedyncza utrata w bloku 25 epizodów mogła ukryć różnicę median. Wykazano też, że odbiór całego niezależnego bloku technicznego i uśredniony udział zgodnych epizodów wymagają odrębnych reguł precyzji. Wyniki uzasadniają jawne raportowanie mianowników, granic identyfikacji i założeń o brakach danych. Nie stanowią walidacji fizycznej urządzeń, pomiaru klinicznego ani oszacowania częstości braków w rzeczywistych zastosowaniach.
 \end{abstract}
 
+\noindent\textbf{Słowa kluczowe:} zgodność pomiarów; braki danych; częściowa identyfikacja; telemetria; czas powrotu do celu; walidacja techniczna.
+
 \section{Wprowadzenie}
+Ocena zgodności dwóch metod pomiarowych wymaga rozdzielenia ich rozbieżności od korelacji wyników. Duża korelacja nie oznacza małych różnic bezwzględnych między metodami \parencite{source1}. Przy powtarzanych pomiarach u tej samej osoby dodatkowego znaczenia nabiera zależność wyników w obrębie uczestnika \parencite{bland2007}. W pomiarach ekologicznych kontekst obserwacji może wpływać zarówno na zachowanie człowieka, jak i na dostępność oraz jakość rejestracji \parencite{source2}. Dlatego zgodność oszacowana na parach z kompletną telemetrią nie musi odpowiadać zgodności w zaplanowanym zbiorze epizodów.
 
-Analiza zgodności metod pomiaru wymaga jawnego oszacowania różnic między pomiarami (Bland \& Altman, 1986). Pomiar w różnych kontekstach wymaga rozdzielenia wpływu urządzenia od zmian badanego zachowania (Shiffman et al., 2008).
+Rozważanym przykładem jest czas powrotu do celu (\textit{recovery}), rozumiany operacyjnie jako czas od rozpoczęcia monitorowania do pierwszego wejścia w sekwencję stabilnego powrotu potwierdzoną retrospektywnie przez kolejne aktualizacje. Dwa urządzenia lub tory pomiarowe mogą różnić się nie tylko opóźnieniem i rozdzielczością czasową, ale również tym, które epizody udaje się poprawnie zarejestrować. Celem pracy było wykazanie na w pełni kontrolowanych przykładach, jak selektywna utrata danych wpływa na ocenę zgodności oraz jakie ograniczenia tej oceny dają się wyznaczyć bez zakładania losowości braków. Wkład dotyczy procedury pomiarowo-analitycznej i rozróżnienia estymandów, a nie deklarowania nowej metody klinicznej ani pierwszeństwa w analizie zgodności.
 
-\subsection{Znaczenie dotychczasowych badań dla projektu}
-Bland i Altman odróżniają zgodność metod od korelacji wyników: dwie metody mogą dawać silnie skorelowane wyniki mimo rozbieżności ważnych praktycznie. W projekcie przyjęto analogiczny cel pomiarowy, lecz zdefiniowano własny kontrast na podstawie bezwzględnych rozbieżności sparowanych czasów. Nie należy utożsamiać go z klasycznymi granicami zgodności ani uznawać jednego toru za wzorzec kliniczny bez odrębnej kwalifikacji.
+\section{Definicja wyniku i estymandy}
+\subsection{Synchronizacja i kwalifikacja par}
+Dla obu torów A i B przyjęto ten sam epizod, wspólną skalę czasu oraz jednakową definicję stabilnego powrotu. W syntetycznej procedurze replay wykorzystano horyzont 20000 ms, aktualizacje co 1000 ms i trzy kolejne kwalifikujące aktualizacje; najpóźniejszy potwierdzalny moment wejścia wyniósł 18000 ms. Czas wejścia i czas jego potwierdzenia to odrębne wyniki. Tych samych definicji należy używać niezależnie od częstotliwości próbkowania danych źródłowych. W rzeczywistej aparaturze wspólną skalę czasu trzeba zweryfikować niezależnie od obliczanych czasów powrotu; zgodność pomiarów A i B nie oznacza ich trafności względem fizycznego ani klinicznego wzorca.
 
-\section{Cel i pytania badawcze}
+Dla ważnej pary w bloku osoby $i$, epizodzie $j$ i kontekście $c$ oznaczono różnicę $d_{ijc}=T_{B,ijc}-T_{A,ijc}$ oraz $a_{ijc}=|d_{ijc}|$. Kontekst $c=0$ odpowiadał warunkowi referencyjnemu, a $c=1$ warunkowi z potencjalnie odmiennym działaniem toru B. Oznaczenia te nie stanowią dowodu rzeczywistego wpływu mobilności lub rozproszenia.
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+\subsection{Estymand warunkowy i pełnego śladu}
+Niech $n$ oznacza liczbę bloków, a $m_{ic}$ liczbę ważnych par w bloku $i$ w kontekście $c$. Przy równych wagach bloków i równym rozdziale wagi wewnątrz bloków ważona dystrybuanta empiryczna ma postać
+\[
+ F_{w,c}(x)=\frac{1}{n}\sum_{i=1}^{n}\frac{1}{m_{ic}}
+               \sum_{j=1}^{m_{ic}}\mathbf{1}(a_{ijc}\leq x).
+\]
+Przyjęto kwantyl jako odwrotność tej dystrybuanty,
+\[
+ M_c = \inf\{x:F_{w,c}(x)\geq 0{,}5\},\qquad D=M_1-M_0.
+\]
+Estymand warunkowy $D$ odnosi się do wspólnej populacji bloków mających co najmniej jedną ważną obserwowaną parę w obu kontekstach. Nie jest różnicą marginalnych median czasów A i B, ani medianą indywidualnych kontrastów. Udział par zgodnych w roboczym marginesie $e$ ma postać $P_c=F_{w,c}(e)$. W eksperymencie przyjęto $e=500$ ms, a przykładowy margines zmiany mediany 250 ms. Są to wartości ilustracyjne, a nie zatwierdzone progi kliniczne lub metrologiczne.
 
-H1. Bezwzględna różnica czasu wznowienia wyznaczanego na dwóch urządzeniach będzie większa podczas sesji mobilnej z rozproszeniami niż w sesji o kontrolowanej pozycji i oświetleniu.
+Na potrzeby analizy selekcji zdefiniowano odrębny skończony estymand $D^*$ dla kompletnego śladu w kontrolowanym generatorze, w którym każde docelowe zdarzenie posiadało dwie potencjalnie obserwowane wartości przed zamaskowaniem. Ten hipotetyczny zbiór znano w symulacji z konstrukcji eksperymentu. Nie obejmował on prawidłowo cenzorowanych epizodów, przerw bezpieczeństwa ani nieustalonych stanów empirycznych.
 
-\section{Materiał i metody}
+\section{Częściowa identyfikacja przy brakach danych}
+Niech $a_{ijc}\in[l_{ijc},u_{ijc}]$ oznacza dopuszczalny przedział bezwzględnej rozbieżności pary. Dla par obserwowanych $l=u=a$, dla par zamaskowanych granice wyznaczono ze znanej wartości A i zakresu potencjalnych wartości B. W obliczeniach pełnego śladu wagi określono względem stałego zbioru docelowych epizodów, a nie liczby dostępnych par. Monotoniczność ważonej mediany względem każdej składowej daje
+\begin{align}
+ M_c^*&\in[Q_{0.5,w}(l_c),Q_{0.5,w}(u_c)]
+ =[M_c^-,M_c^+],\\
+ D^*&\in[M_1^- - M_0^+,M_1^+-M_0^-].
+\end{align}
+Dla pełnośladowego udziału zgodnych par dolną granicę wyznacza ważony udział $u_{ijc}\leq e$, a górną udział $l_{ijc}\leq e$. Granice są osiągalne przy dopuszczeniu odpowiednich uzupełnień skrajnych we wszystkich brakujących parach bez dalszych ograniczeń. Nie są przedziałami ufności i nie uwzględniają niepewności próbkowania. Nie wymagają założenia losowości utrat, lecz wymagają uzasadnionego zbioru docelowego i uzasadnionych granic wartości. W rzeczywistym badaniu status brakującego pomiaru (na przykład potencjalna obserwacja czy cenzorowanie) może być nieznany; nie wolno wówczas bezwarunkowo przenosić tej identyfikacji na wszystkie epizody.
 
-Pierwszorzędowy wskaźnik: różnica między kontekstami w medianie bezwzględnych rozbieżności czasów wznowienia.
+\section{Eksperyment syntetyczny}
+\subsection{Konstrukcja kontrprzykładów}
+W czterech deterministycznych przypadkach wykorzystano 20 syntetycznych bloków po 25 epizodów w każdym kontekście. Oznacza to 500 epizodów na kontekst, nie próbę 500 uczestników. A wskazywał wejście w czasie 5000 ms, B w czasie 5000 albo 6000 ms; oba czasy mogły zostać potwierdzone we wspólnym horyzoncie po kolejnych dwóch odstępach aktualizacji. Kontekst referencyjny miał zawsze rozbieżność 0 ms. W przypadku częstych rozbieżności 13 z 25 par na blok miało opóźnienie B o 1000 ms, a w przypadku rzadkich rozbieżności były to dwie pary. Maskowano dwa wybrane pomiary B w każdym bloku. Dopuszczalny zakres wejścia B wynosił 1000--18000 ms, co przy A=5000 ms ograniczało maksymalną różnicę bezwzględną do 13000 ms.
 
-Te same dwa tory pomiarowe mają rejestrować równocześnie ten sam epizod u danego uczestnika, w obu kontekstach, z porównywalnymi zadaniami i równoważoną kolejnością warunków. Czas powrotu do celu wyraża się w milisekundach od rozpoczęcia monitorowania do pierwszego wejścia w sekwencję stabilnego powrotu, stwierdzanego retrospektywnie. Czas potwierdzenia jest odrębną miarą. Oba tory muszą stosować tę samą definicję wyniku i wspólną skalę czasu. W testach syntetycznych planuje się wspólny horyzont 20000 ms, aktualizacje co 1000 ms i trzy kolejne kwalifikujące aktualizacje; ostatnie potwierdzalne wejście następuje w 18000 ms. Zmiana częstotliwości próbkowania nie zmienia definicji stabilności. Zmiany definicji analizuje się oddzielnie. Populacja, liczebność, sprzęt i parametry pomiaru pozostają nieustalone.
+\begin{table}[htbp]
+\centering
+\caption{Syntetyczne kontrprzykłady: kontrast median w ms oraz udział zgodnych par w marginesie 500 ms.}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Maskowanie & Dostępność & $D^*$ & $D$ & Pełna/warunkowa zgodność \\
+\hline
+Brak & 1,00 & 1000 & 1000 & 0,48/0,48 \\
+Dwie rozbieżne & 0,92 & 1000 & 0 & 0,48/0,522 \\
+Dwie zgodne & 0,92 & 1000 & 1000 & 0,48/0,435 \\
+Rzadkie, maskowane & 0,92 & 0 & 0 & 0,92/1,00 \\
+\hline
+\end{tabular}
+\label{tab:cases}
+\end{table}
 
-Dla ważnej pary oznaczono różnicę $d=T_B-T_A$. Kontrast główny to $D=M_1-M_0$, gdzie $M_c$ jest ważoną medianą $|d|$ w kontekście $c$ (0: kontrolowany, 1: mobilny). Uczestnicy z co najmniej jedną ważną parą obserwowanych czasów w obu kontekstach mają jednakowe wagi, rozdzielone równo między ich ważne pary w każdym kontekście. Estymand jest warunkowy względem dostępności tych par.
+Przy zamaskowaniu dwóch rozbieżnych par (tab.~\ref{tab:cases}) granice $D^*$ wynosiły $[0,1000]$ ms, a granice udziału $[0{,}48;0{,}56]$. Gdy maskowano pary zgodne, mediana była identyfikowalna w wartości 1000 ms, a udział mieścił się w $[0{,}40;0{,}48]$. W ostatnim przypadku mediana nie wykazywała pogorszenia, a wszystkie dostępne pary spełniały margines. Udział pełnego śladu pozostawał jednak w przedziale $[0{,}92;1]$; spełnienie progu 0,95 nie było identyfikowalne. W każdym maskowanym scenariuszu dostępność dwóch ważnych statusów wyniosła 92\%, a rozbieżność obserwowany/cenzorowany 0\%. Identyczne wartości tych dwóch wskaźników nie rozstrzygały wpływu braków.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+\subsection{Wyczerpująca enumeracja maskowania}
+Wyliczono wszystkie odrębne konfiguracje liczebności w blokach 25 epizodów, aby ocenić zakres wcześniejszych kontrprzykładów. Liczba pełnośladowych rozbieżności 1000 ms wynosiła $d=0,\dots,25$, liczba zamaskowanych epizodów $m=0,\dots,5$, a liczba zamaskowanych rozbieżności spełniała
+\[
+ \max(0,m-(25-d))\leq x\leq\min(m,d).
+\]
+Dla każdej konfiguracji porównano prawdziwą i obserwowaną medianę, prawdziwy i warunkowy udział w marginesie oraz granice częściowej identyfikacji. Nie nadawano konfiguracjom wag probabilistycznych: jest to enumeracja skończonych liczebności, nie szacowanie częstości występowania błędu w populacji.
 
-\subsection{Porównywalność obserwacji}
-Para dotyczy wspólnego epizodu, a nie dwóch pomiarów z podobnych prób. Porównywalny czas wymaga zgodności skali czasu oraz identycznej reguły wykrywania i potwierdzania stabilnego powrotu. Różnice wynikające z pominiętych aktualizacji mogą odzwierciedlać dostępność lub rozdzielczość pomiaru, a nie różnicę w rzeczywistym zachowaniu uczestnika.
+\begin{table}[htbp]
+\centering
+\caption{Wyniki 476 odrębnych konfiguracji liczebności. Ukrycie oznacza $D^*=1000$ ms i $D=0$, zawyżenie odwrotną sytuację. Fałszywy próg oznacza warunkowy udział co najmniej 0,95 mimo pełnośladowego udziału poniżej 0,95.}
+\small
+\begin{tabular}{rrrrrr}
+\hline
+$m$ & Dostępność & Konfiguracje & Ukrycie & Zawyżenie & Fałszywy próg \\
+\hline
+0 & 1,00 & 26 & 0 & 0 & 0 \\
+1 & 0,96 & 50 & 1 & 0 & 1 \\
+2 & 0,92 & 72 & 1 & 1 & 3 \\
+3 & 0,88 & 92 & 3 & 1 & 5 \\
+4 & 0,84 & 110 & 3 & 3 & 7 \\
+5 & 0,80 & 126 & 6 & 3 & 9 \\
+\hline
+\end{tabular}
+\label{tab:grid}
+\end{table}
 
-\section{Plan analizy}
+Spośród 148 konfiguracji z dostępnością co najmniej 90\% dwie ukrywały rzeczywisty kontrast median, jedna go zawyżała, a cztery dawały warunkowy udział zgodnych par co najmniej 0,95 mimo pełnośladowego udziału poniżej tego poziomu. W ośmiu konfiguracjach mediana pełnego śladu nie była jednoznacznie identyfikowalna z dostępnych wartości i ograniczeń pomiaru. Już utrata pojedynczego epizodu (4\% bloku) mogła ukryć zmianę o 1000 ms. Wszystkie 476 wartości generowanej prawdy mieściły się w odpowiednich granicach zarówno dla mediany, jak i dla udziału. Nie oznacza to, że pełna procedura kwalifikacji zaakceptowałaby stabilność w tych przypadkach: oceniała ona dodatkowo bezwzględną zgodność, niepewność i degenerację bootstrapu. Ocena przekroczenia progu w tab.~\ref{tab:grid} dotyczyła estymaty punktowej, nie decyzji opartej na przedziale ufności.
 
-Planowany dwustronny 95\% przedział ufności dla $D$ wykorzystuje 5000 replikacji bootstrapu uczestników, z zachowaniem obu kontekstów w każdym bloku. Wsparcie H1 wymaga dodatniej dolnej granicy przedziału. Przy mniej niż dwóch uczestnikach lub stałym rozkładzie bootstrapowym nie rozstrzyga się H1 ani stabilności. Zerowa szerokość odpowiedniego przedziału ufności również blokuje rozstrzygnięcie. Kwantyle wyznacza odwrotność ważonej dystrybuanty empirycznej. Dodatkowo oszacowane zostaną średnia różnica kierunkowa, empiryczne granice zgodności (kwantyle 2,5\% i 97,5\%) oraz udział par w uprzednio ustalonym marginesie, oddzielnie w obu kontekstach. Brak różnicy kontekstów nie oznacza dobrej zgodności bezwzględnej.
+\subsection{Weryfikacja obliczeń}
+Kod deterministyczny wykorzystał ważone kwantyle z istniejącej procedury replay. Granice monotoniczne sprawdzono również przez pełną enumerację małego przykładu z nierówną liczbą epizodów w blokach. Odtworzenie raportu JSON było identyczne bajtowo, a wszystkie 11 wcześniejszych testów replay i cztery dodatkowe testy regresji granic przeszły, obejmując parowanie, zegary, luki, mianowniki, statusy i nierozstrzygającą sytuację przy zdegenerowanym bootstrapie. Nie badano rozkładu czasów rzeczywistych, mocy badania ani fizycznej dokładności aparatury.
 
-Roboczy margines do testów syntetycznych wynosi 500 ms dla różnic bezwzględnych i 250 ms dla zmiany mediany. Są to parametry projektowe, nie zatwierdzone progi badania. Udział zgodnych par szacuje się jako średnią udziałów u uczestników. Przy niezależnych, reprezentatywnie dobranych blokach uczestników i $n\geq2$ stosuje się konserwatywny 95\% przedział Hoeffdinga o promieniu $\sqrt{\log(40)/(2n)}$, ograniczony do przedziału $[0,1]$. Kryterium kandydackie wymaga dolnej granicy tego przedziału co najmniej 0,95 w obu kontekstach oraz niezdegenerowanego 90\% przedziału dla $D$ wewnątrz drugiego marginesu. Dodatkowe bramki opisowe w każdym kontekście to dostępność dwóch ważnych statusów co najmniej 90\% kwalifikowanych epizodów i rozbieżność obserwowany/cenzorowany najwyżej 5\% par z dwoma ważnymi statusami. Zerowy mianownik nie spełnia bramki. Kryteria dotyczą stabilności czasów w ważnych parach, nie pełnej wymienności systemów. Przed akwizycją progi wymagają uzasadnienia i zamrożenia.
+\section{Rozróżnienie kwalifikacji systemu i badania ludzi}
+Dla estymatora udziału zgodnych par uśrednianego po niezależnych uczestnikach w $[0,1]$ w planie bazowym przyjęto konserwatywny 95\% przedział oparty na nierówności Hoeffdinga \parencite{hoeffding1963} o promieniu $\sqrt{\log(40)/(2n)}$. Nawet przy samych sukcesach jego dolna granica osiąga 0,95 dopiero dla $n\geq738$. Inny wynik można zdefiniować w osobnej kwalifikacji technicznej: niezależny blok prób z wcześniej określonej dystrybucji przypadków testowych jest sukcesem tylko wtedy, gdy wszystkie zaplanowane epizody ukończono, mają ważne statusy i mieszczą się w tolerancji. Przy samych sukcesach prawdopodobieństwo tego wyniku wynosi $p^n$. Odwrócenie testu dwumianowego \parencite{clopper1934} daje dokładną jednostronną dolną granicę 95\% równą $0{,}05^{1/n}$. Dla progu 0,95 potrzeba co najmniej 59 niezależnych bloków bez niepowodzenia; przy 58 granica wyniosła 0,94966, przy 59 -- 0,95049.
 
-Cenzorowanie, brak lub nieważność pomiaru oraz przerwanie bezpieczeństwa są odrębnymi statusami. Przerwanie bezpieczeństwa odnotowuje się również za pomocą odrębnego wskaźnika po zaobserwowanym powrocie. Nie imputuje się czasów cenzorowanych ani brakujących w analizie głównej. Raport obejmie pełne mianowniki, dostępność par i analizę wrażliwości na selekcję oraz jakość. Projekt pozostaje prospektywny; szczegółowy plan, kryteria kwalifikacji i decyzje przed badaniem określa dokumentacja projektu.
+Jest to inny estymand, inny rodzaj jednostki i inny rodzaj przedziału. Nie wolno zastępować nim ogólnego udziału epizodów uśrednianego po uczestnikach. Liczba 59 nie jest kwalifikacją sprzętu, planem liczebności badania ludzi ani automatycznym zamiennikiem wcześniejszej bramki. Użyteczność tej reguły zależy od rzeczywiście niezależnych bloków, ustalonej dystrybucji przypadków oraz uprzednio określonego binarnego kryterium odbioru.
 
-\section{Eksperyment i zakres weryfikacji}
-W syntetycznym odtworzeniu T03 sprawdzono między innymi parowanie, mianowniki, ważenie uczestników i nierozstrzygającą sytuację ze zdegenerowaną niepewnością. Są to dowody wykonania procedury na kontrolowanym śladzie. Nie uzyskano wyniku porównania urządzeń. Tolerancji roboczych z symulacji nie należy traktować jako zwalidowanych progów praktycznych.
+\section{Dyskusja}
+Selektywna utrata pomiarów może zmienić estymand warunkowy mimo niewielkiego odsetka braków i pozornie wysokiej dostępności. W szczególności mediana, będąca kwantylem odpornym na wartości skrajne, nie jest odporna na usunięcie obserwacji w pobliżu miejsca przecięcia dystrybuanty z poziomem 0,5. Nie wynika z tego, że mediana jest nieodpowiednią miarą zgodności. Wynika natomiast, że trzeba określić zbiór, na którym jest obliczana.
 
-\section{Wyniki}
+W praktyce celowe jest równoległe raportowanie rozkładu podpisanych różnic, warunkowej mediany i udziału zgodności, pełnych mianowników oraz dostępności i zgodności statusów. Jeżeli znane są wiarygodne ograniczenia brakujących wartości, granice pełnośladowe stanowią osobną analizę wrażliwości, a ich szerokość obrazuje ograniczoną identyfikowalność. Brak lub nieważność pomiaru, prawidłowe cenzorowanie oraz przerwanie bezpieczeństwa muszą pozostać odrębnymi statusami. Nie należy imputować czasu cenzorowanego wartościami horyzontu.
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
-
-\section{Dyskusja i ograniczenia}
-
-Zmiana mediany wartości bezwzględnych ma inną interpretację niż zmiana kierunku różnic. Dwa urządzenia mogą wykazywać podobną medianę bezwzględnej rozbieżności w obu kontekstach, chociaż jedno systematycznie wskazuje późniejszy powrót tylko w warunku mobilnym. Odrębnie należy zatem interpretować miarę główną, rozkład podpisanych różnic i dostępność ważnych par. Jeżeli częściej odpadają pary z niepełnym zapisem, zgodność w ocalałym podzbiorze nie jest dowodem wymienności tych torów pomiarowych.
-
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Wyniki enumeracji wykorzystują dwie możliwe pełnośladowe rozbieżności, identyczną budowę bloków i jawny mechanizm maskowania. Nie dowodzą, że utraty danych w konkretnym urządzeniu są selektywne. Nie oceniono nieskończonej populacji śladów, błędu fizycznej synchronizacji ani występowania zdarzeń w warunkach mobilnych. W rzeczywistym badaniu potrzebna jest niezależna kwalifikacja urządzeń, projekt pomiarów równoczesnych i uzasadnienie granic dopuszczalnej rozbieżności. Hipoteza o wzroście rozbieżności w kontekście mobilnym z rozproszeniami pozostaje nieweryfikowana; bieżąca analiza opisuje zachowanie procedury, nie ludzi ani urządzeń.
 
 \section{Wnioski}
+Zgodności warunkowej na dostępnych parach nie należy utożsamiać ze zgodnością pełnego śladu. Selektywne braki mogą ukryć zmianę mediany oraz zawyżyć udział par zgodnych z marginesem; analiza granic częściowej identyfikacji pomaga ujawnić te ograniczenia. Binarna kwalifikacja całego bloku może stanowić odrębne narzędzie odbioru technicznego, bez automatycznego zastępowania oceny uczestników ani walidacji aparatury.
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+\section*{Dostępność kodu i danych}
+Wykorzystano wyłącznie skonstruowane dane syntetyczne. Kod replay, skrypt enumeracji, konfiguracja i zagregowany raport JSON znajdują się w repozytorium badawczym \parencite{p09code}. Nie przeprowadzano akwizycji danych osobowych, walidacji klinicznej ani kwalifikacji fizycznej.
 
-\section*{Bibliografia}
-
-{\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\hangindent=1.27cm
-Bland, J. M., \& Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. \textit{The Lancet, 327}(8476), 307--310. \url{https://doi.org/10.1016/S0140-6736(86)90837-8}\par
-\hangindent=1.27cm
-Shiffman, S., Stone, A. A., \& Hufford, M. R. (2008). Ecological momentary assessment. \textit{Annual Review of Clinical Psychology, 4}, 1--32. \url{https://doi.org/10.1146/annurev.clinpsy.3.022806.091415}\par
-}
-
+\printbibliography[title={Bibliografia}]
 \end{document}
