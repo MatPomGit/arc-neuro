@@ -34,3 +34,5 @@ Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność proto
 22.12.2026: opisano formalny estymator Welcha i kontrakty numeryczny, archiwalny i BIDS według przypiętego kodu. Historia 18 przypadków pozostaje bez zmian; brak nowego replay, walidacji sprzętu i BIDS.
 
 22.12.2026 (1.3.0): odtworzono wyniki syntetyczne, porównano 128 widm w dwóch publicznych zapisach PhysioNet oraz wykonano trzy kontrolowane mutacje syntetycznego BIDS. Wyniki w real-eeg-benchmark.json i bids-semantics.json. Brak badania ludzi i fizycznej kwalifikacji Muse Athena.
+
+22.12.2026 (1.5.0): ponowne porównanie EDF uwzględnia medianę, P95, RMSE i ułamek tolerancji; dodatkowy BIDS sprawdza metadane częstotliwości, jednostki, próbkę zdarzenia i skończoność czasu. 7/7 usterek wykrytych, 3/3 kontroli zaakceptowanych, sześć usterek bez błędów walidatora. Parametry i pełne zależności przypięte. Brak pomiaru fizycznej synchronizacji.

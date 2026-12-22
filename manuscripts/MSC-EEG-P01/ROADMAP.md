@@ -23,3 +23,5 @@ Decyzja projektowa 2026-12-13: utrzymać walidację oprogramowania i istniejący
 22.12.2026: angielska redakcja metod, wyników, ograniczeń i dostępności kodu/danych według docelowego czasopisma; tytuł spójny z katalogiem, 4 highlights. Kolejny krok: odbiór PDF, weryfikacja naukowa odrębności i wydania źródła, decyzja autora o zgłoszeniu.
 
 22.12.2026: faktyczny PDF 7 stron A4, Tectonic 0.17.0/BibTeX; render 7/7 obejrzany, bez overfull i nierozwiązanych cytowań. Wstępny odbiór techniczny GO; naukowy i redakcyjny REVISE: ocena pełnego wkładu wobec Delorme i in. (2021), potwierdzenie przez autora oraz przypięcie wydania oprogramowania przed ewentualnym zgłoszeniem. Nie publikowano Pages ani nie składano artykułu.
+
+22.12.2026 (1.5.0): odpowiedź na recenzję #185. Rozszerzony replay EDF i BIDS: 32 896 binów i 128 mocy alfa w tolerancji, ENBW 0.752351 Hz, siedem wykrytych usterek, trzy zaakceptowane kontrole. Dwa replays każdego podzbioru identyczne bajtowo. Nie jest to estymacja czułości/specyficzności ani kwalifikacja zegara lub Muse. T01/T04 naukowy odbiór i decyzja o zgłoszeniu nadal odrębne.

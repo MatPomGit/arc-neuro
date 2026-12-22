@@ -5,6 +5,7 @@ integrity check. Not a feature of the pinned Neurolyze release.
 """
 import csv
 import json
+import math
 import shutil
 import tempfile
 from pathlib import Path
@@ -17,6 +18,18 @@ from eeg_athenalyze.experiments.eyes_open_closed import EyesOpenClosedConfig, ru
 from eeg_athenalyze.recording import SyntheticConfig
 
 
+def read_tsv(path):
+    with path.open(encoding="utf-8") as stream:
+        return list(csv.DictReader(stream, delimiter="\t"))
+
+
+def finite_match(value, target, atol):
+    try:
+        return math.isclose(float(value), float(target), abs_tol=atol, rel_tol=0)
+    except (ValueError, TypeError):
+        return False
+
+
 def semantic_errors(dataset, source):
     raw = mne.io.read_raw_brainvision(next(dataset.rglob("*_eeg.vhdr")), preload=True, verbose="ERROR")
     errors = []
@@ -27,16 +40,38 @@ def semantic_errors(dataset, source):
         errors.append("geometry")
     elif not np.allclose(actual, expected, atol=.01, rtol=0):
         errors.append("sample_values")
-    with next(dataset.rglob("*_events.tsv")).open(encoding="utf-8") as stream:
-        events = list(csv.DictReader(stream, delimiter="\t"))
+    sidecar = json.loads(next(dataset.rglob("*_eeg.json")).read_text(encoding="utf-8"))
+    channels = read_tsv(next(dataset.rglob("*_channels.tsv")))
+    if not finite_match(sidecar.get("SamplingFrequency"), source.sample_rate_hz, 1e-9):
+        errors.append("sampling_metadata")
+    if ([x.get("name") for x in channels] != list(source.channel_names)
+            or any(x.get("type") != "EEG" for x in channels)):
+        errors.append("channel_metadata")
+    if any(x.get("units") not in {"µV", "μV", "uV"} for x in channels):
+        errors.append("unit_metadata")
+    if any(not finite_match(x.get("sampling_frequency"), source.sample_rate_hz, 1e-9)
+           for x in channels):
+        errors.append("channel_sampling_metadata")
+    events = read_tsv(next(dataset.rglob("*_events.tsv")))
     truth = source.metadata["events"]
     if len(events) != len(truth):
         return errors + ["event_count"]
     if any(x["trial_type"] != t["condition"] for x,t in zip(events,truth)):
         errors.append("event_label")
-    if any(abs(float(x[k])-t[k+"_seconds"]) > 1e-9
+    if any(not finite_match(x.get(k), t[k+"_seconds"], 1e-9)
            for x,t in zip(events,truth) for k in ("onset","duration")):
         errors.append("event_time")
+    def sample_consistent(event):
+        if "sample" not in event:
+            return True
+        try:
+            onset = float(event["onset"])
+            return math.isfinite(onset) and finite_match(
+                event["sample"], onset*source.sample_rate_hz, 1e-6)
+        except (ValueError, TypeError, KeyError):
+            return False
+    if not all(sample_consistent(x) for x in events):
+        errors.append("event_sample")
     return errors
 
 
@@ -47,7 +82,22 @@ def mutate(dataset, fault):
         binary = next(dataset.rglob("*_eeg.eeg"))
         values = np.fromfile(binary, dtype="<f4")
         (values*1000).astype("<f4").tofile(binary)
-    if fault in ("label_swap", "time_shift"):
+    if fault in ("metadata_rate", "equivalent_json"):
+        file = next(dataset.rglob("*_eeg.json"))
+        contents = json.loads(file.read_text())
+        if fault == "metadata_rate":
+            contents["SamplingFrequency"] = 256
+        file.write_text(json.dumps(contents, sort_keys=True), encoding="utf-8")
+    if fault == "metadata_units":
+        file = next(dataset.rglob("*_channels.tsv"))
+        file.write_text(file.read_text().replace("µV", "mV"), encoding="utf-8")
+    if fault == "rounding_control":
+        binary = next(dataset.rglob("*_eeg.eeg"))
+        values = np.fromfile(binary, dtype="<f4")
+        # This specific header uses 0.1 µV per stored numeric unit.
+        assert ",,0.1,µV" in next(dataset.rglob("*_eeg.vhdr")).read_text()
+        (values+np.float32(.01)).astype("<f4").tofile(binary)
+    if fault in ("label_swap", "time_shift", "event_sample", "nonfinite_time"):
         file = next(dataset.rglob("*_events.tsv"))
         with file.open(encoding="utf-8") as stream:
             reader = csv.DictReader(stream, delimiter="\t")
@@ -57,6 +107,12 @@ def mutate(dataset, fault):
             for event in events:
                 if event["trial_type"] in ("eyes_open","eyes_closed"):
                     event["trial_type"] = {"eyes_open":"eyes_closed","eyes_closed":"eyes_open"}[event["trial_type"]]
+        elif fault == "event_sample":
+            event=next(e for e in events if e["trial_type"]=="eyes_open")
+            event["sample"]=str(int(event["sample"])+1)
+        elif fault == "nonfinite_time":
+            event=next(e for e in events if e["trial_type"]=="eyes_open")
+            event["duration"]="NaN"
         else:
             event=next(e for e in events if e["trial_type"]=="eyes_open")
             event["onset"]=str(float(event["onset"])+.125)
@@ -81,7 +137,12 @@ def main():
         source=load_recording(run.archive_path)
         base=export_bids(run.archive_path,root/"original")
         for fault, expected in (("none",[]),("amplitude_scale",["sample_values"]),
-                                ("label_swap",["event_label"]),("time_shift",["event_time"])):
+                                ("label_swap",["event_label"]),("time_shift",["event_time"]),
+                                ("metadata_rate",["sampling_metadata"]),
+                                ("metadata_units",["unit_metadata"]),
+                                ("event_sample",["event_sample"]),
+                                ("nonfinite_time",["event_time"]),
+                                ("equivalent_json",[]),("rounding_control",[])):
             dataset=root/fault
             shutil.copytree(base,dataset)
             mutate(dataset,fault)
@@ -95,6 +156,7 @@ def main():
                                validator_warnings=sum(x["severity"]=="warning" for x in issues),
                                semantic_errors=semantic))
         assert report[0]["validator_exit"]==0
+        assert all(r["validator_exit"]==0 for r in report[:4])
     print(json.dumps(report,indent=2))
 
 

@@ -21,7 +21,7 @@ W powłoce Bash, z katalogu manuskryptu, przy dostępie do repozytorium Neurolyz
 ```bash
 python3.12 -m venv .venv
 . .venv/bin/activate
-python -m pip install numpy==2.3.5 scipy==1.17.0
+python -m pip install -r requirements-benchmark.txt
 python -m pip check
 git clone https://github.com/MatPomGit/app-eeg-neurolyze.git /tmp/neurolyze-eeg-p01
 git -C /tmp/neurolyze-eeg-p01 checkout --detach fb9191f2710f642f91b2de60adfaba527a239496
@@ -51,12 +51,16 @@ python -B real_eeg_benchmark.py /tmp/eeg-data
 python -B test_bids_semantics.py
 ```
 
-[Wyniki porównania](real-eeg-benchmark.json): 2 × 64 kanały, 257 binów na kanał, wszystkie zgodne przy tych samych ustawieniach; maks. różnica PSD 2.7284841053187847e−12 µV²/Hz, alfa 1.8189894035458565e−12 µV². [Kontrola semantyczna](bids-semantics.json): ten sam syntetyczny eksport, trzy osobne mutacje, wszystkie przeszły walidację schematu; wszystkie wykryte przez dodatkowe porównanie ze źródłem. Kontrola nie jest funkcją wydania Neurolyze. Dane źródłowe poza Git, bez rekrutacji.
+[Wyniki porównania](real-eeg-benchmark.json): 2 × 64 kanały, 257 binów na kanał, wszystkie zgodne przy tych samych ustawieniach; maks. różnica PSD 2.7284841053187847e−12 µV²/Hz, alfa 1.8189894035458565e−12 µV². [Kontrola semantyczna](bids-semantics.json): ten sam syntetyczny eksport, siedem osobnych mutacji oraz trzy kontrole negatywne. Kontrola wykryła 7/7 usterek i zaakceptowała 3/3 kontroli; sześć usterek bez błędów walidatora. Kontrola nie jest funkcją wydania Neurolyze. Dane źródłowe poza Git, bez rekrutacji.
 
 Zakres pomocy generatywnej w bieżącym opracowaniu: przygotowanie i redakcja tekstu, projekt porównania oraz kod procedur porównawczych, ich wykonanie i interpretacja w granicach udokumentowanych wyników. Autor przed ewentualnym zgłoszeniem samodzielnie sprawdza tekst, kod, wnioski i deklaracje wymagane przez redakcję.
 
-## English manuscript 1.4.0
+## English manuscript 1.5.0
 
 [main.tex](main.tex) is the authoritative English source for the intended Journal of Neuroscience Methods submission, with [highlights](highlights.txt) (four bullets, each below 85 characters). The source is not an accepted or submitted article. The method is source-relative verification; the numerical comparisons demonstrate concordance, not novel spectral estimation. No participant recruitment or device qualification is claimed.
 
-[Rendered manuscript PDF](MSC-EEG-P01.pdf): Tectonic 0.17.0, BibTeX, 7 A4 pages; all pages visually inspected, no overfull boxes or unresolved citations/references. SHA-256: `b132a53478f0eb2ac55e80dddd36a6253f4e84bf54e0e0a87113baf09096d2fe`. Rebuild from source with `tectonic main.tex` or standard LaTeX/BibTeX. Technical render accepted; final scholarly review and submission decision separate.
+[Rendered manuscript PDF](MSC-EEG-P01.pdf): Tectonic 0.17.0 and BibTeX (see render receipt below). Rebuild from source with `tectonic main.tex` or standard LaTeX/BibTeX. Technical render accepted; final scholarly review and submission decision separate.
+
+Reprodukcja 1.5.0: Python 3.12.16; [requirements-benchmark.txt](requirements-benchmark.txt) zawiera dokładne wersje wszystkich zainstalowanych zależności tego przebiegu (Linux x86_64). Pin źródła i SHA-256 EDF są egzekwowane. Odtworzenie obu JSON oddzielnie i porównanie bajtowe PASS; statystyki odchyleń osobno PSD i alfa, brak przekroczeń tolerancji. ENBW 0.752351 Hz. Nie jest to walidacja fizyczna ani estymacja czułości.
+
+Render 1.5.0: 8 A4 pages; all 8 visually reviewed, no overfull boxes or unresolved citations/references. PDF SHA-256: `0460cd0c0a4e904e96b62a05573fbf243691c7f6d9bc45ee0fb277838db763f1`. The existing canonical PDF is retained to support the repository's manuscript catalog and convenient author review; no duplicate or release/Pages publication. The LaTeX remains authoritative.

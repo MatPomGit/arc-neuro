@@ -21,3 +21,7 @@ Wykonano porównanie na dwóch publicznych EDF oraz kontrolowane trzy mutacje se
 ## 1.4.0 — 2026-12-22
 
 Prepared a coherent English methods article for Journal of Neuroscience Methods: numerical and semantic verification, editable tables, availability statement, short abstract, keywords and four required highlights. Preserved all executed evidence and its boundaries; synchronized the canonical title. No submission.
+
+## 1.5.0 — 2026-12-22
+
+Uzupełniono jawne parametry PSD, ENBW, statystyki odchyleń i testy metadanych. Powtórzono EDF i 10 wariantów syntetycznego BIDS: 7/7 usterek wykrytych, 3/3 kontroli zaakceptowanych. Sześć usterek nie powodowało błędów walidatora struktury. Zapisano przypięte środowisko. Bez poszerzania twierdzeń o walidację fizjologiczną.
