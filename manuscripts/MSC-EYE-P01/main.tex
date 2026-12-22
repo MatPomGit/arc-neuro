@@ -9,7 +9,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Trafność punktowego pomiaru spojrzenia z kamery Android: kalibracja i powtarzalność}
 \author{Mateusz Pomianek}
-\date{MSC-EYE-P01 | Protokół prospektywny 1.1.0 | 22 grudnia 2026}
+\date{MSC-EYE-P01 | Protokół prospektywny 1.2.0 | 22 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -76,6 +76,11 @@ gdzie sumy w drugim wskaźniku obejmują tylko ważne próby, a mianownik wszyst
 Pilotaż 20 odrębnych osób służy ocenie czasu okna, dyspersji, poprawności kalibracji, zależności prób i powtarzalności. Po zatwierdzeniu kryteriów symuluje się całe osoby z losową wariancją błędu, zależnością celów i wizyt, osobnym prawdopodobieństwem niepowodzenia kalibracji oraz brakami związanymi z odległością od osi lub trudnością pomiaru. Scenariusze kandydackie: N rekrutowane 40, 60, 80, 100, 120; SD mediany osoby 1,0, 1,5 i 2,0 stopnia; utrata osób 0, 10 i 20\%; utrata prób 5 i 20\%. Zależności i częstości skrajnych scenariuszy należy uzgodnić na podstawie pilotażu, nie wybierać według wyniku głównego. Co najmniej 1000 replik każdego scenariusza i odrębne ziarna weryfikacji wybranej liczebności. Warunek z protokołu: w co najmniej 90\% symulacji połowa szerokości 95-procentowego przedziału dla $\mu$ nie większa niż 0,5 stopnia, dla dostępności 5 pp; raportować także pokrycie i nieestymowalne replikacje. Wybrać najmniejsze wystarczające N w wielokrotnościach 20. Nie wykonano symulacji ani pilotażu.
 
 Przed E01 wymagany jest E00 na pełnym torze: rzeczywisty estimator, transformacja orientacji, rozłączne cele, eksport ze znacznikami i kodami przyczyn, testy utraty danych oraz fizyczna kwalifikacja środowiska. Pinned dokument E00 w źródle opisywał testy syntetyczne, nie gotowość pomiarową. Sam benchmark geometrii nie kwalifikuje kamery ani estymatora. Współbieżny pomiar niezależną referencją wymaga osobnego uzgodnionego sposobu dopasowania czasu i ram współrzędnych oraz niepewności referencji. Bez niego badanie jest oceną błędu względem celu, nie pomiarem rzeczywistej osi spojrzenia.
+
+\subsection{Minimalna demonstracja techniczna przed badaniem populacyjnym}
+Przegląd kodu aplikacji na rewizji \texttt{f05a66e2120ea7274b6baeae8bfd722e3a17b984} wykazał realizację akwizycji CameraX, walidacji geometrii i zegara klatek oraz syntetycznego dopasowania afinicznego. Ekran diagnostyczny eksportuje agregaty kadencji klatek; analizator zwalnia bufor po odczycie metadanych. Interfejs \texttt{GazeEstimator} nadal przyjmuje wyłącznie znacznik czasu; brak połączenia obrazu z rzeczywistym estymatorem i eksportem próbek spojrzenia. Zatem działający podgląd ani testy JVM nie pozwalają rozpocząć badania błędu względem celu.
+
+Po ukończeniu E00 i dopuszczeniu odpowiedniej procedury pierwsza demonstracja może objąć jeden telefon, autora jako operatora (bez rekrutacji) i dwa niezależne uruchomienia z ponowną kalibracją dziewięcioma punktami. W każdym uruchomieniu dwa bloki po 12 niezależnych celów oceny zachowają dotychczasowe okna i kryteria ważności. Należy zachować wszystkie 48 zaplanowanych prób, raportować ważność kalibracji, dostępność, mapę odchylenia od celów oraz medianę i dyspersję oddzielnie dla uruchomień. Jest to jednostkowa demonstracja działania toru, bez populacyjnego przedziału ufności i bez wniosków o dokładności rzeczywistej osi wzroku. Jeżeli celem odrębnej pracy pozostanie oszacowanie parametrów populacyjnych, zachowuje się plan E01 i jego wymagania dotyczące precyzji. Nie wykonano demonstracji fizycznej.
 
 \section{Wyniki}
 Nie zebrano danych uczestników. Dwa syntetyczne przypadki z identycznym przesunięciem $100$ pikseli, przy skali $0{,}1$ mm na piksel i odległości $400$ mm, dały około $1{,}432^\circ$ przy osi oraz $1{,}406^\circ$ poza osią. Obliczenia sprawdzono względem rozwiązania analitycznego w płaszczyźnie. Ten wynik dokumentuje transformację geometryczną.
