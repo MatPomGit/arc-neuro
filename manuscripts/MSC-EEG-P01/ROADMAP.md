@@ -12,3 +12,5 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: utrzymać walidację oprogramowania i istniejący benchmark 18 przypadków; odrębna rozszerzona kontrola granic i niezależny replay/eksport BIDS. [Manuskrypt](main.tex). T01 do odbioru; nie odtwarzano benchmarku w tej iteracji ani nie kwalifikowano sprzętu.
+
+22.12.2026: T01 częściowa dokumentacyjna ocena: przypięty kod welch_psd, compare_resting_alpha i historyczny CSV potwierdzają zakres porównania z SciPy, bez deklaracji nowego algorytmu. Zweryfikowany alias app-eeg-neurolyze, ten sam identyfikator repozytorium i commit. Rozwinięto formalizację, granice FFT/nieregularności i trzy osobne kontrakty walidacji. Nieskończony względny wynik dla EO=0 wymaga odrębnej kwalifikacji raportowania. Nie odtworzono deterministycznego benchmarku ani nie zweryfikowano eksportu BIDS; T01 NOT_VERIFIED, T02/T03 bez zmiany.

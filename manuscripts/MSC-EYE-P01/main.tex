@@ -9,7 +9,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Trafność punktowego pomiaru spojrzenia z kamery Android: kalibracja i powtarzalność}
 \author{Mateusz Pomianek}
-\date{MSC-EYE-P01 | Protokół prospektywny 1.0.0 | 27 listopada 2026}
+\date{MSC-EYE-P01 | Protokół prospektywny 1.1.0 | 22 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -19,6 +19,11 @@ Protokół ocenia punktowy pomiar spojrzenia na ekranie urządzenia z Androidem 
 Estymacja spojrzenia z obrazu kamery mobilnej zależy między innymi od kalibracji i warunków rejestracji \citep{krafka}. Celem jest ilościowa ocena konkretnej, przypiętej implementacji Android w zadaniu fiksacji celów na ekranie. P01 bada lokalizację ciągłą. P02 dotyczy wyboru wiarygodnych oszacowań po zmianie warunków, a P03 dotyczy klasyfikacji regionów w grze. Położenie bodźca stanowi cel zadania, a zgodność oszacowania z rzeczywistą osią wzroku wymaga odrębnego porównania z aparaturą referencyjną.
 
 Krafka i współautorzy wykazali, że sygnał z kamery telefonu może posłużyć do estymacji położenia spojrzenia, ale ich wynik nie kwalifikuje obecnego toru na Androidzie \citep{krafka}. Ocena własnej implementacji rozdziela systematyczne przesunięcie od rozrzutu punktów oraz od utraty śledzenia. Gęsty zestaw zwracanych punktów nie wystarcza do wykazania małego błędu względem celu, a mały błąd w zachowanych próbach nie opisuje dostępności metody.
+
+\subsection{Model pomiaru i odrębność walidacji}
+W badaniu \citet{kaduk2024} równocześnie rejestrowano sygnał z kamery i EyeLink 1000 w kilku zadaniach, w tym fiksacji siatki punktów i ruchach głowy. Autorzy ocenili dokładność, precyzję i utratę danych, uzyskując wyniki zależne od zadania i położenia celu. To istotny precedens metodologiczny, lecz inne urządzenie, geometria i estymator nie stanowią odniesienia do przyjęcia progu akceptacji dla telefonu Android. P01 jest kwalifikacją określonej implementacji, a nie twierdzeniem o nowym algorytmie wyznaczania spojrzenia.
+
+Rzeczywiste spojrzenie $\mathbf g$ i cel $\mathbf t$ nie są tożsame. W płaszczyźnie ekranu można zapisać $\hat{\mathbf g}-\mathbf t=(\hat{\mathbf g}-\mathbf g)+(\mathbf g-\mathbf t)$, gdzie pierwsza różnica dotyczy estymatora, druga wykonania zadania przez osobę. Do członu pierwszego dochodzą błędy kalibracji, transformacji obrazu, rzutu oka i czasu. Bez niezależnej referencji nie można oddzielnie oszacować obu różnic. Wkład P01 obejmuje pomiar odchylenia od celu, dyspersji, pokrycia i powtarzalności całej procedury oraz warunkową ocenę zgodności z referencją, gdy dostępna. P02 służy selekcji wiarygodnych predykcji, a P03 decyzji o regionie zainteresowania; żaden z tych wyników nie zastępuje walidacji współrzędnych.
 
 \section{Materiał i metody}
 W pierwszej fazie kwalifikuje się rejestrację obrazu, układ współrzędnych, wersję estymatora, kalibrację i eksport. W fazie E01 każda osoba wykonuje dwie wizyty, z ponowną kalibracją podczas każdej z nich. Analiza główna wykorzystuje pierwszy zaplanowany blok po kalibracji z każdej wizyty. Kolejność celów oceny losuje się niezależnie od kolejności kalibracji. Cele oceny mają współrzędne różne od celów dopasowania i nie są wykorzystywane do strojenia. Próby po nieudanej kalibracji otrzymują jawny status. Odległość, ustawienie telefonu, oświetlenie i nominalny zakres pozy głowy są rejestrowane. Badanie odporności rozdziela zmiany odległości, pozy i oświetlenia od warunku bazowego. Wnioski o różnicach sprzętu wymagają osobnego projektu obejmującego powtarzanie warunków na kilku urządzeniach.
@@ -33,6 +38,17 @@ Geometria wymaga skali poziomej i pionowej, odległości i rzutu punktu oka na e
 \subsection{Uzasadnienie operacjonalizacji}
 Cel wyświetlany na ekranie jest odniesieniem zadaniowym, a nie niezależnym pomiarem rzeczywistego spojrzenia. Identyfikator celu, układ ekranu i warunki jego prezentacji wiążą próbę z geometrią pomiaru. Rozdzielenie celów kalibracyjnych i oceniających ma zapobiec przypisaniu modelowi trafności na podstawie punktów użytych wcześniej do dopasowania. Dwie wizyty z odrębną kalibracją pozwalają opisać powtarzalność całej procedury, nie jedynie ponownego odczytu tej samej kalibracji.
 
+\subsection{Geometria, kalibracja i układ prób}
+Niech przeliczniki $s_x,s_y>0$ oznaczają mm/piksel na fizycznie zmierzonej aktywnej części ekranu, $(o_x,o_y)$ rzut punktu oka w tej samej ramie, a $d>0$ odległość od płaszczyzny ekranu. Wektor promienia dla punktu $(x,y)$ ma postać
+\[
+  \mathbf r(x,y)=\big(s_x(x-o_x),s_y(y-o_y),d\big).
+\]
+Przeliczenie nie zakłada stałej liczby stopni na piksel, ponieważ kąt zależy również od położenia poza osią. Układy pikseli obrazu, orientacji i odbicia lustrzanego kamery, współrzędnych znormalizowanych i fizycznego ekranu muszą zostać jawnie powiązane. Wzorzec geometrii (rzeczywisty obszar aktywny, a nie nominalny rozmiar obudowy) oraz pomiar odległości wymagają osobnego sprawdzenia. Jeżeli znane są niepewności wejść geometrii, warunkowa niepewność kąta może być oszacowana przez propagację Monte Carlo wspólnych realizacji parametrów na całą sesję, zamiast niezależnego losowania błędu geometrii dla każdej próbki. Bez takiej informacji nie deklaruje się niepewności metrologicznej kąta na podstawie samego bootstrapu osób.
+
+Zgodnie z istniejącym protokołem E01 przewidziano dwie wizyty w odstępie 2--7 dni, ten sam telefon i orientację portretową, nową indywidualną kalibrację na każdej wizycie. Dziewięć punktów kalibracyjnych w układzie $3\times3$ i dwanaście punktów oceny (pośrednich i obwodowych) mają rozłączne współrzędne. Dwa bloki po 12 prób z niezależnym losowaniem kolejności; pierwszy blok pierwszej wizyty wyznacza wynik główny. Drugi służy ocenie wewnątrzsesyjnej, a wizyta druga powtarzalności procedury z ponowną kalibracją. Parametry pilotażowe: 1,5 s ekspozycji celu, okno 0,5--1,3 s od rzeczywistego czasu pojawienia się celu, ważna inicjalizacja i przynajmniej 10 poprawnych próbek w oknie. Przed zamrożeniem należy sprawdzić pokrycie czasowe i limit powtórzeń. Nie wolno zastępować pierwszej nieudanej próby powtórzeniem w analizie głównej. Zmiany odległości, oświetlenia i pozy głowy stanowią odrębne bloki E02, a nie zmieszane źródła wariancji bazowej.
+
+Kalibracja powinna przechowywać wersję algorytmu, cele, ważne próbki, odrzucenia i diagnostykę. Przykładowy model afiniczny $A\mathbf z+\mathbf b$ dla nieprzeskalowanego wyjścia estymatora $\mathbf z$ może być dopasowany na punktach kalibracyjnych metodą najmniejszych kwadratów tylko przy pełnym rzędzie macierzy; wybór modelu musi odpowiadać rzeczywistej wersji aplikacji. Nie przedstawia się go jako dowodu działającego dopasowania w telefonie. Diagnostyka kalibracji nie wykorzystuje celów głównych do strojenia lub wyboru najlepszego modelu. Po nieudanej kalibracji zaplanowane próby pozostają w mianowniku dostępności. Kontrakt pomiarowy źródła wymaga pseudonimu, losowego ID sesji, profilu urządzenia, wersji Androida, aplikacji, estymatora, kalibracji, geometrii, protokołu, zbioru celów i zegara monotonicznego. Próbki niepoprawne mają jawny kod przyczyny, a nie współrzędne zastępcze $(0,0)$. Dane pochodne pozostają oddzielone od identyfikatorów; domyślnie nie zapisuje się surowego wideo i wycinków twarzy.
+
 \section{Plan analizy}
 Pierwszorzędowy wskaźnik: średnia międzyosobnicza z median kątowego błędu prób względem celu, w warunku bazowym pierwszej wizyty i przy ważnej kalibracji. Błąd pojedynczej próby pochodzi z mediany współrzędnych w oknie fiksacji. Osoby mają równe wagi. Obok wyniku raportuje się odsetek prób z użytecznym oszacowaniem wśród wszystkich zaplanowanych prób, także przy nieudanej kalibracji. Dodatkowo ocenia się odsetek prób jednocześnie użytecznych i mieszczących się w progu aplikacyjnym. Osobę bez ważnego bloku wykazuje się w mianowniku dostępności. Przedziały ufności uwzględniają grupowanie pomiarów w osobach. Powtarzalność opisuje rozkład różnic między dwiema wizytami oraz ich granice zgodności dla uprzednio określonego wskaźnika na osobę. Zamrożenie estymandu, tolerancji aplikacyjnej i zasad obsługi jakości nastąpi przed zebraniem próby głównej.
 
@@ -41,6 +57,25 @@ Wybrano pilotaż 20 osób z dwiema wizytami, odrębny od oceny głównej. Cel pr
 
 \subsection{Zakres wykonanych i planowanych sprawdzeń}
 Przypadki syntetyczne zmieniają położenie względem osi przy zachowaniu tego samego przesunięcia pikselowego. Takie porównanie sprawdza, czy transformacja przelicza kierunki od punktu oka, zamiast stosować wszędzie jeden przelicznik kątowy. Odniesienie analityczne dotyczy wyłącznie określonej geometrii. Pomiar między osobami, wizytami i warunkami pozostaje zaplanowany; wynik geometryczny nie wchodzi do mianownika jego prób.
+
+\subsection{Estymandy, powtarzalność i tolerancje}
+Dla uczestnika $i$ i próby $j$ oznaczmy poprawny status przez $V_{ij}$, a błąd kąta z mediany poprawnych współrzędnych przez $\theta_{ij}$. Główny estymand to
+\[
+ \mu=\frac1{|I_*|}\sum_{i\in I_*}
+ \operatorname{median}_{j:V_{ij}=1}\theta_{ij}.
+\]
+$I_*$ zawiera osoby z ocenialnym pierwszym blokiem i ważną kalibracją; brak wyniku nie jest równy zeru. Dostępność należy raportować oddzielnie:
+\[
+ a=\frac{\sum_{i,j}V_{ij}}{N_{\mathrm{plan}}},\qquad
+ a_\tau=\frac{\sum_{i,j}V_{ij}\mathbf1(\theta_{ij}\le\tau)}
+ {N_{\mathrm{plan}}},
+\]
+gdzie sumy w drugim wskaźniku obejmują tylko ważne próby, a mianownik wszystkie zaplanowane próby, również przy niepowodzeniu kalibracji. $\tau$ wymaga wcześniejszego uzasadnienia geometrią zastosowania, niezależnej referencji i dopuszczalnym ryzykiem błędu. Raportuje się medianę, ogony 90. i 95. percentyla oraz mapę błędu według pozycji ekranu. Dyspersja w oknie to mediana odległości próbek od mediany punktu, odrębna od odchylenia względem celu. Dla par wizyt oblicza się różnice $d_i=M_{i2}-M_{i1}$ median osoby; średnia różnica i granice zgodności $\bar d\pm1{,}96s_d$ wymagają sprawdzenia rozkładu różnic oraz podania liczebności par. Są to granice powtarzalności tej procedury, nie przedział dla błędu pojedynczej próbki. Przy wyraźnej asymetrii podaje się dodatkowo kwantyle empiryczne. Niepewność $\mu,a,a_\tau$ ocenia się przez bootstrap całych uczestników (kandydacko 2000 replik), zachowując obie wizyty oraz wszystkie planowane, ważne i brakujące próby; kontrast E02 resampluje pary. Zależność próbek w czasie nie tworzy niezależnych jednostek statystycznych.
+
+\subsection{Kwalifikacja wykonalności}
+Pilotaż 20 odrębnych osób służy ocenie czasu okna, dyspersji, poprawności kalibracji, zależności prób i powtarzalności. Po zatwierdzeniu kryteriów symuluje się całe osoby z losową wariancją błędu, zależnością celów i wizyt, osobnym prawdopodobieństwem niepowodzenia kalibracji oraz brakami związanymi z odległością od osi lub trudnością pomiaru. Scenariusze kandydackie: N rekrutowane 40, 60, 80, 100, 120; SD mediany osoby 1,0, 1,5 i 2,0 stopnia; utrata osób 0, 10 i 20\%; utrata prób 5 i 20\%. Zależności i częstości skrajnych scenariuszy należy uzgodnić na podstawie pilotażu, nie wybierać według wyniku głównego. Co najmniej 1000 replik każdego scenariusza i odrębne ziarna weryfikacji wybranej liczebności. Warunek z protokołu: w co najmniej 90\% symulacji połowa szerokości 95-procentowego przedziału dla $\mu$ nie większa niż 0,5 stopnia, dla dostępności 5 pp; raportować także pokrycie i nieestymowalne replikacje. Wybrać najmniejsze wystarczające N w wielokrotnościach 20. Nie wykonano symulacji ani pilotażu.
+
+Przed E01 wymagany jest E00 na pełnym torze: rzeczywisty estimator, transformacja orientacji, rozłączne cele, eksport ze znacznikami i kodami przyczyn, testy utraty danych oraz fizyczna kwalifikacja środowiska. Pinned dokument E00 w źródle opisywał testy syntetyczne, nie gotowość pomiarową. Sam benchmark geometrii nie kwalifikuje kamery ani estymatora. Współbieżny pomiar niezależną referencją wymaga osobnego uzgodnionego sposobu dopasowania czasu i ram współrzędnych oraz niepewności referencji. Bez niego badanie jest oceną błędu względem celu, nie pomiarem rzeczywistej osi spojrzenia.
 
 \section{Wyniki}
 Nie zebrano danych uczestników. Dwa syntetyczne przypadki z identycznym przesunięciem $100$ pikseli, przy skali $0{,}1$ mm na piksel i odległości $400$ mm, dały około $1{,}432^\circ$ przy osi oraz $1{,}406^\circ$ poza osią. Obliczenia sprawdzono względem rozwiązania analitycznego w płaszczyźnie. Ten wynik dokumentuje transformację geometryczną.
