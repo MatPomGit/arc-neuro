@@ -30,3 +30,5 @@
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+22.12.2026: bezpośredni precedens PA (Trafton i in., 2024, DOI 10.1145/3640011); pierwszeństwo audytu i replikacji nad budową nowej skali. Odrębność od DERA-P01 i SAPIENS-P03, kandydacki bank, ordinalny model, marginalny score i symulacja opisane w [main.tex](main.tex). HOLD utrzymany; prawa, adekwatność polskiej adaptacji i wykonalność T01 niepotwierdzone.

@@ -1,6 +1,6 @@
 # Protokół E01 i gotowość pomiaru
 
-MSC-EYE-P01 · 1.0.0 · Mateusz Pomianek. Źródło aparatury i kontraktu pomiarowego to [ARC Mobile Eye Tracking na 6f0e3fd](https://github.com/MatPomGit/arc-mobile-eyetracking/tree/6f0e3fd92447448532bb2617f96b07d347d043b1). Repozytorium źródłowe przechowuje kontrakt, plan E00–E04 i rejestr dowodów. Aktualny zestaw dowodów nie obejmuje pomiarów uczestników ani porównania z referencją laboratoryjną.
+MSC-EYE-P01 · 1.0.0 · Mateusz Pomianek. Źródło aparatury i kontraktu pomiarowego to [Mobile Eye Tracking na 6f0e3fd](https://github.com/MatPomGit/app-mobile-eyetracking/tree/6f0e3fd92447448532bb2617f96b07d347d043b1). Repozytorium źródłowe przechowuje kontrakt, plan E00–E04 i rejestr dowodów. Aktualny zestaw dowodów nie obejmuje pomiarów uczestników ani porównania z referencją laboratoryjną.
 
 ## Projekt E01
 

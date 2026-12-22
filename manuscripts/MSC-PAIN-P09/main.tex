@@ -1,98 +1,83 @@
 \documentclass[11pt,a4paper]{article}
-
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
-
 \usepackage[polish]{babel}
-
 \usepackage{lmodern}
-
+\usepackage{amsmath,amssymb}
 \usepackage{geometry}
-
 \geometry{margin=27mm}
-
 \usepackage[hidelinks]{hyperref}
-
 \title{Polityki decyzyjne zależne od odpowiedzialności sprawcy}
-
 \author{Mateusz Pomianek}
-
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
-
+\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-
-Proponowana miara główna to różnica prawdopodobieństw wyboru sankcji w H1.
-
+Ocena odpowiedzialności sprawcy może zmieniać sposób reagowania na wyrządzoną szkodę, niezależnie od jej wielkości. Rozróżniono decyzje o sankcji, naprawieniu szkody, wsparciu pokrzywdzonego i wsparciu sprawcy. Zaproponowano porównanie czterech polityk wyboru w symulacji oraz warunkowy eksperyment winietowy w układzie intencja $\times$ szkoda $\times$ możliwość naprawy. Głównym estymandem jest marginalna różnica prawdopodobieństwa wyboru sankcji między działaniem zamierzonym i nieumyślnym, przy równych wagach poziomów szkody i możliwości naprawy. Zdefiniowano model probabilistyczny, warunki identyfikowalności strategii, zasady walidacji winiet i plan analizy uwzględniający powtarzane wybory uczestników. Praca dotyczy metodologii rozróżniania reakcji moralnych; nie przedstawia wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
+Reakcje społeczne na wyrządzoną krzywdę mogą mieć różne funkcje. Sankcja może służyć wyrażeniu dezaprobaty, realizacji zasady odpłaty albo ograniczeniu przyszłych naruszeń. Naprawienie szkody może przywracać utracone zasoby, a pomoc osobie pokrzywdzonej zaspokajać jej potrzeby niezależnie od odpowiedzialności sprawcy. Wybór sankcji nie dowodzi zatem, że respondent przypisuje cierpieniu wartość samą w sobie, podobnie jak współczucie wobec sprawcy nie implikuje rezygnacji z odpowiedzialności.
 
-W ocenie moralnej informacja o intencji i skutku może mieć różną wagę zależnie od ocenianej reakcji (Cushman, 2008). Sankcję, wsparcie pokrzywdzonego i wsparcie sprawcy należy zatem rejestrować oddzielnie.
+Cushman (2008) w badaniach nad sądem moralnym rozdzielił wpływ stanu umysłu sprawcy oraz jego związku przyczynowego ze szkodliwym następstwem. Znaczenie tych informacji zależało od rodzaju ocenianej reakcji. Carlsmith i in. (2002) eksperymentalnie różnicowali przesłanki odpłaty i odstraszania, wskazując na potrzebę badania faktycznego wyboru zamiast opierania się wyłącznie na deklarowanych motywach. Gromet i Darley (2009) badali współistnienie potrzeb odpłaty i naprawienia szkód, w tym znaczenie tego, na której stronie zdarzenia koncentruje się obserwator. W świetle tych badań sama zależność sankcji od intencji nie stanowi oryginalnego odkrycia.
 
-\subsection{Uzasadnienie w świetle literatury}
+Wkładem proponowanej pracy jest porównanie przewidywań konkurencyjnych, jawnie ograniczonych polityk wyboru w tym samym zbiorze scenariuszy, połączone z oceną roli realnej dostępności naprawy. Podejście nawiązuje do programu ARC-PAIN, ale różni się od MSC-PAIN-P06, dotyczącego dynamiki sieci agentów, oraz od MSC-PAIN-P03, dotyczącego religijności i delegowania sankcji. Nie zakłada się uniwersalnej sekwencji od cierpienia własnego do karania innych.
 
-Cushman (2008) rozdzielił oceny związane z działaniem i jego następstwami: znaczenie intencji oraz skutku zależy od tego, jaki sąd jest mierzony. W projekcie wybór sankcji, wybór naprawy i oddzielne oceny współczucia są więc różnymi odpowiedziami. Wynik odnoszący się do sankcji nie daje sam przez się podstawy do wniosku o mniejszym współczuciu dla sprawcy.
+\section{Konstrukty i hipotezy}
+Intencja w tym projekcie określa zamierzenie wyrządzenia szkody, nie sam fakt świadomego podjęcia czynności. Odpowiedzialność jest szersza: obejmuje także przyczynienie się do następstwa, przewidywalność, możliwość uniknięcia szkody i obowiązki wobec innych. W winietach kontrast intencji musi zachowywać przyczynienie, szkodę i dostępny zestaw reakcji przy ustalonym poziomie naprawy. W szczególności nie należy porównywać celowego wyrządzenia szkody z sytuacją, w której sprawca w ogóle jej nie spowodował.
 
-\section{Cel i pytania badawcze}
-
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+Szkoda oznacza wielkość negatywnego następstwa opisanego w sytuacji. Możliwość naprawienia szkody oznacza istnienie wykonalnego działania restytucyjnego, nie wyłącznie deklarowaną gotowość sprawcy. Ocena współczucia mierzy deklarowaną reakcję emocjonalną wobec konkretnej osoby, a nie sam wybór działania. Zmiana odpowiedzi na jednej skali nie oznacza automatycznie zmiany na drugiej.
 
 \paragraph{H1.} Przy tej samej wielkości szkody działanie zamierzone zwiększy prawdopodobieństwo wyboru sankcji w porównaniu z działaniem nieumyślnym.
-
 \paragraph{H2.} Możliwość rzeczywistego zadośćuczynienia zwiększy prawdopodobieństwo wyboru rozwiązania naprawczego, a efekt będzie większy w wariancie nieumyślnym.
 
-\section{Zakres i odrębność}
-
-MSC-PAIN-P06 dostarcza syntetycznych modeli dynamiki sieci; P09 bada kontrasty decyzji związane z intencją, szkodą i naprawą. MSC-PAIN-P03 dotyczy literatury o religijności i delegowaniu sankcji. Wstępne symulacje rozróżnialności polityk służą ocenie wykonalności P09 przed decyzją o badaniu winietowym; nie są dowodem zachowania ludzi ani powtórną publikacją wyników P06.
+H1 jest hipotezą główną; H2 dotyczy wtórnej interakcji. Obie pozostają prospektywne. H2 nie rozstrzyga o psychologicznym motywie, ponieważ manipulacja zmienia wykonalność opcji.
 
 \section{Materiał i metody}
+\subsection{Symulacja rozróżnialności polityk}
+Rozważono kontekst $x=(I,H,R)$, gdzie $I$ oznacza intencję, $H$ poziom szkody, a $R$ dostępność naprawy, wszystkie zakodowane binarnie. Wektor wyborów obejmuje sankcję $s$, próbę naprawy $r$, wsparcie pokrzywdzonego $v$, wsparcie sprawcy $a$ i brak dodatkowego działania $n$. Jeśli $R=0$, naprawa jest niedostępna; pozostałe działania utrzymują tę samą definicję. Niedostępność jest maską menu, a nie zaobserwowaną niechęcią.
 
-Pierwszorzędowy wskaźnik: różnica prawdopodobieństw wyboru sankcji w H1.
+Jako prosty generator służy warunkowy model wielomianowy
+\[
+ P(Y=k\mid x,\gamma)=
+ \frac{m_k(R)\exp(U_k(x;\gamma))}
+ {\sum_{j}m_j(R)\exp(U_j(x;\gamma))},
+\]
+gdzie $m_k$ koduje dostępność opcji i $U_n=0$ ustala punkt odniesienia użyteczności. Rozpatruje się cztery konkurencyjne rodziny: politykę reagującą na intencję (składnik $I$ w użyteczności sankcji), politykę reagującą wyłącznie na szkodę (składnik $H$), politykę wrażliwą na dostęp naprawy (składnik $R$ w użytecznościach dostępnych działań) oraz zerową politykę z równą szansą wyboru każdej z dostępnych opcji. W każdej rodzinie działa ta sama maska. Czwarte i trzecie rozwiązanie nie mogą być uznane za rozróżnialne, jeśli efekt naprawy sprowadza się wyłącznie do maski. Wówczas należy jawnie opisać równoważność, zamiast wymuszać klasyfikację modelu. Pełny model z kombinacją bodźców służy analizie nadmiernego dopasowania oraz mieszanych strategii.
 
-Losowy przydział kombinacji intencji, szkody i możliwości naprawy pozwoli oszacować kontrasty w modelu mieszanym. Główny kontrast dotyczy decyzji o sankcji w H1. Współczucie dla obu stron należy mierzyć niezależnie od decyzji.
+Wstępny projekt obejmuje wszystkie osiem kontekstów w równych proporcjach. Parametry generatorów, w tym wielkość jednego aktywnego efektu, poziom szumu i zróżnicowanie między osobami, są elementami siatki ustalanej w rozwoju. Proponowane wartości efektów na skali logitowej to 0, 0{,}25, 0{,}5 i 1{,}0. Warunek zerowy i przypadki nakładających się polityk są koniecznymi kontrolami. Generatory powinny używać porównywalnego rozrzutu skłonności bazowych i tych samych warunków prób; liczebności oraz liczba replikacji mają być ustalone przez analizę precyzji Monte Carlo, przed niezależną oceną. Parametry te nie są oszacowaniami rzeczywistych zachowań.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Na danych syntetycznych dopasowuje się modele o jawnej liczbie parametrów, z regularyzacją dobieraną wyłącznie w zbiorze rozwojowym. Porównanie wykorzystuje stratę logarytmiczną dla wyboru rzeczywiście dostępnej opcji i macierz odzyskania rodziny generatora na niezależnych ziarnach. Raportuje się także wyniki modelu zerowego, niejednoznaczne przypisania i różnicę między odzyskiwaniem parametrów a zdolnością przewidywania wyborów. Symulacja może wykazać rozróżnialność sformalizowanych modeli przy określonych założeniach, lecz nie prawdziwość któregokolwiek modelu u ludzi.
 
-\subsection{Jednostka analizy i kontrola pomiaru}
+\subsection{Warunkowy eksperyment winietowy}
+Planowany drugi etap ma układ $2\times2\times2$. Każda rodzina winiet ma osiem wersji wynikających z trzech manipulacji; jedna osoba widzi jedną wersję danej historii. Rodziny obejmują codzienne, możliwe do opisania szkody, np. uszkodzenie przedmiotu lub doprowadzenie do niepotrzebnego kosztu. Nie przedstawia się niebezpiecznych lub stygmatyzujących materiałów bez uzasadnienia. Przydział wersji jest zrównoważony między uczestnikami, a kolejność rodzin jest losowana. Proponowany punkt wyjścia to 16 krótkich rodzin (dwie próby na komórkę na uczestnika w zrównoważonym zestawie); ostateczną liczbę należy uzgodnić na podstawie pilotażu i symulacji mocy, nie na podstawie wyników badania głównego.
 
-Winiety rozdzielają zamierzenie działania, rozmiar szkody oraz możliwość naprawy. W ramach porównania intencji utrzymuje się identyczny zestaw opcji reakcji. Wariant naprawy zmienia wykonalność działania naprawczego, dlatego zmiany wyboru nie należy przypisywać samej zmianie motywacji.
+Uczestnik wybiera jedną reakcję z opcji przypisanych do warunku. W obrębie porównania intencji zestaw, koszt i konsekwencje działań są identyczne. Opcje sankcji, naprawy i pomocy opisuje się konkretnymi konsekwencjami, nie wyłącznie nacechowanymi nazwami. Wariant naprawy niedostępnej ma jawnie oznaczoną niewykonalność; każdorazowo zachowuje dostępność braku działania. Po wyborze można zebrać oddzielne oceny współczucia dla pokrzywdzonego i sprawcy oraz odczuwanej sprawiedliwości. Nie sumuje się ich do jednego wskaźnika.
 
-\section{Plan analizy}
+Niezależna walidacja materiału sprawdza poprawność rozpoznania intencji, wielkości szkody i dostępności naprawy, a także realizm, zrozumiałość i oczekiwane koszty opcji. W pilotażu należy ustalić, czy zmiana intencji nie zmienia mimowolnie postrzeganej szkody lub prawdopodobieństwa jej naprawy. W badaniu głównym uczestników nie usuwa się post hoc na podstawie zgodności odpowiedzi z oczekiwaną manipulacją; ewentualna analiza poprawnego rozpoznania stanowi jawnie wtórny kontrast. Roboczy pilotaż 20 dorosłych wymaga odrębnej kwalifikacji i zgód. Główna liczebność pozostaje do wyznaczenia przez symulację mocy i zaokrąglenie do wielokrotności 20, z uwzględnieniem niedokończonych odpowiedzi i heterogeniczności osób oraz winiet.
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+\subsection{Estymand główny i analiza}
+Niech $p_s(i,h,r)$ będzie marginalnym prawdopodobieństwem sankcji w komórce projektu. Główny estymand jest równoważoną różnicą ryzyka
+\[
+ \Delta_s=\frac{1}{4}\sum_{h=0}^{1}\sum_{r=0}^{1}
+       [p_s(1,h,r)-p_s(0,h,r)] .
+\]
+Wartość dodatnia odpowiada H1. Estymuje się binarny GLMM, gdzie wynik wynosi 1 dla wyboru sankcji, 0 dla innego ważnego wyboru. Model zawiera efekty główne i interakcje trzech czynników oraz losowe intercepty osoby i rodziny winiety; dopuszczalne efekty losowych nachyleń zależą od identyfikowalności i zostają określone przed zamrożeniem. Marginalna standaryzacja przewidywań do wspólnej populacji i identycznych wag komórek daje powyższy kontrast na skali prawdopodobieństwa, a nie ilorazu szans. Raport obejmuje dwustronny 95-procentowy przedział ufności z resamplingiem całych uczestników. Dla uogólnienia poza wykorzystane rodziny przeprowadza się analizę wrażliwości uwzględniającą także resampling rodzin lub hierarchiczny model parametrów. Problemy zbieżności, komórki z zerowym wynikiem i planowane procedury zastępcze muszą zostać określone przed analizą.
 
-\subsection{Decyzja metodologiczna}
-Wybrano kontrast marginalnej różnicy ryzyka wyboru sankcji dla działania zamierzonego i nieumyślnego, ze zrównoważonym ważeniem dwóch poziomów szkody i dwóch poziomów możliwości naprawy. Projekt 2 × 2 × 2, jedna wersja danej winiety na osobę, niezależna walidacja realizmu i manipulacji, osobna kategoria braku działania; wybór jednej reakcji z identycznego zbioru opcji w obrębie porównania intencji. Możliwość naprawy zmienia wykonalność rozwiązania naprawczego, więc H2 dotyczy całej strategii i nie dowodzi zmiany motywacji; osobno analizować dostępność opcji. Binarny GLMM sankcji z marginalną standaryzacją, bootstrap osób; H2 wtórna. Najpierw symulacyjnie porównać politykę zależną od intencji, wyłącznie od szkody, zależną od naprawy i losową na wspólnych scenariuszach; ocena log-loss i macierzy odzyskania dla nowych ziaren generatora liczb losowych. Pilotaż 20 dorosłych wyłącznie po kwalifikacji i zgodach, liczebność próby głównej należy dobrać na podstawie analizy mocy i wyrazić jako wielokrotność 20. Nie używać wyników P06 jako danych P09.
-
-\section{Plan eksperymentu i zakres interpretacji}
-
-Prospektywny eksperyment obliczeniowy porównuje rozróżnialność polityk zależnych od intencji, szkody lub naprawy na wspólnych scenariuszach z oceną na nowych ziarnach generatora. Jest kwalifikacją wykonalności planowanej analizy, a nie testem wyborów ludzi. Planowany eksperyment winietowy jest odrębnym etapem i wymaga kwalifikacji materiałów oraz właściwych zgód.
-
-\section{Wyniki}
-
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+H2 dotyczy różnicy zmian prawdopodobieństwa naprawy po udostępnieniu opcji między wariantem nieumyślnym i zamierzonym. Jeśli w warunku bez naprawy jest ona z definicji niemożliwa, kontrast zawiera konieczny składnik dostępności; w dodatkowej analizie porównuje się decyzje w obu wariantach intencji wyłącznie wtedy, gdy naprawa jest wykonalna. Nie przypisuje się zmiany samemu motywowi. Model wielomianowy dostępnych wyborów oraz oddzielne pomiary współczucia są analizami wtórnymi. Raportuje się liczby wszystkich przydzielonych, ukończonych i brakujących prób. Brak odpowiedzi nie jest wyborem braku działania. W analizie wrażliwości rozważa się skrajne uzupełnienia w komórkach i model braku przy danych obserwowanych; wnioski o głównym kontraście pozostają zależne od założeń o brakach. Plan mocy ma uwzględniać praktycznie istotną różnicę w punktach procentowych, ustaloną przed badaniem.
 
 \section{Dyskusja i ograniczenia}
+Między eksperymentalnym wyborem sankcji a dyspozycją do zadawania cierpienia nie ma bezpośredniej równoważności. H1 dotyczy reakcji na konkretne, kontrolowane informacje w winiecie, nie stałej cechy osoby. Analogicznie, zwiększenie częstości naprawy po udostępnieniu tej możliwości może być zmianą struktury decyzji, a nie wzrostem empatii. Scenariusze hipotetyczne nie odtwarzają kosztów rzeczywistego działania ani wszystkich uwarunkowań odpowiedzialności. Wnioskowanie uogólnione wymaga odrębnego sprawdzenia różnych rodzin historii i populacji.
 
-Brak wyboru naprawy, gdy scenariusz jej nie dopuszcza, nie wyraża niechęci do naprawienia szkody. Interpretacja różnic między winietami musi uwzględniać dostępny zestaw działań. W scenariuszach o tych samych możliwościach różnica po zmianie intencji dotyczy decyzji w opisanej sytuacji, nie stałej potrzeby karania respondentów. Test rozpoznawalności strategii na syntetycznych reakcjach jest osobnym dowodem.
-
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
-
-\section{Wnioski}
-
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+Wynik symulacji może pokazać, że modele są równoważne dla planowanych scenariuszy albo że prostszy model przewiduje równie dobrze. Takie rozstrzygnięcie wyznacza granice projektu przed rekrutacją. Proponowany układ pozwala zbadać zależność wyboru od intencji przy kontrolowanej szkodzie, a nie wyprowadzać wniosków o normach moralnych, traumie czy religijności bez odpowiednich pomiarów. Nie przeprowadzono dotychczas symulacji P09 ani badania z udziałem uczestników.
 
 \section*{Bibliografia}
-
-{\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\hangindent=1.27cm
+Carlsmith, K. M., Darley, J. M., \& Robinson, P. H. (2002). Why do we punish? Deterrence and just deserts as motives for punishment. \textit{Journal of Personality and Social Psychology, 83}(2), 284--299. \url{https://doi.org/10.1037/0022-3514.83.2.284}\par
 \hangindent=1.27cm
 Cushman, F. (2008). Crime and punishment: Distinguishing the roles of causal and intentional analyses in moral judgment. \textit{Cognition, 108}(2), 353--380. \url{https://doi.org/10.1016/j.cognition.2008.03.006}\par
+\hangindent=1.27cm
+Gromet, D. M., \& Darley, J. M. (2009). Punishment and beyond: Achieving justice through the satisfaction of multiple goals. \textit{Law \& Society Review, 43}(1), 1--37. \url{https://doi.org/10.1111/j.1540-5893.2009.00365.x}\par
 }
-
 \end{document}

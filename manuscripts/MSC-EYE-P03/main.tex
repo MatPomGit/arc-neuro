@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -26,7 +27,7 @@
 
 \begin{abstract}
 
-Proponowana miara główna to różnica makro-F1 między dwoma poziomami oświetlenia.
+Jakość punktowego oszacowania spojrzenia nie określa bezpośrednio trafności wyboru regionu w interfejsie. Zaproponowano porównanie klasyfikacji regionów mobilnej gry 2D w dwóch poziomach oświetlenia, z dodatkowym kontrastem zmiany telefonu. Pierwszorzędowy estymand obejmuje różnicę makro-F1 u odłożonych uczestników na urządzeniu rozwojowym. Rozdzielono błędne przypisania, abstencję i brak referencji oraz formalnie powiązano błąd geometryczny z położeniem względem granicy. Zaplanowano kontrolę geometrii, niezależną referencję, walidację na odłożonych osobach i bootstrap całych uczestników. Praca ma charakter prospektywny.
 
 \end{abstract}
 
@@ -35,6 +36,9 @@ Proponowana miara główna to różnica makro-F1 między dwoma poziomami oświet
 Mobilny pomiar spojrzenia wykorzystuje obraz z kamery przedniej (Krafka et al., 2016). Przenoszenie modelu między warunkami wymaga osobnej oceny klasyfikacji i jej pewności (Guo et al., 2017).
 
 Praca Krafki i współautorów (2016) dotyczy estymacji współrzędnych spojrzenia; w grze odpowiednikiem decyzji jest jednak przypisanie do regionu. Odchylenie tej samej wielkości może pozostawić klasyfikację bez zmian w środku obszaru albo zmienić ją tuż przy granicy. Praca Guo i współautorów (2017) dodatkowo uzasadnia osobne traktowanie trafności decyzji i jej pewności. Żadna z tych prac nie dostarcza wyniku dla regionów ani urządzeń ocenianych w P03.
+
+\subsection{Uzasadnienie pomiaru funkcjonalnego}
+W badaniu Zhang i współautorów (2015) oceniono estymację opartą na wyglądzie oka przy zróżnicowaniu obrazu i warunków oraz pomiędzy zbiorami danych. W aplikacji interakcyjnej konsekwencją zmiany jakości oszacowania jest jednak nie tylko wzrost odległości od punktu referencyjnego, lecz również zmiana decyzji o obiekcie. Wartość badania polega na powiązaniu przejścia między regionami z błędem estymatora w konkretnym zadaniu, nie na opracowaniu kolejnej architektury sieci. P01 dotyczy punktowego błędu i powtarzalności, P02 odrzucania klatek według ryzyka, natomiast P03 obejmuje wszystkie momenty z ważną etykietą, także abstencje. Rozkład wielkości regionów, położenie bodźca i ruch oka pozostają istotnymi warunkami interpretacji.
 
 \section{Cel i pytania badawcze}
 
@@ -55,6 +59,19 @@ Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady 
 \subsection{Uzasadnienie operacjonalizacji}
 Regiony, przypisania graniczne i referencyjny układ współrzędnych ustala się przed oceną, aby zmiana oświetlenia nie prowadziła do zmiany definicji zadania. Synchronizacja łączy przewidywanie z regionem wynikającym z niezależnego pomiaru. Raport odróżnia zamianę dwóch klas od niewydania klasyfikacji. Rozkład błędów pomiędzy regionami sąsiadującymi pomaga opisać, czy pomyłki skupiają się przy granicach.
 
+\subsection{Formalizacja regionu i błędów decyzji}
+Niech $D=[0,1]^2$ oznacza znormalizowaną przestrzeń ekranu, a $\{R_1,\ldots,R_K\}$ ustaloną partycję obszaru gry i tła. Reguła jednoznacznego przypisania punktów granicznych jest częścią wersjonowanego zadania. Funkcja $h:D\rightarrow\{1,\ldots,K\}$ mapuje punkt na odpowiadający mu region. Dla niezależnego punktu referencyjnego $\mathbf r$ i oszacowania $\hat{\mathbf r}$ etykieta to $Y=h(\mathbf r)$, a decyzja $\hat Y=h(\hat{\mathbf r})$ lub $\bot$ przy niedostępności oszacowania. Jeśli punkt referencyjny znajduje się we wnętrzu regionu, to
+\[
+ m(\mathbf r)=\inf_{\mathbf q\in\partial R_{h(\mathbf r)}}\|\mathbf r-\mathbf q\|,\qquad
+ \|\hat{\mathbf r}-\mathbf r\|<m(\mathbf r)\ \Longrightarrow\ \hat Y=Y
+\]
+dla ważnego oszacowania w tym samym układzie. Nierówność jest warunkiem wystarczającym, nie koniecznym. Pozwala rozdzielić efekt skali błędu od geometrii decyzji. Odległość od granicy raportuje się w jednostkach znormalizowanych i po transformacji do jednostek fizycznych. Warstwy odległości wyznacza się na etapie projektowania gry; nie wybiera się ich po zaobserwowaniu różnic.
+
+\subsection{Warunki i jednostka obserwacji}
+Kandydacki projekt obejmuje dwa urządzenia, dwa mierzone poziomy oświetlenia i jednakowy, deterministyczny zestaw scenariuszy gry. Na obu telefonach stosuje się te same nominalne położenia względne, z odrębnym zapisem wymiarów i geometrii ekranu. Scenariusze zawierają planowo zrównoważone odwiedziny regionów oraz momenty przy granicach i w głębi regionu. Odłożeni uczestnicy wykonują cztery kombinacje w zrównoważonej kolejności, z kontrolą przerwy, pozy i dystansu. Pomiar natężenia światła odbywa się w zdefiniowanym punkcie przy twarzy; rejestruje się również autoekspozycję, odblaski oraz zmianę ustawienia. Wstępny pilot 20 osób, odrębny od oceny głównej, służy wyłącznie kwalifikacji sprzętu, wykonalności zadań, synchronizacji i szacowaniu wariancji do planowania.
+
+Moment decyzji odnosi się do zaplanowanego zdarzenia gry, nie dowolnej liczby klatek zarejestrowanych przez telefon. Przed badaniem należy wybrać stałe okno czasowe i funkcję redukcji (np. mediana ważnych współrzędnych) oraz minimalny wymóg wystarczającej liczby próbek; identyczne reguły stosuje się do wszystkich warunków. Pomiar referencyjny musi pochodzić z niezależnego toru i być przeliczony do tej samej przestrzeni. Polecenie spojrzenia na bodziec nie jest prawdziwą etykietą, gdy uczestnik patrzy gdzie indziej. Niedostępność referencji, brak odczytu i decyzja o tle mają oddzielne kody. Warunki niskiej jakości nie mogą być wyłączane na podstawie wartości wyniku testowego.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
@@ -68,6 +85,21 @@ Kontrast H1 zdefiniowano dla poziomów oświetlenia na jednym określonym urząd
 \subsection{Ocena konsekwencji błędu na granicy regionu}
 
 Prace nad estymacją punktu spojrzenia uzasadniają użycie obrazu z kamery, ale nie określają dokładności decyzji o regionie zainteresowania w konkretnej grze. Ta sama zmiana błędu współrzędnych może mieć niewielkie znaczenie w środku regionu i prowadzić do błędnego przełączenia tuż przy granicy. Obok zgodności z pomiarem referencyjnym warto więc interpretować wyniki z uwzględnieniem rozmiaru i rozmieszczenia regionów oraz odróżnić błędne przełączenie od utraty śledzenia. Zgodność ocenia się w kontekście zdefiniowanej aplikacji i testowanych warunków oświetlenia; nie jest ona odpowiednikiem niezależnej kalibracji kątowej ani dowodem przenoszalności na inne telefony.
+
+\subsection{Estymand i analiza sparowana}
+Dla urządzenia $d$ i oświetlenia $w$ powstaje macierz $C_{dw}(a,b)$ z wierszami referencji oraz kolumnami predykcji, w tym $\bot$. W głównej analizie jest to suma liczby zdarzeń wszystkich odłożonych osób z ważnymi etykietami. Dla klasy $j$:
+\[
+ F_{1,j}=\frac{2C(j,j)}{2C(j,j)+
+     \sum_{a\ne j}C(a,j)+\sum_{b\ne j}C(j,b)},\quad
+ F_{dw}=\frac1K\sum_{j=1}^K F_{1,j}.
+\]
+Ostatnia suma obejmuje abstencje. Przy zerowym mianowniku F1 pozostaje nieokreślone, nie jest automatycznie ustawiane na 0 ani 1. Przed zamrożeniem protokołu należy sprawdzić pokrycie wszystkich klas na poziomie warunków. Gdy mimo tego główne F1 pozostaje nieokreślone, kontrast nie może stanowić potwierdzającego wyniku. Nie zmienia się zbioru klas między warunkami. Główny kontrast $\Delta_1=F_{D,\mathrm{low}}-F_{D,\mathrm{good}}$ na telefonie rozwojowym D odpowiada H1; drugorzędowy $\Delta_2=(F_{H,\mathrm{low}}-F_{H,\mathrm{good}})-\Delta_1$ odpowiada H2 dla telefonu H odłożonego. Hipotezy przewidują kontrasty ujemne. Bootstrap 5000 całych osób z czterema kombinacjami ponownie oblicza macierze i kontrasty; odnotowuje liczbę nieokreślonych replik. Raportuje się przedział 95 procent, a drugi kontrast pozostaje uzupełniający do czasu zamrożenia procedury wielokrotności. W analizie wrażliwości osoby i regiony otrzymują równe wagi, a etykiety blisko granicy są perturbowane zgodnie z niepewnością referencji.
+
+\subsection{Błędne przełączenia i dostępność}
+Wynik funkcjonalny obejmuje także fałszywe przejścia: zmianę przewidywanego regionu przy niezmienionej ważnej etykiecie w dwóch kolejnych zdarzeniach. Mianownik obejmuje pary kolejnych zaplanowanych zdarzeń z ważną, identyczną etykietą i dwiema ważnymi decyzjami. Raportuje się liczbę takich par i ich udział we wszystkich parach referencyjnych, a oddzielnie przerwy decyzji. Nie łączy się obserwacji przez luki czasowe. Zdarzenie z $\bot$ liczy się do strat dostępności, lecz nie jako zmiana kategorii. Tak rozdzielone miary nie nagradzają interfejsu za wstrzymanie wszystkich odpowiedzi. Porównanie macierzy pomyłek, błędów sąsiednich i pokrycia jest konieczne do oceny praktycznego znaczenia $\Delta_1$.
+
+\subsection{Plan sprawdzeń i liczebności}
+Syntetyczny generator ma tworzyć zdarzenia z ustalonej mapy regionów, błędem położenia zależnym od urządzenia i światła, losowym przesunięciem osoby, zależnością kolejnych zdarzeń oraz mechanizmem abstencji i braków referencji. Scenariusze zerowe utrzymują ten sam rozkład błędów w obu poziomach oświetlenia; alternatywne zwiększają przesunięcie, rozrzut lub niedostępność. Przypadki deterministyczne sprawdzają przypisanie granicy, pustą klasę, samą abstencję, transformację ekranu oraz brak łączenia zdarzeń przez luki. W symulacji na rozłącznych ziarnach planowana liczebność stanowi najmniejszą wielokrotność 20 zapewniającą docelową połowę szerokości PU $\Delta_1$ nie większą niż 0,05 w co najmniej 90 procent powtórzeń, po uwzględnieniu strat. Wartość 0,05 jest kandydackim celem precyzji, nie empirycznie ustalonym progiem przydatności. Wynik planowania, referencja i aparatura pozostają warunkami przejścia do pomiarów. Dwa urządzenia nie identyfikują wariancji całej populacji telefonów.
 
 \section{Wyniki}
 
@@ -89,6 +121,8 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K. Q. (2017). On calibration of modern neural networks. \textit{Proceedings of the 34th International Conference on Machine Learning, 70}, 1321--1330. \url{https://proceedings.mlr.press/v70/guo17a.html}\par
 \hangindent=1.27cm
 Krafka, K., Khosla, A., Kellnhofer, P., Kannan, H., Bhandarkar, S., Matusik, W., \& Torralba, A. (2016). Eye tracking for everyone. \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, 2176--2184. \url{https://openaccess.thecvf.com/content_cvpr_2016/html/Krafka_Eye_Tracking_for_CVPR_2016_paper.html}\par
+\hangindent=1.27cm
+Zhang, X., Sugano, Y., Fritz, M., \& Bulling, A. (2015). Appearance-based gaze estimation in the wild. \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, 4511--4520. \url{https://doi.org/10.1109/CVPR.2015.7299081}\par
 }
 
 \end{document}

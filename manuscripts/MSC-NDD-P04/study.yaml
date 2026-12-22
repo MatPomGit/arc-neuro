@@ -3,7 +3,7 @@
   "schema_version": 1,
   "paper_id": "MSC-NDD-P04",
   "study_type": "methods",
-  "research_question": null,
+  "research_question": "Czy oba raporty poprawiają predykcję niezależnego, równoważonego kryterium w nowych dzieciach względem zamrożonego najlepszego modelu jednoźródłowego?",
   "hypotheses": [
     {
       "id": "H1",
@@ -28,12 +28,17 @@
       "unit": "jednostki wspólnej skali obserwacji",
       "definition": "Wybrano wspólne kryterium: średnia dwóch równoważonych wyników niezależnej obserwacji w domu i szkole, uzyskanych bez dostępu do raportów, w tym samym tygodniu. Jeśli nie ma porównywalnej skali i obu kontekstów, nie testować H1 na zastępczym wyniku"
     },
-    "secondary": []
+    "secondary": [
+      "MAE według kontekstu i przyrost według H2",
+      "Pokrycie modelu przy niepełnych raportach",
+      "Precyzja i pokrycie kontrastu w symulacji"
+    ]
   },
   "analysis": {
     "methods": [
       "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.",
-      "Wybrano wspólne kryterium: średnia dwóch równoważonych wyników niezależnej obserwacji w domu i szkole, uzyskanych bez dostępu do raportów, w tym samym tygodniu. Jeśli nie ma porównywalnej skali i obu kontekstów, nie testować H1 na zastępczym wyniku. Modele ridge regression: te same bazowe współzmienne, rodzic, nauczyciel, oboje. Najlepszy jednoźródłowy wybrać wyłącznie na danych rozwojowych w grupowych podziałach placówek, zamrozić przed testem. Główny kontrast sparowany MAE zamrożonego najlepszego modelu minus MAE modelu obu raportów na tych samych nowych dzieciach; równoważne wagi, bootstrap placówek (lub jednostek wyższego poziomu przy współdzielonych informatorach). Dodatni dolny 95-procentowy PU wspiera H1; przyrost 0,10 SD kryterium (skala wyznaczona w rozwoju) jako roboczy cel planowania, nie próg kliniczny. Wtórnie H2 w poszczególnych środowiskach i brakujące raporty, z osobną oceną pokrycia; nie porównywać różnych populacji testowych. T01/HOLD bez zmiany. Przed akwizycją kwalifikacja narzędzi, inwariancji, praw i niezależnego kryterium; odrębność od P03, które bada niezgodność, nie predykcję."
+      "Wybrano wspólne kryterium: średnia dwóch równoważonych wyników niezależnej obserwacji w domu i szkole, uzyskanych bez dostępu do raportów, w tym samym tygodniu. Jeśli nie ma porównywalnej skali i obu kontekstów, nie testować H1 na zastępczym wyniku. Modele ridge regression: te same bazowe współzmienne, rodzic, nauczyciel, oboje. Najlepszy jednoźródłowy wybrać wyłącznie na danych rozwojowych w grupowych podziałach placówek, zamrozić przed testem. Główny kontrast sparowany MAE zamrożonego najlepszego modelu minus MAE modelu obu raportów na tych samych nowych dzieciach; równoważne wagi, bootstrap placówek (lub jednostek wyższego poziomu przy współdzielonych informatorach). Dodatni dolny 95-procentowy PU wspiera H1; przyrost 0,10 SD kryterium (skala wyznaczona w rozwoju) jako roboczy cel planowania, nie próg kliniczny. Wtórnie H2 w poszczególnych środowiskach i brakujące raporty, z osobną oceną pokrycia; nie porównywać różnych populacji testowych. T01/HOLD bez zmiany. Przed akwizycją kwalifikacja narzędzi, inwariancji, praw i niezależnego kryterium; odrębność od P03, które bada niezgodność, nie predykcję.",
+      "Prospektywna formalizacja: model dwóch kontekstów, trzy regresje grzbietowe, sparowany MAE z grupowaniem, niezależny dobór najlepszego modelu, wtórne kryteria środowiskowe i testy syntetyczne komplementarności/braków."
     ],
     "validation": "Zakres: Triangulacja ocen rodziców i nauczycieli. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
   },

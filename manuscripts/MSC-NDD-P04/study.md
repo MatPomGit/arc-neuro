@@ -28,3 +28,7 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Doprecyzowanie koncepcyjne (2026-12-22)
+
+[Manuskrypt](main.tex) zawiera model pomiarowy komplementarnych źródeł, formalne kryterium i sparowany kontrast MAE, podziały grupowe, kwalifikację modelu oraz analizę niepełnych raportów. T01/HOLD pozostają do odbioru; nie ustalono danych ani zgód.

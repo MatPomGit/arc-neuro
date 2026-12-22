@@ -3,8 +3,14 @@
   "schema_version": 1,
   "paper_id": "MSC-NDD-P01",
   "study_type": "methods",
-  "research_question": null,
-  "hypotheses": [],
+  "research_question": "Czy pełna fuzja poprawia predykcję niezależnie kodowanego powrotu do zadania w ciągu 30 s względem telemetrii z kontekstem i wspólnymi maskami w nowych osobach?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Dodatnia różnica osobowo ważonego log-loss telemetrii z kontekstem i pełnej fuzji w niezależnej próbie.",
+      "status": "proposed"
+    }
+  ],
   "design": {
     "type": "Strumienie multimodalne z kontrolą wyrównania czasu i jakości sygnału w różnych kontekstach NDD.",
     "unit_of_analysis": "epizod w obrębie osoby",
@@ -22,7 +28,8 @@
   "analysis": {
     "methods": [
       "Proponowany plan analityczny: walidacja rozdzielona po osobie i sesji oraz ablacja modalności.",
-      "Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany. Predykcja wyłącznie na podstawie informacji dostępnej w chwili zakłócenia; znaczniki synchronizacji i maski jakości rejestrowane. Modele ridge logistic: telemetria bazowa, telemetria z kontekstem, następnie z pojedynczymi modalnościami i pełna fuzja; wspólne maski dostępności i identyczny zbiór testowy. Główny kontrast log-loss telemetrii z kontekstem minus pełna fuzja, z równą wagą osób; przyrost 0,02 nata jako cel projektowy. Odrębnie efekt samego kontekstu, ablacją każda modalność, kontrola availability-only i rzeczywiste pokrycie. Podziały po osobach, dodatkowo test odłożonego kontekstu bez strojenia; nie deklarować generalizacji na nowe konteksty, jeśli nie ma ich niezależnego testu. P05 dotyczy różnic profili, P01 architektury predykcji zdarzenia. Najpierw syntetyczna kwalifikacja, następnie legalny zbiór i niezależna kwalifikacja pomiaru; bez diagnozowania NDD, bez nowej akwizycji. T01 wymaga audytu źródeł i proweniencji."
+      "Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany. Predykcja wyłącznie na podstawie informacji dostępnej w chwili zakłócenia; znaczniki synchronizacji i maski jakości rejestrowane. Modele ridge logistic: telemetria bazowa, telemetria z kontekstem, następnie z pojedynczymi modalnościami i pełna fuzja; wspólne maski dostępności i identyczny zbiór testowy. Główny kontrast log-loss telemetrii z kontekstem minus pełna fuzja, z równą wagą osób; przyrost 0,02 nata jako cel projektowy. Odrębnie efekt samego kontekstu, ablacją każda modalność, kontrola availability-only i rzeczywiste pokrycie. Podziały po osobach, dodatkowo test odłożonego kontekstu bez strojenia; nie deklarować generalizacji na nowe konteksty, jeśli nie ma ich niezależnego testu. P05 dotyczy różnic profili, P01 architektury predykcji zdarzenia. Najpierw syntetyczna kwalifikacja, następnie legalny zbiór i niezależna kwalifikacja pomiaru; bez diagnozowania NDD, bez nowej akwizycji. T01 wymaga audytu źródeł i proweniencji.",
+      "Formalizacja: cechy dostępne do chwili t0 z czasem pomiaru i dostępu; ridge-logit z maskami, wspólny zbiór, kontrast osobowo ważony; syntetyczne kontrole braku wartości, zależności braków, dryfu i zmiany domeny."
     ],
     "validation": "Zakres: Architektura kontekstowej fuzji multimodalnej dla NDD. Kandydacki punkt końcowy: Przyrost jakości predykcji zdarzenia po dodaniu kontekstu i kolejnych modalności. Hierarchia proponowana w decyzji projektowej, niezamrożona. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
   },

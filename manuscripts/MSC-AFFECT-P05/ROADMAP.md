@@ -164,3 +164,5 @@ Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
 **Acceptance:** Claim only measured motor-residual predictive utility, no latent workload diagnosis. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
 
 Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i study.yaml; bez zmiany statusu, odbioru T01 i zgód. Wymagana kwalifikacja referencji, planu i sprzętu przed akwizycją.
+
+2026-12-22: M0/M1 rozwinięcie podstaw kontroli motorycznej, kandydackich zadań, definicji J/H i czasu maksimum, estymandu oraz syntetycznej kwalifikacji. Źródła Flash i Hogan (1985), Balasubramanian et al. (2015). M0–M6 bez zmiany statusu: sprzęt, SDK, prawa, protokół i testy nadal do potwierdzenia.

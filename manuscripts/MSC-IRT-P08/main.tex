@@ -1,20 +1,80 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
 \usepackage[backend=biber,style=apa]{biblatex}
 \addbibresource{references.bib}
 \title{Uncertainty- and Cognitive-State-Aware Sequential Optimization for Adaptive Testing}
 \author{Mateusz Pomianek}
-\date{Version 0.2.0, 17 December 2026}
+\date{Version 0.3.0, 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Does constrained selection improve CAT? Prospective computational study, no results.
+Computerized adaptive testing (CAT) selects informative items but may allocate limited time inefficiently when response behavior changes during a session. This prospective computational study formulates item selection, pausing and stopping as decisions under a posterior distribution of ability and a latent, transient workload state. The principal estimand is the difference in ability-estimation root mean squared error at identical resources between state-aware selection and a resource-constrained policy without individual state adaptation. The proposed evaluation specifies paired simulations, competing time- and engagement-aware selection policies, uncertainty calibration, and tests of model misspecification. The expected contribution is a bounded comparative assessment of the value of uncertain state information rather than a new universal CAT criterion.
 \end{abstract}
-\section{Related work and candidate contribution}
-Response-time information has long been used to improve adaptive item selection \parencite{linden2008}. Recent time-constrained CAT research explicitly balances item information and response time \parencite{liu2026}. Neither time-aware selection nor constraints alone establish novelty.
 
-The proposed policy maximizes expected posterior variance reduction among items satisfying remaining time and predicted workload constraints, with uncertainty in the state estimate propagated into feasibility. Include pause and stop actions when no item is feasible. Compare Fisher selection, information per time, time-constrained selection and the same workload constraints without state adaptation. Use identical banks, budgets and paired simulated potential outcomes. Evaluate every initiated test, including early stops, and report RMSE, completion, constraint violations and interval coverage. A simple pause threshold is an additional baseline. The candidate contribution is the incremental value of uncertain state-aware control, not a new general CAT criterion. If the state component adds no useful benefit, report the negative result or consolidate with the related policy research.
-Time-aware selection can create exposure imbalance \parencite{choe2018}; report item exposure and test overlap. Engagement-aware selection (doi:10.1186/s40536-023-00177-5) is a mandatory comparator, not a novelty claim. Unlike MSC-POLICY-P01 and MSC-ADHD-P07, the endpoint is measurement precision rather than abstention loss or intervention effect.
+\section{Introduction}
+The objective of an adaptive assessment is to estimate a defined latent characteristic with adequate precision using a limited set of tasks. An observed answer is a realization of a probabilistic measurement process rather than a direct reading of ability. Item choice determines the value of the next observation; an otherwise informative item can be a poor choice if it consumes disproportionate time or produces an unreliable response under the prevailing conditions.
+
+Ability, response speed, effort and transient workload are distinct constructs. A slow response can reflect deliberate reasoning, a motor constraint, unfamiliarity with an interface or disengagement. Conversely, a quick correct response can reflect expertise. The present framework consequently treats workload as an uncertain model variable with a defined generative role, not as a diagnosis recovered from latency. A change in the composition of the test should affect the precision of the estimated trait rather than redefine it.
+
+\section{Related work and candidate contribution}
+Time-aware item selection has an established psychometric basis. \textcite{linden2008} integrated response-time information in a hierarchical ability-speed framework. Selection according to information per unit of time can change the relative use of items, motivating the exposure analyses in \textcite{choe2018}. The time-constrained study by \textcite{liu2026} considered the information--time balance in a post-hoc simulation of adaptive reading assessment. These approaches establish substantive comparators; neither response time nor a constraint on session length is a new contribution on its own.
+
+Engagement-aware selection is an especially relevant precedent. \textcite{gorgun2023} compared conventional maximum-information methods with selection informed by engagement, including a feasible latent-engagement implementation and an idealized comparator. Consequently, the distinction between the proposed study and existing engagement-aware CAT lies in the explicit treatment of state uncertainty, prospective resource risk and optional rest actions. The evaluation must isolate these components rather than compare a rich adaptive model only with a weaker static baseline.
+
+The question is whether information about a changing workload state contributes measurable value beyond matched time and workload budgets, using the same measurement model. Unlike research on personalized abstention or intervention, the endpoint here is the accuracy of estimating a stable trait. A null result would delimit the conditions under which the extra state estimator is unnecessary.
+
 \section{Methods}
-Expected posterior variance reduction among feasible items; compare Fisher, information/time and engagement-aware CAT; include all started tests. Primary outcome: RMSE at matched time and load budgets. Independent evaluation and ethical approval before human research.
+\subsection{Latent measurement model}
+Let $\theta$ be a standardized stable trait, with $\theta\sim N(0,1)$, and let item $i$ have anchored discrimination $a_i>0$ and difficulty $b_i$. At step $t$, the response $Y_t$ is Bernoulli with probability
+\[
+ P_i(\theta,z_t)=(1-g(z_t))\,\sigma(a_i(\theta-b_i))
+                       +g(z_t)c_i,\qquad
+ \sigma(x)=(1+\exp(-x))^{-1}.
+\]
+The bounded state-dependent mixing weight $g(z_t)$ represents an increased probability of a task-noninformative response in the synthetic model; $c_i$ is a fixed chance-success probability (e.g., $1/4$ for a four-option item). The alternative data generator also permits a decline in effective discrimination and asymmetric response behavior. These are generative assumptions to be varied, not established physiological facts.
+
+The latent workload $z_t\geq0$ has a stochastic transition after a completed item or a rest period of duration $d_t$:
+\[
+ z_{t+1}=\max(0,\rho^{d_t/d_0}z_t+
+                   w_i\,\mathbb{1}_{\{\mathrm{item}\}}+\eta_t),
+\]
+where $d_0$ is a fixed reference interval, $0<\rho<1$, $w_i$ is an item burden and $\eta_t$ is zero-mean innovation. During rest, no item burden is added. A lognormal time model with item-specific intensity, participant speed and a state term provides positive response durations. A noisy observation $X_t=z_t+\epsilon_t$ is supplied after an action with an explicitly simulated availability indicator. Observed time, response and auxiliary signals enter a common Bayesian update. The joint posterior includes stable speed as a nuisance parameter; its marginal $p_t(\theta,z)$ is estimated by normalized quadrature or a particle approximation; the approximation and item calibration are identical across applicable policies. Missing auxiliary observations contribute no auxiliary likelihood, and informative missingness is an independent sensitivity condition.
+
+\subsection{Decision criterion and constraints}
+Let $H_t$ be all observations available strictly before decision $t$, and let $B_t$ be the remaining wall-clock budget. The set of unused items $U_t$ is constrained by a common content blueprint and feasibility. For item $i$, define expected information gain on the trait scale as
+\[
+ \Delta_i(H_t)=\operatorname{Var}(\theta\mid H_t)-
+   \mathbb{E}_{Y,T,X\mid H_t,i}
+       [\operatorname{Var}(\theta\mid H_t,Y,T,X,i)] .
+\]
+Under a coherent Bayesian model, the law of total variance makes the expected reduction nonnegative. It is an expectation over prospective observations, not the realized response or hidden true state. The risk-constrained set is
+\[
+ F_t=\{i\in U_t:\Pr(T_i\leq B_t,\ z_{t+1}\leq Z_{\max}
+        \mid H_t,i)\geq1-\alpha\}.
+\]
+Here $Z_{\max}$ is a synthetic workload bound, not a medical threshold. The joint probability is computed over parameter and state uncertainty; separately acceptable marginal risks do not guarantee joint feasibility. The proposed policy chooses the feasible item with largest $\Delta_i$, using a deterministic tie rule. A fixed rest action may be chosen when no item is feasible and when remaining time can accommodate rest plus a subsequent action. The policy stops if neither action is feasible, the session deadline is reached or a common precision stopping criterion is satisfied. Wall-clock time includes rests and interrupted responses; responses unfinished at the deadline do not become fabricated wrong answers.
+
+\subsection{Experimental factors and comparison policies}
+A preregistration candidate would fix a synthetic bank of 120 binary items, stratified by difficulty and burden, with discrimination drawn from a bounded positive distribution. Initial development scenarios use budgets equivalent to approximately 10, 20 and 40 median-duration items, a low and high recovery rate, and several levels of state observation error and loss. A no-state condition sets the state influence on responses to zero. A stress condition changes the relationship between state and accuracy relative to the fitted model and introduces state-dependent observation loss. A separate challenge bank changes the relation between item difficulty, burden and duration. All proposed numerical settings are dimensionless model-design values, not clinical or population estimates.
+
+The comparison set includes maximum Fisher information for the reference 2PL item, information per expected time, information with a time-only feasibility constraint, engagement-aware selection following the practical latent-engagement criterion of \textcite{gorgun2023}, the same resource-constrained algorithm integrating a population state distribution but without the individual auxiliary state observation, and a simple pause-before-selection threshold. The last two controls isolate informational and action effects. An additional ablation uses the proposed rule with posterior-mean workload substituted for the full uncertain state. An oracle that observes the true state is a diagnostic upper-information comparison, not a deployable method. All methods use the same time and burden limits, stopping criteria and content restrictions; algorithm-specific probability gating is recorded separately from actual constraint violations.
+
+Simulation uses paired participant traits, banks and reproducibly keyed action-level random draws. Because interventions alter later state trajectories, pairing matches exogenous innovations at defined action indices rather than forcing identical post-intervention states. Tuning is restricted to development seeds and a declared finite grid. The evaluation seeds and independent bank family remain unavailable during tuning.
+
+\subsection{Outcomes and statistical analysis}
+For $N$ initiated simulations the primary endpoint is
+\[
+ \mathrm{RMSE}_k=\sqrt{N^{-1}\sum_{n=1}^N
+                      (\widehat\theta_{nk}-\theta_n)^2}.
+\]
+The prespecified primary contrast is $\mathrm{RMSE}_{\mathrm{state}}-\mathrm{RMSE}_{\mathrm{ablation}}$ at the matched intermediate budget and nominal state-observation setting. Negative values favor state-aware control. All initiated simulations contribute a final estimate (the prior mean if no response is completed). A separate completion criterion requires the shared blueprint and minimum item count; early stopping is never interpreted automatically as failure or success. Secondary outcomes include bias, 95\% interval coverage and width, realized time, rest duration, count of completed items, violation proportion and severity, item exposure and mean pairwise overlap. Conditional estimates across ability and initial-state strata can reveal failures masked by averages.
+
+The unit of replication is an independent participant simulation within an independently generated bank. Paired bootstrap intervals resample complete participants within bank and banks at the outer level. Development simulations determine replicate counts through a prespecified Monte Carlo precision target for the primary contrast and violation rate; counts are frozen before independent evaluation. Report all prespecified contrasts and uncertainty intervals, distinguish the primary contrast from explorations, and provide raw event counts for violations. A favorable precision result alone is insufficient if coverage, time completion or burden violations deteriorate materially. A minimum practically important precision difference and tolerance margins must be fixed through the feasibility literature and development measurements before the confirmatory benchmark.
+
+\section{Reproducibility and model checks}
+A CPU implementation in Python requires a deterministic bank generator, normalized posterior update, explicit action clock, resource ledger and consistent event schema. Test exact one-item quadrature and the total-variance identity, posterior normalization, common-seed reproducibility, impossibility of item reuse, stop and pause edge cases, and inclusion of all initiated tests. Validate joint-risk computation against enumerated small-state examples. Report numerical convergence by quadrature refinement or particle count, with a timed update benchmark. The benchmark manifest records seeds, model version, bank hashes, configuration, policy, initiated/completed counts and failure categories.
+
+\section{Discussion and limitations}
+The evaluation identifies performance under specified generative assumptions. It cannot establish that response time measures cognitive fatigue or that resting improves real human performance. A benefit may vanish when auxiliary observations are uninformative or when a simpler time-aware policy already uses the relevant information. A deficit under signal inversion would show the cost of miscalibration. If the posterior cannot distinguish trait from state, reporting the total uncertainty is preferable to interpreting the state clinically. The prospective computational comparison is feasible without recruitment; empirical transport requires independent state criteria, task validation and a separate protocol. No simulation results or human observations are available for this version.
 \printbibliography
 \end{document}

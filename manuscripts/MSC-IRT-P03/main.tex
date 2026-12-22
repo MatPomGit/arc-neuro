@@ -1,25 +1,73 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
 \usepackage[backend=biber,style=apa]{biblatex}
 \addbibresource{references.bib}
 \title{Quality-Aware Multimodal Latent Trait Estimation under Sensor Uncertainty}
 \author{Mateusz Pomianek}
-\date{Version 0.2.0, 17 December 2026}
+\date{Version 0.3.0, 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Does quality-aware gaze likelihood improve latent trait estimation under sensor corruption? This prospective study evaluates a computational method; no results are available.
+Auxiliary eye-tracking observations can inform psychometric estimation only to the extent that their measurement properties and relationship to the latent construct are established. This prospective computational study formulates a reliability-conditioned mixture likelihood for gaze fixation counts combined with item responses and response times. Its primary estimand is the change in ability-estimation root mean squared error relative to ungated multimodal estimation at an equal item budget. Calibration error, informative missingness, correlated sensor failures and corruption outside the assumed noise family are explicit challenge conditions. The study distinguishes synthetic latent recovery from empirical response prediction and defines circumstances in which response-only inference is preferable.
 \end{abstract}
-\section{Research question}
-Does quality-aware gaze likelihood improve latent trait estimation under sensor corruption?
-\section{Related work and candidate contribution}
-Joint models of accuracy and speed provide a psychometric foundation \parencite{linden2007}. The three-way model of \textcite{man2022} additionally incorporates fixation counts and distinguishes ability, speed and engagement. Consequently, adding gaze is not itself a contribution. Eye-tracking accuracy, precision and loss are distinct measurement properties \parencite{holmqvist2012}; a fixation count can be distorted by the acquisition and processing pipeline.
 
-We propose an independently calibrated observation reliability $q\in[0,1]$ and a mixture $p(g\mid\theta,q)=q p_s(g\mid\theta)+(1-q)p_n(g)$. The noise component must be normalized and independent of ability conditional on modeled covariates. Compare response-only EAP, accuracy/time, ungated joint modeling and the gated model under matched item budgets. Test miscalibration of $q$, correlated loss, and out-of-model corruption; missing gaze is marginalized under ignorable missingness, with explicit sensitivity analysis otherwise. The candidate contribution is robustness evaluation and calibrated integration, not the invention of mixture models or joint gaze IRT. Synthetic latent recovery and held-out empirical prediction are distinct endpoints.
+\section{Introduction}
+Psychometric assessment estimates unobservable characteristics through observable responses. The addition of behavioral measurements does not guarantee a more valid score: a variable that correlates with the target construct may also reflect task demands, speed, search strategy, motor control or characteristics of the measurement instrument. Eye-tracking data require a measurement chain from calibration and recorded positions through event detection to item-level summaries. Deviations at any stage can change the number of detected fixations without a corresponding change in the participant's ability.
+
+\textcite{linden2007} established a hierarchical approach to joint response accuracy and speed. \textcite{man2022} extended joint measurement to item responses, times and fixation counts using a negative-binomial channel and a multivariate person-factor structure. Their ten-item empirical example did not establish strong associations between all three person factors; adding gaze therefore cannot be assumed to enhance trait recovery. Thus neither multimodal assessment nor gaze-derived item indicators alone constitute a novel method. \textcite{holmqvist2012} distinguished multiple properties of eye-tracking data quality; \textcite{nystrom2013} investigated how calibration and participant-related factors influence accuracy, precision and valid-data availability. These distinctions motivate evaluating an observation-specific reliability model rather than treating all measured counts as equally interpretable.
+
+The research question is whether independently calibrated reliability information improves the recovery of a latent trait when multimodal observations are subject to corruption. The proposed contribution is a bounded robustness and calibration benchmark against established joint modeling, not the invention of a mixture distribution or the claim that gaze directly measures intelligence, attention or clinical status.
+
+\section{Measurement model}
+\subsection{Latent variables and response channels}
+Let $\theta$ be a standardized trait, $v$ a response speed factor and $h$ an auxiliary search or engagement factor. The population vector $(\theta,v,h)$ follows a centered multivariate normal distribution with fixed trait scale. Item $i$ has anchored 2PL parameters $a_i>0$, $b_i$:
+\[
+ Y_i\mid\theta\sim\operatorname{Bernoulli}
+ \{\sigma[a_i(\theta-b_i)]\},\qquad \sigma(x)=(1+e^{-x})^{-1}.
+\]
+Response time $T_i>0$ is expressed in seconds and modeled through $\log(T_i/d_0)=\tau_i-v+\epsilon_i$, with item-specific Gaussian residuals. The auxiliary structure is a candidate conditional observation model rather than a validated cognitive mechanism. A correct-response probability is not inferred directly from an individual's number of fixations.
+
+To account for observation duration, the signal component for the observed fixation count $G_i$ uses a negative-binomial distribution with mean
+\[
+ \log \mu_i=\beta_{0i}+\beta_\theta\theta+\beta_h h+
+                     \log(T_i/d_0).
+\]
+Here $d_0$ is a fixed reference duration in seconds, so the offset is dimensionless. The distribution is parameterized by variance $\mu_i+\mu_i^2/\kappa$, with $\kappa>0$. Zero counts are valid observations only when the acquisition window and event-detection output passed their quality checks. An unavailable stream is not a measured zero. Including duration in the count likelihood avoids treating longer exposure as evidence of a greater fixation rate. Conditional independences between channels, apart from their explicit common factors and duration offset, are assumptions for the reference model.
+
+\subsection{Reliability-conditioned likelihood}
+Let $C_i\in\{0,1\}$ indicate whether the count belongs to the modeled signal component. Quality features $Q_i$ include independently measured calibration error, precision, valid sample fraction and recording continuity. Each feature retains its own physical units (degrees of visual angle or proportion). The quality estimate $q_i=\Pr(C_i=1\mid Q_i)$ lies in $[0,1]$. It is a calibrated probability of the reference measurement regime, not the raw valid-sample fraction. The proposed count likelihood is
+\[
+ p(g_i\mid\theta,h,T_i,Q_i)
+ =q_i\,p_s(g_i\mid\theta,h,T_i)
+ +(1-q_i)\,p_n(g_i\mid T_i,Q_i).
+\]
+Both components sum to one over nonnegative counts; the reference noise distribution is independent of the target conditional on its modeled covariates. It can systematically distort counts through false detections. If $q_i=0$, the noise component contributes no additional trait information conditional on observed covariates; if $q_i=1$ the ordinary joint model is recovered. These endpoint identities are implementation tests. If the count is unobserved, its conditional likelihood is marginalized under an ignorable acquisition mechanism. If acquisition depends on the latent trait or state after conditioning on observed variables, model or bound that dependence in a separate analysis; an unavailable measurement cannot simply be counted as evidence of low ability.
+
+Calibration estimates $q_i$ on independent data in which the observation regime is known. Synthetic experiments generate labels directly; future empirical calibration would require a separately defined reference (for example independently annotated acquisition segments and validated event-detection criteria), not retrospective labeling according to whether the trait model predicted well. A logistic calibration with development-only regularization is the simple baseline. Evaluate probability calibration with Brier score, reliability diagrams and error in relevant quality strata. A sensitivity model shifts and rescales predicted logits to represent systematic probability miscalibration.
+
 \section{Methods}
-Calibrated mixture likelihood q times signal plus (1-q) times noise; marginalize missing gaze and assess informative missingness. Comparators: 2PL EAP, response-time model, ungated multimodal fusion. Primary outcome: RMSE of theta difference at matched item budget. Independent evaluation seeds and participant-level validation are required.
-\section{Limitations}
-Novelty, sample size, ethics and empirical validity remain to be established. No diagnostic claims are made.
-\section{Results}
-No benchmark or empirical study has been executed.
+\subsection{Simulation and comparison design}
+The study uses paired simulated participants and repeated independently generated item banks. A proposed bank of 120 anchored items has bounded positive discrimination and stratified difficulties. Every estimator receives the same 10-, 20- or 40-item sequence; the primary budget is 20. This fixed-item benchmark isolates measurement integration from adaptive selection. Generate a reference count regime with calibrated quality probabilities, clean response and time records, and a noise component. Candidate corruption proportions are 0, 0.15 and 0.40, with 0.15 as the nominal primary condition. Vary auxiliary loading (including zero), noise overdispersion, calibration error and conditional dependence on response time. Distinct challenges introduce bursts of missing counts, noise which is correlated across neighboring items, response-dependent loss, and systematic overcounting or undercounting not reproduced by the fitted noise model.
+
+Four main estimators are response-only expected-a-posteriori (EAP) scoring, joint accuracy/time scoring, ungated accuracy/time/count scoring, and reliability-conditioned fusion. All use the same anchored 2PL bank, common trait prior and calibration partitions. A fixed quality-cutoff deletion baseline tests whether probabilistic gating adds value beyond simple exclusion. A true corruption-label oracle is a diagnostic ceiling on acquisition information, not a practical comparator. Calibration parameters and thresholds are estimated exclusively on development participants and banks; held-out participants and independently modified noise families test transport. An all-clean limit checks that the gate does not unnecessarily discard informative observations.
+
+Numerical inference uses normalized quadrature over the latent vector, with refinement tests against a finer integration grid. Negative-binomial probabilities are calculated in log space, and the mixture is normalized with stable log-sum-exp arithmetic. Identical item responses, response times, count realizations and acquisition masks are supplied to each estimator. All initiated simulations retain an ability estimate even when no eye-derived observation is available.
+
+\subsection{Outcomes and analysis}
+For estimator $k$ and $N$ independent participants,
+\[
+ R_k=\sqrt{N^{-1}\sum_{n=1}^N(\widehat\theta_{nk}-\theta_n)^2}.
+\]
+The main contrast $R_{\mathrm{gated}}-R_{\mathrm{joint}}$ is evaluated at 20 items, nominal corruption and calibrated reliability. Negative values favor gating. Secondary measures include signed bias, marginal 95\% interval width and coverage, posterior computation time, RMSE by quality and trait stratum, and Brier calibration of $q$. Compare to response-only and accuracy/time methods; if an auxiliary channel has no value, preserving precision and coverage without it is a useful outcome. Quantify both the consequences of ignoring bad observations and the costs of incorrectly down-weighting valid observations.
+
+Paired bootstrap intervals preserve participant-level dependence and include outer bank resampling. Development-only precision analysis sets replication counts and sensitivity margins before evaluation; a minimum practically important primary difference and coverage tolerance are fixed prospectively. Report all stress cases, counts of invalid and missing observations, and numerical failures. Auxiliary observation coverage must never be confused with posterior interval coverage. A favorable average RMSE accompanied by deterioration in poorly measured subgroups is not sufficient evidence for adoption.
+
+\section{Reproducibility and empirical boundary}
+A Python benchmark requires deterministic participant, bank and corruption generators, a calibration split and a stable reference posterior. Unit tests cover mixture normalization over counts, the $q=0$ and $q=1$ endpoints, missingness marginalization, repeatability, probability calibration and posterior convergence. Store the bank and model version, seeds, quality features, acquisition regimes, participant-level estimates, and aggregated results with denominators. Generated quality labels are scenario truth only.
+
+An eventual empirical study must validate the gaze processing pipeline, item definitions and acquisition indicators independently of the intended score; hardware accuracy and precision require direct measurements. Participant-level and item-family splits are necessary to test transport to new participants and items. As latent ability is not physically observed in a real dataset, held-out item-response prediction, external construct-validity evidence and test--retest agreement are distinct from RMSE against simulated truth. The present analysis neither diagnoses cognitive conditions nor verifies a particular eye tracker.
+
+\section{Discussion}
+A robust integration method should gradually reduce the influence of a degraded auxiliary stream rather than make the stable trait estimate depend on unverified data quality. The consequences of a wrongly calibrated reliability probability are an important part of the scientific question. Where the noise itself depends on ability or quality proxies have subgroup-related bias, the gate can introduce rather than remove systematic error. The planned study establishes whether a simple gated model has a defensible accuracy and uncertainty advantage and when simpler scoring is preferable. No experimental or simulated results are reported at this stage.
 \printbibliography
 \end{document}

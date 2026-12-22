@@ -27,6 +27,8 @@
 
 ## Proweniencja i warunki realizacji
 
-Źródłowe materiały rozwija publiczny projekt [`arc-mobile-eyetracking`](https://github.com/MatPomGit/arc-mobile-eyetracking); oryginalny identyfikator `P01`.
+Źródłowe materiały rozwija publiczny projekt [`app-mobile-eyetracking`](https://github.com/MatPomGit/app-mobile-eyetracking); oryginalny identyfikator `P01`.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+22.12.2026: opisano formalizację geometrii, protokół E01 i plan precyzji, odrębną kwalifikację E00 i referencji. Bez zmiany protokołu lub dowodów. [main.tex](main.tex).

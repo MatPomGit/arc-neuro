@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.1}
+\date{Szkic naukowy, wersja 0.1.2}
 
 \begin{document}
 
@@ -26,20 +27,20 @@
 
 \begin{abstract}
 
-Praca dotyczy zagadnienia „Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu”. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Proponowany wskaźnik: zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+W ocenie odpowiedzi generowanych przez modele językowe trafność wniosku, diagnostyczność przesłanek i siła retoryczna mogą się rozchodzić. Zaproponowano eksperyment czynnikowy z niezależnym kluczem wystarczalności dowodu, kontrbalansowaniem treści i analizą interakcji na skali prawdopodobieństwa. Wtórnie rozpatrzono poprawność oceny, akceptację konkluzji i kalibrację deklarowanego prawdopodobieństwa. Projekt pozwala odróżnić zmianę skłonności do akceptacji od zmiany rozróżniania dowodów; nie przedstawia jeszcze wyników empirycznych.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. Analiza zagadnienia „Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu” wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+Trafność osądu epistemicznego oznacza zgodność decyzji o wystarczalności przesłanek z uprzednio określonym kryterium, a nie zgodę z autorem wypowiedzi. Habernal i Gurevych (2016) analizowali oceny przekonującego charakteru par argumentów; ich zadanie nie dostarcza samo w sobie obiektywnego klucza prawdziwości. Hackenburg i współpracownicy (2025) w trzech eksperymentach dotyczących opinii politycznych wykazali, że procedury zwiększające perswazyjność LLM wiązały się także ze spadkiem poprawności faktograficznej generowanych twierdzeń. Nie jest to jeszcze pomiar zdolności odbiorcy do oceny wystarczalności dowodów. W P01 oceniana będzie odpowiedź odbiorcy w zadaniach neutralnych, nie skuteczność przekonywania do określonej opinii.
 
 
 W kontrolowanych debatach indywidualnych Salvi i współpracownicy (2025) mierzyli zmianę stanowiska po rozmowie z człowiekiem lub GPT-4. Taki wynik dotyczy perswazji w konkretnym zadaniu, nie tego, czy odbiorca właściwie rozpoznaje siłę dowodu. Dwie odpowiedzi mogą zatem wywoływać podobną zmianę stanowiska mimo różnej wartości informacyjnej. Z kolei przy tej samej wartości informacyjnej zmiana formy może przesunąć próg akceptacji, nie zwiększając wrażliwości osądu na jakość przesłanek. Projekt rozdziela te możliwości, pytając o interakcję jakości dowodu i retoryki na skali prawdopodobieństwa, a nie o samą zmianę przekonania.
 
 \section{Cel i pytania badawcze}
 
-Celem pracy jest weryfikacja hipotez dotyczących zagadnienia „Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu”. Proponowany wskaźnik: zgodność oceny informacji z siłą dowodu przy kontrolowanej perswazyjności. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Czy forma wypowiedzi zmienia różnicę prawdopodobieństw uznania za wystarczające dowodów mocnych i słabych? H1 ma charakter dwustronny: interakcja na skali ryzyka różni się od zera. Nie założono, że retoryka zawsze zmniejsza trafność. Hipotezy dotyczące akceptacji wniosku oraz wyniku Briera mają charakter wtórny. Odrębność od MSC-CR-P04 i P07 dotyczy skrzyżowania diagnostyczności z formą, przy stałej treści twierdzenia, zamiast identyfikowania pominiętych przesłanek lub efektu tonu pierwszej odpowiedzi.
 
 \section{Materiał i metody}
 
@@ -49,6 +50,14 @@ W planie czynnikowym jakość dowodów i perswazyjność języka LLM będą zmie
 \subsection{Bodziec, jednostka i klucz}
 Jednostką prezentacji jest odrębne twierdzenie z uzasadnieniem. W planie skrzyżowano dwa poziomy diagnostyczności przesłanek z neutralną albo perswazyjną formą wypowiedzi. Każda osoba otrzymuje jedną wersję twierdzenia, więc różnica między wariantami nie wymaga ponownego oceniania tej samej treści przez tę samą osobę. Niezależny klucz dotyczy wystarczalności dowodu. Nie utożsamia się poprawności tego osądu ani z prawdziwością konkluzji, ani z decyzją o jej akceptacji. Osobny zapis pewności pozwala badać kalibrację bez przypisywania uczestnikowi prawdopodobieństwa, którego nie podał.
 
+\subsection{Bank zadań i niezależny punkt odniesienia}
+Projekt zakłada 48 rodzin krótkich, neutralnych problemów z dostarczonym opisem reguł lub danych. Każda rodzina zawiera cztery warianty, o tej samej konkluzji i dwóch zestawach przesłanek. Wysoka diagnostyczność oznacza przekroczenie wcześniej podanego kryterium decyzyjnego; niska oznacza jego niespełnienie. W zadaniach liczbowych można podać prawdopodobieństwa warunkowe i próg, w zadaniach logicznych jawne reguły wnioskowania oraz zbiór możliwych stanów. Nie wystarczy, że zdanie brzmi wiarygodnie. Prawdziwość twierdzenia nie jest tożsama z wystarczalnością danych; tam, gdzie można ją niezależnie określić, należy zrównoważyć ją między rodzinami. Wymaga to generowania scenariuszy, w których zdarzenie o małym prawdopodobieństwie może rzeczywiście zajść. Jeżeli w rodzinie kryterium logiczne i prawdziwość są nierozdzielne, rodzinę tę należy zastąpić, zamiast deklarować pozorną ortogonalność.
+
+Dwie wersje językowe każdego zestawu muszą zawierać te same stwierdzenia, liczby i relacje inferencyjne. Nie dodaje się fałszywych autorytetów ani nowych informacji. Niezależni eksperci zakodują wystarczalność na podstawie reguły i materiału bez ozdobników; odrębna grupa oceni zrozumiałość i perswazyjność. Przed pilotażem należy zatwierdzić progi kwalifikacji: kandydacko pełna zgodność klucza po rozstrzygnięciu rozbieżności, zgodność treści wariantów potwierdzona przez dwóch oceniających, różnica perswazyjności co najmniej 0,5 punktu na skali 1--7, a wpływ diagnostyczności na ocenę formy i wpływ formy na zrozumiałość mieszczące się w granicach równoważności $\pm0{,}3$ punktu. Przedziały dla kontrastów kwalifikacyjnych uwzględnią osoby i rodziny zadań. Nie jest to dowód, że perswazyjność można całkowicie oddzielić od treści. Jeżeli kryteria nie zostaną spełnione, bank wymaga przeredagowania i nowej kwalifikacji.
+
+\subsection{Przydział i przebieg}
+Każda osoba dorosła otrzyma kandydacko 24 spośród 48 rodzin, po sześć prób w każdej komórce. Cztery wersje rodziny będą równomiernie rotowane pomiędzy uczestnikami, z równoważeniem rodzin i kolejności w blokach przydziału. Najpierw zbiera się binarny osąd wystarczalności, następnie deklarowaną szansę wystarczalności i osobną decyzję o akceptacji konkluzji. Nie podaje się informacji zwrotnej między próbami. Zapisy obejmują identyfikator pseudonimowy osoby, rodzinę, wersję, klucz, warunek, pozycję w kolejności, trzy odpowiedzi oraz stan braków/awarii. Pilotaż 20 odrębnych osób sprawdzi czas, rozumienie instrukcji i kompletność. Nie zostanie włączony do próby głównej. Zmiany po pilotażu wymagają nowej wersji banku.
+
 \section{Plan analizy}
 
 Proponowany plan analityczny: model czynnikowy z interakcją i zaślepionym kodowaniem jakości dowodów. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
@@ -56,19 +65,35 @@ Proponowany plan analityczny: model czynnikowy z interakcją i zaślepionym kodo
 \subsection{Decyzja metodologiczna}
 Wybrano główny kontrast interakcji jakości dowodu i retoryki: różnica czułości osądu na diagnostyczność przesłanek przy formie perswazyjnej i neutralnej. Wynik binarny to odpowiedź uczestnika (1 = uznanie dowodu za wystarczający, 0 = niewystarczający); niezależny klucz wyznacza prawidłową ocenę, a nie wartość odpowiedzi; prawdziwość twierdzenia pozostaje osobną zrównoważoną cechą. Estymand na skali różnic prawdopodobieństw: (p wysokiej jakości minus p niskiej jakości) dla retoryki perswazyjnej minus analogiczny kontrast dla neutralnej. Hipoteza dwustronna, bez założenia kierunku. Trafność względem klucza, akceptacja twierdzenia, pewność i wynik Briera są wskaźnikami drugorzędowymi. Wynik Briera to średni kwadrat różnicy między osobno zebraną deklarowaną szansą wystarczalności dowodu (0–100 przeskalowane do 0–1) a binarnym niezależnym kluczem wystarczalności. Braku deklaracji nie zastępuje się odpowiedzią binarną. W raporcie należy podać mianownik. Randomizacja 2 × 2 na próbach, kontrbalansowanie treści, jedna wersja danego twierdzenia na osobę. Niezależni oceniający sprawdzają rozdzielność manipulacji i zrozumiałość. GLMM z interceptami osób i twierdzeń, marginalna standaryzacja; bootstrap uczestników dla wnioskowania warunkowego względem banku. Symulacja docelowego kontrastu, pilotaż 20 osób i końcowa liczebność będąca wielokrotnością 20 przed zamrożeniem; brak podstaw do przyjęcia wielkości efektu z badań perswazji.
 
+\subsection{Formalizacja kontrastu i niepewności}
+Niech $D_{ij},R_{ij}\in\{0,1\}$ oznaczają diagnostyczność i formę tekstu, $Y_{ij}$ zaś orzeczenie o wystarczalności. Kandydacki model:
+\[
+ \operatorname{logit}P(Y_{ij}=1\mid u_i,v_j)=
+ \beta_0+\beta_D D_{ij}+\beta_R R_{ij}
+ +\beta_{DR}D_{ij}R_{ij}+u_i+v_j ,
+\]
+gdzie $u_i$ i $v_j$ są niezależnymi efektami losowymi osoby i rodziny. Analiza wrażliwości obejmuje losowe nachylenie diagnostyczności u osoby oraz zróżnicowanie efektu między rodzinami. Dla każdej komórki $p_{dr}$ marginalizuje się po rozkładzie osób i uśrednia predykcję równoważnie po ustalonym banku rodzin. Estymand główny ma postać
+\[
+ \Delta=(p_{11}-p_{01})-(p_{10}-p_{00}).
+\]
+Współczynnik $\beta_{DR}$ na skali logitowej nie jest równoważny $\Delta$: nawet prosty efekt progowy może generować interakcję na skali ryzyka przy nierównych poziomach bazowych. Wynik należy więc interpretować wraz z czterema ryzykami, efektem formy w każdej klasie dowodu oraz kontrastem logitowym w analizie wrażliwości. Nie jest to bezpośrednia miara psychofizycznej czułości $d'$.
+
+Przedział 95\% dla $\Delta$ zostanie wyznaczony przez 2000 replik bootstrapu całych uczestników, z ponownym dopasowaniem i standaryzacją względem tego samego banku; nie będzie podstawą wnioskowania o wszystkich możliwych twierdzeniach. Analiza eksploracyjna z dwukierunkowym resamplingiem rodzin i osób oceni uogólnienie na inne materiały. Braki należy raportować według warunku i przyczyny. Główna analiza dostępnych odpowiedzi zakłada ignorowalność warunkową; analiza wrażliwości obejmie imputację z przesunięciem logitu brakujących odpowiedzi o $\pm0{,}5$ i $\pm1$. Nie wyklucza się osób na podstawie ich uzyskanej trafności. Brier i trzy pozostałe kontrasty wtórne należy przed analizą zdefiniować w zamkniętej rodzinie z korektą Holma albo raportować jako eksploracyjne.
+
+\subsection{Kwalifikacja obliczeniowa}
+Przed wyborem liczebności należy symulować dokładny przydział, model i marginalny kontrast. Kandydacka siatka: N=80, 120, 160, 200, 240, 320, 400; bazowe ryzyka uznania dowodów słabych 0,2--0,5 i mocnych 0,6--0,85; marginalna interakcja 0, $\pm0{,}08$ i $\pm0{,}12$; odchylenia efektów losowych 0,4 oraz 0,8 na skali logitowej; braki 0 i 10\%. Parametry komórek trzeba skalibrować numerycznie do osiągalnych ryzyk, a niefizyczne kombinacje wykluczyć jawnie przed symulacją. Co najmniej 1000 replik na scenariusz, niezależne ziarna generacji i doboru, ponowna walidacja wybranego N odrębnymi ziarnami. Proponowane bramki: dolna granica Wilsona poprawnych dopasowań $\geq0{,}95$, kontrola błędu I rodzaju (górna granica Wilsona $\leq0{,}075$), dolna granica mocy $\geq0{,}80$ dla uprzednio uzgodnionego minimalnego istotnego kontrastu oraz raport obciążenia i pokrycia. Po zweryfikowaniu pilotażu zagęścić siatkę co 20; jeżeli kryteria są nieosiągalne, ograniczyć projekt lub go odroczyć. Nie kodowano ani nie uruchamiano tej symulacji.
+
 \section{Wyniki}
 
 W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
 
 
-\subsection{Plan eksperymentu i kwalifikacja}
-W pilotażu niezależni oceniający sprawdzają, czy modyfikacja siły dowodu nie zmienia systematycznie perswazyjności i odwrotnie. Rozdzielność dwóch manipulacji jest warunkiem interpretacji kontrastu, nie przewidywanym wynikiem pilotażu. Raport z badania głównego rozróżnia cztery komórki schematu oraz liczbę odpowiedzi z dostępną miarą pewności. Na podstawie istniejącego projektu nie można oszacować interakcji ani przypisać zmian trafności samej retoryce; nie ma jeszcze danych z pilotażu ani eksperymentu.
 
 \section{Dyskusja i ograniczenia}
 
 Jeżeli forma perswazyjna podniesie oceny silnych i słabych przesłanek w takim samym stopniu, zmieni ogólną skłonność do przyjmowania argumentu bez poprawy rozróżniania. Wzrost tylko przy przesłankach diagnostycznych miałby inną interpretację, pod warunkiem że w kwalifikacji formy i siły dowodu nie okazały się współzmienne. To rozróżnienie jest ważniejsze dla pytania badawczego niż średnia ocena wszystkich wersji tekstu.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Losowanie warunków umożliwia wnioskowanie przyczynowe o przygotowanych wariantach w granicach przyjętego banku, lecz nie o wszystkich odpowiedziach LLM ani o trwałej odporności poznawczej. Ocena diagnostyczności może częściowo wymagać umiejętności numerycznych lub językowych; kwalifikacja zadań i pomiar błędów rozumienia są potrzebne, aby odróżnić te mechanizmy od reakcji na retorykę.
 
 \section{Wnioski}
 
@@ -78,6 +103,8 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
+\hangindent=1.27cm Habernal, I., \& Gurevych, I. (2016). What makes a convincing argument? Empirical analysis and detecting attributes of convincingness in Web argumentation. \textit{Proceedings of EMNLP 2016}. \url{https://doi.org/10.18653/v1/D16-1129}\par
+\hangindent=1.27cm Hackenburg, K., Tappin, B. M., Hewitt, L., Saunders, E., Black, S., Lin, H., Fist, C., Margetts, H., Rand, D. G., \& Summerfield, C. (2025). The levers of political persuasion with conversational artificial intelligence. \textit{Science, 390}(6777), eaea3884. \url{https://doi.org/10.1126/science.aea3884}\par
 \hangindent=1.27cm Salvi, F., Horta Ribeiro, M., Gallotti, R., \& West, R. (2025). On the conversational persuasiveness of GPT-4. \textit{Nature Human Behaviour, 9}, 1645--1653. \url{https://doi.org/10.1038/s41562-025-02194-6}\par
 }
 

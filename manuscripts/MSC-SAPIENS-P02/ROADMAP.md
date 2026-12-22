@@ -12,3 +12,5 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: Różnica marginalnego log-score odpowiedzi na odłożonych osobach. [Manuskrypt](main.tex), [formalny plan](study.yaml). HOLD zachowany do audytu źródeł i kwalifikacji T01; nie zmienia statusu ani zgód.
+
+22.12.2026: T01 częściowo przeanalizowano: PA/PA-R jest bezpośrednio konkurencyjną istniejącą miarą (Trafton i in. 2024, DOI 10.1145/3640011; pełny tekst, eksperymenty 1 i 2). Wkład wyłącznie po wykazaniu potrzeby polskiej adaptacji lub niezależnej replikacji struktury sprawczość–doświadczanie. DERA-P01 mierzy wielodomenowe reakcje w interakcji; P02 nie zastępuje jego walidacji. Model i plan kwalifikacji zapisano; pełny audyt praw, adaptacji i zasobów pozostaje T01 NOT_VERIFIED, T02 BLOCKED. Bez GO dla akwizycji.

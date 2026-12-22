@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -26,7 +27,7 @@
 
 \begin{abstract}
 
-Proponowana miara główna to różnica predykcyjnego wyniku logarytmicznego modeli jedno- i dwuczynnikowego.
+Bliskość emocjonalna i autonomia mogą współwystępować w relacji, lecz teoretyczne rozróżnienie nie przesądza o odrębności ich pomiaru. Zaproponowano porównanie porządkowych modeli jedno- i dwuczynnikowego przy niezależnej manipulacji wsparciem i swobodą decyzji w dwóch kontekstach relacyjnych. Miara główna obejmuje różnicę marginalnych logarytmicznych wyników predykcyjnych na odłożonych osobach, z całkowaniem po czynnikach latentnych. Test struktury oddzielono od oceny niezmienniczości i kontrastów manipulacji. Opisano także odrębny pilotaż CA dotyczący rozumienia pozycji i wykonalności pomiaru codziennego. Nie uzyskano danych empirycznych.
 
 \end{abstract}
 
@@ -36,6 +37,9 @@ Teoria autodeterminacji ujmuje autonomię i więź jako odrębne potrzeby (Patri
 
 \subsection{Autonomia nie jest przeciwieństwem bliskości}
 Patrick i współpracownicy (2007) ujęli więź i autonomię jako odrębne potrzeby w badaniach funkcjonowania relacji. Rozróżnienie teoretyczne nie waliduje konkretnych pozycji pomiarowych i nie przesądza, czy ich odpowiedzi wymagają dwóch czynników. Projekt winiet oddziela dostępność wsparcia od swobody decyzji, dzięki czemu scenariusz może obejmować jednocześnie wysoki poziom obu właściwości. Test struktury pomiaru jest odrębny od oceny, czy każda manipulacja mocniej zmienia odpowiadającą jej współrzędną.
+
+\subsection{Ujęcie sytuacyjne i odrębność wkładu}
+W badaniach Kluwer i współautorów (2020) zaspokojenie potrzeb więzi i autonomii rozpatrywano w kontekście utrzymania relacji. Wynik ten dostarcza przesłanki, że autonomia i bliskość nie powinny być modelowane automatycznie jako końce tej samej osi. W P06 bliskość to oceniana w konkretnej sytuacji subiektywna więź emocjonalna z partnerem, nie częstotliwość kontaktu ani globalna satysfakcja. Autonomia to poczucie dobrowolności i możliwości wyboru zgodnego z własną wolą; nie oznacza samowystarczalności ani oddalenia. Wysoka bliskość przy wysokiej autonomii jest zatem dopuszczalna podobnie jak pozostałe kombinacje. Czynniki mogą korelować; rozdzielność oznacza dodatkową informację pomiarową. P01 programu ATTACH przedstawia dynamiczny model stanów, celów i regulacji zachowania. P06 sprawdza strukturę pomiarową określonych ocen sytuacyjnych, bez pomiaru dynamiki P01. Wkład stanowi test konkurencyjnych modeli na odłożonych osobach i kontrolowanych kontekstach, nie twierdzenie o pierwszym rozróżnieniu potrzeb.
 
 \section{Cel i pytania badawcze}
 
@@ -56,6 +60,18 @@ Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady 
 \subsection{Jednostka walidacji i osobny protokół wykonalności}
 Porównanie predykcji dotyczy odpowiedzi nowej osoby. Zbiór odłożony obejmuje cały blok jej odpowiedzi, aby predykcja nie wykorzystywała wcześniej dopasowanych do tej osoby czynników. Rozróżnialność średnich sytuacyjnych wymaga wspólnej skali; różnica trafności predykcyjnej sama jej nie ustanawia. Istniejący protokół CA odrębnie sprawdza rozumienie stanu i celu oraz odróżnianie dobrowolności od oddalenia. W tej fazie bliskość emocjonalna jest wąską operacjonalizacją, a nie pełnym pomiarem więzi.
 
+\subsection{Projekt winiet i operacjonalizacja}
+Kandydacki układ obejmuje konflikt preferencji oraz zwykłą decyzję, w każdym przypadku cztery kombinacje dostępności wsparcia i swobody podejmowania decyzji. Każda osoba ocenia osiem winiet w zrandomizowanej kolejności, z jednakową długością i opisem sytuacji w obrębie kontekstu. Dostępność wsparcia oznacza możliwość uzyskania zrozumienia i pomocy, a swoboda decyzji możliwość wyboru bez nacisku; manipulacje mogą oddziaływać na oba konstrukty. Dla każdej współrzędnej przewidziano co najmniej trzy pozycje porządkowe, z kandydacką siedmiostopniową skalą odpowiedzi. Ich treść podlega odrębnej kwalifikacji językowej i psychometrycznej, a nie automatycznemu przejęciu z krótkiego instrumentu CA. Wskaźniki bliskości powinny odzwierciedlać więź emocjonalną, kontakt psychologiczny i poczucie bycia rozumianym; autonomii dobrowolność, możliwość odmowy i zgodność działania z własną wolą. Wymaga to sprawdzenia, czy pozycje nie mierzą samego wsparcia lub fizycznego dystansu. Preferowane są legalnie dostępne pozycje zgodne z zakresem konstruktu. Kontrole rozumienia i manipulacji należy raportować niezależnie od wyników, bez wykluczenia osób na podstawie zgodności z H2.
+
+\subsection{Model odpowiedzi porządkowych}
+Niech $i$ oznacza osobę, $v$ winietę, $j$ pozycję z $K_j$ kategoriami, a $\mathbf x_v$ wektor wsparcia, swobody, kontekstu i ich zaplanowanych interakcji. Model dwuczynnikowy określa średni stan sytuacyjny $\mathbf z_{iv}=\mathbf B\mathbf x_v+\mathbf u_i$, gdzie $\mathbf u_i\sim N(\mathbf0,\boldsymbol\Sigma)$, $\boldsymbol\Sigma$ ma wariancje jednostkowe i korelację $\rho$. Odpowiedź opisuje porządkowa funkcja logistyczna:
+\[
+ P(Y_{ivj}\leq k\mid\mathbf z_{iv})=
+ \operatorname{logit}^{-1}(\tau_{jk}-\boldsymbol\lambda_j^\top\mathbf z_{iv}),
+ \quad k=1,\ldots,K_j-1.
+\]
+Progi są uporządkowane, a pozycje mają przypisanie do jednej współrzędnej; skala i znak czynnika podlegają identyfikacji przez jednostkową wariancję i dodatni ładunek zakotwiczonej pozycji. Model jednoczynnikowy ma analogiczną strukturę średnich i progów, jeden czynnik oraz dopuszczalne ujemne ładunki, aby mógł reprezentować hipotetyczną oś bliskość--dystans. Porównanie ma wykorzystywać te same pozycje, warunki i definicje braków. Wrażliwość obejmuje wspólny dla obu modeli efekt konkretnej winiety, zależność resztową pozycji o podobnym brzmieniu, dodatkowe ładunki krzyżowe i zróżnicowanie progów między kontekstami; bez rozbudowy tylko jednego modelu na podstawie testu.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
@@ -63,8 +79,28 @@ Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed d
 \subsection{Decyzja metodologiczna}
 Porównanie modeli jedno- i dwuczynnikowego przeprowadzić na identycznych odpowiedziach porządkowych, z co najmniej trzema kandydackimi pozycjami na konstrukt, wspólnymi progami i ładunkami w modelu bazowym, losowym układem wsparcie × swoboda w dwóch kontekstach. Wybrano marginalny log-score na całym odłożonym bloku odpowiedzi nowej osoby, z całkowaniem po jej czynnikach latentnych, bez dopasowania ich do ocenianych odpowiedzi. Różnicę wyników logarytmicznych na pozycję uśrednimy najpierw w obrębie osoby, a następnie między osobami. Zastosujemy identyczne podziały z grupowaniem według osób oraz bootstrap na poziomie osób. Kandydat: 70/30 rozwój/test z testem jednokrotnym po zamrożeniu; model dwuczynnikowy dopuszcza korelację, jednoczynnikowy znaki ładunków. H2 wtórna, interpretowana na wspólnej skali tylko po potwierdzeniu odpowiedniej inwariancji. Przed akwizycją syntetycznie ocenić fałszywy wybór przy jednym czynniku, korelację 0,5/0,8/0,95, DIF i małą próbę; scenariusz 400 osób i osobne 20 wywiadów poznawczych, nie oszacowanie mocy. Preferować dostępne legalne narzędzie po sprawdzeniu zgodności konstruktu i licencji; nie zamrażać nowych pozycji bez kwalifikacji.
 
+\subsection{Predykcja marginalna i niezmienniczość}
+Dla nowej osoby o wspólnym zbiorze ważnych odpowiedzi $O_i$ predykcja modelu $m$ wykorzystuje rozkład całego bloku
+\[
+ p_m(\mathbf y_i\mid\mathbf x;\hat\psi_m)=
+ \int \prod_{(v,j)\in O_i}p_m(y_{ivj}\mid\mathbf x_v,\mathbf u;\hat\psi_m)
+ \phi_m(\mathbf u)\,d\mathbf u.
+\]
+Nie używa się a posteriori oszacowania czynników tej osoby na jej ocenianych odpowiedziach. Wymiar całki zależy od liczby czynników; należy sprawdzić stabilność numeryczną kwadratury i rozwiązań bliskich korelacji granicznej. Dla $O_i\ne\varnothing$:
+\[
+ \Delta=\frac1{n_+}\sum_i
+ \frac{\log p_2(\mathbf y_i\mid\mathbf x)-\log p_1(\mathbf y_i\mid\mathbf x)}
+ {|O_i|}.
+\]
+Wartość dodatnia sprzyja H1. Podział 70/30 obejmuje całe osoby, a dostrajanie odbywa się w grupie rozwojowej; test przeprowadza się jednokrotnie. PU 95 procent z bootstrapu 5000 całych osób testowych dotyczy zamrożonych modeli; dodatkowa symulacja uwzględni zmienność treningu. Braki całych bloków i pozycji wykazuje się według kontekstu oraz warunku, nie traktując braku jako odpowiedzi najniższej. Przy istotnym związku braków z maskowaną odpowiedzią potrzebna jest analiza wrażliwości względem mechanizmu selekcji.
+
+Ocena inwariancji porównuje modele z ustalonymi progami i ładunkami oraz modele dopuszczające różnice między kontekstami. Wymaga co najmniej częściowych kotwic, pozwalających utożsamić położenie i skalę czynników. H2 można interpretować na wspólnej skali tylko przy obronionych kotwicach i estymowalnych kontrastach standardowych. Dla efektu wsparcia $b_{C,S}$ i $b_{A,S}$ planowany kontrast to $b_{C,S}-b_{A,S}$, zaś dla swobody $b_{A,F}-b_{C,F}$. Obie wartości mają być dodatnie, w jednostkach odchylenia standardowego odpowiednich czynników. H2 pozostaje wtórna; bez inwariancji wyniki są kontekstowymi opisami, a nie dowodem różnicy latentnych średnich. Zysk log-score sam nie potwierdza inwariancji.
+
+\subsection{Symulacyjna kwalifikacja}
+Generator syntetyczny odtwarza układ winiet i odpowiedzi, w scenariuszu jednoczynnikowym z różnymi znakami ładunków oraz alternatywach z korelacją 0,5, 0,8 i 0,95. Dodatkowe scenariusze obejmują zmianę progów/ładunków między kontekstami, lokalne zależności pozycji, zależność braków od warunku i małe efekty manipulacji. Rozłączne ziarna służą do przygotowania i końcowej oceny procedury. Raport ma zawierać odsetek pozornego wsparcia H1 w modelu prawdziwie jednoczynnikowym, stabilność oszacowań korelacji, pokrycie kontrastów H2 i udział nieudanych dopasowań. Kandydat 400 osób w badaniu głównym i 20 odrębnych wywiadów poznawczych do projektowania pozycji nie oznacza oszacowania mocy ani modyfikacji istniejącego CA. Ostateczne N jako wielokrotność 20 należy uzasadnić symulacją przed zbieraniem danych. Faza CA ma własny limit 12--18 osób i odrębną grupę ESM; nie sumować ich z próbą potwierdzającą i nie nazywać propozycji 20 dodatkowym obowiązkowym badaniem bez dalszej decyzji.
+
 \section{Plan eksperymentu i pilotażu pomiarowego}
-W protokole CA zaplanowano dwie niezależne rundy wywiadów po sześć nowych osób oraz osobną grupę 24 osób w fazie sprawdzającej wykonalność pomiaru w codziennym życiu. Są to założenia projektowe pilotażu, a nie wielkości próby porównującej modele jedno- i dwuczynnikowy. W fazie wywiadów zapisuje się niezależne kody rozumienia przed uzgodnieniem. W fazie pomiarowej rozróżnia się wysłanie formularza i kompletność pozycji, a niska realizacja nie zmienia brakującej odpowiedzi w zero. Pilotaż nie jest testem potwierdzającym struktury czynnikowej i nie przedstawiono wyników uczestników.
+W protokole CA zaplanowano dwie niezależne rundy wywiadów po sześć nowych osób oraz osobną grupę 24 osób w fazie sprawdzającej wykonalność pomiaru w codziennym życiu. Są to założenia projektowe pilotażu, a nie wielkości próby porównującej modele jedno- i dwuczynnikowy. W fazie wywiadów zapisuje się niezależne kody rozumienia przed uzgodnieniem. W fazie pomiarowej rozróżnia się wysłanie formularza i kompletność pozycji, a niska realizacja nie zmienia brakującej odpowiedzi w zero. W CA ewentualna trzecia runda obejmuje sześć osób po rewizji lub nierozstrzygnięciu kryteriów; maksimum 18. Kryterium rozumienia to co najmniej 5/6 nowych osób na aktualnej wersji, niezależne kodowanie przed uzgodnieniem. ESM obejmuje siedem dni i sześć zaplanowanych promptów dziennie (42 na osobę, nominalnie 1008), z odpowiedzią do 20 minut. Kryteria wykonalności obejmują medianę odsetka ważnych wysłań co najmniej 75 procent, medianę pełnego formularza do 90 sekund i 90. percentyl do 120 sekund. Raportuje się braki pozycji, efekty sufitu/podłogi i zmienność wewnątrz osoby. Przedziały dla median wykonalności wykorzystują 2000 losowań całych osób przy co najmniej 10 uprawnionych osobach, zgodnie z osobnym protokołem CA. Pilotaż nie jest testem potwierdzającym struktury czynnikowej i nie przedstawiono wyników uczestników.
 
 \section{Wyniki}
 
@@ -84,6 +120,8 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
+\hangindent=1.27cm
+Kluwer, E. S., Karremans, J. C., Riedijk, L., \& Knee, C. R. (2020). Autonomy in relatedness: How need fulfillment interacts in close relationships. \textit{Personality and Social Psychology Bulletin, 46}(4), 603--616. \url{https://doi.org/10.1177/0146167219867964}\par
 \hangindent=1.27cm
 Patrick, H., Knee, C. R., Canevello, A., \& Lonsbary, C. (2007). The role of need fulfillment in relationship functioning and well-being: A self-determination theory perspective. \textit{Journal of Personality and Social Psychology, 92}(3), 434--457. \url{https://doi.org/10.1037/0022-3514.92.3.434}\par
 }

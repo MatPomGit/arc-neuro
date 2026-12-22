@@ -14,3 +14,5 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: Sparowana różnica prawdopodobieństwa rozbieżności ocen. [Manuskrypt](main.tex), [formalny plan](study.yaml). Odrębność i wykonalność T01 nadal do odbioru; nie zmienia statusu naukowego ani zgód.
+
+2026-12-22: rozwinięto model porządkowy, formalny estymand i plan kwalifikacji w źródle. De Los Reyes i in. (2009), DOI 10.1007/s10802-009-9307-3, stanowi empiryczny precedens zależności kontekstowej, więc sam efekt rozbieżności nie jest nowością. Kandydat na wkład: skrzyżowany kontrast oraz warunki identyfikacji i niepewności przy wspólnej skali. T01/HOLD bez zmiany, dostępność legalnych danych otwarta.

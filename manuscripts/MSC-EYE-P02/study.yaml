@@ -1,9 +1,8 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
 {
   "schema_version": 1,
   "paper_id": "MSC-EYE-P02",
   "study_type": "methods",
-  "research_question": null,
+  "research_question": "Czy cechy jakości obrazu i geometrii poprawiają selekcję klatek na niewidzianym telefonie ponad pewność bazową?",
   "hypotheses": [
     {
       "id": "H1",
@@ -13,22 +12,32 @@
   ],
   "design": {
     "type": "Trafność oznacza błąd kątowy nie większy niż 3 stopnie względem referencji, a pokrycie oznacza udział zachowanych klatek. Operacyjny próg ustali walidacja rozwojowa, a analiza krzywej ryzyko–pokrycie wykorzysta osobny telefon i nowych użytkowników. Wynik Briera opisze kalibrację.",
-    "unit_of_analysis": null,
-    "population": null,
-    "sample_size": null
+    "unit_of_analysis": "osoba; klatki zagnieżdżone, sparowane rankingi",
+    "population": "dorośli użytkownicy, nowe osoby i odłożony telefon",
+    "sample_size": "pilot 20; test N wielokrotnością 20 po symulacji precyzji"
   },
   "outcomes": {
     "primary": {
       "name": "różnica ryzyka błędu wśród zachowanych klatek przy wspólnym pokryciu",
-      "unit": null,
-      "definition": "różnica ryzyka błędu wśród zachowanych klatek przy wspólnym pokryciu; operacjonalizacja według manuskryptu."
+      "unit": "różnica proporcji",
+      "definition": "osobnicze ryzyko B minus Q przy ceil(0.70*M) wspólnych klatkach; średnia osób M>0; błąd >3 stopnie względem referencji"
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Brier i kalibracja",
+        "definition": "wspólna pula przed selekcją"
+      },
+      {
+        "name": "próg operacyjny",
+        "definition": "ryzyko i rzeczywiste pokrycie wszystkich zaplanowanych momentów"
+      }
+    ]
   },
   "analysis": {
     "methods": [
       "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.",
-      "Przyjęto dwa odrębne cele: porównanie selektorów na krzywej ryzyko–pokrycie w punkcie 0,70 oraz przyszłą regułę wdrożeniową z progiem zamrożonym na danych rozwojowych. W głównej analizie retrospektywny ranking wyników jakości na wspólnych kwalifikowanych klatkach testowych określa 70 procent pokrycia (reguła remisów z góry, bez dostępu do błędu referencyjnego); nie przedstawia się tego jako progu działającego online. Błąd to ponad 3 stopnie względem niezależnego zsynchronizowanego odniesienia. Niedostępne wyniki i brak referencji raportować osobno, również względem wszystkich zaplanowanych klatek. Porównać prostą regułę pewności i regularyzowaną regresję logistyczną przewidującą poprawność z cech obrazu, geometrii oraz pewności bazowej, na tych samych danych. Oddzielić osoby i urządzenie testowe, bootstrap bloków osób, ryzyko i pokrycie per osoba; bez strojenia po teście. Stały próg rozwojowy ocenić na urządzeniu testowym przy rzeczywiście uzyskanym pokryciu. Zachować HOLD do kwalifikacji P01 i praw do danych."
+      "Przyjęto dwa odrębne cele: porównanie selektorów na krzywej ryzyko–pokrycie w punkcie 0,70 oraz przyszłą regułę wdrożeniową z progiem zamrożonym na danych rozwojowych. W głównej analizie retrospektywny ranking wyników jakości na wspólnych kwalifikowanych klatkach testowych określa 70 procent pokrycia (reguła remisów z góry, bez dostępu do błędu referencyjnego); nie przedstawia się tego jako progu działającego online. Błąd to ponad 3 stopnie względem niezależnego zsynchronizowanego odniesienia. Niedostępne wyniki i brak referencji raportować osobno, również względem wszystkich zaplanowanych klatek. Porównać prostą regułę pewności i regularyzowaną regresję logistyczną przewidującą poprawność z cech obrazu, geometrii oraz pewności bazowej, na tych samych danych. Oddzielić osoby i urządzenie testowe, bootstrap bloków osób, ryzyko i pokrycie per osoba; bez strojenia po teście. Stały próg rozwojowy ocenić na urządzeniu testowym przy rzeczywiście uzyskanym pokryciu. Zachować HOLD do kwalifikacji P01 i praw do danych.",
+      "Bootstrap 5000 całych osób; symulacja precyzji z zależnością czasową, zmianą domeny i brakiem referencji; testy równego rankingu i pustej puli. Zamrozić reguły przed testem."
     ],
     "validation": "Zakres: Selektor jakości gaze przy zmianie telefonu i warunków. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
   },

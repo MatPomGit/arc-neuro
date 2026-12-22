@@ -6,9 +6,9 @@
 
 **Przedmiot:** Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI.
 
-- **Proponowany wynik główny:** Jakość samodzielnego osądu w nowych zadaniach T1/T2 bez AI
+- **Proponowany wynik główny:** Różnica trafności w T2 (7 dni, bez AI), skorygowana o T0; H1 dwustronna, T1 wtórny
 - **Zakres i odrębność:** Populacja dorosłych, naturalne prompty, podłużne sesje; odrębny od potencjalnej replikacji szkolnej P10.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Metodologia:** randomizacja 1:1, aktywna kontrola, T0/T1/T2 na rozłącznych rotowanych formach (kandydacko 24 pozycje), ANCOVA według przydziału z HC3, MAR/MNAR, symulacja mocy i precyzji po pilocie 20 osób. Bez danych i zamrożenia.
 - **Powiązane MSC:** `MSC-CR-P10`.
 
 ## Stanowisko badawcze

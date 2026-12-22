@@ -58,3 +58,5 @@ E3: [syntetyczne testy granic](tests/test_timing.py), commit a121a85b668b691a6c4
 E4: F07, odrzucanie flag innych niż True; 8/8 PASS (Python 3.13.5), zgodny blob ad78b8b45491b0c86cc239b2247b7aa383425605. Commit a7521543c0893aa23d18ce7957026449e4ff3b55. CI wymagane.
 
 Decyzja projektowa 2026-12-13: Wybrano kotwicę zakłócenia i cztery zagnieżdżone modele ridge logistic na wspólnych epizodach; minimalny projektowy przyrost Briera 0,01 i CI, dwa wtórne kontrasty z pojedynczymi modalnościami (Holm). Preferować prostszy model, jeśli fuzja nie daje dodatkowego przyrostu. Bez utożsamiania przyrostu z synergizmem; T1 PARTIAL i odroczenie zachowane.
+
+22.12.2026: T1 uzupełniono dokumentacyjnie: model zegara, warunki okna i estymand formalnie opisane w main.tex; Neverova i in. (2016), DOI 10.1109/TPAMI.2015.2461544, to precedens odporności fuzji na brak sygnału, nie dowód synergii EEG. Uzupełniono porównanie z NDD-P01; konieczna kwalifikacja odrębności i sprzętu. DEFER, T1 PARTIAL, T2–T5 bez GO. Bez akwizycji, zmiany statusu ani wykonania symulacji.

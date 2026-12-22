@@ -1,25 +1,76 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
 \usepackage[backend=biber,style=apa]{biblatex}
 \addbibresource{references.bib}
 \title{Dynamic State-Space Item Response Models for Cognitive State Estimation}
 \author{Mateusz Pomianek}
-\date{Version 0.2.0, 17 December 2026}
+\date{Version 0.3.0, 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Can anchored dynamic IRT distinguish stable ability from transient state? This prospective study evaluates a computational method; no results are available.
+A conventional item response model treats individual ability as stable during assessment. Transient changes in task performance, however, may arise from processes not represented by a time-invariant trait. This prospective simulation study proposes a constrained two-component latent model for stable ability and an autoregressive within-session deviation. Online estimates are contrasted with static expected-a-posteriori scoring and response-only dynamic filtering, with a response-time extension and a retrospective smoothing benchmark. The central objective is to quantify the conditions under which the two latent components are practically distinguishable rather than simply obtain a flexible fit to performance fluctuations.
 \end{abstract}
-\section{Research question}
-Can anchored dynamic IRT distinguish stable ability from transient state?
-\section{Related work and candidate contribution}
-Dynamic item response models already use state-space representations for repeated observations \parencite{wang2013}. Joint accuracy and speed modeling also predates this study \parencite{linden2007}. The proposed extension targets online within-session estimation rather than a claim of inventing dynamic IRT.
 
-Let $\theta$ denote a stable trait and $s_t$ a stationary zero-mean AR(1) deviation. The response logit is $a_i(\theta+s_t-b_i)$. Anchored item parameters and a stationary prior constrain the scale but do not guarantee practical identifiability. Evaluate recovery across session lengths, state persistence and item information, including a no-state scenario. Compare static EAP, a dynamic response-only baseline and a response-time extension. Compare causal filtering only with other causal methods; smoothing is a separate offline upper benchmark. Report state RMSE, interval coverage, trait-state error correlation and update latency. If separation is unreliable, report the combined latent trajectory rather than attributing it to attention. Independent task manipulation and external measures are required for empirical interpretation.
+\section{Introduction and research question}
+Cognitive performance is observed indirectly through behavioral responses. A stable latent score summarizes a characteristic on a calibrated measurement scale, whereas a state describes a temporarily altered condition relative to the person's own baseline. Errors in individual responses do not establish that the characteristic changed; a series of errors may reflect item difficulty, local dependence, a change in response strategy or measurement noise. A state model is useful only if it separates a predictable transient component from these alternatives.
+
+Dynamic IRT is an established class of measurement models. \textcite{wang2013} developed state-space methods for repeated binary responses, including uncertain item difficulties and dependencies across observations, and examined online estimates as well as retrospective trajectories. \textcite{linden2007} provided a joint hierarchical architecture for accuracy and response speed. The contribution sought here is therefore not the introduction of a dynamic ability parameter or the first online estimator. The study asks when a within-session deviation can be recovered separately from a stable trait given an anchored bank, limited observations and uncertain auxiliary response times.
+
+\section{Theoretical formulation}
+\subsection{Latent timescales and invariance}
+For a simulated participant $n$, define the stable trait $\theta_n\sim N(0,1)$, a stationary transient deviation $s_{nt}$ and the effective performance ability $\xi_{nt}=\theta_n+s_{nt}$. At item time $t$,
+\begin{align}
+ s_{n1}&\sim N(0,\sigma_s^2),\\
+ s_{n,t+1}&=\rho s_{nt}+\epsilon_{nt},&
+ \epsilon_{nt}&\sim N(0,(1-\rho^2)\sigma_s^2),\quad |\rho|<1,\\
+ Y_{nt}\mid\theta_n,s_{nt},i_t&\sim
+ \operatorname{Bernoulli}\{\sigma[a_{i_t}(\theta_n+s_{nt}-b_{i_t})]\},
+\end{align}
+where $\sigma(x)=(1+\exp(-x))^{-1}$ and $a_i>0$ and $b_i$ are calibrated item discrimination and difficulty. Fixed item parameters determine the measurement scale; the zero-mean stationary prior defines the deviation relative to the trait. A constant shift of $\theta$ compensated by the opposite shift in $s_t$ leaves the response likelihood unchanged. Priors and transition dynamics break this symmetry at the distributional level but do not guarantee that an individual trajectory is practically recoverable.
+
+For fixed Gaussian latent components with independent innovations, $\operatorname{Cov}(\xi_t,\xi_u)=1+\sigma_s^2\rho^{|t-u|}$. In long series the constant covariance can help separate stable from transient variation. Short series and $\rho$ close to one provide little such separation; the observable binary responses carry still less information. An estimated time-varying score may therefore be defensible even when the decomposition into trait and state is not.
+
+\subsection{Auxiliary response time}
+A response-time extension specifies, in seconds,
+\[
+ \log(T_{nt}/1\,\mathrm{s})=\mu_{i_t}-v_n+\lambda s_{nt}+\nu_{nt},\qquad
+ \nu_{nt}\sim N(0,\omega_{i_t}^2).
+\]
+Here $v_n$ is a stable speed factor and $\lambda$ describes a candidate state association. The population may have correlated stable speed and ability, represented by a bivariate normal prior. A signed or zero $\lambda$ is allowed; the model does not assert that longer time is always detrimental. In the fitted joint model, responses and times are conditionally independent given trait, state, speed and item parameters. Residual accuracy--time dependence and incorrect $\lambda$ are separate stress conditions. Conditional independence is an assumption to test rather than a consequence of joint modeling.
+
 \section{Methods}
-Use anchored item parameters and zero-mean stationary AR(1) state; assess identifiability and online grid filtering. Comparators: Static EAP and dynamic IRT with response time. Primary outcome: RMSE of simulated state trajectory difference. Independent evaluation seeds and participant-level validation are required.
-\section{Limitations}
-Novelty, sample size, ethics and empirical validity remain to be established. No diagnostic claims are made.
-\section{Results}
-No benchmark or empirical study has been executed.
+\subsection{Online estimator}
+Let $H_t$ contain completed responses and times through item $t$. With fixed population and bank parameters, the filtering distribution for $\theta,v,s_t$ obeys
+\begin{align}
+ p_t^-&=\int p(s_t\mid s_{t-1})p_{t-1}(\theta,v,s_{t-1})\,ds_{t-1},\\
+ p_t&=\frac{p(Y_t,T_t\mid \theta,v,s_t,i_t)p_t^-}
+ {\int p(Y_t,T_t\mid\theta,v,s_t,i_t)p_t^-\,d\theta\,dv\,ds_t}.
+\end{align}
+The response-only estimator removes the time likelihood and speed dimension. Discrete normalized quadrature with log likelihoods gives a low-dimensional reference implementation. Transition weights preserve probability mass at grid boundaries; resolution and truncation checks compare posterior means and coverage with a refined grid. All online estimates use only $H_t$. An offline backward smoother is analyzed separately as an upper-information reference, because using later observations during an online decision would constitute leakage.
+
+Marginal posterior means estimate $\theta$ and $s_t$ under squared error. The posterior covariance between them is reported, since two marginal credible intervals alone can conceal confounding. An auxiliary combined-score estimate uses the posterior distribution of $\xi_t$. A model with no state takes $\widehat s_t=0$, a meaningful null for state recovery, and a conventional static EAP estimates the combined ability as constant.
+
+\subsection{Simulation and comparison design}
+The prospective generator uses independent bank replicates of 120 anchored binary items with stratified difficulties and bounded positive discrimination. Every participant follows a shared item order within bank; order is randomized independently of their state. The primary condition specifies 40 responses, moderate persistence ($\rho=0.6$), nonzero stationary deviation ($\sigma_s=0.4$ trait units) and informative, noisy response times. Stress conditions vary series length (10, 20, 40, 80), persistence (0, 0.6, 0.95), state scale (0, 0.2, 0.4, 0.8), and item discrimination. A structured subset varies the response-time loading around zero, latent speed--ability correlation, unavailable times, item calibration error and residual serial dependence. Development settings are proposed rather than empirically calibrated; a screening factorial followed by prespecified challenge scenarios avoids interpreting only favorable cells.
+
+The comparison policies are static 2PL EAP with no state, response-only dynamic IRT with the same anchored items, and joint online dynamic IRT with response times. An offline smoother and an oracle with true parameter values apart from individual latent realizations diagnose numerical and information limits. Population parameters are estimated on synthetic development participants and frozen before evaluation; a known-parameter scenario isolates individual state recovery from calibration error. Evaluation participants, random innovations and a challenge item bank are distinct from tuning inputs. Simulated responses are shared across estimators so that differences are attributable to inference, not selection.
+
+\subsection{Estimands and evaluation}
+For $N$ independent simulated participants with trajectory length $T_n$ define
+\[
+ R_s(k)=\sqrt{\frac{1}{N}\sum_n \frac{1}{T_n}
+      \sum_{t=1}^{T_n}(\widehat s_{nt,k}-s_{nt})^2}.
+\]
+The participant-weighted estimand prevents those with longer trajectories from dominating. The primary contrast is $R_s(\mathrm{joint})-R_s(\mathrm{response\ only})$ at the prespecified primary setting. Negative differences favor including response time, but the state estimator must also outperform the zero-state benchmark to justify reporting $s_t$ separately. Secondary measures are stable-trait RMSE, combined-score RMSE, signed bias, marginal interval coverage and width, trait--state estimation-error correlation, and 95th-percentile online update latency. Coverage and error are also shown for early and late portions of the session. In the no-state condition, evaluate false apparent state variation by the magnitude of the fitted trajectory, not correlations with a constant zero target.
+
+Paired intervals resample complete participants and independent banks, preserving within-participant temporal dependence. Development-only replicate planning uses Monte Carlo intervals and an a priori precision target for the primary difference and calibration measures. Report all stress cells, including numerical failures. Before the confirmatory benchmark, specify a smallest useful improvement and a coverage tolerance; if joint filtering improves predictive accuracy but state recovery remains unacceptably imprecise, report only combined-score inference. The null and near-unit-root conditions are critical falsification tests rather than optional exceptions.
+
+\section{Reproducibility and future empirical interpretation}
+The implementation requires deterministic Python simulation and reference filtering with reproducible seeds, versioned bank parameters and explicit observation units. Unit tests cover the $\sigma_s=0$ reduction, stationary variance, probability normalization, missing time handling, grid refinement and causal-prefix equivalence (changing future observations cannot change earlier filtering results). A simulator-to-estimator test must recover true state on long, highly informative synthetic sequences before interpreting hard scenarios.
+
+The modeled deviation is an operational mathematical construct, not directly identified attention, fatigue or a diagnosis. Future human validation would require an independently manipulated task condition, reliable external state indicators, repeated sessions to identify baseline performance, and held-out participants. Alternative explanations including learning, fatigue, motor slowing and practice effects must be examined separately. Such a study is not required for the proposed computational feasibility analysis and has not been conducted.
+
+\section{Discussion}
+A successful benchmark would specify the observation density and state persistence under which individual state estimates are usable on an anchored measurement scale. A negative result would be equally informative: it would delineate the regime in which a simpler static or combined-trajectory estimator is more defensible. The simulated model cannot establish the validity of any cognitive-state interpretation in clinical or educational populations. No numerical results are reported at this conceptual stage.
 \printbibliography
 \end{document}

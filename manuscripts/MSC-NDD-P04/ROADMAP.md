@@ -14,3 +14,5 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: MAE najlepszego zamrożonego modelu jednoźródłowego minus MAE modelu dwuzródłowego. [Manuskrypt](main.tex), [formalny plan](study.yaml). Odrębność i wykonalność T01 nadal do odbioru; nie zmienia statusu naukowego ani zgód.
+
+2026-12-22: uzupełniono model, kryterium, estymand i plan kwalifikacji. Kraemer i in. (2003), DOI 10.1176/appi.ajp.160.9.1566, potwierdzają precedens integracji kontekstów; kandydacki wkład dotyczy benchmarku sparowanej predykcji przy niezależnym dwukontekstowym kryterium i ograniczeniach transportu. T01/HOLD bez zmiany.

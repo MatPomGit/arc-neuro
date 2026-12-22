@@ -14,3 +14,5 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: Częstość powrotów do celu na godzinę obserwowanej aktywności. [Manuskrypt](main.tex), [formalny plan](study.yaml). Odrębność i wykonalność T01 nadal do odbioru; nie zmienia statusu naukowego ani zgód.
+
+2026-12-22: rozwinięto kodeks, model i kontrast zdarzeniowy. Lillard i in. (2017), DOI 10.3389/fpsyg.2017.01783, oraz Kersna i in. (2025), DOI 10.3389/feduc.2025.1594556, stanowią precedens badań Montessori, nie dowód kontrastu powrotów. T01 wymaga kwalifikacji dostępności i praw oraz odrębnego odbioru metodologicznego.

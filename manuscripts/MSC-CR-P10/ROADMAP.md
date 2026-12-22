@@ -48,3 +48,5 @@ Podstawa: main `37b6a623b505f2b84caeb06e572eeb55f3fae542`; odczyt study.md, stud
 | MAR | [metoda](protocol/mar_t03.md), [kod](analysis/mar_t03.py), [wynik](results/mar_t03.txt) | IPW całego T2 i linearyzacja szkolna; 3/3 CI z prawdą nie kalibruje pokrycia |
 
 [Audyt końcowy projektu](protocol/audit_t03.md): GO do wstępnej oceny eksperckiej i przygotowania wniosku etycznego; DEFER realizacji i ukończenia T03. Projekt i zapisane QA zachowane, bez powtarzania obliczeń. Brak potwierdzenia zasobów, oceny ekspertów, kwalifikacji metod i środowiska, zgód, pilotażu i danych. Publiczny bank jest wyłącznie projektowy. ULS/IPW nie zastępują głównego kontrastu ITT i imputacji T02. Zachować PR #143, nie scalać ani przechodzić do T04. Wznowienie po nowych dowodach. Status PROSPECTIVE.
+
+22.12.2026: uzupełniono manuskrypt 0.1.6 o metodologię zgodną z T02/T03, bez zmian planu, powtarzania obliczeń lub realizacji. T03 PARTIAL/DEFER bez zmian; zasoby, kwalifikacja WLSMV i ocena ekspercka nadal wymagane.

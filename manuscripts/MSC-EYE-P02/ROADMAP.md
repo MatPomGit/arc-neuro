@@ -12,3 +12,5 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i study.yaml; bez zmiany statusu, odbioru T01 i zgód. Wymagana kwalifikacja referencji, planu i sprzętu przed akwizycją.
+
+2026-12-22: rozwinięto model metrologiczny, formalny kontrast selekcji, odrębność P01/P03 i plan symulacji. T01 pozostaje NOT_VERIFIED do audytu źródeł i kwalifikacji P01; T02 wymaga testów rankingu, braków, kalibracji i progu na rozłącznych zbiorach. Bez pomiarów.

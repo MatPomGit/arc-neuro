@@ -14,3 +14,5 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: Przyrost predykcji niezależnie kodowanego powrotu do zadania. [Manuskrypt](main.tex), [formalny plan](study.yaml). Odrębność i wykonalność T01 nadal do odbioru; nie zmienia statusu naukowego ani zgód.
+
+2026-12-22: opracowano formalny kontrast i warunkową architekturę. Precedens brakujących modalności Neverova i in. (2016), DOI 10.1109/TPAMI.2015.2461544, nie potwierdza trafności w NDD. T01 nadal do pełnego odbioru źródeł i proweniencji; bez zmiany statusu.

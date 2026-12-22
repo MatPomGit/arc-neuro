@@ -6,8 +6,8 @@
 
 **Przedmiot:** Długotrwałe używanie agenta jako regulatora emocji a własne strategie samoregulacji.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Proponowany wynik główny:** Liczba odrębnych samodzielnie rozpoczętych kategorii strategii w tygodniu t+1; kontrast wewnątrzosobniczy na 10 pp użycia AI w tygodniu t.
+- **Zakres i odrębność:** Naturalny repertuar regulacji emocji, odrębny od eksperymentalnej adaptacji trudności P16; źródła i granice w ROADMAP.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AR-P16`.
 
@@ -34,3 +34,5 @@
 Źródłowe materiały rozwija publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); oryginalny identyfikator `XR-IDEA-18`.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+22.12.2026: opisano formalny model, kandydacki dzienniczek, kwalifikację rubryki, obserwowalność okazji i plan symulacji. [Manuskrypt](main.tex); niezamrożone, bez danych.

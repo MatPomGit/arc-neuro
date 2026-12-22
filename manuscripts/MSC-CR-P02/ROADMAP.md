@@ -31,3 +31,5 @@ Decyzja: **GO dla dalszego projektowania T02–T03; NO-GO dla rekrutacji, akwizy
 Kryterium T01: macierz i decyzja GO/NO-GO spełnione w zakresie dostępnych źródeł i projektowania; status naukowy PROSPECTIVE bez zmian. T02 odblokowane do opracowania protokołu, nie do rozpoczęcia badania.
 
 Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex oraz study.yaml. Wymagane niezależna kwalifikacja, plan/symulacja i odbiór przed zamrożeniem; bez danych, zgód i nowego wyniku.
+
+2026-12-22: rozwinięto konstrukty, H1 dwustronną, model ANCOVA, kandydackie formy, kontrolę MAR/MNAR i plan symulacji. T02 READY do odbioru po pełnej kwalifikacji; T03 wymaga rzeczywistych materiałów i testów. Bez wyników i zmian zgód.

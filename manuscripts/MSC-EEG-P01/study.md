@@ -27,6 +27,8 @@
 
 ## Proweniencja i warunki realizacji
 
-Źródłowe materiały rozwija publiczny projekt [`eeg-neurolyze`](https://github.com/MatPomGit/eeg-neurolyze); oryginalny identyfikator `software-methods`.
+Źródłowe materiały rozwija publiczny projekt [`app-eeg-neurolyze`](https://github.com/MatPomGit/app-eeg-neurolyze); oryginalny identyfikator `software-methods`.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+22.12.2026: opisano formalny estymator Welcha i kontrakty numeryczny, archiwalny i BIDS według przypiętego kodu. Historia 18 przypadków pozostaje bez zmian; brak nowego replay, walidacji sprzętu i BIDS.

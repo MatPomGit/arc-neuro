@@ -32,3 +32,5 @@
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+22.12.2026: uzupełniono manuskrypt o formalizację istniejących kryteriów czasu i kontrastów, porównanie z NDD-P01 oraz warunkową ocenę wykonalności. DEFER pozostaje; T1 PARTIAL, T2–T5 bez GO. Nie ustalono N i nie uruchamiano akwizycji.

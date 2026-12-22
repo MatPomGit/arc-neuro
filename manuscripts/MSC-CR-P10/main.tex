@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.5, 13.12.2026}
+\date{Szkic naukowy, wersja 0.1.6, 22.12.2026}
 
 \begin{document}
 
@@ -32,7 +33,7 @@ Projekt dotyczy związku między etapem edukacji a odroczonym transferem samodzi
 
 \section{Wprowadzenie}
 
-Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. Badanie tego związku wymaga odróżnienia badanego konstruktu od sposobu jego pomiaru i od źródeł zmienności związanych z kontekstem. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+Samodzielny osąd obejmuje ocenę wiarygodności źródeł, adekwatności danych, poprawności wnioskowania oraz uzasadnienie decyzji bez bieżącego wsparcia narzędzia. Wynik uzyskany podczas pracy z AI nie przesądza o utrwaleniu umiejętności. Bastani i współpracownicy (2025) w eksperymencie z uczniami szkół średnich rozdzielili wykonanie matematyczne przy dostępie do tutorów generatywnych od późniejszego samodzielnego wykonania; konstrukcja pomocy miała znaczenie dla obu wyników. Kestin i współpracownicy (2025) porównali specjalnie zaprojektowanego tutora AI z aktywnym uczeniem w akademickim kursie fizyki. Porównanie tych dwóch publikacji nie identyfikuje wpływu wieku lub etapu edukacji, ponieważ różnią się narzędziem, zadaniami, populacją i komparatorem. P10 projektuje jednolity eksperyment dla dwóch szkolnych etapów, a nie syntezę niespójnych efektów z odrębnych prób.
 
 \subsection{Transfer między terminami a porównywalność skali}
 Barnett i Ceci (2002) ujmują odległość transferu jako wielowymiarową: zmiana terminu, zmiana treści i zmiana kontekstu to różne osie. W P10 nowa forma i odstęp czasu nie są same w sobie dowodem dalekiego transferu. Zależność od etapu edukacji można interpretować dopiero wtedy, gdy wynik odroczony ma porównywalne znaczenie w obu grupach i formach. Dlatego kwalifikacja psychometryczna stanowi warunek interpretacji, a nie ocenę skuteczności warunku AI.
@@ -48,16 +49,53 @@ Plan obejmuje randomizację 1:1 wewnątrz klas, pomiar wyjściowy bez AI oraz po
 \subsection{Przebieg trzech terminów}
 T0 i T1 przypadają na dzień 0, a T2 na dzień 14 z tolerancją dwóch dni. T0 i T2 obejmują równoległe formy A/B bez AI; T1 obejmuje wspólną treść lekcji, z kontrolowanym wsparciem AI tylko w przypisanym ramieniu. Zaplanowano współrównoważenie kolejności form oraz przydział w obrębie klas. Każda forma ma 12 pozycji. Nieudzielenie decyzji oznacza brak pozycji; zaznaczenie poprawnej decyzji bez adekwatnego uzasadnienia nie jest brakiem, lecz wynikiem częściowym. Publiczny bank jest materiałem projektowym, a nie zabezpieczonym bankiem przyszłego badania.
 
+\subsection{Bank, interwencja i przydział}
+Każda forma ma po trzy pozycje w czterech domenach: wiarygodność źródła, adekwatność dowodu, rozpoznanie błędu wnioskowania, wybór i uzasadnienie decyzji. Rubryka przyznaje 0 za błędną decyzję, 1 za poprawną decyzję bez odpowiedniego uzasadnienia (również przy pustym uzasadnieniu), 2 za poprawną decyzję i adekwatne uzasadnienie. Brak decyzji jest brakiem pozycji. Wynik $R_{it}=\sum_{j=1}^{12}r_{ijt}\in[0,24]$ wyznacza się tylko przy wszystkich 12 ocenach. Koderzy nie znają warunku, etapu ani terminu; losowo co najmniej 20\% odpowiedzi zostanie zakodowanych podwójnie, niezależnie przed uzgodnieniem. Raportowana będzie ważona kappa i przedział 95\%; orientacyjny próg 0,70. Publiczne 24 winiety są bankiem projektowym, a nie dopuszczonym zabezpieczonym testem. Przed pilotażem potrzebne są nowe kontrolowane warianty i ocena co najmniej dwóch ekspertów.
+
+W każdej klasie przydział do czterech kombinacji AI/AB, AI/BA, CTRL/AB, CTRL/BA jest zrównoważony blokami po cztery. Reszty 1 i 3 losuje się bez zwracania, dla reszty 2 losuje się parę przekątną, zapewniając różnicę liczebności ramion i sekwencji najwyżej jeden. T0 i T2 trwają po 25 minut, T1 30 minut. Lekcja zawiera cztery bloki po pięć minut, każdy z minutą lektury, dwiema minutami namysłu i dwiema minutami samodzielnej odpowiedzi. Oba ramiona otrzymują identyczną treść oraz statyczne pytania namysłu. W ramieniu AI uczeń może w oknie namysłu dwukrotnie poprosić o krótką wskazówkę (maksymalnie osiem w ośmiu minutach dostępu). Do modelu trafia wyłącznie statyczny opis fikcyjnego przypadku i pytanie, nigdy odpowiedź lub identyfikator ucznia. Każda wskazówka wymaga zatwierdzonej kontroli, a brak bezpiecznej odpowiedzi w limicie czasu oznacza awarię, nie zmianę warunku. Jest to kontrast dostępu do wyjaśniającej pomocy AI versus samodzielny namysł na tej samej lekcji, a nie izolacja efektu samej etykiety narzędzia.
+
+Zaślepienie uczestnika nie jest możliwe, lecz ocena wyniku pozostaje niezależna od logów wierności. Rejestr wierności obejmie przydział, czas, liczbę próśb i zaakceptowanych wskazówek, awarie, kontaminację oraz wcześniejsze zakończenie sesji. Nieużycie AI nie jest naruszeniem protokołu. Nie wyklucza się osób na podstawie dawki; identyfikacja efektu przydziału ma charakter ITT. Pilotaż psychometryczny jest odrębnym projektem bez T1 i AI. Wymaga oddzielnych zgód i zabezpieczeń dla obu grup małoletnich, minimalizacji danych, dobrowolności i możliwości przerwania; nie udostępnia się prowadzącym wyników indywidualnych.
+
+\subsection{Warunki wspólnej skali}
+W pilotażu z sekwencją AB/BA ocena równoważności średnich form wykorzystuje TOST osobno dla każdego etapu, z marginesem $\pm0{,}20$ wspólnego SD. Przedział 90\% musi całkowicie mieścić się w marginesie w obu etapach; uwzględnia się okres, sekwencję, zależność wyników osoby i szkoły. Orientacyjne dodatkowe kryteria to nie więcej niż 15\% na krańcach skali oraz omega co najmniej 0,70 dla formy i etapu. Nieistotność różnicy nie jest dowodem równoważności. Model ordinalny ma odrębne bloki współobserwowanych wskaźników dla sekwencji, kotwice tej samej pozycji i wspólny rozkład bazowy między losowanymi sekwencjami. Plan zakłada kwalifikację modelu konfiguralnego, wspólnych progów, ładunków i parametrów lokalizacji; wskazania spadku CFI ponad 0,010 i wzrostu RMSEA ponad 0,015 są orientacyjne i wolno je stosować wyłącznie przy zakwalifikowanym estymatorze. W badaniu głównym potrzebna jest też ocena różnicowego funkcjonowania pozycji względem warunku. Model diagnostyczny nie zastępuje głównego wyniku sumarycznego. Brak porównywalności oznacza DEFER, chyba że przed badaniem głównym ponownie zwaliduje się uzasadnioną wspólną skalę i przeliczy moc.
+
 \section{Plan analizy}
 
 Plan analityczny obejmuje wielopoziomową ANCOVA z interakcją warunku i etapu, korektą poziomu bazowego oraz uwzględnieniem klas i szkół. Główny kontrast ITT to różnica efektów pomiędzy etapami na wspólnej skali wynikowej. Planowanie mocy jest warunkowe względem założeń o odpływie, korelacji bazowej i heterogeniczności efektu między klasami; wybrano warunkowo efekt interakcji 0,25 SD wspólnej skali T0, jako kompromis między czułością na umiarkowanie mały efekt a wykonalnością, nie jako oszacowanie empiryczne. Przy 0,15 SD plan niezależnych klas w scenariuszu referencyjnym wymagałby 5952 uczniów, przy 0,35 SD 1152, a przy 0,25 SD 2160. Rozszerzenie uwzględniające odmowy i szkoły wymaga referencyjnie 48 szkół głównych i 2592 oczekiwanych randomizowanych uczniów. Dla niezależnego pilotażu psychometrycznego referencyjnie 34 szkoły i 1224 oczekiwanych uczniów przed odpływem. Warunkowe cele rekrutacyjne po zaokrągleniu w górę to odpowiednio 2600 i 1240 (3840 łącznie), przy osobnej weryfikacji liczby niezależnych szkół, klas i pełnych par; zaokrąglenie nie potwierdza mocy. Realizację odracza się do potwierdzenia tych zasobów. Nie zastępuje się interakcji testami podgrup ani nie podwyższa zakładanego efektu dla obniżenia kosztu. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników empirycznych. Obliczenia planistyczne oraz syntetyczne testy modelu pomiarowego służą wyłącznie ocenie technicznej, nie stanowią dowodu równoważności pomiaru. Główny wynik to suma 12 pozycji w T2 na wspólnej skali SD pomiaru bazowego, a diagnostyka latentna nie zastępuje kontrastu ITT. Do diagnostyki ordinalnej wybrano warunkowo WLSMV w zakwalifikowanej implementacji Python obsługującej planowany układ braków strukturalnych i zależności szkolne; prototyp ULS nie jest zamiennikiem inferencyjnym. Jeżeli nie można zakwalifikować estymatora lub obronić wspólnej skali, odracza się porównanie etapów. W głównej analizie brak choć jednej pozycji oznacza brak sumy, wielopoziomowa imputacja MAR obejmuje zarówno niepełne T0, jak i brak T2 z zachowaniem interakcji i zakresu punktacji; analiza pełnych przypadków i przesunięcia MNAR są wrażliwością. Brak kwalifikacji implementacji nie uprawnia do prostego zastąpienia braków zerami.
 
+\subsection{Estymand, model i niepewność}
+Przyjmując $G_i=1$ dla etapu ponadpodstawowego i $A_i=1$ dla przydziału AI, główny estymand obejmuje
+\[
+ \Delta= E[Y_2(1)-Y_2(0)\mid G=1]-
+ E[Y_2(1)-Y_2(0)\mid G=0].
+\]
+$Y_2$ wyrażono na skali jednego wspólnego SD pomiaru T0, nie osobnych skal dla grup. Model planu T02 można zapisać jako
+\[
+ Y_{2i}=\alpha+\beta_A A_i+\beta_G G_i+\beta_{AG}A_iG_i+
+ \gamma Y_{0i}+\xi Y_{0i}G_i+\zeta S_i+
+ u_{sc}+b_{sc}A_i+\varepsilon_i,
+\]
+gdzie $S_i$ oznacza sekwencję form, $(u_{sc},b_{sc})$ wyraz wolny i nachylenie warunku dla klasy $c$ w szkole $s$. Struktura błędu musi uwzględniać zależność szkolną. Przy nierównych klasach standaryzuje się efekty po uczniach, nie po jednakowo ważonych klasach. Dwustronny 95-procentowy przedział oraz test $\alpha=0{,}05$ dotyczą interakcji. Przy osobliwym modelu alternatywą z protokołu jest ANCOVA z efektami stałymi klas, interakcją i korektą CR2/Satterthwaite na najwyższym poziomie niezależności, bez kolinearnego głównego efektu etapu.
+
+Analiza braków wykorzystuje 50 wielopoziomowych imputacji MAR ograniczonych do skali 0--24, z zachowaniem przydziału, etapu, interakcji, sekwencji, klastrów i dostępnych predyktorów braków. Łączenie według reguł Rubina; analiza kompletnych przypadków i pattern-mixture z przesunięciami brakujących wyników T2 o $\pm0{,}20$ i $\pm0{,}50$ SD osobno w komórkach to analizy wrażliwości. Nie imputuje się strukturalnie nieobserwowanych wskaźników w ordinalnej diagnostyce pomiaru. Utrata całych klas/szkół wymaga oddzielnej oceny. Nie zastępuje się modelu głównego prototypem ULS lub ograniczonym IPW, który dotyczył wyłącznie technicznej diagnostyki pilotażu.
+
+\subsection{Wzór planistyczny i granice wykonalności}
+W zapisanej deterministycznej kalkulacji przyjęto po $K$ niezależnych klas na etap, 24 uczniów na klasę, $n=\lfloor12(1-l)\rfloor$ zachowanych na ramię przy odpływie $l$, ICC $\rho$, korelacji bazowej $r$ i SD losowego efektu interwencji $s_b$. Warunkowo
+\[
+ v=(1-\rho)(1-r^2),\quad
+ \mathrm{SE}(\widehat\Delta)=
+ \sqrt{\frac{2(2v/n+s_b^2)}{K}}.
+\]
+Moc przybliżono rozkładem niecentralnym t z $2K-2$ stopniami swobody. Wewnątrzklasowa randomizacja powoduje znoszenie interceptu klasy w zrównoważonym kontraście; nie jest to mnożnik typowy dla randomizacji całych klas. Dla efektu planistycznego 0,25 SD w zapisanych trzech scenariuszach uzyskano 1392, 2160 oraz 3840 uczniów przed odpływem. To obliczenia warunkowe; rozszerzenie o szkoły i odmowy doprowadziło do scenariusza 2600 + 1240 (główna próba i niezależny pilotaż). Nie potwierdzono zasobów ani niezmienniczości. Nie powtarzano kalkulacji, nie zwiększano założonego efektu w celu ograniczenia kosztów.
+
 \section{Sprawdzenia syntetyczne przed badaniem}
 Sprawdzono 24 pozycje oraz przydział w 50 syntetycznych klasach obejmujących 650 fikcyjnych uczniów (\texttt{results/qa\_t03.txt}). W osobnej kontroli na danych syntetycznych sprawdzono maski braków strukturalnych i rangę macierzy w modelach z różnymi ograniczeniami (\texttt{results/identification\_t03.txt}). Pełna ranga wystąpiła w badanym wariancie zakotwiczonym i powiązanym; nie zastępuje jednak obserwacyjnego sprawdzenia niezmienniczości ani rzetelności form. Nie przeprowadzono badania szkolnego.
 
+Zapisane kontrole techniczne prototypu ULS i IPW obejmowały odpowiednio 230 parametrów z RMSE 0,041121 oraz trzy syntetyczne przedziały pokrywające prawdę (3/3). Nie są to skalibrowane testy inferencyjne ani wystarczająca liczba powtórzeń do oszacowania pokrycia. Pełne wyniki i ograniczenia zachowano w istniejących plikach \texttt{results/estimate\_t03.txt} i \texttt{results/mar\_t03.txt}; nie wykonywano nowych przebiegów. Brak zakwalifikowanej implementacji WLSMV w Pythonie, oceny ekspertów i zasobów pozostawia realizację w DEFER.
+
 \section{Wyniki}
 
-Na tym etapie nie przedstawiono wyników empirycznych ani wyników analiz. Zostaną one przedstawione po uzyskaniu i weryfikacji materiału badawczego.
+Nie uzyskano materiału empirycznego ani oszacowania interakcji. Wyżej opisane wyniki mają wyłącznie charakter planistyczny i syntetyczny.
 
 \section{Dyskusja i ograniczenia}
 
@@ -72,6 +110,10 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 \section*{Bibliografia}
 
 Barnett, S. M., \& Ceci, S. J. (2002). When and where do we apply what we learn? A taxonomy for far transfer. \textit{Psychological Bulletin, 128}(4), 612--637. \url{https://doi.org/10.1037/0033-2909.128.4.612}.
+
+Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakc{\i}, Ö., \& Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. \textit{PNAS, 122}(26), e2422633122. \url{https://doi.org/10.1073/pnas.2422633122}.
+
+Kestin, G., Miller, K., Klales, A., Milbourne, T., \& Ponti, G. (2025). AI tutoring outperforms in-class active learning: An RCT introducing a novel research-based design in an authentic educational setting. \textit{Scientific Reports, 15}, 17458. \url{https://doi.org/10.1038/s41598-025-97652-6}.
 
 \end{document}
 

@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.1}
+\date{Szkic naukowy, wersja 0.1.2 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -26,20 +27,23 @@
 
 \begin{abstract}
 
-Praca dotyczy zagadnienia „Językowa dyfuzja norm w sieciach społecznych z AI”. Tekst systematyzuje uzasadnienie, hipotezy i sposób weryfikacji zagadnienia. Pierwszorzędowym wskaźnikiem jest sparowana różnica końcowej częstości wariantu docelowego przy włączonym i wyłączonym wpływie sąsiadów. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+Zmianę częstości użycia wariantu językowego w sieci mogą generować transmisja między sąsiadami, wspólna ekspozycja na AI oraz podobieństwo połączonych użytkowników. Zaproponowano minimalny, binarny model aktualizacji logistycznej, w którym bezpośrednia ekspozycja i wpływ sąsiadów mają odrębne parametry. Pierwszorzędowy estymand obejmuje sparowaną różnicę końcowej adopcji przy włączeniu wpływu, przy zachowaniu tego samego grafu, ekspozycji i strumieni losowych. Zaplanowano porównanie topologii, warunków zerowych, homofilii i skorelowanej ekspozycji oraz kontrolę niepewności Monte Carlo. Model nie jest skalibrowany empirycznie.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Postawy społeczne, przywiązanie i normy moralne wymagają rozróżnienia deklaracji, zachowania i sytuacji społecznej. Analiza zagadnienia „Językowa dyfuzja norm w sieciach społecznych z AI” wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+Norma językowa jest tu rozumiana jako obserwowalna konwencja użycia: wybór jednego z dwóch równoważnych semantycznie sposobów sformułowania wypowiedzi przy takim samym kontekście. Przyjęcie oznacza użycie wariantu, nie internalizację norm moralnych, aprobatę ani zmianę przekonań. W modelu syntetycznym ten wybór ma jawny stan binarny. Pomiar empiryczny wymagałby zdefiniowania jednostki tekstu, kwalifikowanych kontekstów, słownika wariantów i trafności kodowania. Nie należy utożsamiać częstości wariantu ze zmianą postawy społecznej.
 
 
 Eksperyment sieciowy Centoli (2010) pokazał, że sposób rozmieszczenia kontaktów społecznych może zmieniać dyfuzję zachowania w kontrolowanym środowisku internetowym. Nie wynika z tego, że w obserwowanej sieci współwystępowanie wypowiedzi dowodzi wpływu sąsiedzkiego. Wspólne komunikaty mogą docierać do wielu osób bez transmisji przez krawędzie, a homofilia może powodować podobieństwo już w momencie formowania więzi. Perswazja w indywidualnych rozmowach z LLM opisana przez Salviego i współpracowników (2025) stanowi uzasadnienie wyodrębnienia bezpośredniej ekspozycji, nie źródło kalibracji parametrów sieciowych.
 
+\subsection{Wieloznaczność mechanizmów dyfuzji}
+Shalizi i Thomas (2011) formalnie analizowali problem nierozróżnialności transmisji i latentnej homofilii w danych obserwacyjnych. Podobieństwo w sieci może powstać dlatego, że użytkownicy wybierają podobnych rozmówców, a nie dlatego, że przejmują od nich własności języka. Agarwal i współautorzy (2025) uzyskali przesłanki homogenizacji stylu przy sugestiach AI w kontrolowanych zadaniach pisarskich. Wspólna ekspozycja może więc zmieniać rozkład wariantów niezależnie od transmisji przez krawędzie. Projekt nie wprowadza pierwszego modelu dyfuzji w sieci, lecz sprawdza, kiedy te mechanizmy generują podobne końcowe rozkłady oraz ile wnosi modelowe przełączenie samego wpływu. P03 nie estymuje efektu rzeczywistej interwencji na zdolność osądu P02 ani jakości argumentów P11. Nie wymaga generowania tekstów ani danych użytkowników do kwalifikacji symulacji.
+
 \section{Cel i pytania badawcze}
 
-Celem pracy jest weryfikacja hipotez dotyczących zagadnienia „Językowa dyfuzja norm w sieciach społecznych z AI”. Pierwszorzędowym wskaźnikiem jest sparowana różnica końcowej częstości wariantu docelowego przy włączonym i wyłączonym wpływie sąsiadów. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Pytanie główne dotyczy wartości marginalnego efektu przełączenia wpływu sąsiedzkiego przy niezmienionej ekspozycji AI i inicjalizacji. H1 ma charakter modelowy: wielkość i kierunek kontrastu zależą od parametrów zanurzenia sieci w wariancie docelowym, ekspozycji i topologii. Nie zakłada się uniwersalnie dodatniego efektu. W konkretnym scenariuszu zerowym ($\beta_S=0$ w obu ramionach) identyczne strumienie losowe muszą dać identyczne trajektorie. Pytanie wtórne dotyczy podobieństwa trajektorii i segregacji wariantów generowanych przez różne mechanizmy.
 
 \section{Materiał i metody}
 
@@ -49,12 +53,38 @@ Plan zakłada symulację rozpowszechniania norm w sieciach o stałej topologii, 
 \subsection{Poziomy generowania danych}
 Krawędź określa możliwość ekspozycji na wariant przyjęty przez sąsiada. Węzeł i iteracja wyznaczają obserwację procesu, ale nie stanowią niezależnej replikacji. Sparowanie dotyczy całej sieci i niezależnej inicjalizacji: stan początkowy, ekspozycja na AI i strumień losowy są wspólne w parze, a wpływ sąsiadów jest włączony tylko w jednej wersji. Różnica końcowego udziału wariantu dotyczy więc tego modelowego przełączenia, nie efektu zmiany rzeczywistej sieci społecznej.
 
+\subsection{Formalny model minimalny}
+Sieć $G=(V,E)$ o $N$ węzłach jest nieskierowana, bez pętli własnych i stała w czasie. Stopień węzła $d_i$ określa liczbę sąsiadów. Stan $Y_{it}\in\{0,1\}$ oznacza przyjęcie wariantu w chwili $t$. Bezpośrednia ekspozycja $A_{it}\in\{0,1\}$ jest przydzielanym syntetycznie bodźcem AI, nie przewidywaniem pochodzenia tekstu. Dla $d_i>0$:
+\[
+ S_{it}=\frac1{d_i}\sum_{j:(i,j)\in E}Y_{j,t},\quad
+ \tilde S_{it}=S_{it}-1/2.
+\]
+Dla węzłów izolowanych przyjmuje się $\tilde S_{it}=0$ (brak wpływu). Aktualizacja synchroniczna ma postać
+\[
+ q_{i,t+1}=\sigma(b_0+b_X X_i+b_PY_{it}+b_A A_{it}+b_S \tilde S_{it}),
+ \quad Y_{i,t+1}=\mathbb 1(U_{it}<q_{i,t+1}),
+\]
+gdzie $\sigma(x)=(1+\exp(-x))^{-1}$, $X_i\in\{0,1\}$ to wcześniej przydzielona cecha grupowa, a $U_{it}$ to niezależna zmienna jednostajna. Centrowanie wpływu pozwala odróżnić przewagę wariantu w otoczeniu od stałego dodatkowego przesunięcia logitu; przy większości wariantu alternatywnego może zmniejszać przyjęcie celu. $b_P$ reprezentuje zależność od poprzedniego stanu, nie trwałość przekonań. Bezpośrednia ekspozycja i wpływ sąsiadów nie są identyfikowalne z samych rozkładów przyjęcia, lecz w symulacji parametry są jawne i kontrolowane.
+
+\subsection{Topologie i warianty generatora}
+Kandydacki benchmark obejmuje $N=200$ węzłów i $T=50$ kroków, przy średnim oczekiwanym stopniu około 8: graf Erdősa--Rényiego z $p=8/(N-1)$, graf małego świata z początkowym pierścieniem stopnia 8 i prawdopodobieństwem przepięcia 0,1 oraz dwublokowy graf stochastyczny o analogicznym oczekiwanym stopniu. W ostatnim modelu $X_i$ identyfikuje dwie równoliczne grupy, a kandydackie $p_{\rm in}=0{,}06$, $p_{\rm out}=(8-99p_{\rm in})/100=0{,}0206$. Różnice stopnia i liczba izolowanych węzłów są raportowane, nie wymusza się spójności przez usuwanie grafów. Homofilia odpowiada jednoczesnemu uzależnieniu prawdopodobieństwa krawędzi i preferencji wyjściowych od $X_i$; dodatkowy scenariusz przyjmuje inicjalizację o różnych częstościach w grupach, zachowując ten sam graf w parze.
+
+W scenariuszach bazowych przyjmuje się kandydacko $b_0=-0{,}5$, $b_P=1$, $b_X=0$, $b_A\in\{0,1\}$, $b_S\in\{0,1,2\}$ oraz niezależną ekspozycję Bernoullego z prawdopodobieństwem 0,3. Początkowa częstość wariantu jest generowana z Bernoullego o parametrze 0,2, 0,5 lub 0,8. Siatka nie reprezentuje efektów z literatury empirycznej. Cztery podstawowe kombinacje mechanizmów to $b_A=b_S=0$, tylko $b_A>0$, tylko $b_S>0$ oraz oba dodatnie. W alternatywie wspólnej ekspozycji wszyscy członkowie grupy w chwili $t$ otrzymują wspólną zmienną Bernoullego zamiast niezależnych bodźców, z zachowaniem identycznego prawdopodobieństwa marginalnego. Dla homofilii symetrycznej stosuje się odrębne preferencje wyjściowe i niezerowy $b_X$, z kontrolą wspólnej ekspozycji oddzielnie. Porównanie $b_S$ z zerem wewnątrz każdej konfiguracji wykorzystuje dokładnie te same $G,X,Y_0,A,U$. Zmienia się wyłącznie współczynnik wpływu; pozostają te same równoległe losowania także wtedy, gdy trajektorie się rozchodzą.
+
 \section{Plan analizy}
 
 Proponowany plan analityczny: analiza parametrów dyfuzji, topologii i reprodukowalności symulacji. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
 
 \subsection{Decyzja metodologiczna}
 Ujednolicono estymand z decyzją T01: różnica końcowej częstości wariantu docelowego w sparowanych niezależnych sieciach z wpływem sąsiadów i bez wpływu, przy identycznej ekspozycji AI i stanie początkowym. Trajektoria częstości i bezwzględna różnica między zdefiniowanymi grupami są wtórne; segregacja wariantów nie jest polaryzacją postaw. Model minimalny: synchroniczna binarna aktualizacja logistyczna z osobnymi predyktorami ekspozycji AI, poprzedniego stanu i udziału sąsiadów stosujących wariant. Warunki zerowe: brak obu mechanizmów, wyłącznie ekspozycja na AI, wyłącznie wpływ sąsiadów oraz oba mechanizmy; wspólna ekspozycja grupowa i homofilia jako alternatywne generatory. Sieci pozostają stałe w trakcie przebiegu. Niezależne ziarna generatora sieci wyznaczają jednostki analizy, a w parach stosuje się wspólne liczby losowe. Przed główną symulacją ustalić końcowy krok, siatkę parametrów i liczbę sieci według precyzji Monte Carlo; nie dobierać ich według kierunku efektu. Wnioskowanie ogranicza się do modelu.
+
+\subsection{Estymand, precyzja i analiza wrażliwości}
+Dla replikacji sieci $r$ i warunku $s$ udział docelowego wariantu wynosi $p_{rs}(t)=N^{-1}\sum_i Y_{ri,t}^{(s)}$. Główny kontrast scenariusza $\hat\Delta=R^{-1}\sum_r D_r$ z $D_r=p_{r,1}(T)-p_{r,0}(T)$ opisuje efekt włączenia wpływu w określonym generatorze sieci. Standardowy błąd Monte Carlo to $s_D/\sqrt R$; 95-procentowy przedział wykorzystuje rozkład t po niezależnych sparowanych replikacjach. Przed głównym benchmarkiem niezależna seria 200 replikacji na konfigurację służy wyłącznie oszacowaniu odchylenia $s_D$; kandydacki cel połowy szerokości PU 0,01 daje $R=\lceil(1{,}96s_D/0{,}01)^2\rceil$, zaokrąglone w górę do 200, z minimum 200 i limitem zasobów 10000. Jeżeli szacowana precyzja nie jest osiągalna w limicie, raportuje się rzeczywistą niepewność, nie określa jej jako spełnioną. Ziarna serii głównej muszą być niezależne od serii planistycznej; deterministyczny scenariusz zerowy ma $\hat\Delta=0$, bez pozornej niepewności Monte Carlo. Wszystkie kombinacje składowych siatki są raportowane, bez selekcji korzystnego znaku. Nie traktuje się tysięcy węzłów ani powtarzanych chwil jako niezależnych sieci.
+
+Miara wtórna $B_r(t)=|\bar Y_{X=1}(t)-\bar Y_{X=0}(t)|$ opisuje rozdzielenie częstości między wcześniej zdefiniowanymi grupami. Wymaga obu niepustych grup. Trajektorie $p(t)$ i $B(t)$ odczytuje się jako opisy procesu, nie serię niezależnych testów. Analiza wrażliwości obejmuje wielkość grafu 100 i 400, inne stany początkowe, horyzont 25 i 100, gęstość i alternatywę z niesynchroniczną aktualizacją, wyłącznie w uprzednio określonych scenariuszach. W szczególności końcowe udziały zbliżone w przypadku wspólnej ekspozycji i transmisji nie są dowodem równoważnych mechanizmów.
+
+\subsection{Weryfikacja implementacji}
+Dedykowane testy Python przed głównymi przebiegami obejmą graf bez krawędzi, symetrię etykiet w warunku z odpowiednio odwróconymi parametrami i stanami, przypadek $b_S=0$ w obu ramionach, brak ekspozycji, dokładną jednokrokową propagację na małym grafie i brak aktualizacji sekwencyjnej w wariancie synchronicznym. Należy sprawdzić, czy generowanie topologii, inicjalizacji, ekspozycji i aktualizacji wykorzystuje rozdzielne strumienie seedów i czy replay pary zachowuje identyczny wynik. Manifest ma zawierać parametry, definicję topologii, ziarna, wersje kodu i środowiska, liczbę replikacji oraz jawny rejestr awarii. Nie przeprowadzono tych symulacji na tym etapie.
 
 \section{Wyniki}
 
@@ -78,8 +108,10 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
+\hangindent=1.27cm Agarwal, D., Naaman, M., \& Vashistha, A. (2025). AI suggestions homogenize writing toward Western styles and diminish cultural nuances. \textit{Proceedings of the CHI Conference on Human Factors in Computing Systems}. \url{https://doi.org/10.1145/3706598.3713564}\par
 \hangindent=1.27cm Centola, D. (2010). The spread of behavior in an online social network experiment. \textit{Science, 329}(5996), 1194--1197. \url{https://doi.org/10.1126/science.1185231}\par
 \hangindent=1.27cm Salvi, F., Horta Ribeiro, M., Gallotti, R., \& West, R. (2025). On the conversational persuasiveness of GPT-4. \textit{Nature Human Behaviour, 9}, 1645--1653. \url{https://doi.org/10.1038/s41562-025-02194-6}\par
+\hangindent=1.27cm Shalizi, C. R., \& Thomas, A. C. (2011). Homophily and contagion are generically confounded in observational social network studies. \textit{Sociological Methods \& Research, 40}(2), 211--239. \url{https://doi.org/10.1177/0049124111404820}\par
 }
 
 \end{document}

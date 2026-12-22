@@ -6,7 +6,7 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "The proposed method improves the primary outcome relative to prespecified comparators.",
+      "statement": "At the primary simulation condition the calibrated mixture yields lower ability RMSE than ungated joint fusion.",
       "status": "proposed"
     }
   ],
@@ -20,14 +20,21 @@
     "primary": {
       "name": "RMSE of theta difference at matched item budget",
       "unit": "latent scale",
-      "definition": "RMSE of theta difference at matched item budget"
+      "definition": "Gated minus ungated joint ability RMSE at 20 matched items, nominal corruption and calibrated reliability; all initiated participants."
     },
-    "secondary": []
+    "secondary": [
+      "Bias",
+      "95% interval coverage and width",
+      "Quality-stratum RMSE",
+      "Brier score of reliability calibration",
+      "Computation time"
+    ]
   },
   "analysis": {
     "methods": [
-      "Calibrated mixture likelihood q times signal plus (1-q) times noise; marginalize missing gaze and assess informative missingness.",
-      "Comparators: 2PL EAP, response-time model, ungated multimodal fusion"
+      "Anchored 2PL, lognormal response times, duration-offset negative-binomial counts; calibrated normalized signal/noise mixture.",
+      "Response-only, accuracy/time, ungated, gated, hard cutoff and label oracle comparisons.",
+      "Independent calibration/tuning and challenge banks; paired hierarchical bootstrap; informative missingness and miscalibration sensitivity."
     ],
     "validation": "Independent development and evaluation seeds; empirical participant-level splits; no frozen protocol."
   },

@@ -38,3 +38,7 @@ Końcowy audyt projektu T03: rozdzielenie estymandów, statusu prototypów i zak
 
 ## 0.1.5 (2026-12-13)
 Wybrano projektowo efekt 0,25 SD, cele 2600 głównych i 1240 pilotażowych, WLSMV warunkowo po kwalifikacji Python oraz utrzymanie ANCOVA i wielopoziomowej imputacji. Zachowano DEFER realizacji, brak zatwierdzonego N i zgód; bez nowych wyników.
+
+## 0.1.6 — 2026-12-22
+
+Przeniesiono zasadnicze elementy istniejących T02/T03 do manuskryptu: bank, alokację, interwencję, równoważność, równanie ANCOVA, braki i obliczenia mocy. Rozwinięto podstawy literaturowe. Nie zmieniono protokołu, wyników, kodu ani DEFER.

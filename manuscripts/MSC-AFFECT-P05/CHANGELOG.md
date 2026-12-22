@@ -11,3 +11,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 0.1.3 (2026-12-03)
 
 Korekta kompilacji: jawne mapowanie polskiego języka na dostępną lokalizację american-apa pakietu biblatex-apa. Tekst pozostaje polski, formuły bibliograficzne APA anglojęzyczne; bez zmiany cytowanych źródeł i metodologii.
+
+## 0.1.4 (2026-12-22)
+
+Rozwinięto podstawy kontroli ruchu, projekt prób, model cech i kontrast sesyjny oraz kwalifikację syntetyczną. Zachowano studium 1–3 osób i brak wyników empirycznych.

@@ -1,4 +1,3 @@
-# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.
 {
   "schema_version": 1,
   "paper_id": "MSC-SAPIENS-P03",
@@ -14,8 +13,8 @@
   "design": {
     "type": "Warianty tego samego ruchu z kontrolą kadru, czasu i prędkości.",
     "unit_of_analysis": "obserwator × źródłowy ruch",
-    "population": null,
-    "sample_size": null
+    "population": "dorośli obserwatorzy (kandydat)",
+    "sample_size": "pilot 20, główne N wielokrotność 20 po symulacji; kandydacko 24 ruchy × 2 wersje"
   },
   "outcomes": {
     "primary": {
@@ -23,12 +22,18 @@
       "unit": "różnica ryzyk",
       "definition": "Poprawność w warunku zgodnego przygotowania minus poprawność w warunku bez informacji kierunkowej."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "przewidywalność i intencjonalność",
+        "definition": "odrębne oceny porządkowe, nie trafność klucza"
+      }
+    ]
   },
   "analysis": {
     "methods": [
       "Model logistyczny z krzyżowaniem osoby i klipu; subiektywna przewidywalność i intencjonalność wtórnie.",
-      "Wybrano sparowany bank klipów z ruchami do dwóch zrównoważonych celów, rzeczywisty cel znany z pełnego niewyświetlanego nagrania. Dwa warunki: przygotowanie zgodne kierunkowo i przygotowanie niedostarczające informacji kierunkowej, z identycznym kadrem i momentem odcięcia przed ruchem właściwym. Nie nazywać tego kontrastem naturalności ani intencjonalności. Obserwator otrzymuje jedną wersję danego ruchu; losowanie warunku i równoważenie celu/strony oraz źródła klipu. Niezależni oceniający sprawdzają brak niezamierzonej wskazówki, równoważność czasową i czytelność; pilotaż 20 osób wyłącznie po zgodach. Główny kontrast marginalnej różnicy poprawności, model logistyczny z efektami obserwatora i źródłowego ruchu, standaryzacja po banku i bootstrap osób dla wnioskowania warunkowego; generalizacja na nowe ruchy wymaga niezależnych klipów i osobnej kalibracji niepewności. Roboczy cel planowania 0,10 różnicy ryzyka; N po symulacji zależności, braków i liczby niezależnych klipów, w wielokrotnościach 20. Wtórnie przewidywalność i intencjonalność. Nie utożsamiać oceny nagrania z reakcją podczas interakcji fizycznej P01. HOLD i prawa do klipów bez zmian."
+      "Wybrano sparowany bank klipów z ruchami do dwóch zrównoważonych celów, rzeczywisty cel znany z pełnego niewyświetlanego nagrania. Dwa warunki: przygotowanie zgodne kierunkowo i przygotowanie niedostarczające informacji kierunkowej, z identycznym kadrem i momentem odcięcia przed ruchem właściwym. Nie nazywać tego kontrastem naturalności ani intencjonalności. Obserwator otrzymuje jedną wersję danego ruchu; losowanie warunku i równoważenie celu/strony oraz źródła klipu. Niezależni oceniający sprawdzają brak niezamierzonej wskazówki, równoważność czasową i czytelność; pilotaż 20 osób wyłącznie po zgodach. Główny kontrast marginalnej różnicy poprawności, model logistyczny z efektami obserwatora i źródłowego ruchu, standaryzacja po banku i bootstrap osób dla wnioskowania warunkowego; generalizacja na nowe ruchy wymaga niezależnych klipów i osobnej kalibracji niepewności. Roboczy cel planowania 0,10 różnicy ryzyka; N po symulacji zależności, braków i liczby niezależnych klipów, w wielokrotnościach 20. Wtórnie przewidywalność i intencjonalność. Nie utożsamiać oceny nagrania z reakcją podczas interakcji fizycznej P01. HOLD i prawa do klipów bez zmian.",
+      "GLMM z losowym efektem osoby i ruchu, marginalizacja po osobach na ustalonym banku, bootstrap 5000 całych obserwatorów; symulacja alternatywy 0,10 na skali ryzyka i braków. Kwalifikacja par i praw przed pilotem."
     ],
     "validation": "Zamrożenie estymandu, rubryki, jakości i braków przed danymi."
   },

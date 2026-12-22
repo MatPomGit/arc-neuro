@@ -1,7 +1,3 @@
 # Study
 
-Does partial pooling improve 2D/XR transfer?
-
-Regularized interface difficulty shifts; compare shared, separate and group DIF calibration; counterbalanced crossover.
-
-Primary outcome: Held-out XR log loss. Synthetic-first; no approved recruitment or frozen protocol.
+Does partial pooling improve calibration transfer from 2D to XR at limited XR sample size? Primary contrast: held-out participant-weighted XR response log loss, partial pooling minus unregularized DIF, at 100 XR calibration participants with moderate uniform shifts and clean anchors. Individual context and target responses are disjoint. [main.tex](main.tex) specifies the model, comparison ladder, stress conditions, analysis and conditional crossover; [study.yaml](study.yaml) records the estimand. Numerical settings are development candidates. No protocol frozen or empirical study conducted.

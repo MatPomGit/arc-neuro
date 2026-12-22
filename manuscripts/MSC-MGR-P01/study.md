@@ -28,3 +28,5 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+22.12.2026: podstawy pomiaru PCL-5 i formalizacja istniejącego OR na 1 SD rozwinięte w main.tex; kanoniczny plan, próba, definicje i współzmienne bez zmian. Nie kopiowano materiałów niepublicznych; T01 i zgodność autorowanej wersji protokołu do weryfikacji.

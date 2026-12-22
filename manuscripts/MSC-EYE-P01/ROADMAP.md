@@ -12,3 +12,5 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: Pilotaż 20, cele precyzji 0,5 stopnia i 5 pp, scenariusz główny 60. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód.
+
+22.12.2026: T01 częściowa dokumentacyjna ocena podstaw: Kaduk i in. (2024), DOI 10.3758/s13428-023-02237-8, precedens porównania kamery z niezależną referencją; odrębność P01 wobec P02/P03, rozdzielenie celu i osi wzroku. Przeniesiono parametry istniejącego E01 do main.tex, rozwinięto model, niepewność i plan symulacji. Zweryfikowany alias repozytorium źródłowego: app-mobile-eyetracking, ten sam ID i przypięty commit. T01 NOT_VERIFIED, brak odbioru E00 i fizycznej kwalifikacji; bez akwizycji.

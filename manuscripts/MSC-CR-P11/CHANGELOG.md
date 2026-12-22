@@ -15,3 +15,7 @@ D01–D09: zrównoważony benchmark 2×2, lokalne generatory, prospektywny split
 ## 2026-12-13: protokół 0.1.3
 
 E4.0, recenzja 6321200850: R05 rozdzielenie twierdzenia od stałej konkluzji, zachowanie nieskutecznych manipulacji; R06 kompletność H1 niezależna od R, stałe mianowniki 216/240 i 54/60, reprezentacja 60 komponentów, reguła nieestymowalnego strojenia oraz jednokrotny refit train+dev. H1, N, estymatory, checkpointy bez zmian. T02 PARTIAL.
+
+## 2026-12-22: 1.0.2
+
+Przeniesiono definicje rubryk, modele, bramki interpretacji i zapisane wyniki K60 z obowiązujących D01–D09 oraz checkpointu do głównego manuskryptu. Poszerzono kontekst teoretyczny i bibliografię. Bez zmian H1, protokołu, danych, zgód i statusu T02.

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "paper_id": "MSC-IRT-P08",
   "study_type": "simulation",
-  "research_question": "Does constrained selection improve CAT?",
+  "research_question": "Does uncertain state-aware selection improve stable-trait RMSE beyond matched resource constraints without individual auxiliary state observations?",
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Improvement over prespecified comparators",
+      "statement": "At the intermediate budget and nominal observation setting, state-aware minus no-individual-state ablation RMSE is negative.",
       "status": "proposed"
     }
   ],
@@ -20,13 +20,22 @@
     "primary": {
       "name": "RMSE at matched time and load budgets",
       "unit": "latent scale",
-      "definition": "RMSE at matched time and load budgets"
+      "definition": "Difference in RMSE across all initiated synthetic sessions: state-aware minus no-individual-state ablation, at intermediate matched budget and nominal observation setting."
     },
-    "secondary": []
+    "secondary": [
+      "Bias",
+      "95% interval coverage and width",
+      "Realized time and rests",
+      "Completion",
+      "Constraint violations",
+      "Item exposure and overlap"
+    ]
   },
   "analysis": {
     "methods": [
-      "Expected posterior variance reduction among feasible items; compare Fisher, information/time and engagement-aware CAT; include all started tests."
+      "Posterior expected trait-variance reduction with joint time/workload chance constraint; explicit pause and stop.",
+      "Matched Fisher, information/time, time constraint, engagement-aware, no-state and pause controls; posterior-mean ablation.",
+      "Paired participant simulations within independent banks; hierarchical paired bootstrap; development-only tuning and independent evaluation seeds."
     ],
     "validation": "Independent evaluation seeds and participant splits"
   },

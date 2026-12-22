@@ -34,3 +34,5 @@ Wykonalność: prospektywny dzienniczek zdarzeń i tygodniowa agregacja, bez bud
 Decyzja T01: GO dla dalszego projektu obserwacyjnego, NO-GO dla rekrutacji, akwizycji i eksperymentalnego wymuszania polegania na AI. T02 powinno zdefiniować ekspozycję w tygodniu t, samodzielność i klasy strategii w tygodniu t+1, regułę kodowania oraz rozróżnienie tygodni bez zdarzeń i braków. Zgody, dane i status naukowy bez zmian. Audit-live NOT_RUN; pełne definicje E0–E8 w AGENTS.md i roadmapie UNAVAILABLE. Kontrola dokumentacyjna obejmuje źródła, zgodność H1 z main.tex i zależności T01/T02; pełne testy repozytorium i CI nowego SHA niepotwierdzone.
 
 Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex oraz study.yaml. Wymagane niezależna kwalifikacja, plan/symulacja i odbiór przed zamrożeniem; bez danych, zgód i nowego wyniku.
+
+22.12.2026: rozwinięto definicje, operacjonalizację i plan T02/T03 w main.tex, w tym model ograniczonego repertuaru, braki i zależności czasowe. Wang (2026), DOI 10.3389/fpsyg.2026.1950163: krótkoterminowy eksperyment, nie walidacja H1. Statusy zachowano: kwalifikacja, symulacja i zgody niepotwierdzone.
