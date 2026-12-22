@@ -1,0 +1,2893 @@
+{
+  "calibration_seed": 2026122201,
+  "test_seed": 2026122202,
+  "numpy": "2.3.5",
+  "calibration_trials": 4096,
+  "test_trials": 8192,
+  "scheduled_points": 12,
+  "nominal": {
+    "quality_needed": [
+      0.2,
+      0.35,
+      0.45
+    ],
+    "quality_easy": [
+      0.2,
+      0.35,
+      0.45
+    ],
+    "sensitivity": [
+      0.6,
+      0.75,
+      0.9
+    ],
+    "false_positive": [
+      0.55,
+      0.27,
+      0.07
+    ],
+    "benefit": 0.18,
+    "cost": 0.08,
+    "late_thresholds": [
+      6,
+      6
+    ]
+  },
+  "scenario_overrides": {
+    "nominal": {},
+    "need_low_quality": {
+      "quality_needed": [
+        0.7,
+        0.2,
+        0.1
+      ]
+    },
+    "reversed_quality": {
+      "sensitivity": [
+        0.9,
+        0.75,
+        0.6
+      ],
+      "false_positive": [
+        0.07,
+        0.27,
+        0.55
+      ]
+    },
+    "joint_shift": {
+      "quality_needed": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "sensitivity": [
+        0.9,
+        0.75,
+        0.6
+      ],
+      "false_positive": [
+        0.07,
+        0.27,
+        0.55
+      ]
+    },
+    "weak_help": {
+      "benefit": 0.03
+    },
+    "costly_interruptions": {
+      "cost": 0.18
+    },
+    "no_effect": {
+      "benefit": 0.0,
+      "cost": 0.0
+    },
+    "heterogeneous_need_onset": {
+      "late_thresholds": [
+        3,
+        9
+      ]
+    },
+    "favorable_gate": {
+      "quality_needed": [
+        0.1,
+        0.05,
+        0.85
+      ],
+      "quality_easy": [
+        0.85,
+        0.1,
+        0.05
+      ],
+      "sensitivity": [
+        0.2,
+        0.5,
+        0.9
+      ],
+      "false_positive": [
+        0.95,
+        0.5,
+        0.07
+      ],
+      "benefit": 0.05,
+      "cost": 0.18
+    },
+    "all_low_quality": {
+      "quality_needed": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "quality_easy": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "selected_gate": "gate_high",
+  "calibration": {
+    "static": {
+      "false_per_planned": 0.0,
+      "missed_per_needed": 1.0,
+      "coverage_needed": 0.0,
+      "hints_per_planned": 0.0,
+      "active_per_planned": 0.5212809244791666,
+      "completion": 0.5908203125,
+      "incorrect": 0.134521484375,
+      "timeout": 0.274658203125
+    },
+    "reactive": {
+      "false_per_planned": 0.039143880208333336,
+      "missed_per_needed": 0.2177341796499327,
+      "coverage_needed": 0.7822658203500673,
+      "hints_per_planned": 0.20463053385416666,
+      "active_per_planned": 0.3700358072916667,
+      "completion": 0.839599609375,
+      "incorrect": 0.0947265625,
+      "timeout": 0.065673828125
+    },
+    "gate_medium": {
+      "false_per_planned": 0.020426432291666668,
+      "missed_per_needed": 0.3410587068265849,
+      "coverage_needed": 0.6589412931734151,
+      "hints_per_planned": 0.16908772786458334,
+      "active_per_planned": 0.3804931640625,
+      "completion": 0.823974609375,
+      "incorrect": 0.09765625,
+      "timeout": 0.078369140625
+    },
+    "gate_high": {
+      "false_per_planned": 0.004801432291666667,
+      "missed_per_needed": 0.5953068043742406,
+      "coverage_needed": 0.40469319562575945,
+      "hints_per_planned": 0.11322021484375,
+      "active_per_planned": 0.4198811848958333,
+      "completion": 0.768798828125,
+      "incorrect": 0.10546875,
+      "timeout": 0.125732421875
+    },
+    "time_only": {
+      "false_per_planned": 0.0,
+      "missed_per_needed": 0.6325167037861915,
+      "coverage_needed": 0.3674832962138085,
+      "hints_per_planned": 0.1141357421875,
+      "active_per_planned": 0.4614461263020833,
+      "completion": 0.804931640625,
+      "incorrect": 0.115234375,
+      "timeout": 0.079833984375
+    },
+    "oracle": {
+      "false_per_planned": 0.0,
+      "missed_per_needed": 0.0,
+      "coverage_needed": 1.0,
+      "hints_per_planned": 0.182373046875,
+      "active_per_planned": 0.3332316080729167,
+      "completion": 0.880615234375,
+      "incorrect": 0.077880859375,
+      "timeout": 0.04150390625
+    }
+  },
+  "test_results": [
+    {
+      "scenario": "nominal",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.039133707682291664,
+          "se": 0.0007680848261481716,
+          "lower_onesided": -0.040397094794387876,
+          "upper_onesided": -0.03787032057019545
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.2537841796875,
+          "se": 0.005376112185761758,
+          "lower_onesided": -0.2626270973151482,
+          "upper_onesided": -0.24494126205985178
+        }
+      }
+    },
+    {
+      "scenario": "nominal",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.03843765036640559,
+        "missed_per_needed": 0.2125,
+        "coverage_needed": 0.7875,
+        "hints_per_planned": 0.20281806006699118,
+        "active_per_planned": 0.37160842804887056,
+        "completion": 0.8483358097574987,
+        "incorrect": 0.09193796043174308,
+        "timeout": 0.059726229810758244
+      },
+      "simulated": {
+        "false_per_planned": 0.039133707682291664,
+        "missed_per_needed": 0.21829823420539243,
+        "coverage_needed": 0.7817017657946076,
+        "hints_per_planned": 0.19809977213541666,
+        "active_per_planned": 0.368438720703125,
+        "completion": 0.8466796875,
+        "incorrect": 0.09033203125,
+        "timeout": 0.06298828125
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": 0.2537841796875,
+          "se": 0.005376112185761758,
+          "lower_onesided": 0.24494126205985178,
+          "upper_onesided": 0.2626270973151482
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "nominal",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.020109028156462243,
+        "missed_per_needed": 0.3325,
+        "coverage_needed": 0.6675,
+        "hints_per_planned": 0.16905669589008313,
+        "active_per_planned": 0.38273803494292596,
+        "completion": 0.8308627490149462,
+        "incorrect": 0.09566995509577088,
+        "timeout": 0.07346729588928295
+      },
+      "simulated": {
+        "false_per_planned": 0.020741780598958332,
+        "missed_per_needed": 0.3386292689745143,
+        "coverage_needed": 0.6613707310254857,
+        "hints_per_planned": 0.16514078776041666,
+        "active_per_planned": 0.380157470703125,
+        "completion": 0.83203125,
+        "incorrect": 0.0904541015625,
+        "timeout": 0.0775146484375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.018391927083333332,
+          "se": 0.0004974417918976203,
+          "lower_onesided": -0.019210146018933373,
+          "upper_onesided": -0.01757370814773329
+        },
+        "h2": {
+          "difference": 0.2391357421875,
+          "se": 0.005136751873892101,
+          "lower_onesided": 0.2306865372369788,
+          "upper_onesided": 0.2475849471380212
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.0146484375,
+          "se": 0.002086930663419656,
+          "lower_onesided": -0.01808113297092206,
+          "upper_onesided": -0.011215742029077939
+        }
+      }
+    },
+    {
+      "scenario": "nominal",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.004940676840091442,
+        "missed_per_needed": 0.595,
+        "coverage_needed": 0.405,
+        "hints_per_planned": 0.11273407121673301,
+        "active_per_planned": 0.42300341313746764,
+        "completion": 0.769921589427884,
+        "incorrect": 0.10807939788374907,
+        "timeout": 0.12199901268836691
+      },
+      "simulated": {
+        "false_per_planned": 0.005137125651041667,
+        "missed_per_needed": 0.5976670697928451,
+        "coverage_needed": 0.4023329302071549,
+        "hints_per_planned": 0.11004638671875,
+        "active_per_planned": 0.4195556640625,
+        "completion": 0.77001953125,
+        "incorrect": 0.105712890625,
+        "timeout": 0.124267578125
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03399658203125,
+          "se": 0.0007026545615393419,
+          "lower_onesided": -0.035152345935291984,
+          "upper_onesided": -0.032840818127208016
+        },
+        "h2": {
+          "difference": 0.1771240234375,
+          "se": 0.004501993964476749,
+          "lower_onesided": 0.1697189023365168,
+          "upper_onesided": 0.1845291445384832
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.07666015625,
+          "se": 0.003738565337290468,
+          "lower_onesided": -0.08280954900463727,
+          "upper_onesided": -0.07051076349536273
+        }
+      }
+    },
+    {
+      "scenario": "nominal",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6270411780646696,
+        "coverage_needed": 0.37295882193533036,
+        "hints_per_planned": 0.11387626857236148,
+        "active_per_planned": 0.4612759887713979,
+        "completion": 0.804224198311281,
+        "incorrect": 0.11966951976560218,
+        "timeout": 0.07610628192311682
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6278414874126349,
+        "coverage_needed": 0.3721585125873651,
+        "hints_per_planned": 0.11158243815104167,
+        "active_per_planned": 0.4576212565104167,
+        "completion": 0.8038330078125,
+        "incorrect": 0.1181640625,
+        "timeout": 0.0780029296875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.039133707682291664,
+          "se": 0.0007680848261481716,
+          "lower_onesided": -0.040397094794387876,
+          "upper_onesided": -0.03787032057019545
+        },
+        "h2": {
+          "difference": 0.2109375,
+          "se": 0.0046317210940925975,
+          "lower_onesided": 0.20331899675935416,
+          "upper_onesided": 0.21855600324064584
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.0428466796875,
+          "se": 0.004329822788869386,
+          "lower_onesided": -0.04996860440582895,
+          "upper_onesided": -0.03572475496917105
+        }
+      }
+    },
+    {
+      "scenario": "nominal",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.1783614079672586,
+        "active_per_planned": 0.3343053818490684,
+        "completion": 0.8825662080815411,
+        "incorrect": 0.08157833768890334,
+        "timeout": 0.03585545422955559
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.17289225260416666,
+        "active_per_planned": 0.3306884765625,
+        "completion": 0.8804931640625,
+        "incorrect": 0.082763671875,
+        "timeout": 0.0367431640625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.039133707682291664,
+          "se": 0.0007680848261481716,
+          "lower_onesided": -0.040397094794387876,
+          "upper_onesided": -0.03787032057019545
+        },
+        "h2": {
+          "difference": 0.28759765625,
+          "se": 0.005307814150244449,
+          "lower_onesided": 0.2788670788937861,
+          "upper_onesided": 0.2963282336062139
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0338134765625,
+          "se": 0.002723274644286462,
+          "lower_onesided": 0.029334088386660434,
+          "upper_onesided": 0.038292864738339566
+        }
+      }
+    },
+    {
+      "scenario": "need_low_quality",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.039133707682291664,
+          "se": 0.0007680848261481716,
+          "lower_onesided": -0.040397094794387876,
+          "upper_onesided": -0.03787032057019545
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.232666015625,
+          "se": 0.0052486888029359855,
+          "lower_onesided": -0.24129934043924883,
+          "upper_onesided": -0.22403269081075117
+        }
+      }
+    },
+    {
+      "scenario": "need_low_quality",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.03843765036640559,
+        "missed_per_needed": 0.3400000000000001,
+        "coverage_needed": 0.6599999999999999,
+        "hints_per_planned": 0.18821915936342362,
+        "active_per_planned": 0.38981308015616295,
+        "completion": 0.8255404172492934,
+        "incorrect": 0.0973993560639308,
+        "timeout": 0.07706022668677581
+      },
+      "simulated": {
+        "false_per_planned": 0.039133707682291664,
+        "missed_per_needed": 0.3434949038417193,
+        "coverage_needed": 0.6565050961582807,
+        "hints_per_planned": 0.18393961588541666,
+        "active_per_planned": 0.385650634765625,
+        "completion": 0.8255615234375,
+        "incorrect": 0.093994140625,
+        "timeout": 0.0804443359375
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": 0.232666015625,
+          "se": 0.0052486888029359855,
+          "lower_onesided": 0.22403269081075117,
+          "upper_onesided": 0.24129934043924883
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "need_low_quality",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.020109028156462243,
+        "missed_per_needed": 0.7600000000000001,
+        "coverage_needed": 0.23999999999999988,
+        "hints_per_planned": 0.09319341852357743,
+        "active_per_planned": 0.46411375475553734,
+        "completion": 0.706058415413347,
+        "incorrect": 0.12008267103955433,
+        "timeout": 0.17385891354709865
+      },
+      "simulated": {
+        "false_per_planned": 0.020741780598958332,
+        "missed_per_needed": 0.7606315428179166,
+        "coverage_needed": 0.23936845718208344,
+        "hints_per_planned": 0.09168497721354167,
+        "active_per_planned": 0.4582010904947917,
+        "completion": 0.710693359375,
+        "incorrect": 0.1180419921875,
+        "timeout": 0.1712646484375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.018391927083333332,
+          "se": 0.0004974417918976203,
+          "lower_onesided": -0.019210146018933373,
+          "upper_onesided": -0.01757370814773329
+        },
+        "h2": {
+          "difference": 0.1177978515625,
+          "se": 0.004018055790942099,
+          "lower_onesided": 0.11118873792147553,
+          "upper_onesided": 0.12440696520352447
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.1148681640625,
+          "se": 0.004072549800625566,
+          "lower_onesided": -0.12156691237299945,
+          "upper_onesided": -0.10816941575200055
+        }
+      }
+    },
+    {
+      "scenario": "need_low_quality",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.004940676840091442,
+        "missed_per_needed": 0.9100000000000006,
+        "coverage_needed": 0.08999999999999941,
+        "hints_per_planned": 0.03559761955628208,
+        "active_per_planned": 0.4974795806589893,
+        "completion": 0.6390554142516406,
+        "incorrect": 0.1304222481402056,
+        "timeout": 0.23052233760815383
+      },
+      "simulated": {
+        "false_per_planned": 0.005137125651041667,
+        "missed_per_needed": 0.9098895735464584,
+        "coverage_needed": 0.09011042645354161,
+        "hints_per_planned": 0.035186767578125,
+        "active_per_planned": 0.492279052734375,
+        "completion": 0.64404296875,
+        "incorrect": 0.1275634765625,
+        "timeout": 0.2283935546875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03399658203125,
+          "se": 0.0007026545615393419,
+          "lower_onesided": -0.035152345935291984,
+          "upper_onesided": -0.032840818127208016
+        },
+        "h2": {
+          "difference": 0.0511474609375,
+          "se": 0.0026566130156322866,
+          "lower_onesided": 0.04677772138333075,
+          "upper_onesided": 0.05551720049166925
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.1815185546875,
+          "se": 0.0048664213293711026,
+          "lower_onesided": -0.18952310546139006,
+          "upper_onesided": -0.17351400391360994
+        }
+      }
+    },
+    {
+      "scenario": "need_low_quality",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6270411780646696,
+        "coverage_needed": 0.37295882193533036,
+        "hints_per_planned": 0.11387626857236148,
+        "active_per_planned": 0.4612759887713979,
+        "completion": 0.804224198311281,
+        "incorrect": 0.11966951976560218,
+        "timeout": 0.07610628192311682
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6278414874126349,
+        "coverage_needed": 0.3721585125873651,
+        "hints_per_planned": 0.11158243815104167,
+        "active_per_planned": 0.4576212565104167,
+        "completion": 0.8038330078125,
+        "incorrect": 0.1181640625,
+        "timeout": 0.0780029296875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.039133707682291664,
+          "se": 0.0007680848261481716,
+          "lower_onesided": -0.040397094794387876,
+          "upper_onesided": -0.03787032057019545
+        },
+        "h2": {
+          "difference": 0.2109375,
+          "se": 0.0046317210940925975,
+          "lower_onesided": 0.20331899675935416,
+          "upper_onesided": 0.21855600324064584
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.021728515625,
+          "se": 0.004367812604044788,
+          "lower_onesided": -0.02891292802860742,
+          "upper_onesided": -0.01454410322139258
+        }
+      }
+    },
+    {
+      "scenario": "need_low_quality",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.1783614079672586,
+        "active_per_planned": 0.3343053818490684,
+        "completion": 0.8825662080815411,
+        "incorrect": 0.08157833768890334,
+        "timeout": 0.03585545422955559
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.17289225260416666,
+        "active_per_planned": 0.3306884765625,
+        "completion": 0.8804931640625,
+        "incorrect": 0.082763671875,
+        "timeout": 0.0367431640625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.039133707682291664,
+          "se": 0.0007680848261481716,
+          "lower_onesided": -0.040397094794387876,
+          "upper_onesided": -0.03787032057019545
+        },
+        "h2": {
+          "difference": 0.28759765625,
+          "se": 0.005307814150244449,
+          "lower_onesided": 0.2788670788937861,
+          "upper_onesided": 0.2963282336062139
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.054931640625,
+          "se": 0.003255795333643945,
+          "lower_onesided": 0.04957633386184408,
+          "upper_onesided": 0.06028694738815592
+        }
+      }
+    },
+    {
+      "scenario": "reversed_quality",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.06072998046875,
+          "se": 0.001016159603670246,
+          "lower_onesided": -0.062401414278408576,
+          "upper_onesided": -0.059058546659091424
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.2379150390625,
+          "se": 0.0054366473605241585,
+          "lower_onesided": -0.2468575281919143,
+          "upper_onesided": -0.2289725499330857
+        }
+      }
+    },
+    {
+      "scenario": "reversed_quality",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.05928866716362923,
+        "missed_per_needed": 0.2874999999999999,
+        "coverage_needed": 0.7125000000000001,
+        "hints_per_planned": 0.21758758925910468,
+        "active_per_planned": 0.3887151256458706,
+        "completion": 0.8313208033384839,
+        "incorrect": 0.09662959370602102,
+        "timeout": 0.07204960295549508
+      },
+      "simulated": {
+        "false_per_planned": 0.06072998046875,
+        "missed_per_needed": 0.29251668703581835,
+        "coverage_needed": 0.7074833129641817,
+        "hints_per_planned": 0.213836669921875,
+        "active_per_planned": 0.385894775390625,
+        "completion": 0.830810546875,
+        "incorrect": 0.094482421875,
+        "timeout": 0.07470703125
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": 0.2379150390625,
+          "se": 0.0054366473605241585,
+          "lower_onesided": 0.2289725499330857,
+          "upper_onesided": 0.2468575281919143
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "reversed_quality",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.05680887256024644,
+        "missed_per_needed": 0.4675000000000002,
+        "coverage_needed": 0.5324999999999998,
+        "hints_per_planned": 0.19025719707195765,
+        "active_per_planned": 0.41671499668526185,
+        "completion": 0.7925279410242574,
+        "incorrect": 0.10508156126514125,
+        "timeout": 0.10239049771060137
+      },
+      "simulated": {
+        "false_per_planned": 0.058207194010416664,
+        "missed_per_needed": 0.4709501589792295,
+        "coverage_needed": 0.5290498410207705,
+        "hints_per_planned": 0.18853759765625,
+        "active_per_planned": 0.4152425130208333,
+        "completion": 0.7947998046875,
+        "incorrect": 0.098388671875,
+        "timeout": 0.1068115234375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.002522786458333333,
+          "se": 0.0001733894015530243,
+          "lower_onesided": -0.00280798664435277,
+          "upper_onesided": -0.002237586272313896
+        },
+        "h2": {
+          "difference": 0.201904296875,
+          "se": 0.005176515071348523,
+          "lower_onesided": 0.19338968728492342,
+          "upper_onesided": 0.21041890646507658
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.0360107421875,
+          "se": 0.002520770826253685,
+          "lower_onesided": -0.040157041223776835,
+          "upper_onesided": -0.031864443151223165
+        }
+      }
+    },
+    {
+      "scenario": "reversed_quality",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.04039663077505032,
+        "missed_per_needed": 0.73,
+        "coverage_needed": 0.27,
+        "hints_per_planned": 0.1216630506289495,
+        "active_per_planned": 0.46420545040184985,
+        "completion": 0.7121257315700645,
+        "incorrect": 0.11967538989628818,
+        "timeout": 0.1681988785336473
+      },
+      "simulated": {
+        "false_per_planned": 0.04119873046875,
+        "missed_per_needed": 0.7303935057787562,
+        "coverage_needed": 0.26960649422124383,
+        "hints_per_planned": 0.12093098958333333,
+        "active_per_planned": 0.4615275065104167,
+        "completion": 0.71630859375,
+        "incorrect": 0.114013671875,
+        "timeout": 0.169677734375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.01953125,
+          "se": 0.0005092673720359583,
+          "lower_onesided": -0.02036892028398139,
+          "upper_onesided": -0.01869357971601861
+        },
+        "h2": {
+          "difference": 0.1234130859375,
+          "se": 0.004309586045479817,
+          "lower_onesided": 0.11632444769993308,
+          "upper_onesided": 0.13050172417506692
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.114501953125,
+          "se": 0.004133728961487076,
+          "lower_onesided": -0.12130133220013636,
+          "upper_onesided": -0.10770257404986364
+        }
+      }
+    },
+    {
+      "scenario": "reversed_quality",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6270411780646696,
+        "coverage_needed": 0.37295882193533036,
+        "hints_per_planned": 0.11387626857236148,
+        "active_per_planned": 0.4612759887713979,
+        "completion": 0.804224198311281,
+        "incorrect": 0.11966951976560218,
+        "timeout": 0.07610628192311682
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6278414874126349,
+        "coverage_needed": 0.3721585125873651,
+        "hints_per_planned": 0.11158243815104167,
+        "active_per_planned": 0.4576212565104167,
+        "completion": 0.8038330078125,
+        "incorrect": 0.1181640625,
+        "timeout": 0.0780029296875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.06072998046875,
+          "se": 0.001016159603670246,
+          "lower_onesided": -0.062401414278408576,
+          "upper_onesided": -0.059058546659091424
+        },
+        "h2": {
+          "difference": 0.2109375,
+          "se": 0.0046317210940925975,
+          "lower_onesided": 0.20331899675935416,
+          "upper_onesided": 0.21855600324064584
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.0269775390625,
+          "se": 0.004493785066509229,
+          "lower_onesided": -0.03436915772788807,
+          "upper_onesided": -0.019585920397111933
+        }
+      }
+    },
+    {
+      "scenario": "reversed_quality",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.1783614079672586,
+        "active_per_planned": 0.3343053818490684,
+        "completion": 0.8825662080815411,
+        "incorrect": 0.08157833768890334,
+        "timeout": 0.03585545422955559
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.17289225260416666,
+        "active_per_planned": 0.3306884765625,
+        "completion": 0.8804931640625,
+        "incorrect": 0.082763671875,
+        "timeout": 0.0367431640625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.06072998046875,
+          "se": 0.001016159603670246,
+          "lower_onesided": -0.062401414278408576,
+          "upper_onesided": -0.059058546659091424
+        },
+        "h2": {
+          "difference": 0.28759765625,
+          "se": 0.005307814150244449,
+          "lower_onesided": 0.2788670788937861,
+          "upper_onesided": 0.2963282336062139
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0496826171875,
+          "se": 0.0032500649460918784,
+          "lower_onesided": 0.044336736073092936,
+          "upper_onesided": 0.055028498301907064
+        }
+      }
+    },
+    {
+      "scenario": "joint_shift",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.06072998046875,
+          "se": 0.001016159603670246,
+          "lower_onesided": -0.062401414278408576,
+          "upper_onesided": -0.059058546659091424
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.259765625,
+          "se": 0.005539719910024652,
+          "lower_onesided": -0.2688776533862993,
+          "upper_onesided": -0.2506535966137007
+        }
+      }
+    },
+    {
+      "scenario": "joint_shift",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.05928866716362923,
+        "missed_per_needed": 0.15999999999999992,
+        "coverage_needed": 0.8400000000000001,
+        "hints_per_planned": 0.23129396986379214,
+        "active_per_planned": 0.3713094173980289,
+        "completion": 0.8525718454856449,
+        "incorrect": 0.09140788123166844,
+        "timeout": 0.05602027328268665
+      },
+      "simulated": {
+        "false_per_planned": 0.06072998046875,
+        "missed_per_needed": 0.16420503909643788,
+        "coverage_needed": 0.8357949609035621,
+        "hints_per_planned": 0.22709147135416666,
+        "active_per_planned": 0.3685302734375,
+        "completion": 0.8526611328125,
+        "incorrect": 0.08984375,
+        "timeout": 0.0574951171875
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": 0.259765625,
+          "se": 0.005539719910024652,
+          "lower_onesided": 0.2506535966137007,
+          "upper_onesided": 0.2688776533862993
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "joint_shift",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.05680887256024644,
+        "missed_per_needed": 0.7900000000000003,
+        "coverage_needed": 0.20999999999999974,
+        "hints_per_planned": 0.12365746106213212,
+        "active_per_planned": 0.48443442641738593,
+        "completion": 0.6811778375144542,
+        "incorrect": 0.1253973901847785,
+        "timeout": 0.19342477230076735
+      },
+      "simulated": {
+        "false_per_planned": 0.058207194010416664,
+        "missed_per_needed": 0.7894409937888198,
+        "coverage_needed": 0.21055900621118018,
+        "hints_per_planned": 0.12372843424479167,
+        "active_per_planned": 0.480072021484375,
+        "completion": 0.6873779296875,
+        "incorrect": 0.1229248046875,
+        "timeout": 0.189697265625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.002522786458333333,
+          "se": 0.0001733894015530243,
+          "lower_onesided": -0.00280798664435277,
+          "upper_onesided": -0.002237586272313896
+        },
+        "h2": {
+          "difference": 0.094482421875,
+          "se": 0.00417368610818527,
+          "lower_onesided": 0.08761731914219449,
+          "upper_onesided": 0.10134752460780551
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.165283203125,
+          "se": 0.0045320398392281495,
+          "lower_onesided": -0.172737745292043,
+          "upper_onesided": -0.157828660957957
+        }
+      }
+    },
+    {
+      "scenario": "joint_shift",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.04039663077505032,
+        "missed_per_needed": 0.9399999999999998,
+        "coverage_needed": 0.060000000000000164,
+        "hints_per_planned": 0.06174764774593478,
+        "active_per_planned": 0.5190689930502976,
+        "completion": 0.6090429618140076,
+        "incorrect": 0.13613445269082236,
+        "timeout": 0.25482258549517
+      },
+      "simulated": {
+        "false_per_planned": 0.04119873046875,
+        "missed_per_needed": 0.9389874890893221,
+        "coverage_needed": 0.06101251091067794,
+        "hints_per_planned": 0.062530517578125,
+        "active_per_planned": 0.5154215494791666,
+        "completion": 0.615234375,
+        "incorrect": 0.1322021484375,
+        "timeout": 0.2525634765625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.01953125,
+          "se": 0.0005092673720359583,
+          "lower_onesided": -0.02036892028398139,
+          "upper_onesided": -0.01869357971601861
+        },
+        "h2": {
+          "difference": 0.0223388671875,
+          "se": 0.002732230138841367,
+          "lower_onesided": 0.017844748533960654,
+          "upper_onesided": 0.026832985841039346
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.2374267578125,
+          "se": 0.005178176919075176,
+          "lower_onesided": -0.2459441008988372,
+          "upper_onesided": -0.2289094147261628
+        }
+      }
+    },
+    {
+      "scenario": "joint_shift",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6270411780646696,
+        "coverage_needed": 0.37295882193533036,
+        "hints_per_planned": 0.11387626857236148,
+        "active_per_planned": 0.4612759887713979,
+        "completion": 0.804224198311281,
+        "incorrect": 0.11966951976560218,
+        "timeout": 0.07610628192311682
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6278414874126349,
+        "coverage_needed": 0.3721585125873651,
+        "hints_per_planned": 0.11158243815104167,
+        "active_per_planned": 0.4576212565104167,
+        "completion": 0.8038330078125,
+        "incorrect": 0.1181640625,
+        "timeout": 0.0780029296875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.06072998046875,
+          "se": 0.001016159603670246,
+          "lower_onesided": -0.062401414278408576,
+          "upper_onesided": -0.059058546659091424
+        },
+        "h2": {
+          "difference": 0.2109375,
+          "se": 0.0046317210940925975,
+          "lower_onesided": 0.20331899675935416,
+          "upper_onesided": 0.21855600324064584
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.048828125,
+          "se": 0.004412513816569498,
+          "lower_onesided": -0.05608606435515782,
+          "upper_onesided": -0.04157018564484218
+        }
+      }
+    },
+    {
+      "scenario": "joint_shift",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.1783614079672586,
+        "active_per_planned": 0.3343053818490684,
+        "completion": 0.8825662080815411,
+        "incorrect": 0.08157833768890334,
+        "timeout": 0.03585545422955559
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.17289225260416666,
+        "active_per_planned": 0.3306884765625,
+        "completion": 0.8804931640625,
+        "incorrect": 0.082763671875,
+        "timeout": 0.0367431640625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.06072998046875,
+          "se": 0.001016159603670246,
+          "lower_onesided": -0.062401414278408576,
+          "upper_onesided": -0.059058546659091424
+        },
+        "h2": {
+          "difference": 0.28759765625,
+          "se": 0.005307814150244449,
+          "lower_onesided": 0.2788670788937861,
+          "upper_onesided": 0.2963282336062139
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.02783203125,
+          "se": 0.002690296725286823,
+          "lower_onesided": 0.0234068869238363,
+          "upper_onesided": 0.0322571755761637
+        }
+      }
+    },
+    {
+      "scenario": "weak_help",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.039133707682291664,
+          "se": 0.0007680848261481716,
+          "lower_onesided": -0.040397094794387876,
+          "upper_onesided": -0.03787032057019545
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.0567626953125,
+          "se": 0.00388469273429606,
+          "lower_onesided": -0.0631524462460989,
+          "upper_onesided": -0.050372944378901094
+        }
+      }
+    },
+    {
+      "scenario": "weak_help",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.03843765036640559,
+        "missed_per_needed": 0.21250000000000008,
+        "coverage_needed": 0.7874999999999999,
+        "hints_per_planned": 0.3025774711240084,
+        "active_per_planned": 0.4982870452641306,
+        "completion": 0.6491701965402964,
+        "incorrect": 0.1299415455963211,
+        "timeout": 0.2208882578633825
+      },
+      "simulated": {
+        "false_per_planned": 0.039133707682291664,
+        "missed_per_needed": 0.2150470803940458,
+        "coverage_needed": 0.7849529196059541,
+        "hints_per_planned": 0.29608154296875,
+        "active_per_planned": 0.4924214680989583,
+        "completion": 0.649658203125,
+        "incorrect": 0.13037109375,
+        "timeout": 0.219970703125
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": 0.0567626953125,
+          "se": 0.00388469273429606,
+          "lower_onesided": 0.050372944378901094,
+          "upper_onesided": 0.0631524462460989
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "weak_help",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.020109028156462243,
+        "missed_per_needed": 0.3325000000000001,
+        "coverage_needed": 0.6675,
+        "hints_per_planned": 0.24539090018152596,
+        "active_per_planned": 0.49709639343197876,
+        "completion": 0.645129272714093,
+        "incorrect": 0.1299774626424867,
+        "timeout": 0.22489326464342027
+      },
+      "simulated": {
+        "false_per_planned": 0.020741780598958332,
+        "missed_per_needed": 0.3351418002466091,
+        "coverage_needed": 0.6648581997533909,
+        "hints_per_planned": 0.240142822265625,
+        "active_per_planned": 0.4918212890625,
+        "completion": 0.649658203125,
+        "incorrect": 0.1268310546875,
+        "timeout": 0.2235107421875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.018391927083333332,
+          "se": 0.0004974417918976203,
+          "lower_onesided": -0.019210146018933373,
+          "upper_onesided": -0.01757370814773329
+        },
+        "h2": {
+          "difference": 0.0567626953125,
+          "se": 0.003530993215591863,
+          "lower_onesided": 0.050954728315092686,
+          "upper_onesided": 0.06257066230990732
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0017521455314831926,
+          "lower_onesided": -0.002882022932406943,
+          "upper_onesided": 0.002882022932406943
+        }
+      }
+    },
+    {
+      "scenario": "weak_help",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.004940676840091442,
+        "missed_per_needed": 0.5950000000000001,
+        "coverage_needed": 0.4049999999999999,
+        "hints_per_planned": 0.14548600479653753,
+        "active_per_planned": 0.5038723849394541,
+        "completion": 0.6265012821036123,
+        "incorrect": 0.13234008942434505,
+        "timeout": 0.2411586284720426
+      },
+      "simulated": {
+        "false_per_planned": 0.005137125651041667,
+        "missed_per_needed": 0.5982708414637807,
+        "coverage_needed": 0.40172915853621927,
+        "hints_per_planned": 0.141265869140625,
+        "active_per_planned": 0.4976603190104167,
+        "completion": 0.6297607421875,
+        "incorrect": 0.1322021484375,
+        "timeout": 0.238037109375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03399658203125,
+          "se": 0.0007026545615393419,
+          "lower_onesided": -0.035152345935291984,
+          "upper_onesided": -0.032840818127208016
+        },
+        "h2": {
+          "difference": 0.036865234375,
+          "se": 0.002699179660428687,
+          "lower_onesided": 0.032425478920750234,
+          "upper_onesided": 0.041304989829249766
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.0198974609375,
+          "se": 0.002919054487907774,
+          "lower_onesided": -0.024698878299204072,
+          "upper_onesided": -0.015096043575795928
+        }
+      }
+    },
+    {
+      "scenario": "weak_help",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.5410355258384675,
+        "coverage_needed": 0.4589644741615325,
+        "hints_per_planned": 0.1624133383801577,
+        "active_per_planned": 0.5098130585791942,
+        "completion": 0.6400180535195795,
+        "incorrect": 0.13423064070794108,
+        "timeout": 0.2257513057724794
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.5406866325785245,
+        "coverage_needed": 0.45931336742147555,
+        "hints_per_planned": 0.159912109375,
+        "active_per_planned": 0.505950927734375,
+        "completion": 0.6417236328125,
+        "incorrect": 0.134033203125,
+        "timeout": 0.2242431640625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.039133707682291664,
+          "se": 0.0007680848261481716,
+          "lower_onesided": -0.040397094794387876,
+          "upper_onesided": -0.03787032057019545
+        },
+        "h2": {
+          "difference": 0.048828125,
+          "se": 0.0026703202815035777,
+          "lower_onesided": 0.044435838999846766,
+          "upper_onesided": 0.053220411000153234
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.0079345703125,
+          "se": 0.0035010665096649883,
+          "lower_onesided": -0.013693312259120786,
+          "upper_onesided": -0.0021758283658792144
+        }
+      }
+    },
+    {
+      "scenario": "weak_help",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.31916045667320264,
+        "active_per_planned": 0.4751044305550125,
+        "completion": 0.6797868746534685,
+        "incorrect": 0.12381805230068661,
+        "timeout": 0.19639507304584486
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.30999755859375,
+        "active_per_planned": 0.4677937825520833,
+        "completion": 0.67724609375,
+        "incorrect": 0.130126953125,
+        "timeout": 0.192626953125
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.039133707682291664,
+          "se": 0.0007680848261481716,
+          "lower_onesided": -0.040397094794387876,
+          "upper_onesided": -0.03787032057019545
+        },
+        "h2": {
+          "difference": 0.0843505859375,
+          "se": 0.003826926140850244,
+          "lower_onesided": 0.07805585259464708,
+          "upper_onesided": 0.09064531928035292
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.027587890625,
+          "se": 0.0024711782216796903,
+          "lower_onesided": 0.023523164164226673,
+          "upper_onesided": 0.03165261708577333
+        }
+      }
+    },
+    {
+      "scenario": "costly_interruptions",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.041086832682291664,
+          "se": 0.0008089797134919521,
+          "lower_onesided": -0.042417485898159066,
+          "upper_onesided": -0.03975617946642426
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.243896484375,
+          "se": 0.005547080899743906,
+          "lower_onesided": -0.253020620511937,
+          "upper_onesided": -0.234772348238063
+        }
+      }
+    },
+    {
+      "scenario": "costly_interruptions",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.0406103494591819,
+        "missed_per_needed": 0.21250000000000005,
+        "coverage_needed": 0.7875,
+        "hints_per_planned": 0.21091473881247857,
+        "active_per_planned": 0.3883372939816183,
+        "completion": 0.8382289714851461,
+        "incorrect": 0.09585185796100315,
+        "timeout": 0.06591917055385077
+      },
+      "simulated": {
+        "false_per_planned": 0.041086832682291664,
+        "missed_per_needed": 0.21757869249394673,
+        "coverage_needed": 0.7824213075060533,
+        "hints_per_planned": 0.2054443359375,
+        "active_per_planned": 0.38360595703125,
+        "completion": 0.8367919921875,
+        "incorrect": 0.09423828125,
+        "timeout": 0.0689697265625
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": 0.243896484375,
+          "se": 0.005547080899743906,
+          "lower_onesided": 0.234772348238063,
+          "upper_onesided": 0.253020620511937
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "costly_interruptions",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.02070330110195931,
+        "missed_per_needed": 0.33249999999999996,
+        "coverage_needed": 0.6675,
+        "hints_per_planned": 0.17222504909987293,
+        "active_per_planned": 0.3913107869127277,
+        "completion": 0.8253107561898162,
+        "incorrect": 0.09767580645290468,
+        "timeout": 0.07701343735727913
+      },
+      "simulated": {
+        "false_per_planned": 0.021260579427083332,
+        "missed_per_needed": 0.3386260382726814,
+        "coverage_needed": 0.6613739617273187,
+        "hints_per_planned": 0.16786702473958334,
+        "active_per_planned": 0.3880106608072917,
+        "completion": 0.82666015625,
+        "incorrect": 0.09228515625,
+        "timeout": 0.0810546875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.019826253255208336,
+          "se": 0.0005338046708586451,
+          "lower_onesided": -0.020704283804153813,
+          "upper_onesided": -0.018948222706262858
+        },
+        "h2": {
+          "difference": 0.2337646484375,
+          "se": 0.005232767186088603,
+          "lower_onesided": 0.2251575123524695,
+          "upper_onesided": 0.2423717845225305
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.0101318359375,
+          "se": 0.0022515292070861646,
+          "lower_onesided": -0.013835271919962849,
+          "upper_onesided": -0.006428399955037151
+        }
+      }
+    },
+    {
+      "scenario": "costly_interruptions",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.004976521971349744,
+        "missed_per_needed": 0.595,
+        "coverage_needed": 0.405,
+        "hints_per_planned": 0.11317346978114427,
+        "active_per_planned": 0.4251377820423417,
+        "completion": 0.7682694760839185,
+        "incorrect": 0.10858315567422727,
+        "timeout": 0.12314736824185424
+      },
+      "simulated": {
+        "false_per_planned": 0.005147298177083333,
+        "missed_per_needed": 0.5976444064370675,
+        "coverage_needed": 0.4023555935629325,
+        "hints_per_planned": 0.110443115234375,
+        "active_per_planned": 0.4216206868489583,
+        "completion": 0.7689208984375,
+        "incorrect": 0.1055908203125,
+        "timeout": 0.12548828125
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03593953450520833,
+          "se": 0.0007444705550861967,
+          "lower_onesided": -0.03716407959790043,
+          "upper_onesided": -0.034714989412516224
+        },
+        "h2": {
+          "difference": 0.176025390625,
+          "se": 0.00452210606786421,
+          "lower_onesided": 0.1685871880578143,
+          "upper_onesided": 0.1834635931921857
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.06787109375,
+          "se": 0.00392221943229593,
+          "lower_onesided": -0.07432257060891151,
+          "upper_onesided": -0.0614196168910885
+        }
+      }
+    },
+    {
+      "scenario": "costly_interruptions",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6270411780646696,
+        "coverage_needed": 0.37295882193533036,
+        "hints_per_planned": 0.11387626857236148,
+        "active_per_planned": 0.4612759887713979,
+        "completion": 0.804224198311281,
+        "incorrect": 0.11966951976560218,
+        "timeout": 0.07610628192311682
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6278414874126349,
+        "coverage_needed": 0.3721585125873651,
+        "hints_per_planned": 0.11158243815104167,
+        "active_per_planned": 0.4576212565104167,
+        "completion": 0.8038330078125,
+        "incorrect": 0.1181640625,
+        "timeout": 0.0780029296875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.041086832682291664,
+          "se": 0.0008089797134919521,
+          "lower_onesided": -0.042417485898159066,
+          "upper_onesided": -0.03975617946642426
+        },
+        "h2": {
+          "difference": 0.2109375,
+          "se": 0.0046317210940925975,
+          "lower_onesided": 0.20331899675935416,
+          "upper_onesided": 0.21855600324064584
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.032958984375,
+          "se": 0.004483929847118722,
+          "lower_onesided": -0.040334392647029184,
+          "upper_onesided": -0.025583576102970813
+        }
+      }
+    },
+    {
+      "scenario": "costly_interruptions",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.1783614079672586,
+        "active_per_planned": 0.3343053818490684,
+        "completion": 0.8825662080815411,
+        "incorrect": 0.08157833768890334,
+        "timeout": 0.03585545422955559
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.17289225260416666,
+        "active_per_planned": 0.3306884765625,
+        "completion": 0.8804931640625,
+        "incorrect": 0.082763671875,
+        "timeout": 0.0367431640625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.041086832682291664,
+          "se": 0.0008089797134919521,
+          "lower_onesided": -0.042417485898159066,
+          "upper_onesided": -0.03975617946642426
+        },
+        "h2": {
+          "difference": 0.28759765625,
+          "se": 0.005307814150244449,
+          "lower_onesided": 0.2788670788937861,
+          "upper_onesided": 0.2963282336062139
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.043701171875,
+          "se": 0.002930769008372385,
+          "lower_onesided": 0.038880485841821716,
+          "upper_onesided": 0.048521857908178284
+        }
+      }
+    },
+    {
+      "scenario": "no_effect",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03751627604166667,
+          "se": 0.0007320199362032192,
+          "lower_onesided": -0.03872034168873132,
+          "upper_onesided": -0.03631221039460202
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "no_effect",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.036802777836107144,
+        "missed_per_needed": 0.21249999999999994,
+        "coverage_needed": 0.7875000000000001,
+        "hints_per_planned": 0.3252460603245838,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.037516276041666664,
+        "missed_per_needed": 0.2145436082590545,
+        "coverage_needed": 0.7854563917409455,
+        "hints_per_planned": 0.3207804361979167,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "no_effect",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.019648940709108047,
+        "missed_per_needed": 0.3324999999999999,
+        "coverage_needed": 0.6675000000000001,
+        "hints_per_planned": 0.2641389611041027,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.020273844401041668,
+        "missed_per_needed": 0.3349881529955997,
+        "coverage_needed": 0.6650118470044003,
+        "hints_per_planned": 0.260101318359375,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.017242431640625,
+          "se": 0.00046422210379183616,
+          "lower_onesided": -0.018006009051758046,
+          "upper_onesided": -0.016478854229491954
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "no_effect",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.004912235177277014,
+        "missed_per_needed": 0.5949999999999999,
+        "coverage_needed": 0.40500000000000014,
+        "hints_per_planned": 0.1532544947427793,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.005106608072916667,
+        "missed_per_needed": 0.598950693895972,
+        "coverage_needed": 0.401049306104028,
+        "hints_per_planned": 0.14973958333333334,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03240966796875,
+          "se": 0.0006649934589810949,
+          "lower_onesided": -0.03350348487165406,
+          "upper_onesided": -0.03131585106584594
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "no_effect",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.5227072682160284,
+        "coverage_needed": 0.4772927317839716,
+        "hints_per_planned": 0.17482143779512482,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.5219733724472526,
+        "coverage_needed": 0.4780266275527474,
+        "hints_per_planned": 0.172393798828125,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03751627604166667,
+          "se": 0.0007320199362032192,
+          "lower_onesided": -0.03872034168873132,
+          "upper_onesided": -0.03631221039460202
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "no_effect",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.3662771841123514,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.3606363932291667,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03751627604166667,
+          "se": 0.0007320199362032192,
+          "lower_onesided": -0.03872034168873132,
+          "upper_onesided": -0.03631221039460202
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "heterogeneous_need_onset",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5394170010427343,
+        "completion": 0.5669933577699108,
+        "incorrect": 0.14470992268674257,
+        "timeout": 0.2882967195433467
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.534088134765625,
+        "completion": 0.5750732421875,
+        "incorrect": 0.142333984375,
+        "timeout": 0.2825927734375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03603108723958333,
+          "se": 0.0007517490769648693,
+          "lower_onesided": -0.03726760443538642,
+          "upper_onesided": -0.03479457004378024
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.2681884765625,
+          "se": 0.005502701638347044,
+          "lower_onesided": -0.27723961531036695,
+          "upper_onesided": -0.25913733781463305
+        }
+      }
+    },
+    {
+      "scenario": "heterogeneous_need_onset",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.03519924278486554,
+        "missed_per_needed": 0.21249999999999997,
+        "coverage_needed": 0.7875000000000001,
+        "hints_per_planned": 0.21086910550581406,
+        "active_per_planned": 0.3722221753845869,
+        "completion": 0.8464848356701993,
+        "incorrect": 0.09376873255527493,
+        "timeout": 0.05974643177452579
+      },
+      "simulated": {
+        "false_per_planned": 0.036031087239583336,
+        "missed_per_needed": 0.21875876250116832,
+        "coverage_needed": 0.7812412374988317,
+        "hints_per_planned": 0.206085205078125,
+        "active_per_planned": 0.36932373046875,
+        "completion": 0.84326171875,
+        "incorrect": 0.0936279296875,
+        "timeout": 0.0631103515625
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": 0.2681884765625,
+          "se": 0.005502701638347044,
+          "lower_onesided": 0.25913733781463305,
+          "upper_onesided": 0.27723961531036695
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "heterogeneous_need_onset",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.018402081221414814,
+        "missed_per_needed": 0.3325,
+        "coverage_needed": 0.6675,
+        "hints_per_planned": 0.178216496459193,
+        "active_per_planned": 0.38547060858753274,
+        "completion": 0.8280232805730268,
+        "incorrect": 0.09811539093681712,
+        "timeout": 0.07386132849015611
+      },
+      "simulated": {
+        "false_per_planned": 0.019246419270833332,
+        "missed_per_needed": 0.3388937282229965,
+        "coverage_needed": 0.6611062717770035,
+        "hints_per_planned": 0.17365519205729166,
+        "active_per_planned": 0.3821919759114583,
+        "completion": 0.829833984375,
+        "incorrect": 0.093505859375,
+        "timeout": 0.07666015625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.01678466796875,
+          "se": 0.0004716725126597259,
+          "lower_onesided": -0.017560500211931663,
+          "upper_onesided": -0.016008835725568337
+        },
+        "h2": {
+          "difference": 0.2547607421875,
+          "se": 0.005261132870611941,
+          "lower_onesided": 0.24610694870340033,
+          "upper_onesided": 0.26341453567159967
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.013427734375,
+          "se": 0.0020950584099554232,
+          "lower_onesided": -0.016873798799290362,
+          "upper_onesided": -0.00998166995070964
+        }
+      }
+    },
+    {
+      "scenario": "heterogeneous_need_onset",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.004519280256473655,
+        "missed_per_needed": 0.5950000000000001,
+        "coverage_needed": 0.4049999999999999,
+        "hints_per_planned": 0.12075311987281213,
+        "active_per_planned": 0.4304663493463839,
+        "completion": 0.7632439355123913,
+        "incorrect": 0.11192359906496793,
+        "timeout": 0.12483246542264073
+      },
+      "simulated": {
+        "false_per_planned": 0.004801432291666667,
+        "missed_per_needed": 0.5996878516206309,
+        "coverage_needed": 0.4003121483793691,
+        "hints_per_planned": 0.11699422200520833,
+        "active_per_planned": 0.4258931477864583,
+        "completion": 0.764404296875,
+        "incorrect": 0.111083984375,
+        "timeout": 0.12451171875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.031229654947916664,
+          "se": 0.0006846686266051559,
+          "lower_onesided": -0.03235583462164804,
+          "upper_onesided": -0.03010347527418529
+        },
+        "h2": {
+          "difference": 0.1893310546875,
+          "se": 0.004631475801332631,
+          "lower_onesided": 0.18171295491754005,
+          "upper_onesided": 0.19694915445745995
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.078857421875,
+          "se": 0.003819801534304283,
+          "lower_onesided": -0.08514043628293519,
+          "upper_onesided": -0.07257440746706481
+        }
+      }
+    },
+    {
+      "scenario": "heterogeneous_need_onset",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.011754240904526087,
+        "missed_per_needed": 0.6518320487091007,
+        "coverage_needed": 0.3481679512908993,
+        "hints_per_planned": 0.1294127840531679,
+        "active_per_planned": 0.481521718385798,
+        "completion": 0.7841335964040353,
+        "incorrect": 0.12722624942428767,
+        "timeout": 0.08864015417167698
+      },
+      "simulated": {
+        "false_per_planned": 0.011881510416666666,
+        "missed_per_needed": 0.6532446025515211,
+        "coverage_needed": 0.34675539744847894,
+        "hints_per_planned": 0.12690226236979166,
+        "active_per_planned": 0.47735595703125,
+        "completion": 0.7822265625,
+        "incorrect": 0.1258544921875,
+        "timeout": 0.0919189453125
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.024149576822916664,
+          "se": 0.000704230679185292,
+          "lower_onesided": -0.02530793320978509,
+          "upper_onesided": -0.02299122043604824
+        },
+        "h2": {
+          "difference": 0.2071533203125,
+          "se": 0.00478049542251419,
+          "lower_onesided": 0.19929010507815262,
+          "upper_onesided": 0.21501653554684738
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.06103515625,
+          "se": 0.004599404169988048,
+          "lower_onesided": -0.06860050288082056,
+          "upper_onesided": -0.05346980961917944
+        }
+      }
+    },
+    {
+      "scenario": "heterogeneous_need_onset",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.19112991893347683,
+        "active_per_planned": 0.3337563991507908,
+        "completion": 0.8811168937580882,
+        "incorrect": 0.08301174211915956,
+        "timeout": 0.03587136412275223
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.18540445963541666,
+        "active_per_planned": 0.329986572265625,
+        "completion": 0.8797607421875,
+        "incorrect": 0.083984375,
+        "timeout": 0.0362548828125
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.03603108723958333,
+          "se": 0.0007517490769648693,
+          "lower_onesided": -0.03726760443538642,
+          "upper_onesided": -0.03479457004378024
+        },
+        "h2": {
+          "difference": 0.3046875,
+          "se": 0.005403923584233057,
+          "lower_onesided": 0.2957988366927057,
+          "upper_onesided": 0.3135761633072943
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0364990234375,
+          "se": 0.002815968578480715,
+          "lower_onesided": 0.03186716730780462,
+          "upper_onesided": 0.04113087956719538
+        }
+      }
+    },
+    {
+      "scenario": "favorable_gate",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.195648193359375,
+          "se": 0.0022893464159292444,
+          "lower_onesided": -0.19941383311496458,
+          "upper_onesided": -0.19188255360378542
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.0357666015625,
+          "se": 0.006256435234452363,
+          "lower_onesided": 0.02547568137532405,
+          "upper_onesided": 0.04605752174967595
+        }
+      }
+    },
+    {
+      "scenario": "favorable_gate",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.1941681663383715,
+        "missed_per_needed": 0.1899999999999999,
+        "coverage_needed": 0.81,
+        "hints_per_planned": 0.5105934307654644,
+        "active_per_planned": 0.6161631857957414,
+        "completion": 0.553322024727216,
+        "incorrect": 0.15778719039539538,
+        "timeout": 0.2888907848773886
+      },
+      "simulated": {
+        "false_per_planned": 0.195648193359375,
+        "missed_per_needed": 0.19379782950697277,
+        "coverage_needed": 0.8062021704930272,
+        "hints_per_planned": 0.5032145182291666,
+        "active_per_planned": 0.6085917154947916,
+        "completion": 0.55712890625,
+        "incorrect": 0.1591796875,
+        "timeout": 0.28369140625
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": -0.0357666015625,
+          "se": 0.006256435234452363,
+          "lower_onesided": -0.04605752174967595,
+          "upper_onesided": -0.02547568137532405
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "favorable_gate",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.008529514017588334,
+        "missed_per_needed": 0.21000000000000002,
+        "coverage_needed": 0.79,
+        "hints_per_planned": 0.2528853720244391,
+        "active_per_planned": 0.4687413812199525,
+        "completion": 0.6975547915862916,
+        "incorrect": 0.12149079413961943,
+        "timeout": 0.18095441427408893
+      },
+      "simulated": {
+        "false_per_planned": 0.008799235026041666,
+        "missed_per_needed": 0.21337504625424697,
+        "coverage_needed": 0.786624953745753,
+        "hints_per_planned": 0.246673583984375,
+        "active_per_planned": 0.4642740885416667,
+        "completion": 0.69970703125,
+        "incorrect": 0.120361328125,
+        "timeout": 0.179931640625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.18684895833333334,
+          "se": 0.0022114254838711536,
+          "lower_onesided": -0.19048642956121173,
+          "upper_onesided": -0.18321148710545496
+        },
+        "h2": {
+          "difference": 0.1068115234375,
+          "se": 0.004139030183276162,
+          "lower_onesided": 0.1000034246284766,
+          "upper_onesided": 0.1136196222465234
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.142578125,
+          "se": 0.004290940056985042,
+          "lower_onesided": 0.1355201566842368,
+          "upper_onesided": 0.1496360933157632
+        }
+      }
+    },
+    {
+      "scenario": "favorable_gate",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.0005465917935979441,
+        "missed_per_needed": 0.235,
+        "coverage_needed": 0.765,
+        "hints_per_planned": 0.23608443011448033,
+        "active_per_planned": 0.4640616829973914,
+        "completion": 0.7002168937489794,
+        "incorrect": 0.12047821483300222,
+        "timeout": 0.17930489141801834
+      },
+      "simulated": {
+        "false_per_planned": 0.0006205240885416666,
+        "missed_per_needed": 0.23885058252097416,
+        "coverage_needed": 0.7611494174790259,
+        "hints_per_planned": 0.22857666015625,
+        "active_per_planned": 0.457611083984375,
+        "completion": 0.7039794921875,
+        "incorrect": 0.120361328125,
+        "timeout": 0.1756591796875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.19502766927083331,
+          "se": 0.0022837560390505094,
+          "lower_onesided": -0.19878411367473786,
+          "upper_onesided": -0.19127122486692877
+        },
+        "h2": {
+          "difference": 0.111083984375,
+          "se": 0.00390823066281041,
+          "lower_onesided": 0.10465551699431334,
+          "upper_onesided": 0.11751245175568666
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.1468505859375,
+          "se": 0.004469344700845589,
+          "lower_onesided": 0.1394991680962178,
+          "upper_onesided": 0.1542020037787822
+        }
+      }
+    },
+    {
+      "scenario": "favorable_gate",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.5530992089802363,
+        "coverage_needed": 0.44690079101976365,
+        "hints_per_planned": 0.1546950765527221,
+        "active_per_planned": 0.5020947967517587,
+        "completion": 0.6706615319571867,
+        "incorrect": 0.1319151621597104,
+        "timeout": 0.19742330588310292
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.5529823093473584,
+        "coverage_needed": 0.44701769065264163,
+        "hints_per_planned": 0.15217081705729166,
+        "active_per_planned": 0.4982096354166667,
+        "completion": 0.6728515625,
+        "incorrect": 0.1300048828125,
+        "timeout": 0.1971435546875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.195648193359375,
+          "se": 0.0022893464159292444,
+          "lower_onesided": -0.19941383311496458,
+          "upper_onesided": -0.19188255360378542
+        },
+        "h2": {
+          "difference": 0.0799560546875,
+          "se": 0.003194214982675701,
+          "lower_onesided": 0.07470203858798315,
+          "upper_onesided": 0.08521007078701685
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.11572265625,
+          "se": 0.005679299676196265,
+          "lower_onesided": 0.10638103957906425,
+          "upper_onesided": 0.12506427292093575
+        }
+      }
+    },
+    {
+      "scenario": "favorable_gate",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.2923136223573399,
+        "active_per_planned": 0.4482575962391498,
+        "completion": 0.7273908031939055,
+        "incorrect": 0.11576400200592776,
+        "timeout": 0.15684519480016676
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.2838643391927083,
+        "active_per_planned": 0.4416605631510417,
+        "completion": 0.731201171875,
+        "incorrect": 0.114990234375,
+        "timeout": 0.15380859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.195648193359375,
+          "se": 0.0022893464159292444,
+          "lower_onesided": -0.19941383311496458,
+          "upper_onesided": -0.19188255360378542
+        },
+        "h2": {
+          "difference": 0.1383056640625,
+          "se": 0.00435100577785549,
+          "lower_onesided": 0.13114889642790759,
+          "upper_onesided": 0.14546243169709241
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.174072265625,
+          "se": 0.004721384855423152,
+          "lower_onesided": 0.16630627862132347,
+          "upper_onesided": 0.18183825262867653
+        }
+      }
+    },
+    {
+      "scenario": "all_low_quality",
+      "policy": "static",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.09706624348958333,
+          "se": 0.0014194193141405388,
+          "lower_onesided": -0.09940098049661236,
+          "upper_onesided": -0.0947315064825543
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.20556640625,
+          "se": 0.005505458344887012,
+          "lower_onesided": -0.21462207937661765,
+          "upper_onesided": -0.19651073312338235
+        }
+      }
+    },
+    {
+      "scenario": "all_low_quality",
+      "policy": "reactive",
+      "exact": {
+        "false_per_planned": 0.09498078819832294,
+        "missed_per_needed": 0.3999999999999999,
+        "coverage_needed": 0.6000000000000001,
+        "hints_per_planned": 0.24203475049868628,
+        "active_per_planned": 0.4177822793460411,
+        "completion": 0.800005955090636,
+        "incorrect": 0.10461160274236007,
+        "timeout": 0.09538244216700394
+      },
+      "simulated": {
+        "false_per_planned": 0.09706624348958333,
+        "missed_per_needed": 0.403346356378461,
+        "coverage_needed": 0.596653643621539,
+        "hints_per_planned": 0.239990234375,
+        "active_per_planned": 0.4146219889322917,
+        "completion": 0.7984619140625,
+        "incorrect": 0.10205078125,
+        "timeout": 0.0994873046875
+      },
+      "comparison": {
+        "h1": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "h2": {
+          "difference": 0.20556640625,
+          "se": 0.005505458344887012,
+          "lower_onesided": 0.19651073312338235,
+          "upper_onesided": 0.21462207937661765
+        },
+        "conjunction_mc": false,
+        "completion_vs_reactive": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "all_low_quality",
+      "policy": "gate_medium",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.09706624348958333,
+          "se": 0.0014194193141405388,
+          "lower_onesided": -0.09940098049661236,
+          "upper_onesided": -0.0947315064825543
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.20556640625,
+          "se": 0.005505458344887012,
+          "lower_onesided": -0.21462207937661765,
+          "upper_onesided": -0.19651073312338235
+        }
+      }
+    },
+    {
+      "scenario": "all_low_quality",
+      "policy": "gate_high",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5222211579941612,
+        "completion": 0.5875051394219069,
+        "incorrect": 0.1379530705324312,
+        "timeout": 0.2745417900456619
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 1.0,
+        "coverage_needed": 0.0,
+        "hints_per_planned": 0.0,
+        "active_per_planned": 0.5184326171875,
+        "completion": 0.5928955078125,
+        "incorrect": 0.13525390625,
+        "timeout": 0.2718505859375
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.09706624348958333,
+          "se": 0.0014194193141405388,
+          "lower_onesided": -0.09940098049661236,
+          "upper_onesided": -0.0947315064825543
+        },
+        "h2": {
+          "difference": 0.0,
+          "se": 0.0,
+          "lower_onesided": 0.0,
+          "upper_onesided": 0.0
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": -0.20556640625,
+          "se": 0.005505458344887012,
+          "lower_onesided": -0.21462207937661765,
+          "upper_onesided": -0.19651073312338235
+        }
+      }
+    },
+    {
+      "scenario": "all_low_quality",
+      "policy": "time_only",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6270411780646696,
+        "coverage_needed": 0.37295882193533036,
+        "hints_per_planned": 0.11387626857236148,
+        "active_per_planned": 0.4612759887713979,
+        "completion": 0.804224198311281,
+        "incorrect": 0.11966951976560218,
+        "timeout": 0.07610628192311682
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.6278414874126349,
+        "coverage_needed": 0.3721585125873651,
+        "hints_per_planned": 0.11158243815104167,
+        "active_per_planned": 0.4576212565104167,
+        "completion": 0.8038330078125,
+        "incorrect": 0.1181640625,
+        "timeout": 0.0780029296875
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.09706624348958333,
+          "se": 0.0014194193141405388,
+          "lower_onesided": -0.09940098049661236,
+          "upper_onesided": -0.0947315064825543
+        },
+        "h2": {
+          "difference": 0.2109375,
+          "se": 0.0046317210940925975,
+          "lower_onesided": 0.20331899675935416,
+          "upper_onesided": 0.21855600324064584
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.00537109375,
+          "se": 0.004749693710150455,
+          "lower_onesided": -0.0024414571760495666,
+          "upper_onesided": 0.013183644676049567
+        }
+      }
+    },
+    {
+      "scenario": "all_low_quality",
+      "policy": "oracle",
+      "exact": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.1783614079672586,
+        "active_per_planned": 0.3343053818490684,
+        "completion": 0.8825662080815411,
+        "incorrect": 0.08157833768890334,
+        "timeout": 0.03585545422955559
+      },
+      "simulated": {
+        "false_per_planned": 0.0,
+        "missed_per_needed": 0.0,
+        "coverage_needed": 1.0,
+        "hints_per_planned": 0.17289225260416666,
+        "active_per_planned": 0.3306884765625,
+        "completion": 0.8804931640625,
+        "incorrect": 0.082763671875,
+        "timeout": 0.0367431640625
+      },
+      "comparison": {
+        "h1": {
+          "difference": -0.09706624348958333,
+          "se": 0.0014194193141405388,
+          "lower_onesided": -0.09940098049661236,
+          "upper_onesided": -0.0947315064825543
+        },
+        "h2": {
+          "difference": 0.28759765625,
+          "se": 0.005307814150244449,
+          "lower_onesided": 0.2788670788937861,
+          "upper_onesided": 0.2963282336062139
+        },
+        "conjunction_mc": true,
+        "completion_vs_reactive": {
+          "difference": 0.08203125,
+          "se": 0.003942327445837184,
+          "lower_onesided": 0.07554669840208438,
+          "upper_onesided": 0.08851580159791562
+        }
+      }
+    }
+  ],
+  "max_mc_standardized_error_over_raw_fields": 2.5026196315851372
+}
