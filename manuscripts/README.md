@@ -88,7 +88,7 @@ Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz
 ## [Psychometria i metody pomiarowe](psychometrics/README.md) (12)
 
 - [MSC-DERA-P01 — Struktura czynnikowa i trafność narzędzia DERA-HRI do oceny doświadczenia interakcji z humanoidem](MSC-DERA-P01/README.md)
-- [MSC-EEG-P01 — Kandydat: publikacja metod oprogramowania EEG Neurolyze](MSC-EEG-P01/README.md)
+- [MSC-EEG-P01 — Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze](MSC-EEG-P01/README.md)
 - [MSC-EEG-P02 — Kandydat: walidacja techniczna urządzeń EEG w EEG Neurolyze](MSC-EEG-P02/README.md)
 - [MSC-EYE-P01 — Trafność punktowego pomiaru spojrzenia z kamery Android: kalibracja i powtarzalność](MSC-EYE-P01/README.md)
 - [MSC-EYE-P02 — Selektor jakości gaze przy zmianie telefonu i warunków](MSC-EYE-P02/README.md)

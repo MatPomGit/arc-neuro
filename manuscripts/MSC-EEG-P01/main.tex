@@ -1,106 +1,166 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\IfFileExists{polish.ldf}{\usepackage[polish]{babel}}{}
-\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
 \usepackage[margin=26mm]{geometry}
 \usepackage{amsmath}
 \usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
-\title{Kandydat: publikacja metod oprogramowania EEG Neurolyze}
-\author{Mateusz Pomianek}
-\date{MSC-EEG-P01 | Manuskrypt metod 1.2.0 | 22 grudnia 2026}
+\title{Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze}
+\author{Mateusz Pomianek\\
+\small Department of Computer Science and Automation,\\
+\small Rzeszow University of Technology, 2 W. Pola Street, 35-021 Rzeszow, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}}
+\date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-EEG Neurolyze wspiera demonstrację analizy widmowej różnic między spoczynkiem z oczami otwartymi i zamkniętymi. Przedstawiono wersjonowany przebieg od wygenerowania i archiwizacji sygnału po odtwarzalną analizę mocy alfa. W 18 syntetycznych przypadkach porównano implementację Welcha z SciPy przy wyrównanych parametrach. Największa bezwzględna różnica gęstości widmowej wyniosła $3{,}98\times10^{-13}\,\mu\mathrm{V}^2/\mathrm{Hz}$. W odrębnym odtworzeniu uzyskano identyczny bajtowo CSV wszystkich 18 przypadków oraz zweryfikowano 36 nowych przypadków przeciwko bezpośredniej DFT i bilansowi energii Parsevala. Maksymalne rozbieżności wyniosły odpowiednio $3{,}38\times10^{-14}\,\mu\mathrm{V}^2/\mathrm{Hz}$ i $8{,}88\times10^{-15}\,\mu\mathrm{V}^2$. Niezależnie odczytano syntetyczny eksport BrainVision EEG-BIDS (4 kanały, 1152 próbki na kanał, 4 zdarzenia), uzyskując maksymalny błąd próbek $7{,}57\times10^{-7}\,\mu\mathrm V$ i wynik oficjalnego walidatora 0 błędów, 50 ostrzeżeń. Dowody dotyczą zdefiniowanych wejść programowych; projekt nie wymaga grupy badawczej.
+\textbf{Background:} Reproducible electroencephalography (EEG) requires both numerical agreement and preservation of the meaning of recorded samples and events. Structural validation of an exported dataset does not establish its fidelity to the source recording.
+
+\textbf{Method:} We evaluated the Neurolyze workflow using synthetic signals, two public EEG baseline recordings and a synthetic export in the EEG extension of the Brain Imaging Data Structure (BIDS). Welch spectra were compared with matched reference calculations. A source-relative verification procedure compared exported samples, channel order, sampling rate and event labels and times with the original archive. Seven isolated corruptions and three negative controls of the synthetic export tested its complementary role.
+
+\textbf{Results:} All 18 historical synthetic cases were reproduced. Across 36 additional direct discrete Fourier transform checks, the largest spectral-density difference was $3.38\times10^{-14}\,\mu\mathrm V^2/\mathrm{Hz}$. All 128 channel-recording comparisons on public EEG met the specified numerical tolerances. The synthetic export preserved four channels and four events. The source-relative check accepted all three controls and identified all seven injected discrepancies; six of these produced no structural validation errors.
+
+\textbf{Conclusions:} The findings demonstrate that numerical and source-relative semantic checks address different failure modes from structural compliance. The experiment establishes reproducible software behavior for specified inputs, rather than physiological or hardware validity.
 \end{abstract}
-\section{Wprowadzenie}
-Reprodukowalność EEG obejmuje parametry akwizycji, przetwarzania, opis metadanych i dostępność specyfikacji analizy \citep{pernet2020}. EEG-BIDS porządkuje reprezentację danych, zdarzeń i metadanych \citep{pernet2019}. Wkład Neurolyze rozpatrujemy jako spójność lokalnego przebiegu dydaktycznego i możliwość prześledzenia wyniku od próbek do raportu. Odrębnym punktem odniesienia jest MNE-BIDS-Pipeline, który dostarcza ogólną automatyzację przetwarzania zbiorów BIDS. Dojrzałe otwarte narzędzia obejmują zarówno szerszy ekosystem analizy EEG/MEG, jak i wymianę danych BIDS; MNE-BIDS umożliwia organizowanie danych i odczyt do struktur MNE-Python \citep{appelhoff2019}. Wkład Neurolyze nie polega na nowości estymatora Welcha, przewadze diagnostycznej ani zastąpieniu tych narzędzi. Jest nim udokumentowanie ograniczonego, lokalnego przebiegu akwizycja lub synteza--archiwum--analiza EO/EC--raport, z odtwarzalnym porównaniem liczbowym i jawnymi warunkami odrzucania wejść. Dopiero wykazanie użyteczności tego kontraktu, licencji, testów i odtwarzalności przez niezależnego użytkownika uzasadnia artykuł metodyczny. Artykuł MSC-EEG-P02 obejmuje kwalifikację urządzeń, w tym pytania o synchronizację, mapowanie kanałów i stabilność pomiaru.
+\noindent\textbf{Keywords:} EEG; reproducibility; BIDS; spectral estimation; semantic verification; software validation.
 
-EEG-BIDS porządkuje osobno zdarzenia i informacje o kanałach, tak aby kod warunku dało się odczytać bez znajomości szczegółów konkretnej aplikacji \citep{pernet2019}. Metoda Welcha odpowiada na inne pytanie: jak oszacować gęstość widmową przez uśrednianie widm odcinków sygnału \citep{welch}. Jednolita struktura plików nie gwarantuje identycznego widma, podobnie jak zgodne widmo nie dowodzi poprawnego opisu zdarzeń. Dlatego porównanie numeryczne i kontrola eksportu pozostają osobnymi poziomami dowodu.
+\section{Introduction}
+Reproducible electroencephalography (EEG) depends on the traceability of acquisition parameters, signal processing and the conditions represented in the analysis \citep{pernet2020}. Documentation and standardized data formats are central to this objective. The EEG extension of the Brain Imaging Data Structure (EEG-BIDS) specifies how recordings, channels, events and metadata are organized \citep{pernet2019}. MNE-Python and MNE-BIDS provide a mature environment for electrophysiological analysis and exchange \citep{gramfort2013,appelhoff2019}. Nevertheless, a structurally valid recording can contain an incorrect measurement scale or mislabeled experimental conditions. Such errors can change downstream conclusions without rendering the file unreadable.
 
-\subsection{Przedmiot pomiaru}
-EEG rejestruje różnice potencjałów elektrycznych między elektrodami, zależne od montażu, odniesienia, przewodzenia objętościowego i zakłóceń. Moc pasma alfa jest własnością widma zarejestrowanego sygnału, nie bezpośrednią miarą aktywności pojedynczej struktury mózgu ani samodzielnym wskaźnikiem diagnostycznym. Porównanie EO/EC w przykładzie dydaktycznym nadaje sens oznaczeniom warunków, lecz nie gwarantuje obecności reaktywności alfa u dowolnej osoby. Błąd numeryczny algorytmu, niepewność estymacji widma wynikająca z ograniczonej długości i zmienności sygnału oraz błąd fizycznego toru EEG są trzema odrębnymi zagadnieniami. Artykuł P01 dotyczy pierwszego i integralności procedury, nie kwalifikacji fizycznej P02.
+Three types of agreement are relevant. Numerical agreement concerns the evaluation of a defined signal-processing algorithm. Structural compliance concerns whether a dataset conforms to a format and metadata specification. Semantic fidelity concerns whether the values and events in the exported dataset correspond to those of the source recording. These properties are related but not interchangeable. The need for quality checks beyond BIDS compliance was previously addressed by \citet{delorme2021}, who assessed metadata completeness, event and channel count consistency, and data quality in 30 OpenNeuro EEG studies. Their work establishes an important precedent for complementary checks. The present experiment addresses a narrower conversion-fidelity question: whether the values and exact event content in an otherwise valid export agree with an available source archive. It does not replace data-quality assessment. An independent numerical calculation cannot determine whether a plausible EEG series has been assigned to the wrong condition, and a schema validator is not designed to reconstruct an unknown reference recording.
 
-\section{Materiał i metody}
-Oprogramowanie generuje próbki syntetyczne oraz oznaczenia warunków EO i EC, zapisuje dane, informacje o kanałach, zdarzenia i manifest SHA-256 w archiwum EEGZ oraz pozwala ponownie przeprowadzić analizę na podstawie zapisanych danych. Sumy kontrolne służą sprawdzeniu integralności. W scenariuszu przykładowym po stabilizacji (30 s) następuje EO (120 s), przerwa (30 s) i EC (120 s). Skrócone sesje wykorzystano w testach integracyjnych. Eksport BrainVision EEG-BIDS obejmuje wejścia syntetyczne z równomiernym próbkowaniem. Zgodność BIDS wymaga wyniku walidatora dla konkretnego zbioru.
+This work addresses these complementary requirements in Neurolyze, a local EEG analysis workflow. Welch's established spectral estimator \citep{welch} is used here as a transparent numerical endpoint, not proposed as a novel algorithm. In addition to testing spectral estimation and export, we implement a source-relative verification procedure that checks samples and event metadata against the preserved source. Its added value is evaluated by introducing defined errors into otherwise structurally valid synthetic exports. The contribution is a bounded, reproducible methodological comparison of failure modes. We do not claim independent physiological validation or that Neurolyze replaces MNE or other established tools.
 
-Gęstość widmowa jest estymowana metodą Welcha \citep{welch}. Algorytm usuwa średnią z każdego segmentu, stosuje symetryczne okno Hanna i krok równy połowie długości segmentu po zaokrągleniu w dół. Segmenty mają nominalnie 2 s, przy krótszym wejściu używana jest jego długość. FFT jest dopełniana zerami do najbliższej potęgi dwóch. Widmo jednostronne ma jednostkę $\mu\mathrm{V}^2/\mathrm{Hz}$, a moc alfa liczymy jako
-\[
- P_\alpha=\Delta f\sum_{k:\,8\leq f_k\leq 13} \widehat S(f_k),
-\]
-gdzie $\Delta f$ oznacza odstęp między częstotliwościami siatki FFT. Różnice w wyborze okna, nakładaniu, obsłudze braków oraz granicach pasma mogą zmieniać wynik.
+\section{Materials and methods}
+\subsection{Software and reference data}
+The implementation under evaluation was Neurolyze, commit \texttt{fb9191f} (full commit identifier in \citealp{neurolyzeSoftware}), available in the public \texttt{app-eeg-neurolyze} repository under Apache-2.0. All numerical and export experiments used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0; the EDF and export comparisons additionally used MNE 1.13.2, MNE-BIDS 0.21.0 and pybv 0.8.1. The official BIDS validator was version 3.1.1 with schema 2.0.1. The code and data sources are identified in the Data and code availability statement; the exact Python dependency versions from the extended replay are recorded in the accompanying benchmark requirements file.
 
-\subsection{Uzasadnienie operacjonalizacji}
-W opisie procedury wyodrębniono zapis sygnału wraz z warunkiem, ponowny odczyt archiwum i wyznaczenie wyniku widmowego. Odtworzenie analizy z zapisu pozwala oddzielić przetwarzanie od stanu programu w pierwotnej sesji. Skrócone scenariusze EO i EC służą kontroli, czy znaczniki warunków oraz dane przechodzą przez ten przepływ. Nie zastępują one czasu sesji przewidzianego w demonstracji ani walidacji fizjologicznej.
+We used three kinds of input: deterministic synthetic waveforms with known parameters, two public EDF recordings, and one fully synthetic EEG archive with annotated experimental periods. The public data originated from the EEG Motor Movement/Imagery Dataset, version 1.0.0, acquired with BCI2000 and distributed by PhysioNet under the Open Data Commons Attribution License 1.0 \citep{schalk2004,schalk2009,pollard2026}. Selection was limited to the two recordings S001R01 and S001R02, the eyes-open (EO) and eyes-closed (EC) baseline runs used in the existing Neurolyze tutorial. Each file contained 64 EEG channels and 9760 samples per channel at 160 Hz, corresponding to 61 s of recorded samples. The files were used as realistic numerical inputs, not as a participant sample for a physiological comparison. No new human data were collected.
 
-\subsection{Formalizacja estymatora i zachowania brzegowe}
-Dla równomiernie próbkowanego sygnału $x_n$ w $\mu\mathrm V$ o długości $N$, częstości $f_s>0$, implementacja w przypiętym commicie \texttt{fb9191f} wybiera $L=\min(N,\max(8,\operatorname{round}(2f_s)))$ i $K=2^{\lceil\log_2 L\rceil}$. Krok $h=\lfloor L/2\rfloor$ (co najmniej 1), liczba pełnych segmentów $M=1+\lfloor(N-L)/h\rfloor$. Dla symetrycznego okna
-\[
- w_n=\tfrac12\left(1-\cos\frac{2\pi n}{L-1}\right),
- \quad U=\sum_{n=0}^{L-1}w_n^2,\quad f_k=k f_s/K
-\]
-oraz segmentu o średniej $\bar x_m$:
-\[
- X_{mk}=\sum_{n=0}^{L-1}w_n(x_{mh+n}-\bar x_m)
-             e^{-2\pi \mathrm{i}kn/K},\qquad
- \widehat S(f_k)=\frac{c_k}{M f_s U}
-                  \sum_{m=0}^{M-1}|X_{mk}|^2 .
-\]
-$c_k=1$ dla DC i Nyquista oraz 2 dla pozostałych dodatnich częstotliwości. Jest to jednostronna gęstość mocy, a przemnożenie przez $\Delta f=f_s/K$ daje moc w $\mu\mathrm V^2$. Dopełnianie zerami zagęszcza siatkę, ale nie wydłuża czasu obserwacji ani nie poprawia rozdzielczości fizycznej. Krawędzie pasma 8 i 13 Hz są uwzględniane tylko wtedy, gdy wypadają na siatce FFT; suma binów nie jest interpolacją ani dokładną całką widma ciągłego. Dla idealnej nieskończonej sinusoidy amplitudy $A$ średnia kwadratu wynosi $A^2/2$; w ograniczonym oknie, po odjęciu średniej i przy wycieku widmowym, suma tylko wybranego pasma może różnić się od tej wartości. Nie wykorzystuje się jej jako ścisłej prawdy dla każdego krótkiego wejścia.
+\subsection{Spectral estimation and numerical criteria}
+For a uniformly sampled signal $x_n$ in $\mu\mathrm V$, length $N\geq8$ and sampling rate $f_s>0$, the evaluated algorithm selected segment length $L=\min(N,\max(8,\operatorname{round}(2f_s)))$, transform length $K=2^{\lceil\log_2 L\rceil}$, advance $h=\lfloor L/2\rfloor$ and number of complete segments $M=1+\lfloor(N-L)/h\rfloor$. With a symmetric Hann window $w_n=\frac12[1-\cos(2\pi n/(L-1))]$, $U=\sum_{n=0}^{L-1}w_n^2$ and segment mean $\bar x_m$, the estimator was
+\begin{align}
+ X_{mk}&=\sum_{n=0}^{L-1}w_n(x_{mh+n}-\bar x_m)
+             \exp(-2\pi \mathrm{i}kn/K),\label{eq:dft}\\
+ \widehat S(f_k)&=\frac{c_k}{Mf_sU}\sum_{m=0}^{M-1}|X_{mk}|^2,
+ \quad f_k=kf_s/K,\label{eq:welch}\\
+ P_\alpha&=\frac{f_s}{K}\sum_{k:\,8\le f_k\le13}\widehat S(f_k).\label{eq:alpha}
+\end{align}
+For the one-sided power spectral density (PSD), $c_k=1$ at DC and Nyquist and $c_k=2$ at the remaining positive frequencies. Equation~\ref{eq:alpha} defines the reported alpha-band power in $\mu\mathrm V^2$ as a discrete bin sum. It is not an interpolated integral of the continuous spectrum. Zero padding increases the density of frequency samples, not the physical resolving power of the record. A finite, windowed sinusoid need not yield the ideal asymptotic power $A^2/2$ in a restricted frequency band.
 
-Kod wymaga dodatniej skończonej częstości próbkowania i co najmniej ośmiu skończonych próbek. W analizie EO/EC przypięta implementacja odczytuje znaczniki warunków, dla danych oznaczonych jako mierzone stosuje granice półotwarte względem znaczników czasu, a ciągłość sprawdza przez odstępy. Przy przerwie większej niż $1{,}5/f_s$ lub niemonotoniczności rozdziela przebieg, odrzucając fragmenty krótsze niż $\max(8,\lceil f_s\max(1,1/(f_H-f_L))\rceil)$. Dla wielu dopuszczonych odcinków moc jest ważona liczbą wykorzystanych okien Welcha, nie liczbą odcinków. To nie jest ogólny estymator dla nieregularnej siatki: tolerowane odchylenia odstępów nadal traktowane są przez FFT jak próbkowanie nominalne. Nie dowodzi to poprawności widma przy jitterze, a lokalna analiza przerw nie zastępuje walidacji aparatury. Funkcja porównania odrzuca pasmo spoza granicy Nyquista; z kolei sama integracja binów nie jest pełną kontrolą pasma dla każdego możliwego wejścia. Względna zmiana $\Delta P/P_{EO}$ nie jest skończoną miarą dla $P_{EO}=0$; przypięty kod zwraca w takim przypadku nieskończoność, więc do interpretowalnego raportu należy jawnie oznaczyć nieokreśloność wyniku i raportować moce absolutne. To warunek dalszej kwalifikacji raportowania, nie dokonana zmiana kodu.
+The historical comparison included all 18 combinations of three sampling rates (128, 200 and 256 Hz), two lengths ($f_s+3$ and $5f_s+7$ samples), and three signals: a 10 Hz sinusoid of amplitude 20 $\mu\mathrm V$, a lower-amplitude sinusoid with drift and seeded noise, and a zero signal. SciPy's Welch implementation received the same explicit symmetric window, segment length, overlap, transform length, constant detrending, one-sided density scaling and mean averaging. We also retained 28 previously tested edge configurations.
 
-\section{Plan analizy}
-Pierwszorzędowy wskaźnik: zgodność wartości PSD i mocy alfa między Neurolyze a SciPy przy wyrównanych ustawieniach. Jednostką porównania jest syntetyczny sygnał o zadanej częstotliwości próbkowania i długości. Zestaw obejmował wszystkie kombinacje częstotliwości 128, 200 i 256 Hz z dwiema długościami (około 1 i 5 s) oraz trzema typami sygnału. Były to sinus 10 Hz o amplitudzie 20 $\mu$V, sinus 10 Hz z dryfem i szumem oraz sygnał zerowy. SciPy otrzymało jawne okno symetryczne i dokładnie dopasowane parametry. Sprawdzono identyczność siatek oraz zgodność PSD i całki pasmowej z tolerancjami bezwzględną oraz względną $10^{-10}$. Zamrożenie estymandu dla analizy empirycznej pozostaje odrębną decyzją po dopuszczeniu zbioru.
-
-\subsection{Prospektywna decyzja metodologiczna}
-Decyzja o wkładzie: utrzymać artykuł metod oprogramowania jako reprodukowalną walidację, nie jako porównanie diagnostycznej skuteczności narzędzi. Zachować historyczne 18 przypadków oraz tolerancje; niezależnie odtworzyć przypiętą wersję i rozszerzyć odrębny zestaw o długość na granicy segmentu, nieparzyste N, sygnał stały, częstotliwości na granicach alfa oraz wejścia niepoprawne i nierównomierne. Tolerancje zdefiniować w tych samych jednostkach co wynik, przy zerowej referencji używać tolerancji bezwzględnej; osobno test zachowania błędów, nie zaliczać odrzuconych wejść jako zgodności numerycznej. Odtworzenie całego przepływu syntetycznego od archiwum do raportu i niezależny walidator konkretnego eksportu BIDS stanowią oddzielne kryteria. Nie przypisywać artykułowi walidacji fizycznej P02, nie deklarować nowych wyników ani konieczności nowego algorytmu Welcha.
-
-\subsection{Zakres wykonanych i planowanych sprawdzeń}
-W macierzy porównawczej uwzględniono trzy częstotliwości próbkowania, dwie długości i trzy rodzaje wejścia. Sygnał zerowy sprawdza zachowanie przy braku mocy, sygnał sinusoidalny daje określoną składową w paśmie alfa, a dodanie dryfu i szumu sprawdza mniej idealne wejście. W każdej parze porównuje się tę samą siatkę częstotliwości i zgodnie ustawione procedury. Równość programów na tych wejściach nie przesądza o zachowaniu dla próbek nieregularnych ani dla sygnału z urządzenia.
-
-\subsection{Kontrakt walidacji i odtwarzalności}
-W historycznym benchmarku jednostką jest para $(f_s,N)$--sygnał, a każda wartość PSD jest porównana do jawnie wywołanej funkcji SciPy z tym samym oknem symetrycznym \texttt{np.hanning(L)}, długością segmentu, krokiem, FFT, usuwaniem stałej, jednostronną skalą density i średnią segmentów. Dla każdego binu $k$ sprawdzono
-\[
- |\widehat S_N(f_k)-\widehat S_R(f_k)|
- \le 10^{-10}+10^{-10}|\widehat S_R(f_k)| ,
-\]
-z pierwszym składnikiem w $\mu\mathrm V^2/\mathrm{Hz}$, drugim bezwymiarowym mnożnikiem wartości referencyjnej. Analogiczny warunek dla mocy pasmowej ma tolerancję bezwzględną w $\mu\mathrm V^2$. Zgodność siatki w historycznym przebiegu wymagała równości (atol=rtol=0). Raportuje się maksimum błędu bezwzględnego i osobno przypadki zerowe, dla których błąd względny jest nieokreślony. Nie uśrednia się wyników w sposób maskujący pojedyncze awarie. Tolerancje numeryczne nie opisują błędu fizycznego EEG.
-
-Kolejny etap T02/T03 wymaga rozdzielenia trzech kontraktów:
-\begin{description}
-\item[Obliczenia:] zachować historyczne 18 przypadków oraz odrębne testy długości na granicach segmentów, wartości stałych, nieparzystych długości i krawędzi pasma. Negatywne wejścia (nieskończoności, NaN, niepoprawne parametry, brak zdarzeń, luki) muszą mieć jawnie oczekiwany błąd lub osobną regułę odrzucenia; nie liczyć ich jako zgodności PSD.
-\item[Archiwum:] odtworzyć syntetyczny przebieg z niezależnego odczytu EEGZ, sprawdzić format, jednostki, kanały, próbki i zdarzenia oraz skróty manifestu; porównać wynik po odczycie z wynikiem z wejścia bezpośredniego. Sumy SHA-256 poświadczają integralność zapisanej wersji, nie poprawność metadanych.
-\item[Eksport:] odczytać wyeksportowany konkretny zbiór BrainVision EEG-BIDS niezależnym czytnikiem i walidatorem BIDS. Porównać liczbę i jednostki kanałów, nominalne $f_s$, zdarzenia oraz czas i liczbę próbek; zapisać wersję walidatora i jego rzeczywisty wynik. Nie wystarczy deklaracja zgodności schematu.
-\end{description}
-Przypięty kod jest obecnie dostępny pod nazwą repozytorium \texttt{app-eeg-neurolyze}; zmiana nazwy nie zmienia identyfikatora Git ani dowodu historycznego. Niezależny replay musi zachować commit, Python 3.12, NumPy 2.3.5, SciPy 1.17.0, jawne ziarno 27112026, parametry i wynik CSV. Jeżeli środowisko jest odmienne, raportuje się wersje, różnice bajtowe i zgodność według ustalonych tolerancji, bez nadpisania archiwalnego wyniku. W odrębnej instalacji wykonano ponowny przebieg 18 historycznych przypadków z zachowaniem przypiętego kodu i wersji pakietów. Szczegóły wyników podano poniżej.
-
-\subsection{Niezależne odniesienie algebraiczne}
-Porównanie z biblioteką SciPy nie wyklucza zgodnego błędu normalizacji wynikającego z niewłaściwego dopasowania obu procedur. Do niezależnej kontroli zastosowano bezpośrednią, zespoloną sumę DFT (bez FFT i bez funkcji \texttt{scipy.signal.welch}); okno zapisano równoważnie jako $\sin^2(\pi n/(L-1))$, a widmo jednostronne otrzymano przez sumowanie par częstotliwości dwustronnych zamiast mnożenia dodatnich binów przez dwa. Niezależnie wyznaczono pełnopasmowy bilans energii, porównując sumę jednostronnej PSD przemnożoną przez $\Delta f$ z
-\[
+To provide an algebraic reference independent of the FFT implementation, we evaluated 36 additional combinations of sampling rate (32, 64 and 100 Hz), signal length ($f_s+3$, $2f_s$, $4f_s+5$ samples), and four waveforms: constant, alternating at Nyquist, impulse and a mixture of 8 and 13 Hz with drift. We computed the complex DFT directly, implemented the Hann window equivalently as $\sin^2(\pi n/(L-1))$ and folded the two-sided spectrum by adding corresponding positive and negative frequency bins. Full-band power was also compared with the time-domain quantity implied by Parseval's identity:
+\begin{equation}
  P_{\mathrm{time}}=\frac1M\sum_{m=0}^{M-1}
- \frac{\sum_{n=0}^{L-1} w_n^2(x_{mh+n}-\bar x_m)^2}
- {\sum_{n=0}^{L-1}w_n^2}.
-\]
-Równość obu wielkości wynika z twierdzenia Parsevala dla dopełnionych zerami segmentów, niezależnie od rozdzielczości FFT. Nie dotyczy ona automatycznie mocy wybranego pasma alfa. Zastosowano trzy szybkości próbkowania (32, 64, 100 Hz), trzy długości ($f_s+3$, $2f_s$, $4f_s+5$ próbek dla liczbowej wartości $f_s$ w Hz), cztery przebiegi (stały, naprzemienny odpowiadający Nyquistowi, impuls i mieszanina 8/13 Hz z dryfem): łącznie 36 przypadków, niezależne od 18 historycznych przypadków. Test porównuje każdy bin i oddzielnie bilans czas--częstotliwość przy jawnej tolerancji $10^{-10}$ bezwzględnej i względnej. Siatki muszą być identyczne. Kod znajduje się w istniejącym \texttt{test\_spectral\_edges.py}. Nie jest to dowód zgodności dla dowolnego wejścia, ale dodatkowy test normalizacji, uśredniania i obsługi DC/Nyquista względem innego algorytmu odniesienia, nie jedynie ponowny test tej samej biblioteki.
+ \frac{\sum_{n=0}^{L-1}w_n^2(x_{mh+n}-\bar x_m)^2}{U}.
+ \label{eq:parseval}
+\end{equation}
+Agreement required identical frequency grids and, for each PSD bin and band power, an absolute tolerance of $10^{-10}$ in the respective physical unit plus a relative tolerance of $10^{-10}$ times the absolute reference value. Equation~\ref{eq:parseval} was evaluated separately; it applies to the full spectrum, not to the restricted alpha band. Invalid input tests were not counted as numerical agreement.
 
-\section{Wyniki}
-Wszystkie 18 przypadków spełniło kryterium zgodności. Maksimum bezwzględnej różnicy PSD wyniosło $3{,}98\times10^{-13}\,\mu\mathrm{V}^2/\mathrm{Hz}$. Dla sinusa moc 8--13 Hz mieściła się w przedziale 199,935--200,000 $\mu\mathrm{V}^2$ po zaokrągleniu do trzech miejsc. Przeszło także dziewięć testów widmowych i trzy testy integracyjne EO/EC przypiętego źródła. Wśród nich są przypadki wywołania CLI, archiwizacji i błędów znaczników.
+\subsection{Matched comparison on public EDF}
+MNE-Python read the EDF files. We converted the same array of acquired samples from volts to microvolts and supplied it to both the Neurolyze estimator and MNE's \texttt{psd\_array\_welch}. No additional filtering, rereferencing or outcome-dependent channel selection was performed. Both estimators used 320-sample segments, 160-sample overlap, 512-point FFT, the explicit symmetric Hann array, mean removal, one-sided density scaling and mean averaging. For each of 128 channel-recording pairs, we compared all 257 PSD bins and the discrete power sum in Equation~\ref{eq:alpha}, with the same tolerances as the synthetic comparison. The complete parameter set for the public EDF comparison is summarized in Table~\ref{tab:params}. The equivalent noise bandwidth (ENBW) of the explicit window was calculated as $f_s\sum_n w_n^2/(\sum_n w_n)^2$. It differs from the zero-padded bin spacing.
 
-\subsection{Odtworzenie i dodatkowa walidacja}
-22 grudnia 2026 r. na odrębnej instalacji (Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0; przypięty commit \texttt{fb9191f2710f642f91b2de60adfaba527a239496}) odtworzono zapisany CSV wszystkich 18 przypadków, identyczny bajtowo. Nie nadpisano pliku referencyjnego. Przeszły także wszystkie cztery testy \texttt{test\_spectral\_edges.py}, w tym 28 konfiguracji brzegowych porównanych ze SciPy i nowa kontrola 36 przypadków DFT oraz Parsevala. Maksymalny błąd PSD względem bezpośredniej DFT wyniósł $3{,}3751\times10^{-14}\,\mu\mathrm V^2/\mathrm{Hz}$, a maksymalna różnica pełnej mocy względem odniesienia w czasie $8{,}8818\times10^{-15}\,\mu\mathrm V^2$. Odtworzono też wszystkie 9 testów widmowych i 3 integracyjne EO/EC z przypiętego repozytorium (12/12). Dotyczą one wyłącznie danych syntetycznych oraz obsługi wejść i zdarzeń. W konsekwencji wykazano odtwarzalność historycznych obliczeń i dodatkową kontrolę bilansu mocy bez wprowadzania danych uczestników. Nie oznacza to niezależnego audytu przez zewnętrznego recenzenta ani kwalifikacji urządzenia.
+\begin{table}[htbp]
+\centering
+\caption{Matched spectral parameters for the public EDF comparison.}
+\label{tab:params}
+\begin{tabular}{ll}
+\hline
+Parameter & Value \\
+\hline
+Sampling rate and input unit & 160 Hz, $\mu\mathrm V$ \\
+Segment and overlap & 320 and 160 samples (2 and 1 s) \\
+Window and detrending & Symmetric Hann, segment mean removed \\
+FFT length and bin spacing & 512 points, 0.3125 Hz \\
+Window ENBW & 0.752351 Hz \\
+Scaling and averaging & One-sided density, arithmetic mean \\
+Outputs & PSD ($\mu\mathrm V^2$/Hz), alpha power ($\mu\mathrm V^2$) \\
+\hline
+\end{tabular}
+\end{table}
 
-\subsection{Odtworzenie całego przepływu syntetycznego i EEG-BIDS}
-W oddzielnym przebiegu wygenerowano dziewięciosekundowy scenariusz EO/EC: stabilizacja 0,5 s, EO 4 s, przerwa 0,5 s, EC 4 s, cztery kanały, 128 Hz, seed 10, bez szumu, mrugnięć, zakłóceń mięśniowych i sieciowych. Przypięty program zapisał archiwum EEGZ i raport. Przekonwertowano to archiwum na BrainVision EEG-BIDS i niezależnie od funkcji eksportera odczytano zapis przez \texttt{mne.io.read\_raw\_brainvision}; osobno odczytano tabelę BIDS \texttt{events.tsv}. Bezpośrednie porównanie czterech kanałów i 1152 próbek na kanał ze źródłem w $\mu\mathrm V$ dało maksymalną różnicę $7{,}5666\times10^{-7}\,\mu\mathrm V$, przy identycznej kolejności kanałów i częstotliwości. Tabela zdarzeń zachowała cztery kategorie, początki 0, 0,5, 4,5 i 5 s oraz długości 0,5, 4, 0,5 i 4 s. Same znaczniki natywne BrainVision są punktowe (w odczycie MNE miały długość jednej próbki), więc do odtworzenia pełnych okresów warunków należy wykorzystać tabelę BIDS, nie domyślną długość znacznika. Suma SHA-256 źródłowego EEGZ pozostała niezmieniona.
+MNE uses SciPy for Welch spectral estimation; it therefore provided a matched workflow reference and the common EDF reading, rather than a second independent mathematical implementation of Welch or an independent EDF decoder. The direct-DFT and Parseval checks supplied that additional numerical reference. For each output with reference value $r$ and estimate $\hat r$, we computed absolute error $e=|\hat r-r|$ and dimensionless tolerance fraction $q=e/(10^{-10}+10^{-10}|r|)$, where the absolute term has the output's unit. Values $q>1$ fail the criterion. Unlike division by $|r|$, this statistic is defined at zero. We summarize median, 95th percentile, root mean square and maximum absolute error over the individual bins or alpha values, separately by recording; the full distributions are not pooled across PSD and power units. We report these descriptive numerical discrepancies, not sampling confidence intervals. We did not test the physiological contrast between EO and EC.
 
-Przebieg wykonano w Pythonie 3.12.16 z NumPy 2.3.5, MNE 1.13.2, MNE-BIDS 0.21.0 i pybv 0.8.1. Oficjalny BIDS Validator 3.1.1 (schemat 2.0.1) zwrócił kod 0, bez błędów oraz 50 ostrzeżeń, m.in. dla rekomendowanych metadanych sprzętu i opisu zbioru. Nie uzupełniano fikcyjnych danych aparatury lub uczestnika tylko w celu usunięcia ostrzeżeń. Cztery testy eksportu w źródłowym repozytorium i nowy test pełnego przebiegu \texttt{test\_bids\_workflow.py} przeszły. To wynik dla konkretnego syntetycznego zbioru, nie dla każdego możliwego pliku ani dla fizycznego EEG z Muse S Athena. Eksporter przypiętej wersji odrzuca inną niż syntetyczną semantykę czasu; walidacja danych fizycznych pozostaje odrębna.
+\subsection{Synthetic archive and BIDS export}
+The synthetic archive contained four channels recorded at 128 Hz, with 1152 samples per channel, generated using seed 10. Its protocol consisted of 0.5 s stabilization, 4 s EO, 0.5 s break and 4 s EC. Noise, blink, muscle and line-noise generators were disabled. Neurolyze saved the archive (EEGZ) with sample, channel and event information, a SHA-256 integrity manifest and an analysis report. We exported the archive to BrainVision EEG-BIDS and read its signal independently via \texttt{mne.io.read\_raw\_brainvision}. The event table (\texttt{events.tsv}) was read separately. The source archive hash was checked before and after the operation.
 
-\section{Dyskusja i ograniczenia}
+Sample fidelity was tested in $\mu\mathrm V$ using a fixed absolute tolerance of 0.01 $\mu\mathrm V$ and no relative tolerance, consistent with the evaluated exporter's sample tolerance. Sampling rate, channel names and order, shape and event labels were compared with the source. Event onsets and durations were compared independently of native BrainVision markers, using the BIDS event table. Structural validity was assessed by the installed official BIDS validator.
 
-Zgodność przebiegów widmowych dla znanego syntetycznego wejścia potwierdza implementację obliczeń w zadanym zakresie parametrów. Nie obejmuje etapów, na których w pomiarze fizycznym pojawiają się zakłócenia, ruch i utrata próbek. Przy użyciu przykładu dydaktycznego rozróżnia się zatem odtworzenie wyniku z archiwum, zgodność obliczeń z odniesieniem i interpretację fizjologiczną. Dwa pierwsze ustalenia nie są dowodem trzeciego.
-Zgodność z referencją wspiera poprawność numeryczną dla badanych długości, częstotliwości i typów wejścia. Benchmark dotyczy równomiernego próbkowania. Odczyt publicznego EDF w oddzielnym przykładzie MNE, kwalifikacja Muse S Athena i walidacja fizycznego zbioru BIDS wymagają osobnych dowodów. Zweryfikowany syntetyczny eksport nie zastępuje żadnego z tych etapów. Przed zgłoszeniem należy przypiąć wydanie oprogramowania i udokumentować instalację, licencję oraz odtworzenie procedury przez niezależnego użytkownika. Wybrano docelowo artykuł metod oprogramowania, nie eksperyment kliniczny. Dodatkowe dane od ludzi nie są konieczne do weryfikacji estymatora, integralności syntetycznego przepływu i eksportu. Ewentualna demonstracja na autorze w MSC-EEG-P02 może wzbogacić artykuł w granicach udokumentowanej konfiguracji, lecz nie należy tworzyć sztucznie odrębnego badania populacyjnego. Jeżeli nie otrzymamy odrębnego istotnego wkładu P02, jego demonstracja powinna stanowić sekcję walidacji P01, a nie osobną publikację. Wykonano niezależny odczyt konkretnego syntetycznego eksportu BIDS i walidację, dlatego następne znaczące kryterium to spójny rękopis, weryfikacja licencji/wersji, wydanie programu i kwalifikacja gotowości do docelowego czasopisma. Nie wymaga się testów fizycznych do udowodnienia poprawności czysto programowych obliczeń.
-\bibliographystyle{apalike}
+\subsection{Source-relative verification and fault injection}
+Let a reference archive contain ordered channel labels $\mathbf c$, sampling rate $f_s$, sample matrix $X$ and ordered events $\mathcal E=\{(\ell_j,t_j,d_j)\}$, with label, onset and duration respectively. For an export $(\mathbf c',f'_s,X',\mathcal E')$, the source-relative check evaluated
+\begin{align}
+ D_x &= \max_{i,n}|X'_{in}-X_{in}|, \label{eq:samples}\\
+ D_t &= \max_j\{|t'_j-t_j|,\ |d'_j-d_j|\}.\label{eq:events}
+\end{align}
+The arrays had to have identical shapes and channel orders, the sampling rates and event counts had to agree, $D_x\le0.01\,\mu\mathrm V$, event labels had to be identical and $D_t\le10^{-9}$ s. A geometry, sample-value, event-count, event-label or event-time discrepancy was reported as applicable. We additionally checked the EEG JSON sampling frequency, the ordered channel table names, EEG type, canonical microvolt unit (equivalent spellings accepted), and per-channel sampling frequency against the source. When present, the event sample index had to agree with the onset multiplied by the nominal sampling rate (within $10^{-6}$ of a sample); times had to be finite. This sample-index criterion is specific to the exactly sample-aligned synthetic intervals. The temporal tolerance compared two deterministic representations, not physical timestamp uncertainty, synchronization or clock drift. The procedure was implemented separately from the pinned Neurolyze release.
+
+The unmodified BIDS export served as a negative control. Three independent copies were each modified with exactly one fault: (1) multiplication of the BrainVision binary sample values by 1000, representing a scale error; (2) exchange of the EO and EC labels in the event table; (3) shifting the EO onset later by 0.125 s and shortening its duration by the same amount, with the corresponding sample index adjusted if present. The third modification preserved the end time, ensuring an in-bounds event rather than an invalid interval. Four additional isolated faults were introduced: changing only the JSON sampling rate to 256 Hz, changing only the channel-table units from microvolts to millivolts, incrementing the EO sample index by one without changing its onset, and replacing its duration with a nonfinite value. In addition to the unmodified export, two negative controls reformatted the JSON without changing its values and perturbed stored samples by approximately $0.001\,\mu\mathrm V$, within the accepted sample tolerance. Each copy was processed by the official validator and by the source-relative check. For each variant we recorded the validator exit code and error count, and the specific discrepancy identified by the source-relative procedure. The expected categories were fixed by construction. The comparison assessed seven illustrative faults and three controls, not statistical sensitivity or specificity to a population of files.
+
+\section{Results}
+\subsection{Synthetic and recorded-signal comparisons}
+The historical 18-case CSV was reproduced byte for byte. All 18 cases met the numerical agreement criteria, with maximum PSD difference $3.98\times10^{-13}\,\mu\mathrm V^2/\mathrm{Hz}$. For the pure 10 Hz sinusoid, the computed alpha powers fell between 199.935 and 200.000 $\mu\mathrm V^2$ (rounded to three decimals). The 28 edge configurations and all 36 direct-DFT and full-band energy cases passed. The largest direct-DFT difference was $3.3751\times10^{-14}\,\mu\mathrm V^2/\mathrm{Hz}$ and the largest Parseval difference was $8.8818\times10^{-15}\,\mu\mathrm V^2$. Nine source spectral tests and three EO/EC integration tests also passed.
+
+All 128 EDF channel-recording pairs met the specified criteria for all 32\,896 PSD-bin comparisons and 128 alpha-power comparisons. The maximum discrepancies are given in Table~\ref{tab:edf}. Median PSD errors for EO and EC were $6.44\times10^{-15}$ and $7.11\times10^{-15}\,\mu\mathrm V^2/\mathrm{Hz}$; respective 95th percentiles were $3.55\times10^{-14}$ and $4.26\times10^{-14}$. Median alpha-power errors were $5.68\times10^{-14}$ and $1.71\times10^{-13}\,\mu\mathrm V^2$; respective 95th percentiles were $1.14\times10^{-13}$ and $8.75\times10^{-13}$. No comparison exceeded tolerance: the largest tolerance fraction was $4.21\times10^{-4}$. This shows absence of tolerance violations, not absence of statistical outliers. The aggregate JSON retains RMSE and the other error summaries. The numerical agreement extends the evidence to two real, uniformly sampled EEG recordings; it does not constitute a comparison of acquisition devices or a physiological finding.
+
+\begin{table}[htbp]
+\centering
+\caption{Maximum absolute discrepancies between Neurolyze and matched MNE calculations on two public EDF recordings.}
+\label{tab:edf}
+\begin{tabular}{lcc}
+\hline
+Recording & PSD ($\mu\mathrm V^2$/Hz) & Alpha ($\mu\mathrm V^2$) \\
+\hline
+EO & $2.7285\times10^{-12}$ & $1.1369\times10^{-13}$ \\
+EC & $1.8190\times10^{-12}$ & $1.8190\times10^{-12}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Export fidelity and discrepancies}
+The synthetic BrainVision export retained all four channels and 1152 samples per channel, in the same order and at the nominal sampling rate of 128 Hz. The maximum sample discrepancy was $7.5666\times10^{-7}\,\mu\mathrm V$, within the specified tolerance. Four labels, onsets (0, 0.5, 4.5 and 5 s) and durations (0.5, 4, 0.5 and 4 s) matched the source in the BIDS event table. The native BrainVision markers were read as point markers of one sample; full condition intervals were therefore recovered from \texttt{events.tsv}, not inferred from native marker durations. The source archive SHA-256 was unchanged. Four source export tests and the independent end-to-end export test passed. The official validator reported zero errors and 50 warnings for recommended metadata.
+
+Table~\ref{tab:faults} presents the fault-injection results. The validator reported one error for the nonfinite duration and zero errors for the other nine variants, with 50 warnings each. The source-relative check accepted all three controls and identified the expected category for each of the seven injected discrepancies. The additional procedure thus detected violations of source fidelity despite structural compliance for the constructed inputs. The EDF benchmark and mutation result files were reproduced byte for byte in a second run.
+
+\begin{table}[htbp]
+\centering
+\caption{Structural validation versus source-relative verification for the synthetic export and isolated mutations. All variants had 50 validator warnings.}
+\label{tab:faults}
+\begin{tabular}{lcc}
+\hline
+Variant & Validator errors & Source-relative discrepancy \\
+\hline
+Unmodified & 0 & None \\
+Amplitude scaled by 1000 & 0 & Sample values \\
+EO/EC labels exchanged & 0 & Event label \\
+EO onset shifted, duration shortened & 0 & Event time \\
+JSON sampling frequency doubled & 0 & Sampling metadata \\
+Channel-table unit changed to mV & 0 & Unit metadata \\
+EO sample index incremented & 0 & Event sample \\
+EO duration nonfinite & 1 & Event time \\
+Equivalent JSON formatting & 0 & None \\
+Sample difference within tolerance & 0 & None \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+The study distinguished numerical verification, structural compliance and semantic fidelity in a practical local EEG workflow. The agreement with matched spectral estimates extended from controlled signals to real EEG. This result is unsurprising given the shared definition of the Welch estimator; its value is as a reproducible check of conventions, scaling, windowing and band integration rather than as evidence of superiority over MNE. Direct DFT and the independently calculated energy identity specifically verified the normalization and one-sided spectral folding of the tested implementation.
+
+The source-relative comparison adds a different type of assurance. Under a scale error, a power estimate may change quadratically with the sample multiplier. Under swapped labels, even perfectly calculated spectral values can be attributed to the wrong condition. Similarly, a shifted event interval can select different samples while remaining syntactically valid. The controlled examples demonstrate why structural validation, although necessary for interoperability, cannot establish agreement with a separate source reference. The proposed verification can complement existing BIDS-based workflows without requiring a new spectral method or a device-specific acquisition system. It requires a preserved, interpretable source and a comparison defined in consistent units and coordinate conventions.
+
+An important limitation is that this comparison detects discrepancies introduced after archival. If the original acquisition or event labels are already incorrect, matching the source will not identify the error. A hash can verify the preservation of particular bytes, but does not demonstrate that those bytes are scientifically correct. Likewise, a BIDS validator reporting no errors does not imply the dataset is free from warnings or sufficient for every downstream scientific use. We intentionally did not invent recommended hardware or participant metadata to remove warnings.
+
+The numerical tolerances refer to computational agreement, not measurement uncertainty of a physical EEG system. The evaluated FFT workflow assumes nominally uniform sampling and does not establish accuracy under jitter, packet loss or hardware-specific amplitude calibration. The pinned EO/EC implementation partitions measured data at nonmonotone timestamps or gaps exceeding $1.5/f_s$ and excludes runs shorter than the larger of eight samples or the resolution-related minimum length. Valid separate runs are weighted by the number of Welch windows. This policy does not reconstruct missing data, and tolerated timing deviations remain an approximation under the nominal sample rate. The pinned relative-change report is undefined at zero EO power; absolute band powers should be preserved and undefined ratios explicitly identified.
+
+The real EEG comparison used only two baseline recordings from the same public subject and was a test of computation, not an estimate of population variability. The controlled export study examined seven specific faults and three negative controls in a single synthetic dataset. The three accepted controls show that equivalent JSON formatting and explicitly tolerated numeric perturbations need not trigger discrepancies. These are designed cases, not statistical estimates of sensitivity or specificity. We checked channel metadata and uniform sample-index consistency, not all BIDS fields, other valid event representations, physical clocks, or acquisition synchronization. Further challenging formats, transformations and sources would provide stronger evidence of generality; independent acquisition and synchronization assessment would be required for physical measurement claims. The current evidence does not establish device performance, clinical interpretation, or the validity of any biomarker.
+
+\section{Conclusion}
+A reproducible combination of matched spectral calculations, direct algebraic verification, structural validation and source-relative semantic checking clarified distinct failure modes in the Neurolyze workflow. In the tested cases, source-relative verification identified sample-scale, metadata and event discrepancies that did not generate structural validation errors. The approach provides narrowly scoped software-level evidence and a practical complementary check for EEG workflows with preserved source archives.
+
+\section*{Data and code availability}
+The public reference data are available at \url{https://physionet.org/content/eegmmidb/1.0.0/S001/} under the Open Data Commons Attribution License 1.0 (DOI: 10.13026/C28G6P). The original EDF signals are not redistributed with the analysis. The evaluated software is available at its public source repository \citep{neurolyzeSoftware} under Apache-2.0. The comparison scripts, synthetic generators, aggregate results, EDF checksums and reproduction commands are maintained at the accompanying analysis repository \citep{neurolyzeBenchmark}. The semantic checker is a separate analysis artifact.
+
+\bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}

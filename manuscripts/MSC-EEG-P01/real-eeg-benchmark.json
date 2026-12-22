@@ -1,0 +1,78 @@
+[
+  {
+    "file": "S001R01.edf",
+    "condition": "eyes_open",
+    "sha256": "4743b736131a7e147c150e8b37711029b6cda5e356c4b3e8261a03cdcaaf8b0c",
+    "channels": 64,
+    "samples_per_channel": 9760,
+    "sampling_hz": 160.0,
+    "frequency_bins": 257,
+    "window": "symmetric_Hann",
+    "segment_samples": 320,
+    "overlap_samples": 160,
+    "fft_samples": 512,
+    "detrend": "constant",
+    "scaling": "one-sided density",
+    "average": "mean",
+    "bin_spacing_hz": 0.3125,
+    "enbw_hz": 0.7523510971786834,
+    "max_psd_error_uv2_per_hz": 2.7284841053187847e-12,
+    "max_alpha_error_uv2": 1.1368683772161603e-13,
+    "psd_errors_uv2_per_hz": {
+      "count": 16448,
+      "median_abs": 6.439293542825908e-15,
+      "p95_abs": 3.552713678800501e-14,
+      "rmse": 4.576855921711072e-14,
+      "max_abs": 2.7284841053187847e-12,
+      "max_tolerance_fraction": 0.00042080624973482583,
+      "outside_tolerance": 0
+    },
+    "alpha_errors_uv2": {
+      "count": 64,
+      "median_abs": 5.684341886080802e-14,
+      "p95_abs": 1.1368683772161603e-13,
+      "rmse": 6.785742706278822e-14,
+      "max_abs": 1.1368683772161603e-13,
+      "max_tolerance_fraction": 6.532105061458549e-06,
+      "outside_tolerance": 0
+    }
+  },
+  {
+    "file": "S001R02.edf",
+    "condition": "eyes_closed",
+    "sha256": "31a95e0a880e6c3d89960d9d62c144f24cc4e9f5d7e93c7f864ef61cd49e847e",
+    "channels": 64,
+    "samples_per_channel": 9760,
+    "sampling_hz": 160.0,
+    "frequency_bins": 257,
+    "window": "symmetric_Hann",
+    "segment_samples": 320,
+    "overlap_samples": 160,
+    "fft_samples": 512,
+    "detrend": "constant",
+    "scaling": "one-sided density",
+    "average": "mean",
+    "bin_spacing_hz": 0.3125,
+    "enbw_hz": 0.7523510971786834,
+    "max_psd_error_uv2_per_hz": 1.8189894035458565e-12,
+    "max_alpha_error_uv2": 1.8189894035458565e-12,
+    "psd_errors_uv2_per_hz": {
+      "count": 16448,
+      "median_abs": 7.105427357601002e-15,
+      "p95_abs": 4.263256414560601e-14,
+      "rmse": 4.595454178531269e-14,
+      "max_abs": 1.8189894035458565e-12,
+      "max_tolerance_fraction": 0.0002695664313492702,
+      "outside_tolerance": 0
+    },
+    "alpha_errors_uv2": {
+      "count": 64,
+      "median_abs": 1.7053025658242404e-13,
+      "p95_abs": 8.753886504564421e-13,
+      "rmse": 3.636469718352043e-13,
+      "max_abs": 1.8189894035458565e-12,
+      "max_tolerance_fraction": 5.4431400614618625e-06,
+      "outside_tolerance": 0
+    }
+  }
+]

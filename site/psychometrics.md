@@ -10,9 +10,9 @@ Projekt dotyczy właściwości psychometrycznych narzędzia DERA-HRI, służące
 
 ---
 
-#### **MSC-EEG-P01 — Kandydat: publikacja metod oprogramowania EEG Neurolyze**
+#### **MSC-EEG-P01 — Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze**
 
-Koncepcja publikacji metod opisuje sposób przetwarzania danych EEG w oprogramowaniu EEG Neurolyze. Nacisk położono na odtwarzalność analizy, możliwość prześledzenia pochodzenia danych i jednoznaczne dokumentowanie operacji wykonywanych na sygnale.
+Artykuł porównuje widma EEG Neurolyze z obliczeniami referencyjnymi na danych syntetycznych i publicznych. Weryfikacja względem źródła wykryła trzy kontrolowane rozbieżności amplitudy, etykiet i czasu niewykazane przez walidator BIDS.
 
 ---
 
