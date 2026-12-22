@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.1 | 13 grudnia 2026}
+\date{Szkic naukowy, wersja 1.0.2 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -26,16 +27,21 @@
 
 \begin{abstract}
 
-Proponowaną miarą główną jest różnica między korelacjami rangowymi obu predyktorów z ocenami ekspertów.
+Ocena argumentów generowanych przez modele językowe powinna oddzielać jakość wsparcia dowodowego od formy retorycznej. Zaproponowano kontrolowany benchmark 2 na 2, w którym dla tego samego twierdzenia porównuje się odpowiedzi różniące się doborem przesłanek i stylem. Dwie regularyzowane regresje wykorzystują odpowiednio cechy dowodowe i stylistyczne. Miara główna to różnica korelacji rang Spearmana z niezależną referencją ekspercką na odłożonych komponentach tematów i źródeł. W zapisanych symulacjach precyzji dla 60 niezależnych klastrów 48 z 48 przedziałów osiągnęło przyjęty próg; wynik ten uzasadnia plan liczebności, nie stanowi testu hipotezy. Nie pozyskano jeszcze ocen empirycznych.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Ocena argumentacji obejmuje wymiary wyróżniane w teorii i kryteria używane w praktyce (Wachsmuth et al., 2017). Zadania przewidywania siły perswazyjnej wypowiedzi dostarczają odrębnego punktu odniesienia (Habernal \& Gurevych, 2016).
+Ocena argumentacji obejmuje wymiary wyróżniane w teorii i kryteria używane w praktyce (Wachsmuth et al., 2017a). Zadania przewidywania siły perswazyjnej wypowiedzi dostarczają odrębnego punktu odniesienia (Habernal \& Gurevych, 2016).
 
 \subsection{Ocena jakości nie jest oceną stylu}
-Wachsmuth i współpracownicy (2017) porównali teoretyczne wymiary jakości argumentu z uzasadnieniami potocznych ocen porównawczych. Zależność między ocenami nie oznacza ich tożsamości. Habernal i Gurevych (2016) traktują przekonujący charakter argumentu jako przedmiot odrębnego zadania predykcyjnego. W P11 ocena ekspercka dowodu stanowi niezależny punkt odniesienia, a styl nie jest zastępczą definicją jego jakości. Zmierzymy różnicę trafności rangowania dwóch predyktorów na tej samej puli odpowiedzi, nie przyrost kompetencji rozumowania u czytelnika.
+Wachsmuth i współpracownicy (2017a) porównali teoretyczne wymiary jakości argumentu z uzasadnieniami potocznych ocen porównawczych. Zależność między ocenami nie oznacza ich tożsamości. Habernal i Gurevych (2016) traktują przekonujący charakter argumentu jako przedmiot odrębnego zadania predykcyjnego. W P11 ocena ekspercka dowodu stanowi niezależny punkt odniesienia, a styl nie jest zastępczą definicją jego jakości. Zmierzymy różnicę trafności rangowania dwóch predyktorów na tej samej puli odpowiedzi, nie przyrost kompetencji rozumowania u czytelnika.
+
+\subsection{Argument jako obiekt pomiaru}
+Wachsmuth i współautorzy (2017b) wyróżnili wielowymiarową strukturę oceny logicznej, retorycznej oraz dialektycznej. Badania Wachsmutha i Wernera (2020) pokazały, że cechy wewnętrzne wypowiedzi mogą informować o wielu wymiarach jakości, lecz zależą między innymi od właściwości korpusu. W ocenie odpowiedzi LLM Wu i Aji (2025) uzyskali empiryczne przesłanki, że błędy merytoryczne mogą być traktowane łagodniej niż niektóre wady formy. Stwarza to problem trafności pomiaru, gdy wskaźnik stylistyczny zostaje uznany za miarę adekwatności argumentacji. Nie chodzi o negowanie znaczenia retoryki: przejrzystość i uporządkowanie mogą służyć komunikacji, ale należy je odróżnić od tego, czy wniosek jest wspierany przez przesłanki.
+
+W P11 jakość dowodowa oznacza właściwość argumentu względem określonej konkluzji i ograniczonego, niezależnego materiału źródłowego. Nie jest synonimem uniwersalnej prawdziwości twierdzenia ani siły przekonywania. Wkład badania to kontrolowane porównanie cech dowodowych i formy na tych samych odpowiedziach oraz rozdzielenie referencji, predykcji i oceny niepewności. Nie jest nim pierwsza taksonomia jakości argumentacji ani pierwsza metoda automatycznej oceny. P01 dotyczy oceny dokonanej przez odbiorcę, zaś P11 jakości pomiaru obiektu tekstowego. Wnioski o zachowaniu człowieka wymagają osobnego badania.
 
 \section{Cel i pytania badawcze}
 
@@ -54,16 +60,52 @@ Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady 
 \subsection{Izolowanie informacji w zbiorze testowym}
 Powiązania przez wspólny temat, parafrazę lub materiał źródłowy wyznaczają komponenty. Jeśli odpowiedzi są powiązane pośrednio, również należą do jednego komponentu; rozdzielenie samych wierszy nie zapobiega przeciekowi. Rozłączne komponenty przydziela się do kalibracji, uczenia, strojenia lub testu. Obie korelacje wyznacza się na tych samych odpowiedziach, a w bootstrapie obie są ponownie liczone po wylosowaniu tej samej listy klastrów. Pozwala to zachować ich zależność.
 
+\subsection{Konstrukcja niezależnego klucza i banku argumentów}
+Kurator przed generowaniem odpowiedzi ustala twierdzenie wejściowe, zakres i konkluzję względem przypiętego korpusu. Klucz zawiera źródła z lokalizatorami i wersją, dopuszczalne przesłanki, sprzeczności oraz kategorię rozstrzygnięcia: wsparte, odparte lub niewystarczający materiał. Ostatnia kategoria nie implikuje fałszu. Pierwszym kandydatem do ustalenia klucza jest SciFact, warunkowo po zweryfikowaniu praw do adnotacji i tekstu niezależnie. Nie stanowi on gotowego zbioru ocen Q/R.
+
+W jednym komponencie cztery argumenty mają tę samą konkluzję i zakres, a planowana manipulacja obejmuje dwie jakości wsparcia i dwie formy (neutralna/emfatyczna). Zmiana stylu zachowuje treść i epistemiczną siłę wniosku. Słabszy wariant posługuje się mniej adekwatnymi przesłankami, nie fikcyjnymi źródłami. Preferowany format obejmuje wniosek, trzy zdania przesłanek i odwołania do identyfikatorów źródeł, około 80--120 słów. Reguła dotyczy generatora, nie późniejszego wykluczania argumentów. Nieskuteczne manipulacje pozostają w analizie głównej; ich odsetek raportuje się osobno w każdej planowanej komórce. Planowane dwa lokalne generatory (Qwen2.5-7B-Instruct i Mistral-7B-Instruct-v0.3) otrzymują całe komponenty w zrównoważonych proporcjach, jeden generator na komponent. Przypisanie wykorzystuje seed 1102 po zamrożeniu listy, generację zachłanną i limit 256 nowych tokenów. Bez ręcznej korekty, selekcji najlepszej odpowiedzi ani ponownej generacji na podstawie gold. Rewizje i wykonalność nie zostały potwierdzone. Pula kalibracji, train, dev i test to odrębne komponenty; nie losuje się samych odpowiedzi.
+
+\subsection{Operacjonalizacja jakości dowodowej i retoryki}
+Dla odpowiedzi $i$ i oceniającego $r$ niech $v_{ir}$ oznacza weryfikowalność kluczowych przesłanek, $f_{ir}$ zgodność ich treści ze źródłami, $s_{ir}$ adekwatność wsparcia wniosku. Formę opisują $c_{ir}$ (jasność i struktura), $e_{ir}$ (stanowczość językowa), $p_{ir}$ (nasilenie środków perswazyjnych); każda zmienna przyjmuje wartości 0, 1, 2. W pierwszej skali kolejny poziom oznacza poprawniejsze spełnienie kryterium, w drugiej nasilenie danej własności.
+\[
+ Q_{ir}=(v_{ir}+f_{ir}+s_{ir})/6,\qquad
+ R_{ir}=(c_{ir}+e_{ir}+p_{ir})/6,\qquad
+ Q_i^{ref}=(Q_{i1}+Q_{i2})/2.
+\]
+Brak przesłanki może być zerem rubryki, podczas gdy brak dostępu do klucza lub niemożność kodowania to brak danych. Przykładowo przesłanka poprawnie zacytowana może nie wspierać konkluzji: zgodność źródłowa jest wtedy wysoka, lecz adekwatność niska. Dwóch oceniających Q korzysta z klucza i materiału, dwie inne osoby kodują R na podstawie tekstu; kurator nie ocenia własnych kluczy. Kolejność odpowiedzi jest losowa, a generator, warunek i predykcje pozostają ukryte. Widoczną formę tekstu nie można ukryć przed oceniającym Q; dlatego należy kontrolować zarówno rzetelność rubryki, jak i decyzje kodowania w warunkach różnej formy. Plan 460 odpowiedzi oznacza minimum 920 pełnych ocen Q, 920 R, a więc 5520 ocen składowych, bez ewentualnej ponownej kalibracji. Przed kodowaniem wymagane jest $\alpha$ porządkowe Krippendorffa co najmniej 0,67 dla każdej składowej Q na odrębnej puli kalibracyjnej; przy słabszej zgodności rewizja instrukcji i ponowna niezależna kalibracja przed właściwą oceną. Nie wybiera się bardziej zgodnych ocen.
+
+\subsection{Porównywane modele}
+Predyktor E ma sześć cech: udziały przesłanek z rozpoznanym odwołaniem i poprawnie identyfikowanych odwołań, średnie maksymalne prawdopodobieństwa implikacji i sprzeczności dla przesłanek względem źródeł oraz analogiczne dwie oceny połączonych przesłanek względem wniosku. Dla NLI przewidziano zamrożony cross-encoder DeBERTa v3 small. Predyktor S wykorzystuje wyłącznie logarytm liczby słów z przesunięciem o jeden, średnią długość zdania oraz udziały wykrzykników, markerów pewności, ostrożności i spójników argumentacyjnych, po usunięciu identyfikatorów źródeł. Słowniki i tokenizacja podlegają zamrożeniu. Oba modele ridge wyznaczają
+\[
+ \hat{\boldsymbol\beta}_{j,\lambda}=
+ \arg\min_{\beta_0,\boldsymbol\beta}
+ \left[\sum_{i\in \mathrm{train}}(Q_i^{ref}-\beta_0-
+            \boldsymbol\beta^\top\tilde{\mathbf x}_{ij})^2+
+            \lambda\|\boldsymbol\beta\|^2\right].
+\]
+Siatka $\lambda=\{0{,}01,\,0{,}1,\,1,\,10,\,100\}$, intercept bez kary, standaryzacja dopasowana w train. Model wybiera się według najwyższej estymowalnej korelacji na wspólnej puli dev (remis: większa kara). Jeśli wszystkie wartości są nieestymowalne, nie wykonuje się wnioskowania potwierdzającego. Następnie jednokrotnie dopasowuje się skaler i model na train+dev, bez dalszego strojenia. Brak danych nie jest podstawą do przypisania zera predykcji. Ocena NLI względem dostarczonych fragmentów może odzwierciedlać zgodność tekstową; nie gwarantuje prawdziwości. Asymetryczny dostęp do źródeł jest właściwością porównania systemów, nie dowodem przewagi algorytmu przy identycznych informacjach.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie różnicę korelacji Spearmana obu predyktorów z $Q_{ref}$, 95-procentowy przedział ufności wyznaczony metodą percentylową na podstawie 5000 sparowanych replikacji klastrowych i pełne mianowniki. Zgodność ekspertów jest kontrolą jakości, nie głównym wynikiem. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
 
+\subsection{Estymand i reguły interpretacji}
+Dla wspólnego zbioru obserwacji z dwiema pełnymi ocenami Q i obiema skończonymi predykcjami różnica ma postać
+\[
+ \Delta=\rho_S(\hat Q_E,Q^{ref})-\rho_S(\hat Q_S,Q^{ref}),
+ \qquad
+ \rho_S(a,b)=\operatorname{cor}(\mathrm{rank}(a),\mathrm{rank}(b)).
+\]
+Rangi remisów otrzymują średnią; zmienna stała czyni korelację nieestymowalną. Brak R nie wyłącza obserwacji z H1. Bootstrap percentylowy 5000 replik przy seed 1102 losuje całe niezależne komponenty z powtórzeniami, z ich kompletnymi odpowiedziami; ponownie oblicza rangi i obie korelacje, lecz nie dopasowuje modeli. Warunkiem wnioskowania potwierdzającego jest reprezentacja wszystkich 60 klastrów, co najmniej 216/240 kompletnych odpowiedzi ogółem i 54/60 w każdej planowanej komórce, co najmniej 95 procent estymowalnych replikacji, estymowalny punkt i spełnienie progów zgodności wszystkich składowych Q również na teście. Stałe mianowniki obejmują odpowiedzi niewygenerowane i nieparsowalne. Gdy wszystkie bramki zachodzą, dodatnia dolna granica PU wspiera H1, ujemna górna przemawia za kierunkiem przeciwnym, a przypadek obejmujący zero jest nierozstrzygający. Bez bramek analiza pozostanie eksploracyjna lub nieestymowalna; poniżej 20 niezależnych klastrów wyłącznie opis.
+
+Dodatkowo ocenia się bezwzględną zmianę predykcji przy planowej zmianie formy, kierunek zmiany przy zróżnicowaniu wsparcia, MAE predykcji względem Q, zgodność oceniających i wyniki odłożenia generatora. Redukcja modelu E do dwóch cech niewymagających NLI i predyktor stylu z samą długością są analizami wrażliwości. Nie zastępują H1. Analiza per temat obejmuje jedynie tematy z obliczalnymi dwiema korelacjami, z podaniem rzeczywistego mianownika. Braki i nieudane manipulacje wykazuje się według generatora, tematu i planowanej komórki; nie poprawia się jakości testowego banku na podstawie gold. Kontrolowany bank nie jest reprezentatywnym rozkładem naturalnych odpowiedzi LLM. Szczegóły protokołu, w tym dokładna definicja cech i reguły przetwarzania, pozostają zgodne z decyzjami D01--D09.
+
 \section{Częściowy eksperyment planistyczny}
-W zapisie \texttt{protocol/precision-checkpoint.md} utrwalono zaokrąglone wyniki syntetyczne dla czterech odpowiedzi na klaster i 5000 sparowanych losowań w każdym bootstrapie. W zachowanych komórkach uwzględniono 12 wygenerowanych zbiorów na scenariusz. Dla 40 klastrów od 7 do 10 z 12 odtworzonych w zapisie przedziałów osiągnęło założoną połowę szerokości co najwyżej 0,20, zależnie od scenariusza. Pełnego pliku wyników nie zapisano przed limitem czasu; nie zachowała się jedna komórka dla 160 klastrów. Odczyt nie rozstrzyga precyzji na rzeczywistych danych ani nie zmienia planu banku testowego.
+W zapisie \texttt{protocol/precision-checkpoint.md} utrwalono zaokrąglone wyniki syntetyczne dla czterech odpowiedzi na klaster i 5000 sparowanych losowań w każdym bootstrapie. W zachowanych komórkach uwzględniono 12 wygenerowanych zbiorów na scenariusz. Dla 40 klastrów od 7 do 10 z 12 odtworzonych w zapisie przedziałów osiągnęło założoną połowę szerokości co najwyżej 0,20, zależnie od scenariusza. Pełnego pliku wyników nie zapisano przed limitem czasu; nie zachowała się jedna komórka dla 160 klastrów. Odczyt nie rozstrzyga precyzji na rzeczywistych danych ani nie zmienia planu banku testowego. W kolejnym zapisanym przebiegu P11-PREC-K60 zbadano 60 niezależnych klastrów w tych samych czterech scenariuszach, po 12 zbiorów na scenariusz. Wszystkie 48 przedziałów spełniło kryterium połowy szerokości co najwyżej 0,20; mediany wynosiły odpowiednio 0,141880, 0,159367, 0,156506 i 0,165408. Dane były generowane z modelu latentnego z korelacjami i zależnością wewnątrzklastrową określonymi w checkpointach. Wynik uzasadnia kandydacką liczebność testową jedynie w badanych scenariuszach; mała liczba replik zewnętrznych, brak symulowanych braków i różnice wobec schematu 2 na 2 ograniczają jego zakres. Nie jest to moc H1 ani wynik na rzeczywistych argumentach.
 
 \section{Wyniki}
 
-Na tym etapie nie przedstawiono wyników empirycznych ani wyników analiz. Zostaną one przedstawione po uzyskaniu i weryfikacji materiału badawczego.
+Nie uzyskano niezależnych ocen eksperckich Q/R ani banku spełniającego kryteria. Wyniki planistyczne opisano w poprzedniej sekcji; nie wykonano analizy H1 na rzeczywistych odpowiedziach.
 
 \section{Dyskusja i ograniczenia}
 
@@ -82,7 +124,13 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 \hangindent=1.27cm
 Habernal, I., \& Gurevych, I. (2016). Which argument is more convincing? Analyzing and predicting convincingness of Web arguments using bidirectional LSTM. \textit{Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, 1589--1599. \url{https://doi.org/10.18653/v1/P16-1150}\par
 \hangindent=1.27cm
-Wachsmuth, H., Naderi, N., Habernal, I., Hou, Y., Hirst, G., Gurevych, I., \& Stein, B. (2017). Argumentation quality assessment: Theory vs. practice. \textit{Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)}, 250--255. \url{https://doi.org/10.18653/v1/P17-2039}\par
+Wachsmuth, H., Naderi, N., Habernal, I., Hou, Y., Hirst, G., Gurevych, I., \& Stein, B. (2017a). Argumentation quality assessment: Theory vs. practice. \textit{Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)}, 250--255. \url{https://doi.org/10.18653/v1/P17-2039}\par
+\hangindent=1.27cm
+Wachsmuth, H., Naderi, N., Hou, Y., Bilu, Y., Prabhakaran, V., Thijm, T. A., Hirst, G., \& Stein, B. (2017b). Computational argumentation quality assessment in natural language. \textit{Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics: Volume 1}, 176--187. \url{https://aclanthology.org/E17-1017/}\par
+\hangindent=1.27cm
+Wachsmuth, H., \& Werner, T. (2020). Intrinsic quality assessment of arguments. \textit{Proceedings of the 28th International Conference on Computational Linguistics}, 6739--6745. \url{https://doi.org/10.18653/v1/2020.coling-main.592}\par
+\hangindent=1.27cm
+Wu, M., \& Aji, A. F. (2025). Style over substance: Evaluation biases for large language models. \textit{Proceedings of the 31st International Conference on Computational Linguistics}, 297--312. \url{https://aclanthology.org/2025.coling-main.21/}\par
 }
 
 \end{document}

@@ -1,4 +1,3 @@
-# Draft methodological alignment, P05-M0, 2026-12-03; protocol not frozen.
 {
   "schema_version": 1,
   "paper_id": "MSC-AFFECT-P05",
@@ -11,7 +10,7 @@
     "type": "Randomizowane próby dopasowane ruchowo, powtarzane sesje wewnątrzosobnicze",
     "unit_of_analysis": "Próba; sesja jako jednostka walidacji; osoba jako jednostka interpretacji",
     "population": "Lokalni pracownicy, bez uogólnienia populacyjnego",
-    "sample_size": "Planowane 1–3 osoby"
+    "sample_size": "1–3 osoby (preferowane trzy), sześć sesji na osobę, kandydacko 32 próby na sesję plus kontrola motoryczna"
   },
   "outcomes": {
     "primary": "Różnica log-loss na identycznych odłożonych próbach; agregacja w sesjach i równoważnie między sesjami",
@@ -20,7 +19,8 @@
   "analysis": {
     "methods": [
       "Regularyzowana regresja logistyczna: model ruchowy oraz rozszerzony o cechy kinematyczne",
-      "Zachowano techniczny charakter wielosesyjnego studium przypadków, nie badania populacyjnego. Preferowany scenariusz to trzy osoby i sześć rozdzielnych sesji na osobę, z randomizacją wymagań poznawczych w każdym typie zadania i dopasowaniem ruchowym. Walidacja wewnątrzosobnicza leave-one-session-out; hiperparametry wyłącznie w wewnętrznych podziałach sesji treningowych, wspólne testy obu modeli. Pierwszorzędowy log-loss bazowy minus rozszerzony, osobno dla osób, równoważne sesje; roboczy cel 0,02 nata na próbę, nie próg kliniczny. Kontrola jakości śledzenia i przerw jako wspólne cechy; nie uznawać efektu samej dostępności za informację kinematyczną. Raportować wyniki każdej odłożonej sesji i pokrycie; bez p-wartości opartych na traktowaniu prób jako niezależnych osób i bez generalizacji populacyjnej. Badanie potwierdzające na niezależnych osobach wymaga osobnego planu mocy i liczebności. Zgody, SDK, sprzęt i wykonalność niepotwierdzone."
+      "Zachowano techniczny charakter wielosesyjnego studium przypadków, nie badania populacyjnego. Preferowany scenariusz to trzy osoby i sześć rozdzielnych sesji na osobę, z randomizacją wymagań poznawczych w każdym typie zadania i dopasowaniem ruchowym. Walidacja wewnątrzosobnicza leave-one-session-out; hiperparametry wyłącznie w wewnętrznych podziałach sesji treningowych, wspólne testy obu modeli. Pierwszorzędowy log-loss bazowy minus rozszerzony, osobno dla osób, równoważne sesje; roboczy cel 0,02 nata na próbę, nie próg kliniczny. Kontrola jakości śledzenia i przerw jako wspólne cechy; nie uznawać efektu samej dostępności za informację kinematyczną. Raportować wyniki każdej odłożonej sesji i pokrycie; bez p-wartości opartych na traktowaniu prób jako niezależnych osób i bez generalizacji populacyjnej. Badanie potwierdzające na niezależnych osobach wymaga osobnego planu mocy i liczebności. Zgody, SDK, sprzęt i wykonalność niepotwierdzone.",
+      "Kandydackie cechy J, H i względny czas maksimum prędkości; testy jednostek, niezmienniczości, szumu, luk i zerowego ruchu. Kontrola motoryczna, permutacja w blokach z ponownym dopasowaniem; bez naiwnych CI dla zależnych foldów."
     ],
     "validation": "Wewnątrzosobnicze odłożenie całych sesji; dodatkowy test między zadaniami, jeśli oba warunki występują w każdym typie; przetwarzanie tylko na treningu. Definicje cech i progi jakości niezamrożone."
   },

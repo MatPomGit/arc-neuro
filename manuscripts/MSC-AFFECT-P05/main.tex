@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -21,7 +22,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.3, 2026-12-03}
+\date{Szkic naukowy, wersja 0.1.4, 2026-12-22}
 
 \begin{document}
 
@@ -37,6 +38,9 @@ Dodatkowe wymagania poznawcze mogą pogarszać wykonanie ruchu bez analogicznego
 \subsection{Znaczenie dotychczasowych badań dla projektu}
 W eksperymencie Langsdorf i współpracowników oddzielono pogorszenie bieżącego wykonania ruchu od adaptacji do transformacji wzrokowo-ruchowej. Wskazuje to, że cechy ruchu mogą reagować na wymagania dodatkowego zadania, ale ten związek zależy od operacjonalizacji. Nie dowodzi swoistości cech dłoni dla obciążenia poznawczego. W projekcie podstawowy model ruchowy ma stanowić punkt odniesienia dla oceny wartości dodatkowych cech.
 
+\subsection{Mechanizmy kontroli motorycznej}
+Rozróżnienie między wymaganiami instrukcji, zasobami poznawczymi i wykonaniem motorycznym jest istotne dla interpretacji predyktora. Dodatkowe zadanie angażuje procesy aktualizacji informacji i utrzymania celu; wykonawca może jednak dostosować strategię, tempo lub priorytet czynności. To samo zachowanie motoryczne może zatem odpowiadać różnym stanom obciążenia. Model minimalizacji kwadratu trzeciej pochodnej położenia dłoni opisuje wybrane własności ruchów dowolnych \parencite{flash1985}; płynność zależy również od skali ruchu i sposobu jej obliczania \parencite{balasubramanian2015}. W projekcie dodatkowa informacja z kinematyki oznacza poprawę przewidywania przypisanej instrukcji po uwzględnieniu podstawowych parametrów ruchu, nie identyfikację procesów neuronalnych ani skalę obciążenia. Dane optyczne mogą nieść także informację o geometrii kamery, zasłonięciu dłoni i błędach rekonstrukcji, dlatego te wielkości traktuje się jako konkurencyjne wyjaśnienia.
+
 \section{Cel i pytania badawcze}
 Hipoteza robocza zakłada, że model rozszerzony o cechy kinematyczne osiągnie mniejszą stratę logarytmiczną niż model odniesienia na tych samych odłożonych próbach. Zmienna docelowa oznacza przypisaną instrukcję eksperymentalną, a nie ukryty stan poznawczy.
 
@@ -46,11 +50,43 @@ Przewiduje się randomizowane próby o dopasowanych wymaganiach ruchowych w powt
 \subsection{Porównywalność obserwacji}
 Porównanie dotyczy prób o porównywalnych wymaganiach ruchowych, w których etykietą jest przypisana instrukcja. Cechy ruchowe i dodatkowe cechy kinematyczne muszą odnosić się do tego samego fragmentu próby. Spadek jakości śledzenia lub zmiana ręki używanej do wykonania zadania nie są same w sobie wskaźnikami wymagań poznawczych, a nierównowaga tych warunków może wyjaśnić pozorny przyrost jakości.
 
+\subsection{Projekt zadań i pomiar}
+Dla każdej osoby przewiduje się sześć sesji na rozdzielnych dniach. Kandydacki scenariusz M1 obejmuje dwa zadania ruchowe (sięganie do kolejnych celów oraz śledzenie trajektorii), w każdym dwa poziomy wymagań poznawczych. Uczestnik wykonuje ten sam zestaw ruchów według tych samych wskazówek, a równolegle utrzymuje prostą informację lub wykonuje aktualizację sekwencji. Odpowiedź na zadanie dodatkowe rejestruje się po oknie ruchu, aby odmienne gesty odpowiedzi nie stanowiły cechy klasyfikatora. Projekt obejmuje kandydacko osiem prób na komórkę w każdej sesji, zrównoważonych w krótkich blokach i randomizowanych w obrębie typu zadania. Porządek zadań i przerwy zaplanować przed akwizycją; nie zmieniać etykiety, gdy uczestnik nie wykona zadania poznawczego poprawnie. Trafność odpowiedzi i subiektywny wysiłek stanowią kontrole manipulacji, nie cechy obu modeli. Dodatkowa kontrola motoryczna zmienia prędkość lub długość drogi przy tej samej instrukcji poznawczej, aby sprawdzić, czy predykcja reaguje na samą intensywność. Nie włączać jej do głównego kontrastu.
+
+Wymiar przestrzenny opisuje się w metrach, czas w sekundach, a śledzenie stanowi szereg $(t_k,\mathbf p_k,\mathbf a_k,q_k)$ z położeniem dłoni, kątami stawowymi i wskaźnikami jakości. Najpierw należy sprawdzić semantykę timestampów, układ, rzeczywiste próbkowanie i przesunięcie markerów zdarzeń. Dane nieprawidłowe, luki i utrata śledzenia otrzymują osobne kody. Nie różniczkuje się trajektorii przez lukę. Wygładzanie, długość dopuszczalnej luki, częstość próbkowania po resamplingu i progi kwalifikacji będą wybrane na podstawie testów technicznych i zamrożone przed sesjami głównymi; wszystkie modele wykorzystają jednakowe okna i maski.
+
+\subsection{Operacjonalizacja cech}
+Dla pojedynczego ciągłego segmentu o czasie $T>0$ i trajektorii $\mathbf p(t)$ długość $L=\int_0^T\|\dot{\mathbf p}(t)\|\,dt$. Model bazowy uwzględnia $L$, średnią prędkość $L/T$, czas, liczbę ruchów, typ zadania, pozycję próby w sesji oraz odsetek braków. Zmienne różnią się jednostkami i są standaryzowane wyłącznie w treningu. Dodatkowy model wykorzystuje trzy wstępnie wybrane cechy:
+\[
+ J=\frac{T^5}{L^2}\int_0^T\|\mathbf p^{(3)}(t)\|^2\,dt,\quad
+ H=-\frac{\sum_{b=1}^{B}p_b\log p_b}{\log B},\quad
+ \tau=\frac{\arg\max_t\|\dot{\mathbf p}(t)\|}{T}.
+\]
+$J$ to bezwymiarowa energia jerk z normalizacją długością trajektorii (wariant własny, nie utożsamiany z każdą definicją gładkości), $H$ to znormalizowana entropia histogramu wybranego kąta zgięcia palca, $p_b$ to udział próbek w komórce o szerokości ustalonej przed pomiarem, zaś $\tau$ to względny czas maksimum prędkości (pierwsze maksimum przy remisie). Zerowa długość, za krótki segment lub nieważna anatomia oznaczają nieokreśloną cechę, nie wartość zero; raportuje się liczebności. Kandydacka implementacja oblicza cechy na odrębnych ważnych ruchach i agreguje medianą w próbie. Założenie niezmienniczości $J$ na skalowanie przestrzeni i czasu sprawdza się na analitycznej trajektorii, a odporność na szum metodą perturbacji współrzędnych. Entropia kąta nie jest entropią procesu poznawczego; jest opisem rozkładu ruchu.
+
 \section{Plan analizy}
 Model odniesienia i rozszerzony wykorzystają regularyzowaną regresję logistyczną; drugi dodatkowo uwzględni kandydackie cechy jerk, entropii pozy i dynamiki czasowej. Proponowany estymand to różnica strat logarytmicznych obu modeli na identycznych odłożonych próbach, uśredniana najpierw w obrębie sesji, a następnie między sesjami z równymi wagami. Walidacja ma być wewnątrzosobnicza, z odłożeniem całych sesji; walidacja między typami zadań wymaga obu warunków w każdym typie. Dopasowanie przekształceń i parametrów nastąpi wyłącznie na danych treningowych. Definicje cech i progi jakości wymagają zamrożenia przed akwizycją. Przy niewystarczającej liczbie niezależnych sesji analiza pozostanie opisowa.
 
 \subsection{Decyzja projektowa}
 Zachowano techniczny charakter wielosesyjnego studium przypadków, nie badania populacyjnego. Preferowany scenariusz to trzy osoby i sześć rozdzielnych sesji na osobę, z randomizacją wymagań poznawczych w każdym typie zadania i dopasowaniem ruchowym. Walidacja wewnątrzosobnicza leave-one-session-out; hiperparametry wyłącznie w wewnętrznych podziałach sesji treningowych, wspólne testy obu modeli. Pierwszorzędowy log-loss bazowy minus rozszerzony, osobno dla osób, równoważne sesje; roboczy cel 0,02 nata na próbę, nie próg kliniczny. Kontrola jakości śledzenia i przerw jako wspólne cechy; nie uznawać efektu samej dostępności za informację kinematyczną. Raportować wyniki każdej odłożonej sesji i pokrycie; bez p-wartości opartych na traktowaniu prób jako niezależnych osób i bez generalizacji populacyjnej. Badanie potwierdzające na niezależnych osobach wymaga osobnego planu mocy i liczebności. Zgody, SDK, sprzęt i wykonalność niepotwierdzone.
+
+\subsection{Estymand i rozdzielenie źródeł informacji}
+Niech $y_{ist}\in\{0,1\}$ oznacza instrukcję w próbie $t$ sesji $s$ osoby $i$, $\mathbf x$ cechy bazowe, $\mathbf z=(J,H,\tau)$. Dla każdego odłożonego dnia osobno dopasowuje się
+\[
+ P_B(y=1)=\sigma(\alpha+\boldsymbol\beta^\top\mathbf x),\quad
+ P_E(y=1)=\sigma(\gamma+\boldsymbol\theta^\top\mathbf x+
+                          \boldsymbol\eta^\top\mathbf z).
+\]
+Oba modele korzystają z regularyzacji L2, tej samej siatki parametrów i rozłącznych sesji wewnętrznych do strojenia. Nie włącza się etykiet instrukcji ani cech związanych z generowaniem bodźca poznawczego. W każdej sesji testowej wykorzystuje się identyczny zbiór kwalifikowanych prób $A_{is}$. Dla straty $\ell(p,y)=-y\log p-(1-y)\log(1-p)$ i $S_i^+$ sesji z obliczalną statystyką:
+\[
+ d_{is}=\frac1{|A_{is}|}\sum_{t\in A_{is}}[
+       \ell(\hat p_{B},y_{ist})-\ell(\hat p_E,y_{ist})],\quad
+ \Delta_i=\frac1{|S_i^+|}\sum_{s\in S_i^+}d_{is}.
+\]
+Dodatni kontrast stanowi poprawę na odłożonych sesjach; robocza wartość 0,02 nata na próbę nie oznacza klinicznie istotnej różnicy. Raportuje się każdy $d_{is}$, rozrzut i zakres po dniach, pokrycie prób według warunku, także dni nieocenialne. Wobec sześciu sesji i współdzielonych zbiorów treningowych nie stosuje się naiwnych przedziałów niezależnych foldów. Analiza wrażliwości obejmuje zmianę podziału całych sesji, permutacje etykiet zgodne z blokiem randomizacji z ponownym dopasowaniem obu pipeline oraz osobne ablacje każdej cechy. Jeżeli liczba ważnych dni i obu klas nie pozwala na zagnieżdżone strojenie, analizę ogranicza się do opisu technicznego; nie zastępuje walidacji losowaniem klatek.
+
+\subsection{Kwalifikacja syntetyczna i ograniczenia dowodu}
+Przed pomiarami przewiduje się generator ruchu o znanym czasie, skali, wygładzeniu i kontrolowanym szumie, z symulacją utraty klatek, asymetrii jakości oraz przesunięcia znaczników. Przypadek bez dodatkowego sygnału poznawczego sprawdza fałszywy przyrost predykcji; wariant z dodatkową zmianą płynności odpowiada alternatywie; wariant, w którym sama utrata śledzenia zależy od instrukcji, sprawdza odporność wniosków. Zestawy testowe i rozwojowe mają rozłączne sesje i ziarna. Testy deterministyczne sprawdzają przeliczenia jednostek, skalowanie, stały kąt, niemonotoniczne timestampy, zerowe ruchy, remisy i przerwy. Zmiana cechy lub etykiety po ocenie dnia testowego wymaga nowej niezależnej sesji i odnotowania odstępstwa. Plan nie zmienia liczby uczestników studium technicznego ani nie stanowi planu mocy populacyjnej.
 
 \section{Eksperyment i zakres weryfikacji}
 Zaplanowano ocenę dwóch modeli na tych samych próbach odłożonej sesji. Przetwarzanie i wybór hiperparametrów wykonuje się w sesjach treningowych, aby próbki z jednej sesji nie przenosiły do testu informacji o aparaturze, osobie lub przebiegu ćwiczenia. Wynik może uzasadnić kolejny test techniczny, nie walidację populacyjną miernika ani kwalifikację urządzenia do nowych zastosowań.
