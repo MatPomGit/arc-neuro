@@ -1,10 +1,10 @@
-# MSC-ADHD-P09: Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami
+# MSC-ADHD-P09: Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna
 
 **Program:** `arc-neuro` · **obszar:** `psychometrics` · **rodzaj:** `IDEA` · **etap źródłowy:** `DEFER`.
 
 ## Projekt badania
 
-**Przedmiot:** Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami.
+**Przedmiot:** Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna.
 
 - **Proponowany wynik główny:** różnica median bezwzględnych rozbieżności dwóch pomiarów T_rec między kontekstami (ms), zgodnie z T02 poniżej.
 - **Zakres i odrębność:** audyt T01 GO dokumentacyjne, z ograniczeniami opisanymi w ROADMAP.md.
@@ -80,3 +80,9 @@ Raport JSON zawiera pełne mianowniki, statusy, kontrast, CI, pary do wykresu zg
 ## T04: wykonalność
 
 [Raport wykonalności i protokół kwalifikacji](results/T04_FEASIBILITY.md). Odczytano aktualne źródła trzech komponentów; potwierdzono deklarację zależności lib-adapt, nie wykonanie na urządzeniu. ST-07, niezależna referencja, fizyczne bramki i zgody pozostają niepotwierdzone. Raport dokumentacyjny nie jest zgodą na pomiar ani nie odblokowuje T05. Obliczenie n>=738 dla konserwatywnej bramki Hoeffdinga przy wszystkich sukcesach jest ograniczeniem wykonalności, nie docelowym N. H1 i plan T02 bez zmian.
+
+### Rozszerzenie syntetyczne: pełny ślad a kompletne pary
+
+[selection_bounds.py](analysis/selection_bounds.py) oraz [wyniki](results/selection-bounds.json): cztery skończone przykłady, analiza ważąca cały hipotetyczny zbiór potencjalnie obserwowanych epizodów i granice monotonicznych kwantyli/udziałów. Sytuacja nie obejmuje prawidłowo cenzorowanych epizodów; nie zastępuje estymandu T02. W osobnej kwalifikacji technicznej binarny sukces całego z góry zdefiniowanego niezależnego bloku może mieć jednostronną dokładną granicę 95% po 59/59 sukcesach. To ilustracja innej jednostki i estymandu, nie zamrożony protokół ani zalecenie doboru ludzi.
+
+Dalsza enumeracja 0.3.0: wszystkie odrębne konfiguracje \(d=0..25\), \(m=0..5\) i liczba zamaskowanych rozbieżności \(x\) z zakresu dopuszczalnego. 476 przypadków, nie losowa próba z populacji; wszystkie wartości prawdy w granicach. Dla dostępności ≥90%: 148 konfiguracji, 2 ukrycia i 1 zawyżenie mediany, 4 pozorne przekroczenia punktowej zgodności. Nie przyjmować tych proporcji jako rzeczywistej częstości błędów.

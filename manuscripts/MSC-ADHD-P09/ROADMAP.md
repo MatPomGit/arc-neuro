@@ -1,4 +1,4 @@
-# ROADMAP: MSC-ADHD-P09. Odporność ekologiczna pomiaru recovery między urządzeniami i kontekstami
+# ROADMAP: MSC-ADHD-P09. Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna
 
 ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
 
@@ -72,3 +72,9 @@ E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestrev
 ## T04 (2026-12-02)
 
 [Raport wykonalności](results/T04_FEASIBILITY.md) 0.1.1: F01–F02, [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146675372). G1–G6, A/B/R, 15+5 prób. [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146708306): T04 GO tylko dla raportu; T05–T06 BLOCKED. #45 OPEN, bez sprzętowego PASS i danych. Zachowano PR #112; wznowienie wg sekcji 5 raportu.
+
+22.12.2026: dodatkowy benchmark syntetyczny przy T03, bez odblokowania T05/T06 empirycznych. 20 bloków po 25 okazji/kontekst. Selektywne maskowanie 8% opóźnionych par redukuje obserwowany D z 1000 do 0 ms, granice pełnego śladu [0,1000]; rzadki błąd ukrywa 8% niezgodności przy warunkowym udziale 1. Granice [0,92,1]. Osobny binarny odbiór niezależnego bloku: 59/59 sukcesów daje jednostronną dokładną dolną granicę .95049, inny estymand niż Hoeffding i nie N ludzi. 11 wcześniejszych testów PASS, dokładny replay JSON i mała enumeracja PASS. Brak sprzętowego GO, zgód i nowego badania ludzi; T05/T06 nadal BLOCKED.
+
+22.12.2026: wyczerpująca enumeracja 476 konfiguracji, 476/476 prawd w granicach identyfikacji; 148 konfiguracji z dostępnością ≥90%, 2 ukrycia i 1 zawyżenie mediany oraz 4 pozorne przekroczenia punktowego progu zgodności. Opracowano zwarty tekst metodologiczny zamiast planu przyszłego badania. Nie zmieniono empirycznej bramki T05/T06 ani statusu DEFER.
+
+22.12.2026: 15/15 testów syntetycznych oraz 8 testów strukturalnych i ARC PASS; odtworzenie raportu identyczne bajtowo. Tectonic 0.17.0/Biber 2.17, 5 stron A4, 5/5 wizualnie zweryfikowanych, 6 odniesień APA, brak overfull/undefined/missing glyphs. Odbiór naukowy i ostateczny wybór kanału publikacji pozostają odrębne; empiryczne T05/T06 BLOCKED.
