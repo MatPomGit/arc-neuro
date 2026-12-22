@@ -1,3 +1,5 @@
 # Journal targets
 
-Pending scope and cost verification.
+[Applied Psychological Measurement — author instructions](https://journals.sagepub.com/author-instructions/APM) (verified 22.12.2026): subscription route has no mandatory submission/publication fee; simulation papers are in scope when they establish practical methodological guidance. LaTeX accepted, APA references, unstructured abstract up to 250 words; avoid excessive tables and discuss the results analytically or graphically. The manuscript's focus is the predictive-versus-score-fidelity comparison and paired reference check, not a new DIF estimator. The figure in the article has 72 partial-pooling points; coordinates are directly the `gain_vs_shared` and `rmse_change` columns, grouped by `truth_harm_gate` in `anchor-replication.csv`. No submission or acceptance; final scientific review and author-controlled declarations remain separate.
+
+Scientific fit: conditional, not acceptance. Full APA PDF reviewed; manuscript evidence narrowly supports simulated score-fidelity screening, not empirical XR equivalence. Submission and author declarations remain separate.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "paper_id": "MSC-IRT-P06",
   "study_type": "simulation",
-  "research_question": "Does partial pooling improve 2D/XR transfer?",
+  "research_question": "When does improved 2D-to-XR predictive calibration conceal latent-score distortion, and can a paired reference-agreement screen flag it?",
   "hypotheses": [
     {
       "id": "H1",
@@ -27,7 +27,8 @@
       "DIF recovery error",
       "Predictive calibration",
       "95% interval coverage",
-      "Calibration cost"
+      "Calibration cost",
+      "Paired independent 2D reference screen vs simulated latent-truth harm, conditional on predictive improvement"
     ]
   },
   "analysis": {
@@ -40,6 +41,7 @@
   },
   "evidence": {
     "empirical_results": "not_available",
-    "protocol_frozen": false
+    "protocol_frozen": false,
+    "technical_results": "Executed exploratory: 4 banks × 6 scenarios × 4 calibration budgets × 5 estimators; 480 method configurations, 153600 participant-method evaluations; no failed fits in final run; no empirical or frozen confirmatory results. Independent exploratory replication: eight disjoint banks, nine scenarios, five estimators, 360 configurations; 162 predictive gain cases, 94 truth harm, all flagged by paired screen plus 19 of the other 68; no empirical claim."
   }
 }
