@@ -1,5 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb}
+\usepackage[margin=27mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -10,7 +11,7 @@
 \small Department of Computer Science and Automation,\\
 \small Rzeszow University of Technology, Rzeszow, Poland\\
 \small \texttt{m.pomianek@prz.edu.pl}}
-\date{Version 0.5.0, 22 December 2026}
+\date{}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -39,7 +40,7 @@ Without an anchoring constraint, adding a common shift to XR ability and item di
  \delta_i\sim N(\mu_\delta,\tau_\delta^2), \quad
  \delta_i=0\quad (i\in A),
 \]
-where $A$ is a preregistered anchor set. In the executed penalized-likelihood estimator, the center $\mu_\delta$ was profiled over calibration data and the penalty scale $\tau_\delta$ was chosen in an internal development split, never from test participants. This is a regularized point estimate, not a fully hierarchical posterior. The penalized likelihood equivalent uses a penalty proportional to $\sum_{i\notin A}(\delta_i-\mu_\delta)^2/(2\tau_\delta^2)$. Shrinkage trades variance for bias; weakly supported individual shifts tend toward the common mean rather than an arbitrary large estimate. Anchors must be selected independently from the evaluation outcomes.
+where $A$ is a prespecified anchor set. In the executed penalized-likelihood estimator, the center $\mu_\delta$ was profiled over calibration data and the penalty scale $\tau_\delta$ was chosen in an internal development split, never from test participants. This is a regularized point estimate, not a fully hierarchical posterior. The penalized likelihood equivalent uses a penalty proportional to $\sum_{i\notin A}(\delta_i-\mu_\delta)^2/(2\tau_\delta^2)$. Shrinkage trades variance for bias; weakly supported individual shifts tend toward the common mean rather than an arbitrary large estimate. Anchors must be selected independently from the evaluation outcomes.
 
 \subsection{Prediction target}
 A model can predict responses well despite a distorted latent scale. For this reason held-out XR log loss is the primary computational outcome, while the error in transferring the latent score and DIF recovery are secondary. For a held-out participant, predictive probability for target item $j$ is
@@ -58,7 +59,7 @@ Define negative log predictive probability for held-out responses in nats:
  \{y_{nj}\log\widetilde p_{nj,k}+
       (1-y_{nj})\log(1-\widetilde p_{nj,k})\}.
 \]
-Each participant received equal weight regardless of the number of available target items. Our primary exploratory contrast was $L_{mathrm{partial}}-L_{mathrm{unregularized}}$ at 100 XR calibration participants, moderate uniform shifts and clean anchors; negative values favored partial pooling. Additional contrasts compared shared, common-shift and known-parameter models. We also recorded signed trait bias, plug-in 95\% interval coverage and DIF recovery error. We retained all initiated synthetic persons and separately counted optimizer failures and parameter bounds. Participant-weighted loss was computed on fixed disjoint targets. Per-bank paired Monte Carlo standard errors described test-person uncertainty conditional on each realized bank and calibration; they did not estimate uncertainty across banks. The complementary independent stress experiment examined a paired reference-agreement screen using a third disjoint form, with fixed illustrative rather than clinical margins.
+Each participant received equal weight regardless of the number of available target items. Our primary exploratory contrast was $L_{\mathrm{partial}}-L_{\mathrm{unregularized}}$ at 100 XR calibration participants, moderate uniform shifts and clean anchors; negative values favored partial pooling. Additional contrasts compared shared, common-shift and known-parameter models. We also recorded signed trait bias, plug-in 95\% interval coverage and DIF recovery error. We retained all initiated synthetic persons and separately counted optimizer failures and parameter bounds. Participant-weighted loss was computed on fixed disjoint targets. Per-bank paired Monte Carlo standard errors described test-person uncertainty conditional on each realized bank and calibration; they did not estimate uncertainty across banks. The complementary independent stress experiment examined a paired reference-agreement screen using a third disjoint form, with fixed illustrative rather than clinical margins.
 
 \section{Exploratory computational benchmark}
 We implemented a bounded comparison of known-reference calibration rather than estimating a new 2D bank. The four independent bank seeds were 20261222--20261225. Each 80-item bank contained discriminations $a_i\sim U(0.7,1.8)$ and difficulties $b_i\sim U(-2.5,2.5)$; 16 anchors were selected uniformly without replacement before responses were generated. Within each difficulty quartile, five items were assigned to the context and a different five to the target, yielding fixed disjoint sets of 20 each. All calibration participants answered all 80 items. Each bank had a 400-person calibration stream and an independent 320-person test stream with standard-normal true abilities, using seed offsets 100,000 and 200,000 respectively. Prefixes of the calibration stream defined the four budgets; the same test cohort and initial random draws were reused across scenarios and methods for paired comparisons, not treated as independent replications.
