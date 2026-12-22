@@ -4,10 +4,16 @@
   "schema_version": 1,
   "paper_id": "MSC-CR-P05",
   "study_type": "empirical",
-  "research_question": null,
-  "hypotheses": [],
+  "research_question": "Czy selektywność polegania na poradzie AI przy początkowej niezgodności różni się między trzema grupami wieku?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Przynajmniej jedna z trzech grup różni się pod względem S; kontrast globalny niedyrektywny.",
+      "status": "proposed"
+    }
+  ],
   "design": {
-    "type": "Porównać zadania kalibracji zaufania do AI pomiędzy grupami rozwojowymi z odpowiednimi zgodami etycznymi.",
+    "type": "Porównać zadania kalibracji zaufania do AI pomiędzy grupami rozwojowymi z odpowiednimi zgodami etycznymi. Kandydacko 36 zadań/3 domeny, 24 na osobę, niezależne losowanie 12 porad poprawnych i 12 błędnych.",
     "unit_of_analysis": "próba w obrębie uczestnika",
     "population": "warunkowo grupy 10–12, 15–17, 20–30 lat",
     "sample_size": null
@@ -23,7 +29,8 @@
   "analysis": {
     "methods": [
       "model hierarchiczny i kontrola rozumienia zadania oraz inwariancji miar",
-      "Wybrano porównanie przekrojowe trzech grup: 10–12, 15–17 i 20–30 lat, warunkowo względem porównywalności wspólnego banku zadań i zgód. W każdym zadaniu decyzja i uzasadnienie przed neutralną poradą, losowa poprawność porady, decyzja po poradzie. Główny wskaźnik selektywności to różnica prawdopodobieństwa przejścia na poradę poprawną i błędną wśród początkowych niezgodności. Główny kontrast: różnica tej selektywności między grupami wieku (globalny test dwustronny), bez zakładania monotoniczności; porównania parami wtórne z Holmem. Model logistyczny prób z interakcją grupy i poprawności porady, interceptami osoby i zadania, marginalną standaryzacją względem wspólnego banku i bootstrapem osób w grupach; jawnie raportować oba mianowniki, trafność bazową i brak wsparcia. Wybrano zadania z dwiema odpowiedziami i dokładnie jedną poprawną. Składnik korekty: licznik przejść na poprawną poradę wśród prób z błędną odpowiedzią początkową i poprawną poradą. Składnik pogorszenia: licznik przejść na błędną poradę wśród prób z poprawną odpowiedzią początkową i błędną poradą. Raportować liczniki, mianowniki, liczbę osób, pokrycie wspólnego banku i trafność bazową w każdej grupie. Brak którejkolwiek komórki lub wspólnego wsparcia oznacza nieestymowalny kontrast, bez ekstrapolacji ani zastępowania zerem; minimalną liczbę osób i prób w komórkach ustalić przez symulację przed zamrożeniem. Nie interpretować jako czystej przyczynowej reakcji na poprawność ani jako wewnątrzosobniczej zmiany rozwojowej, bo mianowniki niezgodności różnią się stanem trafności bazowej, a wiek nie jest randomizowany. Doświadczenie AI jako współzmienna dodatkowa; uzasadnienie oceniane według treści, nie długości. Przed badaniem porównywalność rozumienia, trudności i oceniania między grupami, pilotaż po 20 osób w grupie po zgodach i symulacja mocy z uwzględnieniem mianowników; końcowe N w wielokrotnościach 20. Wiek nie jest randomizowany."
+      "Wybrano porównanie przekrojowe trzech grup: 10–12, 15–17 i 20–30 lat, warunkowo względem porównywalności wspólnego banku zadań i zgód. W każdym zadaniu decyzja i uzasadnienie przed neutralną poradą, losowa poprawność porady, decyzja po poradzie. Główny wskaźnik selektywności to różnica prawdopodobieństwa przejścia na poradę poprawną i błędną wśród początkowych niezgodności. Główny kontrast: różnica tej selektywności między grupami wieku (globalny test dwustronny), bez zakładania monotoniczności; porównania parami wtórne z Holmem. Model logistyczny prób z interakcją grupy i poprawności porady, interceptami osoby i zadania, marginalną standaryzacją względem wspólnego banku i bootstrapem osób w grupach; jawnie raportować oba mianowniki, trafność bazową i brak wsparcia. Wybrano zadania z dwiema odpowiedziami i dokładnie jedną poprawną. Składnik korekty: licznik przejść na poprawną poradę wśród prób z błędną odpowiedzią początkową i poprawną poradą. Składnik pogorszenia: licznik przejść na błędną poradę wśród prób z poprawną odpowiedzią początkową i błędną poradą. Raportować liczniki, mianowniki, liczbę osób, pokrycie wspólnego banku i trafność bazową w każdej grupie. Brak którejkolwiek komórki lub wspólnego wsparcia oznacza nieestymowalny kontrast, bez ekstrapolacji ani zastępowania zerem; minimalną liczbę osób i prób w komórkach ustalić przez symulację przed zamrożeniem. Nie interpretować jako czystej przyczynowej reakcji na poprawność ani jako wewnątrzosobniczej zmiany rozwojowej, bo mianowniki niezgodności różnią się stanem trafności bazowej, a wiek nie jest randomizowany. Doświadczenie AI jako współzmienna dodatkowa; uzasadnienie oceniane według treści, nie długości. Przed badaniem porównywalność rozumienia, trudności i oceniania między grupami, pilotaż po 20 osób w grupie po zgodach i symulacja mocy z uwzględnieniem mianowników; końcowe N w wielokrotnościach 20. Wiek nie jest randomizowany.",
+      "Formalny globalny kontrast (S1-S3,S2-S3), standaryzacja i bootstrap osób 2000, kwalifikacja DIF przy kotwicach i wspólnym wsparciu, scenariusze symulacji N 60–300/grupę; szczegóły main.tex."
     ],
     "validation": "Prospektywna koncepcja: Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI. Wybrano selektywność i globalny kontrast wieku, wymagane porównywalność i zgody. Estymand wybrano projektowo; hipotezy, liczebność, reguły jakości i protokół nie są zatwierdzone ani zamrożone. Wymagana kwalifikacja metod i źródeł."
   },

@@ -4,6 +4,7 @@
 \usepackage[polish]{babel}
 \usepackage{csquotes}
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 \usepackage{geometry}
 \geometry{margin=27mm}
 \usepackage[backend=biber,style=apa]{biblatex}
@@ -14,14 +15,14 @@
 
 \title{Synergia EEG, mimiki i zachowania w pomiarze recovery}
 \author{Mateusz Pomianek}
-\date{Szkic naukowy, wersja 0.1.0 | 30 listopada 2026}
+\date{Szkic naukowy, wersja 0.1.1 | 22 grudnia 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 
-Proponowana miara główna to różnica wyników Briera pomiędzy modelem multimodalnym a modelem telemetrii.
+Wczesna prognoza poprawnego wznowienia zadania może korzystać z telemetrii, ruchu twarzy i EEG, o ile wszystkie cechy są dostępne przed punktem decyzji. Zaproponowano porównanie czterech zagnieżdżonych zestawów predyktorów na tych samych epizodach i uczestnikach. Pierwszorzędowy kontrast to różnica błędów Briera modelu pełnego i telemetrii, z równą wagą osób. Wstępnie określono warunki kwalifikacji czasu, pokrycia i niepewności. Projekt pozostaje odroczony; nie ma dowodów sprzętowych ani empirycznej synergii.
 
 \end{abstract}
 
@@ -31,6 +32,11 @@ Zalecenia dla EEG wskazują znaczenie udokumentowania artefaktów i synchronizac
 
 \subsection{Znaczenie dotychczasowych badań dla projektu}
 Pomiar sygnału nie oznacza jeszcze trafnej prognozy. Niższa wartość wyniku Briera w porównaniu sparowanym bada, czy dodanie sygnałów poprawia jakość przewidywanych prawdopodobieństw, ale nie identyfikuje mechanizmu fizjologicznego ani klinicznego. Podobnie prawidłowe znaczniki EEG i mimiki umożliwiają łączenie danych, lecz nie gwarantują wartości predykcyjnej tych modalności.
+
+\subsection{Uzupełnianie informacji a wspólne artefakty}
+Telemetria opisuje wykonane czynności, EEG rejestruje różnice potencjałów na powierzchni głowy, a cechy twarzy są obserwacjami ruchu i geometrii. Żadna modalność nie mierzy w sposób bezpośredni gotowości do wznowienia zadania. Sygnały mogą się uzupełniać, lecz ruch głowy lub mięśni twarzy może równocześnie wpłynąć na cechy wizyjne oraz EEG. Korelacja między kanałami może w takiej sytuacji opisywać wspólny artefakt, a nie odrębne informacje o procesie poznawczym. \textcite{neverova2016} wykazali możliwość uczenia reprezentacji odpornych na utratę modalności w zadaniu rozpoznawania gestów. Wynik ten uzasadnia osobną ocenę awarii kanałów, nie dowodzi przewagi EEG lub mimiki w pomiarze recovery. W P06 podstawowy model pozostaje prostą regresją logistyczną, aby ocenić przyrost informacji przy porównywalnym koszcie uczenia.
+
+Odrębność od MSC-ADHD-P02 i P05 jest warunkowa: P02 przewiduje nadmierną trudność bloku względem samoopisu przy check-in poza recovery, P05 mierzy powrót widma EEG do referencji, zaś P06 prognozuje zdarzenie behawioralne w ściśle ograniczonym oknie. MSC-NDD-P01 również dotyczy prognozowania powrotu do zadania; P06 musi wykazać dodatkową odrębną wartość EEG i ścisłej kwalifikacji trzech zegarów oraz ablacją czterech zagnieżdżonych modeli. Jeśli definicje, próby i pytania po kwalifikacji pokrywają się, należy skonsolidować prace zamiast podwójnie raportować te same dane. Nie potwierdzono jeszcze zgodności populacji i praw do wspólnego wykorzystania materiału.
 
 \section{Cel i pytania badawcze}
 
@@ -49,6 +55,20 @@ Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady 
 \subsection{Porównywalność obserwacji}
 W definicji epizodu rozdzielono okno predyktorów i okno wyniku. Epizod ze wznowieniem przed punktem prognostycznym nie należy do populacji celu. Wznawianie dokładnie w punkcie granicznym jest natomiast etykietą, a nie cechą. Jeżeli ostatnia próbka jest zarejestrowana odpowiednio wcześnie, ale wyprowadzona cecha staje się dostępna później, nie jest to informacja użyteczna dla zdefiniowanego punktu prognozy.
 
+\subsection{Warunkowa kwalifikacja czasu}
+W istniejącym planie T1 kotwicą pozostaje chwila zakłócenia $t_0$, zapisywana niezależnie od początku monitorowania. Zegar monotoniczny telemetrii jest proponowaną referencją, a czas lokalny modalności $m$ mapuje się na jego skalę:
+\[
+ \widehat t^{(m)}_{\mathrm{ref}}=a_m+b_m t_m,\qquad
+ r_{mk}=t^{\mathrm{ref}}_k-\widehat t^{(m)}_k .
+\]
+Wyznaczenie parametrów i walidacja korzystają z rozłącznych wspólnych znaczników początku, środka i końca. Należy udokumentować rozkład $|r|$, dryf, straty, duplikaty, reset zegara i niepewność znaczników. Wstępny budżet T1: P95 błędu bezwzględnego nie większy niż 50 ms, maksimum nie większe niż 100 ms oraz nie większe niż 10\% najkrótszego okna cechy. To kandydackie progi inżynierskie, nie wynik ani standard kliniczny. Reset unieważnia segment do ponownej kwalifikacji. P95 nie gwarantuje granicy błędu dla pojedynczej próbki.
+
+Dla cechy o granicy niepewności $u$ początek okna $l$ po mapowaniu musi spełniać $l-u\ge t_0$, a koniec $r$, ostatnia próbka $t_s$ oraz chwila rzeczywistej dostępności $t_a$ muszą spełniać
+\[
+  \max(r,t_s,t_a)+u<c=t_0+5\ \mathrm{s},
+\]
+przy wspólnym konserwatywnym $u$; jeśli poszczególne znaczniki mają różne budżety, dodaje się odpowiedni budżet do każdego znacznika osobno. Filtry korzystające z przyszłych próbek, retrospektywne rozpoznanie stabilności i przesuwanie okna względem zaobserwowanego wyniku dyskwalifikują cechę. Zdarzenie dokładnie w $c$ jest częścią wyniku. Epizody z niepewną etykietą i cechy niekwalifikujące się czasowo raportuje się osobno. Kwalifikacja wymaga pomiaru na rzeczywistym stanowisku ST-07 bez uczestników, po uzyskaniu dostępu do interfejsów P02/P05; nie została wykonana.
+
 \section{Plan analizy}
 
 Modalności należy rejestrować równolegle i przed właściwą analizą sprawdzić dopuszczalny błąd synchronizacji. W walidacji z wyłączeniem całego uczestnika dobór cech, strojenie i kalibracja korzystają wyłącznie z danych treningowych. Projekt pozostaje odroczony.
@@ -58,8 +78,27 @@ Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed d
 \subsection{Decyzja o fuzji i czasie predykcji}
 Za punkt odniesienia przyjmujemy chwilę zakłócenia, a nie początek monitorowania, aby nie zmieniać H1 i badać wczesną prognozę użyteczną także podczas sekwencji regulacji. Oba znaczniki zapisujemy osobno. Poprawne wznowienie nie oznacza potwierdzonej stabilności P01. Oprócz telemetrii (T) porównujemy T+mimikę, T+EEG i T+oba sygnały, stosując identyczne epizody, podziały osób, dostępne predyktory czasowe i regularyzowaną regresję logistyczną z kalibracją na danych treningowych. Znaczniki dostępności, końca okna i ostatniej próbki wraz z budżetem błędu muszą poprzedzać 5. sekundę. Główny kontrast pozostaje pełny minus T. Warunkowa decyzja o dodatkowej modalności wymaga co najmniej 0,01 poprawy Briera (cel projektowy) i 95-procentowego przedziału wykluczającego brak poprawy względem T oraz przewagi nad każdym pojedynczym rozszerzeniem (dwa wtórne kontrasty, Holm). W razie braku przewagi nad prostszym modelem preferujemy ten ostatni; nie nazywamy samego przyrostu synergizmem. Miary jakości i dostępności sygnałów będą wspólnymi predyktorami. Pokrycie zostanie przeanalizowane oddzielnie. Projekt odroczony do kwalifikacji P02/P05 i sprzętu; nie ustalono N.
 
+\subsection{Formalizacja czterech zestawów predyktorów}
+Niech $x^T,x^F,x^E$ oznaczają cechy telemetrii, twarzy i EEG, a $q$ wspólne maski i wskaźniki jakości/dostępności. Dla każdej modalności brakująca cecha zostaje zastąpiona wartością referencyjną wyznaczoną wyłącznie w zbiorze treningowym, ze znacznikiem dostępności. Cztery modele $M$ mają postać
+\[
+ \widehat p_{ij}^{(M)}=\sigma(w_M^\top z_{ij}^{(M)}+b_M),
+ \qquad z^{(M)}=[x^T,q,\{x^m:m\in M\}],
+\]
+gdzie $M=\varnothing,\{F\},\{E\},\{F,E\}$, $\sigma$ jest funkcją logistyczną, a regularyzacja L2 dotyczy nachyleń. Wspólne $q$ mogą same przewidywać recovery; kontrast odpowiada dodatkowi wartości cech ponad telemetrię i dostępność, nie przewadze całego nowego urządzenia nad telemetrią bez metadanych. Oddzielny model T bez $q$ może opisywać tę drugą różnicę eksploracyjnie. W głównym porównaniu każdy model otrzymuje te same osoby i etykiety, z równoważnym strojeniem hiperparametrów wewnątrz podziałów osobowych. Standaryzację, imputację i kalibrację dopasowuje się wyłącznie w danych treningowych. Walidacja z wyłączeniem całej osoby ma zachować odrębność danych testowych również od kalibracji. Kandydacko wykorzystuje się grupowo wyznaczone predykcje poza próbą wewnętrzną do dopasowania prostej kalibracji logistycznej, a w razie braku wystarczających obu klas raportuje się problem, nie dopasowuje kalibratora na teście.
+
+\[
+ \Delta_B=\frac1{n}\sum_{i=1}^{n}\frac1{m_i}
+ \sum_{j=1}^{m_i}\left[
+ (\widehat p^{(FE)}_{ij}-y_{ij})^2-
+ (\widehat p^{(\varnothing)}_{ij}-y_{ij})^2\right].
+\]
+$m_i$ jest liczbą ocenialnych sparowanych epizodów danej osoby. Wartość ujemna oznacza przyrost trafności probabilistycznej. Kandydacko 2000 replik sparowanego bootstrapu osób dla zamrożonych predykcji poza próbą, ze świadomością, że nie ujmuje to pełnej niepewności ponownego uczenia. Wrażliwość wymaga resamplingu osób z ponownym dopasowaniem i zachowaniem rozłączności tożsamości w podziałach; powielona osoba nigdy nie trafia do różnych stron. Raportuje się Brier każdego modelu, wykres kalibracji, nachylenie i intercept kalibracji, pokrycie i liczniki etykiet, wraz z dwoma wtórnymi kontrastami pełny minus pojedyncze rozszerzenie (Holm). Reguła wyboru pozostaje zgodna z T1: co najmniej 0,01 poprawy względem T oraz przedział wykluczający brak poprawy, a także przewaga nad każdym pojedynczym rozszerzeniem. Nie oznacza to dowodu interakcji fizjologicznej.
+
 \section{Eksperyment i zakres weryfikacji}
 W eksperymencie predykcyjnym zaplanowano porównanie konfiguracji na tym samym zbiorze epizodów i z tym samym podziałem uczestników. Wyłączenie modalności ma pozwolić odróżnić przyrost dzięki pojedynczemu kanałowi od dodatkowej wartości pełnej fuzji. Epizody utracone z powodu wymogu dostępności kanałów trzeba ujawnić osobno: poprawa na podzbiorze kompletnym nie dowodzi poprawy we wszystkich rozpatrywanych epizodach.
+
+\subsection{Kwalifikacja wykonalności modelu}
+Na poziomie koncepcji można zdefiniować generator z latentną trudnością epizodu, indywidualnym efektem osoby, użyteczną informacją telemetrii oraz przyrostami informacyjnymi EEG i twarzy. Powinien odtwarzać zdarzenia przed 5 s i etykiety w $[5,30]$ osobno, zmienną częstość utraty obserwacji, wspólny artefakt ruchowy, skorelowane braki kanałów oraz nieliniowość kalibracji. Scenariusze kontrolne: brak dodatkowej informacji, informacja tylko z jednego kanału, komplementarność dwóch kanałów, pozorny przyrost wynikający z samego $q$ oraz zależność utraty etykiety od trudności. Przed ewentualnym T3 należy ustalić siatkę liczebności w wielokrotnościach 20 na podstawie wykonalnej liczby epizodów i obsady stanowiska; docelowa precyzja dotyczy kontrastu Briera ważonego osobami, a nie liczby próbek EEG. Symulacja powinna sprawdzić pokrycie, błąd I rodzaju, możliwość wykrycia minimalnego projektowego przyrostu 0,01 oraz utratę pokrycia. Nie uruchomiono generatora ani nie ustalono N. Decyzję o dalszym opracowaniu T2--T5 pozostawiono zależną od T1, kwalifikacji P02/P05 oraz decyzji właściciela. Odróżnia się udokumentowaną analizę wykonalności od uruchomienia badania.
 
 \section{Wyniki}
 Brak danych empirycznych i wyników analiz. Nie należy interpretować projektu porównań modeli jako dowodu synergii.
