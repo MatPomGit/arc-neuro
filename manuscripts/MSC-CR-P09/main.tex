@@ -1,27 +1,34 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[polish]{babel}
 \usepackage{lmodern}
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
+\usepackage[polish]{babel}
 \usepackage{geometry}
+\usepackage{amsmath,amssymb,booktabs}
 \geometry{margin=27mm}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=apa]{biblatex}
-\DeclareLanguageMapping{polish}{english-apa}
+\DeclareLanguageMapping{polish}{american-apa}
 \addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
 \title{Porady AI, odpowiedzialność i relacje rówieśnicze}
 \author{Mateusz Pomianek}
-\date{Szkic prospektywny, wersja 0.2.1, 2026-12-13}
+\date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Przedstawiono prospektywny projekt eksperymentu nad wpływem etykiety źródła porady i ramy odpowiedzialności na ocenę decyzji w fikcyjnych sytuacjach rówieśniczych. W schemacie czynnikowym \(2\times2\) planuje się osiem winiet w czterech wersjach, z równoważeniem przydziału i kolejności. Wynik główny stanowi udział odpowiedzialności przypisanej decydentowi, niezależny od deklarowanego zaufania. Proponowana analiza opiera się na kontrastach interakcyjnych i niepewności na poziomie bloków randomizacji. Projekt wymaga oceny treściowej, pilotażu zrozumiałości i zgód. Nie przedstawiono wyników empirycznych.
+Opracowano projekt eksperymentu nad wpływem etykiety źródła porady i ramy odpowiedzialności na ocenę decyzji w fikcyjnych sytuacjach rówieśniczych. W schemacie czynnikowym \(2\times2\) planuje się osiem winiet w czterech wersjach, z równoważeniem przydziału i kolejności. Wynik główny stanowi udział odpowiedzialności przypisanej decydentowi, niezależny od deklarowanego zaufania. Proponowana analiza opiera się na kontrastach interakcyjnych i niepewności na poziomie bloków randomizacji. Przeprowadzono analizę matematyczną i symulację 60 konfiguracji kompletności danych i heterogeniczności. Przy pięcioprocentowej utracie niezależnych odpowiedzi prawdopodobieństwo zachowania pełnego bloku wynosiło 0,194, w porównaniu z 0,950 przy utracie całych bloków. W symulacji selektywna utrata bloków obniżała pokrycie nominalnego przedziału 95\% do 82,4--88,0\%. Estymator wykorzystujący odpowiedzi z niepełnych bloków zachowywał pokrycie 93,8--95,0\% przy 5\% niezależnych braków, lecz także zawodził przy selekcji. Wyznaczono granice wrażliwości kontrastu i warunkowe liczebności. Wyniki dotyczą właściwości procedury, a nie zachowania młodzieży.
 \end{abstract}
 \section{Wprowadzenie}
 Porady generowane przez AI mogą wpływać na ocenę dylematów moralnych \parencite{krugel2023}. Przypisywanie odpowiedzialności po decyzji podjętej na podstawie rady i wybór reakcji wobec decydenta nie są jednak równoważnymi konstruktami \parencite{leib2025}. W odmiennych kontekstach eksperymentalnych analizowano również sprawstwo i odpowiedzialność w warunkach wsparcia AI \parencite{salatino2025}. Badania nad zaufaniem do informacji przekazywanej przez roboty wskazują na znaczenie wieku \parencite{flanagan2024}, a model przetwarzania informacji społecznych u dzieci dostarcza ram rozróżnienia oceny sytuacji i wyboru reakcji \parencite{crick1994}. Żadne z tych ustaleń nie przesądza o kierunku interakcji w neutralnych relacjach rówieśniczych młodzieży.
 \subsection{Etykieta porady a ocena odpowiedzialności}
-W eksperymencie Krügla i współpracowników \parencite{krugel2023} ujawnienie, że porady udzielił chatbot, nie znosiło jego wpływu na osąd moralny. Nie jest to dowód, że młodzież przypisze AI więcej odpowiedzialności za fikcyjną decyzję rówieśniczą. W P09 odbiorca ocenia następstwa decyzji bohatera, który zastosował identyczną poradę we wszystkich wersjach danej winiety. Odpowiedzialność przypisywana bohaterowi oraz hipotetyczna reakcja wobec niego są analizowane oddzielnie. Konstrukcja wyodrębnia efekt etykiety i ramy narracji, ale nie porównuje skuteczności różnych doradców.
+W eksperymencie Krügla i współpracowników \parencite{krugel2023} ujawnienie, że porady udzielił chatbot, nie znosiło jego wpływu na osąd moralny. Nie jest to dowód, że młodzież przypisze AI więcej odpowiedzialności za fikcyjną decyzję rówieśniczą. W projektowanym eksperymencie odbiorca ocenia następstwa decyzji bohatera, który zastosował identyczną poradę we wszystkich wersjach danej winiety. Odpowiedzialność przypisywana bohaterowi oraz hipotetyczna reakcja wobec niego są analizowane oddzielnie. Konstrukcja wyodrębnia efekt etykiety i ramy narracji, ale nie porównuje skuteczności różnych doradców.
 
 \section{Cel i pytania badawcze}
 Celem jest ocena wpływu etykiety źródła identycznej porady (AI lub człowiek) oraz ramy narracji (własna decyzja lub udział doradcy) na przypisywanie odpowiedzialności decydentowi. Hipoteza główna jest dwustronna: interakcja obu czynników różni się od zera. Wybór hipotetycznej reakcji naprawczej i przyjęcie porady stanowią wyniki wtórne. Projekt jest kontekstowym rozszerzeniem badań nad odpowiedzialnością; nie zakłada bezwzględnej nowości ani efektu w rzeczywistych relacjach.
@@ -43,13 +50,231 @@ Kontrast oblicza się dla każdej winiety w kompletnym bloku, uśrednia najpierw
 \section{Techniczna kontrola eksperymentu}
 Kod T02 rozdziela kontrolę kompletności przydziału i strukturę kontrastu. Testy z syntetycznymi odpowiedziami pozwalają sprawdzić, czy porównywane są cztery wersje tych samych winiet i czy niekompletny blok nie jest traktowany jako kompletny. Nie zebrano odpowiedzi na pytania sprawdzające rozpoznanie etykiety i interpretację ramy. Sprawdzeń tych nie interpretuje się jako pomiaru odpowiedzialności ani jako podstawy do wykluczania odpowiedzi tylko dlatego, że nie zgadzają się z hipotezą.
 
-\section{Stan dowodów}
-Nie przeprowadzono badań z uczestnikami. Własny bank bodźców i kod analizy są prospektywnymi materiałami badawczymi, a testy syntetyczne nie są wynikami psychologicznymi. Ocena treściowa i pilotaż pozostają niezrealizowane.
+
+\section{Analiza kompletności i niepewności}
+\subsection{Utrata danych a liczba niezależnych jednostek}
+Niech \(G\) oznacza liczbę przydzielonych bloków. W bloku cztery osoby
+oceniają po osiem winiet; każda z czterech wersji winiety występuje
+dokładnie raz, a każda osoba odpowiada po dwa razy w każdej komórce.
+Dla obserwacji \(Y_{gij}\) osoby \(i\) i winiety \(j\) zdefiniowano
+\(s_{gij}=1\) przy \(A=B\) oraz \(s_{gij}=-1\) w pozostałych
+komórkach. Kontrast blokowy i kontrast wszystkich przydzielonych bloków mają postać
+\begin{equation}
+ D_g=\frac{1}{8}\sum_{i=1}^{4}\sum_{j=1}^{8}s_{gij}Y_{gij},
+ \qquad D_{\mathrm{full}}=\frac{1}{G}\sum_{g=1}^G D_g.
+\end{equation}
+Przy brakach estymator kompletnych bloków uśredniał wyłącznie
+\(K\) dostępnych kontrastów. W modelu addytywnym stałe efekty osoby i winiety znoszą się w kontrastach,
+ponieważ sumy znaków dla każdej osoby i winiety wynoszą zero.
+Nie oznacza to zniesienia indywidualnych interakcji czynników ani
+zależności między blokami. Dwie wartości głównego efektu nie
+wystarczają do oszacowania interakcji.
+
+Przy prawdopodobieństwie braku pojedynczej odpowiedzi \(q\) i jej niezależności
+od pozostałych 31 odpowiedzi prawdopodobieństwo kompletności bloku
+wynosi \(p_c=(1-q)^{32}\). Jeżeli jednostkami utraty są niezależni
+uczestnicy (całe osiem odpowiedzi) lub bloki, przy tym samym
+marginalnym udziale brakujących wierszy otrzymuje się odpowiednio
+\(p_c=(1-q)^4\) i \(p_c=1-q\). Udział zebranych odpowiedzi nie
+identyfikuje więc liczby kompletnych bloków. Dla niezależnych
+bloków \(K\sim\operatorname{Bin}(G,p_c)\). Porównano liczebność opartą
+na oczekiwanej liczbie 30 kompletnych bloków z najmniejszą
+wielokrotnością pięciu bloków spełniającą
+\begin{equation}
+ G_{.90}=\min\left\{G\in 5\mathbb{N}:
+ \sum_{k=30}^{G}\binom{G}{k}p_c^k(1-p_c)^{G-k}\geq 0{,}90\right\}.
+\end{equation}
+Próg 0,90 był roboczym kryterium ilustracyjnym, a nie założeniem
+potwierdzonym dla rzeczywistej rekrutacji. W szczególności nie
+zastępował warunku docelowej precyzji \(1{,}96\sigma_D/\sqrt K\leq0{,}10\).
+
+\subsection{Granice kontrastu przy niepełnych blokach}
+Metody częściowej identyfikacji pozwalają oddzielić wiedzę wynikającą
+z obserwacji od założeń o nieobserwowanych wartościach \parencite{manski2005}.
+Niech \(\mathcal{O}\) będzie zbiorem obserwowanych odpowiedzi, a \(\mathcal{M}\)
+zbiorem wszystkich niezebranych, ustalonym na podstawie rejestru przydziałów,
+włącznie z nieobserwowanymi w całości blokami. Z warunku \(0\leq Y\leq1\)
+wyprowadzono ostre granice kontrastu zrealizowanego w przydzielonych
+blokach:
+\begin{align}
+ L &= \frac{\sum_{\mathcal O}sY+\sum_{\mathcal M}\min(0,s)}{8G},\\
+ U &= \frac{\sum_{\mathcal O}sY+\sum_{\mathcal M}\max(0,s)}{8G}.
+\end{align}
+Szerokość zakresu wynosi dokładnie
+\(U-L=|\mathcal{M}|/(8G)=4q_{\mathrm{obs}}\), gdzie
+\(q_{\mathrm{obs}}=|\mathcal M|/(32G)\).
+Jeżeli zebrano 95\% odpowiedzi, szerokość jest równa 0,20,
+niezależnie od tego, czy braki objęły pojedyncze odpowiedzi czy całe bloki.
+Zwiększenie liczebności przy niezmienionym udziale braków nie zawęża
+tego zakresu. Granice dotyczą zrealizowanego kontrastu, nie są
+przedziałem ufności efektu w populacji i nie uwzględniają niepewności
+wynikającej z losowania uczestników. Przedział ufności obliczony
+z kompletnych bloków odnosi się do populacyjnego efektu jedynie
+przy odpowiednich warunkach doboru i niezależności bloków.
+
+\subsection{Symulacja projektu}
+Wygenerowano odpowiedzi całkowitoliczbowe \(10Y\sim\operatorname{Bin}(10,p)\),
+warunkowo niezależne przy
+\[
+p_{gij}=0{,}50+u_{gi}+v_g+w_j-0{,}07B_{gij}
+             +(\delta+h_{gi})A_{gij}B_{gij}.
+\]
+Niezależne efekty \(u\) i \(v\) przyjmowały wartości odpowiednio
+\(\pm0{,}10\) i \(\pm0{,}03\) z jednakowym prawdopodobieństwem;
+\(w_j\) przyjmowało osiem równomiernie rozłożonych parami wartości
+\(\pm0{,}02\), \(\pm0{,}04\), \(\pm0{,}06\), \(\pm0{,}08\).
+Efekt interakcji \(h_{gi}\) przyjmował wartość zero lub symetrycznie
+\(\pm0{,}15\); analizowano \(\delta\in\{0;0{,}12\}\). Na podstawie
+konstrukcji modelu oczekiwany pełny kontrast wynosił \(\delta\).
+Wszystkie prawdopodobieństwa były z przedziału \([0,1]\), bez
+obcinania. Rozkład dwumianowy był przykładowym generatorem
+ograniczonych ocen, a nie zweryfikowanym modelem odpowiedzi psychologicznych.
+
+Wykorzystano przydziały z istniejącego generatora T02 (ziarno 909),
+z 30, 40 i 60 blokami. Dla każdej z 12 kombinacji liczebności,
+wartości \(\delta\) i zmienności indywidualnej wygenerowano
+2000 niezależnych syntetycznych prób; te same odpowiedzi wykorzystano
+w pięciu wariantach braków: brak utraty, niezależna utrata 1\% i 5\%
+wierszy, utrata 5\% całych bloków oraz selektywne pomijanie całych
+bloków z prawdopodobieństwem 0,30, gdy \(D_g>\delta\), lub 0,02
+w przeciwnym razie. Ostatni wariant był celowym testem naruszenia
+założenia o losowości braków, nie oszacowaniem ryzyka w badaniu.
+Łącznie obliczono 120\,000 powtórzeń wariantów analizy, opartych
+na 24\,000 niezależnie wygenerowanych próbach; pięciu wariantów
+każdej próby nie traktowano jako niezależnych. Kod używał NumPy 2.3.5,
+ziarna bazowego 20261222 i osobnych deterministycznych strumieni
+dla 12 kombinacji. Przed obliczeniami porównano wektorowy estymator
+i granice z istniejącymi funkcjami T02. W każdej konfiguracji
+raportowano średnią liczbę kompletnych bloków, częstość uzyskania
+co najmniej 30, obciążenie oraz pokrycie nominalnego przedziału 95\%
+w powtórzeniach z co najmniej dwoma blokami. Przy 2000 powtórzeniach
+maksymalny błąd standardowy Monte Carlo estymowanej proporcji
+wynosi około 0,011 (w podzbiorach poprawnych powtórzeń jest zbliżony). W obu metodach zastosowano ten sam kwantyl normalny; liczba powtórzeń poprawnych i współdzielone maski pozwalały rozdzielić niewykonalność estymacji od pokrycia warunkowego.
+
+\subsection{Estymator wykorzystujący częściowe bloki}
+Jako prostą metodę porównawczą zastosowano różnicę różnic
+czterech średnich dostępnych odpowiedzi. Dla każdej komórki
+\(c\) zdefiniowano \(n_{gc}\) jako liczbę dostępnych ocen w bloku
+\(g\), a \(S_{gc}\) jako ich sumę. Przy co najmniej jednej
+obserwacji w każdej komórce
+\[
+\widetilde\mu_c=\frac{\sum_g S_{gc}}{\sum_g n_{gc}},
+\qquad \widetilde D=\sum_c s_c\widetilde\mu_c.
+\]
+Przez liniaryzację ilorazów uzyskano blokowy wkład do
+wariancji:
+\[
+\psi_g=\sum_c s_c\frac{S_{gc}-n_{gc}\widetilde\mu_c}{\bar n_c},
+\qquad
+\widehat{\mathrm{SE}}(\widetilde D)
+=\frac{\mathrm{SD}_g(\psi_g)}{\sqrt G},
+\]
+gdzie \(\bar n_c=G^{-1}\sum_g n_{gc}\). W przypadku pełnych
+danych \(n_{gc}=8\); estymator i błąd standardowy redukują się
+do odpowiedników opartych na równoważonych kontrastach blokowych.
+Przy braku warunków identyfikacji kontrastu populacyjnego
+(np. utracie zależnej od wartości odpowiedzi) średnie dostępnych
+odpowiedzi mogą być obciążone. Niezależność bloków pozostaje
+założeniem. Metoda nadal nie zastępuje walidacji psychometrycznej
+ani oceny mechanizmu braków. Porównanie ma charakter metodologiczny:
+nie zmieniono prospektywnego protokołu głównego.
+
+\section{Wyniki analizy metodologicznej}
+\begin{table}[htbp]
+\centering
+\caption{Plan uzyskania co najmniej 30 kompletnych bloków z prawdopodobieństwem co najmniej 0,90. Wartości warunkowe wobec mechanizmu utraty; nie są ustaloną liczebnością badania.}
+\label{tab:recruitment}
+\begin{tabular}{lrrrr}
+\toprule
+Mechanizm & \(q\) & \(p_c\) & \(N_E\) & \(N_{.90}\)\\
+\midrule
+Wiersze & 0,01 & 0,725 & 180 & 200\\
+Osoby & 0,01 & 0,961 & 140 & 140\\
+Bloki & 0,01 & 0,990 & 140 & 140\\
+Wiersze & 0,05 & 0,194 & 620 & 760\\
+Osoby & 0,05 & 0,815 & 160 & 180\\
+Bloki & 0,05 & 0,950 & 140 & 140\\
+Wiersze & 0,10 & 0,034 & 3500 & 4320\\
+Osoby & 0,10 & 0,656 & 200 & 220\\
+Bloki & 0,10 & 0,900 & 140 & 160\\
+\bottomrule
+\end{tabular}
+\par\smallskip\small \(N_E\): plan według wartości oczekiwanej;
+\(N_{.90}\): plan z uwzględnieniem prawdopodobieństwa retencji.
+\end{table}
+W tabeli~\ref{tab:recruitment} zestawiono liczebności dla trzech
+struktur braków. Przy 5\% niezależnie brakujących odpowiedzi
+uzyskanie 30 pełnych bloków z prawdopodobieństwem co najmniej 0,90
+wymagało 760 osób, wobec 140 w przypadku utraty całych bloków.
+Dla planu opartego wyłącznie na oczekiwanej liczbie pełnych bloków
+(620 osób) w pierwszym przypadku prawdopodobieństwo uzyskania
+tej liczby wynosiło 0,534. Nie stanowi to zalecenia zwiększenia próby
+do 760; wskazuje, że założenie o małej utracie odpowiedzi nie
+uzasadnia pomijania niekompletnych bloków bez oceny wykonalności.
+
+\begin{table}[htbp]
+\centering
+\caption{Symulacja 40 bloków, \(\delta=0{,}12\), \(h=\pm0{,}15\).
+Pokrycie i średni półprzedział CI dla kompletnych (K) oraz dostępnych (D) odpowiedzi. K wymagało co najmniej dwóch pełnych bloków.}
+\label{tab:sim}
+\begin{tabular}{lrrrrrr}
+\toprule
+Braki & \(\bar K\) & Pokr. K & Pokr. D & CI K & CI D & \(U-L\)\\
+\midrule
+Brak & 40,00 & 0,945 & 0,945 & 0,040 & 0,040 & 0,000\\
+1\% wierszy & 29,02 & 0,944 & 0,939 & 0,047 & 0,041 & 0,040\\
+5\% wierszy & 7,88 & 0,898 & 0,941 & 0,092 & 0,042 & 0,199\\
+5\% bloków & 37,95 & 0,942 & 0,941 & 0,041 & 0,041 & 0,205\\
+Selekcja & 33,48 & 0,863 & 0,862 & 0,044 & 0,044 & 0,652\\
+\bottomrule
+\end{tabular}
+\end{table}
+Przy braku utraty pokrycie w 12 konfiguracjach mieściło się
+w zakresie 0,935--0,952. Utrata 5\% niezależnych wierszy
+obniżyła pokrycie do 0,857--0,934; w niektórych powtórzeniach
+pozostało mniej niż dwa bloki niezbędne do estymacji
+wariancji (minimum 1973 z 2000 powtórzeń spełniało warunek dwóch
+bloków). Przy utracie całych bloków w sposób zależny od wyniku
+pokrycie wyniosło 0,824--0,880, mimo że średnia proporcja
+kompletnych bloków była większa niż w przypadku utraty 5\% wierszy.
+W tabeli~\ref{tab:sim} pokazano, że podobna dostępność wierszy
+przy dwóch losowych mechanizmach nie zapewniała podobnej
+precyzji estymatora. W warunkach utraty 5\% niezależnych wierszy
+metoda dostępnych odpowiedzi osiągnęła pokrycie 0,938--0,950 we
+wszystkich 12 konfiguracjach, a w przykładzie z tabeli jej średni
+półprzedział wyniósł 0,042 zamiast 0,092. Nie stwierdzono poprawy
+przy selektywnych brakach bloków: pokrycie alternatywy wyniosło
+0,822--0,877, zaś obciążenie w pokazanym przykładzie wyniosło
+-0,017 w obu metodach. Wynik ten odróżnia stratę informacji od
+selekcji zależnej od wyniku. We wszystkich 120\,000 powtórzeniach
+granice \([L,U]\) zawierały pełny zrealizowany kontrast; jest to
+kontrola poprawności obliczeń, nie dowód 100-procentowego
+pokrycia efektu populacyjnego.
+
 \section{Dyskusja i ograniczenia}
+
+Zasadniczym wynikiem analizy była różnica między kompletnością
+odpowiedzi i kompletnością jednostek wnioskowania oraz między
+niepewnością próbkowania a nieidentyfikowalnością wynikającą
+z braków. Przed rozpoczęciem badania należy na podstawie pilotażu
+ocenić wzorce utraty, a nie tylko odsetek odpowiedzi. Jeżeli
+docelowa liczba kompletnych bloków okaże się niewykonalna przy
+niewielkiej próbie, rozsądnym rozwiązaniem jest dalsza kwalifikacja prostego estymatora
+wykorzystującego częściowe bloki przed zamrożeniem planu, zamiast
+arbitralnego zwiększania rekrutacji lub wymuszania odpowiedzi.
+Zaobserwowana poprawa przy niezależnych brakach uzasadnia
+rozważenie tej metody, lecz nie kwalifikuje jej przy dowolnym
+mechanizmie utraty danych.
+W przypadku braków zależnych od nieobserwowanej odpowiedzi
+samo modelowanie nie identyfikuje efektu. Wysoka kompletność
+bloków nie wyklucza selekcji, a wąski przedział ufności
+nie stanowi zabezpieczenia przed obciążeniem. Model nie
+uwzględniał klas szkolnych, porządku pytań, efektów uczenia się
+ani rzeczywistej struktury rozkładu odpowiedzialności.
 
 Jeżeli efekt ramy pojawi się przy obu etykietach doradcy, można mówić o reakcji na sposób przedstawienia decyzji, bez przypisywania jej swoistości dla AI. Jeżeli różnica wystąpi tylko przy jednej etykiecie, interpretacja wymaga sprawdzenia kontrastu interakcji, a nie zestawienia samej istotności z dwóch osobnych testów. Wynik będzie dotyczył sądów o opisanym przypadku, nie rzeczywistego przekazywania odpowiedzialności przy wspólnej pracy.
 Etykieta źródła pozwala badać atrybucję, lecz nie jakość rzeczywistych porad AI. Wybory są hipotetyczne, a wnioskowanie jest ograniczone do zdefiniowanych winiet i zweryfikowanej populacji. Możliwe efekty kolejności, społecznej aprobaty i selekcji kompletnych bloków wymagają kontroli w protokole. Brak danych nie pozwala wnioskować o wielkości lub kierunku efektu.
 \section{Wnioski}
-Zdefiniowano projekt eksperymentalny i estymand pozwalający odróżnić przypisywanie odpowiedzialności od zaufania i deklarowanej reakcji społecznej. Rozstrzygnięcie hipotezy wymaga niezależnych danych empirycznych.
-\printbibliography
+Zdefiniowano projekt eksperymentalny i estymand pozwalający odróżnić przypisywanie odpowiedzialności od zaufania i deklarowanej reakcji społecznej. Analiza wykazała, że sposób rozmieszczenia braków stanowi warunek wykonalności próby, a pełne bloki nie chronią przed selekcją. Obok precyzji należy raportować granice wrażliwości kontrastu. Rozstrzygnięcie hipotezy psychologicznej wymaga niezależnych danych empirycznych.
+\printbibliography[title={Bibliografia}]
 \end{document}

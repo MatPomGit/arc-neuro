@@ -56,3 +56,11 @@ Bibliografia: 5 DOI potwierdzone w źródłach wydawców/instytucji; uzupełnion
 T02 pozostaje PARTIAL: ocena ekspercka, pilotaż, zgody i zamrożenie protokołu niepotwierdzone. T03 wymaga odrębnej autoryzacji.
 
 Decyzja projektowa 2026-12-13: Decyzja projektowa: pilotaż poznawczy 40 osób, po 20 w każdej grupie wieku (pięć pełnych bloków czteroosobowych na grupę). Próba główna: co najmniej 30 kompletnych bloków, docelowa połowa szerokości CI kontrastu 0,10; po uwzględnieniu ryzyka niekompletnych bloków wybrać najmniejszą wystarczającą wielokrotność pięciu bloków (20 uczestników). Kalibracja wariancji blokowej i pokrycia CI przed zamrożeniem; bez uznawania 120 osób za potwierdzone minimum mocy. Zgody pozostają warunkiem. Bez wykonania nowej symulacji, zamrożenia protokołu ani zmiany statusu.
+
+
+### T02: kalibracja precyzji i retencji (0.3.0)
+
+- [Kod](analysis/precision_benchmark.py) i [wyniki](results/precision-benchmark.json): 12 konfiguracji × 2000 niezależnych syntetycznych prób × 5 sparowanych mechanizmów braków. NumPy 2.3.5; uruchomienie z katalogu manuskryptu: `python analysis/precision_benchmark.py --out results/precision-benchmark.json`.
+- 5% braków niezależnych wierszy: p kompletności 0,193711; 5% utraty osób: 0,814506; 5% utraty bloków: 0,95. Warunkowa liczebność dla 30 bloków i 90% szans retencji: odpowiednio 760, 180, 140 osób. Nie są to rekomendowane liczebności.
+- Pokrycie normalnego CI: bez braków 93,45–95,15%, selektywna utrata bloków 82,35–87,95%; ostre granice kontrastu zrealizowanego objęły prawdę w 120 000/120 000 powtórzeniach (nie CI populacyjny).
+- 15 testów jednostkowych PASS i odtworzenie identycznego JSON. Prosty estymator średnich dostępnych odpowiedzi z blokowym SE: przy 5% niezależnych braków pokrycie 93,75–95,0%, przy selekcji 82,2–87,7%; kwalifikacja empiryczna nadal potrzebna. T02 nadal PARTIAL: ocena treści, pilotaż, zgody, kalibracja na rzeczywistych brakach i zamrożenie protokołu pozostają otwarte. Jeśli pełne bloki okażą się niewykonalne, przed zamrożeniem należy zakwalifikować estymator niekompletnych bloków, nie zwiększać automatycznie N.
