@@ -7,9 +7,13 @@
 **Przedmiot:** Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia.
 
 - **Proponowany wynik główny:** Różnica odsetków zbędnych podpowiedzi wśród wszystkich zaplanowanych punktów kontrolnych (bramka minus reaktywna), równe wagi osób; wynik uzupełniający H2 dotyczy ukończenia względem statycznej.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Zakres i odrębność:** Analiza polityk decyzji, odrębna od klasyfikacji ROI EYE-P03; AFFECT-P06 (arc-ai) dotyczy regulacji trudności do celu skuteczności okienkowej, nie decyzji o podpowiedzi. Porównanie zakresów i źródłowy commit odnotowano w ROADMAP.md.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-EYE-P03`, `MSC-AFFECT-P06`.
+
+## Analiza obliczeniowa 1.1.0
+
+[Model i kod](analysis/policy_benchmark.py) oraz [wyniki](results/policy-benchmark.json) potwierdzają wynik matematyczny: same H1/H2 są spełnialne przez całkowitą abstencję. W 60 syntetycznych konfiguracjach porównano statyczną, reaktywną, dwa progi bramki (jeden wybrany niezależnie), prostą politykę czasową i referencyjną. Zależność jakości od potrzeby wpływała na pominięcia i ukończenie; kierunek kontrastu względem reaktywnej zmieniał się. Nie zmieniono protokołu empirycznego ani jego statusu. Kwalifikacja P02/P03, ocena wykonalności na jednym urządzeniu oraz kalibracja planu analizy pozostają kolejnymi krokami.
 
 ## Stanowisko badawcze
 

@@ -1,95 +1,176 @@
 \documentclass[11pt,a4paper]{article}
-
+\usepackage{iftex}
+\ifPDFTeX
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
-
-\usepackage[polish]{babel}
-
 \usepackage{lmodern}
-
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
+\usepackage[polish]{babel}
 \usepackage{geometry}
-
 \geometry{margin=27mm}
-
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
-
 \title{Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia}
-
 \author{Mateusz Pomianek}
-
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
-
+\date{}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-
-Proponowana miara główna to różnica odsetków zbędnych podpowiedzi na wszystkie okazje decyzyjne.
-
+Opracowano model oceny polityk podpowiedzi w interfejsie mobilnym z niepewnym pomiarem spojrzenia, uwzględniający zbędne interwencje, pominięcie potrzebnej pomocy oraz poprawne ukończenie zadania. W dziesięciu konfiguracjach syntetycznego procesu poszukiwania celu porównano sześć polityk, stosując wspólny harmonogram okazji decyzyjnych, niezależną kwalifikację progu jakości oraz dokładne wartości oczekiwane procesu z pochłaniającymi stanami końcowymi. W nominalnej konfiguracji bramka wysokiej jakości ograniczyła zbędne podpowiedzi z 3,91\% do 0,51\% zaplanowanych okazji, lecz obniżyła ukończenie względem adaptacji bez bramki z 84,67\% do 77,00\%. W sprzyjającym bramce scenariuszu ukończenie wzrosło z 55,71\% do 70,40\%. Wykazano ponadto, że sama koniunkcja ograniczenia zbędnych podpowiedzi względem adaptacji reaktywnej i niegorszości ukończenia względem trybu bez podpowiedzi może zostać spełniona przez politykę nieudzielającą żadnej pomocy. Wyniki określają warunki interpretacji kryteriów sukcesu; nie są pomiarami wzroku ani wynikami badań uczestników.
 \end{abstract}
-
 \section{Wprowadzenie}
+Automatyczne dostosowanie interfejsu do zachowania użytkownika opiera się na pośrednim wnioskowaniu o jego aktualnej potrzebie. Estymacja spojrzenia na urządzeniach wyposażonych w kamerę RGB jest technicznie wykonalna, ale jej błąd zależy m.in. od geometrii urządzenia, indywidualnych cech i kalibracji. W eksperymentach \textcite{source1} błąd estymacji punktu na ekranie różnił się pomiędzy telefonami i tabletami; kalibracja mogła go zmniejszyć. Wynik ten nie ustala trafności rozpoznania trudności użytkownika: kierunek spojrzenia nie jest tożsamy z intencją, potrzebą pomocy ani stanem afektywnym.
 
-Pomiar spojrzenia na urządzeniach mobilnych dostarcza sygnału o niepewnej trafności (Krafka et al., 2016). Odpowiednie poleganie na automatyzacji zależy od powiązania działania z jakością informacji (Lee \& See, 2004).
+W projektowaniu interakcji mieszanej \textcite{horvitz1999} uzasadnił zależność decyzji o autonomicznej pomocy od prawdopodobieństwa potrzeby oraz konsekwencji błędnego działania i zaniechania. \Textcite{source2} opisali znaczenie dopasowania polegania na automatyzacji do jej właściwości i kontekstu. Z tych prac wynika, że ograniczenie liczby pomyłek estymatora nie przesądza o jakości działania interfejsu. W szczególności odmowa wydania podpowiedzi może być pożądana, jeżeli pomoc jest zbędna, albo niekorzystna, gdy użytkownik faktycznie jej potrzebuje. Wskaźnik jakości pomiaru jest podstawą decyzji, a nie samodzielnym kryterium jej trafności.
 
-Krafka i współautorzy (2016) opisują źródło sygnału używanego w projekcie, a Lee i See (2004) ujmują odpowiednie poleganie na automatyzacji jako dopasowanie użycia do jej właściwości. W tym badaniu ta perspektywa uzasadnia pytanie, kiedy nie używać sygnału spojrzenia. Trafność pomiaru sygnału nie przesądza bowiem, że polityka podpowiedzi będzie użyteczna. Konieczne są osobne kryteria dotyczące zbędnych podpowiedzi i poprawnego ukończenia zadania.
+Rozróżniono trzy poziomy problemu: metrologię estymacji spojrzenia, klasyfikację regionu ekranu oraz użyteczność decyzji o interwencji. Pierwsze dwa dotyczą zależności między sygnałem a niezależnym odniesieniem; trzecie wymaga porównania zachowania polityk i skutków zaniechań. Celem niniejszej pracy nie jest stworzenie nowego estymatora punktu spojrzenia ani diagnoza funkcji poznawczych. Przeprowadzono analizę warunków, w których kontrola jakości sygnału może poprawiać decyzję, oraz sprawdzono, czy przyjęte kryteria oceny rzeczywiście odróżniają użyteczną pomoc od jej ograniczenia.
 
 \section{Cel i pytania badawcze}
-
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
-
-\paragraph{H1.} Polityka podpowiedzi warunkowana jakością spojrzenia obniży odsetek niepotrzebnych podpowiedzi wśród wszystkich okazji decyzyjnych względem polityki adaptacyjnej bez bramki jakości.
-
+W planowanym eksperymencie mobilnym sformułowano dwie rozłączne hipotezy dotyczące polityki z bramką jakości:
+\paragraph{H1.} Polityka podpowiedzi warunkowana jakością spojrzenia obniży odsetek niepotrzebnych podpowiedzi wśród wszystkich zaplanowanych okazji decyzyjnych względem polityki adaptacyjnej bez bramki jakości.
 \paragraph{H2.} Odsetek poprawnie zakończonych prób będzie niższy od wyniku trybu statycznego o mniej niż 5 punktów procentowych lub będzie wyższy.
 
-\section{Materiał i metody}
+W analizie metodologicznej zbadano właściwości tych dwóch warunków przy kontrolowanej zmianie jakości sygnału, jej związku z zapotrzebowaniem na pomoc oraz kosztu interwencji. Weryfikacja dotyczyła syntetycznych polityk i określonej mechaniki zadania, nie faktycznych efektów u ludzi. Odrębnie rozważono, czy wyniki uzasadniają przewagę bramki nad polityką reaktywną lub prostą polityką czasową.
 
-Pierwszorzędowy wskaźnik: różnica odsetków zbędnych podpowiedzi na wszystkie okazje decyzyjne.
+\section{Model decyzji}
+Niech \(N\in\{0,1\}\) oznacza potrzebę pomocy, \(X\) wynik detektora trudności, \(Q\) jakość sygnału, a \(A\in\{0,1\}\) wydanie podpowiedzi. Przy ustalonym stanie gry i użyteczności jednego działania można zapisać korzyść z poprawnej interwencji jako \(b>0\), a koszt zbędnej jako \(c>0\). Jeżeli \(p=P(N=1\mid X,Q)\), różnica oczekiwanych użyteczności wynosi
+\begin{equation}
+ \Delta U=bp-c(1-p),\qquad
+ A=1\ \Longleftrightarrow\ p>\frac{c}{b+c}.
+ \label{eq:utility}
+\end{equation}
+Równanie~\ref{eq:utility} ilustruje zasadę decyzji z niepewnym rozpoznaniem, zgodną z ujęciem \textcite{horvitz1999}. Jakość pomiaru nie jest tu bezpośrednio prawdopodobieństwem potrzeby. Bramka wykorzystująca samo \(Q\) jest przybliżeniem reguły decyzyjnej i może być nieoptymalna, gdy niska jakość występuje częściej właśnie w sytuacjach potrzeby pomocy. W zadaniu wieloetapowym konsekwencje interwencji wpływają także na kolejne okazje; równanie nie uwzględnia całego procesu ani kosztów psychologicznych użytkownika.
 
-Randomizację trzech warunków należy skrzyżować z kolejnością. To, czy podpowiedź była potrzebna, określa stan gry według wcześniej ustalonych kryteriów oceniany bez dostępu do przypisanej polityki. Odsetek pominiętych potrzebnych podpowiedzi pozwoli zinterpretować koszt abstencji.
+\subsection{Stały mianownik i rozdzielenie wyników}
+Dla każdej próby ustalono z góry harmonogram \(K\) momentów, niezależny od polityki. Niech \(S_t=1\) oznacza aktywną próbę w momencie \(t\). Zbędna podpowiedź w aktywnym stanie to \(A_t(1-N_t)\); każda podpowiedź po udokumentowanym zakończeniu jest również zbędna. W benchmarku żaden algorytm nie działał po zakończeniu, zatem
+\[
+ F=\frac{1}{K}\sum_{t=0}^{K-1}S_t A_t(1-N_t).
+\]
+Miarą kosztu zaniechania w aktywnych punktach z potrzebą było
+\[
+ M=\frac{\sum_t S_t N_t(1-A_t)}{\sum_t S_tN_t},
+\]
+gdy mianownik był dodatni. Pokrycie potrzebnych okazji wynosiło \(1-M\). Wartości zagregowano jako iloraz sum dla wszystkich prób, nie jako uśrednienie indywidualnych ilorazów o różnych mianownikach. W przeciwieństwie do \(F\), miara \(M\) zależy od czasu pozostawania w zadaniu. Jej niskiej lub wysokiej wartości nie można interpretować jako izolowanego efektu klasyfikacji przy różnych historiach interwencji. Odrębnie raportowano prawdopodobieństwo poprawnego ukończenia \(C\), niepoprawne zakończenie oraz przekroczenie czasu.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+\subsection{Przypadek graniczny koniunkcji hipotez}
+Oznaczmy polityki statyczną bez podpowiedzi, reaktywną i z bramką odpowiednio \(s,r,g\). Hipotezy dotyczą \(F_g-F_r<0\) i \(C_g-C_s>-0{,}05\). Jeżeli bramka nigdy nie wydaje podpowiedzi, zachowuje się jak polityka statyczna: \(F_g=F_s=0\) oraz \(C_g=C_s\). Gdy polityka reaktywna ma dodatni odsetek zbędnych podpowiedzi, obie nierówności są spełnione, mimo że adaptacja z bramką nie udzieliła żadnej pomocy. Koniunkcja jest zatem ważna jako ograniczone kryterium dwóch porównań, lecz matematycznie nie identyfikuje poprawy użyteczności wskutek adaptacji. Tę własność odróżniono od błędu estymacji pomiaru wzrokowego.
 
-\subsection{Uzasadnienie operacjonalizacji}
-Jako wspólną jednostkę porównania trzech polityk przyjęto zaplanowaną okazję decyzyjną. Niezależny klucz interpretuje stan gry w danym momencie i nie korzysta z informacji o przypisanej polityce. Dla bramki rozróżnia się sytuację, w której podpowiedź nie jest potrzebna, od sytuacji, w której potrzebna podpowiedź nie zostaje wydana. Drugi przypadek może stanowić koszt ograniczenia podpowiedzi i wymaga osobnego mianownika.
+\section{Materiał i metody analizy obliczeniowej}
+\subsection{Proces poszukiwania celu}
+Wygenerowano fikcyjne próby wyszukiwania symbolu na ekranie. Próba mogła zakończyć się poprawnym wyborem, wyborem niepoprawnym lub upływem maksymalnego czasu. Przyjęto \(K=12\) dyskretnych okazji decyzyjnych. Czy próba jest trudna, losowano ze stałym prawdopodobieństwem 0,45. Potrzebę określał niezależny klucz: \(N_t=1\), gdy próba była trudna albo liczba upływających punktów osiągnęła próg późnego zapotrzebowania \(l\). Nominalnie \(l=6\); w jednym scenariuszu losowano z jednakowym prawdopodobieństwem \(l=3\) lub \(l=9\). Klucz stanowił założenie modelu; nie był empirycznym wskaźnikiem potrzeby uczestnika.
 
-\section{Plan analizy}
+Prawdopodobieństwo poprawnego wyboru w aktywnym punkcie bez podpowiedzi wynosiło 0,04 przy potrzebie i 0,22 bez potrzeby. Podpowiedź zwiększała je o \(b=0{,}18\) przy potrzebie lub zmniejszała o \(c=0{,}08\) bez potrzeby. Ryzyko niepoprawnego wyboru w aktywnym punkcie wynosiło 0,025 przy potrzebie i 0,015 bez potrzeby, niezależnie od podpowiedzi. Oba rodzaje wyboru prowadziły do zakończenia, a pozostałe prawdopodobieństwo do następnego punktu. Parametry określały wyłącznie warunki syntetyczne. Nie modelowano rozkładu czasów reakcji człowieka, lokalizacji fiksacji ani przetwarzania obrazu.
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+\subsection{Sygnał jakości i polityki}
+Jakość \(Q\) przyjmowała trzy wartości: niską, średnią lub wysoką. Rozkład nominalny tych wartości wynosił (0,20; 0,35; 0,45), niezależnie od potrzeby. Detektor \(X\) generował binarny sygnał potrzeby z prawdopodobieństwem (0,60; 0,75; 0,90) przy \(N=1\) oraz (0,55; 0,27; 0,07) przy \(N=0\), odpowiednio dla trzech poziomów jakości. Były to arbitralne, jawne prawdopodobieństwa błędu detektora, a nie parametry otrzymane z kamery telefonu.
 
-\subsection{Decyzja projektowa}
-Wybrano trzy polityki w randomizowanym zrównoważonym schemacie: statyczna, reaktywna bez bramki, ta sama reaktywna z bramką jakości zamrożoną na danych niezależnych od oceny. Okazje definiuje stały wspólny harmonogram czasowy, niezależny od polityki; potrzeba podpowiedzi według klucza bez wiedzy o polityce. H1: różnica odsetków zbędnych podpowiedzi na wszystkie zaplanowane okazje, bramka minus reaktywna; brak podpowiedzi nie jest zbędną podpowiedzią, ale pominięcie potrzebnej raportować osobno. H2: różnica ryzyka ukończenia bramka minus statyczna, dolny jednostronny 95-procentowy PU powyżej minus 0,05; margines projektowy, wymaga uzasadnienia aplikacyjnego przed zamrożeniem. Rekomendacja bramki wyłącznie przy wsparciu obu warunków (koniunkcja), nie na podstawie samego ograniczenia liczby podpowiedzi. Równe wagi osób, bootstrap uczestników i analiza wszystkich okazji, z awariami i brakami osobno; symulacja niedokładności gaze przed badaniem. Odrębne zgody i kwalifikacja P02/P03 wymagane.
+Porównano sześć polityk: bez podpowiedzi (statyczną), reaktywną wydającą podpowiedź przy \(X=1\), dwie reaktywne z bramką (przynajmniej średnia lub wyłącznie wysoka jakość), czasową wydającą podpowiedź od punktu \(t=6\) i referencyjną z dostępem do rzeczywistej potrzeby \(N\) w modelu. Polityka referencyjna jest nieosiągalnym w rzeczywistości punktem odniesienia, nie konstrukcją wdrożeniową. Każda polityka przestawała działać po zakończeniu próby. Polityka czasowa nie korzystała z sygnału wzrokowego; dodano ją jako obowiązkowy prosty konkurent, aby oddzielić przyrost informacji z pomiaru od informacji wynikającej z samego upływu czasu.
 
-\subsection{Mianowniki, zakończenie prób i zakres wnioskowania}
-Przed randomizacją zamrozić wspólną dla polityk liczbę K punktów kontrolnych na próbę oraz ich czasy względem startu i maksymalny czas próby. Punkty istnieją również po wcześniejszym ukończeniu lub przerwaniu; harmonogram nie zależy od stanu śledzenia spojrzenia, wcześniejszych podpowiedzi ani zachowania. W każdym punkcie zapisać stan gry, potrzebę podpowiedzi według niezależnego klucza (gdy zadanie aktywne), wydanie podpowiedzi i status obserwacji. Znana nieobecność podpowiedzi, również po udokumentowanym ukończeniu lub przerwaniu z potwierdzonym wyłączeniem podpowiedzi, daje 0 dla zbędnej podpowiedzi; wydanie po zakończeniu jest zbędne. Nieznany stan lub niepotwierdzony zapis wydania, w tym przy awarii, oznacza brak, chyba że informacja o wydaniu jednoznacznie ustala wynik. Nie definiować potrzeby po zakończeniu. Koszt abstencji raportować jako odsetek niewydanych podpowiedzi wśród obserwowanych aktywnych punktów z potrzebą, z oddzielnym mianownikiem, liczbą nieobserwowalnych punktów i zakresem wrażliwości; to wynik opisowy zależny od historii polityki. H1 dotyczy liczby zbędnych podpowiedzi podzielonej przez wszystkie zaplanowane K punktów we wszystkich przydzielonych próbach, z równą wagą osób. H2 dotyczy poprawnego ukończenia wszystkich przydzielonych prób: udokumentowane nieukończenie jest 0, brak informacji o wyniku jest nieznany. Przy brakach podać granice kontrastów dla wszystkich przydzielonych prób przez podstawienie 0 i 1 w skrajnych kierunkach, nie jako imputację główną; przedziały granic przez bootstrap całych uczestników w stratach kolejności (5000 replik), po kwalifikacji pokrycia. H1 wymaga górnej jednostronnej 95-procentowej granicy dla różnicy bramka minus reaktywna poniżej zera, H2 dolnej jednostronnej granicy dla bramka minus statyczna powyżej minus 0,05; przy brakach stosować odpowiednio najbardziej niekorzystne granice kontrastów. Koniunkcja jest warunkiem rekomendacji wyłącznie w zakresie obu kontrastów: nie dowodzi zachowania ukończenia względem polityki reaktywnej ani globalnej przewagi. Nie zmieniać hipotez, marginesu i kolejności po obejrzeniu danych.
+Próg bramki wybrano na niezależnym zbiorze 4096 prób konfiguracji nominalnej, minimalizując średnie \(F\) spośród dwóch kandydatów przy pokryciu co najmniej 25\% potrzebnych okazji i ukończeniu nie gorszym o więcej niż 0,05 od trybu statycznego. Była to ilustracyjna reguła kwalifikacji, a nie zweryfikowany próg jakości dla ludzi. Wybrany próg pozostał niezmienny we wszystkich testach; pozostały wariant raportowano jako analizę czułości.
 
-\subsection{Zakres planowanej weryfikacji}
-Porównanie polityki z bramką z polityką reaktywną odpowiada na pytanie o zbędne podpowiedzi. Porównanie ze statyczną polityką odpowiada na odrębne pytanie o poprawne ukończenie. Wsparcie pierwszego kontrastu bez wsparcia drugiego nie wystarcza do rekomendacji. Zestawienie ma charakter prospektywny; szczególnie nie należy interpretować oszczędniejszej polityki jako skuteczniejszej wyłącznie na podstawie mniejszej liczby wydanych komunikatów.
+\subsection{Wariancja i scenariusze przesunięć}
+\begin{table}[htbp]
+\centering
+\caption{Konfiguracje odmienne od nominalnej; pozostałe parametry pozostawały bez zmian.}
+\label{tab:scenarios}
+\small
+\begin{tabular}{p{.29\linewidth}p{.62\linewidth}}
+\toprule
+Konfiguracja & Zmienione parametry\\
+\midrule
+Niska jakość przy potrzebie & \(P(Q\mid N=1)=(0{,}70;0{,}20;0{,}10)\)\\
+Odwrócona jakość & Czułość (0,90; 0,75; 0,60), fałszywy alarm (0,07; 0,27; 0,55)\\
+Łączne przesunięcie & Oba powyższe jednocześnie\\
+Słaba pomoc & \(b=0{,}03\)\\
+Kosztowna interwencja & \(c=0{,}18\)\\
+Brak efektu & \(b=c=0\)\\
+Zmienny próg potrzeby & \(l=3\) lub \(l=9\) z równą szansą\\
+Sprzyjająca bramka & \(P(Q\mid N=1)=(0{,}10;0{,}05;0{,}85)\), \(P(Q\mid N=0)=(0{,}85;0{,}10;0{,}05)\); czułość (0,20; 0,50; 0,90), fałszywy alarm (0,95; 0,50; 0,07), \(b=0{,}05\), \(c=0{,}18\)\\
+Wyłącznie niska jakość & \(P(Q=\text{niska})=1\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+W tabeli~\ref{tab:scenarios} przedstawiono dziewięć wariantów stresowych, do których dodano konfigurację nominalną. Miały one umożliwić zarówno obserwację potencjalnej korzyści z kontroli jakości, jak i przypadków, w których kontrola obniżała dostępność użytecznej pomocy. Każdy wariant oceniono z użyciem 8192 wspólnych początkowych losowań trudności, poziomu jakości, etykiety sygnału i wyniku kroku, niezależnych od zbioru kwalifikacyjnego. Zrealizowano 60 porównań konfiguracji i polityki (491\,520 syntetycznych przebiegów polityk testowych), opartych na 8192 wspólnych ścieżkach losowych; nie traktowano porównań jako niezależnych badań. Dodatkowo wykonano 24\,576 przebiegów kwalifikacyjnych. Użyto NumPy 2.3.5, ziaren 2026122201 i 2026122202.
 
-\section{Wyniki}
+\subsection{Dokładne odniesienie obliczeniowe}
+Niezależnie od symulacji obliczono wartości oczekiwane przez rekurencję prawdopodobieństwa pozostawania w aktywnym stanie. Dla ustalonej trudności i progu \(l\) prawdopodobieństwo wydania podpowiedzi \(a_t\) jest sumą po trzech wartościach jakości oraz dwóch wartościach detektora. Jeżeli \(p_0,p_1\) oznaczają prawdopodobieństwa poprawnego wyboru bez i z podpowiedzią, a \(e_t\) prawdopodobieństwo błędnego wyboru, to
+\[
+ p_t=(1-a_t)p_0+a_t p_1,\qquad
+ w_{t+1}=w_t(1-p_t-e_t).
+\]
+Dla \(w_0=1\) uzyskano \(C=\sum_t w_t p_t\); analogicznie \(F=K^{-1}\sum_t w_t a_t(1-N_t)\). Następnie uśredniono wartości po stratach trudności i progu, zgodnie z ich rozkładem. Wartości oczekiwane porównano z częstościami symulacji oraz z przypadkiem o stałym prawdopodobieństwie zakończenia, dla którego istnieje rozwiązanie przez sumę szeregu geometrycznego. Była to kontrola implementacji, a nie walidacja modelu ludzkiego zachowania.
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Dla sparowanych wyników poszczególnych sztucznych prób oszacowano różnice i jednostronne przedziały 95\% z kwantylem normalnym. Jednostką Monte Carlo była sztuczna próba, nie pojedynczy punkt kontrolny. Zastosowano te same dwa kryteria (H1/H2) wyłącznie do opisu właściwości symulatora. Nie była to kalibracja planowanego bootstrapu uczestników, dowód niegorszości przy rzeczywistych danych ani estymacja mocy.
 
-\section{Dyskusja i ograniczenia}
+\section{Wyniki analizy obliczeniowej}
+W kwalifikacji na zbiorze nominalnym wybrano próg najwyższej jakości: odsetek zbędnych podpowiedzi wyniósł 0,48\%, przy pokryciu potrzebnych okazji 40,47\% i poprawnym ukończeniu 76,88\%. Bramka obejmująca również średnią jakość miała większe pokrycie 65,89\% i ukończenie 82,40\%, lecz więcej zbędnych podpowiedzi (2,04\%). Wybór progu nie był zatem optymalizacją ukończenia, ale minimalizacją zbędnej interwencji przy zadanych ograniczeniach.
 
-Brak komunikatu może być pożądanym skutkiem bramki, gdy okazja nie uzasadnia pomocy, lub błędem, gdy podpowiedź była potrzebna. Same liczniki wyświetleń nie rozdzielają obu zdarzeń. Niezależny klucz pozwala zestawić decyzję każdej polityki z treścią okazji. Mniejszą liczbę zbędnych podpowiedzi należy interpretować razem z poprawnym ukończeniem zadania, bez przypisywania oszczędniejszej polityce automatycznej przewagi.
+\begin{table}[htbp]
+\centering
+\caption{Nominalna konfiguracja testowa: odsetek zbędnych podpowiedzi \(F\), pokrycie potrzebnych okazji \(1-M\) oraz odsetek poprawnego ukończenia \(C\). Wszystkie wartości w procentach.}
+\label{tab:nom}
+\begin{tabular}{lrrr}
+\toprule
+Polityka & \(F\) & \(1-M\) & \(C\)\\
+\midrule
+Statyczna & 0,00 & 0,00 & 59,29\\
+Reaktywna & 3,91 & 78,17 & 84,67\\
+Bramka średnia lub wyższa & 2,07 & 66,14 & 83,20\\
+Bramka wysoka & 0,51 & 40,23 & 77,00\\
+Czasowa & 0,00 & 37,22 & 80,38\\
+Referencyjna & 0,00 & 100,00 & 88,05\\
+\bottomrule
+\end{tabular}
+\end{table}
+W teście nominalnym (tabela~\ref{tab:nom}) wybrana bramka zmniejszyła odsetek zbędnych komunikatów o 3,40 punktu procentowego względem reaktywnej. Ukończenie było wyższe od trybu statycznego o 17,71 punktu procentowego, lecz niższe od reaktywnego o 7,67 punktu. Polityka czasowa nie generowała zbędnych podpowiedzi w konfiguracji nominalnej, ponieważ próg potrzeby wynosił w modelu dokładnie sześć. Korzystna zbieżność konstrukcji czasowej z kluczem stała się słabsza przy zmiennym progu: wówczas polityka czasowa generowała 1,19\% zbędnych podpowiedzi, wobec 0,48\% dla bramki. Nie należy traktować zerowej częstości błędnych podpowiedzi w nominalnej konfiguracji jako właściwości czasu w każdym zadaniu.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+\begin{table}[htbp]
+\centering
+\caption{Wyniki testowe wybranej bramki. Kontrasty w punktach procentowych: \(\Delta F=F_g-F_r\), \(\Delta C_s=C_g-C_s\), \(\Delta C_r=C_g-C_r\). Pokrycie potrzebnych okazji w procentach.}
+\label{tab:stress}
+\begin{tabular}{lrrrr}
+\toprule
+Konfiguracja & \(\Delta F\) & \(\Delta C_s\) & \(\Delta C_r\) & Pokrycie\\
+\midrule
+Nominalna & -3,40 & 17,71 & -7,67 & 40,23\\
+Niska przy potrzebie & -3,40 & 5,11 & -18,15 & 9,01\\
+Odwrócona jakość & -1,95 & 12,34 & -11,45 & 26,96\\
+Łączne przesunięcie & -1,95 & 2,23 & -23,74 & 6,10\\
+Słaba pomoc & -3,40 & 3,69 & -1,99 & 40,17\\
+Kosztowna interwencja & -3,59 & 17,60 & -6,79 & 40,24\\
+Brak efektu & -3,24 & 0,00 & 0,00 & 40,10\\
+Zmienny próg potrzeby & -3,12 & 18,93 & -7,89 & 40,03\\
+Sprzyjająca bramka & -19,50 & 11,11 & 14,69 & 76,11\\
+Wyłącznie niska jakość & -9,71 & 0,00 & -20,56 & 0,00\\
+\bottomrule
+\end{tabular}
+\end{table}
+W wariantach stresowych (tabela~\ref{tab:stress}) oba kryteria H1/H2 spełniono przy wybranej bramce we wszystkich dziesięciu konfiguracjach. Jednocześnie w ośmiu konfiguracjach ukończenie było niższe względem polityki reaktywnej, w jednej identyczne i w jednej wyższe. Gdy wysoka jakość sygnału była rzadka przy rzeczywistej potrzebie, pokrycie potrzebnych okazji obniżyło się do 9,01\%; przy łącznym przesunięciu wyniosło 6,10\%, a ukończenie spadło o 23,74 punktu względem reaktywnej. W scenariuszu sprzyjającym bramce wynik ukończenia poprawił się o 14,69 punktu procentowego względem reaktywnej, przy znacznym zmniejszeniu zbędnych interwencji. Wniosek o użyteczności bramki zależał od relacji między jakością sygnału, potrzebą i kosztem pomyłki, a nie od samego ograniczenia komunikatów.
+
+W wariancie wyłącznie niskiej jakości bramka i polityka statyczna dawały identyczne wyniki każdej sparowanej próby; pokrycie potrzebnych okazji wyniosło zero. W obu przypadkach koniunkcja H1/H2 została spełniona. Sama polityka statyczna spełniała obie nierówności w każdym z dziesięciu scenariuszy, gdy potraktowano ją jako przypadek graniczny bramki. Tym samym obserwacje symulacyjne potwierdziły własność modelu wyprowadzoną analitycznie, a nie istnienie efektu psychologicznego.
+
+W sześciu testach jednostkowych sprawdzono relacje liczników, zakończenie, przypadki zerowego efektu i całkowitej abstencji, politykę referencyjną oraz kontrolę zamkniętej postaci procesu. W 420 zestawieniach surowych wartości oczekiwanych z symulacją największe odchylenie w jednostkach błędu standardowego Monte Carlo wyniosło 2,503. Nie uznano tej wartości za globalny test statystyczny ani kalibrację pokrycia. Wyniki JSON odtworzono bajtowo identycznie.
+
+\section{Plan empiryczny i ograniczenia}
+Projekt empiryczny zachowuje trzy podstawowe warunki: statyczny bez wskazówek, reaktywny i ta sama polityka reaktywna z bramką jakości ustaloną na niezależnych danych. Uczestnika należy przypisać do jednej ze zrównoważonych sekwencji warunków, z porównywalnymi zestawami plansz i zadaniami o kontrolowanej trudności. Wybór symbolu następuje dotykiem, nie spojrzeniem. Klucz potrzeby pomocy powinien wykorzystywać stan gry i być oceniany bez wiedzy o przypisanej polityce. Kwalifikacja punktów pomiarowych i reguły jakości wymagają odrębnej walidacji na rzeczywistym urządzeniu; symulacja nie zastępuje badań P02/P03.
+
+Przed randomizacją należy zamrozić liczbę \(K\) punktów kontrolnych, ich czasy względem startu i maksymalny czas próby. Punkty istnieją również po wcześniejszym ukończeniu lub przerwaniu. Znany brak podpowiedzi, także po udokumentowanym zakończeniu z potwierdzonym wyłączeniem podpowiedzi, daje zero dla zbędnej podpowiedzi; wydanie po zakończeniu jest zbędne. Nieznany stan lub niepotwierdzony zapis wydania, w tym przy awarii, stanowi brak, chyba że informacja o wydaniu jednoznacznie ustala wynik. Nie definiuje się potrzeby po zakończeniu. Koszt abstencji raportuje się osobno w obserwowanych aktywnych punktach z potrzebą, z mianownikiem, liczbą nieobserwowalnych punktów i zakresem wrażliwości. Udokumentowane nieukończenie jest zerem w wyniku ukończenia; brak informacji o wyniku jest nieznany.
+
+Plan pierwotny zakłada równe wagi osób oraz bootstrap całych uczestników w stratach kolejności (5000 replik), po kwalifikacji pokrycia. H1 wymaga górnej jednostronnej granicy ufności 95\% dla różnicy bramka minus reaktywna poniżej zera; H2 dolnej jednostronnej granicy ufności 95\% dla różnicy bramka minus statyczna powyżej minus 0,05. Margines wymaga uzasadnienia aplikacyjnego przed zamrożeniem. Przy brakach należy podać granice kontrastów dla wszystkich przydzielonych prób przez zastąpienie nieznanych wyników skrajnymi 0/1 i stosować najbardziej niekorzystne granice, nie jako imputację główną. Niezależnie od obu hipotez należy raportować ukończenie względem reaktywnej, pokrycie potrzebnych okazji i porównanie z prostą polityką czasową. Przed zamrożeniem warto ustalić także minimalny przyrost użyteczności względem statycznej lub dopuszczalny koszt ukończenia względem reaktywnej. Bez tego nie formułuje się rekomendacji wdrożenia na podstawie samej koniunkcji. Nie zmieniono dotychczasowych H1/H2 ani marginesu; ewentualne rozszerzenie wymaga kwalifikacji przed uzyskaniem danych.
+
+\section{Dyskusja}
+Rozdzielenie pomiaru od decyzji pozwala uniknąć dwóch błędów: utożsamienia jakości estymacji spojrzenia z trafnością rozpoznania potrzeby oraz utożsamienia małej liczby błędnych interwencji z użytecznością interfejsu. W przedstawionej analizie najbardziej selektywna bramka była preferowana przez nominalną regułę redukcji zbędnych podpowiedzi, lecz często traciła potrzebne okazje. W szczególności, gdy stan powodujący potrzebę pomocy równocześnie obniżał jakość dostarczanego sygnału, reguła uzależniająca działanie od jakości redukowała dostęp do pomocy właśnie w istotnych stanach. Rozpoznanie takiego mechanizmu wymaga analizy warunkowej, nie jedynie globalnej dokładności klasyfikacji regionów.
+
+Wartości progów, rozkłady jakości i prawdopodobieństwa zakończenia miały charakter ilustracyjny. Model nie uwzględniał ruchu głowy, parametrów telefonu, zmienności wzorca fiksacji ani reakcji emocjonalnych. W rzeczywistej grze podpowiedź może zarówno ułatwić zadanie, jak i zakłócić samodzielne poszukiwanie celu; nie zmierzono żadnego z tych efektów. Przeprowadzony benchmark umożliwia kontrolę logiki polityk przed implementacją i pomaga uniknąć rozbudowanego badania, które nie rozróżnia pomocy od abstencji. Nie stanowi jednak dowodu skuteczności systemu adaptacyjnego ani podstawy do interpretacji klinicznej.
 
 \section{Wnioski}
-
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
-
-\section*{Bibliografia}
-
-{\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\hangindent=1.27cm
-Krafka, K., Khosla, A., Kellnhofer, P., Kannan, H., Bhandarkar, S., Matusik, W., \& Torralba, A. (2016). Eye tracking for everyone. \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, 2176--2184. \url{https://openaccess.thecvf.com/content_cvpr_2016/html/Krafka_Eye_Tracking_for_CVPR_2016_paper.html}\par
-\hangindent=1.27cm
-Lee, J. D., \& See, K. A. (2004). Trust in automation: Designing for appropriate reliance. \textit{Human Factors, 46}(1), 50--80. \url{https://doi.org/10.1518/hfes.46.1.50_30392}\par
-}
-
+Przedstawiono odtwarzalny model oraz analizę warunków, w których polityka wycofująca pomoc może spełnić formalne kryteria poprawy bez rzeczywistego przyrostu użyteczności. Do oceny interwencji potrzebne są informacje o zbędnych i pominiętych podpowiedziach, ukończeniu zadania względem obu komparatorów oraz dostępności jakości w stanach potrzeby. Testy na niezależnym zbiorze i ścisłe określenie jednostek oceny są konieczne przed weryfikacją empiryczną.
+\printbibliography[title={Bibliografia}]
 \end{document}
