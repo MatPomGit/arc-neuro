@@ -1,96 +1,158 @@
 \documentclass[11pt,a4paper]{article}
-
+\usepackage{iftex}
+\ifPDFTeX
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
-
-\usepackage[polish]{babel}
-
 \usepackage{lmodern}
-
-\usepackage{geometry}
-
-\geometry{margin=27mm}
-
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
+\usepackage[polish]{babel}
+\usepackage{csquotes}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
-
 \title{Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji}
-
-\author{Mateusz Pomianek}
-
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
-
+\author{Mateusz Pomianek\\
+\small Katedra Informatyki i Automatyki, Politechnika Rzeszowska\\
+\small \texttt{m.pomianek@prz.edu.pl}}
+\date{}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-
-Proponowana miara główna to różnica między wartościami współczynnika alfa Krippendorffa dla dwóch instrukcji kodowania.
-
+Opracowano skończony benchmark syntetyczny dwóch problemów audytu twierdzeń neuronaukowych: odwrócenia prawdopodobieństwa warunkowego oraz utożsamienia zgodności kodowania z trafnością. W 100 konfiguracjach parametrów modelu Bayesa porównano decyzję opartą na czułości wskaźnika z decyzją opartą na prawdopodobieństwie procesu po obserwacji wskaźnika, przy ilustracyjnym progu 0,8. Spośród 75 konfiguracji wspieranych przez pierwszą regułę, 54 nie osiągnęły progu prawdopodobieństwa a posteriori. Przy dodatkowych ilustracyjnych przedziałach parametrów 38 ze 100 konfiguracji nie pozwalało rozstrzygnąć przekroczenia progu. W drugiej części zbadano 30 deterministycznych macierzy czterech ocen 100 fragmentów. Wspólna permutacja kategorii zachowywała alfę Krippendorffa, mimo utraty zgodności z kluczem. W przykładzie z równą reprezentacją klas i 20 trudnymi fragmentami odrzucenie tych fragmentów zwiększyło alfę z 0,875 do 1 oraz trafność na dostępnych ocenach z 0,95 do 1, lecz zmniejszyło trafność względem wszystkich zaplanowanych ocen do 0,80. Syntetyczne kontrprzykłady uzasadniają osobne raportowanie przesłanek wnioskowania, zgodności, trafności i dostępności kodowania. Nie stanowią empirycznej walidacji rubryki ani oszacowania częstości błędów w literaturze.
 \end{abstract}
+\noindent\textbf{Słowa kluczowe:} wnioskowanie odwrotne; neuroobrazowanie; prawdopodobieństwo warunkowe; alfa Krippendorffa; audyt metodologiczny.
 
 \section{Wprowadzenie}
+Aktywność określonej struktury mózgowej w zadaniu eksperymentalnym może stanowić dowód wspierający udział badanego procesu psychicznego. Kierunek wnioskowania ma jednak znaczenie: prawdopodobieństwo aktywacji przy zajściu procesu i prawdopodobieństwo procesu przy wystąpieniu aktywacji są odrębnymi wielkościami. \textcite{poldrack062006} wykazał znaczenie selektywności aktywacji i częstości bazowej dla interpretacji wnioskowania odwrotnego. W późniejszym ujęciu \textcite{poldrack112011} odróżnił nieformalną interpretację aktywacji od formalnie ocenianej zdolności predykcyjnej. Metaanaliza automatyczna może dostarczyć ilościowych map i narzędzi dekodowania, ale ich zastosowanie zależy od definicji badanych terminów i rozkładu danych \parencite{yarkoni2011}. Nie uzasadnia to automatycznego przypisania znaczenia psychologicznego każdej zaobserwowanej aktywacji.
 
-Wnioskowanie odwrotne zależy od swoistości wskaźnika i częstości bazowej procesu (Poldrack, 2006, 2011). Rubryka audytu powinna wymagać jawnego powiązania twierdzenia z tymi przesłankami.
+Audyt twierdzeń powinien w związku z tym rozdzielać poprawność przesłanek, siłę uzasadnionego wniosku i granice jego stosowalności. Wysoka zgodność koderów jest pożądana, ponieważ niespójne klasyfikacje obniżają reprodukowalność audytu, lecz nie gwarantuje prawidłowej interpretacji konkretnych twierdzeń. Celem pracy było skonstruowanie i sprawdzenie kontrprzykładów dla obu problemów oraz określenie ich znaczenia dla projektowania rubryki. Przedmiotem analizy była procedura metodologiczna, nie neurobiologiczny mechanizm cierpienia ani diagnoza stanu psychicznego.
 
-\subsection{Uzasadnienie w świetle literatury}
+\section{Formalizacja wnioskowania odwrotnego}
+Oznaczmy przez $C$ obecność procesu, przez $A$ wystąpienie zdefiniowanego sygnału, przez $p=P(C)$ częstość bazową, przez $s=P(A\mid C)$ czułość i przez $f=P(A\mid\neg C)$ częstość fałszywie dodatniej obserwacji. Z twierdzenia Bayesa wynika
+\begin{equation}
+ P(C\mid A)=\frac{ps}{ps+(1-p)f}.
+\end{equation}
+Jeżeli $P(A)>0$, $f>0$ i $0<p<1$, iloraz szans posteriori spełnia
+\[
+ \frac{P(C\mid A)}{1-P(C\mid A)}
+ =\frac{p}{1-p}\frac{s}{f}.
+\]
+Sama wysoka czułość nie pozwala obliczyć prawdopodobieństwa procesu. Przykładowo $p=0{,}1$, $s=0{,}9$, $f=0{,}1$ prowadzą do $P(C\mid A)=0{,}5$. Przy tym samym $s$ zmiana p lub f zmienia wniosek. Gdy $P(A)=0$, w rozpatrywanym modelu posterior warunkowy nie jest zdefiniowany.
 
-Poldrack (2006) formalizuje wnioskowanie od obserwowanej aktywacji do procesu psychicznego w kategoriach dodatkowej wartości dowodowej, a nie automatycznego rozpoznania procesu. Poldrack (2011) rozróżnia między innymi selektywność wskaźnika i częstość bazową procesu. Rubryka sprawdza, czy tekst dostarcza odpowiednich przesłanek i ogranicza zakres wniosku, a nie czy samo wnioskowanie odwrotne występuje.
+Weryfikacja twierdzenia liczbowego $P(C\mid A)\geq t$ wymaga uwzględnienia relacji
+\[
+ (1-t)ps\geq t(1-p)f.
+\]
+Dla przykładowego progu $t=0{,}8$ warunek ma postać $ps\geq4(1-p)f$. Jest to próg techniczny benchmarku, nie próg diagnostyczny. Jeśli parametry są znane tylko w przedziałach i dozwolona jest ich prostokątna dziedzina, monotoniczność przy dodatnim mianowniku umożliwia obliczenie granic posteriori z dolnych wartości p i s oraz górnej wartości f (i odwrotnie). Takie granice wynikają z założeń o dopuszczalnych parametrach, a nie są przedziałami ufności. Nie uzasadnia się przekroczenia progu, jeśli dolna granica nie osiąga progu; sytuacja nieokreślona nie jest automatycznie błędnym twierdzeniem. W badaniach obrazowych trzeba uwzględnić zróżnicowanie populacji, czynności, procedur pomiaru, doboru badań i zależności między wskaźnikami.
 
-\section{Cel i pytania badawcze}
+\section{Rubryka audytu i jednostka klasyfikacji}
+Jednostką oceny jest pojedyncze wyodrębnione twierdzenie wraz z jego zakresem i kontekstem dowodowym. Dla każdej jednostki można zakodować równolegle cztery flagi:
+\begin{enumerate}
+\item nieuzasadnione rozpoznanie procesu na podstawie aktywacji (brak odpowiednich przesłanek o selektywności, częstości bazowej lub uprawnionej alternatywnej analizie predykcyjnej);
+\item nieuprawnione przejście od zależności obserwacyjnej do przyczynowości;
+\item generalizacja poza populację, zadanie lub zakres miary;
+\item inne jednoznaczne przekroczenie zakresu dowodu.
+\end{enumerate}
+Klasa 0 oznacza poprawnie ograniczony wniosek i wymaga braku wszystkich flag. W przypadku współwystępowania błędów do analizy nominalnej przyjmuje się pierwszą flagę zgodnie z kolejnością 1--4, zachowując wszystkie flagi do analiz dodatkowych. Brak kontekstu niezbędnego do rozstrzygnięcia stanowi odrębny brak klasyfikowalności. Na przykład opis korelacji powinien otrzymać klasę 0, gdy wniosek ograniczono do stwierdzonej zależności, natomiast twierdzenie o wywołaniu procesu wyłącznie na podstawie korelacji uruchamia flagę 2. Dekodowanie wspierane niezależną walidacją i odpowiednimi ograniczeniami nie powinno być automatycznie kwalifikowane jako błąd klasy 1.
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+Rubryka jest projektem instrukcji do późniejszej oceny. Oceny ludzkie wymagają oddzielnego korpusu walidacyjnego i ustalonego przed kodowaniem klucza referencyjnego. Zastosowany niżej klucz syntetyczny ma wartości znane z konstrukcji; nie reprezentuje rozstrzygnięć panelu ekspertów.
 
-\paragraph{H1.} Zaślepieni koderzy korzystający z rubryki, która oddziela swoistość, częstość bazową i zakres wniosku, uzyskają wyższą wartość współczynnika alfa Krippendorffa dla klasyfikacji rodzaju błędu niż koderzy używający krótkiej instrukcji ogólnej.
+\section{Miary zgodności i trafności}
+Dla nominalnej alfy Krippendorffa \parencite{krippendorff1971,krippendorffalpha} przyjęto zbiór jednostek $I$ z co najmniej dwiema dostępnymi ocenami. Niech $m_i$ będzie liczbą ocen jednostki i, $n_{ic}$ liczebnością kategorii c, $N=\sum_{i\in I}m_i$, $n_c=\sum_{i\in I}n_{ic}$. Wówczas obserwowana i oczekiwana niezgodność wynoszą
+\begin{align}
+ D_o&=\frac{1}{N}\sum_{i\in I}
+ \frac{m_i^2-\sum_c n_{ic}^2}{m_i-1},\\
+ D_e&=\frac{N^2-\sum_c n_c^2}{N(N-1)},\\
+ \alpha&=1-\frac{D_o}{D_e}.
+\end{align}
+Jeżeli $N<2$ lub $D_e=0$, nie ma estymowalnej alfy. W szczególności jednomyślne stosowanie jednej kategorii do wszystkich fragmentów nie daje podstaw do przyjęcia alfy równej 1. Zmiana nazw kategorii wspólna dla wszystkich ocen zachowuje obie niezgodności, lecz może zmienić zgodność z niezależnym kluczem.
 
-\section{Zakres i odrębność}
+Oznaczmy klucz fragmentu i przez $g_i$ i ocenę kodera j przez $y_{ij}$. Dla M zaplanowanych ocen z ważnym kluczem, przy równych wagach w kompletnym układzie, trafność wszystkich planowanych ocen wynosi
+\[
+ R=\frac{1}{M}\sum_{i,j}\mathbf1(y_{ij}=g_i),
+\]
+gdzie brak oceny nie jest trafieniem. Analogicznie $R_{obs}$ wykorzystuje tylko dostępne oceny. Przy dostępności $v=M_{obs}/M$ zachodzi $R=vR_{obs}$, gdy $M_{obs}>0$. Raportuje się również liczbę jednostek z co najmniej dwiema ocenami, ponieważ mianownik alfy i mianownik trafności mogą być różne.
 
-MSC-PAIN-P05 syntetyzuje dowody neuronaukowe dla mechanizmów cierpienia. P10 waliduje narzędzie audytu metodologicznego, a nie te mechanizmy. Przypadki użyte do opracowania rubryki należy oddzielić od niezależnego zbioru walidacyjnego. Przed oceną należy potwierdzić prawa do korpusu i właściwe zgody dotyczące pracy koderów.
+\section{Eksperyment syntetyczny}
+\subsection{Plan i realizacja}
+Pierwsza enumeracja obejmowała 100 konfiguracji:
+\[
+\begin{aligned}
+ p&\in\{0{,}01;\ 0{,}05;\ 0{,}10;\ 0{,}25;\ 0{,}50\},\\
+ s&\in\{0{,}50;\ 0{,}80;\ 0{,}90;\ 0{,}95\},\\
+ f&\in\{0{,}01;\ 0{,}05;\ 0{,}10;\ 0{,}25;\ 0{,}50\}.
+\end{aligned}
+\]
+Porównano uproszczoną regułę $s\geq0{,}8$ z regułą $P(C\mid A)\geq0{,}8$ przy znanych parametrach. Próg i konfiguracje wybrano ilustracyjnie; nie reprezentują empirycznych częstości występowania stanów ani rozkładu opublikowanych badań.
 
-\section{Materiał i metody}
+Dla tych samych stu środkowych konfiguracji wyznaczono dodatkowo przedziały p o promieniu 0,02 oraz s i f o promieniu 0,05, ograniczone do [0,1] (dolne granice p i s co najmniej 0,001). Nie były to estymowane niepewności. Twierdzenie o przekroczeniu progu uznawano za wspierane, gdy dolna granica osiągała 0,8, za sprzeczne z tymi przesłankami, gdy górna granica była mniejsza niż 0,8, a w pozostałych przypadkach za nierozstrzygnięte.
 
-Pierwszorzędowy wskaźnik: różnica między wartościami współczynnika alfa Krippendorffa dla dwóch instrukcji kodowania.
+Druga enumeracja obejmowała dwie liczebności pięciu klas (wektory $(20,20,20,20,20)$ i $(60,20,10,5,5)$), 100 fragmentów, cztery zaplanowane oceny każdego fragmentu oraz 0, 5, 10, 20 lub 40 trudnych fragmentów. W wariancie odniesienia trzy oceny każdego trudnego fragmentu odpowiadały kluczowi, a czwarta uzyskała klasę przesuniętą cyklicznie o jeden. Wszystkie pozostałe oceny odpowiadały kluczowi. W dwóch wariantach stresowych zastosowano wspólną cykliczną permutację każdej etykiety (także poprawnych) lub zamaskowano wszystkie oceny trudnych fragmentów. Daje to 30 macierzy ocen, zależnych wariantów skonstruowanego zbioru, a nie 30 niezależnych prób. Dodatkowo sprawdzono przypadek jednej kategorii we wszystkich ocenach. Nie symulowano rzeczywistej pracy koderów, ich szkolenia ani wpłynięcia instrukcji na zachowanie.
 
-Każdy koder oceni niepowtarzające się fragmenty wspólnego zamrożonego zbioru testowego w losowej kolejności; instrukcję dla każdego kodera wyznaczy losowy przydział. Przedziały dla różnicy zgodności będą uwzględniać grupowanie fragmentów według publikacji. Klasyfikacja przypadków kontrolnych pozwoli odróżnić zgodność od trafności kodowania.
+\subsection{Wyniki wnioskowania odwrotnego}
+W tabeli~\ref{tab:bayes} zestawiono liczebności decyzji dla kolejnych częstości bazowych. Spośród 75 konfiguracji z czułością co najmniej 0,8, aż 54 nie osiągnęły progu posteriori. Dla pięciu konfiguracji o czułości poniżej 0,8 próg posteriori został osiągnięty. Na przykład przy $p=0{,}5$, $s=0{,}5$ i $f=0{,}01$ posterior wyniósł $50/51$, mimo że sygnał miał czułość 0,5.
+\begin{table}[htbp]
+\centering
+\caption{Liczebności decyzji w skończonej enumeracji. Po 20 konfiguracji na częstość bazową.}
+\label{tab:bayes}
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $s\geq0{,}8$ & posterior $\geq0{,}8$ & Nadmiarowe & Pominięte\\
+\midrule
+0,01&15&0&15&0\\
+0,05&15&3&12&0\\
+0,10&15&4&12&1\\
+0,25&15&7&9&1\\
+0,50&15&12&6&3\\
+\midrule
+Razem&75&26&54&5\\
+\bottomrule
+\end{tabular}
+\end{table}
+Nadmiarowe oznaczają spełnienie reguły czułości bez spełnienia posteriori, pominięte zaś sytuację odwrotną. Są to kontrprzykłady dla uproszczonej reguły, nie oszacowania odsetka błędnych publikacji. W dodatkowej analizie przedziałowej uzyskano 13 przypadków jednoznacznego wsparcia progu, 49 jednoznacznej sprzeczności oraz 38 nierozstrzygniętych. W 13 z 26 przypadków, w których wartość środkowa przekraczała próg, nie można było go potwierdzić przy przyjętej dziedzinie parametrów; w 25 przypadkach wartość środkowa była poniżej progu, lecz przedział obejmował próg. Nie należy utożsamiać takiego wyniku z wykazaniem błędu twierdzenia.
 
-\subsection{Jednostka analizy i kontrola pomiaru}
+\subsection{Wyniki oceny zgodności i trafności}
+W każdym z dziesięciu układów liczebności klas i liczby trudnych fragmentów wspólna permutacja zachowała alfę dokładnie, a trafność względem klucza spadła do zera. Dla równych liczebności i 20 trudnych fragmentów alfa wyniosła 0,8753125 zarówno dla odniesienia, jak i dla permutacji. Przy zamaskowaniu trudnych fragmentów alfa i trafność dostępnych ocen osiągnęły 1, lecz dostępność spadła do 0,80 i taki sam był udział trafnych ocen zaplanowanych (tab.~\ref{tab:agreement}). Dla tego samego mechanizmu przy nierównych liczebnościach klas alfa wariantu odniesienia wyniosła 0,8358194. Zmiana wartości nie wynikała z różnicy odsetka poprawnych ocen.
+\begin{table}[htbp]
+\centering
+\caption{Kontrprzykład dla 20 trudnych fragmentów; trafność względem klucza syntetycznego.}
+\label{tab:agreement}
+\begin{tabular}{llrrrr}
+\toprule
+Rozkład & Wariant & $\alpha$ & $R$ & $R_{obs}$ & $v$\\
+\midrule
+Równy & Odniesienie & 0,875 & 0,95 & 0,95 & 1,00\\
+ & Permutacja & 0,875 & 0,00 & 0,00 & 1,00\\
+ & Maskowanie & 1,000 & 0,80 & 1,00 & 0,80\\
+Nierówny & Odniesienie & 0,836 & 0,95 & 0,95 & 1,00\\
+ & Permutacja & 0,836 & 0,00 & 0,00 & 1,00\\
+ & Maskowanie & 1,000 & 0,80 & 1,00 & 0,80\\
+\bottomrule
+\end{tabular}
+\end{table}
+Dla jednej kategorii we wszystkich 400 ocenach alfa była niezdefiniowana, mimo pełnej zgodności między ocenami i dostępności 1; trafność wobec równomiernego klucza wyniosła 0,20. Wynik pokazuje również, że wysoka zgodność nie stanowi gwarancji rozróżniania kategorii.
 
-Za jednostkę oceny przyjęto fragment z jednym wyodrębnionym twierdzeniem i kontekstem dowodowym. Koderzy z obu ramion dostają ten sam materiał, a niezależny panel ustala klucz przed ich ocenami. Zgodność porównuje stabilność zastosowania instrukcji, podczas gdy porównanie z kluczem sprawdza trafność względem odrębnie ustalonego odniesienia.
+\subsection{Kontrola reprodukowalności}
+Obliczenia przeprowadzono w Pythonie, z dokładną arytmetyką ułamkową dla alfy i posteriori. Zweryfikowano równoważność formuły progu Bayesa w każdej konfiguracji i granice posteriori przez obliczenie wszystkich ośmiu narożników każdej dziedziny oraz alfę przez niezależne zliczenie uporządkowanych par w małej macierzy z brakami i nierówną liczbą ocen. Pięć testów regresji przeszło, a ponowne wygenerowanie raportu JSON dało wynik identyczny bajtowo. Nie obliczono przedziałów ufności z deterministycznych wariantów i nie traktowano powielonych ocen jako niezależnych osób.
 
-\section{Plan analizy}
+\section{Dyskusja}
+Rozdzielenie posteriori i czułości pozwoliło wskazać warunki, w których język pewnego rozpoznania procesu nie był uzasadniony nawet w prostym modelu z dokładnie znanymi parametrami. Rzeczywisty audyt musi uwzględniać niepewność oszacowań, alternatywne procesy, zależności między sygnałami oraz trafność przeniesienia modelu. Brak określonych przesłanek nie rozstrzyga o faktycznym niezaistnieniu danego procesu.
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+Kontrprzykłady kodowania potwierdziły matematyczną odrębność zgodności i trafności. Mechanizmy permutacji i maskowania były celowo wybrane, aby ujawnić tę odrębność. Nie dowodzą, że koderzy rzeczywiście stosują błędną instrukcję, że selektywnie pomijają fragmenty ani że rozbudowana rubryka zwiększa zgodność. Ocena tej ostatniej hipotezy wymaga niezależnego klucza, identycznego zbioru testowego w dwóch losowo przypisanych ramionach i rejestrowania nieklasyfikowalnych jednostek. Porównanie alf i trafności powinno zachować zależność wyników wewnątrz publikacji i kodera. Rekomendacja rubryki wymaga osobnego kryterium poprawy zgodności oraz niepogorszenia trafności w uprzednio uzasadnionym marginesie; niewykazanie poprawy nie dowodzi pogorszenia.
 
-\subsection{Decyzja o klasyfikacji i ocenie rubryki}
-Podstawowa klasyfikacja nominalna obejmuje: (0) wniosek poprawnie ograniczony, (1) wnioskowanie odwrotne bez uzasadnienia swoistości lub częstości bazowej, (2) nieuzasadnione przejście od korelacji do przyczynowości, (3) generalizacja poza populację, zadanie lub zakres miary, (4) inne jednoznaczne przekroczenie zakresu dowodu. Niewystarczający kontekst jest brakiem klasyfikowalności, a nie kategorią błędu. Gdy współwystępują błędy, kodować wszystkie flagi, lecz dla głównej alfy użyć hierarchii 1, 2, 3, 4, następnie 0, zamrożonej przed oceną. Wybrano losowy przydział niezależnych koderów do instrukcji (brak uczenia przenoszonego z rubryki na kontrolę), ten sam zamrożony zbiór testowy fragmentów dla obu grup, kolejność losową; każdy fragment ma co najmniej dwie niezależne oceny według każdej instrukcji. Oddzielny panel ustala klucz przypadków kontrolnych bez wiedzy o wynikach koderów. Główny kontrast to alfa nominalna rubryki minus alfa instrukcji ogólnej, z bootstrapem publikacji i koderów wewnątrz ramienia oraz jawną liczbą nieestymowalnych replik. Jednostką jest jeden z góry wydzielony fragment zawierający pojedyncze twierdzenie i przypisany kontekst dowodowy; oba ramiona i niezależny panel otrzymują identyczny materiał. Panel ustala flagi i kategorię priorytetową przed ocenami koderów, rozbieżności rozstrzyga według zamrożonej rubryki; przypadki bez rozstrzygalnego klucza pomija się przy ocenie trafności, ale pozostawia w rejestrze. Klasa 0 jest dopuszczalna tylko przy braku wszystkich flag błędu. Bootstrap skrzyżowany: wspólny dla ramion losowanie publikacji ze zwracaniem (wszystkie ich fragmenty), niezależny losowanie koderów ze zwracaniem wewnątrz każdego ramienia; kopiom publikacji, fragmentów i koderów nadać odrębne identyfikatory, zachować braki i sparowanie fragmentów. Wstępnie przyjęto 2000 replik, raportować PU tylko przy co najmniej 95 procent replik estymowalnych dla danego kontrastu; pokrycie sprawdzić w symulacji przed zamrożeniem. Trafność: różnica proporcji zgodności kategorii priorytetowej z niezależnym kluczem, równe wagi fragmentów i koderów, na wszystkich planowanych ocenach fragmentów z ważnym kluczem; brak oceny traktować jako brak poprawnej klasyfikacji, dostępne oceny dodatkowo. Rekomendacja rubryki wymaga dodatniej dolnej granicy dwustronnego 95-procentowego PU różnicy alf i dolnej jednostronnej 95-procentowej granicy różnicy trafności powyżej minus 0,05 (rubryka minus kontrola). Margines 5 pp jest roboczą decyzją projektową, nie zwalidowanym progiem; uzasadnić niezależnie i zweryfikować łączną moc przed zamrożeniem. Brak spełnienia warunku nie dowodzi pogorszenia, lecz nie uzasadnia rekomendacji. Przed zamrożeniem symulować wymaganą liczbę niezależnych publikacji i koderów, uwzględniając rzadkie kategorie i braki. Korpus rozwojowy pozostaje rozłączny z walidacyjnym; bez nieautoryzowanego kopiowania tekstów.
-
-\section{Plan eksperymentu i zakres interpretacji}
-
-W planie eksperymentu oddzielono opracowanie rubryki od oceny na niezależnym korpusie. Porównanie zgodności nie zastępuje testu trafności: zgodni koderzy mogą stosować tę samą regułę błędnie. Planowana symulacja ma ocenić pokrycie przedziałów i wykonalność w obecności rzadkich klas oraz braków; nie zastępuje późniejszej analizy kodowania.
-
-\section{Wyniki}
-
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
-
-\section{Dyskusja i ograniczenia}
-
-Zgodność koderów może rosnąć, jeśli przyjmą prostszą, zbyt wąską regułę, a trafność wobec niezależnego klucza jednocześnie spaść. Wniosek o wartości rubryki wymaga zatem rozróżnienia tych dwóch wyników i sprawdzenia, przy jakich typach twierdzeń występuje rozbieżność. Trafność na korpusie fragmentów nie rozstrzyga, jakie procesy psychiczne rzeczywiście odpowiadały za zjawiska opisywane w kodowanych publikacjach.
-
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Przypadki syntetyczne mogą służyć jako automatyczne testy regresji narzędzia audytu i sprawdziany jawności jego mianowników. Nie zastępują korpusu empirycznego ani oceny eksperckiej. Wyniki nie opisują mechanizmów cierpienia, częstości błędów w piśmiennictwie czy diagnostycznej dokładności neuroobrazowania.
 
 \section{Wnioski}
+Uzasadnienie wnioskowania odwrotnego zależy od informacji o częstości bazowej i selektywności wskaźnika, a zgodność kodowania od wspólnej struktury ocen, nie od ich poprawności wobec niezależnego odniesienia. Audyt powinien raportować osobno siłę przesłanek, zgodność, trafność i dostępność ocen. Analiza wykazała, że pominięcie któregokolwiek z tych wymiarów może prowadzić do błędnej oceny procedury nawet w skończonych, kontrolowanych kontrprzykładach.
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+\section*{Dostępność kodu i danych}
+Wykorzystano wyłącznie skonstruowane dane syntetyczne. Kod, testy i raport JSON udostępniono w repozytorium badawczym \parencite{auditcode}. Nie prowadzono kodowania publikacji przez ludzi ani nie korzystano z danych neuroobrazowych.
 
-\section*{Bibliografia}
-
-{\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\hangindent=1.27cm
-Poldrack, R. A. (2006). Can cognitive processes be inferred from neuroimaging data? \textit{Trends in Cognitive Sciences, 10}(2), 59--63. \url{https://doi.org/10.1016/j.tics.2005.12.004}\par
-\hangindent=1.27cm
-Poldrack, R. A. (2011). Inferring mental states from neuroimaging data: From reverse inference to large-scale decoding. \textit{Neuron, 72}(5), 692--697. \url{https://doi.org/10.1016/j.neuron.2011.11.001}\par
-}
-
+\printbibliography[title={Bibliografia}]
 \end{document}
