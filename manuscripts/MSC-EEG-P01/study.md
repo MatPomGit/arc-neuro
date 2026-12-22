@@ -1,10 +1,10 @@
-# MSC-EEG-P01 — Kandydat: publikacja metod oprogramowania EEG Neurolyze
+# MSC-EEG-P01 — Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze
 
 **Program:** `arc-neuro` · **obszar:** `eeg-measurement-workflow-reproducibility` · **rodzaj:** `IDEA` · **etap źródłowy:** `PROPOSED`.
 
 ## Projekt badania
 
-**Przedmiot:** Kandydat: publikacja metod oprogramowania EEG Neurolyze.
+**Przedmiot:** Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze.
 
 - **Proponowany wynik główny:** Zgodność PSD i mocy alfa z SciPy w 18 syntetycznych przypadkach o jawnych parametrach.
 - **Zakres i odrębność:** Weryfikacja oprogramowania. Kwalifikacja urządzenia pozostaje w MSC-EEG-P02.

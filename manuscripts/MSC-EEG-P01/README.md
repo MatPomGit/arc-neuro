@@ -1,4 +1,4 @@
-# MSC-EEG-P01 — Kandydat: publikacja metod oprogramowania EEG Neurolyze
+# MSC-EEG-P01 — Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze
 
 **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
 
@@ -54,3 +54,9 @@ python -B test_bids_semantics.py
 [Wyniki porównania](real-eeg-benchmark.json): 2 × 64 kanały, 257 binów na kanał, wszystkie zgodne przy tych samych ustawieniach; maks. różnica PSD 2.7284841053187847e−12 µV²/Hz, alfa 1.8189894035458565e−12 µV². [Kontrola semantyczna](bids-semantics.json): ten sam syntetyczny eksport, trzy osobne mutacje, wszystkie przeszły walidację schematu; wszystkie wykryte przez dodatkowe porównanie ze źródłem. Kontrola nie jest funkcją wydania Neurolyze. Dane źródłowe poza Git, bez rekrutacji.
 
 Zakres pomocy generatywnej w bieżącym opracowaniu: przygotowanie i redakcja tekstu, projekt porównania oraz kod procedur porównawczych, ich wykonanie i interpretacja w granicach udokumentowanych wyników. Autor przed ewentualnym zgłoszeniem samodzielnie sprawdza tekst, kod, wnioski i deklaracje wymagane przez redakcję.
+
+## English manuscript 1.4.0
+
+[main.tex](main.tex) is the authoritative English source for the intended Journal of Neuroscience Methods submission, with [highlights](highlights.txt) (four bullets, each below 85 characters). The source is not an accepted or submitted article. The method is source-relative verification; the numerical comparisons demonstrate concordance, not novel spectral estimation. No participant recruitment or device qualification is claimed.
+
+[Rendered manuscript PDF](MSC-EEG-P01.pdf): Tectonic 0.17.0, BibTeX, 7 A4 pages; all pages visually inspected, no overfull boxes or unresolved citations/references. SHA-256: `b132a53478f0eb2ac55e80dddd36a6253f4e84bf54e0e0a87113baf09096d2fe`. Rebuild from source with `tectonic main.tex` or standard LaTeX/BibTeX. Technical render accepted; final scholarly review and submission decision separate.

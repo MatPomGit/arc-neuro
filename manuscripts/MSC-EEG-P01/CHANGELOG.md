@@ -17,3 +17,7 @@ Odtworzono też syntetyczny eksport EEG-BIDS z niezależnym odczytem i oficjalny
 ## 1.3.0 — 2026-12-22
 
 Wykonano porównanie na dwóch publicznych EDF oraz kontrolowane trzy mutacje semantyczne syntetycznego eksportu. Zapisano kod, wyniki zagregowane i źródła; bez nowych danych ludzi oraz bez walidacji sprzętu.
+
+## 1.4.0 — 2026-12-22
+
+Prepared a coherent English methods article for Journal of Neuroscience Methods: numerical and semantic verification, editable tables, availability statement, short abstract, keywords and four required highlights. Preserved all executed evidence and its boundaries; synchronized the canonical title. No submission.
