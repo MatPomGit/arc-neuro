@@ -41,3 +41,16 @@ Przypięty kod fb9191f2710f642f91b2de60adfaba527a239496, Python 3.12.16, NumPy 2
 ## Odtworzony syntetyczny eksport EEG-BIDS
 
 W tym samym środowisku zainstaluj `mne==1.13.2 mne-bids==0.21.0 pybv==0.8.1 bids-validator-deno==3.1.1` w izolowanym venv; przy tym samym `PYTHONPATH` uruchom `python -B -m unittest -v test_bids_workflow`. Wynik 22.12.2026: 4 kanały, 1152 próbek/kanał, 128 Hz, 4 zdarzenia; maks. błąd odczytanych próbek 7.566563482e−7 µV, źródło niezmienione; validator 3.1.1 schema 2.0.1, 0 błędów, 50 ostrzeżeń (metadane zalecane, nie fabrykować danych). Pełny czas okresów czytać z events.tsv, nie punktowych znaczników BrainVision. Źródłowe test_bids.py 4/4 PASS. Test działa na plikach tymczasowych wyłącznie syntetycznych.
+
+## Porównanie EDF i kontrola semantyczna (1.3.0)
+
+Z zachowaniem środowiska MNE/BIDS powyżej pobierz dwa pliki z [PhysioNet EEGMMIDB 1.0.0](https://physionet.org/content/eegmmidb/1.0.0/S001/) (ODC-By 1.0; DOI 10.13026/C28G6P), do katalogu poza repozytorium. Uruchom:
+
+```bash
+python -B real_eeg_benchmark.py /tmp/eeg-data
+python -B test_bids_semantics.py
+```
+
+[Wyniki porównania](real-eeg-benchmark.json): 2 × 64 kanały, 257 binów na kanał, wszystkie zgodne przy tych samych ustawieniach; maks. różnica PSD 2.7284841053187847e−12 µV²/Hz, alfa 1.8189894035458565e−12 µV². [Kontrola semantyczna](bids-semantics.json): ten sam syntetyczny eksport, trzy osobne mutacje, wszystkie przeszły walidację schematu; wszystkie wykryte przez dodatkowe porównanie ze źródłem. Kontrola nie jest funkcją wydania Neurolyze. Dane źródłowe poza Git, bez rekrutacji.
+
+Zakres pomocy generatywnej w bieżącym opracowaniu: przygotowanie i redakcja tekstu, projekt porównania oraz kod procedur porównawczych, ich wykonanie i interpretacja w granicach udokumentowanych wyników. Autor przed ewentualnym zgłoszeniem samodzielnie sprawdza tekst, kod, wnioski i deklaracje wymagane przez redakcję.

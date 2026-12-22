@@ -13,3 +13,7 @@ Rozwinięto podstawy EEG, formalny estymator, warunki kodu przypiętej wersji or
 Odtworzono dokładnie 18 historycznych przypadków, dodano dowód z niezależnej bezpośredniej DFT i bilansu Parsevala (36 przypadków, wszystkie zaliczone). Odtworzono 12 testów źródłowych i dopracowano wyniki oraz minimalny zakres publikacji oprogramowania. Nie zmieniono historycznego CSV ani nie przeprowadzono badania ludzi.
 
 Odtworzono też syntetyczny eksport EEG-BIDS z niezależnym odczytem i oficjalnym walidatorem (0 błędów, 50 ostrzeżeń); zapisano reprodukowalny test end-to-end.
+
+## 1.3.0 — 2026-12-22
+
+Wykonano porównanie na dwóch publicznych EDF oraz kontrolowane trzy mutacje semantyczne syntetycznego eksportu. Zapisano kod, wyniki zagregowane i źródła; bez nowych danych ludzi oraz bez walidacji sprzętu.

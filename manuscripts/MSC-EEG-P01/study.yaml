@@ -1,4 +1,3 @@
-# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.
 {
   "schema_version": 1,
   "paper_id": "MSC-EEG-P01",
@@ -6,8 +5,8 @@
   "research_question": "Czy Neurolyze odtwarza PSD i moc alfa SciPy przy identycznych ustawieniach?",
   "hypotheses": [],
   "design": {
-    "type": "Syntetyczne sygnały, 3 częstotliwości próbkowania × 2 długości × 3 typy sygnału; testy archiwum EEGZ i eksportu.",
-    "unit_of_analysis": "Sygnał syntetyczny",
+    "type": "Syntetyczne sygnały, 3 częstotliwości próbkowania × 2 długości × 3 typy sygnału; testy archiwum EEGZ i eksportu. Dwa publiczne EDF jako techniczne wejścia referencyjne; trzy kontrolowane mutacje syntetycznego eksportu.",
+    "unit_of_analysis": "Sygnał syntetyczny lub kanał-zapis EDF; wariant syntetycznego eksportu",
     "population": null,
     "sample_size": null
   },
@@ -24,10 +23,11 @@
       "Welch: symetryczne okno Hanna, usuwanie średniej, 50% nakładanie, jawne granice 8–13 Hz. Dopasowanie wszystkich parametrów do SciPy.",
       "Decyzja o wkładzie: utrzymać artykuł metod oprogramowania jako reprodukowalną walidację, nie jako porównanie diagnostycznej skuteczności narzędzi. Zachować historyczne 18 przypadków oraz tolerancje; niezależnie odtworzyć przypiętą wersję i rozszerzyć odrębny zestaw o długość na granicy segmentu, nieparzyste N, sygnał stały, częstotliwości na granicach alfa oraz wejścia niepoprawne i nierównomierne. Tolerancje zdefiniować w tych samych jednostkach co wynik, przy zerowej referencji używać tolerancji bezwzględnej; osobno test zachowania błędów, nie zaliczać odrzuconych wejść jako zgodności numerycznej. Odtworzenie całego przepływu syntetycznego od archiwum do raportu i niezależny walidator konkretnego eksportu BIDS stanowią oddzielne kryteria. Nie przypisywać artykułowi walidacji fizycznej P02, nie deklarować nowych wyników ani konieczności nowego algorytmu Welch."
     ],
-    "validation": "Źródło opisuje test techniczny, nie wynik empiryczny; osobne dowody BIDS i dopuszczenie danych."
+    "validation": "Zgodność z referencją numeryczną i kontrola źródła, nie walidacja fizyczna ani kliniczna."
   },
   "evidence": {
     "empirical_results": "not_available",
-    "protocol_frozen": false
+    "protocol_frozen": false,
+    "technical_results": "Executed: 18 historic synthetic replay, 36 direct-DFT/Parseval cases, synthetic BIDS validator, 128 matched public EDF spectra, three source-relative semantic faults. No population inference; no physical acquisition validation."
   }
 }
