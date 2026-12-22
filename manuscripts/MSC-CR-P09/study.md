@@ -13,6 +13,10 @@
 - **Metodologia:** szczegółowy [protokół T02](protocol/t02.md), bank 32 wariantów, randomizacja i [estymator](analysis/t02.py). Pilotaż zrozumiałości, ocena ekspercka, liczebność próby głównej i zgody niepotwierdzone. Protokół niezamrożony, brak wyników empirycznych.
 
 
+## Analiza metodologiczna (0.3.0)
+
+[Symulacja](analysis/precision_benchmark.py) i [wyniki](results/precision-benchmark.json) potwierdziły matematyczną zależność między rozmieszczeniem braków a kompletnością bloku. Ustalono warunkowe plany rekrutacji i wykazano nieodporność przedziału ufności na selektywną utratę. Wariant wykorzystujący częściowe bloki poprawił precyzję przy losowej utracie wierszy, nie usunął obciążenia przy selektywnej utracie. Nie jest to walidacja empiryczna ani zamrożenie planu. W pilotażu należy oszacować zarówno odsetek brakujących odpowiedzi, jak i retencję pełnych bloków, a przed zamrożeniem zdecydować, czy metoda jest wykonalna przy małej próbie.
+
 ## Stanowisko badawcze
 
 **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
