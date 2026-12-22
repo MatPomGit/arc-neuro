@@ -1,26 +1,79 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
 \usepackage[backend=biber,style=apa]{biblatex}
 \addbibresource{references.bib}
 \title{Cross-Interface Calibration and Adaptive Cognitive Assessment in Extended Reality}
 \author{Mateusz Pomianek}
-\date{Version 0.2.0, 17 December 2026}
+\date{Version 0.3.0, 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Does partial pooling of item shifts improve transfer from 2D to XR? This prospective study evaluates a computational method; no results are available.
+Transferring psychometric tasks from a two-dimensional interface to extended reality (XR) can change item response probabilities even if the target characteristic remains the same. This prospective computational study compares shared, separate and regularized interface-specific item calibrations under restricted XR calibration samples. A partially pooled difficulty-shift model is evaluated against unregularized differential item functioning and common-item calibration using held-out XR response log loss. Simulated deviations from measurement invariance, anchor contamination, nonuniform shifts and changes of construct are explicit stress conditions. The study aims to delimit when transfer is statistically defensible rather than assume that comparable scores establish equivalent measurement.
 \end{abstract}
-\section{Research question}
-Does partial pooling of item shifts improve transfer from 2D to XR?
-\section{Related work and candidate contribution}
-Group-specific IRT parameters have already been used to investigate measurement invariance across testing contexts \parencite{makransky2013}. Thus interface-specific DIF alone is not novel. The proposed study evaluates transfer under a limited XR calibration budget, using 2D as the reference and regularized item difficulty shifts for XR.
 
-Compare pooled, separate, unregularized DIF and partially pooled calibration at equal numbers of XR calibration observations. Select regularization on development participants only; evaluate log loss on held-out participants. Anchor items and inspect sensitivity to anchor contamination, nonuniform DIF and construct changes. A randomized counterbalanced crossover with parallel forms controls order and practice; record cybersickness and input modality. Correlation between interface scores does not establish equivalence. The candidate contribution is a calibration-efficiency benchmark and transfer method; empirical equivalence and generalization to other XR devices remain unestablished.
-Evidence for ecological validity of immersive cognitive assessment \parencite{miskowiak2022} does not establish item-level invariance across interfaces. Unlike ARC-XR MSC-AR-P27, the endpoint here is response prediction rather than HUD control.
+\section{Introduction}
+The assessment interface is part of the measurement procedure. A two-dimensional (2D) cognitive task commonly requires interpreting screen stimuli and selecting a response with a physical input device. Its XR counterpart may involve spatial visual search, head motion, controller coordination and stimulus presentation at different apparent distances. A difference in performance can consequently arise from a change in measurement conditions rather than the targeted cognitive trait.
+
+For cognitive assessment, equivalence requires an explicit common scale and a test of whether an item has comparable response probabilities conditional on the target characteristic. Ecological resemblance to everyday tasks can be valuable, but does not demonstrate equivalence with a simpler laboratory task. \textcite{miskowiak2022}, for example, developed and investigated a naturalistic immersive cognitive assessment across several domains; that work motivates studying XR assessment but does not license a claim that arbitrary 2D and XR scores can be interchanged.
+
+\textcite{makransky2013} investigated differential item functioning (DIF) through group-specific item parameters in different test settings. Thus interface-dependent item calibration is an established measurement problem. Our candidate contribution is estimating the practical value of partially pooled interface shifts when a well-calibrated 2D bank is available but matched XR assessment observations are relatively scarce. The principal question concerns prediction under constrained calibration resources, rather than a new definition of DIF or an XR intervention effect.
+
+\section{Psychometric framework}
+\subsection{Latent scale and item models}
+Let $\theta_n$ denote a standardized target trait and $g\in\{0,1\}$ the interface (2D reference or XR). For binary responses,
+\[
+ Y_{nig}\sim\operatorname{Bernoulli}(p_{nig}),\qquad
+ \operatorname{logit}(p_{nig})=a_i(\theta_n-b_i-g\delta_i),
+\]
+where $a_i>0$ and $b_i$ are 2D discrimination and difficulty parameters, and $\delta_i$ is the XR difficulty displacement in latent scale units. The response probability, rather than the raw total score, is the object of measurement invariance. A nonzero $\delta_i$ represents uniform DIF under this model. Nonuniform DIF changes the discrimination, while multidimensional response processes can violate the common-trait assumption altogether.
+
+Without an anchoring constraint, adding a common shift to XR ability and item difficulties leaves the XR response likelihood unchanged. Shared persons or independently justified invariant anchor items establish the reference scale. Reference calibration may itself be uncertain; the primary comparison treats the 2D bank as calibrated and a secondary analysis propagates its uncertainty. For non-anchor items the partially pooled model uses
+\[
+ \delta_i\sim N(\mu_\delta,\tau_\delta^2), \quad
+ \delta_i=0\quad (i\in A),
+\]
+where $A$ is a preregistered anchor set. The population shift $\mu_\delta$ and dispersion $\tau_\delta$ are estimated using development data only. The penalized likelihood equivalent uses a penalty proportional to $\sum_{i\notin A}(\delta_i-\mu_\delta)^2/(2\tau_\delta^2)$. Shrinkage trades variance for bias; weakly supported individual shifts tend toward the common mean rather than an arbitrary large estimate. Anchors must be selected independently from the evaluation outcomes.
+
+\subsection{Prediction target}
+A model can predict responses well despite a distorted latent scale. For this reason held-out XR log loss is the primary computational outcome, while the error in transferring the latent score and DIF recovery are secondary. For a held-out participant, predictive probability for target item $j$ is
+\[
+ \widetilde p_{nj}=\int p_{nj1}(\theta,\beta)
+   p(\theta,\beta\mid D_{\mathrm{cal}},D_{n,\mathrm{context}})\,
+       d\theta\,d\beta,
+\]
+where $D_{\mathrm{cal}}$ contains only calibration participants and
+$D_{n,\mathrm{context}}$ is a prespecified set of non-target responses of that participant. Item $j$ and its response are excluded from both the context posterior and tuning. This evaluates individual prediction rather than in-sample fit or a score calculated using its own target item.
+
 \section{Methods}
-Regularize interface-specific difficulty shifts; randomized counterbalanced crossover with parallel forms, independent participants and practice controls. Comparators: Shared calibration, separate calibration and group DIF. Primary outcome: Held-out XR response log loss difference. Independent evaluation seeds and participant-level validation are required.
-\section{Limitations}
-Novelty, sample size, ethics and empirical validity remain to be established. No diagnostic claims are made.
-\section{Results}
-No benchmark or empirical study has been executed.
+\subsection{Synthetic calibration and test design}
+The prospective generator uses independent banks of 80 paired binary items, a standardized ability distribution and bounded positive discrimination. Every bank has a prespecified anchor fraction (candidate: 20\%). A 2D calibration sample is substantially larger than the XR samples; candidate XR calibration sizes are 50, 100, 200 and 400 independent synthetic participants. The primary condition is 100 XR calibration participants, a moderate difficulty-shift dispersion (candidate 0.4 trait units) and clean anchors. Each participant completes a matched number of items across comparison policies. A fixed context of 20 responses and a disjoint test set of 20 target items, balanced across difficulty, are used for individual XR prediction. Development experiments determine numerical precision and computational feasibility before the design is frozen.
+
+Synthetic conditions include zero interface DIF; sparse, dense and common-direction difficulty shifts; contaminated anchors; uncertainty in 2D item parameters; nonuniform discrimination changes; and an additional XR-specific latent factor that changes the construct. In the last condition a two-dimensional model serves as a diagnostic comparator, not an automatic correction. Independent bank families change the relationship between difficulty and shift. The main computational experiment separates calibration sample size effects from item-selection effects; a secondary adaptive simulation can use the calibrated banks under an identical content-balanced maximum-information policy, using the same wall-clock or item budget for all methods.
+
+\subsection{Comparison methods and partitioning}
+The shared-calibration baseline applies 2D parameters without an XR correction. The separate-calibration baseline estimates an XR item model from its own calibration sample and aligns the scale using the same anchor convention. An unregularized group-DIF model estimates item-specific XR difficulty shifts with anchored 2D discriminations. The partially pooled model estimates the same shifts with regularization. A known-parameter oracle estimates the upper bound associated with calibration uncertainty and is not a practical comparator. All methods use the identical permitted 2D and XR calibration observations; the separate model deliberately discards transferable 2D item information, an explicitly documented difference between methods.
+
+Split calibration, tuning and test participants before estimating parameters. Within each held-out participant, context and target items are disjoint, and the same split is used for paired predictions. Regularization is chosen by held-out development predictive loss under a finite grid; the final XR response set is excluded from selection of regularization, anchors, features and stopping criteria. If complete bank transfer is the scientific target, held-out item families are an additional challenge estimand rather than substituted for the primary participant-level split.
+
+\subsection{Outcome and statistical analysis}
+Define negative log predictive probability for held-out responses in nats:
+\[
+ L_k=-\frac{1}{N}\sum_n\frac{1}{J_n}\sum_{j=1}^{J_n}
+ \{y_{nj}\log\widetilde p_{nj,k}+
+      (1-y_{nj})\log(1-\widetilde p_{nj,k})\}.
+\]
+Each participant receives equal weight regardless of the number of available target items. The primary contrast is $L_{\mathrm{partial}}-L_{\mathrm{unregularized}}$ at the designated limited XR calibration size and clean-anchor condition; negative values favor partial pooling. Compute secondary contrasts with shared and separate calibration. Report latent-score RMSE against synthetic truth, DIF recovery error, calibration intercept and slope, 95\% interval coverage, performance by ability and item-family strata, and calibration computation cost. The primary metric itself does not establish common scale validity. An estimator that fails numerically is recorded and handled with a prespecified common fallback prediction, with fallback counts separately reported.
+
+Paired hierarchical bootstrap intervals resample independent banks and participants within banks. The evaluation must vary independent calibration cohorts as well as test participants so that the uncertainty includes calibration sampling. Development-only Monte Carlo precision analysis defines replicate counts; the smallest worthwhile log-loss improvement and a maximum acceptable increase in scale error must be prespecified before independent evaluation. If prediction improves despite substantial latent-scale distortion, conclude that a predictor transferred, not that an equivalent assessment was calibrated.
+
+\section{Conditional empirical extension}
+An empirical version would use a randomized, counterbalanced crossover with matched parallel forms. Participants would be allocated to interface and form order before assessment, with equivalent stimuli, timing and scoring logic defined in a common task specification. A familiarization task and rest interval would limit practice and carryover, which would nevertheless enter the analysis as period and sequence terms. Record display geometry, input modality, tracking faults, task interruptions, prior XR exposure and a prespecified measure of symptoms or discomfort. Performance should not be attributed to ability if input demands differ systematically. A response-time analysis needs consistent event timestamps and a common definition of item start and response. These auxiliary outcomes do not replace the primary psychometric criterion.
+
+In a crossover, repeated observations of a participant are dependent. Empirical calibration and test splits must therefore be at participant level, and the sample size must follow simulation-based precision or power analysis for the planned item model. Equivalence or invariance criteria must be set prospectively. Participants experiencing discomfort should have a defined stop option; withdrawals, unfinished tasks and missing responses must be reported with denominators. A device-specific result does not automatically generalize to other XR interfaces or applications. No empirical measurements have been conducted.
+
+\section{Reproducibility and limitations}
+A Python benchmark requires bank and cohort generators, likelihood-based calibration, stable integration for posterior prediction, versioned parameter estimates and a fixed partition manifest. Tests cover the $\delta_i=0$ shared-calibration limit, recovery on an informative synthetic bank, anchor scale invariance, absence of target leakage, deterministic splits and probability normalization. A grid or independent numerical solution should verify a small reference problem before broad benchmarking. Reports distinguish simulation-derived precision from externally assessed construct validity.
+
+The primary model assumes one common construct and uniform difficulty shifts. Under anchor contamination or an XR-specific latent dimension, regularization may hide a failure of invariance instead of correcting it. Favorable results within one designed task family cannot justify the interchangeability of 2D and XR clinical scores. The prospective study isolates a feasible statistical question, and its contribution would lie in identifying the calibration budget and conditions under which transfer is worthwhile. No simulated or empirical findings are reported in this version.
 \printbibliography
 \end{document}

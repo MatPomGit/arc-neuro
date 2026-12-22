@@ -1,7 +1,3 @@
-# MSC-IRT-P03 study
+# Study
 
-Does quality-aware gaze likelihood improve latent trait estimation under sensor corruption?
-
-Calibrated mixture likelihood q times signal plus (1-q) times noise; marginalize missing gaze and assess informative missingness.
-
-Primary outcome: RMSE of theta difference at matched item budget. Comparators: 2PL EAP, response-time model, ungated multimodal fusion. Synthetic-first; independent evaluation seeds, no recruitment without ethics approval. Candidate literature DOI: 10.1177/01466216221089344 (metadata verification pending). See study.yaml for structured plan.
+Does independently calibrated quality-aware gaze likelihood improve trait estimation under sensor corruption? Primary contrast: gated minus ungated joint ability RMSE for 20 paired simulated items at nominal corruption and calibrated reliability. All initiated participants contribute. [main.tex](main.tex) specifies the signal/noise model, duration offset, quality calibration, comparator ladder, missingness and sensitivity design; [study.yaml](study.yaml) records the estimand. Synthetic truth and empirical prediction are distinct. No frozen protocol, experiments or approved human research.

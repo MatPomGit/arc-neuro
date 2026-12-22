@@ -1,7 +1,3 @@
 # Study
 
-Does constrained selection improve CAT?
-
-Expected posterior variance reduction among feasible items; compare Fisher, information/time and engagement-aware CAT; include all started tests.
-
-Primary outcome: RMSE at matched time and load budgets. Synthetic-first; no approved recruitment or frozen protocol.
+Can uncertain state-aware item selection improve stable-trait RMSE beyond identical resource constraints without state observations? The prospective primary contrast is state-aware minus no-individual-state ablation RMSE at the intermediate budget and nominal observation setting, among every initiated synthetic session. The model, risk constraint, paired design, comparator ladder (including Gorgun and Bulut's practical latent-engagement CAT), stress conditions and endpoints are specified in [main.tex](main.tex); [study.yaml](study.yaml) records the estimand and status. Numerical settings are development candidates. No frozen protocol, run or human data.

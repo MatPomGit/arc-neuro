@@ -6,7 +6,7 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Improvement over prespecified comparators",
+      "statement": "At the primary restricted XR calibration condition, partial pooling decreases held-out XR log loss relative to unregularized DIF.",
       "status": "proposed"
     }
   ],
@@ -20,13 +20,21 @@
     "primary": {
       "name": "Held-out XR log loss",
       "unit": "nats",
-      "definition": "Held-out XR log loss"
+      "definition": "Participant-weighted held-out XR log loss difference (partial pooling minus unregularized DIF) at 100 calibration participants, nominal uniform shifts and clean anchors."
     },
-    "secondary": []
+    "secondary": [
+      "Latent trait RMSE",
+      "DIF recovery error",
+      "Predictive calibration",
+      "95% interval coverage",
+      "Calibration cost"
+    ]
   },
   "analysis": {
     "methods": [
-      "Regularized interface difficulty shifts; compare shared, separate and group DIF calibration; counterbalanced crossover."
+      "Anchored 2PL with interface difficulty shifts; hierarchical partial pooling, shared, separate and unregularized controls.",
+      "Independent calibration/tuning/test participants; disjoint context and response prediction targets; paired bank and participant bootstrap.",
+      "Sensitivity to anchor contamination, discrimination changes, 2D calibration uncertainty and construct changes; conditional counterbalanced empirical crossover."
     ],
     "validation": "Independent evaluation seeds and participant splits"
   },

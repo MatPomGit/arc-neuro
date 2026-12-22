@@ -6,7 +6,7 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "The proposed method improves the primary outcome relative to prespecified comparators.",
+      "statement": "At the primary simulation setting, joint causal filtering reduces state trajectory RMSE relative to response-only dynamic filtering and the zero-state null.",
       "status": "proposed"
     }
   ],
@@ -20,14 +20,22 @@
     "primary": {
       "name": "RMSE of simulated state trajectory difference",
       "unit": "latent scale",
-      "definition": "RMSE of simulated state trajectory difference"
+      "definition": "Participant-weighted state trajectory RMSE difference, joint minus response-only online filtering, at the primary condition."
     },
-    "secondary": []
+    "secondary": [
+      "Stable-trait RMSE",
+      "Combined-score RMSE",
+      "Bias",
+      "95% interval coverage and width",
+      "Trait-state error correlation",
+      "Update latency"
+    ]
   },
   "analysis": {
     "methods": [
-      "Use anchored item parameters and zero-mean stationary AR(1) state; assess identifiability and online grid filtering.",
-      "Comparators: Static EAP and dynamic IRT with response time"
+      "Anchored 2PL and stationary AR(1) state; bivariate stable ability/speed and lognormal response times.",
+      "Causal grid filtering; static EAP, response-only, joint, and offline smoother separately; no-state and persistence sensitivity.",
+      "Paired hierarchical bootstrap by bank and participant; independent evaluation and development seeds."
     ],
     "validation": "Independent development and evaluation seeds; empirical participant-level splits; no frozen protocol."
   },
