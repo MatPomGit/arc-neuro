@@ -3,7 +3,7 @@
   "schema_version": 1,
   "paper_id": "MSC-SAPIENS-P02",
   "study_type": "empirical",
-  "research_question": null,
+  "research_question": "Czy rozdzielenie sprawczości i doświadczania poprawia marginalną predykcję odpowiedzi nowych polskojęzycznych obserwatorów humanoida?",
   "hypotheses": [
     {
       "id": "H1",
@@ -17,9 +17,9 @@
     }
   ],
   "design": {
-    "type": "W próbie konstrukcyjnej należy przeprowadzić analizę treści i eksplorację, a w próbie potwierdzającej ordinalną CFA z zamrożoną specyfikacją. Porównanie predykcyjne na wstrzymanych osobach obejmie ten sam zestaw pozycji. Przed porównaniem form prezentacji sprawdzi się inwariancję.",
+    "type": "W próbie konstrukcyjnej należy przeprowadzić analizę treści i eksplorację, a w próbie potwierdzającej ordinalną CFA z zamrożoną specyfikacją. Porównanie predykcyjne na wstrzymanych osobach obejmie ten sam zestaw pozycji. Przed porównaniem form prezentacji sprawdzi się inwariancję. Kandydacko 4 klipy, jeden klip na osobę, niezależne próby po 400 tylko przy uzasadnionej adaptacji; najpierw sprawdzić PA (Trafton i in., 2024) i istniejące polskie miary.",
     "unit_of_analysis": "osoba / blok odpowiedzi",
-    "population": null,
+    "population": "Dorośli polskojęzyczni (kandydacko)",
     "sample_size": null
   },
   "outcomes": {
@@ -33,7 +33,8 @@
   "analysis": {
     "methods": [
       "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.",
-      "Wybrano adaptację istniejących miar postrzeganej sprawczości i doświadczania przed opracowaniem nowych pozycji. W pierwszej kolejności audyt treści, praw i polskiej adaptacji, w tym odrębności od DERA-HRI, antropomorfizacji i zaufania. Główny kontrast to różnica marginalnego log-score modelu dwóch skorelowanych czynników i jednego czynnika na identycznych odpowiedziach niezależnych osób; całkowanie po czynnikach latentnych, bez dopasowania ich do ocenianych odpowiedzi. Wynik na pozycję uśredniany wewnątrz osoby, następnie między osobami; bootstrap osób. Preferowany scenariusz 400 osób rozwojowych i 400 niezależnych testowych oraz 20 odrębnych wywiadów poznawczych, wyłącznie jeżeli potrzebna pełna walidacja nowej lub istotnie adaptowanej miary. W przypadku istniejącej adekwatnej miary rozważyć krótszy protokół replikacji CFA bez tworzenia nowej skali. Scenariusze wymagają kwalifikacji ordinalnego modelu w Pythonie, symulacji rozróżnialności przy wysokiej korelacji czynników i liczebności w wielokrotnościach 20. H2 wtórna, inwariancję ocenić osobno przed porównaniem mediów; HOLD i prawa pozostają bez zmian."
+      "Wybrano adaptację istniejących miar postrzeganej sprawczości i doświadczania przed opracowaniem nowych pozycji. W pierwszej kolejności audyt treści, praw i polskiej adaptacji, w tym odrębności od DERA-HRI, antropomorfizacji i zaufania. Główny kontrast to różnica marginalnego log-score modelu dwóch skorelowanych czynników i jednego czynnika na identycznych odpowiedziach niezależnych osób; całkowanie po czynnikach latentnych, bez dopasowania ich do ocenianych odpowiedzi. Wynik na pozycję uśredniany wewnątrz osoby, następnie między osobami; bootstrap osób. Preferowany scenariusz 400 osób rozwojowych i 400 niezależnych testowych oraz 20 odrębnych wywiadów poznawczych, wyłącznie jeżeli potrzebna pełna walidacja nowej lub istotnie adaptowanej miary. W przypadku istniejącej adekwatnej miary rozważyć krótszy protokół replikacji CFA bez tworzenia nowej skali. Scenariusze wymagają kwalifikacji ordinalnego modelu w Pythonie, symulacji rozróżnialności przy wysokiej korelacji czynników i liczebności w wielokrotnościach 20. H2 wtórna, inwariancję ocenić osobno przed porównaniem mediów; HOLD i prawa pozostają bez zmian.",
+      "Porządkowy logit, wspólne pozycje i identyczny model kontekstu, całkowanie po czynnikach z kontrolą kwadratury, 2000 bootstrap osób, kwalifikacja i symulacja 200/400/600/800. Szczegóły main.tex. Nie uruchomiono."
     ],
     "validation": "Zakres: Walidacja miary postrzeganej sprawczości humanoida. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
   },
