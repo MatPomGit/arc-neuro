@@ -3,7 +3,7 @@
   "schema_version": 1,
   "paper_id": "MSC-AR-P24",
   "study_type": "empirical",
-  "research_question": null,
+  "research_question": "Czy odchylenie udziału korzystania z AI od średniej osobniczej wiąże się z repertuarem samodzielnych strategii w kolejnym tygodniu?",
   "hypotheses": [
     {
       "id": "H1",
@@ -20,7 +20,7 @@
   "outcomes": {
     "primary": {
       "name": "liczba różnych samodzielnie zastosowanych strategii w kolejnym tygodniu",
-      "unit": null,
+      "unit": "liczba kategorii / 10 pp korzystania",
       "definition": "Liczba odrębnych samodzielnych strategii w tygodniu t+1 według rubryki, związek wewnątrzosobniczy z udziałem korzystania w tygodniu t."
     },
     "secondary": []
@@ -28,7 +28,8 @@
   "analysis": {
     "methods": [
       "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.",
-      "Wybrano prospektywny obserwacyjny dzienniczek zdarzeń przez 8 tygodni u dorosłych, bez przypisywania korzystania z agenta. Ekspozycja: udział kwalifikujących się zarejestrowanych trudnych sytuacji w tygodniu z pomocą agenta przed lub w trakcie regulacji, niezależnie od skuteczności. Samodzielna strategia: działanie rozpoczęte bez podpowiedzi agenta w danej sytuacji, z osobną flagą wsparcia człowieka. Kandydacka rubryka: zmiana sytuacji, kierowanie uwagą, reinterpretacja, akceptacja, modulacja reakcji, poszukiwanie wsparcia; wielokodowanie i niezależni koderzy, nie utożsamiać liczby z adekwatnością. Główny estymand: wewnątrzosobniczy związek wzrostu udziału użycia o 10 pp w tygodniu t z oczekiwaną liczbą różnych samodzielnych strategii w t+1, przy porównywalnej liczbie zarejestrowanych okazji i wcześniejszym wyniku. Model liniowy mieszany z centrowaniem ekspozycji względem osoby, średnią osobniczą, liczbą okazji, stresem, tygodniem i interceptem osoby; bootstrap osób, kontrola przewidywań poza zakresem. Model z ograniczonym wynikiem i odwrócone opóźnienie jako wrażliwość. Tygodnie bez zdarzeń nie definiują udziału; brak wpisów nie jest zerem. Pilotaż 20 osób, N główne po ocenie liczby obserwowalnych tygodni i symulacji. Wnioskowanie asocjacyjne, bez zalecania zwiększonego korzystania z AI."
+      "Wybrano prospektywny obserwacyjny dzienniczek zdarzeń przez 8 tygodni u dorosłych, bez przypisywania korzystania z agenta. Ekspozycja: udział kwalifikujących się zarejestrowanych trudnych sytuacji w tygodniu z pomocą agenta przed lub w trakcie regulacji, niezależnie od skuteczności. Samodzielna strategia: działanie rozpoczęte bez podpowiedzi agenta w danej sytuacji, z osobną flagą wsparcia człowieka. Kandydacka rubryka: zmiana sytuacji, kierowanie uwagą, reinterpretacja, akceptacja, modulacja reakcji, poszukiwanie wsparcia; wielokodowanie i niezależni koderzy, nie utożsamiać liczby z adekwatnością. Główny estymand: wewnątrzosobniczy związek wzrostu udziału użycia o 10 pp w tygodniu t z oczekiwaną liczbą różnych samodzielnych strategii w t+1, przy porównywalnej liczbie zarejestrowanych okazji i wcześniejszym wyniku. Model liniowy mieszany z centrowaniem ekspozycji względem osoby, średnią osobniczą, liczbą okazji, stresem, tygodniem i interceptem osoby; bootstrap osób, kontrola przewidywań poza zakresem. Model z ograniczonym wynikiem i odwrócone opóźnienie jako wrażliwość. Tygodnie bez zdarzeń nie definiują udziału; brak wpisów nie jest zerem. Pilotaż 20 osób, N główne po ocenie liczby obserwowalnych tygodni i symulacji. Wnioskowanie asocjacyjne, bez zalecania zwiększonego korzystania z AI.",
+      "Formalizacja okazji, sześć kategorii, dzienniczek 8 tygodni i wieczorne potwierdzenia, lagged LMM z rozdzieleniem within/between, bootstrap 2000 osób, plan symulacji oraz wrażliwość na braki; szczegóły main.tex, bez wykonania."
     ],
     "validation": "Zakres: Długotrwałe używanie agenta jako regulatora emocji a własne strategie samoregulacji. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
   },

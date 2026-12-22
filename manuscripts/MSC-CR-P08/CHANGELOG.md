@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-12-13: 0.1.2 (szkic prospektywny)
 
 E4.0, PR #141: synchronizacja hipotezy, jednostki i estymandu z protokołem, doprecyzowanie redukcji modelu i rozszerzenie fikcyjnych testów bootstrapu. Nie zmieniono hipotezy ani statusu publikacji. Brak wyników empirycznych i zamrożenia protokołu.
+
+## 0.1.3 — 2026-12-22
+
+Przeniesiono definicje rubryki, kwalifikację, model i ograniczenia z protokołu T02 do manuskryptu; rozbudowano teorię argumentacji. Bez zmiany protokołu, kodu, statusu i danych.

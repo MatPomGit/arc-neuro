@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.2, 2026-12-13}
+\date{Szkic naukowy, wersja 0.1.3, 2026-12-22}
 
 \begin{document}
 
@@ -32,7 +33,7 @@ Projekt dotyczy związku między ujawnianiem przesłanek w naturalnych promptach
 
 \section{Wprowadzenie}
 
-Samodzielność osądu i funkcje poznawcze zależą od jakości informacji oraz sposobu jej przedstawienia. W analizie tego związku należy odróżnić badany konstrukt od sposobu jego pomiaru i od źródeł zmienności związanych z kontekstem. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+Wypowiedź skierowana do modelu językowego spełnia funkcję komunikacyjną, a niekoniecznie funkcję pełnego zapisu toku rozumowania. Uczeń może pominąć przesłankę dlatego, że uważa ją za oczywistą dla odbiorcy, nie rozumie jej albo oszczędza wysiłek. Zatem nieujawnienie nie jest miarą nieświadomości. Erduran, Simon i Osborne (2004) wykorzystali strukturę argumentacji Toulmina do analizy dyskursu w nauczaniu przedmiotów przyrodniczych, odróżniając składniki argumentu i związki między nimi. Ich procedura uzasadnia rozdzielenie jakości uzasadnienia od samego wniosku, lecz nie waliduje proponowanego klucza promptów. Bastani i współpracownicy (2025) w eksperymencie szkolnym rozróżnili wykonanie z dostępnym GPT-4 od wyniku bez pomocy, pokazując, że dostęp do narzędzia i późniejsza samodzielna sprawność nie są równoważne. P08 dotyczy związku jakości pierwszej wiadomości z bezpośrednim uzasadnieniem po interakcji, nie transferu odroczonego (P10) i nie efektu eksperymentalnego narzucenia sposobu promptowania.
 
 \subsection{Argumentacja a samodzielny wynik}
 Habernal i Gurevych (2016) przeanalizowali różne cechy przekonujących argumentów internetowych. Ich miara dotyczy przekonującej formy, nie trafności odpowiedzi ucznia. W P08 osobno koduje się przesłanki ujawnione przed odpowiedzią AI i jakość samodzielnego uzasadnienia po interakcji. Dzięki temu rozbudowana wiadomość do systemu nie jest sama w sobie dowodem rozumienia, a spójna odpowiedź po interakcji nie dowodzi, że ujawnienie przesłanki ją spowodowało.
@@ -48,6 +49,18 @@ Jednostką analizy jest para złożona z ucznia i zadania. Dwóch niezależnych 
 \subsection{Klucz i granice kodowania}
 Protokół \texttt{protocol/coding.md} rozróżnia przesłanki konieczne, wspólne dla dopuszczonych strategii rozwiązania, od przesłanek swoistych dla pojedynczej strategii. Ocena główna obejmuje tylko pierwszą grupę. Jednoznaczna parafraza może otrzymać kod ujawnienia; obecność przesłanki tylko w treści zadania nie wystarcza. Kolejne prompty nie wchodzą do miary głównej. Brak wiadomości lub samodzielnego uzasadnienia oznacza brak obserwacji, a nie brak kompetencji. Kodowanie nie przypisuje uczniowi nieujawnionych intencji.
 
+\subsection{Próba, przebieg i rubryka}
+Zgodnie z prospektywnym protokołem badanie obejmie uczniów klas VII--VIII. Każdy otrzyma sześć krótkich zadań, po dwa z oceny informacji, interpretacji danych i decyzji z ograniczeniami. Kolejność zadań jest losowa, a dostęp do AI jednakowy. W pierwszej fazie zapisywany jest pierwszy prompt przed odpowiedzią AI, następnie interakcja; w drugiej uczeń samodzielnie formułuje uzasadnienie bez dostępu do AI. Z góry należy ujednolicić instrukcje, czas, model oraz dostęp do narzędzia. Niezależny panel określi wspólne przesłanki konieczne i dopuszczalne parafrazy; zadania bez jednoznacznego mianownika $K$ zostaną wyłączone według uprzedniej reguły. Dla każdej pozycji klucza kod 1 oznacza jawne poprawne ujawnienie, 0 jego brak, NA brak możliwości kodowania. Błędne przesłanki otrzymają oddzielną flagę, nie punkt za ujawnienie poprawnej przesłanki.
+
+Wynik $Q=\sum_{d=1}^{4}q_d$, $q_d\in\{0,1,2\}$, obejmuje cztery odrębne właściwości:
+\begin{description}
+\item[Trafność przesłanek:] 0 -- brak lub zasadniczy błąd; 1 -- częściowa poprawność; 2 -- adekwatność do wniosku.
+\item[Spójność inferencyjna:] 0 -- brak związku; 1 -- związek częściowy; 2 -- poprawny jawny tok rozumowania.
+\item[Dowody:] 0 -- brak podstaw; 1 -- niepełne podstawy; 2 -- właściwe, wystarczające podstawy.
+\item[Ograniczenia:] 0 -- pominięcie istotnych ograniczeń; 1 -- częściowe rozpoznanie; 2 -- adekwatne warunki i ograniczenia.
+\end{description}
+Równe wagi stanowią propozycję do oceny treściowej, a nie potwierdzoną strukturę latentną. Długość, ortografia i zgodność z odpowiedzią AI nie są punktowane. Dwóch koderów oceni niezależnie wszystkie jednostki, z rozłącznymi identyfikatorami obu faz, przed powiązaniem rekordów przez koordynatora. Trzeci koder rozstrzyga rozbieżności; zachowuje się oceny pierwotne. Panel oraz szkolenie na odrębnym materiale fikcyjnym poprzedzają pilotaż. Zgodność przed uzgodnieniem: kappa Cohena dla ujawnień, liniowo ważona kappa dla wymiarów i ICC(A,1) dla sumy, z rozkładami ocen. Proponowane bramki operacyjne z protokołu to kappa co najmniej 0,70 i ICC co najmniej 0,75. Przedziały bootstrapu całych szkół (2000 replik, seed 808) raportuje się przy co najmniej 20 informatywnych szkołach oraz co najmniej 95\% replik estymowalnych. Niezaliczenie bramki skutkuje rewizją rubryki lub analizą eksploracyjną, nie podwyższeniem ocen.
+
 \section{Plan analizy}
 
 Pierwszorzędowy estymand to współczynnik regresji $Q$ na wzrost $p$ o 0,10 w regresji liniowej z efektami stałymi zadań i szkół, kontrolą logarytmów długości promptu i uzasadnienia (po dodaniu 1 do liczby słów) oraz poziomu edukacji. Uwzględnienie klastrów na poziomie szkół obejmuje również powtarzane pomiary u tych samych uczniów; inferencja przy co najmniej 20 informatywnych szkołach, pełnym rzędzie i skalibrowanym przedziale z korektą małopróbkową. W przeciwnym razie raport opisowy bez potwierdzającego CI lub p. Reguły analizy wrażliwości i kontroli jakości określa prospektywny protokół \texttt{protocol/coding.md}. Przed akwizycją wymagane są ocena treściowa, ustalenie próby, zgody i zamrożenie planu. Nie ma jeszcze oszacowań ani wyników.
@@ -56,6 +69,17 @@ Pierwszorzędowy estymand to współczynnik regresji $Q$ na wzrost $p$ o 0,10 w 
 
 \paragraph{Decyzja projektowa (2026-12-13).}
 Wybrano prospektywnie uczniów dwóch sąsiednich poziomów edukacji (klasy VII–VIII, orientacyjnie 13–15 lat), a nie mieszaninę młodzieży i dorosłych. Sześć krótkich zadań z trzech domen (po dwa: ocena informacji, interpretacja danych, decyzja z ograniczeniami), z kluczem koniecznych przesłanek wspólnych dla strategii, losowa kolejność i ten sam dostęp do AI; niezależne uzasadnienie bez AI. Pilotaż 40 (20 na klasę) odrębny od próby głównej, z pełnym podwójnym kodowaniem. Główny estymand i rubryka pozostają bez zmian. Roboczy cel planowania: częściowa korelacja 0,20 w uproszczonym modelu niezależnych osób; przy trzech stopniach swobody współzmiennych przybliżenie Fishera daje 197 kompletnych osób, z 15 procent braków scenariusz 240 rekrutowanych (120 na klasę). Nie jest to moc docelowej regresji z klastrowaniem szkół. Przed zamrożeniem symulować docelowy współczynnik i pokrycie z rzeczywistym rozkładem p, Q, zagnieżdżeniem w uczniach, szkołach i zadaniach oraz brakami; szkoła jako klaster wnioskowania przy wieloszkolnym projekcie, a przy niewielu szkołach ograniczyć wniosek do badanych placówek. Najmniejsze wystarczające N w wielokrotnościach 20, bez strojenia efektu na pilotażu. Ocena treści, zgodność koderów, zgody i ochrona danych małoletnich pozostają warunkami.
+
+\subsection{Model i zakres wnioskowania}
+Dla ucznia $i$ ze szkoły $s$ i zadania $j$ model ustalony w protokole zapiszemy jako
+\[
+ Q_{sij}=\alpha+\beta (10p_{sij})+\lambda_j+\mu_s+
+ b_1\log(1+L^P_{sij})+b_2\log(1+L^Q_{sij})+
+ b_3G_{si}+\varepsilon_{sij},
+\]
+gdzie $G$ oznacza poziom edukacji, a $L^P,L^Q$ liczby słów. Przyrost predyktora $10p$ o jednostkę oznacza przyrost ujawnienia o 10 punktów procentowych, więc $\beta$ ma jednostkę punktów rubryki na 10 pp. Efekty stałe zadań i szkół nie oznaczają eliminacji przyczyn wspólnych na poziomie ucznia. Błąd klastruje się po szkołach zgodnie z protokołem (CR2/Satterthwaite lub równoważna uprzednio skalibrowana metoda); nie zastępuje się go niezależnymi obserwacjami prób. Długość uzasadnienia może być skutkiem jakości rozumowania; dlatego model bez tej współzmiennej jest wymaganą analizą wrażliwości, a wyniku skorygowanego nie należy interpretować jako efektu całkowitego. Osobna analiza ordinalna oraz wyniki poszczególnych wymiarów są eksploracyjne. Oceny każdego kodera osobno służą ocenie wrażliwości na uzgodnienie.
+
+Docelowy plan Monte Carlo musi generować całe szkoły, uczniów i sześć zadań, z realistyczną zależnością ocen, ograniczonym zakresem $Q$ i dyskretnym $p=A/K$. W scenariuszach należy uwzględnić rozkłady $K$ i częstości braków z pilotażu, nierówną liczebność szkół oraz różną korelację wewnątrzklastrową. Siatka liczby szkół i uczniów musi spełniać minimum 20 szkół, a nie tylko cel 240 uczniów. Kalibracja przedziałów pod zerowym i niezerowym współczynnikiem wymaga niezależnych replikacji oraz raportowania nieudanych dopasowań. Efekt z pilotażu nie służy wyznaczeniu minimalnego istotnego efektu. Nie przedstawia się mocy docelowego modelu przed wykonaniem tej symulacji.
 
 \section{Testy procedury analitycznej}
 Skrypty \texttt{analysis/t02\_scoring.py} i \texttt{analysis/t02\_bootstrap.py} sprawdzają odpowiednio reguły tworzenia wskaźników z zakodowanych rekordów i procedurę próbkowania klastrowego. Towarzyszące testy dotyczą syntetycznych wejść; nie sprawdzają jakości rzeczywistego klucza ani zgodności niezależnych ocen. Do empirycznej kwalifikacji potrzeba panelu oceniającego klucz, pilotażu i weryfikacji kompletności danych na poziomie szkoły.
@@ -68,7 +92,7 @@ Na tym etapie nie przedstawiono wyników empirycznych ani wyników analiz. Zosta
 
 Wyraźniejsza argumentacja po udzieleniu odpowiedzi może odzwierciedlać uzasadnianie już podjętej decyzji. Nie potwierdza obecności tej samej przesłanki przed decyzją. Dla pomiaru samodzielnego rozumowania ważne jest zatem zachowanie kolejności zapisów i rozróżnienie przesłanek koniecznych od swoistych dla danej strategii. Wniosek o jakości rozumowania nie wynika z samej poprawności odpowiedzi ani z elegancji późniejszego uzasadnienia.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Sprawność językowa, znajomość zadania i wcześniejsze doświadczenie z AI mogą wpływać jednocześnie na oba wyniki. Związek dotyczy określonej populacji i banku zadań, nie wszystkich uczniów ani umiejętności krytycznego myślenia jako całości. Ochrona danych małoletnich wymaga dobrowolności, odpowiednich zgód, minimalizacji i pseudonimizacji; nie należy przesyłać danych identyfikujących do modelu ani publikować surowych wypowiedzi.
 
 \section{Wnioski}
 
@@ -77,6 +101,10 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 \section*{Bibliografia}
 
 Habernal, I., \& Gurevych, I. (2016). What makes a convincing argument? Empirical analysis and detecting attributes of convincingness in Web argumentation. \textit{Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing}, 1214--1223. \url{https://doi.org/10.18653/v1/D16-1129}.
+
+Erduran, S., Simon, S., \& Osborne, J. (2004). TAPping into argumentation: Developments in the application of Toulmin's Argument Pattern for studying science discourse. \textit{Science Education, 88}(6), 915--933. \url{https://doi.org/10.1002/sce.20012}.
+
+Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakc{\i}, Ö., \& Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. \textit{PNAS, 122}(26), e2422633122. \url{https://doi.org/10.1073/pnas.2422633122}.
 
 \end{document}
 
