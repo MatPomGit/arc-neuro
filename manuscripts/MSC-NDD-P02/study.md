@@ -28,3 +28,7 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Doprecyzowanie 2026-12-22
+
+[Manuskrypt](main.tex) zawiera kodeks zdarzenia, formalny model z offsetem obserwowanej ekspozycji, rozdzielenie częstości zakłóceń i warunkowego udziału powrotów, plan kwalifikacji koderów, niepewności i symulacji. Wstępna hipoteza niekierunkowa i liczebności są kandydackie. PREANALYSIS/T01 bez zmiany; brak autoryzacji badań dzieci.

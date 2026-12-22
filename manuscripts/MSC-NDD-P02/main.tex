@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.1}
+\date{Szkic naukowy, wersja 0.2.0 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -26,21 +27,23 @@
 
 \begin{abstract}
 
-Praca dotyczy kontekstowego modelowania zachowania dzieci w środowisku Montessori. Przedstawiono uzasadnienie, hipotezy i sposób ich weryfikacji. Proponowaną miarą główną jest częstość powrotów do celu w przeliczeniu na godzinę obserwowanej aktywności. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+Samoregulacja podczas aktywności dziecka może zależeć od struktury zadania i rodzaju inicjowania działania. Zaproponowano obserwacyjne porównanie częstości powrotu do uprzednio określonego celu w samodzielnie wybieranej pracy i czynnościach inicjowanych przez dorosłego, w obrębie tych samych dzieci uczących się w środowisku Montessori. Główny model uwzględnia ważny czas obserwacji jako ekspozycję oraz zagnieżdżenie danych. Opracowano reguły kodowania zdarzeń, rozróżnienie częstości zakłóceń i prawdopodobieństwa powrotu, plan kwalifikacji rzetelności i analizę wrażliwości na dobór kontekstu. Projekt nie testuje skuteczności całej metody Montessori ani nie stanowi narzędzia diagnostycznego. Nie przeprowadzono badania.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Kontekst obserwacji i wieloźródłowość ocen są kluczowe w interpretacji zachowania i zjawisk neurorozwojowych. Kontekstowe modelowanie zachowania dzieci w środowisku Montessori wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+Samoregulacja w działaniu obejmuje wybór celu, monitorowanie przebiegu czynności, reagowanie na przeszkody oraz dostosowanie strategii. U dzieci zdolność ta zależy zarówno od rozwoju indywidualnego, jak i wymagań konkretnej sytuacji. Odejście od czynności może oznaczać utratę koncentracji, celowe poszukiwanie rozwiązania, potrzebę odpoczynku lub decyzję o zmianie celu. Sam powrót do czynności również nie stanowi miary całej samoregulacji: dotyczy określonej sekwencji obserwowalnego zachowania w konkretnym zadaniu.
 
 \subsection{Uzasadnienie w świetle literatury}
 
 Shiffman i in. (2008) uzasadniają pomiar bliski zdarzeniu ograniczeniami pomiaru retrospektywnego i możliwością badania zmiany wewnątrz kontekstu codziennego. Przeniesienie tej logiki na obserwację aktywności dzieci oznacza przypisywanie epizodu do konkretnego zadania, nie traktowanie wyniku jako stałej cechy dziecka. Przegląd nie przesądza, czy epizody różnią się między warunkami Montessori.
 
+Lillard i in. (2017) zastosowali badanie podłużne w kontekście loteryjnego przydziału miejsc w przedszkolach Montessori, obejmujące zróżnicowane wskaźniki poznawcze i społeczno-emocjonalne. Jest to pytanie o różnice w wynikach rozwojowych, nie o częstość konkretnego zdarzenia w naturalnej aktywności. Kersna i in. (2025) wykorzystali obserwacje jednej grupy szkolnej i wywiady z nauczycielami do jakościowego badania warunków wspierających samoregulację. Opisane w tej pracy możliwości wyboru i wsparcie nauczycieli pokazują, że samodzielność i pomoc dorosłego mogą współwystępować. Nie można z niej wyprowadzić wielkości kontrastu powrotów do celu. Wkład niniejszego badania dotyczy operacyjnego, zdarzeniowego pomiaru zachowania w dwóch naturalnych kontekstach oraz oceny przydatności jego mianownika.
+
 \section{Cel i pytania badawcze}
 
-Celem pracy jest kontekstowe modelowanie zachowania dzieci w środowisku Montessori. Proponowaną miarą główną jest częstość powrotów do celu w przeliczeniu na godzinę obserwowanej aktywności. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Celem pracy jest kontekstowe modelowanie zachowania dzieci w środowisku Montessori. Proponowaną miarą główną jest częstość powrotów do celu w przeliczeniu na godzinę obserwowanej aktywności. Pytanie główne dotyczy różnicy częstości powrotów do tego samego celu pomiędzy naturalną pracą samodzielnie wybieraną a czynnością zainicjowaną przez dorosłego. Ze względu na przeciwstawne możliwości (autonomia może ułatwiać wznowienie własnego celu, a złożoność samodzielnego zadania może zwiększać częstość zakłóceń) proponuje się prospektywną hipotezę niekierunkową. Jej ostateczne sformułowanie wymaga kwalifikacji kodeksu i planu, przed wglądem do danych.
 
 \section{Materiał i metody}
 
@@ -50,12 +53,43 @@ Niezależni obserwatorzy będą kodować kontekst aktywności Montessori oraz za
 
 W projekcie przewidziano porównanie typów aktywności występujących naturalnie u tych samych dzieci. Obserwator opisuje sytuację i zaznacza momenty odejścia od wcześniej określonego celu oraz ponownego działania na jego rzecz. Okres bez możliwości obserwacji nie stanowi ekspozycji. Wspólne odcinki dla obojga koderów służą ocenie kwalifikowalności pomiaru, nie zwiększaniu liczebności epizodów.
 
+\subsection{Kodeks obserwacji i jednostka zdarzenia}
+Kontekst przypisuje się na podstawie sposobu rozpoczęcia aktualnej czynności, nie na podstawie ogólnej etykiety pedagogicznej placówki. Samodzielny wybór dotyczy działania zainicjowanego przez dziecko spośród dostępnych możliwości; zadanie zainicjowane przez dorosłego oznacza czynność rozpoczętą po jego konkretnej propozycji lub poleceniu. Epizody mieszane, niejednoznaczne i zmieniające kontekst koduje się odrębnie, zamiast wymuszać kategorię. Pomoc udzielona w czasie samodzielnej pracy nie musi zmieniać kategorii inicjatora; powinna być osobną cechą sytuacji.
+
+Każdy kwalifikowany segment posiada znacznik rozpoczęcia, zakończenia, kontekst, dostępność obserwacji i uprzednio określony cel. Zakłócenie oznacza rozpoznawalne odejście od celu po rozpoczęciu działania. Zamierzony koniec zadania, zmiana celu, przerwa ustalona wcześniej oraz przypadek bez dostępnego celu nie są kwalifikowanym zakłóceniem tego rodzaju. Powrót wymaga wznowienia działania ukierunkowanego na ten sam cel w kandydackim oknie 30 s. Nie liczy się wielokrotnie jednej sekwencji ruchów ani chwil bez pełnej obserwacji. Epizod zaczęty w końcu segmentu potrzebuje obserwowalnego okna kontrolnego; w przeciwnym razie pozostaje nierozstrzygnięty. Okresy nieobserwowalne należy odróżnić od ważnych okresów bez zdarzeń.
+
+Dwoje obserwatorów niezależnie koduje wspólne, wcześniej określone segmenty, bez dostępu do kodów drugiej osoby. Przed analizą liczebności konieczne jest zakwalifikowanie reguł zgodności: dopasowanie zdarzeń w ustalonym tolerowanym oknie czasu, zgodność kontekstu, zgodność wystąpienia i wyniku epizodu. Raport obejmuje pełną macierz zgodności i niepewność, nie wyłącznie procent zgodnych zdarzeń. Złożenie uzgodnionych zapisów tworzy jeden zbiór epizodów, a nie dwukrotne zliczenie tego samego dziecka. W przypadku braku wystarczającej powtarzalności kodu nie interpretuje się kontrastu jako różnicy zachowania.
+
 \section{Plan analizy}
 
 Proponowany plan analityczny: wielopoziomowy model zdarzeń z efektem dziecka, obserwatora i kontekstu. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
 
 \subsection{Prospektywna decyzja metodologiczna}
 Zachowano wynik częstości powrotów do celu w czasie aktywności. Wybrano obserwacyjny kontrast dwóch kontekstów: samodzielnie wybieranej pracy i zadania zainicjowanego przez dorosłego, o ile występują w tych samych dzieciach. Nie zmieniać praktyki Montessori w celu wywołania zakłóceń. Uprzednio określony cel, zakłócenie oznacza rozpoznawalne odejście od celu, powrót to ponowne celowe działanie w kierunku tego samego celu; nie liczyć zmiany celu jako powrotu. Robocze okno 30 s i jednokrotne zliczenie epizodu do kwalifikacji w niezależnym kodowaniu. Główny mianownik to ważny obserwowany czas aktywności, z wyłączeniem okresów bez możliwości obserwacji; dodatkowo raportować liczbę zakłóceń i udział powrotów wśród kwalifikowanych, bo częstość powrotów zależy także od częstości zakłóceń. Model Poissona z log-czasem jako offsetem i interceptem dziecka, ujemny dwumian jako wrażliwość przy nadmiernej dyspersji; klastrowanie placówek. Dwaj zaślepieni względem ocen drugiego koderzy na wspólnych segmentach; uzgodniona etykieta w analizie głównej, nie liczyć dwukrotnie tej samej obserwacji. Kontekst nie jest randomizowany, brak wnioskowania o skuteczności Montessori lub diagnozie. W pierwszej kolejności kwalifikacja legalnych materiałów, bez nagrywania dzieci bez zgód.
+
+\subsection{Formalizacja częstości i model}
+Dla dziecka $i$ i kontekstu $c$ oznaczmy $T_{ic}$ jako ważny obserwowany czas aktywności w godzinach, $D_{ic}$ jako liczbę kwalifikowanych, w pełni obserwowalnych zakłóceń, a $R_{ic}$ jako liczbę powrotów stwierdzonych w tych epizodach. Wtedy dla $T_{ic}>0$:
+\[
+ \frac{R_{ic}}{T_{ic}}=
+ \frac{D_{ic}}{T_{ic}}\cdot\frac{R_{ic}}{D_{ic}}\quad
+ \text{dla }D_{ic}>0 .
+\]
+To algebraiczna dekompozycja wskaźnika, a nie założenie o mechanizmie psychologicznym. Przy zerowej liczbie zakłóceń częstość powrotów w ważnym czasie wynosi zero, lecz warunkowy udział powrotów nie jest określony. Brak ekspozycji $T_{ic}=0$ nie stanowi zerowej częstości. Liczbę epizodów nierozstrzygniętych raportuje się osobno; powyższa tożsamość dotyczy wyłącznie kwalifikowanych epizodów.
+
+Główny model wykorzystuje liczbę powrotów $R_{icq}$ w ważnym segmencie $q$ i logarytm czasu jako offset:
+\[
+ R_{icq}\sim {\rm Poisson}(\mu_{icq}),\quad
+ \log\mu_{icq}=\log T_{icq}+\alpha+b_i+\beta c+
+                   \boldsymbol\gamma^\top Z_{icq}.
+\]
+Kontekst $c=1$ oznacza pracę samodzielnie wybieraną, a $c=0$ czynność zainicjowaną przez dorosłego. $b_i$ jest losowym interceptem dziecka. Zbiór $Z$ obejmuje uprzednio określone cechy sytuacji (np. typ zadania, pora dnia, obserwowalna obecność dorosłego); nie dobiera się go na podstawie końcowego kontrastu. $\exp(\beta)$ jest roboczym estymandem ilorazu częstości przy zadanych warunkach, nie ilorazem szans powrotu ani efektem przyczynowym inicjatora. Przedstawia się także przewidywane częstości na godzinę w obu kontekstach. Analiza ujemno-dwumianowa bada wrażliwość na nadmierną dyspersję. Uwzględnia się klastrowanie placówek i powtórzone obserwacje dzieci. Współdzieleni koderzy nie są niezależnymi jednostkami losowania. W przypadku niewielu niezależnych placówek oszacowania nie uzasadniają wnioskowania populacyjnego.
+
+\subsection{Próba, symulacja i niepewność}
+Przed ewentualną kwalifikacją danych określa się populację i wiek dzieci, liczbę niezależnych placówek, okres obserwacji oraz minimalną ważną ekspozycję dla obu kontekstów. Nie zakłada się udziału konkretnej diagnozowanej grupy. Porównanie wewnątrz dziecka wymaga faktycznej dostępności obu rodzajów aktywności; osoby bez jednego z kontekstów nie tworzą sparowanego odniesienia, dlatego raportuje się ich liczbę. Analiza nie może wywoływać zakłóceń po to, aby zwiększyć liczbę zdarzeń.
+
+W symulacji proponuje się generować niezależnie częstość zakłóceń w czasie i prawdopodobieństwo powrotu, z losowymi efektami dziecka i placówki. Warianty obejmują jednakową częstość i udział powrotów, zmianę wyłącznie liczby zakłóceń, zmianę wyłącznie warunkowego udziału powrotów oraz kombinację obu. Kandydackie scenariusze obejmują 5--20 placówek, 10 lub 20 dzieci na placówkę, zróżnicowany czas 0{,}5--2 godzin aktywności na kontekst, nierówną ekspozycję i przerwy obserwowalności. Wariant błędu kodowania uwzględnia niedostrzeżenie zdarzenia i niepoprawne dopasowanie czasowe. Są to parametry planowania, a nie wartości empiryczne. Przed niezależnym benchmarkiem trzeba ustalić minimalną interesującą różnicę lub iloraz częstości oraz liczbę replikacji potrzebną do oszacowania pokrycia przedziałów i obciążenia. Raportuje się nieestymowalne replikacje, wpływ zerowych ekspozycji, nadmierną dyspersję i niepewność zależną od liczby placówek.
+
+W analizie empirycznej przedziały uwzględniają klastry placówek, a w przypadku ich małej liczby wynik prezentuje się warunkowo. Główny raport zawiera czasy ekspozycji, liczby zakłóceń i powrotów, zdarzenia nierozstrzygnięte oraz częstości i kontrast. Wrażliwość na nierozstrzygnięte epizody ocenia się przez skrajne przypisania powrotu lub jego braku w zdefiniowanych granicach obserwowalności. Nie zastępuje się nieobserwowanego okresu bezwarunkowo zerowym zachowaniem.
 
 \section{Plan weryfikacji empirycznej i zakres interpretacji}
 
@@ -67,11 +101,11 @@ Z podejścia do pomiaru osadzonego w codziennym kontekście wynika, że godzina 
 
 \section{Wyniki}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Nie przeprowadzono kwalifikacji kodeksu, opisanej symulacji ani obserwacji uczestników. Różnica częstości pozostaje nierozstrzygnięta.
 
 \section{Dyskusja i ograniczenia}
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Powrót do celu stanowi obserwowalne zdarzenie, nie pełny konstrukt samoregulacji. Dzieci i dorośli mogą wybierać różne rodzaje zadań w zależności od umiejętności, zmęczenia i dostępnego wsparcia. Nawet przy kontroli stałych różnic między dziećmi konteksty nie są losowo przydzielane, a zależność może odzwierciedlać trudność albo intencję działania. Niezależny pomiar rozbieżności ocen jest przedmiotem P03, zaś predykcja zdarzenia na podstawie sygnałów P01. P02 opisuje kontekstowość zdarzeń w aktywności Montessori i nie stanowi dowodu, że któraś pedagogika poprawia samoregulację.
 
 \section{Wnioski}
 
@@ -79,6 +113,8 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 
 \section*{Bibliografia}
 
+Kersna, L., Lepp, L., Pedaste, M., \& Laak, K.-J. (2025). Supporting self-regulated learning in primary education: Insights from a Montessori classroom. \textit{Frontiers in Education, 10}, 1594556. \url{https://doi.org/10.3389/feduc.2025.1594556}\par
+Lillard, A. S., Heise, M. J., Richey, E. M., Tong, X., Hart, A., \& Bray, P. M. (2017). Montessori preschool elevates and equalizes child outcomes: A longitudinal study. \textit{Frontiers in Psychology, 8}, 1783. \url{https://doi.org/10.3389/fpsyg.2017.01783}\par
 Shiffman, S., Stone, A. A., \& Hufford, M. R. (2008). Ecological momentary assessment. \textit{Annual Review of Clinical Psychology, 4}, 1--32. \url{https://doi.org/10.1146/annurev.clinpsy.3.022806.091415}\par
 
 \end{document}

@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.1}
+\date{Szkic naukowy, wersja 0.2.0 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -26,21 +27,28 @@
 
 \begin{abstract}
 
-W pracy przedstawiono architekturę kontekstowej fuzji multimodalnej w badaniach nad zaburzeniami neurorozwojowymi (NDD). Opisano uzasadnienie, hipotezy i sposób ich weryfikacji. Główną miarą jest planowana ocena poprawy trafności predykcji powrotu do zadania, kodowanego niezależnie. Nie przedstawia się niezweryfikowanych wyników ani fikcyjnych cytowań.
+W pracy przedstawiono architekturę kontekstowej fuzji multimodalnej w badaniach nad zaburzeniami neurorozwojowymi (NDD). Zdefiniowano model informacji dostępnej w chwili zakłócenia oraz niezależnie kodowany powrót do uprzednio określonego zadania w ciągu 30 s. Główną miarę stanowi różnica straty logarytmicznej pomiędzy modelem zawierającym telemetrię i kontekst a modelem pełnej fuzji. Zaplanowano porównania ablacyjne, kontrolę dostępności sygnałów i kwalifikację w symulacji przed ewentualnym użyciem legalnych danych. Badanie dotyczy predykcji zdarzenia w określonym środowisku, nie rozpoznawania zaburzenia. Wynik przyrostu predykcyjnego pozostaje nieznany.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Kontekst obserwacji i wieloźródłowość ocen są kluczowe w interpretacji zachowania i zjawisk neurorozwojowych. Ocena tej architektury wymaga odróżnienia badanego konstruktu od jego operacjonalizacji i kontekstowych źródeł zmienności. Trzeba porównać możliwe wyjaśnienia i ustalić granice interpretacji dowodów.
+Wielomodalne systemy obserwacji mogą zarejestrować ruch, reakcje na zadanie, dostępność interfejsu oraz zdarzenia w środowisku, ale każdy kanał mierzy inny aspekt procesu. Przerwanie czynności może wynikać z potrzeby odpoczynku, zmiany celu, interakcji społecznej lub trudności zadania. To samo zachowanie nie ma jednej, uniwersalnej interpretacji psychologicznej. W badaniach nad neuroróżnorodnością szczególną wartość ma oddzielenie obserwowalnego zdarzenia od przypisywanego mu mechanizmu i od diagnozy.
 
 \subsection{Uzasadnienie w świetle literatury}
 
 Przegląd De Los Reyes i in. (2015) wskazuje, że zgodność między informatorami zależy od pary informatorów, domeny i metody pomiaru. To argument za rozdzieleniem informacji o kontekście od informacji o zachowaniu, nie dowód, że sygnały cyfrowe poprawiają rozpoznanie zaburzeń neurorozwojowych. W niniejszym projekcie kryterium przyrostu wartości informacyjnej stanowi przewidywanie odrębnie kodowanego zdarzenia, nie zgodność różnych strumieni ze sobą.
 
+Przegląd Baltru\v{s}aitisa i in. (2019) porządkuje wyzwania fuzji, reprezentacji i dopasowania czasowego modalności. Neverova i in. (2016) wykazali możliwość uczenia reprezentacji wielomodalnych odpornych na brak części kanałów w zadaniu rozpoznawania gestów. Odporność na nieobserwowany sygnał jest więc przedmiotem wcześniejszych prac, ale ich wyniki nie potwierdzają skuteczności predykcji powrotu do zadania ani trafności klinicznej w NDD. Wkład niniejszego badania dotyczy oceny przyrostowej wartości jawnie zdefiniowanego sygnału przy kontrolowanym czasie dostępu, kontekście i jakości, nie wynalezienia wielomodalności.
+
+\subsection{Architektura pomiarowa}
+Dla osoby $i$ i epizodu $j$ oznaczmy chwilę rozpoczęcia zakłócenia przez $t_{ij}$. Informacja wejściowa obejmuje tylko dane, których czas pomiaru \textit{i} faktycznego udostępnienia algorytmowi nie przekracza $t_{ij}$. Rozróżnienie jest ważne przy przetwarzaniu wsadowym, opóźnieniu transmisji i oknach filtracji. Każdy kanał $m$ zachowuje wartość cechy $X_{ijm}$, znacznik czasu, wskaźnik dostępności $A_{ijm}$ i wskaźnik jakości $Q_{ijm}$; brak sygnału nie oznacza wartości liczbowej zero. Kandydacki wektor zawiera telemetrię zadania, cechy kontekstu $C_{ij}$ oraz dostępne kanały ruchu lub wzroku, jeśli ich pomiar zostanie odrębnie zakwalifikowany. Konkretna aparatura nie jest założona jako dostępna.
+
+Synchronizację opisuje się w jednej osi czasu wraz z przesunięciem, dryfem, opóźnieniem i niepewnością dopasowania. Okno cech powinno kończyć się przed zdarzeniem; orientacyjny wybór długości (np. 5, 10 lub 20 s) należy ustalić przy wykorzystaniu danych rozwojowych, nie przyszłych etykiet. Feature extraction i progi jakości są zależne od konkretnej modalności; nie wprowadza się w tym projekcie nowego estymatora wzroku lub EEG. W razie braku legalnych i zakwalifikowanych strumieni pozostaje wariant symulacyjny.
+
 \section{Cel i pytania badawcze}
 
-Celem pracy jest ocena architektury kontekstowej fuzji multimodalnej w badaniach nad NDD. Główna miara dotyczy poprawy trafności predykcji powrotu do zadania, kodowanego niezależnie. Hipotezy i ich kierunki muszą zostać określone przed analizą danych lub krytyczną syntezą źródeł.
+Celem pracy jest ocena architektury kontekstowej fuzji multimodalnej w badaniach nad NDD. Główna miara dotyczy poprawy trafności predykcji powrotu do zadania, kodowanego niezależnie. Prospektywna hipoteza robocza zakłada redukcję straty logarytmicznej po dodaniu dostępnych modalności do telemetrii z kontekstem na tych samych niezależnych osobach. Zysk 0{,}02 nata jest wartością projektową do kwalifikacji, a nie ustalonym klinicznie progiem.
 
 \section{Materiał i metody}
 
@@ -50,12 +58,37 @@ Strumienie multimodalne z kontrolą synchronizacji i jakości sygnału w różny
 
 Za jednostkę oceny przyjęto kwalifikowane zakłócenie z uprzednio określonym celem aktywności. Etykieta zależy od obserwowalnego okna po zdarzeniu, natomiast wejście modelu kończy się w chwili zakłócenia; to rozdzielenie chroni przed wykorzystaniem informacji o późniejszym powrocie. Dostępność pomiaru i jakość sygnału nie są etykietą zachowania.
 
+\subsection{Zdarzenia i referencyjny wynik}
+Zakłócenie wymaga wcześniej udokumentowanego celu oraz obserwowalnego odstąpienia od jego realizacji. Wynik $Y_{ij}=1$ dotyczy ponownego działania na rzecz tego samego celu w ciągu 30 s; zmiana celu ani bierna obecność nie stanowią powrotu. $Y_{ij}=0$ oznacza pełne, obserwowalne okno bez powrotu. Nieobserwowalne lub niejednoznaczne okno otrzymuje osobny stan brakującego wyniku. Koderowie nie mają dostępu do predykcji i sygnałów modelu, ustalają niezależne oznaczenia na podstawie zakwalifikowanej obserwacji zachowania i wspólnego kodeksu. Raportuje się zgodność pierwszych kodowań, rozbieżności, granice czasowe i regułę rozstrzygania. Nie przypisuje się zdarzeniu diagnozy ani oceny osoby.
+
 \section{Plan analizy}
 
 Proponowany plan analityczny: walidacja z podziałem według osób i sesji oraz analiza ablacyjna modalności. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
 
 \subsection{Prospektywna decyzja metodologiczna}
 Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany. Predykcja wyłącznie na podstawie informacji dostępnej w chwili zakłócenia; znaczniki synchronizacji i maski jakości rejestrowane. Modele regresji logistycznej z regularyzacją grzbietową: telemetria bazowa, telemetria z kontekstem, następnie z pojedynczymi modalnościami i pełna fuzja; wspólne maski dostępności i identyczny zbiór testowy. Główny kontrast log-loss telemetrii z kontekstem minus pełna fuzja, z równą wagą osób; przyrost 0,02 nata jako cel projektowy. Odrębnie efekt samego kontekstu, analiza ablacyjna każdej modalności, kontrola availability-only i rzeczywiste pokrycie. Podziały według osób, dodatkowo test odłożonego kontekstu bez strojenia; nie deklarować generalizacji na nowe konteksty, jeśli nie ma ich niezależnego testu. P05 dotyczy różnic profili, P01 architektury predykcji zdarzenia. Najpierw syntetyczna kwalifikacja, następnie legalny zbiór i niezależna kwalifikacja pomiaru; bez diagnozowania NDD i bez pozyskiwania nowych danych. T01 wymaga audytu źródeł i proweniencji.
+
+\subsection{Model referencyjny i kontrast}
+Niech $Z_{ij}$ oznacza telemetrię, $C_{ij}$ kontekst, a $A_{ij}$ zbiór masek. Dla każdej modalności po standaryzacji z danych treningowych tworzy się wektor $A_{ijm}X^*_{ijm}$, przy czym zerowe wypełnienie służy wyłącznie implementacji maski. Maska i dostępna jakość są jawne; porównywane modele otrzymują wspólne maski, żeby model pełnej fuzji nie uzyskał dodatkowej informacji tylko przez wskazanie braku. Proponowana prosta architektura to regularyzowana regresja logistyczna:
+\[
+ {\rm logit}(p_{ij})=\beta_0+\beta_Z^\top Z_{ij}+
+      \beta_C^\top C_{ij}+\beta_A^\top A_{ij}+
+      \sum_m \beta_m^\top(A_{ijm}X^*_{ijm}).
+\]
+Cechy jakości mogą podlegać uprzednio zdefiniowanej selekcji i maskowaniu; nie przekształca się ich w etykietę powrotu. Porównuje się telemetrię bez kontekstu, kontekst z telemetrią, kontekst plus każdą pojedynczą modalność i fuzję pełną, a także model wykorzystujący wyłącznie dostępność. Dodatkowa ablacja odejmuje jeden kanał od pełnej fuzji. Wspólne modele korzystają z identycznego zbioru epizodów i tego samego podziału danych, także przy braku modalności.
+
+Niech $\ell(y,p)=-y\log p-(1-y)\log(1-p)$, przy wspólnej numerycznie stabilnej regule obliczania logarytmu. Dla $m_i$ ocenialnych epizodów osoby $i$ definiuje się
+\[
+ d_i=\frac1{m_i}\sum_{j=1}^{m_i}
+   [\ell(Y_{ij},p^{\rm context}_{ij})-
+    \ell(Y_{ij},p^{\rm fusion}_{ij})],\quad \Delta=E_i[d_i].
+\]
+Estymator to średnia różnych osób, nie średnia dowolnej liczby zdarzeń. Dodatnia wartość wspiera hipotezę. Raportuje się log-loss obu modeli i różnicę w natach, kalibrację, odsetek zakwalifikowanych epizodów oraz wartość predykcyjną masek. Bootstrap całych niezależnych osób (placówek, jeśli współdzielą istotne źródła zależności) uwzględnia zagnieżdżenie. Cechy, normalizacja, kary i progi wykorzystują wyłącznie grupowe podziały rozwoju; dane wszystkich sesji testowej osoby pozostają poza uczeniem. Osobno ocenia się odłożony typ środowiska nieobecny w rozwoju.
+
+\subsection{Kwalifikacja na danych syntetycznych}
+Generator obejmuje losowe cechy osobowe i konteksty, binarny wynik logistyczny oraz kanały z informacją wspólną, komplementarną lub bez dodatkowego sygnału. Kandydackie scenariusze obejmują 50, 100 i 200 osób, 10--30 epizodów na osobę, brak kanałów w 0, 15 i 40 procentach obserwacji, awarie skorelowane z kontekstem i niezależnym stanem latentnym. Porównuje się osobno brak rzeczywistej wartości dodanej, korelację kanałów oraz zmianę domeny, w której zależność między dostępnością a wynikiem się odwraca. Przesunięcia znaczników i brak obserwowalnego wyniku są oddzielnymi testami jakości. Wszystkie te wartości służą ocenie metody, nie reprezentują empirycznych częstości NDD.
+
+Przed niezależnym benchmarkiem wybiera się na podstawie precyzji Monte Carlo liczbę replikacji, praktyczną wielkość efektu i regułę raportowania nieestymowalnych przypadków. Testy implementacji obejmują zgodność prefiksu czasowego, brak przecieku między osobami, poprawność maskowania, wariant bez wartości dodatkowej, deterministyczne podziały i ocenę kalibracji. Podaje się mianowniki wszystkich kwalifikowanych, obserwowalnych i nieobserwowalnych epizodów; analizy wrażliwości obejmują braki związane z wynikiem. Nie oblicza się jednej statystyki klinicznej z danych syntetycznych.
 
 \section{Plan eksperymentu i zakres interpretacji}
 
@@ -67,11 +100,11 @@ Rozbieżność obserwacji między środowiskami uzasadnia osobne badanie informa
 
 \section{Wyniki}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Nie przeprowadzono opisanej kwalifikacji syntetycznej ani analizy danych ludzkich. Przyrost predykcyjny, odporność i uogólnienie na nowe osoby i konteksty pozostają nierozstrzygnięte.
 
 \section{Dyskusja i ograniczenia}
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Sygnały mogą odzwierciedlać warunki rejestracji, dostępność pomocy i sposób wykonania zadania, a nie badaną własność człowieka. Wzrost trafności predykcyjnej nie jest dowodem skuteczności interwencji ani rozpoznania NDD. Oddzielny test kontekstu pozwala sprawdzić, czy zależność utrzymuje się poza środowiskiem uczenia. Wniosek ogranicza się do grup, zadań i urządzeń o potwierdzonej jakości. Odróżnia się tę pracę od MSC-NDD-P05, dotyczącego profili, oraz od MSC-IRT-P03, dotyczącego latentnego pomiaru.
 
 \section{Wnioski}
 
@@ -79,6 +112,8 @@ Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających p
 
 \section*{Bibliografia}
 
+Baltru\v{s}aitis, T., Ahuja, C., \& Morency, L.-P. (2019). Multimodal machine learning: A survey and taxonomy. \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence, 41}(2), 423--443. \url{https://doi.org/10.1109/TPAMI.2018.2798607}\par
+Neverova, N., Wolf, C., Taylor, G. W., \& Nebout, F. (2016). ModDrop: Adaptive multi-modal gesture recognition. \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence, 38}(8), 1692--1706. \url{https://doi.org/10.1109/TPAMI.2015.2461544}\par
 De Los Reyes, A., Augenstein, T. M., Wang, M., Thomas, S. A., Drabick, D. A. G., Burgers, D. E., \& Rabinowitz, J. (2015). The validity of the multi-informant approach to assessing child and adolescent mental health. \textit{Psychological Bulletin, 141}(4), 858--900. \url{https://doi.org/10.1037/a0038498}\par
 
 \end{document}
