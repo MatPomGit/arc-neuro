@@ -1,9 +1,8 @@
-# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.
 {
   "schema_version": 1,
   "paper_id": "MSC-EYE-P03",
   "study_type": "methods",
-  "research_question": null,
+  "research_question": "Jak zmienia się makro-F1 klasyfikacji regionów gry przy obniżeniu oświetlenia i zmianie urządzenia?",
   "hypotheses": [
     {
       "id": "H1",
@@ -18,22 +17,36 @@
   ],
   "design": {
     "type": "Rozkład prób i przypisanie regionów ustali się względem zsynchronizowanej referencji. Główny kontrast obejmie wszystkie uprzednio kwalifikowane próby, z raportowaniem braku klasyfikacji oraz przedziałami otrzymanymi przez bootstrap po osobach. Trudność rozróżnienia regionów sąsiadujących będzie analizowana oddzielnie.",
-    "unit_of_analysis": null,
-    "population": null,
-    "sample_size": null
+    "unit_of_analysis": "zaplanowane zdarzenia w osobach; bootstrap całej osoby",
+    "population": "odłożeni dorośli użytkownicy",
+    "sample_size": "pilot 20; próba główna wielokrotność 20 po symulacji precyzji"
   },
   "outcomes": {
     "primary": {
       "name": "różnica makro-F1 między dwoma poziomami oświetlenia",
-      "unit": null,
-      "definition": "różnica makro-F1 między dwoma poziomami oświetlenia; operacjonalizacja według manuskryptu."
+      "unit": "różnica makro-F1",
+      "definition": "F1 makro w słabym minus dobrym oświetleniu na urządzeniu rozwojowym, u odłożonych osób; abstencja FN"
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "interakcja telefonu i światła",
+        "definition": "różnica kontrastów H minus D"
+      },
+      {
+        "name": "błędne przełączenia",
+        "definition": "zmiana decyzji przy stałej referencji; osobny mianownik ważnych par"
+      },
+      {
+        "name": "dostępność",
+        "definition": "pełne mianowniki zdarzeń, brak referencji i abstencja oddzielnie"
+      }
+    ]
   },
   "analysis": {
     "methods": [
       "Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.",
-      "Wybrano różnicę makro-F1 (słabe minus dobre oświetlenie) na telefonie rozwojowym, ale odłożonych osobach, jako główny kontrast H1. H2 to różnica tych kontrastów między telefonem odłożonym i rozwojowym; dwa egzemplarze nie reprezentują populacji modeli telefonów. ROI i regułę granic zamrozić przed dopasowaniem. Referencję uzyskać niezależnie od ocenianego gaze, z synchronizacją; brak prawdziwej etykiety pozostaje nieocenialnością, natomiast abstencja przy ważnej etykiecie stanowi FN dla tej klasy i nie jest usuwana z mianownika makro-F1. Raportować pełną macierz z kolumną abstencji, pokrycie, przypadki braków i per-klasowe F1. Niezależne osoby w teście, zrównoważona kolejność warunków, bootstrap osób z całymi warunkami; nie estymować CI z klatek. Poziomy oświetlenia mierzyć fizycznie i ustalić podczas kwalifikacji, bez arbitralnych progów lux na podstawie wyników. Odrębność od punktowego błędu P01 i selekcji P02 pozostaje warunkiem T01."
+      "Wybrano różnicę makro-F1 (słabe minus dobre oświetlenie) na telefonie rozwojowym, ale odłożonych osobach, jako główny kontrast H1. H2 to różnica tych kontrastów między telefonem odłożonym i rozwojowym; dwa egzemplarze nie reprezentują populacji modeli telefonów. ROI i regułę granic zamrozić przed dopasowaniem. Referencję uzyskać niezależnie od ocenianego gaze, z synchronizacją; brak prawdziwej etykiety pozostaje nieocenialnością, natomiast abstencja przy ważnej etykiecie stanowi FN dla tej klasy i nie jest usuwana z mianownika makro-F1. Raportować pełną macierz z kolumną abstencji, pokrycie, przypadki braków i per-klasowe F1. Niezależne osoby w teście, zrównoważona kolejność warunków, bootstrap osób z całymi warunkami; nie estymować CI z klatek. Poziomy oświetlenia mierzyć fizycznie i ustalić podczas kwalifikacji, bez arbitralnych progów lux na podstawie wyników. Odrębność od punktowego błędu P01 i selekcji P02 pozostaje warunkiem T01.",
+      "Macierz K × (K+1), stałe klasy i granice, nieokreślone F1 przy pustym mianowniku; bootstrap 5000 osób z czterema kombinacjami, symulacja precyzji i perturbacja referencji."
     ],
     "validation": "Zakres: Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem."
   },

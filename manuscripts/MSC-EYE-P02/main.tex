@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -26,7 +27,7 @@
 
 \begin{abstract}
 
-Proponowaną miarą główną jest różnica ryzyka błędu wśród klatek zachowanych przy tym samym poziomie pokrycia.
+Jakość estymacji kierunku spojrzenia zależy od warunków rejestracji, a wskaźnik pewności modelu nie musi zachowywać znaczenia po zmianie urządzenia. Zaproponowano porównanie selektora opartego na pewności bazowej z regularyzowanym modelem wykorzystującym także cechy obrazu i geometrii twarzy. Miara główna to międzyosobnicza różnica ryzyka błędu kątowego przekraczającego $3^\circ$ przy pokryciu 0,70 na odłożonym telefonie. Oddzielono ranking retrospektywny, kalibrację prawdopodobieństwa i ocenę progu operacyjnego, uwzględniając dostępność oraz niepewność odniesienia. Projekt ma charakter prospektywny.
 
 \end{abstract}
 
@@ -35,6 +36,9 @@ Proponowaną miarą główną jest różnica ryzyka błędu wśród klatek zacho
 Estymacja spojrzenia z kamer urządzeń mobilnych jest wykonalna w warunkach opisanych przez Krafkę et al. (2016). Kalibracja prawdopodobieństwa wymaga niezależnych danych i jawnej definicji trafności (Guo et al., 2017).
 
 Krafka i współautorzy (2016) pokazali, że sygnał spojrzenia można oszacować z obrazu kamery konsumenckiej. Nie wynika z tego, że pewność zwracana przez estymator jest prawdopodobieństwem trafnego pomiaru. Guo i współautorzy (2017) analizują rozbieżność między zadeklarowaną pewnością a częstością trafnych predykcji. W P02 rozróżnienie to prowadzi do dwóch ocen: czy selektor właściwie porządkuje klatki według ryzyka oraz czy wartość jego oceny ma interpretację probabilistyczną.
+
+\subsection{Selekcja a kalibracja pomiaru}
+W modelu estymującym współrzędne nawet niewielki błąd powtarzalny może prowadzić do nieprawidłowej decyzji. Zhang i współautorzy (2015) ocenili zależność między właściwościami obrazu, pozą głowy i generalizacją między zbiorami danych. Selektywne przewidywanie formalizuje możliwość niewydania odpowiedzi przy nieakceptowalnym ryzyku (Geifman i El-Yaniv, 2019). W badaniu Zheng i współautorów (2026) problem kalibracji rozkładu predykcyjnego kierunku spojrzenia analizowano również przy zmianie domeny. P02 nie zakłada nowości samej kalibracji. Wkład stanowi porównanie prostych selektorów dla tego samego, zamrożonego estymatora Android, bez etykiet z docelowego urządzenia, z jawnym rozróżnieniem rankingu, kalibracji, dostępności technicznej i progu pracy. P01 dotyczy dokładności położenia i powtarzalności, P03 decyzji o regionie, a P02 ryzyka warunkowego odrzucenia próbek. Wyniki tych prac nie są wymienne.
 
 \section{Cel i pytania badawcze}
 
@@ -53,6 +57,24 @@ Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady 
 \subsection{Uzasadnienie operacjonalizacji}
 Porównanie selektorów opiera się na tej samej puli klatek spełniających reguły kwalifikacji. Przy wspólnym pokryciu selektory mogą zatrzymać inne klatki. Różnicę ryzyka interpretuje się wówczas jako różnicę w składzie zaakceptowanych zbiorów, a nie jako różnicę w liczbie zwracanych oszacowań. Ocena trafności wymaga zsynchronizowanej informacji referencyjnej; sama ocena obrazu lub obecność twarzy nie stanowią etykiety błędu.
 
+\subsection{Model metrologiczny i selektory}
+Niech $i$ oznacza osobę, $d$ urządzenie, $w$ warunek i $t$ zaplanowany moment pomiaru. Niech $\hat{\mathbf g}$ będzie jednostkowym wektorem oszacowania, a $\mathbf g_r$ zsynchronizowanym wektorem referencyjnym w tym samym układzie. Miara niezgodności to
+\[
+ e_{idwt}=\frac{180}{\pi}\operatorname{atan2}
+ \left(\|\hat{\mathbf g}\times\mathbf g_r\|,\hat{\mathbf g}\cdot\mathbf g_r\right),
+ \quad Y_{idwt}=\mathbb{1}\{e_{idwt}\leq3^\circ\}.
+\]
+Wskaźnik $Y$ opisuje zgodność z referencją, a nie bezbłędnie poznaną rzeczywistą oś wzroku. Kwalifikacja wymaga pomiaru składowych błędu odniesienia, rejestracji czasu i transformacji współrzędnych. W przybliżeniu niewielkie niedopasowanie czasu $\delta t$ może dać odchylenie $\|\dot{\mathbf g}\|\lvert\delta t\rvert$ radianów. Dlatego nie wolno dopasowywać czasu do minimalizacji chwilowego błędu na zbiorze testowym. W analizie wrażliwości ponawia się klasyfikację przy perturbacjach kalibracji i synchronizacji w granicach udokumentowanej niepewności.
+
+Selektor B korzysta tylko z bazowej pewności $s$. Selektor Q wykorzystuje $s$ oraz wektor cech $\mathbf x$: ostrość standaryzowanego wycinka oka, odsetek nasyconych pikseli, względną wielkość obszaru oczu, ocenę pozy głowy i widoczności punktów charakterystycznych. Definicje i znaki cech zostaną ustalone w kwalifikacji. Obie metody mają dostęp wyłącznie do informacji znanej w chwili decyzji. Model Q ma postać
+\[
+ q_Q=\operatorname{logit}^{-1}(\beta_0+\beta_s s+\boldsymbol\beta^\top\mathbf x).
+\]
+Dla porównania probabilistycznego dodatkowo dopasowuje się $q_B=\operatorname{logit}^{-1}(a+bs)$ z ograniczeniem $b\geq0$. Regularyzacja L2, standaryzacja i ewentualne wskaźniki braków cech wymagają ustalenia w treningu, bez korzystania z telefonu testowego. Główny ranking B pozostaje rankingiem surowej pewności. Estymator kierunku jest identyczny dla obu metod; dopasowanie selektora nie może zmieniać współrzędnych spojrzenia.
+
+\subsection{Projekt pomiaru i kwalifikacja}
+Ocenę planuje się dla dorosłych użytkowników, z oddzielną grupą rozwojową i testową. Telefon rozwojowy ma służyć do dopasowania, drugi do głównego testu u nowych osób. Te same osoby testowe mogą wykonać oba urządzenia w zrównoważonej kolejności, przy warunkach bazowych oraz osobnych zmianach oświetlenia i pozy głowy; porównanie na telefonie rozwojowym pozostaje drugorzędowe. Kandydacki plan obejmuje pilot 20 osób i przynajmniej dwa rozłączne bloki warunków na urządzenie, niezależne od właściwej próby. Przed zamrożeniem wymagane są sprawdzenia powtarzalności pomiaru natężenia światła, synchronizacji, kalibracji geometrycznej i dostępności cech. Zależność od P01 i praw do danych pozostaje warunkiem przejścia dalej.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
@@ -62,6 +84,19 @@ Przyjęto dwa odrębne cele: porównanie selektorów na krzywej ryzyko–pokryci
 
 \subsection{Zakres planowanej weryfikacji}
 Retrospektywne porównanie przy zadanym pokryciu nie zastępuje walidacji wdrożeniowej. W porównaniu rankingowym wyznacza się zbiory o tej samej względnej liczebności, nie używając referencyjnej etykiety do ich wyboru. W ocenie wdrożeniowej wcześniejszy próg zostaje zastosowany bez ponownego dopasowania, dlatego uzyskane pokrycie może być inne. Wyniku Briera nie interpretuje się jako dowodu jakości tego progu, ponieważ dotyczy zgodności prognoz prawdopodobieństwa z obserwacjami.
+
+\subsection{Estymand, dostępność i niepewność}
+Niech $T_i$ oznacza liczbę zaplanowanych momentów na telefonie testowym, a $M_i$ wspólną liczbę momentów z ważną referencją i dostępnymi oboma wynikami jakości oraz oszacowaniem. Warunki otrzymują równe wagi projektowe przez identyczny harmonogram. Dla każdej osoby i selektora $j$ wyznacza się zbiór $A_{ij}$ z najwyższymi ocenami w liczbie $k_i=\lceil 0{,}70 M_i\rceil$; remisy rozstrzyga uprzednio ustalony porządek identyfikatorów pomiaru. Osoby z $M_i=0$ pozostają w analizie dostępności. Ryzyko i kontrast to
+\[
+ R_{ij}=\frac1{k_i}\sum_{t\in A_{ij}}(1-Y_{it}),\qquad
+ \Delta=\frac1{n_+}\sum_{i:M_i>0}(R_{iB}-R_{iQ}).
+\]
+Dodatnia wartość $\Delta$ odpowiada H1. Pokrycie warunkowe wynosi $k_i/M_i$, zaś odsetek faktycznie zachowanych momentów $k_i/T_i$. Osobno raportuje się niedostępność estymatora, referencji i cech; wspólna pula porównania nie może maskować różnic dostępności w ocenie progu operacyjnego. Analiza uzupełniająca agreguje ryzyko w siatce pokryć od 0,2 do 1 i raportuje wykresy osobnicze oraz skład warunków. Dla prognoz prawdopodobieństwa B i Q oblicza się wynik Briera $\mathrm{BS}=\operatorname{mean}_i\operatorname{mean}_t(q_{it}-Y_{it})^2$ na tej samej puli przed selekcją. Wykres kalibracji opisuje relację między prawdopodobieństwem a częstością zgodności.
+
+Przedział ufności 95 procent dla $\Delta$ uzyskuje się poprzez bootstrap 5000 całych osób testowych, zachowując wszystkie ich bloki i pary selektorów. Nie traktuje się klatek jako niezależnych replikacji. Ocenę progu dopasowanego na grupie rozwojowej wykonuje się bez ponownego rankingu testowego, z odsetkiem zachowanych danych, ryzykiem i odsetkiem poprawnych wyników na wszystkich zaplanowanych momentach.
+
+\subsection{Planowanie liczebności i sprawdzenia kontrolne}
+Przed pomiarami przewiduje się generator syntetyczny z losowym efektem osoby, warunku i urządzenia, zależnością czasową sąsiednich klatek i zmienną dostępnością referencji. Scenariusz zerowy przyjmuje brak dodatkowej informacji cech, alternatywny uwzględnia ich związek z $Y$, a scenariusz zmiany domeny odwrócenie lub osłabienie tego związku. Rozłączne ziarna służą do strojenia i końcowej oceny symulacji. Kandydacki cel precyzji dla $\Delta$ to połowa szerokości PU nie większa niż 5 punktów procentowych w co najmniej 90 procent symulacji; przybliżenie $n=(1{,}96\sigma_\Delta/0{,}05)^2$ ilustruje zależność od zmienności między osobami, nie jest wynikiem pilota. N testowe będzie wielokrotnością 20 dobraną po niezależnym pilocie i uwzględnieniu osób bez ważnych danych. Testy deterministyczne sprawdzą remisy, pustą pulę, równe rankingi, błędną referencję i brak cech; w scenariuszu identycznego rankingu kontrast ma wynosić zero. Bez potwierdzonej synchronizacji i referencji nie można kwalifikować metody empirycznie.
 
 \section{Wyniki}
 
@@ -82,9 +117,15 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \hangindent=1.27cm
+Geifman, Y., \& El-Yaniv, R. (2019). SelectiveNet: A deep neural network with an integrated reject option. \textit{Proceedings of the 36th International Conference on Machine Learning, 97}, 2151--2159. \url{https://proceedings.mlr.press/v97/geifman19a.html}\par
+\hangindent=1.27cm
 Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K. Q. (2017). On calibration of modern neural networks. \textit{Proceedings of the 34th International Conference on Machine Learning, 70}, 1321--1330. \url{https://proceedings.mlr.press/v70/guo17a.html}\par
 \hangindent=1.27cm
 Krafka, K., Khosla, A., Kellnhofer, P., Kannan, H., Bhandarkar, S., Matusik, W., \& Torralba, A. (2016). Eye tracking for everyone. \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, 2176--2184. \url{https://openaccess.thecvf.com/content_cvpr_2016/html/Krafka_Eye_Tracking_for_CVPR_2016_paper.html}\par
+\hangindent=1.27cm
+Zhang, X., Sugano, Y., Fritz, M., \& Bulling, A. (2015). Appearance-based gaze estimation in the wild. \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, 4511--4520. \url{https://doi.org/10.1109/CVPR.2015.7299081}\par
+\hangindent=1.27cm
+Zheng, Q., Zhang, J., Zhang, A., \& Zhang, X. (2026). Enhancing accuracy of uncertainty estimation in appearance-based gaze tracking with probabilistic evaluation and calibration. \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}. \url{https://openaccess.thecvf.com/content/CVPR2026/papers/Zheng_Enhancing_Accuracy_of_Uncertainty_Estimation_in_Appearance-based_Gaze_Tracking_with_CVPR_2026_paper.pdf}\par
 }
 
 \end{document}

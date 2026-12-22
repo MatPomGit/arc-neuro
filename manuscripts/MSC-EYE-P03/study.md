@@ -6,9 +6,9 @@
 
 **Przedmiot:** Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków.
 
-- **Proponowany wynik główny:** F1/zgodność klasyfikacji ROI w scenariuszach gry i zmiennych warunkach
-- **Zakres i odrębność:** Metoda funkcjonalna ROI i brak przełączeń błędnych podczas gry; osobny outcome od punktowego błędu urządzenia P01.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Proponowany wynik główny:** różnica makro-F1 (słabe minus dobre światło) na telefonie rozwojowym u odłożonych osób; kontrast między urządzeniami drugorzędowy.
+- **Zakres i odrębność:** funkcjonalna klasyfikacja ROI z abstencją, odległość od granicy i błędne przełączenia; odrębne od punktowego błędu P01 i selekcji P02.
+- **Metodologia:** sparowane 2 × 2, niezależna referencja, deterministyczne scenariusze i reguły granic, bootstrap osób, symulacja precyzji po pilocie 20 osób; jawne braki i pełna macierz z abstencją. Bez wyników.
 - **Powiązane MSC:** `MSC-EYE-P01`.
 
 ## Stanowisko badawcze

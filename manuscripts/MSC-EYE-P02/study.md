@@ -6,9 +6,9 @@
 
 **Przedmiot:** Selektor jakości gaze przy zmianie telefonu i warunków.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Proponowany wynik główny:** średnia międzyosobnicza różnica ryzyka B minus Q przy 70% pokryciu wspólnej puli na odłożonym telefonie; błąd >3° względem zsynchronizowanej referencji.
+- **Zakres i odrębność:** selekcja klatek bez zmiany estymatora; P01 ocenia lokalizację, P03 regiony. Porównanie z Geifman i El-Yaniv (2019), Zheng et al. (2026) nie oznacza nowości samej selekcji.
+- **Metodologia:** B ranking pewności; Q ridge-logit z jakością obrazu i geometrią. Oddzielne osoby i urządzenie, 20 osób w kandydackim pilocie; próba główna wielokrotnością 20 po symulacji precyzji, bootstrap całych osób, Brier i zamrożony próg osobno. Raportować braki i niepewność referencji. Bez danych i kwalifikacji P01.
 - **Powiązane MSC:** `MSC-EYE-P01`.
 
 ## Stanowisko badawcze
