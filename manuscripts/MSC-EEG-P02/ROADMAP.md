@@ -12,3 +12,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: 3 próby demonstracyjne; opcjonalna faza niezawodności 40 prób na konfigurację i ścieżkę. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód.
+
+22.12.2026: zawężono pierwszy zakres publikacyjny do studium technicznego jednej konfiguracji p21, 6 prób; brak grupy badawczej, pojedynczy operator wyłącznie gdy wymagany. Nie wymaga się 40 prób, innych presetów ani wzorców metrologicznych do samej demonstracji. Bez fizycznego PASS. Odrębny artykuł tylko przy istotnym wkładzie technicznym, w przeciwnym razie wspólna publikacja P01. Następny rzeczywisty krok: dostęp do Muse S Athena i wykonanie M03 z uzgodnioną konfiguracją. T01/T02/T03 nie odebrane; nie uruchamiano urządzenia.
+
+22.12.2026: rzeczywisty replay offline przypiętego kodu fb9191f (Python 3.12.16), 7/7 testów źródłowych PASS; bez fizycznego urządzenia. Eksport przypiętej wersji przyjmuje wyłącznie semantykę czasu syntetyczną, fizyczny BIDS pozostaje odrębnie zablokowany.

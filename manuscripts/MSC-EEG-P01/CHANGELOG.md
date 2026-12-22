@@ -7,3 +7,9 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 1.1.0 — 2026-12-22
 
 Rozwinięto podstawy EEG, formalny estymator, warunki kodu przypiętej wersji oraz kontrakty odtwarzalności. Zaktualizowano odnośniki do faktycznej nazwy źródła. Nie zmieniono benchmarku, wyników, kodu ani bramek.
+
+## 1.2.0 — 2026-12-22
+
+Odtworzono dokładnie 18 historycznych przypadków, dodano dowód z niezależnej bezpośredniej DFT i bilansu Parsevala (36 przypadków, wszystkie zaliczone). Odtworzono 12 testów źródłowych i dopracowano wyniki oraz minimalny zakres publikacji oprogramowania. Nie zmieniono historycznego CSV ani nie przeprowadzono badania ludzi.
+
+Odtworzono też syntetyczny eksport EEG-BIDS z niezależnym odczytem i oficjalnym walidatorem (0 błędów, 50 ostrzeżeń); zapisano reprodukowalny test end-to-end.

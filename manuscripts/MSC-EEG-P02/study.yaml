@@ -6,9 +6,9 @@
   "research_question": "Jaka jest kompletność i zgodność technicznej akwizycji EEG dla każdej konfiguracji i ścieżki?",
   "hypotheses": [],
   "design": {
-    "type": "Po trzy próby 60 s na konfigurację i ścieżkę; osobne bloki surowych powiadomień i BrainFlow, równoważona kolejność.",
+    "type": "Minimalna demonstracja: jedna konfiguracja p21 z domyślną latencją; 3 pary po 60 s, osobne ścieżki BLE/BrainFlow, naprzemienna kolejność, bez rekrutacji i bez powtarzania do sukcesu.",
     "unit_of_analysis": "Rozpoczęta próba techniczna",
-    "population": null,
+    "population": "Jedna konfiguracja urządzenia; opcjonalny pojedynczy operator (autor), bez wnioskowania populacyjnego.",
     "sample_size": null
   },
   "outcomes": {
@@ -22,7 +22,8 @@
   "analysis": {
     "methods": [
       "Dokładny przedział dwumianowy; regresja czasu względem referencji, offset, dryf ppm, reszty i przerwy; analiza liczników.",
-      "Zachować trzy próby 60 s na ścieżkę i konfigurację jako demonstrację, nie bramkę niezawodności. Jeżeli celem kolejnej fazy jest wykazanie prawdopodobieństwa pełnej sesji powyżej 0,90, wybrać 40 uprzednio zaplanowanych niezależnych prób na kwalifikowaną konfigurację i ścieżkę; przy 40/40 sukcesach dokładna dwustronna dolna granica 95-procentowa wynosi 0,9119 (0,025 do potęgi 1/40). To ilustracyjna bramka przy niezależności i stałym prawdopodobieństwie, nie dowód z wykonanych sesji. Przy zależności między próbami w obrębie dnia lub egzemplarza nie używać bezwarunkowo dwumianowego PU; rozdzielić sesje na dni i jawnie ograniczyć zakres wnioskowania do konfiguracji. Nie wymuszać ponawiania do uzyskania 40 sukcesów. Wzorzec czasu i amplitudy kwalifikować niezależnie, a progi fizyczne ustalić z budżetu błędu konkretnego zastosowania; nie zastępować ich zgodnością backendów."
+      "Zachować trzy próby 60 s na ścieżkę i konfigurację jako demonstrację, nie bramkę niezawodności. Jeżeli celem kolejnej fazy jest wykazanie prawdopodobieństwa pełnej sesji powyżej 0,90, wybrać 40 uprzednio zaplanowanych niezależnych prób na kwalifikowaną konfigurację i ścieżkę; przy 40/40 sukcesach dokładna dwustronna dolna granica 95-procentowa wynosi 0,9119 (0,025 do potęgi 1/40). To ilustracyjna bramka przy niezależności i stałym prawdopodobieństwie, nie dowód z wykonanych sesji. Przy zależności między próbami w obrębie dnia lub egzemplarza nie używać bezwarunkowo dwumianowego PU; rozdzielić sesje na dni i jawnie ograniczyć zakres wnioskowania do konfiguracji. Nie wymuszać ponawiania do uzyskania 40 sukcesów. Wzorzec czasu i amplitudy kwalifikować niezależnie, a progi fizyczne ustalić z budżetu błędu konkretnego zastosowania; nie zastępować ich zgodnością backendów.",
+      "40 niezależnych prób tylko opcjonalne dla hipotezy o niezawodności; główna demonstracja 6 prób, liczniki i stan dowodów, bez fizycznych pomiarów w tej iteracji. Jeśli brak niezależnego wkładu P02, włączyć jako sekcję P01."
     ],
     "validation": "Niezależna referencja wejść, zegara i amplitudy; progi przed odczytem wyników fizycznych."
   },
