@@ -4,7 +4,7 @@
 
 **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_REVIEW`.
 
-[Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+[Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 1.1.0 obejmuje analizę metrologiczną porównywalności skal, symulację bootstrapu i kandydatów bodźców. [PDF](MSC-PAIN-P08.pdf), [kod](analysis/measurement_benchmark.py), [wyniki](results/measurement-benchmark.json), [siatka](results/measurement-grid.csv). Bez danych uczestników.
 
 Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
 
