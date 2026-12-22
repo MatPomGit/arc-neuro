@@ -27,6 +27,8 @@
 
 ## Proweniencja i warunki realizacji
 
-Źródłowe materiały rozwija publiczny projekt [`eeg-neurolyze`](https://github.com/MatPomGit/eeg-neurolyze); oryginalny identyfikator `device-qualification`.
+Źródłowe materiały rozwija publiczny projekt [`eeg-neurolyze`](https://github.com/MatPomGit/app-eeg-neurolyze); oryginalny identyfikator `device-qualification`.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+22.12.2026: wybrano minimalną demonstrację jednej konfiguracji p21, po 3 próby na ścieżkę, jedna osoba wyłącznie gdy wymaga tego kontakt elektrod, bez badania populacji. 40 prób nie jest wymogiem tej publikacji. [protocol.md](protocol.md); nie wykonano akwizycji.

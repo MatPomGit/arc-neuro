@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 1.1.0 — 2026-12-22
 
 Sformalizowano geometrię, błąd/wykonanie fiksacji, pokrycie, powtarzalność i plan precyzji; przeniesiono parametry E01 do manuskryptu i zaktualizowano nazwę źródła bez zmiany przypiętego commitu. Bez danych lub zmiany bramek.
+
+## 1.2.0 — 2026-12-22
+
+Audyt faktycznego toru na f05a66e2 i minimalna warunkowa demonstracja bez rekrutacji. Nie wykonano badania fizycznego.

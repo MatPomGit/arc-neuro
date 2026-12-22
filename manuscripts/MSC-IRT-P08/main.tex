@@ -4,11 +4,11 @@
 \addbibresource{references.bib}
 \title{Uncertainty- and Cognitive-State-Aware Sequential Optimization for Adaptive Testing}
 \author{Mateusz Pomianek}
-\date{Version 0.3.0, 22 December 2026}
+\date{Version 0.4.0, 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Computerized adaptive testing (CAT) selects informative items but may allocate limited time inefficiently when response behavior changes during a session. This prospective computational study formulates item selection, pausing and stopping as decisions under a posterior distribution of ability and a latent, transient workload state. The principal estimand is the difference in ability-estimation root mean squared error at identical resources between state-aware selection and a resource-constrained policy without individual state adaptation. The proposed evaluation specifies paired simulations, competing time- and engagement-aware selection policies, uncertainty calibration, and tests of model misspecification. The expected contribution is a bounded comparative assessment of the value of uncertain state information rather than a new universal CAT criterion.
+Computerized adaptive testing (CAT) selects informative items but may allocate limited time inefficiently when response behavior changes during a session. This prospective computational study formulates item selection, pausing and stopping as decisions under a posterior distribution of ability and a latent, transient workload state. The principal estimand is the difference in ability-estimation root mean squared error at identical resources between state-aware selection and a resource-constrained policy without individual state adaptation. An exploratory fixed-length simulation compared four policies over four synthetic banks (500 sessions per bank). With a noisy state signal, pooled RMSE was 0.439 versus 0.440 without the signal; using the signal for estimation only gave 0.433. The broader time-constrained comparison remains prospective. The expected contribution is a bounded comparative assessment of the value of uncertain state information rather than a new universal CAT criterion.
 \end{abstract}
 
 \section{Introduction}
@@ -74,7 +74,39 @@ The unit of replication is an independent participant simulation within an indep
 \section{Reproducibility and model checks}
 A CPU implementation in Python requires a deterministic bank generator, normalized posterior update, explicit action clock, resource ledger and consistent event schema. Test exact one-item quadrature and the total-variance identity, posterior normalization, common-seed reproducibility, impossibility of item reuse, stop and pause edge cases, and inclusion of all initiated tests. Validate joint-risk computation against enumerated small-state examples. Report numerical convergence by quadrature refinement or particle count, with a timed update benchmark. The benchmark manifest records seeds, model version, bank hashes, configuration, policy, initiated/completed counts and failure categories.
 
+\section{Exploratory fixed-length benchmark}
+A minimal computational experiment isolated state information before introducing variable duration, pauses or risk constraints. Four independently generated banks of 120 items used $a_i\sim U(0.7,1.8)$, $b_i\sim U(-3,3)$ and equiprobable low/high burden. The prior was standard normal discretized on 81 points over $[-4,4]$; the true trait was sampled from that same discrete prior. The initial binary state was equiprobable. The probabilities of a high subsequent state, with rows indexing current low/high state and columns low/high burden, were
+\[
+ \begin{pmatrix}0.12&0.48\\0.52&0.87\end{pmatrix}.
+\]
+The response mixture probabilities were 0.04 and 0.45 in low and high states, respectively, with chance success 0.25. A binary auxiliary observation was correct with probability 0.8, or 0.5 in the uninformative control; the negative control set both response mixtures to 0.04. Each session completed 16 items with no item reuse. All policies used the same known generative parameters and discrete joint posterior, paired exogenous draws and deterministic tie rules. Unlike the full proposed study, this benchmark assigned equal time to every item, did not constrain workload or allow pauses, and used no content blueprint.
+
+The binary-response expected trait-variance gain was computed in closed form. For $p_i=E[P_i(\theta,z)\mid H_t]$ and $m_i=E[\theta P_i(\theta,z)\mid H_t]$, it equals
+\[
+ \frac{(m_i-p_i E[\theta\mid H_t])^2}{p_i(1-p_i)}.
+\]
+The four policies either lacked an auxiliary signal, used the noisy signal for posterior estimation while replaying the no-signal policy's exact item sequence, used it for both selection and estimation, or observed the current state exactly (oracle). The estimation-only control separates information added to the posterior from changes in selected items. The auxiliary observation was available initially and after each transition, including the final one; its simulated acquisition took no additional time. No policy received future responses.
+
+\begin{table}[htbp]
+\centering
+\caption{Nominal exploratory benchmark (four banks, 500 paired sessions each). Pooled RMSE, average interval coverage and mean high-state fraction.}
+\begin{tabular}{lrrr}
+\hline
+Policy & RMSE & Coverage & High state \\
+\hline
+No signal & 0.4400 & 0.9660 & 0.4849 \\
+Noisy, estimation only & 0.4327 & 0.9680 & 0.4849 \\
+Noisy, selection and estimation & 0.4388 & 0.9665 & 0.4869 \\
+Oracle state & 0.4210 & 0.9670 & 0.4877 \\
+\hline
+\end{tabular}
+\end{table}
+
+The nominal noisy adaptive policy produced bank-specific RMSE differences of $-0.0086$, $-0.0074$, $-0.0031$ and $+0.0148$ relative to no signal; paired delta-method Monte Carlo standard errors were 0.0105--0.0117. The estimation-only contrast was negative in all four banks ($-0.0107$ to $-0.0016$) with standard errors 0.0034--0.0041. Although the oracle comparison was favorable, the noisy signal conferred little incremental value through adaptive item choice in this pilot. The uninformative signal reproduced the baseline choices and estimates; all policies agreed under the negative control. These controls verified two expected invariances, not real-world measurement validity. Across the three scenarios there were 24,000 policy sessions (6,000 bank-by-scenario sessions, based on the same 2,000 initial trait and state draws across scenarios, each reused across four policies); all completed. Seeds 20261222--20261225 and the per-bank CSV are supplied in the repository. Python 3.12.16 and NumPy 2.3.5 were used; no subject records or fitted human parameters were used.
+
+The pilot supports prioritizing the simpler estimation-only comparator in the next stage. It offers no evidence that the extra selection complexity improves performance and does not yet test the joint risk constraint, time budget, or rest. A subsequent independent benchmark should test whether those additions yield a practically meaningful improvement over this simpler method and the established engagement-aware comparator. Do not select settings merely because the exploratory results favor the complex policy.
+
 \section{Discussion and limitations}
-The evaluation identifies performance under specified generative assumptions. It cannot establish that response time measures cognitive fatigue or that resting improves real human performance. A benefit may vanish when auxiliary observations are uninformative or when a simpler time-aware policy already uses the relevant information. A deficit under signal inversion would show the cost of miscalibration. If the posterior cannot distinguish trait from state, reporting the total uncertainty is preferable to interpreting the state clinically. The prospective computational comparison is feasible without recruitment; empirical transport requires independent state criteria, task validation and a separate protocol. No simulation results or human observations are available for this version.
+The evaluation identifies performance under specified generative assumptions. It cannot establish that response time measures cognitive fatigue or that resting improves real human performance. A benefit may vanish when auxiliary observations are uninformative or when a simpler time-aware policy already uses the relevant information. A deficit under signal inversion would show the cost of miscalibration. If the posterior cannot distinguish trait from state, reporting the total uncertainty is preferable to interpreting the state clinically. The prospective computational comparison is feasible without recruitment; empirical transport requires independent state criteria, task validation and a separate protocol. The fixed-length pilot provides exploratory synthetic results; no confirmatory benchmark or human observations are available.
 \printbibliography
 \end{document}

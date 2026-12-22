@@ -33,3 +33,11 @@ python -B -m unittest discover -s . -p 'test_spectral_edges.py' -v
 ```
 
 Porównanie bajtowe dotyczy przypiętego środowiska; różnice między platformami należy oceniać również względem tolerancji numerycznej. Testy brzegowe nie stanowią walidacji klinicznej ani walidacji EEG-BIDS.
+
+## Odtworzenie 22.12.2026 (1.2.0)
+
+Przypięty kod fb9191f2710f642f91b2de60adfaba527a239496, Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0. Historyczne 18 przypadków: `cmp` PASS (identyczny bajtowo CSV). `test_spectral_edges.py`: 4/4 PASS, w tym 36 niezależnych przypadków bezpośredniej DFT + Parseval; maks. błąd PSD 3.375077995e−14 µV²/Hz, mocy pełnopasmowej 8.881784197e−15 µV². Źródłowe `test_spectral.py` 9/9 i `test_eyes_open_closed.py` 3/3 PASS. Wszystkie wejścia syntetyczne. Nie walidowano sprzętu.
+
+## Odtworzony syntetyczny eksport EEG-BIDS
+
+W tym samym środowisku zainstaluj `mne==1.13.2 mne-bids==0.21.0 pybv==0.8.1 bids-validator-deno==3.1.1` w izolowanym venv; przy tym samym `PYTHONPATH` uruchom `python -B -m unittest -v test_bids_workflow`. Wynik 22.12.2026: 4 kanały, 1152 próbek/kanał, 128 Hz, 4 zdarzenia; maks. błąd odczytanych próbek 7.566563482e−7 µV, źródło niezmienione; validator 3.1.1 schema 2.0.1, 0 błędów, 50 ostrzeżeń (metadane zalecane, nie fabrykować danych). Pełny czas okresów czytać z events.tsv, nie punktowych znaczników BrainVision. Źródłowe test_bids.py 4/4 PASS. Test działa na plikach tymczasowych wyłącznie syntetycznych.
