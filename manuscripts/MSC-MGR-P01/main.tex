@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -39,6 +40,13 @@ W badaniu Woebota przydział do warunków dotyczył kontaktu z ustrukturyzowanym
 
 PCL-5 jest samoopisowym pomiarem objawów, a nie niezależnym rozpoznaniem klinicznym. Początkowa ocena właściwości psychometrycznych objęła osoby studiujące z doświadczeniem zdarzeń urazowych (Blevins et al., 2015). Dostarcza ona uzasadnienia do pomiaru nasilenia objawów, lecz nie gwarantuje identycznych właściwości skali w każdej populacji. Pytanie badawcze dotyczy konkretnego związku między stopniem nasilenia objawów a deklaracją zachowania, nie tego, czy chatbot jest skuteczną terapią.
 
+\subsection{Nasilenie objawów a poszukiwanie wsparcia}
+Objawy pourazowe mogą obejmować intruzje, unikanie, zmiany poznawcze i afektywne oraz pobudzenie i reaktywność. Nasilenie objawów jest konstruktem wymiarowym; samoopisowe stwierdzenie ich obecności nie wystarcza do ustalenia rozpoznania PTSD. Ogińska-Bulik i Juczyński (2023) ocenili polską wersję PCL-5 w grupie 1035 osób z różnymi doświadczeniami traumatycznymi. Uzyskane dowody psychometryczne wspierają stosowanie jej w polskojęzycznych badaniach, pozostawiając niepewność co do struktury wymiarowej i właściwości w odmiennych próbach. Zgodnie z celem P01 stosuje się wynik wymiarowy, nie diagnostyczną dychotomizację. Interpretacja jednego SD zależy od rozproszenia wyniku w populacji analitycznej i nie oznacza standaryzowanego przyrostu nasilenia o stałej wartości klinicznej w różnych populacjach.
+
+Wsparcie emocjonalne rozumie się tu jako cel, w jakim osoba deklaruje używanie generatywnej AI, odrębny od wyszukiwania faktów, nauki lub wsparcia instrumentalnego. Nie jest ono tożsame z obiektywną jakością pomocy, faktyczną poprawą samopoczucia ani relacją terapeutyczną. Narzędzia generatywne mogą być wybierane z uwagi na dostępność i subiektywnie niższy koszt ujawnienia problemu. Możliwe jest jednak zarówno uzupełnianie wsparcia od ludzi, jak i jego częściowe zastępowanie, a u niektórych osób unikanie rozmowy o problemach. Projekt przekrojowy nie rozstrzyga tych mechanizmów. Nawet większa częstość korzystania przy wyższym nasileniu objawów może odzwierciedlać większe zapotrzebowanie na pomoc i wcześniejsze doświadczenia z technologią. Nie oznacza automatycznie zależności emocjonalnej od AI.
+
+P01 różni się od MSC-AR-P24: tam obserwacja tygodniowa dotyczy repertuaru własnych strategii po korzystaniu z agenta, natomiast tutaj punktem końcowym jest deklaracja korzystania i jej przekrojowy związek z nasileniem objawów. Wyniki nie będą podstawą oceny skuteczności klinicznej technologii ani zalecania określonej formy pomocy. W badaniu nie przypisuje się ekspozycji na AI.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -58,11 +66,32 @@ Za jednostkę analizy przyjęto osobę spełniającą definicję populacji $A_X$
 
 Schemat nie zawiera losowego przydziału, ekspozycji na rozmowę z chatbotem ani warunku kontrolnego. Nie jest eksperymentem porównującym wsparcie ze strony AI ze wsparciem człowieka. Główny kontrast dotyczy deklarowanego korzystania przy różnicy nasilenia objawów w tej samej populacji analitycznej, a nie różnicy w zmianie objawów między interwencjami. Z tego względu stwierdzony związek podlegałby również wyjaśnieniom opartym na doborze próby, pamięci i alternatywnych formach poszukiwania pomocy.
 
+\subsection{Model pomiaru}
+W standardowej postaci PCL-5 zawiera dwadzieścia pozycji ocenianych w pięciu kategoriach 0--4. Suma pełnych pozycji ma zakres 0--80, przy czym sposób kodowania, odniesienie do zdarzenia, okno czasowe i postępowanie z brakami muszą być zgodne z autorytatywnym planem badania. Nie przyjmuje się automatycznie zerowego wyniku dla brakujących pozycji ani nie przelicza progów diagnozy na wynik główny. Można formalnie traktować obserwację $X$ jako funkcję stanu latentnego $\theta$, warunków pomiaru $C$ i błędu $\epsilon$, tj. $X=g(\theta,C)+\epsilon$. Model regresji wykorzystuje jednak $X$, nie oszacowania indywidualnej wartości prawdziwej $\theta$. Rzetelność wewnętrzna nie wyznacza całkowitego błędu pomiaru ani nie rozstrzyga trafności odpowiedzi. Niedokładność samoopisu może wiązać się z pamięcią, gotowością do ujawnienia, rozumieniem pytań i doborem zdarzenia odniesienia. Te same okoliczności mogą wpływać na deklarowaną częstość korzystania z AI, co ogranicza interpretację współczynnika.
+
+Binarna zmienna $Y_E$ odróżnia deklarowane korzystanie w zdefiniowanym wcześniej celu od jego braku. Nie ma podstaw do traktowania niepewnej odpowiedzi, odmowy lub niespełnienia kryterium populacji jako $Y_E=0$. Mianowniki, kwalifikacja osób niekorzystających i definicja ram czasowych muszą pochodzić z obowiązującej specyfikacji, ponieważ zmiana tych warunków zmienia pytanie badawcze. Nie wprowadza się w tym artykule dodatkowych pytań ani niezależnego doboru współzmiennych. Szczegóły protokołu, wersji narzędzi i praw do pozycji należy zweryfikować u właściciela przed dopuszczeniem ich do manuskryptu publicznego. Nie przytacza się treści narzędzia ani materiałów niepublicznych.
+
 \section{Plan analizy}
 
 Model regresji logistycznej szacuje współczynnik dla standaryzowanego wyniku PCL-5 z uwzględnieniem współzmiennych określonych w planie analizy pracy magisterskiej. Eksponenta współczynnika określa iloraz szans przy różnicy jednego odchylenia standardowego i ustalonych wartościach współzmiennych. Iloraz szans nie jest różnicą prawdopodobieństw ani ryzykiem względnym. Raport rozdziela liczebność populacji analitycznej od liczby osób z wyznaczonym wynikiem, aby nie interpretować braków jako niekorzystania.
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób korekty uwzględniającej wielokrotne testowanie.
+
+\subsection{Formalizacja estymandu}
+Niech $X_i$ oznacza wynik PCL-5 osoby $i$ kwalifikującej się do określonej w planie populacji analitycznej $A_X$. Przy dodatnim odchyleniu standardowym $s_X$ w tej populacji:
+\[
+ z_i=\frac{X_i-\bar X_{A_X}}{s_X},\qquad
+ \operatorname{logit}(p_i)=\beta_0+\beta_1z_i+
+ \boldsymbol\gamma^\top\mathbf C_i,\qquad
+ p_i=P(Y_{E,i}=1\mid z_i,\mathbf C_i).
+\]
+$\mathbf C$ jest wyłącznie zestawem współzmiennych przewidzianych w autorytatywnym planie analizy. Estymandem jest $\mathrm{OR}_{1SD}=\exp(\beta_1)$ wraz z dwustronnym przedziałem 95\%. Przy założeniu liniowego logitu jest to stosunek szans przy różnicy $1$ SD i ustalonych $\mathbf C$. Nie ma podstaw do interpretacji w kategoriach wzrostu prawdopodobieństwa o stałą liczbę punktów procentowych: przy szansach bazowych odpowiadających $p$ hipotetyczny iloraz szans $R$ prowadzi do
+\[
+ p'=\frac{Rp}{1-p+Rp}.
+\]
+Ilustracyjnie $R=2$ oznacza wzrost z 0,10 do około 0,18, ale z 0,50 do około 0,67. To arytmetyczny przykład, nie oszacowanie na podstawie danych. Warunkowy iloraz szans nie musi być równy marginalnemu nawet bez klasycznego confoundingu; dlatego porównania między modelami z różnymi zestawami współzmiennych nie wystarczają do wnioskowania o mediacji.
+
+W ramach kontroli spójności analizy należy raportować przepływ obserwacji od początkowej próby do $A_X$, liczbę wyznaczonych $Y_E$, rozproszenie PCL-5 i częstość deklarowanego korzystania. Przy braku zmienności predyktora lub wyniku oszacowanie główne jest nieestymowalne. Przedziały i sposób obsługi separacji, braków oraz ewentualnych analiz wrażliwości muszą odpowiadać obowiązującemu planowi; nie dobiera się wariantu po istotności statystycznej. Sprawdzenie wykonalności modelu i planowania próby wymaga m.in. częstości wyniku i założeń o rozkładzie PCL-5 oraz korelacji współzmiennych. Nie wolno przenosić wielkości efektów z badań depresji i lęku jako efektu PCL-5. Nie wykonano dodatkowej kalkulacji mocy ani nie zmieniono liczebności przewidzianej w planie. Ostateczne kryteria akwizycji, analizy i uprawnień pozostają w źródłowym projekcie.
 
 \section{Wyniki}
 
@@ -72,7 +101,7 @@ W niniejszym pliku nie przedstawiono wyników empirycznych ani statystyk; analiz
 
 Korzystanie ze wsparcia nie jest przypisanym warunkiem badania, lecz deklarowanym zachowaniem. Osoby o większym nasileniu objawów mogą częściej poszukiwać każdej dostępnej pomocy, niezależnie od roli konkretnego narzędzia. Nawet przy dostosowaniu statystycznym do zaplanowanych współzmiennych główny kontrast dotyczy związku nasilenia objawów z korzystaniem, bez rozstrzygania, czy kontakt z AI poprzedził zmianę objawów lub na nią wpłynął.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Przekrojowy dobór i samoopis mogą prowadzić do błędów klasyfikacji zarówno nasilenia, jak i korzystania. Wynik może zależeć od dostępności technologii, gotowości do udziału oraz ogólnej skłonności do poszukiwania pomocy. Wnioski będą ograniczone do zdefiniowanej populacji analitycznej, bez szacowania częstości w populacji ogólnej, jeżeli dobór nie uzasadnia takiego uogólnienia. Nie zastępuje się rozpoznania klinicznego wynikiem kwestionariuszowym ani nie traktuje się deklarowanego użycia AI jako dowodu jej skuteczności.
 
 \section{Wnioski}
 
@@ -84,6 +113,8 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 \setlength{\parskip}{5pt}
 \hangindent=1.27cm
 Blevins, C. A., Weathers, F. W., Davis, M. T., Witte, T. K., \& Domino, J. L. (2015). The Posttraumatic Stress Disorder Checklist for DSM-5 (PCL-5): Development and initial psychometric evaluation. \textit{Journal of Traumatic Stress, 28}(6), 489--498. \url{https://doi.org/10.1002/jts.22059}\par
+\hangindent=1.27cm
+Ogińska-Bulik, J., \& Juczyński, Z. (2023). Psychometric properties of the Polish version of the Post-traumatic Stress Disorder Check List according to DSM-5 -- PCL-5. \textit{Psychiatria Polska, 57}(3), 607--619. \url{https://doi.org/10.12740/PP/149460}\par
 \hangindent=1.27cm
 Fitzpatrick, K. K., Darcy, A., \& Vierhile, M. (2017). Delivering cognitive behavior therapy to young adults with symptoms of depression and anxiety using a fully automated conversational agent (Woebot): A randomized controlled trial. \textit{JMIR Mental Health, 4}(2), Article e19. \url{https://doi.org/10.2196/mental.7785}\par
 \hangindent=1.27cm

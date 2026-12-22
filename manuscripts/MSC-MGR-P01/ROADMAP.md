@@ -12,3 +12,5 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+22.12.2026: T01 częściowa dokumentacyjna ocena podstaw: Ogińska-Bulik i Juczyński (2023), DOI 10.12740/PP/149460, polska walidacja PCL-5; Russell i in. (2026), DOI 10.1001/jamanetworkopen.2026.47599, przekrojowe wykorzystanie chatbotów i objawy depresyjne/lękowe; P01 bada odrębny związek PCL-5/YE. Formalizacja istniejącego OR w main.tex, bez modyfikacji planu. Kanoniczny projekt ma ograniczony dostęp, więc nie przeniesiono materiałów protokołu ani informacji o próbie do publicznego katalogu; pełna zgodność, prawa i wykonalność T01 niepotwierdzone. T02–T06 BLOCKED.
