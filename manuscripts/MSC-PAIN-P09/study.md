@@ -40,3 +40,7 @@ Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność proto
 ## Stan realizacji (2026-12-05)
 
 Szkic winiet intencja × szkoda × naprawa; brak osobnej symulacji P09 oraz gotowych materiałów. Wyniki P06 są odrębne. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Rozróżnialność polityk w symulacji, następnie decyzja o winietach. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+
+## Doprecyzowanie koncepcyjne (2026-12-22)
+
+[Manuskrypt](main.tex) określa model wyboru wielomianowego z maską opcji, cztery konkurencyjne polityki, warunek nierozróżnialności, zrównoważony projekt winiet i formalną marginalną różnicę ryzyka sankcji. Kandydackie parametry symulacji i liczba rodzin winiet wymagają zamrożenia po kwalifikacji. H1/H2, stan IDEA_REVIEW, zależności T01–T05 i brak zgód/wyników pozostają bez zmian.

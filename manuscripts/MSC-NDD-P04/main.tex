@@ -7,6 +7,7 @@
 \usepackage[polish]{babel}
 
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb}
 
 \usepackage{geometry}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
 
 \begin{document}
 
@@ -26,7 +27,7 @@
 
 \begin{abstract}
 
-Proponowana miara główna to różnica średnich bezwzględnych błędów predykcji.
+Triangulacja raportów rodziców i nauczycieli ma wartość wtedy, gdy ich częściowo odmienne informacje poprawiają przewidywanie niezależnego pomiaru zachowania. Zaproponowano porównanie regresji grzbietowej opartej na obu raportach z lepszym modelem jednoźródłowym, wybranym wyłącznie na danych rozwojowych. Głównym estymandem jest sparowana różnica średniego błędu bezwzględnego na ujednoliconym kryterium obserwacji w domu i szkole, z podziałami na poziomie placówek. Przedstawiono model zależnych obserwacji, warunki równoważności kryterium, schemat ochrony przed przeciekiem informacji oraz analizę braków i niepewności. Nie przeprowadzono badania empirycznego.
 
 \end{abstract}
 
@@ -37,6 +38,18 @@ Raporty rodziców i nauczycieli dostarczają informacji z różnych kontekstów 
 \subsection{Uzasadnienie w świetle literatury}
 
 W ocenie wieloźródłowej zgodność raportów i przyrost trafności predykcji to odrębne własności (De Los Reyes i in., 2015). Raporty mogą się różnić, lecz ich połączenie nadal może poprawiać przewidywanie niezależnego kryterium. Odwrotnie, zgodność bez poprawy predykcji nie uzasadnia wniosku o przyroście wartości informacyjnej. To rozróżnienie oddziela niniejsze badanie od modelowania rozbieżności w MSC-NDD-P03.
+
+Kraemer i in. (2003) zaproponowali integrowanie raportów na podstawie różnic w kontekście i perspektywie informatora; przedstawili zastosowania tego podejścia w kilku zbiorach danych. Zatem połączenie raportów, samo w sobie, ma już rozbudowany precedens. Badanie De Los Reyes i in. (2009) wiązało rozbieżności informacji z behawioralnymi obserwacjami w różnych sytuacjach. Uzasadnia to analizę przyrostowej wartości źródła, ale nie przesądza, że dowolny algorytm integracji poprawi ocenę indywidualnego dziecka. Wkład niniejszego projektu dotyczy precyzyjnie zdefiniowanego benchmarku predykcyjnego z równoważonym, niezależnym kryterium i walidacją na odłożonych placówkach.
+
+\subsection{Model pomiarowy i informacja komplementarna}
+Niech $\theta_i$ oznacza wspólną latentną składową zachowania dziecka, a $h_i$ i $s_i$ składniki swoiste dla domu i szkoły. Przykładowy model roboczy raportów ma postać
+\begin{align}
+ X_{iP}&=\lambda_P\theta_i+\eta_P h_i+b_P+\epsilon_{iP},\\
+ X_{iT}&=\lambda_T\theta_i+\eta_T s_i+b_T+\epsilon_{iT}.
+\end{align}
+Oznaczenia $P$ i $T$ odnoszą się do rodzica i nauczyciela. Różne współczynniki odzwierciedlają różnice dostępnych obserwacji, a $b$ i $\epsilon$ dotyczą systematycznych i losowych właściwości pomiaru. Model nie zakłada, że ocena rodzica lub nauczyciela jest wartością rzeczywistą. Ponieważ informator i kontekst są tu związane ze sobą, ich efektów nie można identyfikować oddzielnie na podstawie tych dwóch raportów. Ten model wykorzystuje się do konstruowania scenariuszy symulacyjnych, a nie do indywidualnego różnicowania dzieci.
+
+Jeżeli oba raporty zawierają niezależne informacje o wspólnym kryterium lub komplementarne informacje o środowiskach, ich integracja może poprawiać predykcję. Jeśli drugi raport powiela pierwszy albo wnosi głównie szum i systematyczne przesunięcie, przewaga nie musi wystąpić. Różnica pomiędzy predykcją połączoną i jednoźródłową jest zatem wielkością wymagającą empirycznego oszacowania.
 
 \section{Cel i pytania badawcze}
 
@@ -58,12 +71,47 @@ Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady 
 
 Aby ograniczyć przeciek informacji, przewidziano dwa zabezpieczenia: osoby zbierające obserwacje kryterialne nie mają dostępu do raportów informatorów, a model jednoźródłowy wybiera się bez danych testowych. Kryterium w dwóch środowiskach wymaga porównywalnego pomiaru w obu miejscach; sama obecność dwóch raportów nie wypełnia tego warunku.
 
+\subsection{Kryterium i organizacja pomiarów}
+Docelowy wynik stanowi średnia dwóch ocen uzyskanych z niezależnych, ustalonych warunków obserwacji,
+\[
+ Y_i=\tfrac12\left(Y_{iH}+Y_{iS}\right).
+\]
+Obie oceny muszą mieć porównywalną interpretację i wspólną skalę; $H$ odpowiada domowi, $S$ szkole. Narzędzie obserwacyjne ma opisane kategorie, reguły kwalifikowania epizodów i współczynnik zgodności koderów. Osoby kodujące kryterium nie otrzymują raportów rodzica ani nauczyciela. Jeśli wspólnej skali nie da się ustalić lub jeden kontekst jest niedostępny, główna hipoteza pozostaje nierozstrzygnięta, zamiast użyć wyniku z jednego środowiska lub uśredniać nieporównywalne jednostki.
+
+Raporty i obserwacje odnoszą się do tego samego ustalonego tygodnia, z odrębnymi znacznikami czasu i dokumentacją faktycznej dostępności. Porównanie ma zatem charakter walidacji predykcyjnej niezależnego kryterium w nowych dzieciach, nie prognozy zmiany zachowania w odległej przyszłości. Przed akwizycją trzeba ustalić konkretną populację, zakres wieku, inwariancję skali i uprawnienia do pozyskania danych. Liczebność opiera się na liczbie niezależnych placówek, dzieci i współdzielonych informatorów; powtórzone obserwacje nie zwiększają automatycznie liczby niezależnych jednostek.
+
 \section{Plan analizy}
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
 
 \subsection{Prospektywna decyzja metodologiczna}
 Wybrano wspólne kryterium: średnia dwóch równoważonych wyników niezależnej obserwacji w domu i szkole, uzyskanych bez dostępu do raportów, w tym samym tygodniu. Jeśli nie ma porównywalnej skali i obu kontekstów, nie testować H1 na zastępczym wyniku. Modele regresji grzbietowej: te same bazowe współzmienne, rodzic, nauczyciel, oboje. Najlepszy model oparty na jednym źródle należy wybrać wyłącznie na danych rozwojowych w grupowych podziałach placówek, zamrozić przed testem. Główny kontrast sparowany MAE zamrożonego najlepszego modelu minus MAE modelu obu raportów na tych samych nowych dzieciach; równoważne wagi, bootstrap placówek (lub jednostek wyższego poziomu przy współdzielonych informatorach). Dodatnia dolna granica 95-procentowego przedziału wspiera H1; przyrost 0,10 SD kryterium (skala wyznaczona w rozwoju) jako roboczy cel planowania, nie próg kliniczny. Wtórnie H2 w poszczególnych środowiskach i brakujące raporty, z osobną oceną pokrycia; nie porównywać różnych populacji testowych. T01/HOLD bez zmiany. Przed akwizycją kwalifikacja narzędzi, inwariancji, praw i niezależnego kryterium; odrębność od P03, które bada niezgodność, nie predykcję.
+
+\subsection{Estymand i postępowanie modelowe}
+Dla ustalonego zbioru cech bazowych $Z_i$ porównuje się regresję grzbietową:
+\begin{align}
+ \widehat Y_{iP}&=\alpha_P+\beta_P^\top Z_i+\gamma_P^\top X_{iP},\\
+ \widehat Y_{iT}&=\alpha_T+\beta_T^\top Z_i+\gamma_T^\top X_{iT},\\
+ \widehat Y_{iPT}&=\alpha+\beta^\top Z_i+
+                    \gamma_P^\top X_{iP}+\gamma_T^\top X_{iT}.
+\end{align}
+Nieparametryzowane współzmienne i predyktory podlegają temu samemu, deklarowanemu schematowi przetwarzania. Parametry i natężenie kary dopasowuje się wyłącznie podczas rozwoju, we wspólnych podziałach grupowych i z identycznym kryterium. Transformacje (w tym standaryzacja i ewentualna imputacja dostępnych cech) są dopasowywane od nowa w każdym foldzie rozwojowym. Model jednoźródłowy $B$ wybiera się na podstawie niższego MAE rozwoju i zamraża wraz z modelem obu raportów. Odróżnia się tę praktyczną regułę od nierealistycznego wyboru lepszego modelu na podstawie wyników odłożonego testu.
+
+Dla niezależnych dzieci z kompletnym kryterium i oboma raportami definiuje się
+\[
+ d_i=|Y_i-\widehat Y_{iB}|-|Y_i-\widehat Y_{iPT}|,\qquad
+ \Delta_{\rm MAE}=E_i[d_i].
+\]
+Estymator to średnia $d_i$ w odłożonych grupach, z równymi wagami dzieci. Dodatnia wartość oznacza redukcję błędu; dodatnia dolna granica dwustronnego 95-procentowego przedziału stanowi kryterium wspierające H1. Próg 0{,}10 SD kryterium (SD określone w rozwoju) jest roboczą wartością planowania precyzji, a nie kliniczną granicą zmiany. Należy przedstawić obydwa MAE, ich różnicę w jawnych jednostkach, przedział oraz liczebności.
+
+Podział obejmuje całe placówki lub większe jednostki połączone wspólnymi nauczycielami/informatorami. Współdzielonego nauczyciela nie można traktować jako niezależnego w każdym zbiorze. Model o tym samym profilu danych nie jest testowany na tym samym dziecku, na którym uczono parametry. Statystyczną niepewność oszacowania z zamrożonymi modelami uzyskuje się przez bootstrap odłożonych niezależnych placówek; dodatkowy symulowany lub zagnieżdżony bootstrap rozwoju ocenia zmienność treningu i wyboru modelu. Przy małej liczbie grup wymagane jest warunkowe lub opisowe raportowanie.
+
+H2 dotyczy różnicy przyrostu predykcji dla kryterium dwukontekstowego i pojedynczego środowiska. Wtórnie należy dopasować osobne modele dla $Y_{iH}$ i $Y_{iS}$ w tych samych grupach rozwojowych i porównać je na tych samych kompletnych dzieciach. Porównanie wymaga zgodnych jednostek lub skali określonej w rozwoju; różne wariancje kryteriów mogą wyjaśniać różnice MAE. Jest to pytanie drugorzędowe, z odrębną niepewnością, nie reinterpretacja głównego wyniku.
+
+\subsection{Kwalifikacja syntetyczna i brakujące raporty}
+Przed ewentualnym badaniem empirycznym należy ocenić benchmark z syntetycznym generatorem raportów i niezależnym kryterium, którego prawda konstrukcyjna jest znana. Proponowane scenariusze obejmują 10, 20 lub 40 placówek, 10 lub 20 dzieci na placówkę, niski i wysoki udział wspólnej składowej zachowania, różne wariancje informatorów oraz brakujący drugi raport w 0, 15 i 35 procentach przypadków. Te liczby są wartościami do kwalifikacji, nie zatwierdzonymi liczebnościami. W scenariuszu zerowym drugi raport nie zawiera dodatkowej informacji warunkowo względem pierwszego i cech wspólnych. W scenariuszu komplementarnym raporty dostarczają informacji o składowych dwóch kontekstów. Dodatkowe warunki obejmują dominację jednego kontekstu w kryterium, zależny błąd obu raportów, przesunięcie skali i przeniesienie do nowego rodzaju placówki.
+
+Ocenia się średni błąd i pokrycie przedziału różnicy, odsetek błędnie faworyzowanych modeli w scenariuszu zerowym, niestabilność wyboru jednoźródłowego i wrażliwość na liczbę placówek. Replikacje i praktyczny efekt docelowy ustala się przed oceną niezależnych ziaren, po analizie precyzji Monte Carlo. Niepełna para raportów zmienia populację, w której można stosować model pełnej integracji. Główna ocena wykorzystuje wspólny kompletny zbiór, a wtórnie raportuje się pokrycie modelu i wydajność procedury zastępczej, gdy dostępny jest tylko jeden raport. Mechanizmy braków zależne od charakterystyki dziecka lub jakości relacji z placówką wymagają jawnej analizy wrażliwości; niedostępności nie koduje się jako niskiego natężenia zachowania.
 
 \section{Plan weryfikacji empirycznej i zakres interpretacji}
 
@@ -75,15 +123,15 @@ Rozbieżność raportów rodzica i nauczyciela nie wyklucza ich komplementarnoś
 
 \section{Wyniki}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Nie przeprowadzono symulacji ani pomiarów spełniających przedstawiony kontrakt. Przyrost predykcyjny pozostaje nierozstrzygnięty.
 
 \section{Dyskusja i ograniczenia}
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Nawet niezależna obserwacja jest obarczona błędem oraz ograniczona okresem i warunkami obserwacji. Zysk predykcyjny wobec tak zdefiniowanego kryterium nie oznacza prawdziwości wszystkich raportów ani trafności klinicznej oceny indywidualnej. Brak korzyści może wynikać z nadmiarowości drugiego raportu, niedoskonałości modelu, małej próby lub pomiaru niewykorzystującego różnic środowiskowych. P03 dotyczy samej rozbieżności; P02 opisuje zachowanie w konkretnym kontekście. Wspólny benchmark P04 stanowi oddzielne pytanie o predykcję, nie zastępuje badań tych zagadnień.
 
 \section{Wnioski}
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+Kryterium dwukontekstowe i wspólna walidacja pozwalają ocenić przyrostową informację drugiego raportu bez przecieku wyników. Ostateczna decyzja jest zależna od kwalifikacji wspólnej skali i dostępności niezależnego kryterium.
 
 \section*{Bibliografia}
 
@@ -91,6 +139,10 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 \setlength{\parskip}{5pt}
 \hangindent=1.27cm
 De Los Reyes, A., Augenstein, T. M., Wang, M., Thomas, S. A., Drabick, D. A. G., Burgers, D. E., \& Rabinowitz, J. (2015). The validity of the multi-informant approach to assessing child and adolescent mental health. \textit{Psychological Bulletin, 141}(4), 858--900. \url{https://doi.org/10.1037/a0038498}\par
+\hangindent=1.27cm
+De Los Reyes, A., Henry, D. B., Tolan, P. H., \& Wakschlag, L. S. (2009). Linking informant discrepancies to observed variations in young children's disruptive behavior. \textit{Journal of Abnormal Child Psychology, 37}, 637--652. \url{https://doi.org/10.1007/s10802-009-9307-3}\par
+\hangindent=1.27cm
+Kraemer, H. C., Measelle, J. R., Ablow, J. C., Essex, M. J., Boyce, W. T., \& Kupfer, D. J. (2003). A new approach to integrating data from multiple informants in psychiatric assessment and research: Mixing and matching contexts and perspectives. \textit{American Journal of Psychiatry, 160}(9), 1566--1577. \url{https://doi.org/10.1176/appi.ajp.160.9.1566}\par
 \hangindent=1.27cm
 Shiffman, S., Stone, A. A., \& Hufford, M. R. (2008). Ecological momentary assessment. \textit{Annual Review of Clinical Psychology, 4}, 1--32. \url{https://doi.org/10.1146/annurev.clinpsy.3.022806.091415}\par
 }
