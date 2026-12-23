@@ -7,13 +7,14 @@
 \usepackage{amsmath,booktabs}
 \usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
 \title{Kandydat: walidacja techniczna urządzeń EEG w EEG Neurolyze}
 \author{Mateusz Pomianek}
-\date{MSC-EEG-P02 | Protokół techniczny 1.1.0 | 22 grudnia 2026}
+\date{MSC-EEG-P02 | Protokół techniczny 1.2.0 | 23 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Przedstawiono projekt studium technicznego uruchomienia Muse S Athena i EEG Neurolyze w jednej konfiguracji. Główna ocena dotyczy pełnej akwizycji i odtwarzalności archiwum w sześciu z góry zaplanowanych próbach technicznych (dwie ścieżki po trzy), bez rekrutacji grupy badawczej. Ocena niezależnej dokładności czasu i amplitudy wymaga odrębnego wzorca i nie stanowi części minimalnej demonstracji. Dowody uporządkowano według jednostki, konfiguracji i poziomu walidacji. Siedem testów oprogramowania wykonano bez urządzenia. Nie przeprowadzono zaplanowanych pomiarów fizycznych.
+Przedstawiono projekt studium technicznego uruchomienia Muse S Athena i EEG Neurolyze w jednej konfiguracji. Główna ocena dotyczy pełnej akwizycji i odtwarzalności archiwum w sześciu z góry zaplanowanych próbach technicznych (dwie ścieżki po trzy), bez rekrutacji grupy badawczej. Ocena niezależnej dokładności czasu i amplitudy wymaga odrębnego wzorca i nie stanowi części minimalnej demonstracji. Dowody uporządkowano według jednostki, konfiguracji i poziomu walidacji. Siedem testów oprogramowania wykonano bez urządzenia. Nie przeprowadzono zaplanowanych pomiarów fizycznych. Dodatkowo wyprowadzono ostre granice identyfikowalności dryfu przy ograniczonym, zmiennym opóźnieniu i sprawdzono je w 45 przypadkach syntetycznych. Dla przedziału 60 s nieznana zmiana opóźnienia o 20 ms może pozorować zmianę szybkości zegara o 333 ppm.
 \end{abstract}
 
 \section{Wprowadzenie}
@@ -50,13 +51,61 @@ Wybrano minimalny zakres demonstracyjny sześciu prób w jednej konfiguracji. Do
 \subsection{Zakres wykonanych i planowanych sprawdzeń}
 W planie weryfikacji wyodrębniono trzy zadania: sprawdzenie faz akwizycji i kompletności, ustalenie mapowania kanałów oraz porównanie czasu i amplitudy z odpowiednim odniesieniem. Dla czasu liczy się możliwość skojarzenia znacznika odniesienia z odpowiadającym mu zdarzeniem zarejestrowanym przez tor. Sprawdza się zatem nie tylko średnie przesunięcie, lecz także zmianę przesunięcia w przebiegu. Dotychczasowe testy dekodera nie zawierają takich par z fizycznego stanowiska.
 
+\subsection{Identyfikowalność tempa zegara przy zmiennym opóźnieniu}
+
+Synchronizację zegarów hostów należy odróżniać od korekty opóźnienia aparatury. Dokumentacja LSL opisuje oddzielne zapisy znaczników i oszacowań offsetu, korektę dryfu oraz estymację znaczników wewnątrz odcinków bez przerw \citep{lsldocs}. Artykuł \citet{kothe2025} przedstawia model obejmujący offset zegara, stałe opóźnienie urządzenia oraz losowy składnik czasu. Sama zgodność znaczników zapisanych w dwóch plikach nie wyznacza jednak czasu fizycznego pobrania próbki. Poniższe wyprowadzenie konkretyzuje tę nieoznaczoność dla oceny p21, ale nie zakłada, że aplikacja stosuje LSL.
+
+Niech $t_i$ oznacza niezależnie zarejestrowany czas odpowiadającego zdarzenia, a $y_i$ jego obserwowany znacznik na wspólnej skali sekund. Przyjmijmy liniowy model zegara
+\[
+y_i=a+bt_i+d_i,\quad 0\le d_i\le D.
+\]
+$a$ jest offsetem łącznie ze stałymi opóźnieniami nieuwzględnionymi przez referencję, $b$ jest ilorazem tempa zegarów, $d_i$ pozostałym nieujemnym zmiennym opóźnieniem. $D$ stanowi założoną granicę uzasadnioną niezależnym pomiarem, nie wartość dostarczaną przez Muse. Uporządkowane pary $t_i<t_j$ prowadzą do nierówności
+\[
+\frac{y_j-y_i-D}{t_j-t_i}\le b \le
+\frac{y_j-y_i+D}{t_j-t_i}.
+\]
+Ostry zbiór dopuszczalnych $b$ powstaje przez przecięcie wszystkich przedziałów. Ostrość wynika stąd, że przy ustalonym $b$ istnieje jeden wspólny $a$ wtedy i tylko wtedy, gdy przedział
+\[
+[\max_i(y_i-bt_i)-D,\;\min_i(y_i-bt_i)]
+\]
+jest niepusty. Warunek ten jest równoważny ograniczeniom par. Puste przecięcie falsyfikuje model lub granicę $D$, lecz nie identyfikuje przyczyny. Dla samej pary krańcowej odczyt tempa $\widehat b=(y_n-y_1)/(t_n-t_1)$ jest obciążony o $(d_n-d_1)/(t_n-t_1)$. Przy ustalonym $D$ błąd bezwzględny jest ograniczony przez $D/(t_n-t_1)$; w ppm mnożymy przez $10^6$. Bez kalibracji $D$ nawet poprawne dopasowanie liniowe nie daje informacyjnej granicy dryfu. Wyprowadzone granice są zbiorem identyfikacji, a nie przedziałem ufności.
+
+\subsection{Diagnostyka syntetyczna i jej miejsce w protokole}
+
+Sprawdzono algorytm na iloczynie trzech zadanych dryfów ($-100$, 0, 100 ppm), trzech granic opóźnienia (1, 5, 20 ms) oraz pięciu deterministycznych przebiegów: stałym $D/2$, liniowo rosnącym od zera do $D$, malejącym, naprzemiennym (0 i $D$) i blokowym ($D$ od 25 do 35 s, zero poza nim). Dla każdego przypadku użyto 61 par referencyjnych, od 0 do 60 s, oraz offsetu 100 ms. Dane nie imitują parametrów konkretnego sprzętu. Obliczenia wykonano arytmetyką wymierną w Pythonie, bez zależności zewnętrznych. Dwa uruchomienia wygenerowały identyczne bajtowo pliki CSV. Zbadano przynależność znanej wartości dryfu do zbioru, zgodność obu krańców z istnieniem offsetu oraz wykrycie sprzecznych i zdegenerowanych danych.
+
+Kwalifikacja fizyczna wymaga identyfikacji par według niezależnego indeksu zdarzenia, zapisu czasu odniesienia i znacznika obserwowanego w tych samych jednostkach, jawnego odrzucenia nieparowalnych rekordów oraz zachowania segmentów po rozłączeniu. Nie łączy się punktów różnych epok zegara. Jeżeli granica opóźnienia ma zostać zastosowana, musi wynikać z osobnego, sprawdzalnego budżetu błędu obejmującego niepewność referencji, próbkowania i transportu; nie szacuje się jej z tych samych reszt regresji. Przy błędach dwustronnych $[-D,D]$ szerokość ograniczenia różnicowego wzrasta do $2D$. Ustalona wcześniej tolerancja tempa jest spełniona tylko wtedy, gdy cały dopuszczalny zbiór leży wewnątrz tolerancji, a inne elementy toru zostały zakwalifikowane. Jeżeli zbiór przecina granicę tolerancji, wynik jest nierozstrzygnięty. Brak referencji lub budżetu błędu oznacza brak podstaw do tego rozstrzygnięcia, nawet jeżeli zapis jest kompletny.
+
 \section{Wyniki}
+\subsection{Identyfikowalność w przypadkach syntetycznych}
+
+Znany dryf zawierał się w ostrych granicach dla wszystkich 45 przypadków, a 135 sprawdzeń istnienia offsetu dla trzech wartości tempa (oba krańce i prawda symulacyjna) dało wynik dodatni. Tabela \ref{tab:bound} przedstawia wyniki dla granicy 20 ms i dryfu zerowego. Wzrost pozornego tempa wynika wyłącznie ze zmiany opóźnienia. Dla przebiegu naprzemiennego i blokowego zbiór ma szerokość zero, ponieważ w tym szczególnym układzie pary faktycznie realizują oba krańce ograniczenia. Nie oznacza to identyfikowalności zegara przy rzeczywistym, niezweryfikowanym $D$.
+
+\begin{table}[htbp]\centering
+\caption{Przypadki syntetyczne: prawdziwy dryf 0 ppm, $D=20$ ms.}\label{tab:bound}
+\begin{tabular}{lrrr}\toprule
+Przebieg & Krańcowy [ppm] & Dolna [ppm] & Górna [ppm]\\\midrule
+Stały & 0 & -333{,}33 & 333{,}33\\
+Rosnący & 333{,}33 & 0 & 666{,}67\\
+Malejący & -333{,}33 & -666{,}67 & 0\\
+Naprzemienny & 0 & 0 & 0\\
+Blokowy & 0 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+Przy niezmiennym opóźnieniu szerokości zbioru dla 1, 5 i 20 ms wynoszą odpowiednio 33,33; 166,67 i 666,67 ppm. Przy liniowym narastaniu opóźnienia maksymalny pozorny dryf względem zadanej wartości wynosi odpowiednio 16,67; 83,33 i 333,33 ppm. To granice deterministyczne pod zadanym modelem, nie oceny rozkładu ani rzeczywistej jakości p21. Wynik wnosi konkretne kryterium oddzielenia akwizycji od pomiarowej kwalifikacji czasu, nie jest dowodem funkcjonowania urządzenia.
+
+\subsection{Dotychczasowe testy oprogramowania}
 W przypiętym kodzie Neurolyze wykonano siedem testów dotyczących kwalifikacji wejść, powtórzonych znaczników czasu i ciągłości indeksu. Wszystkie przeszły. Testy wykrywają między innymi podanie syntetycznego archiwum jako pomiaru, zachowanie zdublowanych znaczników z danych oznaczonych jako mierzone oraz rozróżnienie wadliwej ramki od przerwy w indeksie. Karta kwalifikacji M03 wskazuje brak wykonanych pomiarów dla pełnej macierzy. W odrębnej instalacji 22 grudnia 2026 r. (przypięty commit fb9191f, Python 3.12.16) odtworzono wszystkie siedem testów: 2+2+3. W tym etapie nie uruchamiano urządzenia i nie oszacowano parametrów toru fizycznego. Przypięty eksport BIDS przyjmuje wyłącznie oznaczone dane syntetyczne, więc fizycznego EEGZ nie należy traktować jako zweryfikowanego zbioru EEG-BIDS.
 
 \section{Dyskusja i ograniczenia}
 
 Zgodność kolejności pakietów nie oznacza jeszcze, że znacznik przypada w chwili fizycznego bodźca. Z kolei stwierdzenie przesunięcia czasu nie pozwala wnioskować o błędnym mapowaniu kanałów. Ocena stanowiska wymaga udokumentowania wyniku osobno dla kompletności zapisu, przypisania kanałów i odniesienia czasowego lub amplitudowego. Wniosek dotyczy dokładnie zbadanej konfiguracji, ponieważ zmiana urządzenia lub sterownika może zmienić każdy z tych elementów niezależnie.
 Przerwa powiadomień hosta może wynikać z kolejkowania, opóźnienia wywołania albo zachowania transportu. Powtórzone znaczniki mogą być skutkiem działania źródła programowego. Interpretacja ubytku próbek wymaga ustalenia semantyki liczników i mianownika. Różnica liczby rekordów z oddzielnych sesji dwóch backendów opisuje odrębne przebiegi. Kwalifikacja całej ścieżki wymaga dodatkowo sprawdzenia kanałów, powtarzalności i niezależnego pomiaru czasu. Poprawność pliku EEG-BIDS wymaga uruchomienia walidatora dla konkretnego zbioru.
+\subsection{Granice interpretacji modelu zegara}
+Założenia liniowości, poprawnego powiązania par oraz znanego zakresu zakłócenia są mocne. Przy resetach zegara, nieliniowym dryfie, błędach dopasowania zdarzeń lub błędzie referencji zbiór może być pusty albo nie obejmować rzeczywistego tempa. Model nie wyznacza opóźnienia bezwzględnego ani jakości EEG, nie rozstrzyga też o mapowaniu elektrod. Nie zwiększono liczby prób fizycznych ani nie zmieniono kryterium demonstracji. Odrębność P02 zależy od przyszłej oceny technicznej, w szczególności od stwierdzenia, czy fizyczna kwalifikacja ujawnia istotne ograniczenie wobec P01.
+
 \bibliographystyle{apalike}
 \bibliography{references}
 \end{document}
+

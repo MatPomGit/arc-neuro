@@ -7,3 +7,8 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 1.1.0 — 2026-12-22
 
 Wybrano minimalny wariant demonstracji jednej konfiguracji, sześć prób, bez rekrutacji. Rozdzielono publikację wąskiego wyniku technicznego od niezawodności populacyjnej i pełnej kwalifikacji metrologicznej. Nie wykonano pomiarów.
+
+## 1.2.0 — 2026-12-23
+
+Wyprowadzono ostry zbiór identyfikacji dryfu przy zadanej granicy zmiennego opóźnienia oraz wykonano 45 analiz syntetycznych. Nie zmieniono protokołu demonstracji, etapów ani zgód; kwalifikacja fizyczna i decyzja o odrębności otwarte.
+

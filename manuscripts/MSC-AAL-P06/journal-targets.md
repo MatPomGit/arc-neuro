@@ -56,3 +56,6 @@ Punktacja 140 dla wszystkich trzech czasopism jest odczytem wykazu 2024, nie pro
 - [Etyczne implikacje ograniczania swobody osób z otępieniem i fałszywych alertów](https://pmc.ncbi.nlm.nih.gov/articles/PMC10943503/)
 
 **Dokument ma charakter planistyczny:** nie stanowi akceptacji etycznej, wyniku badania, zgłoszenia do redakcji ani zgody na publikację GitHub Pages.
+
+### Weryfikacja instrukcji 2026-12-23
+Oficjalny [IJHCS Guide for authors](https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors): abstrakt do 250 słów; 1–7 słów kluczowych, 3–5 highlights po maks. 85 znaków; edytowalne źródła LaTeX oraz PDF przy zgłoszeniu LaTeX. Szkic polski nie jest pakietem zgłoszeniowym. PUB1 pozostaje otwarte.

@@ -1,0 +1,50 @@
+\section{Results of the Bounded Evidence Synthesis}
+
+The matrix includes six task or comparator rows from five substantive sources (one meta-analysis, two multivariate imaging studies, one parametric imaging study and one perturbation study), linked to the published correction where applicable. These are selected examples and the row count is not a literature denominator.
+
+\begin{table}[htbp]
+\centering
+\caption{Task-specific evidence and limits of transfer}
+\small
+\begin{tabular}{p{0.24\linewidth}p{0.32\linewidth}p{0.35\linewidth}}
+\toprule
+Source and contrast & Supported inference & Not identified \\
+\midrule
+\textcite{liu2024}: anxious anticipation ratings & Prediction of subjective anticipation with external specificity tests & Moralized deservingness or costly choice \\
+\textcite{wen2024}: conditioned cues and alternative states & Generalization of learned-cue discrimination; performance varies by comparator & Unique subjective experience or moral construct \\
+\textcite{garrigan2016}: moral judgment categories & Distinct task definitions; corrected cluster claims require full correction & Individual punitive disposition \\
+\textcite{kapogiannis2009}: religious statement dimensions & Associations with semantic and attributed-agent content & Effect of religiosity on harmful action \\
+\textcite{young2010}: intervention and belief information & Causal contribution of site perturbation to hypothetical judgment & Causal influence on actual cost-imposing behavior \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The bridge from threat representations to valuation}
+In the anticipation study, the model was trained on 44 participants, evaluated using a separate sample of 30 and prospectively applied to a further sample of 50 \parencite{liu2024}. The validation programme included alternative pain, anticipation and arousal tasks. The authors also identified limits concerning the type of aversive outcome and comparability of paradigms. This is evidence for a specific prediction target. None of the validation contrasts in the study operationalized moralized cost allocation.
+
+The conditioned-threat study investigated a distributed cue representation across datasets \parencite{wen2024}. In its external comparison, classification was also successful on a task eliciting subjective fear. Some later conditioning blocks differentiated threat-related cues more accurately than stimuli selected for negative emotional salience. However, the absence of a significant accuracy difference relative to a fear task does not demonstrate equivalence, and performance on alternative datasets varied. The comparison with fear challenges any interpretation of learned-cue discrimination as unique to one subjective construct. It also suggests a practical restriction for transfer: performance against selected alternatives must be established rather than assumed from the name of the model.
+
+\subsection{The bridge from social meaning to behavior}
+The moral judgment meta-analysis separated 28 qualifying experiments into tasks involving evaluation and tasks involving response decisions \parencite{garrigan2016}. The later correction addressed a software thresholding issue and revised some findings \parencite{garrigancorr2017}. The distinction between evaluating another person's action and choosing a response survives as a design distinction regardless of the anatomical revision. Thus, even a reproducible cluster difference would not answer whether endorsing an explicit moral proposition causes an avoidable cost to be selected by the same participant.
+
+\textcite{kapogiannis2009} derived dimensions using 26 participants and studied statement judgments using functional MRI in 40 different participants. The parametric analysis used coordinates of statement content and controlled visual presentation with a font-discrimination task. This separates several properties of religious propositions, but the control does not isolate a causal effect of religious as opposed to secular text with matched meaning. The result cannot establish an effect on behavior toward another person.
+
+The perturbation experiments of \textcite{young2010} compared transient interference with a site associated with belief attribution against a control site. The study found reduced reliance on the protagonist's beliefs in hypothetical judgment, especially for intended harms that did not occur. This evidence is qualitatively different from a coactivation map: the perturbation was experimentally manipulated. Its outcome nevertheless remains moral permissibility in the specified scenarios. A proposed causal chain from threat to punitive choice cannot borrow that causal result for its missing links.
+
+\subsection{Illustrative quantitative boundary}
+Table~\ref{tab:bayes} reports the calculated posterior probability of the target given a positive indicator. In the example at a base rate of $0.05$, increasing false positives from 0.1 to 0.4 reduces the posterior from 0.296 to 0.095 while sensitivity remains 0.8. The result is a mathematical consequence of the assumed rates and not a measured error of neuroimaging. None of the coded studies supplied the target-specific rates needed to estimate a posterior for moralized cost choices. A base rate for a cue presented in a conditioning paradigm cannot be substituted for prevalence of a psychological construct in an unrelated population.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Bayes calculation for hypothetical decision properties ($s=0.8$)}
+\label{tab:bayes}
+\begin{tabular}{rrrr}
+\toprule
+Base rate $\pi$ & $f=0.1$ & $f=0.2$ & $f=0.4$ \\
+\midrule
+0.05 & 0.296 & 0.174 & 0.095 \\
+0.20 & 0.667 & 0.500 & 0.333 \\
+0.50 & 0.889 & 0.800 & 0.667 \\
+\bottomrule
+\end{tabular}
+\end{table}

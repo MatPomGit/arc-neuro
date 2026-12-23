@@ -21,3 +21,7 @@ W katalogu manuskryptu uruchom `latexmk -norc -pdf main.tex`. Bank odtworzysz pr
 [Model hierarchiczny](analysis_model.py) generuje ślad posterior z tabeli prób przygotowanej zgodnie z protokołem. Do dopasowania utwórz oddzielne środowisko i zainstaluj `pip install -r requirements-model.txt`. Polecenie `python -B analysis_model.py proby.csv model.nc` uruchamia estymację. Wersja ArviZ zachowuje zgodność formatu InferenceData z PyMC. Test regresyjny obejmuje znaki i wagi kontrastu, a kalibracja całego dopasowania stanowi bramkę przed rekrutacją.
 
 W 48 scenariuszach po 1200 replikacji (ziarno 27112026) dla latentnego efektu 0,20 i N=640 odsetek dodatnich rozstrzygnięć wyniósł 88,8% przy 15% MCAR i mniejszej zmienności pozycji oraz 76,2% przy 30% MCAR i większej zmienności. Przy efekcie 0,35 i N=480 odpowiadające wartości wyniosły 100,0% i 98,6%. Wyniki nie uzasadniają zamrożenia liczebności przed pilotażem i kalibracją modelu głównego.
+
+## Wersja 1.1.0
+
+Analiza skali probitowej: `python analysis_sdt_scale.py` odtwarza 36 komórek hipotetycznych; `python -B -m unittest test_sdt_scale.py` sprawdza tożsamość całkowaniem numerycznym i kontrprzykład dla H3. Nie jest to kwalifikacja mocy ani walidacja empiryczna.

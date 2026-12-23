@@ -1,5 +1,17 @@
-\section{Proposed Model}
+\section{Proposed Process Model}
 
-A proposed process-level sequence connects anticipated uncertainty, state arousal, learned self-evaluation, moralized deservingness, social attribution and a specific choice about avoidable costs. Each step could occur independently, and the full chain has not been empirically established.
+Let $U$ denote the manipulated uncertainty of a future outcome, $A$ the intensity of anticipatory distress, $M$ an explicit judgment of deservingness, and $Y$ a choice between matched actions that differ in avoidable cost. Let $B$ represent information about the actor's beliefs and intentions, $F$ the religious or secular framing of a proposition, and $V$ the independently rated consequences and instrumental utility of each choice. These are operationally separate variables. In particular, $Y$ denotes an experimental choice, not a latent personality trait or real-world aggressive behavior.
 
-Competing explanations are important. Moral norms may be primarily socially acquired, with little incremental contribution from acute threat physiology. Empathic appraisal may instead promote relief of others' burdens. Religiously framed stimuli may differ in semantics or familiarity, not in a religion-specific mechanism. Predictors require independent validation rather than post hoc brain-region storytelling.
+A candidate bridge specifies $U\to A\to M\to Y$. The neural measures $Z_A$ and $Z_B$ are indicators associated with the corresponding tasks, not replacements for the variables $A$ and $B$. Three accounts give different predictions:
+
+\begin{enumerate}
+\item \textbf{Threat-dependent valuation.} Increasing uncertainty changes distress and, in turn, the valuation of an otherwise unnecessary cost. A direct effect of uncertainty on choice alone is not evidence that distress mediates it.
+\item \textbf{Norm and intention attribution.} Information about the agent's belief and the norm determines the reaction to an action independently of incidental uncertainty. Framing effects may track the content of learned norms rather than arousal.
+\item \textbf{General task demand.} Attention, response difficulty or semantic complexity produces correlated activity in several tasks and may affect performance. Neural associations disappear after matched nonmoral controls or fail to generalize to held-out independently measured choices.
+\end{enumerate}
+
+A parsimonious prospective model for repeated binary choices is
+\begin{equation}
+\operatorname{logit} P(Y_{ij}=1)=\alpha+u_i+v_j+\beta_U U_{ij}+\beta_B B_{ij}+\beta_F F_{ij}+\beta_V V_{ij},
+\end{equation}
+where $i$ denotes a participant, $j$ denotes an independently varied vignette, and $u_i,v_j$ are intercepts accounting for repeated observations. The first model estimates total associations or randomized-condition effects without adjusting for the post-manipulation ratings $A$ and $M$. A separate descriptive model may add those ratings. Interpreting their coefficients as causal mediation would require further assumptions about confounding and measurement, including that relevant mediator-outcome confounders are not themselves induced by the manipulation. Neural predictors would enter a subsequent, preregistered out-of-sample prediction comparison with this behavioral baseline. No parameters are estimated in the present critical synthesis.

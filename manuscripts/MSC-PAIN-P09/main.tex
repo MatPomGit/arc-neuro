@@ -9,17 +9,20 @@
 \usepackage[hidelinks]{hyperref}
 \title{Polityki decyzyjne zależne od odpowiedzialności sprawcy}
 \author{Mateusz Pomianek}
-\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
+\date{Szkic naukowy, wersja 1.2.0 | 23 grudnia 2026}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
-Ocena odpowiedzialności sprawcy może zmieniać sposób reagowania na wyrządzoną szkodę, niezależnie od jej wielkości. Rozróżniono decyzje o sankcji, naprawieniu szkody, wsparciu pokrzywdzonego i wsparciu sprawcy. Zaproponowano porównanie czterech polityk wyboru w symulacji oraz warunkowy eksperyment winietowy w układzie intencja $\times$ szkoda $\times$ możliwość naprawy. Głównym estymandem jest marginalna różnica prawdopodobieństwa wyboru sankcji między działaniem zamierzonym i nieumyślnym, przy równych wagach poziomów szkody i możliwości naprawy. Zdefiniowano model probabilistyczny, warunki identyfikowalności strategii, zasady walidacji winiet i plan analizy uwzględniający powtarzane wybory uczestników. Praca dotyczy metodologii rozróżniania reakcji moralnych; nie przedstawia wyników empirycznych.
+Ocena odpowiedzialności sprawcy może zmieniać sposób reagowania na wyrządzoną szkodę, niezależnie od jej wielkości. Rozróżniono decyzje o sankcji, naprawieniu szkody, wsparciu pokrzywdzonego i wsparciu sprawcy. Zaproponowano porównanie czterech polityk wyboru w symulacji oraz warunkowy eksperyment winietowy w układzie intencja $\times$ szkoda $\times$ możliwość naprawy. Głównym estymandem jest marginalna różnica prawdopodobieństwa wyboru sankcji między działaniem zamierzonym i nieumyślnym, przy równych wagach poziomów szkody i możliwości naprawy. Zdefiniowano model probabilistyczny, warunki identyfikowalności strategii, zasady walidacji winiet i plan analizy uwzględniający powtarzane wybory uczestników. Wyprowadzono warunek niezmienności względnych szans reakcji stale dostępnych względem rozwiązania neutralnego oraz kontrprzykład, w którym interakcja H2 wynika z konkurencji opcji, mimo stałej wartości naprawy. Praca dotyczy metodologii rozróżniania reakcji moralnych; nie przedstawia wyników empirycznych.
 \end{abstract}
 
 \section{Wprowadzenie}
 Reakcje społeczne na wyrządzoną krzywdę mogą mieć różne funkcje. Sankcja może służyć wyrażeniu dezaprobaty, realizacji zasady odpłaty albo ograniczeniu przyszłych naruszeń. Naprawienie szkody może przywracać utracone zasoby, a pomoc osobie pokrzywdzonej zaspokajać jej potrzeby niezależnie od odpowiedzialności sprawcy. Wybór sankcji nie dowodzi zatem, że respondent przypisuje cierpieniu wartość samą w sobie, podobnie jak współczucie wobec sprawcy nie implikuje rezygnacji z odpowiedzialności.
 
 Cushman (2008) w badaniach nad sądem moralnym rozdzielił wpływ stanu umysłu sprawcy oraz jego związku przyczynowego ze szkodliwym następstwem. Znaczenie tych informacji zależało od rodzaju ocenianej reakcji. Carlsmith i in. (2002) eksperymentalnie różnicowali przesłanki odpłaty i odstraszania, wskazując na potrzebę badania faktycznego wyboru zamiast opierania się wyłącznie na deklarowanych motywach. Gromet i Darley (2009) badali współistnienie potrzeb odpłaty i naprawienia szkód, w tym znaczenie tego, na której stronie zdarzenia koncentruje się obserwator. W świetle tych badań sama zależność sankcji od intencji nie stanowi oryginalnego odkrycia.
+
+Istotny jest sposób operacjonalizacji reakcji. Eksperyment 2 Cushmana (2008, s.~361--364) wykorzystywał odrębne skale dopuszczalności czynu i wymiaru kary, a nie wybór spośród alternatywnych działań. W badaniu 3 Carlsmitha i in. (2002, s.~292--294) uczestnicy oceniali hipotetyczny przydział zasobów oraz wymiar kary; odpowiedzi dotyczyły przypisanych scenariuszy, nie rzeczywistej realizacji sankcji. Gromet i Darley (2009, badanie 3) powiązali wybór sankcji z ukierunkowaniem uwagi na strony zdarzenia. W niniejszym projekcie zmienna wynikowa opisuje względną preferencję w zdefiniowanym menu. Wysoka ocena zasadności sankcji może współistnieć z wyborem naprawy, gdy respondent ma prawo wskazać tylko jedną reakcję. Z tego względu nie należy zamieniać skali ocen na częstość wyborów bez modelu wiążącego oba pomiary.
 
 Wkładem proponowanej pracy jest porównanie przewidywań konkurencyjnych, jawnie ograniczonych polityk wyboru w tym samym zbiorze scenariuszy, połączone z oceną roli realnej dostępności naprawy. Podejście nawiązuje do programu ARC-PAIN, ale różni się od MSC-PAIN-P06, dotyczącego dynamiki sieci agentów, oraz od MSC-PAIN-P03, dotyczącego religijności i delegowania sankcji. Nie zakłada się uniwersalnej sekwencji od cierpienia własnego do karania innych.
 
@@ -49,6 +52,36 @@ Wstępny projekt obejmuje wszystkie osiem kontekstów w równych proporcjach. Pa
 
 Na danych syntetycznych dopasowuje się modele o jawnej liczbie parametrów, z regularyzacją dobieraną wyłącznie w zbiorze rozwojowym. Porównanie wykorzystuje stratę logarytmiczną dla wyboru rzeczywiście dostępnej opcji i macierz odzyskania rodziny generatora na niezależnych ziarnach. Raportuje się także wyniki modelu zerowego, niejednoznaczne przypisania i różnicę między odzyskiwaniem parametrów a zdolnością przewidywania wyborów. Symulacja może wykazać rozróżnialność sformalizowanych modeli przy określonych założeniach, lecz nie prawdziwość któregokolwiek modelu u ludzi.
 
+\subsection{Identyfikowalność strukturalna i konkurencja opcji}
+Niech $w_k(x)=\exp(U_k(x))$ oraz $A(I,H)=w_s+w_v+w_a+1$ oznaczają sumę wag czterech reakcji stale dostępnych. W najprostszym modelu, w którym samo udostępnienie naprawy nie zmienia użyteczności pozostałych reakcji, dla $k\neq r$ zachodzi
+\[
+ p_k(I,H,1)=p_k(I,H,0)\frac{A(I,H)}{A(I,H)+w_r(I,H,1)}.
+\]
+Prawdopodobieństwo sankcji może zatem spaść po udostępnieniu naprawy mimo niezmiennej użyteczności sankcji. Zmiana prawdopodobieństwa jest własnością menu, a nie bezpośrednim pomiarem zmiany motywu. Jednocześnie iloraz względem braku działania spełnia
+\[
+ \log\frac{p_k(I,H,R)}{p_n(I,H,R)}=U_k(I,H,R),\qquad k\ne r.
+\]
+Zachowanie tych ilorazów przy zmianie $R$ stanowi konkretną, sprawdzalną restrykcję modelu bez kontekstowej zmiany użyteczności. Naruszenie restrykcji jest zgodne ze zmianą względnych preferencji lub heterogenicznością wyborów. Nie identyfikuje samo w sobie procesu psychologicznego: własność dotyczy modelu warunkowego, a mieszanie po osobach o różnych użytecznościach może naruszyć ją nawet wtedy, gdy obowiązuje u każdej osoby.
+
+Można rozważyć trzy parametryzacje w tej samej skali: $U_s=\alpha_s+\beta_I I$ (polityka intencji), $U_s=\alpha_s+\beta_H H$ (polityka szkody) oraz zmianę $U_k=\alpha_k+\gamma_kR$ dla $k\ne r,n$ (reakcja na kontekst naprawy). Kontrasty logarytmu szans względem $n$ izolują $\beta_I$ i $\beta_H$ przy niezależnym skrzyżowaniu czynników. Dla naprawy obserwuje się wyłącznie warunek $R=1$: jeśli $U_r=\alpha_r+\gamma_rR$, dane identyfikują sumę $\alpha_r+\gamma_r$, nie oba składniki. Każda para $(\alpha_r+c,\gamma_r-c)$ daje identyczny rozkład wyborów, niezależnie od liczebności. W modelu porównawczym należy zatem zastosować jeden parametr naprawy w dostępnym menu. Polityka zerowa jest równoważna polityce reagującej na naprawę wyłącznie maską, jeśli wagi wszystkich dostępnych opcji są jednakowe. Rozróżnialność pozostałych modeli wymaga niezerowych, różnicujących efektów i dostatecznej informacji w komórkach; nie dotyczy jednoznacznego odtworzenia intencji konkretnego uczestnika.
+
+\paragraph{Kontrprzykład interpretacyjny.}
+Przyjęto ilustracyjnie wagi $w_s=2^I$, $w_v=2^H$, $w_a=w_n=w_r=1$. Nie ma w tym modelu efektu dostępności naprawy w żadnej użyteczności ani efektu intencji w użyteczności naprawy. Dokładne wartości pochodzą z normalizacji wag, a nie dopasowania do danych.
+\begin{center}
+\begin{tabular}{ccc|cc}
+$I$ & $H$ & $R$ & $p_s$ & $p_r$\\\hline
+0&0&0&1/4&0\\
+0&0&1&1/5&1/5\\
+0&1&0&1/5&0\\
+0&1&1&1/6&1/6\\
+1&0&0&2/5&0\\
+1&0&1&1/3&1/6\\
+1&1&0&1/3&0\\
+1&1&1&2/7&1/7
+\end{tabular}
+\end{center}
+Po uśrednieniu po szkodzie wzrost wyboru naprawy po jej udostępnieniu jest większy w warunku nieumyślnym o $(1/30+1/42)/2=1/35$, czyli około 2,86 punktu procentowego. Kierunek H2 występuje pomimo braku zmiany wartości naprawy. W tych samych warunkach iloraz sankcji względem braku działania wynosi zawsze $2^I$. Ten przykład wykazuje, że pomocnicza analiza samego wyboru naprawy, nawet ograniczona do $R=1$, nie stanowi testu mechanizmu psychologicznego: konieczne jest porównanie względem opcji neutralnej oraz sprawdzenie modelu menu. H2 zachowuje wartość deskryptywną jako kontrast polityki wyboru. Nie jest samodzielnym dowodem wzrostu empatii ani preferencji restytucji. Obliczenie algebraiczne stanowi przygotowanie do kwalifikacji T01, nie wynik planowanego benchmarku T02.
+
 \subsection{Warunkowy eksperyment winietowy}
 Planowany drugi etap ma układ $2\times2\times2$. Każda rodzina winiet ma osiem wersji wynikających z trzech manipulacji; jedna osoba widzi jedną wersję danej historii. Rodziny obejmują codzienne, możliwe do opisania szkody, np. uszkodzenie przedmiotu lub doprowadzenie do niepotrzebnego kosztu. Nie przedstawia się niebezpiecznych lub stygmatyzujących materiałów bez uzasadnienia. Przydział wersji jest zrównoważony między uczestnikami, a kolejność rodzin jest losowana. Proponowany punkt wyjścia to 16 krótkich rodzin (dwie próby na komórkę na uczestnika w zrównoważonym zestawie); ostateczną liczbę należy uzgodnić na podstawie pilotażu i symulacji mocy, nie na podstawie wyników badania głównego.
 
@@ -69,8 +102,9 @@ H2 dotyczy różnicy zmian prawdopodobieństwa naprawy po udostępnieniu opcji m
 \section{Dyskusja i ograniczenia}
 Między eksperymentalnym wyborem sankcji a dyspozycją do zadawania cierpienia nie ma bezpośredniej równoważności. H1 dotyczy reakcji na konkretne, kontrolowane informacje w winiecie, nie stałej cechy osoby. Analogicznie, zwiększenie częstości naprawy po udostępnieniu tej możliwości może być zmianą struktury decyzji, a nie wzrostem empatii. Scenariusze hipotetyczne nie odtwarzają kosztów rzeczywistego działania ani wszystkich uwarunkowań odpowiedzialności. Wnioskowanie uogólnione wymaga odrębnego sprawdzenia różnych rodzin historii i populacji.
 
-Wynik symulacji może pokazać, że modele są równoważne dla planowanych scenariuszy albo że prostszy model przewiduje równie dobrze. Takie rozstrzygnięcie wyznacza granice projektu przed rekrutacją. Proponowany układ pozwala zbadać zależność wyboru od intencji przy kontrolowanej szkodzie, a nie wyprowadzać wniosków o normach moralnych, traumie czy religijności bez odpowiednich pomiarów. Nie przeprowadzono dotychczas symulacji P09 ani badania z udziałem uczestników.
+Wynik symulacji może pokazać, że modele są równoważne dla planowanych scenariuszy albo że prostszy model przewiduje równie dobrze. Takie rozstrzygnięcie wyznacza granice projektu przed rekrutacją. Proponowany układ pozwala zbadać zależność wyboru od intencji przy kontrolowanej szkodzie, a nie wyprowadzać wniosków o normach moralnych, traumie czy religijności bez odpowiednich pomiarów. Kontrprzykład algebraiczny nie jest pełną symulacją odzyskiwania modeli P09. Nie przeprowadzono dotychczas tego benchmarku ani badania z udziałem uczestników.
 
+\begin{samepage}
 \section*{Bibliografia}
 {\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \hangindent=1.27cm
@@ -78,6 +112,7 @@ Carlsmith, K. M., Darley, J. M., \& Robinson, P. H. (2002). Why do we punish? De
 \hangindent=1.27cm
 Cushman, F. (2008). Crime and punishment: Distinguishing the roles of causal and intentional analyses in moral judgment. \textit{Cognition, 108}(2), 353--380. \url{https://doi.org/10.1016/j.cognition.2008.03.006}\par
 \hangindent=1.27cm
-Gromet, D. M., \& Darley, J. M. (2009). Punishment and beyond: Achieving justice through the satisfaction of multiple goals. \textit{Law \& Society Review, 43}(1), 1--37. \url{https://doi.org/10.1111/j.1540-5893.2009.00365.x}\par
+Gromet, D. M., \& Darley, J. M. (2009). Punishment and beyond: Achieving justice through the satisfaction of multiple goals. \textit{Law \& Society Review, 43}(1), 1--38. \url{https://doi.org/10.1111/j.1540-5893.2009.00365.x}\par
 }
+\end{samepage}
 \end{document}

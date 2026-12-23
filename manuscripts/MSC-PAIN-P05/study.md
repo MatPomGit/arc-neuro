@@ -15,7 +15,7 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 
 ## Współdzielone zasoby badawcze
 
-W ocenie swoistości i twierdzeń o mechanizmach P01 punktem odniesienia są [macierz literatury](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) oraz [weryfikacja cytowań](../../docs/arc-pain/legacy/research/citation_verification.csv). [Macierz kontrast × konstrukt](evidence_matrix.csv) jest szablonem: nie stanowi niezależnego zbioru walidacyjnego P10. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
+W ocenie swoistości i twierdzeń o mechanizmach P01 punktem odniesienia są [macierz literatury](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) oraz [weryfikacja cytowań](../../docs/arc-pain/legacy/research/citation_verification.csv). [Macierz kontrast × konstrukt](evidence_matrix.csv) zawiera sześć zakodowanych kontrastów z pięciu źródeł: nie stanowi niezależnego zbioru walidacyjnego P10. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
 
 ## Stanowisko badawcze
 
@@ -35,6 +35,6 @@ Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytori�
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
 
-## Stan realizacji (2026-12-05)
+## Stan realizacji (2026-12-23)
 
-Szkic krytycznej syntezy; macierz dowodowa jest szablonem bez rekordów. P10 waliduje rubrykę, nie zastępuje syntezy P05. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Uzupełnienie macierzy kontrast × konstrukt, weryfikacja źródeł. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+Manuskrypt 1.0.0: ukierunkowana krytyczna synteza pięciu publikacji i sześć kontrastów. Korektę metaanalizy Garrigana zidentyfikowano, ale nie odczytano pełnej treści; ograniczono wnioski do taksonomii zadań i problemu progowania. Przed osobną publikacją: niezależna weryfikacja ekstrakcji, poszerzenie kwerendy i GO wkładu. P10 waliduje rubrykę, nie zastępuje syntezy P05. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](ROADMAP.md). Uzupełnienie macierzy kontrast × konstrukt, weryfikacja źródeł. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.

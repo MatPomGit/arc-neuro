@@ -19,3 +19,6 @@ T04/E4: doprecyzowano odroczony pomiar eksploracyjny, równoważenie kolejności
 ## 2026-12-03: 0.1.4 (szkic)
 
 Uzupełniono opis kontrastu R/W/S w main.tex zgodnie z protokołem T03, bez zmiany hipotez, estymandów, statusu naukowego ani zgód.
+
+## 0.1.5 — 2026-12-23
+- Rozbudowano teorię i planistyczną symulację mocy koniunkcji; bez zmiany statusu i hipotez.

@@ -31,18 +31,29 @@
   "outcomes": {
     "primary": {
       "name": "Błąd komisji w próbach no-go",
-      "unit": "iloraz szans i marginalne prawdopodobieństwo",
-      "definition": "Zmiana prawdopodobieństwa błędu komisji w kolejnych blokach, z mianownikiem liczby prób no-go."
+      "unit": "marginalna różnica prawdopodobieństwa: nachylenie projekcji liniowej po sześciu blokach",
+      "definition": "Średnia po osobach z S_i=sum(w_j Y_ij/10), czas x_j=(j-1)/5, w_j=(x_j-średnia x)/sum kwadratów odchyleń; różnica blok 6 minus 1 jako wynik uzupełniający. Wybór prospektywny do odbioru, poprzedni GLMM jako wrażliwość."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Samoocena zmęczenia",
+        "unit": "0–10",
+        "definition": "Sparowana różnica przed i po zadaniu; H2 warunkowo po H1."
+      },
+      {
+        "name": "Pominięcia go, mediana i zmienność RT",
+        "unit": "proporcja, ms, współczynnik względny",
+        "definition": "Eksploracyjne; H3 wrażliwości z uwzględnieniem kontekstu snu, kofeiny i pory dnia."
+      }
+    ]
   },
   "analysis": {
     "methods": [
-      "Dwumianowy model mieszany: numer bloku, intercept uczestnika i rozważane nachylenie losowe; 95% PU; ocenić nieliniowość czasu wykonywania zadania.",
-      "Zmęczenie modelować oddzielnie; sen, kofeina, pora dnia i jakość techniczna jako ustalone współzmienne; kontrola wielokrotności dla wyników dodatkowych.",
-      "Zachowano główny estymand czasu wykonywania SART, nie przyczynowego efektu zmęczenia. Preferowany pilotaż 20 osób: sześć bloków po 100 prób z 10 losowo rozmieszczonymi no-go na blok, identyczny harmonogram i krótka ocena stanu między blokami, po oddzielnym treningu. Czasy i przerwy wymagają oceny tolerancji i aparatury. Główny model dwumianowy mieszany z liniowym numerem bloku i interceptem osoby; raportować także marginalną różnicę prawdopodobieństwa między blokiem 6 i 1. Roboczy cel planowania to 0,05 wzrostu ryzyka końcowego względem początkowego, nie próg kliniczny. Model kategorialnego bloku, pominięcia go, RT oraz subiektywne zmęczenie jako analizy uzupełniające; praktyka i nuda pozostają alternatywami, bez twierdzenia o ich oddzieleniu przez sam trend. Finalne N wielokrotność 20 po symulacji przy różnych częstościach bazowych, zależności i rezygnacji. Nie dobierać liczby bloków według kierunku efektu pilotażu."
+      "Prospektywny wybór do odbioru: liniowy kontrast marginalnego ryzyka z uczestnikiem jako jednostką niezależną oraz dwustronny 95% PU t dla kompletnej trajektorii. GLMM z interceptem i, jeżeli identyfikowalny, losowym nachyleniem oraz kategorialny blok jako analiza wrażliwości. Nie dobierać modelu według istotności.",
+      "Kwalifikacja syntetyczna 156 konfiguracji × 2000 replik: warunkowe N=60,140,220 dla efektu 0,05; MNAR nie spełnia kryterium w zakresie do 260, nieadekwatność selekcji pełnych sesji. N niezatwierdzone.",
+      "Pilotaż 20 osób, 6 × 100 prób (10 no-go na blok); proponowane 250 ms bodziec i 900 ms maska, stała długość próby, 15 s ocena stanu, osobny trening; kwalifikacja aparatury i tolerancji przed zamrożeniem. Raport braków i granic skończonej próby; nie kodować braków jako sukcesu."
     ],
-    "validation": "Pilotaż długości i liczby bloków; liczebność z symulacji mocy lub precyzji, kryteria jakości i zatwierdzenie etyczne."
+    "validation": "Syntetyczna kwalifikacja kontrastu, nie walidacja empiryczna ani moc GLMM; analysis/design_results.csv, analiza kodu w analysis/sart_design.py. Oddzielny pilotaż, właściwe zgody i odbiór protokołu wymagane."
   },
   "evidence": {
     "empirical_results": "not_available",

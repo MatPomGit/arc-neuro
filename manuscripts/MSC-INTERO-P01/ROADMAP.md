@@ -25,3 +25,5 @@ Decyzja projektowa 2026-12-13: OLS HC3, r częściowe 0,15, scenariusz 440 + 20,
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+**Diagnostyka lokalna 23.12:** T01/T03: dokładny kontrprzykład 81 komórek (kod i CSV w analysis/), porównanie z badaniem Desdentado i wsp. (2023). Nie kwalifikuje skal i nie zmienia statusu T01–T06. Przed GO konieczny dalszy audyt źródeł, praw do skal i procedury.

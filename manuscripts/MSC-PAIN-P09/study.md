@@ -44,3 +44,7 @@ Szkic winiet intencja × szkoda × naprawa; brak osobnej symulacji P09 oraz goto
 ## Doprecyzowanie koncepcyjne (2026-12-22)
 
 [Manuskrypt](main.tex) określa model wyboru wielomianowego z maską opcji, cztery konkurencyjne polityki, warunek nierozróżnialności, zrównoważony projekt winiet i formalną marginalną różnicę ryzyka sankcji. Kandydackie parametry symulacji i liczba rodzin winiet wymagają zamrożenia po kwalifikacji. H1/H2, stan IDEA_REVIEW, zależności T01–T05 i brak zgód/wyników pozostają bez zmian.
+
+
+## 2026-12-23: kwalifikacja strukturalna T01
+Wyprowadzono niezmienność warunkowych szans względem braku działania przy samej zmianie menu, równoważność dwóch parametrów naprawy (identyfikowalna tylko ich suma) oraz kontrprzykład H2: różnica 1/35 przy stałej wartości naprawy. Osiem dokładnych komórek w main.tex; nie jest to benchmark T02 ani wynik empiryczny. Modele mieszane wymagają oddzielnej kontroli heterogeniczności. H1/H2, N, IDEA_REVIEW, bramki T01–T05 i decyzja GO pozostają niezmienione.

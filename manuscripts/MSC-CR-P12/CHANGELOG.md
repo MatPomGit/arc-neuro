@@ -3,3 +3,7 @@
 ## 2026-11-29: punkt odniesienia dokumentacji
 
 Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-CR-P12). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+## 2026-12-23: 1.1.0
+
+Rozwinięcie interpretacji czułości, kryterium i standaryzacji; przykład analityczny 36 komórek, niezależne całkowanie. Status IDEA_REVIEW, H1–H4 i plan liczebności bez zmian.

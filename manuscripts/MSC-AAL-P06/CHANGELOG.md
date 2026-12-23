@@ -22,3 +22,6 @@ Usunięto literalne sekwencje nowego wiersza i poprawiono zapis procentu w kryte
 
 ## 0.1.4 (2026-12-13): decyzja T4
 Wybrano równoważony RD i GLMM jako wrażliwość, cele 10 p.p. i 0,4 punktu, warunkowo 160 i 320 randomizowanych oraz dwa pilotaże po 20; zachowano hierarchię i otwarte wymagania walidacyjne.
+
+## 0.1.5 (2026-12-23): interpretacja skutków eskalacji
+Rozbudowano teorię detekcji sygnałów, model ważonej straty i granice przy brakach. 48 ilustracji obliczono dokładnie, bez danych empirycznych. Statusy T1–T5, H1/H2, plan liczebności i hierarchia bez zmian.

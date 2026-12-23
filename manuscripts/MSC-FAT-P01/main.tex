@@ -5,31 +5,36 @@
 \usepackage{lmodern}
 \usepackage{geometry}
 \usepackage{microtype}
-\usepackage{booktabs}
+\usepackage{booktabs,amsmath}
 \usepackage[hidelinks]{hyperref}
 \geometry{margin=26mm}
 \setlength{\parskip}{0.55em}
 \setlength{\parindent}{0pt}
 \title{Dynamika zmęczenia poznawczego a efektywność uwagi podtrzymywanej i kontrola wykonawcza u młodych dorosłych}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 1.0.0  | 28 listopada 2026}
+\date{Projekt badania, wersja 1.1.0 | 23 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
 \textit{Cognitive Fatigue Dynamics, Sustained Attention Performance, and Executive Control in Young Adults}
 \end{center}
 \begin{abstract}
-Projekt zakłada analizę zmian subiektywnego zmęczenia poznawczego i behawioralnych wskaźników uwagi podtrzymywanej podczas powtarzanego zadania u osób w wieku 18--30 lat. Badanie online z pomiarem powtarzanym ma umożliwić rozdzielenie efektu czasu wykonywania zadania od indywidualnych różnic w zmęczeniu. Głównym estymandem będzie zmiana prawdopodobieństwa błędu hamowania odpowiedzi pomiędzy kolejnymi blokami przy wykorzystaniu z góry wybranego zadania SART. Dodatkowo analizowane będą zmienność czasu reakcji i deklarowane zmęczenie.
-
-\textbf{Status:} prospektywny szkic naukowy (\texttt{IDEA\_REVIEW}); nie przeprowadzono badania, nie uzyskano wyników ani zatwierdzenia etycznego.
+Przedmiotem projektu jest współzmienność zmęczenia poznawczego i wykonania zadania uwagi podtrzymywanej (Sustained Attention to Response Task, SART) u młodych dorosłych. W planowanym badaniu z sześcioma blokami zadania rozróżniono błędy komisji, pominięcia, czas poprawnej reakcji i ocenę stanu zmęczenia. Dotychczasowy plan doprecyzowano przez zdefiniowanie głównego kontrastu: liniowej projekcji marginalnej trajektorii prawdopodobieństwa błędu komisji, z uczestnikiem jako jednostką niezależną. Przeprowadzono kwalifikację obliczeniową estymatora w 156 konfiguracjach po 2000 replik syntetycznych. Przy wzroście ryzyka o 5 punktów procentowych najniższe liczebności spełniające przyjęte kryterium mocy wyniosły warunkowo 60, 140 i 220 w trzech profilach bez selektywnych rezygnacji. W scenariuszu selekcji zależnej od nieobserwowanego nachylenia trajektorii próba pełnych sesji była obciążona; zwiększanie liczebności do 260 nie rozwiązywało problemu. Wyprowadzono także granice brakujących wyników bez imputacji zerowej. Symulacja uzasadnia warunkową decyzję projektową, lecz nie potwierdza hipotez psychologicznych ani trafności nowego wariantu zadania. Projekt pozostaje prospektywny: pomiarów uczestników nie przeprowadzono.
 \end{abstract}
-\tableofcontents
+
 \section{Wprowadzenie i uzasadnienie}
+Zmęczenie poznawcze można ujmować jako subiektywny stan związany z wysiłkiem i odczuwaną trudnością dalszego działania, podczas gdy pogorszenie wykonania zadania jest mierzalną właściwością zachowania. Utrzymywanie gotowości do selekcji i wykonania reakcji wymaga działania procesów uwagowych oraz kontroli wykonawczej. Ograniczony zasób czasu i konkurencja pomiędzy procesami mogą powodować zmianę wykonania bez równoległej zmiany deklarowanego zmęczenia. Dlatego nie należy definiować zmęczenia przez liczbę błędów, a następnie wykorzystywać te same błędy jako jego niezależny dowód.
 
-W doświadczeniu z długotrwałym wykonywaniem zadania Boksem i współautorzy (2005) opisali pogorszenie wykonania oraz zmiany wskaźników uwagi. Robertson i współautorzy (1997) przedstawili zadanie SART jako behawioralną operacjonalizację uchybień uwagi podtrzymywanej. Błędy reakcji w próbach no-go mogą odzwierciedlać również kryterium odpowiedzi i kompromis między szybkością a poprawnością, dlatego interpretacja uwzględni czasy reakcji i pominięcia.
+\subsection{Uwaga podtrzymywana a upływ czasu}
+Boksem i współautorzy (2005) badali siedemnaście osób w wieku 18--26 lat, które wykonywały trwające trzy godziny zadanie selekcji wzrokowej w warunkach laboratoryjnych. Raportowali zarówno zmiany wyników behawioralnych, jak i wskaźników elektrofizjologicznych. Technika, obciążenie i długość ich zadania różnią się od zaplanowanego SART. Wyniki uzasadniają badanie dynamiki wykonania i stanu subiektywnego, lecz nie stanowią bezpośredniej kalibracji proponowanej krótkiej sesji online ani podstawy założenia określonej wielkości efektu.
 
-Uwaga podtrzymywana obejmuje utrzymywanie gotowości do detekcji i adekwatnej reakcji w czasie. Zmęczenie poznawcze ma wymiar subiektywny, podczas gdy spadek sprawności jest obserwacją behawioralną; te dwa wymiary nie muszą zmieniać się równolegle. Powtarzalne zadania mogą generować efekt czasu wykonywania zadania (time-on-task), ale podobne zmiany mogą wynikać także z nudy, spadku motywacji, uczenia lub strategii szybkość--trafność. W zadaniu SART częsta reakcja na bodźce go i rzadka konieczność jej zahamowania przy no-go pozwalają badać podtrzymywanie uwagi oraz komponent kontroli hamowania. Nie należy mieszać metryk SART z metrykami PVT bez osobnego protokołu.
-Robertson i współautorzy (1997) opisują zadanie wymagające powstrzymania częstej reakcji w próbach bez odpowiedzi. Z kolei Boksem i współautorzy (2005) zaobserwowali zmiany wykonania i wskaźników ERP w przebiegu długotrwałego zadania. Zestawienie tych prac motywuje pomiar zachowania w czasie, ale nie utożsamia błędów SART ze wskaźnikami ERP. W projekcie deklarowane zmęczenie i wynik zadania to osobne źródła informacji; zgodny trend nie jest wystarczający do ustalenia mechanizmu.
+Robertson i współautorzy (1997) wprowadzili SART jako zadanie wymagające powstrzymania częstej reakcji wobec rzadkich bodźców. Oceniali związek wykonania z miarami codziennych uchybień uwagowych, w tym w grupie kontrolnej i próbie osób po urazie mózgu. Zarejestrowano również zależność między błędem a przebiegiem wcześniejszych czasów reakcji. W proponowanym eksperymencie mierzymy analogiczny typ reakcji w kolejnych odcinkach jednej sesji u innej populacji. Nie zakładamy, że dwie osoby z równą liczbą błędów dysponują taką samą zdolnością uwagową.
+
+\subsection{Konkurencyjny mechanizm szybkości i trafności}
+Seli i współautorzy (2013) przydzielali uczestników do różnych warunków opóźnienia reakcji w modyfikacji zadania. Zmiana czasu dostępnego na przetwarzanie bodźca wpływała na częstość błędów komisji. Jest to eksperymentalna przesłanka, że część zmian przypisywanych uwadze może wynikać ze strategii czasowej. W obecnym projekcie pomiar czasu reakcji na bodziec go jest kontekstem interpretacji, a nie kowariantą, przez której włączenie automatycznie izoluje się zmęczenie. Zmiana czasu reakcji może sama pośredniczyć między stanem uczestnika a błędem. Dlatego model główny dotyczy całkowitego trendu wykonania, natomiast porównanie wskaźników szybkości i trafności stanowi oddzielną analizę.
+
+\subsection{Granice wnioskowania o zmęczeniu w jednej sesji}
+Numer bloku porządkuje czas wykonywania zadania, praktykę i ekspozycję na powtarzalne bodźce. Wzrost błędów może wynikać z obciążenia, spadku motywacji, nudy lub zmiany kryterium reakcji. Spadek błędów może z kolei odzwierciedlać praktykę albo strategiczne spowolnienie. Badanie obserwacyjne z powtarzanymi pomiarami nie pozwala tych mechanizmów przyczynowo rozdzielić. Wnosimy natomiast konkretną ocenę czasowego kontrastu marginalnego oraz tego, kiedy pozornie wystarczająca liczebność traci wartość wskutek selektywnego przerwania zadania. Nie jest to dowód pierwszeństwa w badaniu zmęczenia ani nowa skala diagnostyczna.
 
 \section{Cel i pytania badawcze}
 \paragraph{PB1.} Czy prawdopodobieństwo błędu hamowania w próbach no-go zmienia się wraz z kolejnymi blokami?
@@ -39,62 +44,113 @@ Robertson i współautorzy (1997) opisują zadanie wymagające powstrzymania cz�
 \paragraph{PB3.} Czy zmiana subiektywnego zmęczenia wiąże się ze zmianą błędów i zmienności czasu reakcji po uwzględnieniu snu oraz pory dnia?
 
 \section{Hipotezy i status potwierdzenia}
-\paragraph{H1 (główna).} w kolejnych blokach wzrośnie prawdopodobieństwo błędu komisji w próbach no-go.
+\paragraph{H1 (główna).} W kolejnych blokach wzrośnie prawdopodobieństwo błędu komisji w próbach no-go.
 
-\paragraph{H2 (drugorzędowa).} subiektywne zmęczenie wzrośnie pomiędzy początkiem a końcem zadania.
+\paragraph{H2 (drugorzędowa).} Subiektywne zmęczenie wzrośnie pomiędzy początkiem a końcem zadania.
 
-\paragraph{H3 (eksploracyjna).} większy wzrost zmęczenia będzie związany z większym pogorszeniem wydajności, z uwzględnieniem odmiennego kierunku możliwego dla czasu reakcji.
+\paragraph{H3 (eksploracyjna).} Większy wzrost zmęczenia będzie związany z większym pogorszeniem wydajności, z uwzględnieniem odmiennego kierunku możliwego dla czasu reakcji.
 
 Hipotezy są propozycjami do zatwierdzenia przed zbieraniem danych. Ich zapis nie stanowi potwierdzenia empirycznego.
-\section{Projekt badania i uczestnicy}
-Badanie z pomiarami powtarzanymi w jednej sesji online, planowany wiek 18--30 lat. Po zgodzie i pytaniach o sen, kofeinę, przyjmowane leki wpływające na czujność i porę dnia uczestnicy wykonają trening oraz kilka równoważnych bloków SART, oddzielonych krótką oceną aktualnego zmęczenia. Długość, liczba prób, częstość no-go i przerwy wymagają pilotażu; kryteria zakończenia i przerwania sesji należy ustalić a priori. Urządzenie i przeglądarka zostaną zapisane w postaci nieidentyfikującej.
-\subsection{Liczebność próby i precyzja}
-Liczebność próby musi zostać wyznaczona przed rekrutacją na podstawie realistycznego minimalnego efektu istotnego naukowo, założonego modelu i symulacji mocy lub oczekiwanej szerokości przedziałów ufności. Żadna liczba uczestników nie jest obecnie zatwierdzona. Należy przewidzieć rezerwę na odpowiedzi niekompletne i próby wykluczone według kryteriów jakości.
-\section{Narzędzia i operacjonalizacja}
-Główna miara: liczba błędów komisji / liczba prób no-go w danym bloku. Dodatkowo: pominięcia go, mediana i współczynnik zmienności czasu poprawnych reakcji go, wyprzedzające i skrajne reakcje według uprzednio określonych progów. Zmęczenie: krótka skala stanu od 0 do 10 z jednoznaczną kotwicą słowną, odczytywana przed zadaniem i po każdym bloku; nie zastępuje to zwalidowanej skali wielowymiarowej. Sen: deklarowana długość poprzedniej nocy, godzina przebudzenia i subiektywna jakość snu.
-\subsection{Kontrola jakości}
-Przed zbieraniem danych zdefiniować próg ukończenia, obsługę prób treningowych, wskaźniki nieuwagi i duplikatów, zasady odrzucania obserwacji oraz test wykonalności technicznej. Wykluczeń nie należy optymalizować pod pożądany wynik. Prowadzić raport liczby osób na każdym etapie, bez ujawniania danych identyfikujących.
-\subsection{Uzasadnienie operacjonalizacji}
-Jednostką zapisu jest próba z przypisanym typem bodźca i numerem bloku. Główny mianownik wyznaczają próby bez oczekiwanej odpowiedzi w danym bloku; błędna reakcja w tym typie próby nie jest utożsamiana z pominięciem bodźca, na który należy odpowiedzieć. Rozdzielenie błędów, pominięć i czasów poprawnych reakcji pozwala interpretować zmianę wykonania z uwzględnieniem kompromisu między szybkością a trafnością.
+\section{Materiał i metody}
+\subsection{Plan i populacja}
+Badanie obejmie jedną sesję online osób w wieku 18--30 lat zdolnych do wykonania zadania z fizyczną klawiaturą i zapoznania się z jego zasadami. Pytania o czas snu, porę wstawania, porę sesji, kofeinę i środki mogące wpływać na czujność będą służyły opisowi kontekstu i analizie wrażliwości, nie kwalifikacji w oparciu o przyszły kierunek wyniku. Nie przewiduje się ograniczania snu ani wymuszania kontynuowania sesji pomimo zmęczenia. Jednostką niezależną pozostanie uczestnik, nie próba go/no-go.
+
+W krótkim pilotażu z 20 osobami oceniony zostanie proponowany harmonogram 6 bloków po 100 prób, z 90 próbami go i 10 no-go w każdym bloku. Planowane bodźce to cyfry od 1 do 9 (no-go: 3), z losową kolejnością i wyrównaniem częstości bodźców go w całej sesji. Reguła odpowiedzi będzie identyczna dla wszystkich bloków: nacisnąć przypisany klawisz dla go, powstrzymać reakcję dla no-go. Przewidziano 250 ms prezentacji cyfry i maskę przez 900 ms, co daje stałą nominalną długość próby 1150 ms. Wstępny trening 30 prób, z co najmniej trzema no-go, będzie zawierał informację zwrotną. Jego kryteria zrozumienia zostaną ustalone przed pilotażem; po jednym ponownym instruktażu należy oddzielnie odnotować niemożność wykonania zadania. Wyniki treningu nie wejdą do analizy głównej. Nie będzie informacji zwrotnej o błędzie w bloku badawczym. Pomiędzy blokami zostanie wykonana krótka ocena stanu z jednolitą przerwą planowaną na 15 s i możliwością przerwania doświadczenia. Nominalny czas samych 600 prób to 690 s (11,5 min), a całej sesji wraz z instrukcją, treningiem i ocenami około 15--20 min. Tolerancja, zrozumiałość i dostateczna stabilność warunków pomiaru wymagają potwierdzenia pilotażem. Proponowane parametry nie są zwalidowanymi normami SART.
+
+\subsection{Operacjonalizacja zmiennych i jednostka zapisu}
+\begin{table}[htbp]
+\centering
+\caption{Planowane zmienne i ich jednostki}
+\small
+\begin{tabular}{p{.28\linewidth}p{.42\linewidth}p{.22\linewidth}}
+\toprule
+Wskaźnik & Definicja & Interpretacja \\
+\midrule
+Błąd komisji & Reakcja w dostępnej próbie no-go / liczba dostępnych prób no-go & Trafność powstrzymania reakcji \\
+Pominięcie go & Brak reakcji w dostępnej próbie go / liczba dostępnych prób go & Niewykonanie reakcji \\
+Czas poprawnej reakcji go & Mediana i względna zmienność czasu od zdarzenia początku bodźca do pierwszej reakcji go & Strategia i stabilność odpowiedzi \\
+Zmęczenie stanu & Ocena od 0 (brak zmęczenia umysłowego) do 10 (najsilniejsze odczuwalne zmęczenie umysłowe), przed pierwszym blokiem i po każdym bloku & Samoopis, nie skala kliniczna \\
+\bottomrule
+\end{tabular}
+\end{table}
+Zapis każdej próby obejmie identyfikator sesji, numer bloku i próby, typ bodźca, planowany i zarejestrowany czas początku i końca, pierwsze zdarzenie reakcji, liczbę zdarzeń klawisza, flagę aktywności okna oraz kod przyczyny nieważności. System ma odróżniać brak reakcji na poprawnie wyświetlony bodziec od braku informacji o prawidłowym przebiegu próby. Przerwanej próby no-go nie koduje się jako poprawnego zahamowania. Utrata ostrości okna lub zmiana długości próby nie oznacza automatycznie błędu uczestnika. Wstępnie proponuje się traktować reakcje krótsze niż 100 ms jako wyprzedzające; są osobno raportowane i nie należą do obliczeń median czasu poprawnego go. Dla błędu komisji zarejestrowane naciśnięcie klawisza w prawidłowo przebiegającej próbie no-go pozostaje błędem niezależnie od progu szybkości. Wpływ wyprzedzających reakcji na wynik zostanie oceniony osobno, bez ich selektywnego usuwania na podstawie kierunku efektu.
+
+\subsection{Kwalifikacja techniczna i jakość}
+Anwyl-Irvine i współautorzy (2021) porównali programy, konfiguracje sprzętowe i przeglądarki, wykorzystując zewnętrzny pomiar czasu. Rozróżnili systematyczne przesunięcie pomiaru od zmienności opóźnienia. Z tego względu planowane logi przeglądarki nie są niezależnym wzorcem początku i czasu trwania bodźca. Przed pilotażem należy przeprowadzić ograniczony test stanowiskowy na dostępnych komputerach, obejmujący sekwencje kontrolowanej odpowiedzi, powtarzalność mapowania klawisza, stabilność licznika prób, działanie w razie utraty aktywności okna oraz porównanie rzeczywistej prezentacji z niezależnym znacznikiem czasu, jeżeli dostępny. Brak sprzętowego wzorca ogranicza interpretację czasu reakcji, lecz nie musi unieważniać zarejestrowanego zdarzenia naciśnięcia przy potwierdzonym przebiegu próby. Nie ustalono dotychczas sprzętowych progów błędu czasowego. Przed właściwym badaniem kryteria jakości i progi muszą być jawne, zgodne z zakwalifikowaną konfiguracją i stosowane bez znajomości wyników H1.
 
 \section{Plan analizy statystycznej}
-Analiza główna: dwumianowy model mieszany na liczbie błędów komisji i liczbie prób no-go, z numerem bloku jako predyktorem, wyrazem wolnym właściwym dla uczestnika i rozważonym nachyleniem losowym, jeśli model będzie identyfikowalny. Efekt bloku raportować jako iloraz szans z 95\% przedziałem ufności oraz marginalne prognozowane prawdopodobieństwa. Przeanalizować możliwą nieliniowość efektu czasu wykonywania zadania. Zmęczenie modelować osobno jako zmienną porządkową lub z ostrożnym przybliżeniem ciągłym; zależność między zmianami opisać jako eksploracyjną. Uwzględnić sen, kofeinę, godzinę sesji i jakość techniczną. Dla miar drugorzędowych zastosować korektę uwzględniającą wielokrotne porównania.
-\subsection{Raportowanie i odtwarzalność}
-Raportować wielkości efektów, przedziały ufności, dokładne definicje zmiennych i liczbę obserwacji dostępnych do analizy. Przewidzieć udostępnienie kodu analitycznego, słownika zmiennych i materiałów syntetycznych zamiast danych wrażliwych. Przed analizą zamrozić wersję protokołu i zależności obliczeniowe.
+\subsection{Główny estymand i wybór prostego estymatora}
+Dotychczasowy projekt przewidywał dwumianowy model mieszany. Na etapie kwalifikacji rozważono prostszą, bezpośrednio interpretowalną alternatywę: marginalny trend ryzyka, z każdą osobą jako jedną jednostką wnioskowania. Nie wymaga ona identyfikacji rozkładu efektów losowych lub wyboru optymalizatora modelu logistycznego. Zachowano pierwotne pytanie H1 o trend po blokach. Wersja końcowa planu wymaga odbioru przed zamrożeniem; dotychczasowa symulacja nie ocenia mocy modelu GLMM.
+
+Niech $p_j$ oznacza marginalne prawdopodobieństwo błędu komisji w bloku $j$ dla docelowej populacji, a $x_j=(j-1)/5$ oznacza znormalizowany czas od pierwszego do ostatniego bloku. Główny kontrast będzie liniową projekcją trajektorii ryzyka:
+\begin{equation}
+ \theta=\sum_{j=1}^{6}w_j p_j,\qquad
+ w_j=\frac{x_j-\bar{x}}{\sum_{k=1}^{6}(x_k-\bar{x})^2}.
+\end{equation}
+Wagi sumują się do zera, a $\sum_j w_jx_j=1$. Gdy trajektoria jest liniowa, $\theta=p_6-p_1$; dla nieliniowej trajektorii jest nachyleniem jej liniowej projekcji na skali prawdopodobieństwa i nie należy go utożsamiać z prostą różnicą skrajnych bloków. Różnica $p_6-p_1$ pozostaje wynikiem uzupełniającym. Dla osoby $i$ o kompletnych sześciu blokach wynik $S_i=\sum_jw_jY_{ij}/10$, gdzie $Y_{ij}$ to liczba błędów komisji wśród 10 prawidłowo zarejestrowanych prób no-go. Estymator $\hat\theta=n_c^{-1}\sum_i S_i$ z odchyleniem standardowym między osobami i dwustronnym przedziałem $t$ 95\% zachowuje zależność prób wewnątrz osoby. Jeżeli nieobserwowane trajektorie są systematycznie różne, estymator kompletnych sesji dotyczy wyłącznie warunkowej podpopulacji. Model z efektem bloku kategorialnego oraz logistyczny model mieszany z interceptem uczestnika i, jeśli identyfikowalny, losowym nachyleniem zostaną sprawdzone jako analizy wrażliwości. Nie wybiera się modelu po uzyskaniu korzystniejszego wyniku.
+
+Hipotezę H1 oceni się jako dodatni trend, wymagając dolnej granicy dwustronnego 95\% przedziału powyżej zera. H2 będzie oddzielnym sparowanym porównaniem samoocen przed i po zadaniu, testowanym zgodnie z hierarchią dopiero po ocenie H1. H3 oraz czasy reakcji i pominięcia go pozostaną eksploracyjne; przedstawi się estymaty i niepewność, nie dodatkowe roszczenia konfirmacyjne. Jako pośredniczące lub współwystępujące cechy czasu reakcji nie będą użyte do definiowania głównego trendu.
+
+\subsection{Niekompletne sesje i niepewność selekcji}
+Dla nieobserwowanych wyników pojedynczej próby kod błędu należy do $[0,1]$. Dla każdego bloku można zatem wyznaczyć granice proporcji z zachowaniem mianownika wszystkich 10 zaplanowanych prób (liczba obserwowanych błędów / 10 oraz suma obserwowanych błędów i nieobserwowanych prób / 10). Dla dodatniej wagi bloku do dolnej granicy trendu wchodzi dolna granica proporcji, dla ujemnej wagi zaś górna. Odwrotna reguła obowiązuje dla ograniczenia od góry. Dla całkowicie nieobserwowanego bloku proporcja mieści się w $[0,1]$. Średnie tych granic po wszystkich rozpoczętych sesjach wyznaczają przedział identyfikowany w konkretnej skończonej próbie przy braku dodatkowych założeń o brakach. Nie są to przedziały ufności populacyjnej. Informacja o przerwaniu pozostaje w denominacji, również jeśli nie jest znana przyczyna. Oprócz kompletności raportowane będą sekwencje braków, moment przerwania i dostępne wcześniejsze wyniki; przed zamrożeniem należy przewidzieć również założenia słabsze od pełnej kompletności, np. ważenie oparte na obserwowanej historii po sprawdzeniu warunku dodatniości i analizę wrażliwości na nieobserwowaną selekcję. Nie ma podstaw, aby MAR utożsamiać z losowością wszystkich przerwań.
+
+\subsection{Kwalifikacja liczebności: generator syntetyczny}
+Przeprowadzono symulację 156 warunków po 2000 replik, bez danych uczestników. W każdej replice wygenerowano po 10 prób no-go w 6 blokach dla każdej osoby. Warunkowe prawdopodobieństwo błędu wynosiło
+\begin{equation}
+ q_{ij}=\mathrm{logit}^{-1}\bigl(\alpha+u_i+(\beta+v_i)x_j\bigr),\quad
+ u_i\sim\mathcal{N}(0,\sigma_u^2),\quad v_i\sim\mathcal{N}(0,\sigma_v^2).
+\end{equation}
+Efekty losowe były niezależne, a liczby błędów warunkowo dwumianowe. Wyraz wolny i współczynnik trendu skalibrowano kwadraturą Gaussa--Hermite'a do początkowych marginalnych prawdopodobieństw 0,10, 0,25 i 0,40 oraz zmiany końcowej o 0,025 lub 0,05. W warunkach zerowych kalibrowano dokładnie zerowy estymand liniowej projekcji, nie samą różnicę skrajnych bloków. Robocze odchylenia standardowe efektów losowych w skali logit dla trzech profili wyniosły kolejno (0,45; 0,35), (0,85; 0,60) oraz (1,10; 0,90). Są to założenia do badania wrażliwości, nie parametry pozyskane od ludzi.
+
+W pierwszych dwóch profilach wszystkie sesje były kompletne. W profilu niekorzystnym MCAR (braki całkowicie losowe) po czterech blokach losowo pomijano dwa końcowe bloki z prawdopodobieństwem 0,15. W profilu MNAR (braki zależne od wartości nieobserwowanych) zamiast tego stosowano prawdopodobieństwo przerwania $\mathrm{logit}^{-1}(-1{,}85+1{,}25v_i/\sigma_v)$, co zależy od nieobserwowanego indywidualnego nachylenia. W tej symulacji przerwane sesje mają cztery pomiary, a wariant główny wykorzystuje jedynie kompletne trajektorie; ich częściowe obserwacje wykorzystano do granic skończonej próby. Badano początkowe liczebności od 20 do 260 co 20. Moc kierunkową zdefiniowano odsetkiem wszystkich replik, w których dolna granica przedziału $t$ przekroczyła zero. Dwustronny błąd I rodzaju, pokrycie prawdziwego marginalnego trendu, obciążenie, RMSE i granice Wilsona dla częstości Monte Carlo zapisano również dla warunków zerowych i słabszego efektu. N niespełniające kryterium mocy (dolna granica Wilsona co najmniej 0,80) odrzucono w badanej siatce. Użyto Python 3.12.16, NumPy 2.3.5 i SciPy 1.17.0, z bazowym ziarnem 20261223; szczegóły wszystkich konfiguracji zachowano w odtwarzalnym kodzie i tabeli wyników.
+
+\section{Wyniki kwalifikacji syntetycznej}
+\begin{table}[htbp]
+\centering
+\caption{Kwalifikacja planu przy zmianie końcowej 0,05 oraz pod odpowiadającą hipotezą zerową}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Profil & $N$ & Moc & Dolna granica & Błąd I rodzaju & Pokrycie* \\
+\midrule
+Niskie ryzyko & 60 & 0,838 & 0,821 & 0,051 & 0,942 \\
+Referencyjny & 140 & 0,868 & 0,853 & 0,048 & 0,953 \\
+Niekorzystny MCAR & 220 & 0,826 & 0,808 & 0,051 & 0,950 \\
+Niekorzystny MNAR & 220 & 0,179 & 0,163 & 0,478 & 0,535 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize *Pokrycie przy dodatnim efekcie. Błąd I rodzaju w osobnym warunku zerowym, dwustronny. $N$ to liczba rozpoczętych syntetycznych sesji, nie kompletne przypadki. Dla MNAR podano przykład $N=220$, a nie osiągnięcie kryterium mocy.
+\end{table}
+We wszystkich 312 000 replikach obliczono przedziały estymatora. W profilach bez selektywnego przerwania sesji najmniejsze liczebności spełniające kryterium dolnej granicy mocy w testowanej siatce wyniosły 60, 140 i 220. Dla profilu referencyjnego, przy $N=140$, moc kierunkowa wyniosła 0,868 (95\% przedział Monte Carlo 0,853--0,882), a dwustronny błąd I rodzaju 0,0475 (0,039--0,058). W niekorzystnym profilu MCAR przy $N=220$ oczekiwana liczba kompletnych sesji wyniosła około 187, a moc 0,8255 (0,808--0,842). Słabszy efekt 0,025 w profilu referencyjnym nie osiągnął kryterium nawet przy 260 osobach (moc 0,5905). Nie należy zatem traktować przyjętego efektu 0,05 jako arbitralnie zweryfikowanego progu znaczenia naukowego.
+
+W niekorzystnym profilu MNAR warunkowa selekcja pełnych sesji powodowała obciążenie trendu o około $-0{,}032$ przy $N=220$. Nawet w warunku zerowym błąd I rodzaju wyniósł 0,478, a przy efekcie dodatnim moc 0,179. Większa liczebność nie znosiła obciążenia. Przy efekcie dodatnim i $N=220$ średnie granice identyfikacji w skończonej próbie wynosiły $[-0{,}074;0{,}142]$, w każdym przypadku obejmując średnią obliczoną na pełnych wynikach symulacji. Granice są szerokie, ale jawnie pokazują, jakie wnioski zależą od nieobserwowanych prób. To wynik matematycznej konstrukcji i przyjętego generatora, nie oszacowanie selektywności rezygnacji w przyszłym badaniu.
+
+\subsection{Warunkowa decyzja projektowa}
+Najmniejszy rozsądny plan to 140 rozpoczętych sesji po oddzielnym pilotażu 20 osób, jeśli zebrane bez znajomości kierunku trendu dane techniczne i wiarygodne założenia uzasadnią profil referencyjny. Jeżeli niezależnie przyjęty realistyczny profil obejmuje większą heterogeniczność i około 15\% losowych rezygnacji, wariant ochronny wynosi 220 sesji. Przy nieuzasadnionej kompletności, selektywnych rezygnacjach lub braku podstaw do minimalnego efektu nie wystarczy zwiększenie N. W takim przypadku należy zmienić projekt, np. poprawić tolerancję sesji, przyjąć estymand warunkowy i oddzielnie ograniczyć zakres wnioskowania, albo zachować status wykonalności. Pilotaż nie dostarcza precyzyjnej oceny zmienności między osobami przy małej próbie; nie wolno wybierać profilu na podstawie korzystnego kierunku zaobserwowanej zmiany ani dołączać pilotażu do głównego badania. Zaproponowana liczebność jest warunkowa i nie oznacza zatwierdzenia protokołu, rekrutacji, ani rozstrzygnięcia hipotez.
+
 \section{Aspekty etyczne i ochrona danych}
-Ocenić, czy projekt wymaga opinii właściwej komisji etycznej. Rekrutację rozpocząć dopiero po ustaleniu zgodności prawnej, zakresu zgody, celu i czasu retencji danych oraz procedury wycofania. Nie zapisywać danych indywidualnych w repozytorium publicznym. Nie obiecywać uczestnikom korzyści diagnostycznych.
-\section{Ograniczenia i alternatywne wyjaśnienia}
-Systemy operacyjne, rodzaje klawiatur i odświeżanie ekranu wpływają na pomiary czasu reakcji. Wynik SART łączy uwagę podtrzymywaną z hamowaniem odpowiedzi, a nie stanowi czystej miary jednej funkcji. Zmęczenie może współwystępować z nudą i znużeniem. Próba ochotnicza młodych dorosłych nie reprezentuje ogólnej populacji. Należy raportować przerwania sesji i błędy transmisji.
-\section{Przewidywana interpretacja i dyskusja}
-Wzrost odsetka błędów wraz z blokiem będzie świadczyć o pogorszeniu wykonania zadania w czasie, ale nie przesądzi o mechanizmie zmęczenia. Zgodność zmian subiektywnych i behawioralnych wzmocni interpretację wspólnej dynamiki; brak zgodności stanowi informację o odrębności konstruktów. Wnioskowanie o funkcji neuronalnej wymagałoby dodatkowych pomiarów, których nie przewidziano.
-\subsection{Prospektywna decyzja metodologiczna}
-Zachowano główny estymand czasu wykonywania SART, nie przyczynowego efektu zmęczenia. Preferowany pilotaż 20 osób: sześć bloków po 100 prób z 10 losowo rozmieszczonymi no-go na blok, identyczny harmonogram i krótka ocena stanu między blokami, po oddzielnym treningu. Czasy i przerwy wymagają oceny tolerancji i aparatury. Główny model dwumianowy mieszany z liniowym numerem bloku i interceptem osoby; raportować także marginalną różnicę prawdopodobieństwa między blokiem 6 i 1. Roboczy cel planowania to 0,05 wzrostu ryzyka końcowego względem początkowego, nie próg kliniczny. Model kategorialnego bloku, pominięcia go, RT oraz subiektywne zmęczenie jako analizy uzupełniające; praktyka i nuda pozostają alternatywami, bez twierdzenia o ich oddzieleniu przez sam trend. Finalne N wielokrotność 20 po symulacji przy różnych częstościach bazowych, zależności i rezygnacji. Nie dobierać liczby bloków według kierunku efektu pilotażu.
+Nie przewidziano celowego pozbawiania snu, narażania uczestników na ryzyko ani wymuszania ukończenia zadania. Uczestnik powinien móc zakończyć udział w dowolnym momencie bez konsekwencji, także przy nasilonym zmęczeniu. Przed pozyskaniem jakichkolwiek danych należy uzyskać wymagane rozstrzygnięcie etyczne, przygotować zrozumiałą informację i zgodę, określić sposób wycofania danych oraz zasady bezpiecznego przechowywania. Nie zbiera się danych identyfikujących ponad to, co jest konieczne do zgodnego z prawem i etycznego przeprowadzenia sesji; szczegółową retencję i kontrolę dostępu ustala się przed rekrutacją. Publiczna dokumentacja zawiera kod, słownik zmiennych i wyniki syntetyczne, nie indywidualne dane psychologiczne. Raport nie jest narzędziem diagnostycznym. Nie uzyskano zgód ani nie przeprowadzono pilotażu w ramach kwalifikacji obliczeniowej.
 
-\subsection{Zakres planowanej weryfikacji}
-Próba pilotażowa służy ocenie tolerancji przebiegu i wykonalności pomiaru, nie doborowi takiej liczby bloków, która maksymalizuje zaobserwowany trend. W badaniu głównym porównanie późniejszych i wcześniejszych bloków dotyczy dynamiki w tej samej sesji. Przebieg nie rozstrzyga samodzielnie, czy zmiana wynika ze zmęczenia, nudy, praktyki lub ich połączenia. Nie przeprowadzono jeszcze porównania w próbie docelowej.
+\section{Dyskusja i ograniczenia}
+Model marginalny oddziela pytanie o średnią trajektorię wykonania od pytania o zmienność indywidualnych mechanizmów. W badanym generatorze prosty estymator kontrastu zachował zbliżony do nominalnego błąd I rodzaju i pokrycie w wybranych profilach bez selekcji. Wynik ten nie gwarantuje kalibracji dla rozkładów innych od przewidzianych; szczególnie nie uwzględniono zależności sekwencyjnej błędów poza efektami osobowymi, zmian strategii między blokami ani zróżnicowanej technicznej dostępności pojedynczych prób. Brak obserwacji w MNAR pokazuje, że powtarzalność obliczeń i precyzja nie są tożsame z trafnością. Plan powinien przed analizą uwzględnić również inny kształt krzywej, autokorelację, błędy przyjętego czasu reakcji oraz ograniczenia obserwowanego wzorca przerwań.
 
-\section{Wyniki}
-Na dzień 22 listopada 2026 r. nie przedstawiono danych empirycznych. Po przeprowadzeniu badania należy zamieścić pełne wyniki, w tym wyniki niezgodne z hipotezami, dane o odrzuceniach, niepewność oszacowań oraz analizy wrażliwości.
-\section{Warunki przejścia do badania}
-\begin{enumerate}
-\item Zweryfikować istniejącą literaturę i przyporządkować cytowania do twierdzeń.
-\item Ustalić finalne narzędzia, wersje językowe, licencje i procedurę pilotażową.
-\item Zatwierdzić estymand, hipotezy, liczebność próby oraz plan kontroli błędów wielokrotności.
-\item Rozstrzygnąć wymogi etyczne i ochronę danych, a następnie przygotować prerejestrację.
-\item Dopiero wtedy rozpocząć rekrutację i gromadzenie materiału badawczego.
-\end{enumerate}
+Najmocniejszy dopuszczalny wniosek z przyszłego eksperymentu dotyczy trendu zachowania w określonym wariancie SART. Różny czas reakcji oraz pominięcia mogą wskazywać kompromis szybkość--trafność lub zmienność gotowości do działania. Nie wykazują samodzielnie, która funkcja poznawcza uległa zmianie. Wynik grupowy nie służy do diagnozowania uczestników. Proponowany pilotaż ma sprawdzić wykonalność i tolerancję, a nie potwierdzić H1. Nie wykonywano badań z osobami i nie założono osiągnięcia efektu empirycznego.
+
+\section{Wnioski}
+Rozdzielono stan deklarowanego zmęczenia od obserwowanej trajektorii, wyprowadzono jawny kontrast ryzyka i oceniono jego własności na danych syntetycznych. Użycie pełnych trajektorii redukuje złożoność estymacji, lecz jego ograniczeniem jest selektywny proces obserwacji. Ostateczne N i właściwy model zależą od wiarygodnej kwalifikacji banku prób, aparatury, braków danych i odbioru metodologicznego. Zgody, rekrutacja oraz weryfikacja hipotez pozostają nieprzeprowadzone.
+
 \section*{Bibliografia}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \hangindent=1.27cm
+Anwyl-Irvine, A., Dalmaijer, E. S., Hodges, N., \& Evershed, J. K. (2021). Realistic precision and accuracy of online experiment platforms, web browsers, and devices. \textit{Behavior Research Methods, 53}, 1407--1425. \url{https://doi.org/10.3758/s13428-020-01501-5}\par
+\hangindent=1.27cm
 Boksem, M. A. S., Meijman, T. F., \& Lorist, M. M. (2005). Effects of mental fatigue on attention: An ERP study. \textit{Cognitive Brain Research, 25}(1), 107--116. \url{https://doi.org/10.1016/j.cogbrainres.2005.04.011}\par
 \hangindent=1.27cm
 Robertson, I. H., Manly, T., Andrade, J., Baddeley, B. T., \& Yiend, J. (1997). ‘Oops!’: Performance correlates of everyday attentional failures in traumatic brain injured and normal subjects. \textit{Neuropsychologia, 35}(6), 747--758. \url{https://doi.org/10.1016/S0028-3932(97)00015-8}\par
+\hangindent=1.27cm
+Seli, P., Jonker, T. R., Solman, G. J. F., Cheyne, J. A., \& Smilek, D. (2013). A methodological note on evaluating performance in a sustained-attention-to-response task. \textit{Behavior Research Methods, 45}(2), 355--363. \url{https://doi.org/10.3758/s13428-012-0266-1}\par
 }
-
-\section{Granice interpretacji}
-
-Wzrost błędów w kolejnych blokach może oznaczać pogorszenie powstrzymywania reakcji, ale także zmianę strategii wykonywania zadania. Na przykład wolniejsze odpowiadanie może obniżyć liczbę błędnych reakcji kosztem większej liczby pominięć. Dlatego trend wybranej miary należy odczytywać razem z pozostałymi kategoriami prób i deklarowanym zmęczeniem, bez traktowania samej kolejności bloków jako izolowanej manipulacji zmęczenia.
 
 \end{document}

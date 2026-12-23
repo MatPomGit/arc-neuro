@@ -71,3 +71,7 @@ Decyzja T05 (2026-12-13): robocze progi 1 pkt i 0,15 RD; scenariusz 220+220+60, 
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+
+## T05: symulacja planistyczna IUT (2026-12-23)
+Wykonano 72 scenariusze po 5000 replik syntetycznych (360000 replik); kod i pełny CSV: [iut_planning.py](protocol/iut_planning.py), [iut_planning.csv](protocol/iut_planning.csv). Dla roboczych efektów 1 pkt/0,15, 220 na ramię i 10% MCAR: moc koniunkcji 0,8394–0,8598; przy 20% MCAR 0,7792–0,8166. Maksimum odrzucenia w badanych scenariuszach zerowych 0,0554 (MC SE około 0,0031 przy p=0,05). Wynik modelowy, bez danych ludzi; nie stanowi zamrożenia protokołu, zatwierdzenia N ani odporności na MNAR. T05 PARTIAL, T06 BLOCKED. Berger i Hsu (1996, sekcja 3, tw. 1), pełny tekst autora; Soderstrom i Bjork (2015, s. 176–177, pożądane trudności), pełny tekst autorów. 
