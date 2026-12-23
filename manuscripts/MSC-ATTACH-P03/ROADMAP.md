@@ -62,3 +62,14 @@ Próby: niezależne kohorty rozwojowa EFA i potwierdzająca CFA, oddzielne wersj
 [Skrypt](human_study/t02_precision.py), [PR #127](https://github.com/MatPomGit/arc-neuro/pull/127), rewizja skryptu `da4722a364ff4eec7062bcf385ce8b1fea6085da`. Polecenie z katalogu repozytorium: `python manuscripts/MSC-ATTACH-P03/human_study/t02_precision.py`. Dwa lokalne uruchomienia z NumPy 2.3.5 i SciPy 1.17.0 dały identyczne 20 wierszy, po 1000 replikacji na scenariusz, z ziarnem 20261210. Dla obserwowanej korelacji w modelu generującym ρ=0,80 cały przedział Fishera mieścił się pomiędzy −0,85 i 0,85 w 930/1000 replikacji przy n=500 oraz 976/1000 przy n=600. Przy ρ=0,85 odsetek wyniósł odpowiednio 2,8% i 2,7%. To scenariusze syntetyczne dla dwóch obserwowanych zmiennych normalnych; nie wybierają liczebności EFA/CFA dla pozycji porządkowych i nie stanowią dowodu trafności skali. Kolejny krok: osobne scenariusze EFA/CFA, projekt wywiadów poznawczych, ocena ekspercka i decyzja opisana w [Issue #77](https://github.com/MatPomGit/arc-neuro/issues/77). T03 pozostaje BLOCKED.
 
 Decyzja projektowa 2026-12-13: warunkowo rozwijać własną miarę tylko przy odrębności treści od RPI-process; scenariusz 400 EFA + 400 CFA + 20 wywiadów, retest 120 z CFA; cel przyrostu R² 0,02 i granica różnicowania 0,85. [Plan pomiaru](human_study/measurement_plan.md). T02 PARTIAL; kwalifikacja ordinalna, symulacja, prawa i zgody nadal wymagane.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** psychometria. Bramka wejściowa: T04; kwalifikacja pozycji, oddzielone walidacje, rzetelność i niepewność bez przedwczesnego wyniku łącznego. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

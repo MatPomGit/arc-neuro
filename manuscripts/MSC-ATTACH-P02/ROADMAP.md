@@ -45,3 +45,14 @@ Dla idealnego warunkowego modelu liniowego z obserwowaną pełną historią, zna
 **Decyzja T01: GO** dla syntetycznego T02 w ustalonym modelu warunkowym, z jawnym raportowaniem nieidentyfikowalnych podmodeli i niepewności. **DEFER** dla globalnej identyfikowalności latentnej, pokrycia przedziałów parametrów bez odpowiedniego modelu obserwacji i finalnego potwierdzenia przed zamrożeniem protokołu. **STOP** dla wniosków o mechanizmach ludzkich na podstawie tych symulacji. T02 ma istniejący kod, testy i archiwa rozwojowe; nie powtarzać sweepów. Brakująca praca: niezależny pilot kalibracji zgodnie z [protokołem](CLOSED_LOOP_CALIBRATION_PROTOCOL.md), rozliczenie pokrycia i niepewności oraz bramek [inferencji](PRECISION_AND_INFERENCE_GATES.md). Bez nowych zgód i bez zmiany statusu naukowego.
 
 Decyzja 2026-12-13: zgodnie z manuskryptem główny estymand to nominal recovery pełnego zbioru modeli na wszystkich próbach (nieudane = brak odzyskania). Paired loss i równoważność jako uzupełniające, podzbiór P/PI/PID i near-tie jako wspierające. Wilson punktowo; bootstrap sparowanych triad wymaga kalibracji. Tolerancja równoważności zależna od jawnej rozdzielczości predykcji, nie od wyników historycznych. Nie zamrażać siatki ani nie powtarzać archiwalnych sweepów.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** modelowanie i identyfikowalność. Bramka wejściowa: T04; warunki identyfikacji, konkurencyjne modele, rzeczywiste symulacje i ograniczenia. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

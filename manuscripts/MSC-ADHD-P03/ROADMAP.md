@@ -72,3 +72,14 @@ T03 E5: [walidacja](analysis/t03_validation.md), zapis E4 10/10 testów cyfrowyc
 
 
 T03 (2026-12-13): dodano [ewaluator odbioru liczbowego](analysis/t03_acceptance.py) i [regresję](analysis/test_t03_acceptance.py). 7/7 lokalnych testów na danych sztucznych; [reguła i granice](analysis/t03_validation.md). Stan zadania bez zmian: brak fizycznych pomiarów, zatwierdzonych limitów oraz autoryzacji. CI nowego HEAD wymaga weryfikacji.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T06; kontrast recovery i kolejność; bez interpretacji jako skuteczności klinicznej. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

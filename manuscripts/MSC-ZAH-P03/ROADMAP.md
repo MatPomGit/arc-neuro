@@ -14,3 +14,14 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: Jedyny główny kontrast interakcji, kalibracja prognozy ruchu i równoważności zakłóceń, scenariusz 80. [Kalibracja](calibration.md). HOLD zachowany, bez wykonanej kalibracji, praw i zgód.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T04; interakcja oczekiwania i kierunku niedopasowania, odrębna od mapy P02. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

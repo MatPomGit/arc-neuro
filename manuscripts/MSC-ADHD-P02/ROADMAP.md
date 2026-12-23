@@ -76,3 +76,14 @@ T1: odbiór dokumentacyjny PASS (CI 47002018964, f3f0517d7934273cfd0a2a8cac026ae
 Decyzja projektowa 2026-12-13: minimalny przyrost log-loss 0,02 nata/okazję jako cel praktyczny; dolny 95% CI >0, estymata >=0,02, pokrycie >=90% wśród zgadzających się na kamerę, zaprezentowanych i kwalifikowanych bazowo okazji (pełne mianowniki osobno); kontrola availability-only. Preferować ridge logistic. [Analiza](sections/04_analysis.tex). T2 nadal PARTIAL, brak kalibracji, sprzętu, N i zamrożenia.
 
 14.12 T2: PR #139 historycznie scalony, CI 49104675296 PASS (HEAD/merge). Dodano [porównanie par przebiegów BYOD](analysis/timing_benchmark.py), siedem testów syntetycznych i [opis](analysis/timing_audit.md). E4/CI nowych zmian NOT_RUN. T2 PARTIAL; kwalifikacja urządzeń, źródłowy rejestr i progi nadal NOT_VERIFIED/UNSET.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T1–T5 i końcowy odbiór; wartość inkrementalna sygnału twarzy względem telemetrii, rozdzielenie prób technicznych i ludzi. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T1–T5 i końcowy odbiór, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

@@ -39,3 +39,14 @@ Celowany przegląd metadanych i dostępnych opisów (nie systematyczny przegląd
 Decyzja T02 (2026-12-13): selektywność, globalny kontrast trzech grup wieku, wspólny bank, pilotaż 20/grupę warunkowo. [Manuskrypt](main.tex). Bez zatwierdzenia próby, zgód i akwizycji; porównywalność i symulacja wymagane. E4.0: zadania binarne, dwa warunkowe składniki selektywności i reguła nieestymowalności przy braku wsparcia (main.tex, study.yaml).
 
 22.12.2026: rozwinięto T02 koncepcyjnie w main.tex, wraz z kandydackim bankiem 36 zadań, odrębną kwalifikacją DIF, kontrastem globalnym oraz symulacją wsparcia/mocy. Źródła Brown i Gummerum 2025 oraz Schemmer i in. 2023 zweryfikowano. T03 i pozostałe bramki bez zmiany, nie wykonano kwalifikacji ani symulacji.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; różnice rozwojowe z kontrolą doświadczenia AI, bez nadinterpretacji przyczynowej. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

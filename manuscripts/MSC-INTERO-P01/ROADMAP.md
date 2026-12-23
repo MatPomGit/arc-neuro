@@ -14,3 +14,14 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: OLS HC3, r częściowe 0,15, scenariusz 440 + 20, kontrola nakładania treści skal. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód; T01 do odbioru.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; odrębność konstruktów oraz związki cząstkowe z przedziałami niepewności. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

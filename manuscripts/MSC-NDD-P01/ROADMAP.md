@@ -16,3 +16,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają 
 Decyzja projektowa 2026-12-13: Przyrost predykcji niezależnie kodowanego powrotu do zadania. [Manuskrypt](main.tex), [formalny plan](study.yaml). Odrębność i wykonalność T01 nadal do odbioru; nie zmienia statusu naukowego ani zgód.
 
 2026-12-22: opracowano formalny kontrast i warunkową architekturę. Precedens brakujących modalności Neverova i in. (2016), DOI 10.1109/TPAMI.2015.2461544, nie potwierdza trafności w NDD. T01 nadal do pełnego odbioru źródeł i proweniencji; bez zmiany statusu.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** metody predykcyjne. Bramka wejściowa: T06; rozdział predykcji od diagnozy, dostępność informacji i grupowane testy bez przecieku. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

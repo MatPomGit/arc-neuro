@@ -57,3 +57,14 @@ E5: odbiór pilotażu PASS, pełne T03 BLOCKED. Na HEAD 41dcaab7fab569c14d09e231
 ## Decyzja audytu 2026-12-13
 
 Choose a reproducible fresh search as the primary recovery path for the systematic scoping review rather than reconstructing 101 unidentified historical abstracts or treating the 23-row derivative register as the sampling frame. Retain the frozen 2026-10-01 search strategy as the starting specification, preserving historical records; log any amendments before new screening, record database/query/date/filters/count/export/deduplication separately for each actual run. Search all six named databases where authorized; if coverage cannot be obtained, label the resulting synthesis as limited-scope, not a completed six-database systematic review. Preserve seed/derivative records as supplementary discovery and deduplicate them against fresh exports. Keep IC1-IC3: ordered adjustment after a perturbation may enter the taxonomy, but distinguish recovery with explicit reference/endpoint, trajectory without threshold, and adjustment only; exclude isolated resumption-lag contrasts from the primary taxonomy unless full text documents a temporal process. Code missing thresholds as not reported; two independent screeners and adjudication required for formal counts. Use PRISMA-ScR in addition to the existing PRISMA 2020 flow; no meta-analysis. No new searches or formal inclusion counts were executed by this decision.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** przegląd zakresowy. Bramka wejściowa: T06; rozliczone źródła, selekcja i diagram PRISMA-ScR; nie zastępować historycznych braków wymyślonymi rekordami. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

@@ -34,3 +34,14 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T05.2 | Odbiór końcowy | Zgodność źródeł, wyników, PDF i decyzja autora | T04.1, T05.1 | BLOCKED | Bez zgłoszenia |
 
 Decyzja 2026-12-13: wybrano ścieżkę jakościową; ilościowa DEFER, nie ma zweryfikowanych par efektów. [Bramka i kwerenda](feasibility_gate.md). Następne: systematyczna selekcja, kodowanie, ocena ryzyka i jakościowa wrażliwość; bez fikcyjnej ekstrakcji. T01/T02 PARTIAL, brak ukończonej syntezy.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** synteza ilościowa. Bramka wejściowa: T05; GO dopiero po porównywalności efektów i korpusie; w przeciwnym razie kwalifikowana synteza zamiast wymuszonej metaanalizy. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

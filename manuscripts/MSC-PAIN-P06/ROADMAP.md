@@ -37,3 +37,14 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T05.2 | Odbiór artykułu | Zgodność dowodów, manuskryptu, PDF i decyzja autora | T04.2, T05.1 | BLOCKED | Zgłoszenie osobno |
 
 Decyzja T01.2 (2026-12-13): warunkowe GO dla syntetycznej weryfikacji projektu z [ODD](ODD.md), bez deklaracji wyniku i bez kalibracji ludzkiej. Odbiór T01/T02.3 i implementacja kontroli nadal wymagane; P09 pozostaje odrębne.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** symulacja agentowa. Bramka wejściowa: T05; reprodukowalna reguła, topologia, scenariusze i analiza wrażliwości; tylko wyniki modelowe. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

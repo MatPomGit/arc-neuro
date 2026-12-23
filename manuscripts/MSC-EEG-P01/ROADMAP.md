@@ -25,3 +25,14 @@ Decyzja projektowa 2026-12-13: utrzymać walidację oprogramowania i istniejący
 22.12.2026: faktyczny PDF 7 stron A4, Tectonic 0.17.0/BibTeX; render 7/7 obejrzany, bez overfull i nierozwiązanych cytowań. Wstępny odbiór techniczny GO; naukowy i redakcyjny REVISE: ocena pełnego wkładu wobec Delorme i in. (2021), potwierdzenie przez autora oraz przypięcie wydania oprogramowania przed ewentualnym zgłoszeniem. Nie publikowano Pages ani nie składano artykułu.
 
 22.12.2026 (1.5.0): odpowiedź na recenzję #185. Rozszerzony replay EDF i BIDS: 32 896 binów i 128 mocy alfa w tolerancji, ENBW 0.752351 Hz, siedem wykrytych usterek, trzy zaakceptowane kontrole. Dwa replays każdego podzbioru identyczne bajtowo. Nie jest to estymacja czułości/specyficzności ani kwalifikacja zegara lub Muse. T01/T04 naukowy odbiór i decyzja o zgłoszeniu nadal odrębne.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** metody oprogramowania. Bramka wejściowa: T04; przypięta wersja, odtworzony EDF/BIDS i semantyka, równoważność numeryczna zamiast trafności fizjologicznej; bez obowiązku rekrutacji. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować Journal of Neuroscience Methods (warunkowy kandydat z istniejącego planu; ponowna weryfikacja): zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

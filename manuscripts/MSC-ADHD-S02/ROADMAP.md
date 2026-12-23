@@ -44,3 +44,14 @@ T03 E4 CI integration: existing arc-contract-tests.yml HEAD/merge matrix uses cl
 ### T03. Odbiór techniczny (2026-12-03)
 
 PASS dla kryterium T03 na podstawie [CI 47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445), zakończonego sukcesem na ARC `0f233e6c86fc40b7ca2685b80d4e49c821415030` (potwierdzony checkout w logu). Przypięte zależności zgodne z T01. Odczytane JSON/CSV: 3/3 referencje przyjęte, 7/7 mutacji odrzuconych, 7/7 diagnostyk zgodnych z oczekiwaniami; 9/9 decyzji kontrolera zgodnych z referencją. Dwa odrębne procesy generowania korpusu oraz replay: porównania `cmp` wszystkich trzech plików zakończone sukcesem. Trzy lokalne testy S02 (`test_exact_corpus_and_diagnostics`, `test_bounded_session`, `test_reference`) PASS. Weryfikacja na roboczym HEAD `0c3c627e3b024745798e19774cf8d8a042a3f5ba`: identyczne bloby obu skryptów analizy, obu testów, oczekiwań, konfiguracji kontrolera, obu schematów i workflow; wcześniejszy wynik pozostaje dowodem dla niezmienionego zakresu, nie zastępuje CI nowego HEAD. Wyniki syntetyczne, determinizm wewnątrz jednej implementacji; brak walidacji pomiaru, pełnego replay aplikacji i dowodu interoperacyjności. T04 wymaga osobnego sprawdzenia perturbacji sekwencji I01–I08; pełny pakiet publikacyjny i niezależny odbiór pozostałych bramek checklisty nie są rozliczone. Bez zmiany statusu naukowego ani zgód.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** reprodukowalna metoda informatyczna. Bramka wejściowa: T06; kanoniczne zdarzenia, deterministyczne replay i kontrakt czasu; nie wnioskować o skuteczności klinicznej. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

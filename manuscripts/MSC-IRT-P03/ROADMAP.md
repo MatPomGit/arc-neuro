@@ -11,3 +11,14 @@
 Exploratory E2/E3 subset executed: 30,240 fits, normalization/endpoints/all-missing/zero-loading/grid tests PASS; nominal ungated RMSE .4542, hard .3880, gated .3852; high corruption .5495/.4098/.3943. Inverted q and misspecified undercounts show limitations. Keep hard exclusion as practical comparator.
 
 Next: freeze an independent confirmatory computational design and practical margin against hard exclusion; calibration transport and nonignorable missingness remain separate. GO for concept development only; no empirical validation or human study authorized.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** symulacja psychometryczna. Bramka wejściowa: E4–E8; porównanie z hard exclusion, niezależna kwalifikacja kalibracji i progów; bez interpretacji klinicznej. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | E4–E8, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

@@ -15,3 +15,14 @@ Next: freeze computational protocol. GO for concept development only; no human s
 22.12.2026 (0.5.0): focused replication completed on eight independent bank seeds, two families, nine contamination/reference scenarios and five models. 360 rows, 115200 person-method evaluations, 504 optimizer attempts, no fallback, byte-identical replay. Paired screen flagged 94/94 designed truth-harm cases and 19/68 other predictive-gain cases; this is descriptive, not general diagnostic accuracy. Fixed illustrative margins not clinical cutoffs. The simulation paper now has a coherent paired-reference contribution; next: E3.0 full review, journal fit and rendered PDF (no need to recruit participants for the stated simulation claims). External validation and adaptive/construct experiments remain optional separate scope.
 
 22.12.2026 (0.5.1): E3.0 rendering and editorial checks completed. Full 9-page A4 PDF Tectonic 0.17.0/Biber 2.17/APA, all pages inspected, five citations resolved, no overfull; SHA-256 in README. Conditional APM scope and costs verified; no empirical validation or submission. Technical GO after CI of new revision; scientific/editorial assessment of contribution remains separate.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** symulacja psychometryczna. Bramka wejściowa: E4–E8; niezależne banki, kontaminacja kotwic, paired screen i granice warunkowych wniosków; bez konieczności empirycznej walidacji twierdzeń symulacyjnych. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować Applied Psychological Measurement (warunkowy kandydat z istniejącego planu; ponowna weryfikacja): zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | E4–E8, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

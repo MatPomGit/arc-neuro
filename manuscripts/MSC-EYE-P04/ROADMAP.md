@@ -30,3 +30,14 @@ E4.0 R04: stały mianownik okazji, postępowanie po zakończeniu, przerwaniu i a
 - Dokładna rekurencja pochłaniania: 420/420 porównań pól z symulacją, maksymalne odchylenie 2,503 SE Monte Carlo; odrębna implementacja JavaScript potwierdziła 480/480 zagregowanych wartości dokładnych (maks. różnica 3,33e-16); testy jednostkowe 6/6 PASS, JSON identyczny w drugim przebiegu.
 - H1/H2 spełnione w 10/10 konfiguracjach przez wybraną bramkę, także przez tryb bez podpowiedzi. Ukończenie względem reaktywnej: w 8/10 mniej, 1/10 bez różnicy, 1/10 więcej. Przy łącznym przesunięciu pokrycie potrzebnych okazji 6,10%, ukończenie −23,74 p.p. względem reaktywnej; w sprzyjającym bramce +14,69 p.p.
 - T02 PARTIAL: kwalifikacja rzeczywistych pomiarów jakości i interfejsu pozostaje otwarta. Zachować H1/H2, dodatkowo kwalifikować koszt abstencji i użyteczność względem obu komparatorów. Minimalna implementacja i pomiar metrologiczny przed badaniem użytkowników. Brak danych ludzi.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** metody symulacyjne / HCI. Bramka wejściowa: T04; odrębność po kalibracji, porównanie z time-only/reactive/static; nie twierdzić o rzeczywistej skuteczności użytkowej bez danych. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

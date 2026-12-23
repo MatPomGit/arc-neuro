@@ -28,3 +28,14 @@ Kontrast zamrożony: zdecydowany versus ostrożny ton, przy identycznej rekomend
 Decyzja GO dla T02, DEFER dla kontaktu z uczestnikami. Zachować główny estymand manuskryptu (różnica ryzyka szkodliwej zmiany decyzji w kwalifikujących się próbach); w T02 jawnie oddzielić analizę pierwszej ekspozycji w sesji od późniejszych prób i rozstrzygnąć hierarchię estymandów przed prerejestracją. Pierwsza ekspozycja w sesji nie oznacza pierwszego kontaktu z AI w życiu. Niezależna walidacja treści i tonu, pilotaż, zgody oraz liczebność pozostają otwarte. Brak danych empirycznych.
 
 Decyzja projektowa T02 (2026-12-13): efekt proksymalny bieżącego losowania w historii referencyjnej, pierwsza ekspozycja w sesji jako osobna wrażliwość. Nie zakłada się braku carryover. [Plan](main.tex); brak zamrożenia i danych.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; odsetek akceptacji i kalibracja pewności z uwzględnieniem uczestników i bodźców. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

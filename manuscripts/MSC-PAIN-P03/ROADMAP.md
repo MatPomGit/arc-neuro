@@ -37,3 +37,14 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T05.2 | Odbiór końcowy | Audyt źródeł, raportu, PDF i decyzja autora | T04.2, T05.1 | BLOCKED | Zgłoszenie osobno |
 
 Decyzja projektowa 2026-12-13: Wybrano samodzielny przegląd zakresowy PCC, pod warunkiem wykazania osobnej mapy dowodów o delegowaniu sankcji i treści norm względem P01 i P09. Jednostka ekstrakcji: niezależna próba/kontrast, z powiązaniem wielokrotnych raportów. Oś główna: przypisywana agencja sankcji (osobista/delegowana), treść normy i status celu; rozdzielić zachowania od deklaracji, nie uśredniać globalnej religijności. Synteza opisowa bez wspólnego efektu ilościowego i bez zliczania istotności. Rejestry wyszukiwania/selekcji wymagają rzeczywistego wykonania, uzgodnienia rozbieżności oraz niezależnej kontroli. Jeżeli po pełnym screeningu mapa okaże się nieodrębna, włączyć do P01. Nie deklarować ukończenia PRISMA-ScR.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; synteza PRISMA-ScR, macierz dowodów, wyniki negatywne i ograniczenia. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

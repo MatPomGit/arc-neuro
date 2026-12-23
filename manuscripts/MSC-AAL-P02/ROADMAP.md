@@ -161,3 +161,14 @@ Wersja 0.5.0. Przegląd celowany, nie pełna walidacja językowa:
 - ref21, Kapica (2025), ISBN 978-83-7373-468-5, załączony podręcznik, §3.2.1.1 i bibliografia. Odsyła do polskiej adaptacji; jej formularza i pełnych publikacji walidacyjnych nie zweryfikowano.
 
 Zmieniono instrukcję i wyjaśniono punktację w main.tex, study.md, study.yaml i T04_qualification.md. Bez zmiany hipotez, estymandu, N=60, pilotażu 20, GUI ani bramek. Następny krok: pozyskać polski formularz, niezależny odbiór językowy, trening/ukrycie przydziału i kwalifikacja ST-06. T04 BLOCKED; HOLD dla pomiarów, REVISE redakcyjnie do odbioru PDF.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; obciążenie, błędy i czas z kontrolą kompromisu szybkość–dokładność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

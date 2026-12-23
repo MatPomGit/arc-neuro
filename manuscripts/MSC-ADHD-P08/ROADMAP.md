@@ -61,3 +61,14 @@ T03: [kod](analysis/README.md), [wyniki](results/T03.md). IPW historycznie 23/23
 E5 U06–U09 (2026-12-03): [CI](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554), `0f233e6c86fc40b7ca2685b80d4e49c821415030`: 29/29 testów P08, PDF PASS. Diagnostyka, metadane i ochrona zapisu PASS. U03 NOT_RUN; F03/F05 i T03 PARTIAL; T04–T06 BLOCKED. Progi i status naukowy bez zmian.
 
 Decyzja projektowa 2026-12-13: GEE no RE jako kandydat kolejnej kwalifikacji, bez zamrożenia i bez zmiany wcześniejszych wyników. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T06; transfer i trwałość z uwzględnieniem braków i powtarzanych pomiarów. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

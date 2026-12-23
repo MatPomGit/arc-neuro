@@ -60,3 +60,14 @@ E4.0, F10 (2026-12-03): manuskrypt 0.1.4 opisuje polityki R/W/S zgodnie z [T03](
 T05 (2026-12-10): [kalibracja odporności na braki](protocol/T05.md), commit `3dcf38a01b72b0559421d091f3f362e934fcd7d3`. Wyprowadzono granicę odsetka braków dla odporności znaku kontrastu i zweryfikowano deterministycznie Pythonem scenariusze liczebności. T05 PARTIAL; bez danych, zamrożenia i zgód. T06 BLOCKED.
 
 Decyzja T05 (2026-12-13): robocze progi 1 pkt i 0,15 RD; scenariusz 220+220+60, warunkowy względem SD, braków i mocy IUT. [Plan](protocol/T05.md). Brak nowej symulacji, zgód i akwizycji; T05 pozostaje PARTIAL.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; oddzielenie korzyści natychmiastowej od kosztu późniejszego oraz niepewność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
