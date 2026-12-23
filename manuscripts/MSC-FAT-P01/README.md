@@ -15,3 +15,7 @@
 1. **Psychological Research – Psychologische Forschung**, ISSN 0340-0727, eISSN 1430-2772, **70 pkt**. Cel główny przy rzetelnym zadaniu SART, analizie czasu wykonywania zadania i pomiarze powtarzanym.
 2. **Current Psychology**, ISSN 1046-1310, eISSN 1936-4733, **70 pkt**. Alternatywa dla badania indywidualnych różnic w uwadze i zmęczeniu.
 
+
+## Kwalifikacja projektu (2026-12-23)
+
+Manuskrypt 1.1.0 obejmuje cztery zweryfikowane źródła, formalny kontrast trendu ryzyka, 156 × 2000 replik syntetycznych i granice niekompletnych sesji. [Kod](analysis/sart_design.py), [wyniki](analysis/design_results.csv), [ROADMAP](ROADMAP.md). Plan warunkowy: 140 sesji referencyjnych, 220 przy zbadanym scenariuszu niekorzystnym MCAR. Rezygnacje MNAR mogą uniemożliwić wniosek niezależnie od N. Bez badań ludzi i zamrożenia protokołu.

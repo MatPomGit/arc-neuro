@@ -5,10 +5,41 @@ import unittest
 from pathlib import Path
 from audit_research import (
     ROOT, OLD_PREFIX, audit, audit_programme, audit_resource_rows, check_readme,
+    audit_manuscript_citations,
     ensure_unique, local_markdown_target, require_file, resolve_path, resource_rows,
 )
 
 class GovernanceAuditTests(unittest.TestCase):
+    def test_citations_resolve_declared_resources_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paper = root / "paper"
+            sections = paper / "sections"
+            sections.mkdir(parents=True)
+            (root / "references.bib").write_text("@article{shared,}\n", encoding="utf-8")
+            (paper / "references.bib").write_text("@article{local,}\n", encoding="utf-8")
+            (paper / "unused.bib").write_text("@article{unused,}\n", encoding="utf-8")
+            main = paper / "main.tex"
+            main.write_text("\\addbibresource{../references.bib}\n"
+                            "\\addbibresource{references.bib}\n"
+                            "% \\addbibresource{unused.bib}\n", encoding="utf-8")
+            section = sections / "one.tex"
+            section.write_text("\\parencite{shared,local}\n% \\cite{commented}\n",
+                               encoding="utf-8")
+            errors = []
+            audit_manuscript_citations(paper, errors)
+            self.assertEqual(errors, [])
+            section.write_text("\\cite{unused,missing}", encoding="utf-8")
+            errors = []
+            audit_manuscript_citations(paper, errors)
+            self.assertEqual(len(errors), 2)
+            self.assertTrue(any("citation missing unused" in e for e in errors))
+            self.assertTrue(any("citation missing missing" in e for e in errors))
+            (paper / "references.bib").unlink()
+            errors = []
+            audit_manuscript_citations(paper, errors)
+            self.assertTrue(any("missing or invalid bibliography references.bib" in e for e in errors))
+
     def test_unique_identifiers(self):
         errs = []
         result = ensure_unique([{"id": "M01"}, {"id": "M01"}], "test", errs)

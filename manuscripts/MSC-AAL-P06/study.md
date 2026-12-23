@@ -64,3 +64,7 @@ Odbiór T2: bank scenariuszy, niezależny klucz, udokumentowana ocena treściowa
 
 ## T4: decyzja projektowa 2026-12-13
 H1: równoważony estymator komórkowy RD i klastrowy CI t po uczestniku w stratach list, GLMM jako wrażliwość. Mianowniki S=0/S=1 według przydziału i ocenialności, raport wszystkich prób, braki odrębnie. Efekt projektowy 10 p.p., warunkowo N=160; 5 p.p. nie osiąga mocy w badanej siatce, 15 p.p. jest optymistyczne. H2: utrzymano hierarchię, efekt projektowy 0,4 na SPKP-3, warunkowo N=320; moc marginalna nie jest mocą łączną. Dwa odrębne pilotaże po 20 uczestników, łącznie 520 planistycznie; specjalistyczny panel nie stanowi próby głównej. Zgody, finalny bank, walidacja SPKP-3/RTLX, ponowna kontrola mocy i wnioskowania przy MNAR przed zamrożeniem. Szczegóły: [analiza](protocol/analysis.md).
+
+## Uzupełnienie interpretacji H1 (2026-12-23)
+
+Zachowano jedyny pierwszorzędowy kontrast H1 i istniejące statusy. W ramach analizy wrażliwości proponuje się zestawienie różnicy ryzyka trafnych i zbędnych eskalacji z hipotetycznymi wagami konsekwencji, bez wnioskowania o skuteczności klinicznej ani tworzenia nowej reguły alarmowej. Model i granice braków opisano w main.tex oraz protocol/analysis.md. Wykonano 48 deterministycznych ilustracji w protocol/decision_loss.py; wyniki w decision_loss_results.csv. Nie są danymi uczestników ani próbką populacji.

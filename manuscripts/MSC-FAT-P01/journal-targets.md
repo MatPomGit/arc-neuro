@@ -32,3 +32,7 @@
 - https://www.listaministerialna.pl/dyscyplina/psychologia/
 
 Wyniki i statusy redakcyjne nie są deklarowane; dokument służy przygotowaniu projektu badania.
+
+## Kontrola 2026-12-23
+
+[Zakres](https://link.springer.com/journal/426/aims-and-scope) potwierdza dopasowanie podstawowych badań uwagi; model hybrydowy. [Instrukcje](https://link.springer.com/journal/426/submission-guidelines): abstrakt 150–250 słów, źródła edytowalne (Word; także LaTeX przy treści matematycznej), styl autor–rok i APA 7. Zachować warunkowy cel tylko po uzyskaniu odpowiedniego wkładu empirycznego i sprawdzeniu aktualnych wymogów przez autora. Zmiany generatywne nie są wyłącznie korektą językową; przed zgłoszeniem rozliczyć rzeczywisty zakres wykorzystania narzędzi zgodnie z polityką wydawcy. Nie zgłaszano.

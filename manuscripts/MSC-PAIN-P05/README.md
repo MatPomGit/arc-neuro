@@ -8,18 +8,18 @@
 
 
 **Publication classification:** **NON-EMPIRICAL — critical neuroscience synthesis**.  
-**Current stage:** Critical neuroscience synthesis draft; evidence matrix remains an unpopulated template. Not submitted.  
+**Current stage:** Targeted critical synthesis: six contrast records from five substantive sources, three discriminating predictions, and illustrative Bayes calculation. Independent source review and full corrigendum pending; not submitted.  
 **Human participant recruitment:** **NO**.  
 **New human empirical results in this paper:** **NONE**.
 
 ## Target journal and submission gate
 
-**Primary:** [Neuroscience & Biobehavioral Reviews](https://shop.elsevier.com/journals/neuroscience-and-biobehavioral-reviews/0149-7634).  
-**Alternative:** [Brain and Cognition](https://shop.elsevier.com/journals/brain-and-cognition/0278-2626).  
+**Primary (conditional):** [Brain and Cognition](https://www.sciencedirect.com/journal/brain-and-cognition/publish/guide-for-authors).  
+**Alternative:** [Neuroscience & Biobehavioral Reviews](https://shop.elsevier.com/journals/neuroscience-and-biobehavioral-reviews/0149-7634).  
 **Article format:** Original high-value critical neuroscience review / methodological synthesis.  
 **Status:** ambitious_conditional_target_not_submitted; no submission has been made.
 
-**Rationale:** Explicitly considers integrative neuroscience–behavior reviews, including theoretical and computational perspectives, but expects exceptional conceptual significance and does not accept a simple meta-analysis or unintegrated list of brain regions.
+**Rationale:** Brain and Cognition accepts theoretical work linking brain function and cognition with a substantive integration or novel testable predictions. A brief bounded synthesis alone does not establish suitability. See [current journal assessment](journal-targets.md).
 
 **Submission gate:** Complete reproducible multi-domain task/contrast-by-construct matrix, correct published corrigenda, audit overlap and Bayes-based reverse inference, specify cross-domain testable dissociations and demonstrate conceptual advance beyond the standard reverse-inference caution. If no such advance is established, merge core content into M01 instead of submitting independently.
 
@@ -46,7 +46,7 @@ Critical comparison of published meta-analyses and cognitive models; explicit in
 
 No joint validated neural marker of self-deserved suffering and interpersonal enforcement has been established.
 
-See [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../../docs/arc-pain/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).
+See [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../../docs/arc-pain/PROGRAM.md), [LaTeX entrypoint](main.tex), [TeX sections](sections/), and [shared bibliography](../references.bib).
 
 **Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.
 
@@ -62,9 +62,9 @@ The [canonical resource register](../../docs/arc-pain/resource-register.csv) spe
 - [Legacy claim ledger](../../docs/arc-pain/legacy/research/claim_ledger.yaml) (`PAIN-R069`).
 - [Legacy evidence registry](../../docs/arc-pain/legacy/research/evidence_registry.yaml) (`PAIN-R075`).
 - [P01 theory and construct distinctions](../MSC-PAIN-P01/study.md) (`PAIN-R117`).
-- [P05 contrast-by-construct evidence-matrix template](evidence_matrix.csv) (`PAIN-R123`).
+- [P05 contrast-by-construct evidence matrix](evidence_matrix.csv) (`PAIN-R123`).
 - [P10 prospective rubric validation](../MSC-PAIN-P10/study.md) (`PAIN-R129`).
 
-## Aktualny stan (2026-12-05)
+## Aktualny stan (2026-12-23)
 
-Szkic krytycznej syntezy; macierz dowodowa jest szablonem bez rekordów. P10 waliduje rubrykę, nie zastępuje syntezy P05. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P05.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
+Krytyczna synteza v1.0.0, macierz sześciu kontrastów. Dla korekty Garrigana zweryfikowano metadane i opis zmiany, nie pełne tabele; brak niezależnego kodowania. P10 waliduje rubrykę, nie zastępuje syntezy P05. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](ROADMAP.md) i [karta badania](study.md). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](journal-targets.md). [Zachowany PDF](MSC-PAIN-P05.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.

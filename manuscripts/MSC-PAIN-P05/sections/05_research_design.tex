@@ -1,28 +1,19 @@
-\section{Method: Cross-Domain Neuroevidence Appraisal (Non-Empirical)}
+\section{Method: Contrast-Level Critical Synthesis}
 
-\subsection{No New Neuroimaging}
-This manuscript is a critical synthesis of published neuroscientific and psychological findings. No new fMRI, EEG, pain stimulation, physiological measurement or participant recruitment is warranted solely to assert that threat, morality and religious cognition have partially overlapping substrates. Published neural patterns are not person-level tests of subconscious suffering deservingness.
+\subsection{Source selection and coding}
+We performed a purposive comparison of sources already identified in the research protocol and a primary perturbation study relevant to moral evaluation. We sought full-text methods and results for uncertainty-related anticipation, conditioned cue discrimination, moral response decisions versus evaluations, religious-semantic judgment, and perturbation of belief attribution. Bibliographic metadata and recorded corrections were checked against publisher or bibliographic records. The matrix preserves source and correction locators and specifies which part of the evidence was available. This is a deliberately bounded methodological synthesis, not an exhaustive search, a systematic estimate of publication frequency or a registered review.
 
-\subsection{Task and Contrast Taxonomy}
-Extract the paradigms and contrasts behind uncertainty-related anticipation, conditioned threat, social belief attribution, moral evaluation, punitive decisions and religious meaning. Distinguish subjective threat anticipation \parencite{liu2024}, conditioned threat representation \parencite{wen2024}, moral evaluation versus choosing a moral response \parencite{garrigan2016}, and religious-semantic mentalization \parencite{kapogiannis2009}.
+The unit of analysis is a published task contrast or a distinct specificity test, rather than a participant or an article's number of reported regions. We retained the original labels and comparators at the level needed for interpretation. For each row we recorded modality, study population, neural feature, inference level, whether a relevant base rate was established, alternative explanations, validation and source locator. The correction to the moral-judgment synthesis was identified and its reported thresholding issue recorded; no numerical corrected anatomical comparison was extracted because the full correction was not available. The retained result therefore concerns its task taxonomy and the fragility of uncorrected cluster claims, not a particular corrected region map.
 
-Evaluate whether signals are distributed or based on univariate regions, the population and task of origin, whether cross-study generalization was assessed, and what alternate cognitive functions can explain an observed region. Include the published corrigendum to Garrigan et al.\ when reading and citing their meta-analysis.
+\subsection{Decision rules}
+We distinguished four types of positive evidence: descriptive localization, prediction within a task family, discrimination against prespecified competing tasks, and causal perturbation. These represent different evidential questions and are not an automatic cumulative scale. A successful perturbation of a mental-state attribution site, for example, need not imply successful prediction of affect in a different task. Where a source does not measure moralized deservingness or cost choice, the bridge to those outcomes was classified as not identified. Multiple contrasts from the same publication were not treated as independent replications. Participant totals were not added across publications; overlap between external datasets cannot be excluded. No coordinates, raw data or effect estimates were pooled.
 
-\subsection{Inference Hierarchy}
-Separate (a) descriptive localization, (b) multivariate prediction, (c) construct-specific dissociation, and (d) causal perturbation. A neural overlap supports only the first tier unless independent behavioral construct validity and stronger causal identification exist. Reverse inference from amygdala, insula or medial prefrontal activity to a need for suffering, moral dogmatism or religious aggression is prohibited.
+\subsection{Reverse inference and base-rate analysis}
+Let $C$ be the target construct in a defined population and task, and let $A^*$ denote a positive neural decision under a specified threshold. Write $s=P(A^*\mid C)$ for sensitivity, $f=P(A^*\mid \neg C)$ for the false-positive probability, and $\pi=P(C)$ for the relevant base rate. Then
+\begin{equation}
+P(C\mid A^*)=\frac{s\pi}{s\pi+f(1-\pi)}.
+\end{equation}
+The complement $\neg C$ must include the plausible processes competing with the target, not merely a convenient resting condition. In a balanced forced-choice experiment the experimental condition ratio is fixed by design; it is not an estimate of $\pi$ in the population. Similarly, a threshold-free discrimination measure does not by itself specify $s$ and $f$ for a deployment decision. We therefore computed an illustrative exact sensitivity analysis for $s=0.8$, $f\in\{0.1,0.2,0.4\}$ and $\pi\in\{0.05,0.20,0.50\}$. These values are hypothetical, not estimates of any imaging signature. They show how the same sensitivity can yield very different posterior probabilities when the comparator or base rate changes. No posterior probability concerning moralized suffering was estimated from the selected studies.
 
-Report contrasts for which the existing literature is insufficient to identify the hypothesized ARC-PAIN mechanisms. The main deliverable is a \textbf{methodological critique with a falsifiable neural research agenda}, not a novel neural marker. Secondary public-data reanalysis may be proposed only when task and phenotype metadata overlap the psychological constructs; it is not an implicit requirement.
-
-\subsection{Auditable Reverse-Inference Procedure}
-For every paper, document task contrast, sample, behavioral construct definition, multiplicity control, independent validation and plausible competing neural functions. Grade evidence as (1) descriptive localization, (2) within-task multivariate prediction, (3) out-of-domain construct discrimination or (4) causal perturbation. Lower levels do not entail stronger claims.
-
-In particular, $P(A\mid C)$, probability of activation $A$ given construct $C$, differs from $P(C\mid A)$. Bayes' rule also requires a prior and a base rate:
-\[
-P(C\mid A)=\frac{P(A\mid C)P(C)}{P(A)}.
-\]
-Thus anatomical overlap cannot by itself identify an unobserved desire for suffering. Coordinate overlap, an accurate within-task classifier and cross-domain construct prediction are distinct evidential claims. Produce a contrast-by-construct matrix with \emph{not identified} where task and phenotype data do not align.
-
-The paper's distinctive contribution must be this reproducible inference audit applied to the ARC-PAIN bridge. Reiterating that insula, amygdala and medial prefrontal cortex are multifunctional is insufficient for a stand-alone neuroscience contribution.
-
-\subsection{Evidence-matrix decision}
-Select task- and contrast-level critical synthesis rather than regional overlap pooling. Separate meta-analytic, multivariate discrimination, intervention and lesion evidence by modality and population. Code directness, alternative interpretations, specificity and base-rate information for each claim; absent base rates preclude a quantitative reverse-inference claim. P10 evaluates a coding instrument, whereas P05 evaluates substantive neural claims. Retain a separate article only if the completed matrix supports discriminating predictions; otherwise consolidate the synthesis into P01.
+\subsection{Scope and reproducibility}
+The coded matrix is the primary analytic artifact. The matrix represents the source-level evidence accessed, not an independently coded reliability sample. Independent recoding and a broader literature search remain necessary before a comprehensive claim about the field. P10 separately evaluates an audit rubric; no rubric validation or prevalence of inference errors is estimated in P05. Neither new neuroimaging nor human recruitment was conducted for this synthesis.

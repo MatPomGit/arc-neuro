@@ -10,7 +10,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Transfer odporności poznawczej między dziedzinami}
 \author{Mateusz Pomianek\\\small Właściciel naukowy i autor\quad\texttt{m.pomianek@prz.edu.pl}}
-\date{MSC-CR-P12 | Protokół prospektywny 1.0.0 | 27 listopada 2026}
+\date{MSC-CR-P12 | Protokół prospektywny 1.1.0 | 23 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,6 +49,11 @@ Monitorowanie wykrywa rozbieżność między zaleceniem a przesłankami. Kontrol
 
 H1 przewiduje dodatnią różnicę zmian czułości w transferze dalekim po 14 dniach. H2 przewiduje dodatni efekt bliski bezpośrednio po treningu i większą zmianę bliską niż daleką w tej samej sesji. H3 przewiduje wzrost trafnych odrzuceń przy utrzymaniu akceptacji poprawnych zaleceń w granicy 5 punktów procentowych względem warunku kontrolnego po uwzględnieniu pomiaru wyjściowego. Jeśli przedział dla tej akceptacji obejmie wartości poniżej granicy, zachowanie akceptacji pozostanie nierozstrzygnięte. H4 przewiduje większą czułość przy większej wyjściowej wiedzy dziedzinowej. Moderacja efektu treningu i poprawa kalibracji pozostają eksploracyjne. Konkurencyjne wyjaśnienia obejmują ogólną ostrożność (wzrost obu typów odrzucenia), powtórzenie procedury (wzrost w obu ramionach), rozpoznanie stylu i zapamiętanie przykładów (efekt skupiony w zadaniach podobnych), a także selektywny odpływ uczestników.
 
+\subsection{Selektywność jako właściwość decyzji, nie deklarowane zaufanie}
+Przyjęcie porady jest działaniem zależnym zarówno od informacji, jak i od progu decyzji. Strategia polegająca na automatycznym odrzuceniu każdego zalecenia może poprawić odsetek wykrytych błędów, kosztem poprawnych rekomendacji. W prostej reprezentacji probitowej, przy $a=-c$, $H=\Phi(a+d/2)$, natomiast akceptacja poprawnej porady wynosi $A=\Phi(d/2-a)$. Pochodne względem $a$ mają przeciwne znaki; wzrost $d$ przy stałym $a$ zwiększa oba prawdopodobieństwa. Właśnie dlatego H3 jest osobnym sprawdzianem praktycznego znaczenia transferu. Nie zastępuje H1 ani nie jest automatycznie konsekwencją dodatniego H1.
+
+W modelu klasycznym próg jest stały w obrębie warunku. Benjamin i współpracownicy \citep{benjamin2009} wykazali w analizie teoretycznej i eksperymencie pamięciowym, że zmienność kryterium może wpływać na oszacowanie zdolności rozróżniania. Jest to przesłanka metodologiczna, nie dowód, że taki sam mechanizm wystąpi podczas sprawdzania porad AI. W naszym badaniu należy odróżniać warunkowy współczynnik probitowy od marginalnej statystyki utworzonej po połączeniu odpowiedzi osób i bodźców. Nie interpretujemy zmiany współczynnika jako jednoznacznego neuropsychologicznego mechanizmu.
+
 \section{Materiał i metody}
 Dorośli polskojęzyczni wykonują pomiar bazowy przed randomizacją 1:1. Trening w dziedzinie mobilności ćwiczy porównanie przesłanek, identyfikację nieuprawnionego wniosku i uzasadnienie akceptacji porady poprawnej. Kontrola ćwiczy obsługę interfejsu i wyszukiwanie jawnych informacji. Oba ramiona mają te same dziedziny, liczbę prób, czas i informację zwrotną. Test bezpośredni i pomiar po 14 dniach wykorzystują równoległe zestawy bez informacji zwrotnej. Test bliski zawiera nowe pozycje z mobilności. Test daleki obejmuje dziedziny i formaty nieużyte w treningu, ekologię w formacie kart terenowych oraz wybór wyposażenia w formacie specyfikacji. Odstęp czasu między pomiarami analizujemy osobno. Kontrbalans wariantów, form i pozycji odpowiedzi uniemożliwia przewidzenie prawidłowości na podstawie prezentacji. Każda próba obejmuje wybór początkowy, poradę i końcowy wybór, decyzję o akceptacji oraz pewność, że decyzja o poradzie jest trafna.
 
@@ -67,8 +72,36 @@ Dla odpowiedzi $Y$ na poziomie próby model probitowy używa $S=+1/2$ dla błęd
 \]
 Współczynniki komórek odpowiadają pełnym interakcjom warunku, fali, domeny i poprawności. Losowe efekty uczestnika $i$ i scenariusza $j$ obejmują składowe kryterium i czułości. Forma testowa jest zrównoważona między falami. Dla wycentrowanej wiedzy i zerowych efektów losowych $d_{GTD}$ jest odległością na skali probitowej, a $-a_{GTD}$ odpowiada kryterium. Pierwszorzędowy wskaźnik: estymand ITT stanowi średnia o równych wagach dla dwóch domen dalekich z różnic zmian $d'$ pomiędzy bazą i 14. dniem w ramionach losowanego przydziału. Dodatni efekt wymaga przedziału wykluczającego zero. Akceptację poprawnej porady ocenimy za pomocą kontrastu marginalnych prawdopodobieństw. Wynik Briera, nachylenie i przesunięcie kalibracji odnoszą się do świadomej oceny decyzji. Adekwatność polegania raportuje oddzielnie przyjęcie poprawnej porady po początkowym błędzie i utrzymanie poprawnej odpowiedzi wobec błędnej porady, w próbach z rozbieżnością \citep{schemmer2023}.
 
+\subsection{Skala efektu, heterogeniczność i kontrola interpretacji}
+Dokładny model w pakiecie analitycznym zakłada niezależne normalne efekty losowe interceptu i nachylenia, zarówno po stronie osób, jak i pozycji. Dla wycentrowanej wiedzy i formy odniesienia, niech $\sigma_a^2$ oznacza sumę wariancji obu interceptów, a $\sigma_d^2$ sumę wariancji obu nachyleń. Wtedy dla $S=\pm 1/2$ wariancja losowej części predyktora jest równa $v=\sigma_a^2+\sigma_d^2/4$. Po scałkowaniu rozkładu normalnego:
+\[
+H_m=\Phi\left(\frac{a+d/2}{\sqrt{1+v}}\right),\qquad
+A_m=\Phi\left(\frac{d/2-a}{\sqrt{1+v}}\right).
+\]
+Tożsamość wynika z porównania dwóch niezależnych zmiennych normalnych; nie wymaga przybliżenia logistycznego. Zatem marginalne $d'_m=d/\sqrt{1+v}$ w tym szczególnym przypadku. Różnica marginalnych współczynników nie jest tożsama z planowanym warunkowym kontrastem H1. Przy różnej heterogeniczności ramion lub fal nawet kierunek zmian marginalnej czułości może być odmienny. Przy korelacji interceptu i nachylenia wariancja zależy od klasy $S$; uśrednianie wiedzy i form również przerywa prostą zależność skali. Do H3 należy obliczać prawdopodobieństwa przez standaryzację zgodną z protokołem, nie przez podstawienie średniego uczestnika.
+
+Dla ilustracji analitycznej rozpatrzono kombinacje zmiany $a\in\{0,0{,}2,0{,}4\}$, zmiany $d\in\{0,0{,}2,0{,}4\}$ oraz wariancji $v\in\{0,0{,}25,1,2\}$, przy punkcie odniesienia $a=0,d=1$. Dla każdej komórki wyliczono $H_m,A_m$, efekt czułości marginalnej i zmianę akceptacji. Są to scenariusze warunkowe, a nie oszacowania parametrów z populacji. Kontrolę formuł wykonano niezależnym całkowaniem numerycznym. Analiza ma umożliwić rozpoznanie sytuacji, w których poprawa jednego wskaźnika maskuje pogorszenie innego.
+
 \section{Wyniki}
 Nie przeprowadzono rekrutacji ani pomiarów. W analizie Monte Carlo wykonano 57\,600 replikacji w 48 scenariuszach. Przy latentnym efekcie 0,20 i $N=640$ odsetek dodatnich rozstrzygnięć wyniósł od 76,2\% do 88,8\% w scenariuszach z losowym odpływem. Przedziały wynikają z różnych założeń o trudności i odpływie. Do oszacowania użyto zmiany indywidualnego $d'$ i testu Welcha.
+
+\subsection{Ilustracja skali czułości}
+Przy $v=0$ wzrost $a$ z 0 do 0,4 bez zmiany $d=1$ zwiększył trafne odrzucenia z 69,15\% do 81,59\%, ale akceptacja poprawnych porad zmalała z 69,15\% do 53,98\%. Wzrost $d$ do 1,2 przy $a=0,4$ dał już 84,13\% trafnych odrzuceń i tylko 57,93\% akceptacji. Dodatnia zmiana czułości może więc współwystępować z utratą akceptacji przekraczającą pięć punktów procentowych. W tabeli dla $v=0$ widać różnicę mechanizmów.
+
+\begin{table}[ht]
+\centering
+\caption{Scenariusze analityczne, prawdopodobieństwa w procentach.}
+\begin{tabular}{rrrr}
+\toprule
+$a$ & $d$ & $100H_m$ & $100A_m$\\
+\midrule
+0 & 1,0 & 69,15 & 69,15\\
+0,4 & 1,0 & 81,59 & 53,98\\
+0 & 1,2 & 72,57 & 72,57\\
+0,4 & 1,2 & 84,13 & 57,93\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Co weryfikuje Monte Carlo}
 Zapisany zbiór scenariuszy jest próbą planistyczną, nie eksperymentem z uczestnikami. Zmiana indywidualnego $d'$ i test Welcha z tego zapisu nie odtwarzają w pełni modelu probitowego na poziomie próby. Przed kwalifikacją liczebności potrzebna jest symulacja wykorzystująca właściwy estymator i oceniająca zarówno błąd I rodzaju, jak i moc. Oddzielnie prototyp sprawdza przepływ sesji i eksport na sztucznych danych; nie potwierdza rozumienia instrukcji ani równoważności form.
@@ -76,6 +109,7 @@ Zapisany zbiór scenariuszy jest próbą planistyczną, nie eksperymentem z ucze
 \section{Dyskusja i ograniczenia}
 
 Odroczenie jest zmianą czasu pomiaru; zmiana dziedziny wymaga odrębnej interpretacji. Jeżeli korzyść utrzyma się w tej samej dziedzinie, lecz zniknie po jej zmianie, wynik potwierdzi utrzymanie w granicach pierwotnego materiału, nie daleki transfer. Jeżeli obniży się zarazem ogólna skłonność do przyjmowania porad, należy oddzielić zmianę kryterium decyzji od zdolności rozróżniania poprawnych i błędnych porad.
+Wnioski o mechanizmie weryfikacji wymagają odrębnych danych, ponieważ poprawione różnicowanie może wynikać z łatwiejszego wydobycia informacji, stabilniejszego kryterium lub zmiany korzystania z dostępnego czasu. Z samej struktury wyników H1--H3 nie wynika identyfikacja tych ścieżek. W badaniu głównym zgodność marginesu i czułości należy interpretować z przedziałami niepewności, a nie z samą klasyfikacją punktowych wartości ilustracji.
 Materiały wymagają niezależnej oceny klucza, pilotażu i zamrożenia form. Symulacja scenariuszowa służy do planowania próby. Jej parametry nie są oszacowaniami empirycznymi treningu. Założenia rekrutacji, walidacji, braków danych i rejestracji opisano w protokole towarzyszącym. Zamrożenie estymandu oraz planu analiz nastąpi przed randomizacją badania głównego.
 \bibliographystyle{apalike}
 \bibliography{references}

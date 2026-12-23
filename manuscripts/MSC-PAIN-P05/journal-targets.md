@@ -23,3 +23,7 @@ Neuronaukowe wyjaśnianie krzywdy i ograniczenia wnioskowania odwrotnego; typ ar
 Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
 
 **Bramka według stanu artefaktów:** Wypełnienie macierzy dowodowej i niezależny odbiór nowości. Aktualny odbiór: [ROADMAP](ROADMAP.md). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.
+
+## Weryfikacja 2026-12-23
+
+[Brain and Cognition: Guide for authors](https://www.sciencedirect.com/journal/brain-and-cognition/publish/guide-for-authors) i [strona czasopisma](https://www.sciencedirect.com/science/journal/02782626) potwierdzają dopuszczalność teoretycznej pracy integrującej neuronaukę i funkcje poznawcze oraz ścieżkę subskrypcyjną bez opłaty wydawniczej. Abstrakt do 250 słów, 1–7 słów kluczowych, 3–5 highlights do 85 znaków każdy. Trafniejszy warunkowy cel dla rozwijanej krótkiej syntezy niż szeroki przegląd; ostateczny wybór po niezależnej kontroli źródeł, wkładu i aktualnych wymogów. Nie zgłaszano.

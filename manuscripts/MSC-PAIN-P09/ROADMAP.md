@@ -51,3 +51,7 @@ Porównanie z Cushman (2008), Carlsmith i in. (2002), Gromet i Darley (2009) wsk
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+
+## 2026-12-23: kwalifikacja strukturalna T01
+Wyprowadzono niezmienność warunkowych szans względem braku działania przy samej zmianie menu, równoważność dwóch parametrów naprawy (identyfikowalna tylko ich suma) oraz kontrprzykład H2: różnica 1/35 przy stałej wartości naprawy. Osiem dokładnych komórek w main.tex; nie jest to benchmark T02 ani wynik empiryczny. Modele mieszane wymagają oddzielnej kontroli heterogeniczności. H1/H2, N, IDEA_REVIEW, bramki T01–T05 i decyzja GO pozostają niezmienione.

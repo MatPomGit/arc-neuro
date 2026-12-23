@@ -73,3 +73,6 @@ F04: zachowano historię, przypięte źródła, zapytania E4 i ograniczenia dost
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T1–T5 i końcowy odbiór, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+### Uzupełnienie 2026-12-23 (bez zmiany statusów)
+T4: przygotowano model interpretacyjny i 48 ilustracyjnych kombinacji dwóch częstości eskalacji, z testami odtwarzalności. Model nie kwalifikuje próby ani nie zastępuje walidacji banku, skali, zgód lub odbioru naukowego.

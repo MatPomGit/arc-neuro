@@ -4,21 +4,23 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\IfFileExists{polish.ldf}{\usepackage[polish]{babel}}{\usepackage[polish,provide=*]{babel}}
 
 \usepackage{lmodern}
 
 \usepackage{geometry}
+\usepackage{amsmath,booktabs}
 
 \geometry{margin=27mm}
+\setlength{\emergencystretch}{2em}
 
 \usepackage[hidelinks]{hyperref}
 
 \title{Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\\small\texttt{m.pomianek@prz.edu.pl}}
 
-\date{Szkic naukowy, wersja 0.1.4 | 13 grudnia 2026}
+\date{Szkic naukowy, wersja 0.1.5 | 23 grudnia 2026}
 
 \begin{document}
 
@@ -26,7 +28,7 @@
 
 \begin{abstract}
 
-Proponowana miara główna to różnica prawdopodobieństw trafnej eskalacji w H1.
+Celem projektu jest zbadanie wpływu jawnego uzasadnienia alarmu na decyzję opiekuna oraz możliwości potwierdzenia niepilnego przekazania informacji na postrzeganą kontrolę osoby starszej. Pierwszorzędowy kontrast pozostaje różnicą prawdopodobieństw trafnej eskalacji przy ustalonym priorytecie. Model teorii detekcji sygnałów oddziela rozróżnianie sytuacji od skłonności do podejmowania działania. W analizie ilustracyjnej obliczono dokładnie 48 kombinacji częstości sytuacji, względnych kosztów pominięcia i zbędnej eskalacji oraz zmian odsetka zbędnych eskalacji. Jednakowa poprawa trafnych eskalacji o 10 punktów procentowych nie gwarantowała zmniejszenia oczekiwanej straty: dla wzrostu zbędnych eskalacji o 25 punktów procentowych uzyskano pięć przypadków poprawy, jeden remis i sześć pogorszeń. Model nie wyznacza kosztów klinicznych ani progu interwencji. Nie prowadzono pomiarów z udziałem ludzi; protokół pozostaje prospektywny.
 
 \end{abstract}
 
@@ -36,6 +38,17 @@ Model zaufania do automatyzacji uzasadnia rozdzielenie decyzji o eskalacji od de
 
 \subsection{Znaczenie dotychczasowych badań dla projektu}
 Przegląd Lee i See ujmuje zaufanie jako jeden z poprzedników polegania na automatyzacji. Nie zrównuje obu konstruktów: ta sama deklaracja może prowadzić do innego działania przy zmianie kontekstu lub skutków błędu. W tym projekcie uzasadnienie komunikatu jest częścią interfejsu, a nie manipulacją historią niezawodności. Trafność eskalacji oraz postrzegana kontrola pozostają odrębnymi wynikami.
+
+
+\subsection{Uzasadnienie, kryterium odpowiedzi i konsekwencje pominięcia}
+W badaniu mieszanym poświęconym zdalnemu monitorowaniu aktywności osób z otępieniem Zmora i współpracownicy (2021) analizowali oceny systemu i doświadczenia opiekunów. Wskazali, że znaczenie alarmów zależy od kontekstu ich użycia i sposobu przekazania. Dostępny abstrakt nie dokumentuje izolacji planowanego tutaj kontrastu uzasadnienia przy zachowaniu tego samego priorytetu i informacji. Z perspektywy modelu Lee i See (2004, rys. 4) samo zaufanie nie wyznacza jednoznacznie decyzji: wymagania zadania, ograniczenia i możliwe konsekwencje działania również kształtują poleganie na automatyzacji. Komunikat może ułatwiać integrację przesłanek, zachęcać do eskalacji bez lepszego rozpoznania sytuacji albo przeciwnie, przenosić wysiłek z decyzji na interpretację formy. Wszystkie mechanizmy dopuszczają różne kombinacje trafnych i zbędnych eskalacji.
+
+Niech $A=0,1$ oznacza przydział komunikatu ogólnego lub uzasadnionego, $S=1$ potrzebę interwencji według finalnego klucza panelu, $S=0$ jej brak, a $Y=1$ decyzję przekazania alarmu. Trafność $H_a=P(Y=1\mid S=1,A=a)$ oraz zbędna eskalacja $F_a=P(Y=1\mid S=0,A=a)$ stanowią różne prawdopodobieństwa warunkowe. Definicje odnoszą się do finalnego banku scenariuszy i populacji opiekunów; nie opisują czułości czujnika ani rozpoznania stanu zdrowia. Pierwszorzędowy efekt $\Delta H=H_1-H_0$ pozostaje bez zmian. W modelu normalnym o równej wariancji znormalizowane rozdzielenie dwóch rozkładów i kryterium decyzji wynoszą odpowiednio
+\[
+d'_a=\Phi^{-1}(H_a)-\Phi^{-1}(F_a),\qquad
+c_a=-\tfrac12[\Phi^{-1}(H_a)+\Phi^{-1}(F_a)] .
+\]
+Jak opisują Stanislaw i Todorov (1999, s. 139--143), miary te rozdzielają dwie własności odpowiedzi w ramach przyjętego modelu. Bez założenia równej wariancji i równoważności sytuacji nie należy traktować $d'$ jako czystej miary psychologicznego mechanizmu. W analizie uczestnik po uczestniku wartości skrajne będą korygowane zgodnie z istniejącym planem, a nie zastępowane zerem lub arbitralnym dużym wynikiem. Wyniki SDT są eksploracyjne; nie wymagają nowej rodziny testów potwierdzających. Zmiana kryterium przy stałym rozdzieleniu rozkładów podwyższa lub obniża oba odsetki. Dlatego poprawa wyłącznie wskaźnika H1 może odpowiadać przesunięciu kryterium, także gdy decyzji o eskalacji jest po prostu więcej.
 
 \section{Cel i pytania badawcze}
 
@@ -62,12 +75,49 @@ W projekcie rozdzielono dwa rodzaje prób według konsekwencji błędu. Dla alar
 
 Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. H1 jest jedynym wynikiem pierwszorzędowym. Estymator komórkowy uśrednia różnice ryzyka w poszczególnych scenariuszach i wymaga niezależności obserwacji wyniku od jego wartości warunkowo względem komunikatu i scenariusza. Złożony GLMM nie jest konieczny do wnioskowania o ustalonym banku. Symulacje 1000 replik na konfigurację wskazały dla efektu 10 p.p. warunkowo 160 opiekunów: dolna granica 95\% przedziału Monte Carlo mocy osiągnęła 0{,}90 w czterech profilach bez MNAR. Efekt 10 p.p. to pragmatyczny cel projektowy (około jedna dodatkowa trafna eskalacja na dziesięć prób), nie próg kliniczny. Przy 5 p.p. nie osiągnięto mocy 0{,}80 w badanej siatce do 320 osób; 15 p.p. wymagałoby mniej osób, lecz jest bardziej optymistyczne. Przy MNAR sam wzrost liczebności nie usuwa obciążenia; raport obejmuje skrajne granice, przesunięcia logitu i analizę punktu odwrócenia oraz wrażliwość na fałszywe alarmy. H2 zachowuje status wtórnego testu w ustalonej hierarchii (test po dodatnim istotnym H1 i kwalifikacji SPKP-3, inaczej estymacja opisowa). Dla różnicy 0{,}4 punktu na skali 1--5 wybrano warunkowo 320 osób starszych; w trudniejszych zapisanych scenariuszach moc marginalna wynosiła 0{,}825 i 0{,}873, nie jest to moc łączna hierarchii. Pilotaż planuje się oddzielnie po 20 osób z każdej populacji, bez włączania do prób głównych. Łącznie plan warunkowy obejmuje 520 uczestników. Przed zamrożeniem wymagane są walidacja banku i skali, ponowna ocena mocy i braków na finalnym projekcie oraz zgody. Nie zwiększać liczebności na podstawie obserwowanego efektu.
 
+
+\subsection{Analiza wrażliwości wartości decyzji}
+Uzupełnieniem odrębnych odsetków jest model warunkowej oczekiwanej straty dla rozpatrywanego banku, a nie algorytm kliniczny. Wprowadźmy $\pi\in(0,1)$ jako hipotetyczny udział sytuacji wymagających interwencji oraz $C_M>0,C_F>0$ jako hipotetyczne jednostkowe straty pominięcia i zbędnego przekazania. Przez normalizację $r=C_M/C_F$ otrzymujemy
+\[
+L_a/C_F=\pi r(1-H_a)+(1-\pi)F_a,\qquad
+B=(L_0-L_1)/C_F=\pi r\Delta H-(1-\pi)\Delta F .
+\]
+$B>0$ oznacza zmniejszenie straty modelowej przy danym zestawie założeń. Dla $\Delta H>0$ oraz $\Delta F>0$ warunek równowagi to $r=(1-\pi)\Delta F/(\pi\Delta H)$, lub równoważnie $\pi=\Delta F/(r\Delta H+\Delta F)$. Przy dodatnim $\Delta H$ i niedodatnim $\Delta F$ model wskazuje dominację dla każdej dodatniej wagi obu klas. Przy wzroście obu częstości poprawa pierwszorzędowego wyniku może prowadzić do przeciwstawnej oceny przy różnych kosztach. Wagi nie są odsetkami zrównoważonego banku ani zmierzonymi kosztami opieki. Statyczny model pomija sekwencje alarmów, kumulację wysiłku, koszt opóźnienia, niejednorodną dotkliwość zdarzeń i autonomię. Nie służy wyznaczeniu reguły rzeczywistej eskalacji.
+
+Proponuje się jawnie przedstawiać dopuszczalne kombinacje klas i warunków oraz oszacowania $\Delta H$ i $\Delta F$ ze wspólnego przelosowania uczestników w obrębie list randomizacyjnych. Przedziały marginalne nie dają automatycznie przedziału kontrastu ważonego; przy przyszłej ewaluacji konieczne jest zachowanie wspólnej zależności obu estymatorów. Jeżeli w zakresie założeń o brakach lub wagach znak $B$ ulega zmianie, wniosek o poprawie miałby charakter warunkowy. Kontrast H1 w ustalonej hierarchii nie jest zastępowany tym modelem. Parametry $\pi$ i $r$ pozostają ilustracyjne, nie należy wybierać ich po obserwacji danych, aby uzyskać korzystny wynik.
+
+Przy brakujących decyzjach w danej komórce o $n$ przypisanych próbach i $m$ brakach, z $k$ obserwowanymi eskalacjami, możliwy odsetek leży w $[k/n,(k+m)/n]$ przy braku dodatkowych założeń. Granice dla różnic należy najpierw wyznaczać w odpowiednich komórkach scenariuszy, następnie uśredniać z wagami planu. Jeśli $\Delta H\in[h_l,h_u]$ i $\Delta F\in[f_l,f_u]$, konserwatywny przedział wartości modelowej to
+\[
+[\pi r h_l-(1-\pi)f_u,\ \pi r h_u-(1-\pi)f_l].
+\]
+Są to granice wynikające z założeń o brakach, nie przedział ufności. Nie przypisuje się automatycznie decyzji osobie, która wycofała zgodę.
+
 \section{Eksperyment i zakres weryfikacji}
 Zaplecze syntetyczne obejmuje warianty estymatora marginalnego, modelu mieszanego i mechanizmów braków danych opisane w protokole analitycznym. Analizy te sprawdzają własności procedury w narzuconych scenariuszach, nie trafność treści banku ani reakcje użytkowników. Przyszły eksperyment ocenia efekt przydzielonego komunikatu, natomiast porównanie metod statystycznych nie rozstrzyga H1 ani H2.
 
 \section{Wyniki}
 
 Nie zebrano danych empirycznych dla tej koncepcji.
+
+\subsection{Ilustracyjne obliczenia interpretacji H1}
+Wykonano deterministyczne przeliczenie z jednakowym $\Delta H=0{,}10$, czterema hipotetycznymi wartościami $\Delta F$, czterema udziałami sytuacji $\pi\in\{0{,}05;0{,}20;0{,}50;0{,}80\}$ oraz trzema względnymi kosztami $r\in\{1,3,10\}$. Żadne wartości nie pochodzą z obserwacji opieki. Wszystkie 48 wyników wyznaczono arytmetyką wymierną, bez błędów klasyfikacji remisu wynikających z zaokrąglenia. Tabela \ref{tab:benefit} przedstawia liczby kombinacji, w których zmniejsza się, pozostaje stała lub rośnie strata modelowa. Wartości te nie są prawdopodobieństwami wystąpienia korzyści.
+\begin{table}[htbp]
+\centering
+\caption{Kierunek zmiany modelowej straty dla stałej poprawy trafnych eskalacji o 10 p.p.}
+\label{tab:benefit}
+\begin{tabular}{rrrr}
+\toprule
+$\Delta F$ (p.p.) & Poprawa & Remis & Pogorszenie\\
+\midrule
+$-5$ & 12 & 0 & 0\\
+$0$ & 12 & 0 & 0\\
+$10$ & 6 & 1 & 5\\
+$25$ & 5 & 1 & 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+W przykładzie z $\pi=0{,}20$, $r=3$ i $\Delta F=0{,}10$ wartość $B=-0{,}02$: zysk wynikający z trafnych eskalacji nie kompensuje kosztu dodatkowych zbędnych przekazań. Dla tych samych różnic ryzyka przy $r=10$ uzyskuje się $B=0{,}12$. Ten odwrócony wniosek wynika wyłącznie ze zmiany hipotetycznej wagi. Wniosek naukowy dotyczy niepełności samego kontrastu trafnych decyzji jako wskaźnika wartości użytkowej. Nie jest to dowód, że realny komunikat zmienia zachowanie, ani argument do ustalania kosztów na potrzeby opieki.
+
 
 \section{Dyskusja i ograniczenia}
 
@@ -79,6 +129,7 @@ Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, efekt sufitowy i
 
 Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
 
+\clearpage
 \section*{Bibliografia}
 
 {\setlength{\parindent}{0pt}
@@ -89,6 +140,11 @@ Hart, S. G. (2006). NASA-task load index (NASA-TLX); 20 years later. \textit{Pro
 Lee, J. D., \& See, K. A. (2004). Trust in automation: Designing for appropriate reliance. \textit{Human Factors, 46}(1), 50--80. \url{https://doi.org/10.1518/hfes.46.1.50_30392}\par
 \hangindent=1.27cm
 Patrick, H., Knee, C. R., Canevello, A., \& Lonsbary, C. (2007). The role of need fulfillment in relationship functioning and well-being: A self-determination theory perspective. \textit{Journal of Personality and Social Psychology, 92}(3), 434--457. \url{https://doi.org/10.1037/0022-3514.92.3.434}\par
+
+\hangindent=1.27cm
+Stanislaw, H., \& Todorov, N. (1999). Calculation of signal detection theory measures. \textit{Behavior Research Methods, Instruments, \& Computers, 31}(1), 137--149. \url{https://doi.org/10.3758/BF03207704}\par
+\hangindent=1.27cm
+Zmora, R., Mitchell, L. L., Bustamante, G., Finlay, J., Nkimbeng, M., \& Gaugler, J. E. (2021). Dementia caregivers' experiences and reactions to remote activity monitoring system alerts. \textit{Journal of Gerontological Nursing, 47}(1), 13--20. \url{https://doi.org/10.3928/00989134-20201208-03}\par
 }
 
 \end{document}

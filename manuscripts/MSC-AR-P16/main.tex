@@ -11,6 +11,7 @@
 \usepackage{geometry}
 
 \geometry{margin=27mm}
+\setlength{\emergencystretch}{3em}
 
 \usepackage[hidelinks]{hyperref}
 
@@ -18,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.4 | 3 grudnia 2026}
+\date{Szkic naukowy, wersja 0.1.5 | 23 grudnia 2026}
 
 \begin{document}
 
@@ -26,7 +27,7 @@
 
 \begin{abstract}
 
-Proponowana miara główna to prawdopodobieństwo poprawnego wznowienia zadania po wyłączeniu adaptacji.
+Zaproponowano porównanie polityk adaptacyjnych w kontekście rozdzielenia komfortu podczas treningu i wznowienia działania po wyłączeniu wsparcia. Przeprowadzono syntetyczną analizę mocy koniunkcji hipotez oraz wykazano jej zależność od odsetka braków i zależności między wskaźnikami. Wyniki mają znaczenie wyłącznie planistyczne.
 
 \end{abstract}
 
@@ -36,6 +37,16 @@ Model procesowy regulacji emocji rozróżnia modyfikację sytuacji i późniejsz
 
 
 Gross (1998a) rozdzielił strategie zastosowane przed rozwinięciem reakcji emocjonalnej od strategii oddziałujących na już powstałą reakcję. Wyniki dotyczące doświadczenia, ekspresji i fizjologii nie uzasadniają traktowania tych wskaźników jako zamiennych. Analogia do adaptacji interfejsu dotyczy momentu ingerencji w wymagania, a nie dowodu, że algorytm realizuje tę samą strategię psychologiczną. Projekt osobno mierzy deklarowaną frustrację podczas treningu i wznowienie zadania we wspólnych warunkach po wyłączeniu adaptacji. Obniżenie pierwszej miary nie przesądza o kierunku zmiany drugiej.
+
+Soderstrom i Bjork (2015, s. 176--177 oraz dyskusja pojęcia
+pożądanych trudności) pokazali, że warunki sprzyjające wykonaniu
+w trakcie treningu mogą być odmienne od warunków sprzyjających
+utrzymaniu i transferowi umiejętności. Tę zależność przyjęto jako
+analogię do pomiaru po wyłączeniu wsparcia, a nie jako dowód
+korzystnego oddziaływania frustracji. Szczególnie istotne jest
+rozróżnienie pokonywalnego wyzwania od wymagań przekraczających
+możliwości uczestnika; polityka bezpieczeństwa ma pierwszeństwo
+przed celem eksperymentalnym.
 
 \section{Cel i pytania badawcze}
 
@@ -73,13 +84,76 @@ Proponowany estymand H2 stanowi marginalna różnica prawdopodobieństw wznowien
 
 Kontrasty grupowe w pomiarze odroczonym będą eksploracyjne i oddzielne dla retencji i transferu. Wizyty poza oknem oznaczają brak wyniku docelowego; analiza wrażliwości uwzględni wszystkie dostępne wizyty i rzeczywisty odstęp. Efekty powtórnego testowania, kolejności i niezweryfikowanej równoważności form ograniczają interpretację. H2 pozostaje jedynym wynikiem pierwszorzędowym.
 
+
+\subsection{Planistyczny model zależności dwóch wyników}
+Wynik paradoksu jest koniunkcją dwóch kierunkowych twierdzeń. Niech
+$d_F=E(F_W)-E(F_R)$ oraz $d_Y=E(Y_W)-E(Y_R)$.
+Hipoteza zerowa ma postać $d_F\leq0$ lub $d_Y\leq0$.
+Jeżeli którykolwiek z członów jest prawdziwy, zdarzenie odrzucenia
+obu testów zawiera się w zdarzeniu odrzucenia tego prawdziwego członu.
+Dlatego poprawnie skalibrowane testy składowe na poziomie 0,05
+ograniczają błąd koniunkcji do 0,05 niezależnie od zależności między
+wynikami (Berger i Hsu, 1996, sekcja 3, twierdzenie 1). Nie oznacza
+to jednak, że moc koniunkcji jest równa mniejszej mocy składowej.
+Dla mocy $a,b$ poszczególnych testów wspólna moc $c$ spełnia
+$\max(0,a+b-1)\leq c\leq \min(a,b)$; przy niezależności
+$c=ab$. Właściwa zależność między wynikami pozostaje nieznana.
+
+W celu oceny wykonalności przeprowadzono symulację 72 scenariuszy
+po 5000 replik randomizowanego porównania R/W. Frustrację
+reprezentowano ilustracyjnym rozkładem trójpunktowym $\{1,5,9\}$,
+z masą środkową 0,35 i prawdopodobieństwem dolnej wartości
+$0{,}325+d_F/8$ w R oraz $0{,}325$ w W. Otrzymano średnie
+$5-d_F$ i 5 oraz odchylenia standardowe bliskie 3,2 pkt.
+Wznowienie stanowiło zmienną Bernoulliego o ryzyku 0,45 w R
+i $0{,}45+d_Y$ w W. Zależność generowano kopulą normalną
+z korelacją latentną $-0{,}6$, 0 lub 0,6, a braki MCAR (wspólne
+dla obu wyników) z prawdopodobieństwem 0,10 lub 0,20.
+Przydział obejmował 180, 220 lub 260 osób na ramię.
+W każdej replice oszacowano dwa jednostronne testy Welcha
+dla obserwowanych wyników, stosując wynik binarny jako 0/1
+dla testu różnicy średnich. Są to kandydaci planistyczni,
+nie ustanowione testy finalnego protokołu.
+Rozważono alternatywę $(d_F,d_Y)=(1,0{,}15)$ i trzy przypadki
+zerowe $(0,0{,}15)$, $(1,0)$ oraz $(0,0)$.
+Nie symulowano ramienia S, które pozostaje eksploracyjne.
+
+
 \section{Wyniki}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Nie przeprowadzono badań z udziałem uczestników. Przedstawiono wyłącznie wykonaną symulację planistyczną i wcześniej udokumentowane dowody techniczne.
 
 
 \subsection{Próba główna, retencja i dowody techniczne}
 W repozytorium zapisano referencyjne reguły aktualizacji trudności i klasyfikowania zdarzeń w oknie wznowienia oraz prospektywny plan analizy. Przypadki syntetyczne sprawdzają kolejność zdarzeń i decyzje kodowania, nie tolerancję frustracji ani bezpieczeństwo uczestników. Przewidziana sesja odroczona osobno ujmuje retencję i bliski transfer i nie zastępuje testu H2. Wniosek o paradoksie wymaga osobnego dowodu na oba oczekiwane kierunki; żadnego nie wyprowadza się wyłącznie z poprawności implementacji. Zestawione w protokole liczebności są ilustracjami planistycznymi, nie zatwierdzonym wynikiem rekrutacji.
+
+
+\subsection{Symulacja wykonalności koniunkcji}
+Dla obu założonych efektów częstość jednoczesnego odrzucenia
+wyniosła w zależności od korelacji latentnej:
+\begin{center}
+\begin{tabular}{rcc}
+\hline
+$n$ na ramię & 10\% MCAR & 20\% MCAR\\
+\hline
+180 & 0,744--0,784 & 0,681--0,736\\
+220 & 0,839--0,860 & 0,779--0,817\\
+260 & 0,906--0,918 & 0,861--0,888\\
+\hline
+\end{tabular}
+\end{center}
+Maksymalna częstość odrzucenia koniunkcji w rozważanych
+scenariuszach zerowych wyniosła 0,0554; przy 5000 replikach
+typowy błąd Monte Carlo częstości 0,05 wynosi około 0,0031.
+Nie dowodzi to kalibracji dla wszystkich rozkładów i zależności.
+Wariant 220+220+60 jest zgodny z roboczą mocą 0,80 przy 10\%
+braków w tym konkretnym modelu, lecz nie gwarantuje jej przy
+20\% braków. Wynik nie wyznacza ostatecznej liczebności,
+nie rozwiązuje selekcji MNAR i nie zastępuje niezależnej kalibracji.
+Z reprodukowalnego skryptu \texttt{iut\_planning.py} oraz tabeli
+\texttt{iut\_planning.csv} wynika 360\,000 hipotetycznych replik;
+żadna nie jest pomiarem uczestników.
+
 
 \section{Dyskusja i ograniczenia}
 
@@ -95,6 +169,10 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
+\hangindent=1.27cm
+Berger, R. L., \& Hsu, J. C. (1996). Bioequivalence trials, intersection--union tests and equivalence confidence sets. \textit{Statistical Science, 11}(4), 283--319. \url{https://www.public.asu.edu/~rlberge1/papers/statsci96.pdf}\par
+\hangindent=1.27cm
+Soderstrom, N. C., \& Bjork, R. A. (2015). Learning versus performance: An integrative review. \textit{Perspectives on Psychological Science, 10}(2), 176--199. \url{https://doi.org/10.1177/1745691615569000}\par
 \hangindent=1.27cm
 Bonanno, G. A., \& Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. \textit{Perspectives on Psychological Science, 8}(6), 591--612. \url{https://doi.org/10.1177/1745691613504116}\par
 \hangindent=1.27cm

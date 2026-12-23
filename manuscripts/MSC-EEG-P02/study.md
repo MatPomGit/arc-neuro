@@ -32,3 +32,6 @@
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
 
 22.12.2026: wybrano minimalną demonstrację jednej konfiguracji p21, po 3 próby na ścieżkę, jedna osoba wyłącznie gdy wymaga tego kontakt elektrod, bez badania populacji. 40 prób nie jest wymogiem tej publikacji. [protocol.md](protocol.md); nie wykonano akwizycji.
+
+23.12.2026: wykonano odtwarzalny syntetyczny test ostrej identyfikowalności tempa zegara pod ograniczonym opóźnieniem. Model i wyniki w main.tex, skrypt `timing_identifiability.py`, tabela CSV. 45 przypadków nie są próbami M03, brak wzorca fizycznego i status PROPOSED bez zmian.
+

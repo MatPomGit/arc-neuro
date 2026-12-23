@@ -3,16 +3,19 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{csquotes}
+\usepackage{amsmath,booktabs}
 \usepackage[style=apa,backend=biber,sortcites=true]{biblatex}
 \DeclareLanguageMapping{american}{american-apa}
 \addbibresource{../references.bib}
+\addbibresource{references.bib}
 
 \title{Threat, Morality, and Religious Cognition: Neurobiological Convergence Without Reverse Inference}
-\shorttitle{Neurocognitive Evidence Limits}
+\shorttitle{Neurocognitive Evidence Limits | 1.0.0}
 \author{Mateusz Pomianek}
-\affiliation{Affiliations to be confirmed}
-\abstract{Distributed neural systems support threat anticipation, moral appraisal, social cognition, and religious reasoning. Their partial anatomical overlap does not prove an unconscious need to suffer or an individual propensity to impose suffering on others. This theoretical review evaluates published neuroimaging meta-analyses and multivariate threat models, with particular attention to task specificity, limits on causal interpretation, and the distinction between neural correlates and mental content. We derive constraints on falsifiable cross-domain models while rejecting reverse inference from region activation to moral character, religiosity, or aggression. This review reports no new fMRI or EEG data, no participant recruitment, and no individual predictions or neurobiological biomarkers.}
-\keywords{anticipatory threat, neurocognition, moral valuation, religion, fMRI, EEG}
+\affiliation{Rzeszów University of Technology}
+\date{Version 1.0.0}
+\abstract{Neural convergence across threat, moral appraisal and religious cognition does not establish a common mechanism of moralized suffering. We conducted a targeted, contrast-level critical synthesis of selected neuroimaging and perturbation studies, separating cue discrimination, subjective distress, hypothetical moral appraisal, and religious-semantic judgment. The evidence matrix distinguished localization, out-of-sample prediction, discrimination against alternatives, and causal perturbation. Conditioned-threat and anticipation models demonstrated predictive performance within their respective task domains, but their labels and specificity tests were not interchangeable. Moral judgment and religious-semantic findings provided evidence for task-dependent processing, including causal evidence that perturbation changes the weighting of mental-state information in hypothetical moral evaluation, without identifying a disposition to endorse avoidable suffering. A Bayesian analysis demonstrated how unequal base rates and false-positive rates constrain reverse inference even under constant sensitivity. We specify three competing psychological accounts and the contrasts required to discriminate them, prioritizing matched tasks and held-out behavioral prediction over regional overlap. This critical synthesis is not a systematic review or a new neuroimaging experiment. It supports a conditional research agenda, not individual inference about morality, religious beliefs, or aggression.}
+\keywords{anticipatory threat, neurocognition, moral valuation, religion, fMRI, reverse inference}
 \begin{document}
 \maketitle
 \input{sections/01_introduction.tex}
@@ -20,6 +23,7 @@
 \input{sections/03_model.tex}
 \input{sections/04_hypotheses.tex}
 \input{sections/05_research_design.tex}
+\input{sections/05a_evidence_results.tex}
 \input{sections/06_discussion.tex}
 \printbibliography
 \end{document}

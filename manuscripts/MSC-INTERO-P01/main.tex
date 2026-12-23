@@ -12,7 +12,7 @@
 \setlength{\parindent}{0pt}
 \title{Świadomość interoceptywna i aleksytymia jako korelaty trudności w regulacji emocji u osób dorosłych}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 1.0.0  | 28 listopada 2026}
+\date{Projekt badania, wersja 1.1.0 | 23 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -30,6 +30,9 @@ Garfinkel i współautorzy (2015) rozróżnili wykonanie zadania interoceptywneg
 
 Interocepcja obejmuje procesy wykrywania, interpretowania i wykorzystywania sygnałów pochodzących z organizmu. Samoopisowa świadomość interoceptywna nie jest tożsama z trafnością wykonania zadań interoceptywnych. Aleksytymia jest konstruktem obejmującym między innymi trudność identyfikowania i opisywania uczuć. Regulacja emocji oznacza procesy wpływające na dynamikę przeżywania i ekspresji emocji; trudności w jej realizacji stanowią odrębny konstrukt. Ze względu na częściowe podobieństwo treści pozycji kwestionariuszowych obserwowane korelacje wymagają krytycznej oceny trafności rozróżniającej.
 Garfinkel i współautorzy (2015) rozróżnili obiektywne wykonanie zadania, subiektywną ocenę doznań i metapoznawczą zgodność między oceną pewności a wykonaniem. MAIA-2 obejmuje natomiast kilka wymiarów samoopisu (Mehling i współautorzy, 2018). Nazwa narzędzia nie oznacza więc, że badanie ankietowe mierzy metapoznawczą zgodność z wykonaniem. Rozróżnienie służy zawężeniu interpretacji zależności między DIF a DERS do dostępnych wskaźników samoopisowych.
+
+\subsection{Odrębność wobec wcześniejszych badań}
+Desdentado i współautorzy (2023) przeprowadzili przekrojowe badanie 391 dorosłych, korzystając z hiszpańskich wersji MAIA-2 i TAS-20 oraz domeny utraty kontroli emocjonalnej DERS. Analizowali także depresję. W ich narzędziu DERS włączona domena obejmowała trudności kontroli impulsów i dostępu do strategii, a nie cały wynik DERS. Projektowany wynik główny dotyczy całkowitego wyniku DERS i specyficznego związku DIF po kontroli DDF i EOT. Jest to rozszerzenie porównawcze w zakresie pomiaru, nie twierdzenie o nieznanym uprzednio związku. Obserwacja podobnego wyniku byłaby replikacją kierunkową, z zastrzeżeniem odmiennej operacjonalizacji. Mehling i współautorzy (2018, tabele 3 i 5) udokumentowali różnice rzetelności i zależności między ośmioma domenami MAIA-2; w szczególności zauważanie doznań nie oznacza braku niepokoju ani skuteczności samoregulacji.
 
 \section{Cel i pytania badawcze}
 \paragraph{PB1.} Jaki jest związek trudności identyfikowania uczuć z deklarowanymi trudnościami regulacji emocji?
@@ -59,6 +62,36 @@ Podskale TAS-20 opisują odmienne komponenty aleksytymii. Związek trudności id
 
 \section{Plan analizy statystycznej}
 W pierwszym kroku raportować rozkłady wyników, rzetelność (np. omega, jeśli spełnione założenia), braki danych i korelacje z przedziałami ufności. Analiza główna: regresja wieloraka wyniku DERS na podskalę DIF TAS-20 z prerejestrowanymi współzmiennymi (wiek, płeć, jeśli jej uwzględnienie jest uzasadnione, poziom odczuwanego stresu) oraz diagnostyką współliniowości. W analizach drugorzędowych wprowadzać podskale MAIA-2 indywidualnie lub w modelu wielowymiarowym, jeśli wielkość próby i współliniowość na to pozwolą. Interakcje i analizy podgrup traktować jako eksploracyjne; uwzględnić korektę na wielokrotność. Przekrojowe dane nie pozwalają na identyfikację mediacji przyczynowej.
+\subsection{Model błędu wspólnej metody: diagnostyka formalna}
+Niech latentne składowe $U,V,M,W$ będą wycentrowane, niezależne i o wariancji jeden. Przyjmijmy ilustracyjnie wynik identyfikowania uczuć $X=U+aM$ oraz wynik regulacji $Y=\beta U+V+cM$, gdzie $M$ reprezentuje wspólny proces odpowiedzi. Parametr $\beta$ opisuje przypisaną modelowi zależność składowych, nie efekt interwencji. Nie zakładamy znaku $ac$. Niech pomocniczy wskaźnik $Z=dM+W$ reprezentuje niedoskonałe przybliżenie procesu raportowania. Jest to kontrprzykład, a nie założenie o rzeczywistym stresie lub innym konkretnym kowariacie. Pozostałe predyktory można rozumieć jako uprzednio wyłączone w hipotetycznym modelu liniowym.
+
+Po regresji $M$ na $Z$ pozostaje wariancja $s=1/(1+d^2)$. Zatem współczynnik regresji $Y$ na $X$ przy kontroli $Z$ wynosi
+\[
+ b_{X\mid Z}=\frac{\beta+ac s}{1+a^2s},\qquad
+ b_{X\mid Z}-\beta=\frac{a(c-\beta a)s}{1+a^2s}.
+\]
+Równanie pokazuje dwa efekty: wspólną kowariancję $ac s$ oraz zmianę mianownika. Nawet przy $\beta=0$ współczynnik może być dodatni lub ujemny. Kontrola niedoskonałego przybliżenia wspólnego procesu nie usuwa automatycznie jego wpływu. Odporne błędy standardowe HC3 odnoszą się do niepewności próbkowania współczynnika obserwowanego, nie rozwiązują identyfikowalności parametru latentnego.
+
+\begin{table}[htbp]
+\centering
+\caption{Przykłady dokładnych wartości modelowych (nie wyniki badania).}
+\begin{tabular}{rrrrr}
+\toprule
+$\beta$ & $a$ & $c$ & $d$ & $b_{X\mid Z}$ \\
+\midrule
+0 & 0,5 & 0,5 & 0 & 0,2000\\
+0 & 0,5 & 0,5 & 1 & 0,1111\\
+0 & 0,5 & 0,5 & 2 & 0,0476\\
+0,2 & 1 & $-0,5$ & 0 & $-0,1500$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Przeprowadzono dokładną enumerację 81 kombinacji parametrów ($\beta\in\{-0{,}2,0,0{,}2\}$, $a\in\{0,0{,}5,1\}$, $c\in\{-0{,}5,0,0{,}5\}$, $d\in\{0,1,2\}$). Wszystkie 81 wartości potwierdzono bezpośrednio przez wzór współczynnika z macierzy dwóch predyktorów; obliczenia były deterministyczne. Siatka nie reprezentuje liczebności, prawdopodobieństwa ani rozkładu parametrów w populacji i nie określa rzetelności konkretnych kwestionariuszy.
+
+\subsection{Prospektywna analiza wrażliwości}
+Przed rekrutacją niezależna ocena treści pozycji powinna rozdzielić trzy kategorie: rozpoznawanie stanu, reakcję regulacyjną oraz możliwą wspólną treść. Rozbieżne oceny zostaną uzasadnione, bez strojenia zakresu na podstawie obserwowanej korelacji. Wynik pełnego DERS pozostaje głównym; DERS bez domeny jasności albo świadomości jest odmiennym wynikiem pomocniczym, raportowanym osobno. Po realizacji należy pokazać oszacowania w punktach oraz standaryzowane wartości, ich przedziały ufności, liczbę obserwacji i zmianę znaku między modelami na tych samych kompletnych rekordach. Nie interpretować różnicy między skalami jako bezpośredniego oszacowania błędu pomiaru; zmiana obejmuje również treść wyniku i jego wariancję. Brak odporności na zmianę zakresu jest powodem do węższej interpretacji, nie do wyboru korzystniejszej skali. Hipotezy oraz warunkową liczebność pozostawiono bez zmian.
+
 \subsection{Raportowanie i odtwarzalność}
 Raportować wielkości efektów, przedziały ufności, dokładne definicje zmiennych i liczebność analizowalną. Przewidzieć udostępnienie kodu analitycznego, słownika zmiennych i materiałów syntetycznych zamiast danych wrażliwych. Przed analizą zamrozić wersję protokołu i zależności obliczeniowe.
 \section{Aspekty etyczne i ochrona danych}
@@ -89,6 +122,8 @@ Na dzień 22 listopada 2026 r. nie przedstawiono danych empirycznych. Po przepro
 \setlength{\parskip}{5pt}
 \hangindent=1.27cm
 Bagby, R. M., Parker, J. D. A., \& Taylor, G. J. (1994). The twenty-item Toronto Alexithymia Scale—I. Item selection and cross-validation of the factor structure. \textit{Journal of Psychosomatic Research, 38}(1), 23--32. \url{https://doi.org/10.1016/0022-3999(94)90005-1}\par
+\hangindent=1.27cm
+Desdentado, L., Miragall, M., Llorens, R., \& Baños, R. M. (2023). Disentangling the role of interoceptive sensibility in alexithymia, emotion dysregulation, and depression in healthy individuals. \textit{Current Psychology, 42}, 20570--20582. \url{https://doi.org/10.1007/s12144-022-03153-4}\par
 \hangindent=1.27cm
 Garfinkel, S. N., Seth, A. K., Barrett, A. B., Suzuki, K., \& Critchley, H. D. (2015). Knowing your own heart: Distinguishing interoceptive accuracy from interoceptive awareness. \textit{Biological Psychology, 104}, 65--74. \url{https://doi.org/10.1016/j.biopsycho.2014.11.004}\par
 \hangindent=1.27cm
