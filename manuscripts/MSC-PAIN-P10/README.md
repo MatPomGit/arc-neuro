@@ -15,7 +15,7 @@ Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze port
 - [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
 - [Literature and evidence matrix](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) (`PAIN-R019`).
 - [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).
-- [P05 contrast-by-construct evidence-matrix template](../MSC-PAIN-P05/evidence_matrix.csv) (`PAIN-R123`).
+- [P05 contrast-by-construct evidence matrix](../MSC-PAIN-P05/evidence_matrix.csv) (`PAIN-R123`).
 - [P05 neuroscience synthesis scope](../MSC-PAIN-P05/study.md) (`PAIN-R124`).
 
 Wykorzystanie kontekstu naukowego nie zastępuje odrębnego protokołu, danych ani walidacji planowanego badania.

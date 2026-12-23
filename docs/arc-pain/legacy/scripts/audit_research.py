@@ -323,6 +323,44 @@ def audit_programme(repo: Path = ROOT.parents[2]) -> list[str]:
             errors.append(f"{row['resource_id']}: resource not reachable from programme or paper README: {row['path']}")
     return errors
 
+def bibliography_keys(path: Path) -> set[str]:
+    return set(re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", path.read_text(encoding="utf-8")))
+
+
+def without_tex_comments(content: str) -> str:
+    return re.sub(r"(?<!\\)%[^\n]*", "", content)
+
+
+def audit_manuscript_citations(folder: Path, errors: list[str]):
+    """Resolve literal bibliography declarations from this manuscript's main.tex."""
+    main = folder / "main.tex"
+    if not main.is_file():
+        errors.append(f"{main}: missing manuscript source")
+        return
+    declarations = re.findall(r"\\addbibresource(?:\[[^\]]*\])?\{([^}]+)\}",
+                              without_tex_comments(main.read_text(encoding="utf-8")))
+    keys = set()
+    for declaration in declarations:
+        resource = (folder / declaration.strip()).resolve()
+        if (not resource.is_relative_to(folder.parent.resolve())
+                or Path(declaration.strip()).is_absolute()
+                or resource.suffix != ".bib" or not resource.is_file()):
+            errors.append(f"{main}: missing or invalid bibliography {declaration}")
+            continue
+        keys.update(bibliography_keys(resource))
+    cites = re.compile(r"\\(?:paren|text|auto|foot|super)?cite(?:\[[^\]]*\]){0,2}\{([^}]+)\}")
+    for path in sorted([main, *folder.glob("sections/**/*.tex"), *folder.glob("figures/**/*.tex")]):
+        if not path.is_file():
+            continue
+        content = path.read_text(encoding="utf-8")
+        for group in cites.findall(without_tex_comments(content)):
+            for key in group.split(","):
+                if key.strip() not in keys:
+                    errors.append(f"{path}: citation missing {key.strip()}")
+        if "**" in content:
+            errors.append(f"{path}: Markdown syntax in LaTeX")
+
+
 def audit(root: Path = ROOT) -> list[str]:
     errors = []
     required = ("PROJECT_STATE.yaml", "manuscripts/publication_matrix.yaml",
@@ -429,25 +467,14 @@ def audit(root: Path = ROOT) -> list[str]:
 
     bib = resolve_path(root, "manuscripts/references.bib")
     require_file(root, "manuscripts/references.bib", errors, "bibliography")
-    if bib.exists():
-        keys = set(re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", bib.read_text(encoding="utf-8")))
-        cites = re.compile(r"\\(?:paren|text|auto|foot|super)?cite(?:\[[^\]]*\]){0,2}\{([^}]+)\}")
-        for path in sorted(
-            path for folder in manuscript_dirs(root)
-            for path in [folder / "main.tex", *folder.glob("sections/**/*.tex"), *folder.glob("figures/**/*.tex")]
-            if path.is_file()
-        ):
-            content = path.read_text(encoding="utf-8")
-            for group in cites.findall(content):
-                for key in group.split(","):
-                    if key.strip() not in keys:
-                        errors.append(f"{path}: citation missing {key.strip()}")
-            if "**" in content:
-                errors.append(f"{path}: Markdown syntax in LaTeX")
+    if bib.is_file():
+        keys = bibliography_keys(bib)
+    for folder in manuscript_dirs(root):
+        audit_manuscript_citations(folder, errors)
 
     citation_path = root / "research/citation_verification.csv"
     require_file(root, "research/citation_verification.csv", errors, "citation verification")
-    if citation_path.is_file() and bib.exists():
+    if citation_path.is_file() and bib.is_file():
         with citation_path.open(encoding="utf-8", newline="") as stream:
             citations = list(csv.DictReader(stream))
         registered = [row.get("citation_key", "") for row in citations]
