@@ -1,14 +1,23 @@
 \documentclass[11pt,a4paper]{article}
 
+\usepackage{iftex}
+\ifPDFTeX
 \usepackage[utf8]{inputenc}
-
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
 
 \usepackage[polish]{babel}
 
-\usepackage{lmodern}
-
 \usepackage{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
 
 \geometry{margin=27mm}
 
@@ -18,7 +27,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{}
 
 \begin{document}
 
@@ -26,31 +35,33 @@
 
 \begin{abstract}
 
-Proponowana miara główna to trójczynnikowa interakcja warunku korekty, czasu i rodzaju oceny.
+Ocena skutków korekty informacji wymaga rozróżnienia zmian przekonań faktualnych i sądów normatywnych. Opracowano model porównania obu domen, uwzględniający rzetelność, ograniczony zakres skali i niepewność standaryzacji względem pomiaru bazowego. W 1200 dokładnie obliczonych konfiguracjach wykazano, że jednakowe efekty latentne mogą prowadzić do różnych efektów obserwowanych; w 230 z 400 konfiguracji o jednakowej zmianie latentnej bezwzględna różnica standaryzowanych efektów wyniosła co najmniej 0,10. W 92 z 800 konfiguracji o odmiennej zmianie latentnej odwrócił się znak kontrastu obserwowanego. W 4000 syntetycznych badaniach sprawdzono przedziały percentylowe z ponownym szacowaniem odchyleń bazowych oraz skutki braków danych. Ujęto warunki, w których powtarzanie pomiarów może ograniczać niepewność bez zwiększania próby. Wyniki określają właściwości procedury analizy, a nie skuteczność korekty przekonań i ocen moralnych u ludzi.
 
 \end{abstract}
 
 \section{Wprowadzenie}
 
-Korekty twierdzeń o faktach mogą poprawiać trafność przekonań (Wood \& Porter, 2019). Oceny moralne uwzględniają również intencje i odpowiedzialność (Cushman, 2008), dlatego podobna dynamika obu ocen wymaga odrębnego testu.
+Korekty twierdzeń o faktach mogą poprawiać trafność przekonań \parencite{wood2019}. Oceny moralne uwzględniają również intencje i odpowiedzialność \parencite{cushman2008}, dlatego podobna dynamika obu ocen wymaga odrębnego testu.
 
 \subsection{Uzasadnienie w świetle literatury}
 
-W badaniach nad korektami komunikatów politycznych oceniano przede wszystkim przyjęcie lub odrzucenie treści faktualnej (Wood i Porter, 2019). W eksperymentach Cushmana (2008) składniki oceny moralnej zależą od rodzaju osądu i od informacji o działaniu. Z tego rozróżnienia wynika pytanie o różnicę zmian w obrębie tego samego scenariusza; ustalenia o korektach faktów nie są bezpośrednim dowodem równoległej zmiany sądu normatywnego.
+W badaniach nad korektami komunikatów politycznych oceniano przede wszystkim przyjęcie lub odrzucenie treści faktualnej \parencite{wood2019}. W eksperymentach \textcite{cushman2008} składniki oceny moralnej zależą od rodzaju osądu i od informacji o działaniu. Z tego rozróżnienia wynika pytanie o różnicę zmian w obrębie tego samego scenariusza; ustalenia o korektach faktów nie są bezpośrednim dowodem równoległej zmiany sądu normatywnego.
+
+W dwóch eksperymentach \textcite{nyhan2020} stwierdzili poprawę trafności przekonań faktualnych po korekcie wypowiedzi kandydata, bez analogicznego wyraźnego efektu dotyczącego jego oceny. Poparcie polityczne nie jest tożsame z oceną moralną fikcyjnej sytuacji. Wyniki uzasadniają odrębny pomiar przekonania i stanowiska, nie ogólną hipotezę o odporności norm na zmianę. Właściwości pomiaru stanowią osobny problem: \textcite{becker2024} przedstawili formalne konsekwencje błędu pomiaru dla zależnych efektów standaryzowanych i ich macierzy wariancji w syntezie wielowymiarowej. Ich analiza dotyczyła metaanalizy, nie omawianej tu randomizowanej korekty.
 
 \section{Cel i pytania badawcze}
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+Hipoteza odnosi się do wcześniej określonej wspólnej metryki statystycznej zmian, pod warunkiem kwalifikacji pomiaru. Analiza obliczeniowa została ukierunkowana na odrębne pytania metodologiczne: wpływ rzetelności i efektów sufitu, własności bootstrapu standaryzowanych zmian oraz identyfikowalność kontrastu przy brakach danych.
 
 \paragraph{H1.} W porównaniu z warunkiem neutralnym korekta wywoła większą zmianę zgodną z informacją eksperymentalną w ocenie twierdzeń o faktach niż w ocenie normatywnej dotyczącej tego samego scenariusza.
 
 \section{Zakres i odrębność}
 
-MSC-PAIN-P04 dotyczy syntezy opublikowanych eksperymentów. Niniejsza praca przejmuje prospektywny eksperyment pierwotny i jego własny estymand. Historyczna propozycja P04 stanowi materiał projektowy, a nie niezależne drugie badanie.
+Praca dotyczy projektowanego eksperymentu pierwotnego; wcześniejsza praca nad syntezą opublikowanych eksperymentów stanowi odrębny projekt wtórny.
 
 \section{Materiał i metody}
 
-Pierwszorzędowy wskaźnik: trójczynnikowa interakcja warunku korekty, czasu i rodzaju oceny.
+Pierwszorzędowym wskaźnikiem jest trójczynnikowa interakcja warunku korekty, czasu i rodzaju oceny.
 
 Fakt i normę należy mierzyć przed komunikatem i po nim na skalach o prospektywnie uzasadnionej porównywalności; jednakowa rozpiętość skal nie wystarcza. Przed zamrożeniem należy sprawdzić różnice rzetelności i efekty sufitowe oraz określić wspólną metrykę zmiany. Bodźce należy dobierać tak, aby przed badaniem ustalić oczekiwany kierunek obu zmian. Główny kontrast to interakcja czasu, rodzaju oceny i warunku komunikatu. Wiarygodność źródła można zróżnicować niezależnie.
 
@@ -74,28 +85,190 @@ Estymand populacyjny odnosi obie różnice zmian do odchyleń standardowych odpo
 
 Planowany eksperyment obejmuje korektę lub komunikat neutralny przy zachowaniu tego samego scenariusza i pomiarów obu domen. Porównanie standaryzowanych zmian wymaga kwalifikacji porównywalności skal, a nie tylko porównania ich rozpiętości. Jeżeli kwalifikacja się nie powiedzie, odrębne wyniki domen pozostają opisowe względem H1 zgodnie z planem.
 
-\section{Wyniki}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+\section{Model metrologiczny i analiza obliczeniowa}
+\subsection{Kontrast zmiany i rzetelność}
+Niech \(A_i\in\{0,1\}\) oznacza przypisanie do komunikatu neutralnego lub korekty, a \(Y_{id0},Y_{id1}\) wyniki bazowe i końcowe w domenach faktualnej \(d=F\) i normatywnej \(d=N\). Po odwróceniu kierunku wybranych pozycji według ustalonego klucza wszystkie wyniki znajdują się na skali 0--100. Kierunek normatywny oznacza założony kierunek zmiany oceny wobec scenariusza; jego przeciwieństwo nie jest błędem moralnym. Efekty obserwowane zdefiniowano jako
+\[
+ \tau_d=\mathbb E(Y_{d1}-Y_{d0}\mid A=1)
+           -\mathbb E(Y_{d1}-Y_{d0}\mid A=0),
+ \qquad \sigma_{d0}=\sqrt{\operatorname{Var}(Y_{d0})}.
+\]
+Kontrast główny ma postać
+\begin{equation}
+ D_Y=\frac{\tau_F}{\sigma_{F0}}-\frac{\tau_N}{\sigma_{N0}},
+ \label{eq:contrast}
+\end{equation}
+gdy oba odchylenia są większe niż uzasadniona rozdzielczość pomiaru. Odchylenia odnoszą się do populacji kwalifikowanej przed randomizacją. Równanie~\ref{eq:contrast} zapewnia wspólne jednostki względnej zmienności bazowej, ale nie wspólny konstrukt psychologiczny.
+
+W liniowym modelu pomiaru
+\[
+ Y_{dt}=\alpha_d+\lambda_d Z_{dt}+\varepsilon_{dt},
+ \quad \operatorname{Var}(Z_{d0})=1,
+ \quad \operatorname{Var}(\varepsilon_{d0})=\lambda_d^2 e_d^2,
+\]
+przy dodatnim \(\lambda_d\), bez obcinania i przy błędzie o zerowej średniej niezależnym od latentnej wartości, rzetelność bazowa wynosi \(r_d=(1+e_d^2)^{-1}\). Jeżeli korekta powoduje średnią zmianę latentną \(\delta_d\), obserwowany efekt standaryzowany ma postać
+\begin{equation}
+ \theta_d=\delta_d\sqrt{r_d},
+ \qquad D_Y=\delta_F\sqrt{r_F}-\delta_N\sqrt{r_N}.
+ \label{eq:attenuation}
+\end{equation}
+Dla \(\delta_F=\delta_N=\delta\) kontrast latentny równy jest zeru, natomiast obserwowany kontrast wynosi \(\delta(\sqrt{r_F}-\sqrt{r_N})\). Może być dodatni, ujemny lub zerowy. Przy nierównych efektach latentnych możliwe jest nawet odwrócenie znaku. Przyjęcie jednostkowych wariancji latentnych w modelu umożliwia porównanie jego parametrów; w rzeczywistych domenach stanowiłoby dodatkowe założenie o porównywalności, którego sama standaryzacja nie potwierdza. Korekta za pomocą dzielenia efektu przez \(\sqrt{r_d}\) mogłaby odtworzyć efekt latentny w modelu liniowym przy znanej rzetelności i spełnionych założeniach. Nie jest uniwersalną korektą sufitu, niejednakowych funkcji odpowiedzi lub błędów zależnych od interwencji. Niepewność rzetelności również wymagałaby uwzględnienia.
+
+\subsection{Ograniczony zakres skali i siatka modeli}
+Dla skali ograniczonej do 0--100 przyjęto funkcję
+\[
+ g(x)=\min(100,\max(0,x)),\qquad
+ Y_{dt}=g\left(\alpha_d+10(Z_d+\delta_d A\mathbf 1_{t=1}+e_d E_{dt})\right).
+\]
+Zmienne \(Z_d,E_{dt}\) przyjmowały wartości \(-1\) oraz \(+1\) z równą szansą. Błędy były niezależne od latentnych wartości. W warunku liniowym zachodziło równanie~\ref{eq:attenuation}; blisko sufitu przekształcenie zmieniało zarówno oczekiwany przyrost, jak i zmienność bazową. Dla każdej domeny dokładne wartości oczekiwane obliczono przez sumowanie czterech jednakowo prawdopodobnych kombinacji \((Z,E)\). Rozważono pięć położeń względem sufitu (\(\alpha_d\in\{50,80,90,95,100\}\)) i cztery wielkości błędu (\(e_d\in\{0;0{,}5;1;2\}\)), co dało 20 sposobów pomiaru każdej z dwóch domen. Rozważono trzy pary zmian latentnych: \((0{,}5;0{,}5)\), \((0{,}25;0{,}5)\) oraz \((0{,}5;0{,}25)\). W 1200 konfiguracjach obliczono dokładne efekty surowe, odchylenia bazowe, udział obserwacji na suficie oraz kontrast standaryzowany. Wartość 0,10 była ilustracyjnym progiem różnicy, nie klinicznym lub psychometrycznym minimalnym efektem. Za odwrócenie uznano ścisłą niezgodność znaków dwóch niezerowych kontrastów. Próg SD równy jednemu punktowi był warunkiem technicznym tej symulacji, nie zatwierdzonym progiem badania.
+
+\subsection{Symulacja dwóch ramion i bootstrap}
+Wygenerowano syntetyczne pomiary przed i po interwencji, z dwoma ramionami po 20 lub 40 fikcyjnych osób. Zależność latentnych wartości domen wynikała z przyjęcia równego znaku \(Z_F,Z_N\) w 75\% przypadków, co dawało korelację 0,5. Błędy pomiaru losowano niezależnie w domenach i momentach. Dodatkowy efekt latentny występował wyłącznie po korekcie; brak efektu w czasie w kontroli był założeniem modelu. Parametry i brak heterogenicznych efektów interwencji były warunkami symulacji, nie wynikami pilotażu.
+\begin{table}[htbp]
+\centering
+\caption{Osiem scenariuszy syntetycznej próby dwuramiennej. W parach pierwsza wartość dotyczy faktów, druga norm.}
+\label{tab:models}
+\small
+\begin{tabular}{lccc}
+\toprule
+Scenariusz & \(\alpha_F,\alpha_N\) & \(e_F,e_N\) & \(\delta_F,\delta_N\)\\
+\midrule
+Równa zmiana i pomiar & 50, 50 & 1; 1 & 0,5; 0,5\\
+Nierówna rzetelność & 50, 50 & 0,5; 2 & 0,5; 0,5\\
+Sufit norm & 50, 95 & 0,5; 0,5 & 0,5; 0,5\\
+Odwrócenie & 50, 50 & 0; 2 & 0,25; 0,5\\
+Nierówna zmiana & 50, 50 & 1; 1 & 0,75; 0,25\\
+MCAR & 50, 50 & 1; 1 & 0,5; 0,5\\
+MNAR & 50, 50 & 1; 1 & 0,5; 0,5\\
+SD norm równe zero & 50, 110 & 1; 0 & 0,5; 0,5\\
+\bottomrule
+\end{tabular}
+\end{table}
+W tabeli~\ref{tab:models} zestawiono osiem scenariuszy. W MCAR usuwano pomiar końcowy faktów z prawdopodobieństwem 0,15 niezależnym od wyniku. W MNAR usuwano go z prawdopodobieństwem 0,40, gdy uczestnik ramienia korekty osiągnął przyrost faktualny powyżej pięciu punktów, lub 0,05 w pozostałych przypadkach. Mechanizm był jawnie selektywny; nie stanowił oszacowania rzeczywistej utraty danych. Pomiar bazowy zachowywano w każdej próbie.
+
+Dla każdej z 16 konfiguracji scenariusza i liczebności zrealizowano 250 niezależnych syntetycznych badań (łącznie 4000). W każdej estymowalnej próbie utworzono 5000 replik bootstrapu osób wewnątrz ramion, zachowując obie domeny, pomiary bazowe i maskę danych końcowych. Ponownie obliczono wspólne SD bazowe z wszystkich wylosowanych osób, także bez danych końcowych, z mianownikiem \(N-1\). Średnie zmian liczono na kompletnych parach. Obliczono percentylowe przedziały 95\% z interpolacją liniową oraz dla wrażliwości przedziały, w których pozostawiano SD bazowe z pierwotnej próby. Przy SD poniżej jednego punktu, mniej niż dwóch kompletnych parach w dowolnym ramieniu lub ponad 5\% nieestymowalnych replik nie raportowano przedziału. W sumie obliczono 17\,500\,000 replik dla 3500 estymowalnych badań; pozostałe 500 badań dotyczyło zdegenerowanego pomiaru.
+
+Pokrycie odniesiono do dokładnie wyznaczonego pełnego kontrastu \(D_Y\), a nie do różnicy latentnej \(\delta_F-\delta_N\). Oceniono obciążenie, szerokość przedziału i częstość dodatniej dolnej granicy. Przy 250 badaniach na konfigurację maksymalny błąd standardowy Monte Carlo estymowanej proporcji wynosi 0,0316 (dla pokrycia bliskiego 0,95 około 0,014). Jest to wstępna kontrola, nie ostateczna kwalifikacja pokrycia ani analiza mocy projektu empirycznego. Użyto NumPy 2.3.5, ziarna bazowego 2026122308 i niezależnych strumieni bootstrapu.
+
+\subsection{Granice przy brakach}
+Przy znanych pomiarach bazowych i ustalonych odchyleniach z całej zrealizowanej próby pełny kontrast jest liniową funkcją pomiarów końcowych. Niech
+\[
+ w_{id}=\frac{s_d(2A_i-1)}{n_{A_i}\widehat\sigma_{d0}},
+ \quad s_F=1,\ s_N=-1.
+\]
+Niech \(\mathcal O\) oznacza obserwowane wyniki końcowe, a \(\mathcal M\) brakujące. Ostre granice zrealizowanego kontrastu, bez modelu braków, wyznaczono jako
+\begin{align}
+ L={}&\sum_{\mathcal O}w_{id}(Y_{id1}-Y_{id0})+
+       \sum_{\mathcal M}\min(-w_{id}Y_{id0},w_{id}(100-Y_{id0})),\\
+ U={}&\sum_{\mathcal O}w_{id}(Y_{id1}-Y_{id0})+
+       \sum_{\mathcal M}\max(-w_{id}Y_{id0},w_{id}(100-Y_{id0})).
+\end{align}
+Szerokość wynosi \(U-L=100\sum_{\mathcal M}|w_{id}|\). Przy tej samej liczbie braków wynik zależy więc od domeny, ramienia i bazowej zmienności. Odmiennie od przedziału ufności granice te opisują zakres możliwego pełnego kontrastu zrealizowanej próby przy założeniu zakresu 0--100. Nie uwzględniają niepewności próbkowania.
+
+\section{Wyniki analizy obliczeniowej}
+\begin{table}[htbp]
+\centering
+\caption{Wyniki dokładnej siatki pomiarowej. Próg 0,10 był ilustracyjny; liczności nie są oszacowaniami częstości zjawiska w populacji.}
+\label{tab:grid}
+\begin{tabular}{lrrrr}
+\toprule
+Kontrast latentny & Konfiguracje & \(|D_Y|\geq0{,}10\) & Odwrócenie & Zakres \(D_Y\)\\
+\midrule
+0 & 400 & 230 & -- & -0,356; 0,356\\
+-0,25 & 400 & 263 & 46 & -0,428; 0,106\\
+0,25 & 400 & 263 & 46 & -0,106; 0,428\\
+\bottomrule
+\end{tabular}
+\end{table}
+W warunkach równej zmiany latentnej w 230 z 400 konfiguracji uzyskano odchylenie porównania obserwowanego od zera o co najmniej 0,10. Zmiana położenia i rzetelności umożliwiała uzyskanie obu znaków różnicy. W 92 z 800 konfiguracji o nierównej zmianie latentnej znak efektu standaryzowanego był przeciwny znakowi kontrastu latentnego. Wszystkie konfiguracje siatki miały estymowalny mianownik; celowo zdegenerowaną konfigurację włączono oddzielnie do symulacji.
+
+Dla jednakowej latentnej zmiany 0,5 i położenia obu skal w środku zakresu \(e_F=0{,}5\), \(e_N=2\) powodowały dokładnie taki sam surowy efekt wynoszący 5 punktów w obu domenach. Po standaryzacji efekty wynosiły odpowiednio 0,447 i 0,224; kontrast obserwowany wynosił 0,224 zamiast latentnego zera. Przy jednakowym błędzie \(e_F=e_N=0{,}5\), lecz normie blisko sufitu (\(\alpha_N=95\)), efekty surowe wynosiły 5 i 2,5 punktu, a kontrast obserwowany 0,146 mimo równości zmian latentnych.
+
+\begin{table}[htbp]
+\centering
+\caption{Symulacja po 40 osób na ramię. Pokrycie i średnia szerokość percentylowego przedziału 95\%; pokrycie oceniono wobec kontrastu obserwowanego.}
+\label{tab:bootstrap}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Scenariusz & \(D_Y\) & Obciążenie & Pokr. & Szer. & Szer. stałe SD\\
+\midrule
+Równa zmiana & 0,000 & -0,012 & 0,912 & 1,256 & 1,228\\
+Nierówna rzetelność & 0,224 & 0,030 & 0,940 & 1,236 & 1,218\\
+Sufit norm & 0,146 & 0,010 & 0,912 & 0,790 & 0,778\\
+Odwrócenie & 0,026 & 0,001 & 0,960 & 1,113 & 1,096\\
+Nierówna zmiana & 0,354 & 0,005 & 0,952 & 1,241 & 1,215\\
+MCAR & 0,000 & -0,032 & 0,944 & 1,370 & 1,344\\
+MNAR & 0,000 & -0,151 & 0,932 & 1,294 & 1,271\\
+Zdegenerowane SD & -- & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+W estymowalnych scenariuszach pokrycie przedziałów z ponownym szacowaniem SD bazowych mieściło się w zakresie 0,912--0,960, a dla ustalonych SD w zakresie 0,912--0,952. Ponowne szacowanie zwiększało średnią szerokość przedziałów; po 40 osób na ramię wzrost wyniósł około 0,012--0,028 w zależności od konfiguracji. Nie wykazano, że rozbieżności pokrycia wynikły wyłącznie z estymacji mianownika; liczba powtórzeń i uproszczony generator nie pozwalają na ostateczną kwalifikację. W dwóch scenariuszach z równą zmianą latentną, lecz różnym pomiarem, dodatnia dolna granica wystąpiła w 13,2\% prób po 40 osób na ramię. Nie jest to błąd pierwszego rodzaju względem \(D_Y\), ponieważ pełny kontrast obserwowany był w tych wariantach dodatni. Jest to przykład ryzyka interpretacji H1 jako różnicy latentnej.
+
+Przy selektywnym mechanizmie braków średni udział niedostępnych pomiarów końcowych w obu domenach wynosił 4,80\%, a oszacowanie obciążenia względem pełnego \(D_Y=0\) wyniosło -0,151. Ponowne losowanie obserwowanych osób nie usunęło selekcji. Granice skrajne w 3500 z 3500 estymowalnych prób objęły pełny kontrast z wykorzystaniem zrealizowanych SD; w scenariuszu MNAR po 40 osób średnia szerokość granic wyniosła 1,363. Pięćset prób z zerową zmiennością norm nie dostarczyło estymaty ani przedziału. Testy bezpośrednim przeliczaniem bootstrapu, wyczerpującym sprawdzeniem braków dla dwóch wartości skrajnych i kontrolą liniowej zależności rzetelności potwierdziły implementację. Pokrycie zrealizowanego kontrastu przez granice nie oznacza 100-procentowego pokrycia kontrastu populacyjnego.
+
+\section{Ograniczenie niepewności bez automatycznego zwiększania próby}
+Wieloitemowy pomiar może zmniejszać składową losową błędu przy stałej konstrukcji latentnej. Jeśli każdy z \(m\) wskaźników ma taką samą wariancję błędu i równokorelowane błędy z korelacją \(\rho_e\), wariancja średniej błędów maleje w proporcji
+\[
+ k_m=\rho_e+\frac{1-\rho_e}{m}.
+\]
+W liniowym przykładzie o jednakowych zmianach 0,5 i nierównych błędach (0,5 i 2) pozorny kontrast wynosi
+\[
+ D_Y(m)=0{,}5\left[(1+0{,}25k_m)^{-1/2}-(1+4k_m)^{-1/2}\right].
+\]
+Przy czterech niezależnych błędach na domenę zmniejsza się z 0,224 do 0,132; przy ośmiu do 0,084. Dla \(\rho_e=1\) nie zachodzi zmniejszenie.
+
+W osobnej, celowo idealizowanej kalkulacji przyjęto równy jednostkowy błąd obu domen, latentny kontrast 0,5, stałe indywidualne zmiany i niezależne błędy między domenami i pomiarami. Wtedy \(\operatorname{Var}(D_i)=4k_m/(1+k_m)\), a standaryzowany efekt wynosi \(0{,}5/\sqrt{1+k_m}\). Dla dwustronnego poziomu 0,05 i nominalnej mocy 0,80 w przybliżeniu normalnym liczebność na ramię wynosi
+\[
+ n\geq\frac{2\operatorname{Var}(D_i)(z_{0{,}975}+z_{0{,}80})^2}
+                   {(0{,}5/\sqrt{1+k_m})^2}.
+\]
+\begin{table}[htbp]
+\centering
+\caption{Ilustracyjne łączne liczebności zaokrąglone w górę do 20 przy idealizowanych założeniach, nie plan badania ani moc bootstrapu.}
+\begin{tabular}{rrrr}
+\toprule
+Liczba pozycji & \(\rho_e=0\) & \(\rho_e=0{,}5\) & \(\rho_e=1\)\\
+\midrule
+1 & 520 & 520 & 520\\
+4 & 140 & 320 & 520\\
+8 & 80 & 300 & 520\\
+\bottomrule
+\end{tabular}
+\end{table}
+Wynik wskazuje potencjalną korzyść z kwalifikacji kilku pozycji, a nie z powtarzania identycznego pytania. W rzeczywistym pomiarze różne winiety mogą dotyczyć odmiennych konstruktów, błędy mogą być współzależne, a zmiany między osobami heterogeniczne; dodatkowe pozycje mogą zwiększać reaktywność lub zmęczenie. Redukcja losowego błędu nie usuwa nieliniowości skali, efektów sufitu, stronniczości treściowej ani błędu systematycznego. Nie ustalono N głównego badania na podstawie tych rachunków.
+
+\section{Przykładowe bodźce eksperymentalne}
+Zamiast generować rzeczywistą dezinformację polityczną, zaproponowano neutralne sytuacje fikcyjne. W każdej winiecie informacja kontrolna pochodziłaby z tego samego fikcyjnego zapisu i nie rozstrzygała twierdzenia. Kandydatów do par bodźców przedstawiono w tabeli~\ref{tab:vignettes}; wymagają niezależnej oceny zrozumiałości, równoważności źródeł i braku ukierunkowanego języka moralnego przed użyciem. Nie przeprowadzono ich walidacji.
+\begin{table}[htbp]
+\centering
+\caption{Kandydaci do sparowanych bodźców, bez rzeczywistych osób i zdarzeń.}
+\label{tab:vignettes}
+\small
+\begin{tabular}{p{.28\linewidth}p{.32\linewidth}p{.29\linewidth}}
+\toprule
+Twierdzenie z winiety & Korekta & Neutralna informacja\\
+\midrule
+Wolontariuszka wysłała plik po 16:00. & Rejestr wskazuje wysłanie o 15:54. & Rejestr wskazuje zapis pliku w formacie PDF.\\
+Osoba zajęła stanowisko bez rezerwacji. & W rejestrze była jej rezerwacja dla tej godziny. & Rejestr zawiera numer stanowiska.\\
+Pracownik oddał wspólny materiał w terminie. & Rejestr wskazuje oddanie dzień po terminie. & Rejestr wskazuje format pliku materiału.\\
+Osoba wykorzystała sprzęt za zgodą grupy. & Zapis uzgodnień wskazuje brak zgody grupy na użycie. & Zapis uzgodnień wskazuje numer sprzętu.\\
+\bottomrule
+\end{tabular}
+\end{table}
+W każdym przypadku ocena faktualna dotyczyłaby prawdziwości pierwotnego twierdzenia na skali 0--100. Kierunek kodowania miałby oznaczać zbliżanie się do zweryfikowanego faktu, z odwróceniem pierwotnego twierdzenia, gdy zapis mu przeczy. Odrębnie oceniano by moralną dopuszczalność działania na skali 0--100, z wcześniej określonym oczekiwanym kierunkiem zmiany (pierwsze dwa przykłady w stronę większej dopuszczalności, pozostałe w stronę mniejszej dopuszczalności). Nie ustala się poprawnej odpowiedzi normatywnej. Warunki muszą zachować równoważne wskazówki źródła, długość, strukturę i neutralność języka; nie wolno wprowadzać sugestii oceny. Kolejność winiet i ocen oraz możliwość powtarzania pomiaru wymagają zrównoważenia. Sprawdzenia zrozumienia i wiarygodności komunikatu nie są automatycznymi wykluczeniami po przydziale. Badanie wymaga wcześniejszej oceny etycznej, zgody, dobrowolności, możliwości przerwania i wyjaśnienia fikcyjnego charakteru bodźców.
 
 \section{Dyskusja i ograniczenia}
 
 Nieprzyjęcie korekty dotyczącej przekonania faktualnego i brak zmiany sądu moralnego mają różne znaczenie. W pierwszym przypadku punkt odniesienia stanowi zgodność z informacją, w drugim zmiana oceny wobec zadanego scenariusza. Jeżeli pomiary różnią się podatnością na skrajne odpowiedzi lub zakresem możliwej zmiany, proste zestawienie zmian może odzwierciedlać własności skal. Wniosek z porównania wymaga przewidzianej kwalifikacji pomiaru.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Rozbieżność obserwowana może być zjawiskiem psychologicznym lub wynikać z różnych instrumentów pomiarowych. Dyskretny generator, stałe efekty indywidualne i schemat braków nie obejmowały rzeczywistej heterogeniczności reakcji na korekty, poglądów, reaktancji ani kontekstu społecznego. Nie zmierzono rzeczywistej rzetelności skal; bootstrap nie stanowi kwalifikacji pokrycia w badaniu ludzi. W pilotażu należy rozstrzygnąć, czy wspólną metrykę da się obronić psychometrycznie, a także czy wielopozycyjny pomiar może zmniejszyć niepewność bez zwiększenia próby. Bez tych warunków osobne wyniki stanowią bardziej uzasadniony rezultat niż roszczenie o różnicę latentną.
 
 \section{Wnioski}
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+Wykazano przypadki rozbieżności obserwowanej przy równych efektach latentnych i odwrócenia ich hierarchii. Wyniki uzasadniają kwalifikację instrumentów, odrębne raportowanie efektów, propagację niepewności mianowników i jawne granice braków. Dopiero rzetelnie zaprojektowana próba empiryczna może rozstrzygnąć hipotezę dotyczącą aktualizacji faktów i sądów normatywnych.
 
-\section*{Bibliografia}
-
-{\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\hangindent=1.27cm
-Cushman, F. (2008). Crime and punishment: Distinguishing the roles of causal and intentional analyses in moral judgment. \textit{Cognition, 108}(2), 353--380. \url{https://doi.org/10.1016/j.cognition.2008.03.006}\par
-\hangindent=1.27cm
-Wood, T., \& Porter, E. (2019). The elusive backfire effect: Mass attitudes’ steadfast factual adherence. \textit{Political Behavior, 41}(1), 135--163. \url{https://doi.org/10.1007/s11109-018-9443-y}\par
-}
-
+\printbibliography[title={Bibliografia}]
 \end{document}

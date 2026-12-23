@@ -4,8 +4,8 @@ Plan i stan realizacji oparty na [study.md](study.md) i [main.tex](main.tex). St
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
 | --- | --- | --- | --- | --- | --- |
-| T01 | Utrzymać IDEA_REVIEW, wykazać odrębność od syntezy P04 i zdefiniować osobne miary aktualizacji faktów i norm. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex), [karta](study.md) i [dawna opcja P04](../MSC-PAIN-P04/ONLINE_CORRECTION_STUDY_OPTION.md) wyznaczają zakres interakcji warunek × czas × rodzaj oceny oraz odrębność od P04; GO otwarte. |
-| T02 | Przygotować sparowane bodźce z korektą faktów i kontrolą, niezależnie zweryfikować zrozumiałość oraz pomiar norm. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED | Brak gotowego zestawu sparowanych bodźców, walidacji skal i zamrożonego protokołu. |
+| T01 | Utrzymać IDEA_REVIEW, wykazać odrębność od syntezy P04 i zdefiniować osobne miary aktualizacji faktów i norm. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL (GO metodologiczne) | [Manuskrypt](main.tex), [karta](study.md) i [dawna opcja P04](../MSC-PAIN-P04/ONLINE_CORRECTION_STUDY_OPTION.md) wyznaczają zakres interakcji warunek × czas × rodzaj oceny oraz odrębność od P04; GO otwarte. |
+| T02 | Przygotować sparowane bodźce z korektą faktów i kontrolą, niezależnie zweryfikować zrozumiałość oraz pomiar norm. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | Kandydaci czterech par bodźców i analiza pomiarowa; bez walidacji i zamrożenia. |
 | T03 | Po GO i zgodach przeprowadzić pilotaż i zatwierdzony eksperyment; kontrolować efekt kolejności i reaktancję. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED | Brak pilotażu, zgody i rekrutacji. |
 | T04 | Oszacować rozbieżność aktualizacji z uwzględnieniem skali pomiaru, niepewności i alternatywnych wyjaśnień. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED | Brak danych i estymacji. |
 | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI kompilacja szkicu PASS; odbiór merytoryczny pozostaje po badaniu. |
@@ -25,7 +25,7 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
 | --- | --- | --- | --- | --- | --- |
 | T01.1 | Definicja pytania i kontrastu | Projekt korekta × czas × rodzaj oceny; odrębność P04 zapisana | — | PASS | [main.tex](main.tex), [study](study.md) |
-| T01.2 | Nowość, porównywalność i GO | Uzasadniona wspólna metryka, ograniczenia rzetelności i efektów sufitowych; decyzja GO/DEFER/STOP | T01.1 | NOT_VERIFIED | Bez założenia równoważności samych zakresów skal |
+| T01.2 | Nowość, porównywalność i GO | Uzasadniona wspólna metryka, ograniczenia rzetelności i efektów sufitowych; decyzja GO/DEFER/STOP | T01.1 | PARTIAL | Model porównywalności i ograniczenia zweryfikowane obliczeniowo; pozostaje ocena skal i bodźców. |
 | T02.1 | Bodźce i instrukcje | Sparowane materiały korekta/kontrola oraz reguły prezentacji | T01.2 | BLOCKED | Brak gotowego zestawu |
 | T02.2 | Plan pomiaru i walidacji | Reguły porównywalności, zrozumiałości i zamrożony projekt pilotażu | T02.1 | BLOCKED | Bez udziału osób przed zgodami |
 | T03.1 | Zgody i pilotaż | Właściwe zgody, autoryzacja i ocena materiałów/skal | T02.2 | BLOCKED | Brak pilotażu |
@@ -37,3 +37,13 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 Decyzja projektowa 2026-12-13: Wybrano wspólne odniesienie do SD bazowego osobno dla domen, sparowany kontrast zmian i różnicę średnich według przydziału; 20 pilotażowych, kontrola rzetelności/sufitu, surowe skale i ANCOVA jako wrażliwość. Bez moralnej etykiety błędu. T01 PARTIAL do niezależnego audytu bodźców i porównywalności.
 
 E4.0 R03: propagacja niepewności SD bazowych do CI i jawne założenia braków; [plan analizy](main.tex). Bez nowych danych i kwalifikacji pokrycia.
+
+
+### T01.2 i T02 — analiza metodologiczna 1.1.0
+
+Odrębność od P04 (wtórna synteza) potwierdzono w historycznej opcji eksperymentu przekazanej P08. Przegląd ukierunkowany, bez roszczenia pierwszeństwa. [Wood i Porter (2019)](https://doi.org/10.1007/s11109-018-9443-y) oceniali przyjęcie faktów; [Nyhan i in. (2020)](https://doi.org/10.1007/s11109-019-09528-x) w dwóch eksperymentach rozdzielili poprawę trafności przekonań i ocenę kandydata. Ocena kandydata nie jest tożsama z normatywną dopuszczalnością czynu; [Cushman (2008)](https://doi.org/10.1016/j.cognition.2008.03.006) różnicuje dopuszczalność, winę i karę; [Becker i Zhang (2024)](https://doi.org/10.1111/bmsp.12345) formalizują korektę błędu pomiaru dla zależnych efektów standaryzowanych w metaanalizie. Wkład P08: odrębne konstrukty wraz z analizą artefaktów standaryzacji w projekcie korekty. GO do analizy metodologicznej, nie GO do pomiarów ludzi.
+
+- [Kod](analysis/measurement_benchmark.py), [wyniki](results/measurement-benchmark.json), [siatka](results/measurement-grid.csv). NumPy 2.3.5, ziarno bazowe 2026122308. Reprodukcja z katalogu manuskryptu: `python analysis/measurement_benchmark.py --out results/measurement-benchmark.json`. 1200 dokładnych przypadków, niezależna implementacja JS 1200/1200, maks. różnica zero. 230/400 równych latentnych zmian z |D_Y|≥0,10, 92/800 odwróceń znaku przy nierównych efektach.
+- 8 scenariuszy × 2 liczebności × 250 syntetycznych prób, 3500 estymowalnych × 5000 replik, 500 prób z zerowym SD. Pokrycie 91,2–96,0% przy ponownym szacowaniu SD, w selekcji −0,151 obciążenia przy N=80; 3500/3500 zrealizowanych kontrastów w ostrych granicach (nie PU populacyjny).
+- W idealnym modelu zwiększenie liczby niezależnych pozycji z 1 do 8 redukuje warunkową liczebność 520→80; przy korelacji błędów 0,5 do 300, przy 1 brak redukcji. To założenia, nie plan N; w pilotażu 20 sprawdzić kowariancję błędów, porównywalność i efekty sufitu.
+- Cztery sparowane kandydatury bodźców i klucz kierunków w manuskrypcie; niezależna ocena treści i skal pozostają otwarte. T01/T02 PARTIAL, T03/T04 BLOCKED. Brak danych ludzi, H1 zachowana, brak roszczenia o latentną różnicę.

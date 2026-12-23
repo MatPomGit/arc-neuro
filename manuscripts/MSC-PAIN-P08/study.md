@@ -13,6 +13,10 @@ Właściciel naukowy (scientific_owner): Mateusz Pomianek.
 - **Metodologia:** Pomiar przed i po korekcie względem neutralnej kontroli. Przed zamrożeniem uzasadnić wspólną metrykę zmian, rzetelność i efekty sufitowe; zgodnie z [manuskryptem](main.tex). Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
 - **Powiązane MSC:** `MSC-PAIN-P04`.
 
+## Analiza metodologiczna (1.1.0)
+
+[Wyniki](results/measurement-benchmark.json) i [kod](analysis/measurement_benchmark.py): 1200 dokładnych konfiguracji, 4000 syntetycznych prób z bootstrapem, 3500 estymowalnych. Równa rozpiętość i standaryzacja nie gwarantują równości latentnej; 230/400 przypadków równych zmian różniło się o ≥0,10 w jednostkach SD, 92/800 miało odwrócony znak. Warunkowa redukcja liczebności przez wielopozycyjny pomiar zależy od korelacji błędów. Kandydaci do czterech par bodźców znajdują się w manuskrypcie, wymagają niezależnej kontroli. Bez zmiany H1 i statusu IDEA_REVIEW, bez danych empirycznych.
+
 ## Współdzielone zasoby badawcze
 
 Źródłem projektu jest [historyczna opcja P04](../MSC-PAIN-P04/ONLINE_CORRECTION_STUDY_OPTION.md); [macierz literatury](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) stanowi kontekst doboru bodźców. Nie zastępuje walidacji skal, pilotażu ani danych P08. Pełna lista i pochodzenie: [zasoby wspólne](README.md#shared-research-resources).
