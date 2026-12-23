@@ -42,3 +42,14 @@ Decyzja projektowa 2026-12-13: Wybrano 5 kategorii nominalnych, wieloetykietowe 
 Wykonano dodatkowy samodzielny benchmark [Python](analysis/audit_benchmark.py) / [JSON](results/audit-benchmark.json): 100 konfiguracji Bayesa i 30 macierzy syntetycznych oraz kontrola niezdefiniowanej alfy. Udokumentowano matematyczne rozróżnienie czułości/posteriori, zgodności/trafności/dostępności. Pięć testów PASS; identyczny replay JSON. Źródła Poldrack (2006, 2011), Yarkoni i in. (2011) i Krippendorff (1971). T01 PARTIAL, syntetyczny rezultat nie odblokowuje T02/T03; H1, niezależny klucz empiryczny, bootstrap i margines niepogorszenia zachowane w study.yaml. Zmieniono formę głównego artykułu na analizę wykonanych kontrprzykładów, nie raport empiryczny.
 
 Analiza przedziałowa: 100 dziedzin ilustracyjnych parametrów, 13 przypadków wsparcia progu, 49 sprzecznych i 38 nierozstrzygniętych; granice sprawdzone przez enumerację ośmiu narożników.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** otwarty benchmark metodologiczny. Bramka wejściowa: T05; weryfikacja błędów wnioskowania i zgodności kodowania na modelu; nie utożsamiać z trafnością EEG ani danymi rzeczywistych koderów. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

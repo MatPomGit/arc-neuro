@@ -11,3 +11,14 @@
 Exploratory E2/E3 subset executed: 11,520 filter fits, prefix/missing-time/zero-state/refinement checks PASS. State RMSE nominal response-only 0.3936, time-only 0.2897, joint 0.2875; incorrect loading sign joint 0.6169; no-state joint false variation RMS 0.1746. Preserve time-only comparator and calibration stress.
 
 Next: freeze independent computational validation and calibrate unknown parameters, including the direction of time loading. GO for concept development only; no human study authorized.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** symulacja psychometryczna. Bramka wejściowa: E4–E8; time-only komparator, błędna specyfikacja i brak rzeczywistego stanu; nie wnioskować o rozpoznaniu stanu klinicznego. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | E4–E8, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

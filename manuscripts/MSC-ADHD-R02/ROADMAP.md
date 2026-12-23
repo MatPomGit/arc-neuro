@@ -61,3 +61,14 @@ Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszuki
 [CSV](analysis/pilot_extraction.csv): 21 wierszy Chen 2022 (19 REPORTED, 2 NOT_ASSESSED), pojedyncza ekstrakcja AI. Nowi kandydaci: [PMID 38247413](https://pmc.ncbi.nlm.nih.gov/articles/PMC10811401/), [PMID 41368620](https://pmc.ncbi.nlm.nih.gov/articles/PMC12683163/) z rozpoznawczego wyszukiwania web, nie systematycznego. Sprawdzić nakładanie prób. T03 otwarte; CI 47039236128 w toku.
 
 **E5:** CSV 56/56 (50 REPORTED, 6 NOT_ASSESSED). [Zależność raportów](analysis/README.md#t03-zależność-raportów-neurofeedbacku-2026-12-03): POSSIBLE_OVERLAP. T03 BLOCKED: korpus, niezależna ocena, dokładne mapowanie prób. T04 BLOCKED.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** przegląd. Bramka wejściowa: T06; jednoznaczne źródła i selekcja, typy torów EEG oraz granice wnioskowania. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

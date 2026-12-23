@@ -166,3 +166,12 @@ Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
 Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i study.yaml; bez zmiany statusu, odbioru T01 i zgód. Wymagana kwalifikacja referencji, planu i sprzętu przed akwizycją.
 
 2026-12-22: M0/M1 rozwinięcie podstaw kontroli motorycznej, kandydackich zadań, definicji J/H i czasu maksimum, estymandu oraz syntetycznej kwalifikacji. Źródła Flash i Hogan (1985), Balasubramanian et al. (2015). M0–M6 bez zmiany statusu: sprzęt, SDK, prawa, protokół i testy nadal do potwierdzenia.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powtarzać tych prac.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Autor zatwierdza dokładną wersję i dokonuje faktycznego zgłoszenia; zapisać potwierdzenie redakcji, datę, ID, czasopismo i wersję. | M6 i G0–G4, BLOCKED |

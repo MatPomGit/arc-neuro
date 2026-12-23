@@ -64,3 +64,14 @@ Decyzja projektowa 2026-12-13: Decyzja projektowa: pilotaż poznawczy 40 osób, 
 - 5% braków niezależnych wierszy: p kompletności 0,193711; 5% utraty osób: 0,814506; 5% utraty bloków: 0,95. Warunkowa liczebność dla 30 bloków i 90% szans retencji: odpowiednio 760, 180, 140 osób. Nie są to rekomendowane liczebności.
 - Pokrycie normalnego CI: bez braków 93,45–95,15%, selektywna utrata bloków 82,35–87,95%; ostre granice kontrastu zrealizowanego objęły prawdę w 120 000/120 000 powtórzeniach (nie CI populacyjny).
 - 15 testów jednostkowych PASS i odtworzenie identycznego JSON. Prosty estymator średnich dostępnych odpowiedzi z blokowym SE: przy 5% niezależnych braków pokrycie 93,75–95,0%, przy selekcji 82,2–87,7%; kwalifikacja empiryczna nadal potrzebna. T02 nadal PARTIAL: ocena treści, pilotaż, zgody, kalibracja na rzeczywistych brakach i zamrożenie protokołu pozostają otwarte. Jeśli pełne bloki okażą się niewykonalne, przed zamrożeniem należy zakwalifikować estymator niekompletnych bloków, nie zwiększać automatycznie N.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T04; kontrasty odpowiedzialności i decyzji społecznych; nie utożsamiać symulacji braków z zachowaniem uczniów. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

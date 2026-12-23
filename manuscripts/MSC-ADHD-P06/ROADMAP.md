@@ -60,3 +60,14 @@ E4: F07, odrzucanie flag innych niż True; 8/8 PASS (Python 3.13.5), zgodny blob
 Decyzja projektowa 2026-12-13: Wybrano kotwicę zakłócenia i cztery zagnieżdżone modele ridge logistic na wspólnych epizodach; minimalny projektowy przyrost Briera 0,01 i CI, dwa wtórne kontrasty z pojedynczymi modalnościami (Holm). Preferować prostszy model, jeśli fuzja nie daje dodatkowego przyrostu. Bez utożsamiania przyrostu z synergizmem; T1 PARTIAL i odroczenie zachowane.
 
 22.12.2026: T1 uzupełniono dokumentacyjnie: model zegara, warunki okna i estymand formalnie opisane w main.tex; Neverova i in. (2016), DOI 10.1109/TPAMI.2015.2461544, to precedens odporności fuzji na brak sygnału, nie dowód synergii EEG. Uzupełniono porównanie z NDD-P01; konieczna kwalifikacja odrębności i sprzętu. DEFER, T1 PARTIAL, T2–T5 bez GO. Bez akwizycji, zmiany statusu ani wykonania symulacji.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T1–T5 i końcowy odbiór; oddzielna kwalifikacja EEG, mimiki i zachowania; przyrost informacji względem prostych komparatorów. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T1–T5 i końcowy odbiór, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

@@ -19,3 +19,14 @@ T01: bez GO nie rozpoczynać prototypu. T05: brak stabilności cech, niedostępn
 Następne zadanie: dokończyć T01, w szczególności sprawdzić nowość i dostęp do niezależnego kryterium klinicznego. Dowody źródłowe w [study.md](study.md). Brak danych empirycznych i zatwierdzonego protokołu.
 
 Decyzja projektowa 2026-12-13: Utrzymano 4 zadania, 20 dorosłych w dwusesyjnym pilotażu i osobny warunkowy scenariusz 20 dzieci; niezależna kwalifikacja kliniczna z drugim zaślepionym specjalistą dla niejasnych profili, bez wymuszania etykiet. Cel 0,02 nata przyrostu log-loss i dodatni dolny CI; finalne N po symulacji. T01 PARTIAL, brak zgód i kryterium klinicznego na stanowisku.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** walidacja biomarkerów cyfrowych. Bramka wejściowa: T07; odtwarzalne art. obliczeniowe i niezależna walidacja kliniczna tylko dla twierdzeń klinicznych; bez diagnozy na podstawie samego benchmarku. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T07, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

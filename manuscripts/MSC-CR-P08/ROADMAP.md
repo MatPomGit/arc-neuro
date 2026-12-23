@@ -26,3 +26,14 @@ Wybrano prospektywnie uczniów dwóch sąsiednich poziomów edukacji (klasy VII�
 E4.0 R02: model ustalonego banku zadań i szkół, klastrowanie szkół w inferencji i QA; 240 + 40 pozostaje scenariuszem do kalibracji. [Protokół](protocol/coding.md). Bez nowych danych i zamrożenia.
 
 22.12.2026: uzupełniono manuskrypt 0.1.3 o pełną operacjonalizację rubryki i formalizację istniejącego modelu. Protokół i bramki bez zmian; T02 PARTIAL, brak empirycznej kwalifikacji. Źródła Erduran i in. (2004) oraz Bastani i in. (2025) potwierdzono ponownie.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; liczba założeń i jakość uzasadnienia z kontrolą długości, zagnieżdżenia i poziomu edukacji. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

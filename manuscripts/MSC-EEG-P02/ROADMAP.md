@@ -16,3 +16,14 @@ Decyzja projektowa 2026-12-13: 3 próby demonstracyjne; opcjonalna faza niezawod
 22.12.2026: zawężono pierwszy zakres publikacyjny do studium technicznego jednej konfiguracji p21, 6 prób; brak grupy badawczej, pojedynczy operator wyłącznie gdy wymagany. Nie wymaga się 40 prób, innych presetów ani wzorców metrologicznych do samej demonstracji. Bez fizycznego PASS. Odrębny artykuł tylko przy istotnym wkładzie technicznym, w przeciwnym razie wspólna publikacja P01. Następny rzeczywisty krok: dostęp do Muse S Athena i wykonanie M03 z uzgodnioną konfiguracją. T01/T02/T03 nie odebrane; nie uruchamiano urządzenia.
 
 22.12.2026: rzeczywisty replay offline przypiętego kodu fb9191f (Python 3.12.16), 7/7 testów źródłowych PASS; bez fizycznego urządzenia. Eksport przypiętej wersji przyjmuje wyłącznie semantykę czasu syntetyczną, fizyczny BIDS pozostaje odrębnie zablokowany.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** walidacja techniczna aparatury. Bramka wejściowa: T04; rzeczywiste próby sprzętu, pełne mianowniki i semantyka czasu; odrębna publikacja tylko przy samodzielnym wkładzie wobec EEG-P01. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

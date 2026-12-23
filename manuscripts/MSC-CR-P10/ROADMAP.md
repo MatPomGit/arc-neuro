@@ -50,3 +50,14 @@ Podstawa: main `37b6a623b505f2b84caeb06e572eeb55f3fae542`; odczyt study.md, stud
 [Audyt końcowy projektu](protocol/audit_t03.md): GO do wstępnej oceny eksperckiej i przygotowania wniosku etycznego; DEFER realizacji i ukończenia T03. Projekt i zapisane QA zachowane, bez powtarzania obliczeń. Brak potwierdzenia zasobów, oceny ekspertów, kwalifikacji metod i środowiska, zgód, pilotażu i danych. Publiczny bank jest wyłącznie projektowy. ULS/IPW nie zastępują głównego kontrastu ITT i imputacji T02. Zachować PR #143, nie scalać ani przechodzić do T04. Wznowienie po nowych dowodach. Status PROSPECTIVE.
 
 22.12.2026: uzupełniono manuskrypt 0.1.6 o metodologię zgodną z T02/T03, bez zmian planu, powtarzania obliczeń lub realizacji. T03 PARTIAL/DEFER bez zmian; zasoby, kwalifikacja WLSMV i ocena ekspercka nadal wymagane.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; interakcja etap edukacji × warunek, analiza odpływu i transfer. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

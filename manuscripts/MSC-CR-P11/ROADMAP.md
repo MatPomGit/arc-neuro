@@ -46,3 +46,14 @@ Walidacja T01: porównanie P01/P11, odczyt siedmiu publikacji ACL, kontrola H1 i
 [Protokół](protocol/benchmark.md), [manifest](protocol/data-manifest.json), [fixture](protocol/synthetic.json), [walidator](protocol/validate_benchmark.py), [checkpoint precyzji](protocol/precision-checkpoint.md). P11-QA-0001: 9 fikcyjnych odpowiedzi; SciFact kandydatem na klucz, brak gold H1. P11-PREC-0001: 15/16 komórek w stdout; K=40 nie spełnia reguły, K=80 spełnia. P11-PREC-K60: 48/48 CI spełnia próg, plan 60 niezależnych klastrów (240 odpowiedzi testowych); nie jest to moc ani wynik empiryczny. Szczegóły i ograniczenia w checkpointach.
 
 E3.0: [recenzja PR #144](https://github.com/MatPomGit/arc-neuro/pull/144#pullrequestreview-6321130343). Historyczne CI [49123745555](https://github.com/MatPomGit/arc-neuro/actions/runs/49123745555): PASS, PDF PASS, bez testów P11. E4.0 (recenzja R05–R06: 6321200850): synchronizacja dokumentacji, jawne ograniczenie QA do fixture syntetycznej, [testy](protocol/test_benchmark.py) z przypiętymi zależnościami CI, kontrola hashy i podsumowań bez ponawiania symulacji. CI 49140269029: HEAD/MERGE PASS (4/4 QA P11, PDF); [D01–D09](protocol/design-decisions.md): R05–R06 wdrożone. CI do odczytu. Brak rzeczywistych ocen Q/R, praw, zgód i zamrożenia; T02 PARTIAL, nie rozpoczynać T03.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** benchmark obliczeniowy. Bramka wejściowa: T05; zamrożony bank, niezależne etykiety, split i pełne mianowniki; raport jakości argumentów i retoryki. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

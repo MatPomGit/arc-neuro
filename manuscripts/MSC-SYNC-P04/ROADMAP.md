@@ -32,3 +32,14 @@ Kryterium T01: macierz trzech prac, odrębność estymandów, decyzja STOP i pro
 ## Uzupełnienie redakcyjne T01 (2026-12-15)
 
 Wersja 1.1.0 `main.tex` rozszerza uzasadnienie decyzji, definicje map czasu i przedziałów predykcji, pokrycie na wspólnym zbiorze zdarzeń oraz osobne miary dostępności i szerokości. Są to propozycje metodyczne, nie aktywacja T02. Przejrzane źródła: Bland i Altman (1986), sekcje Measuring Agreement i Precision of Estimated Limits of Agreement; Pernet et al. (2020), Box 1 i opis parametrów akwizycji; Kothe et al. (2025), wprowadzenie i omówienie opóźnień toru; Gneiting i Raftery (2007), sekcja 6.2, równanie 43. DOI w bibliografii. Nie zmieniono study.md, study.yaml, paper.json, aparatury ani zakresu innych prac. Decyzja STOP_STANDALONE pozostaje aktualna; następny krok naukowy wyłącznie po odrębnej decyzji właściciela.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Stan:** nie zgłaszać osobno; tylko zaakceptowany wynik przenieść do odpowiedniego istniejącego projektu po odrębnym uzgodnieniu. Ten plan nie jest upoważnieniem do wznowienia ani zgłoszenia.
+
+1. Rozliczyć decyzję STOP/ARCHIVED i udokumentować istniejące dowody zgodnie z roadmapą.
+2. Tylko po odrębnym GO dla odrębnego pytania albo przeniesienia materiału do zaakceptowanego manuskryptu wybrać odpowiednią formę i czasopismo.
+3. Przeprowadzić odbiór naukowy oraz przygotować PDF/pakiet wg aktualnych instrukcji wydawcy; autor zatwierdza wersję i dokonuje ewentualnego zgłoszenia. Zapisać rzeczywisty identyfikator tylko po potwierdzeniu.
+
+Stan etapów publikacyjnych: BLOCKED. Bez automatycznej reaktywacji.

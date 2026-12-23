@@ -37,3 +37,14 @@ Walidacja: Python 3, fractions.Fraction, dokładna arytmetyka wymierna; 8/8 praw
 **Decyzja T01: DEFER** dla samodzielnego artykułu; zakończono ocenę, nie potwierdzono odrębnej nowości. Nie uruchamiać T02 bez wykazania nowego wyniku wykraczającego poza klasyczne ograniczenia, P02 i najbliższą literaturę EMA. Ewentualna integracja z P02/H1 jest rekomendacją, nie dokonaną zmianą zakresu. Pełne teksty najbliższych metod z macierzy nadal wymagają weryfikacji, jeśli pojawi się odrębny kandydat na wkład. Bez zgód na badania ludzi, bez nowych wyników empirycznych i bez awansu statusu naukowego.
 
 Decyzja zakresowa 2026-12-13: preferować włączenie istniejącego kontrprzykładu i analizy procesu obserwacji do P02, nie uruchamiać odrębnych symulacji P05. Odrębny projekt tylko po wykazaniu niezależnego pytania i wartości replikacji (nie wymogu bezwzględnej nowości). DEFER samodzielnej pracy utrzymany; brak przeniesienia materiałów lub zmiany H1.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** metodologia braków danych. Bramka wejściowa: T04; zachować DEFER z aktualnego planu; kwalifikacja generatora i identyfikowalności nie zastępuje walidacji podłużnej. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

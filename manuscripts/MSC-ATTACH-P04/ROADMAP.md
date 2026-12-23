@@ -36,3 +36,14 @@ Independent M04 analysis/readiness report, precommitted feasibility criteria and
 T01 REUSED/PASS: [measurement_plan.md](human_study/measurement_plan.md), sekcja T01, blob f7b259fea3d0e4afd133d694f6131abfdb158f7c na HEAD ac66009e2c67aabbb5af22d3fd93615d3911c4df. Istnieje formalny Delta_B, macierz identyfikacji, definicja 1–4 h, rozdzielenie estymandu międzyosobniczego i sprzężenia wewnątrzosobniczego, zasady grupowego holdoutu, okazji, zakłóceń oraz braków. GO wyłącznie dla symulacji i metadanych; DEFER dla potwierdzającego M04, STOP dla inferencji przyczynowej/PID. Nie utożsamiać rzeczywistego czasu kwalifikacji z cechą predykcyjną dostępną przed oknem. T02 PARTIAL: [aktualizacja screeningu](secondary_data/longitudinal_relationship_dataset_screen.md#aktualizacja-metadanych-2026-12-03-bez-pobierania-rekordów), dwa nowe wydania ESM, w tym jawnie usunięte daty S2. Nie uruchomiono symulacji ani nie pobrano rekordów. #76/#78 pozostają otwarte. Status naukowy PLANNED bez zmian.
 
 Decyzja projektowa 2026-12-13: wybrano warunkowo ESM zamiast niezgodnych danych wtórnych; 14 dni × 4 pomiary, Delta_B 0,01, ridge logistic; scenariusz 300 + 20 pilotażowych, do kwalifikacji. [Plan](human_study/measurement_plan.md). T02 PARTIAL; brak symulacji, M03, etyki i autoryzacji akwizycji.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** badanie podłużne. Bramka wejściowa: T04; kwalifikacja pomiaru, próby i lagów; rozdzielone dane, predykcja i niepewność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

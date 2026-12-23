@@ -47,3 +47,14 @@ Decyzja zakresowa: preferować porównawczy artykuł teoretyczny/taksonomię zam
 Rozbudowano źródło LaTeX w granicach T01/T02/T03/T04: taksonomia i kod niepewności klasyfikacji, macierz konkurentów, kontrast M0–M1, osobny poziom identyfikacji przyczynowej, ukierunkowany recheck 5 publikacji oraz macierz twierdzeń. Zachowano wszystkie dotychczasowe bramki naukowe; nie nadano odrębności SSD ani zgody na badania lub publikację. Dowody: sekcje 02, 03, 05, 07, 09, 10 i [macierz twierdzeń](claim_evidence_matrix.csv).
 
 **Następne zadanie:** niezależny odbiór T01.3 (wartość porządkująca taksonomii i zasadność dodatkowych konstruktów); dalsza kontrola pełnych tekstów i corrigendów T02.2 zgodnie z zależnościami. Statusy nadrzędne PARTIAL zachowane.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł teoretyczny. Bramka wejściowa: T05; taksonomia, konkurencyjne wyjaśnienia, audyt logiczny i pełne źródła; bez dodatkowego eksperymentu w tym artykule. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

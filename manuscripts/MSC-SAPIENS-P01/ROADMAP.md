@@ -15,3 +15,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają 
 ## Decyzja audytu 2026-12-13
 
 Decyzja: nie reaktywować samodzielnego projektu w obecnej postaci. Kontrast wideo versus fizyczny humanoid miesza medium, współobecność, interaktywność, nowość i bezpieczeństwo; trzy równorzędne wskaźniki bez hierarchii nie identyfikują efektu autonomii. SAPIENS-P02 obejmuje pomiar sprawczości/doświadczania, P03 trafność rozpoznania celu ruchu, TRUST-P01 porównanie mediów i polegania, DERA-P01 psychometrię interakcji. Preferować zachowanie archiwum i wykorzystanie potencjalnych wyników wyłącznie po potwierdzeniu proweniencji oraz praw. Warunek odrębnego wznowienia: nowe pytanie o faktyczną autonomię niezależnie manipulowaną przy tym samym medium i identycznej obserwowalnej polityce, z niezależnym wynikiem behawioralnym, kontrolą bezpieczeństwa i jednoznaczną wartością względem tych projektów; osobna autoryzacja. Nie zmieniać statusu ARCHIVED_REPOSITORY i nie tworzyć runtime ani próby.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Stan:** nie reaktywować archiwalnego projektu i nie zgłaszać w obecnej postaci. Ten plan nie jest upoważnieniem do wznowienia ani zgłoszenia.
+
+1. Rozliczyć decyzję STOP/ARCHIVED i udokumentować istniejące dowody zgodnie z roadmapą.
+2. Tylko po odrębnym GO dla odrębnego pytania albo przeniesienia materiału do zaakceptowanego manuskryptu wybrać odpowiednią formę i czasopismo.
+3. Przeprowadzić odbiór naukowy oraz przygotować PDF/pakiet wg aktualnych instrukcji wydawcy; autor zatwierdza wersję i dokonuje ewentualnego zgłoszenia. Zapisać rzeczywisty identyfikator tylko po potwierdzeniu.
+
+Stan etapów publikacyjnych: BLOCKED. Bez automatycznej reaktywacji.

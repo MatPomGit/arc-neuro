@@ -30,3 +30,14 @@ Rewizja źródeł: `59e83d8b729e53931060f8678d70f183a674a112` (gałąź robocza)
 **Decyzja: GO do T02**, nie GO do rekrutacji. Nie ma podstaw do tezy o skuteczności, dalekim transferze ani specyficznym efekcie AI względem ogólnego treningu rozumowania. T02 powinno doprecyzować procedurę przydziału i niezależności testu oraz spójność estymandu z miarami; nie tworzyć ponownie materiałów ani nie uznawać protokołu za zatwierdzony. T03 i dalsze pozostają zgodnie z zależnościami zablokowane. Definicje E0–E8 w odczytanym AGENTS.md i roadmapie: UNAVAILABLE; odbiór według kryterium T01. Bez zmiany statusu naukowego, publikacji, danych lub uprawnień.
 
 Decyzja projektowa 2026-12-13: Decyzja projektowa: minimalny efekt H1 = 8 punktów procentowych (około dwóch pozycji z 24), bez utożsamiania go z d=0,35 przy dowolnym SD. Scenariusz rekrutacji 320 (304 zaokrąglone w górę); niezależne pilotaże 20 poznawczy i 60 ilościowy. Przed zamrożeniem sprawdzić moc dla 8 pp z rozrzutem, brakami i estymatorem ANCOVA/HC3/MI; wybrać najmniejsze wystarczające N podzielne przez 20. Nie dobierać efektu na podstawie różnicy ramion w pilotażu. Randomizacja 1:1 z uwzględnieniem form i warstw; dopuszczalne końcowe niepełne bloki, bez zmiany wcześniejszych przydziałów. Bez wykonania nowej symulacji, zamrożenia protokołu ani zmiany statusu.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; wpływ edukacji na odroczony samodzielny osąd i kalibrację polegania na AI. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

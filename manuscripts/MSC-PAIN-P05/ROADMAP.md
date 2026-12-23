@@ -36,3 +36,14 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T05.2 | Odbiór końcowy | Weryfikacja źródeł, tekstu, PDF i decyzja autora | T04.2, T05.1 | BLOCKED | Zgłoszenie osobno |
 
 Decyzja projektowa 2026-12-13: Wybrano syntezę krytyczną na poziomie zadania i kontrastu, nie zestawienie samych regionów ani metaanalizę współaktywacji. Priorytet: niezależnie weryfikowane metaanalizy i testy wielowymiarowej dyskryminacji oraz dowody interwencyjne lub lezji, osobno według modalności. Każde twierdzenie kodować wraz z bezpośredniością, alternatywami, populacją, kontrastem, swoistością i częstością bazową; brak częstości bazowej oznacza brak podstaw do ilościowego wnioskowania odwrotnego. P10 waliduje rubrykę, P05 ocenia konkretne twierdzenia neuronaukowe; nie powielać tych samych wyników. Warunkowe GO dla wypełnienia macierzy, samodzielna publikacja tylko przy konkretnych rozróżnialnych przewidywaniach; w innym razie integracja z P01.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** przegląd lub synteza teoretyczna. Bramka wejściowa: T05; audyt źródeł, wnioskowanie odwrotne i oddzielne ograniczenia; nie dublować benchmarku P10. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

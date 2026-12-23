@@ -14,3 +14,14 @@ Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają 
 Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i study.yaml; bez zmiany statusu, odbioru T01 i zgód. Wymagana kwalifikacja referencji, planu i sprzętu przed akwizycją.
 
 2026-12-22: rozwinięto model granic ROI, projekt 2 × 2, formalne F1 i przełączenia oraz plan symulacji liczebności. T01 NOT_VERIFIED do audytu źródeł, odrębności i referencji; T02 wymaga testów geometrii, abstencji i braków; T03 nadal BLOCKED.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** walidacja funkcjonalna. Bramka wejściowa: T04; referencyjne zdarzenia ROI, F1 i błędne przełączenia; rzeczywiste warunki jeśli w zakresie twierdzeń. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

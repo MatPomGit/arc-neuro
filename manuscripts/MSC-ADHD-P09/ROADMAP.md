@@ -78,3 +78,14 @@ E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestrev
 22.12.2026: wyczerpująca enumeracja 476 konfiguracji, 476/476 prawd w granicach identyfikacji; 148 konfiguracji z dostępnością ≥90%, 2 ukrycia i 1 zawyżenie mediany oraz 4 pozorne przekroczenia punktowego progu zgodności. Opracowano zwarty tekst metodologiczny zamiast planu przyszłego badania. Nie zmieniono empirycznej bramki T05/T06 ani statusu DEFER.
 
 22.12.2026: 15/15 testów syntetycznych oraz 8 testów strukturalnych i ARC PASS; odtworzenie raportu identyczne bajtowo. Tectonic 0.17.0/Biber 2.17, 5 stron A4, 5/5 wizualnie zweryfikowanych, 6 odniesień APA, brak overfull/undefined/missing glyphs. Odbiór naukowy i ostateczny wybór kanału publikacji pozostają odrębne; empiryczne T05/T06 BLOCKED.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** analiza metodologiczna / syntetyczna. Bramka wejściowa: T06; dopuścić samodzielny artykuł tylko o selektywnych brakach i granicach, bez wniosków o ludziach; walidacja empiryczna nadal DEFER. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

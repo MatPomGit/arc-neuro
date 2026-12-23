@@ -42,3 +42,14 @@ Wykonalność: [study.yaml](https://github.com/MatPomGit/arc-neuro/blob/193708f3
 Decyzja T01: NO-GO dla twierdzenia o nowości prostego porównania, GO dla dokumentacyjnego T02, NO-GO dla pilotażu i badań do czasu spełnienia warunków oraz zgód. Potencjalny wkład: efekt przypisania reguły dostarczenia komunikatu po wystandaryzowanym przerwaniu przy równoważnej treści, liczbie i widoczności komunikatów oraz kontrolowanym rozkładzie opóźnień. Gdy sygnały różnią się momentem, jest on częścią interwencji; nie usuwać go post hoc jako zwykłej kowariaty. Nie jest to interakcja przypomnienia z przerwaniem (wymagałaby warunku bez przerwania, poza zakresem). T02: wspólny początek zegara i okazja niezależna od sygnału, odrębne czasy intencji i wznowienia, reguła braku kwalifikującego kontekstu; niedostarczenie jako zdarzenie strategii bez selekcji postrandomizacyjnej; osobno awarie, nieobserwowalność i cenzorowanie. Rozważyć dopasowane czasowo scenariusze (yoking); jeżeli pełne wyrównanie znosi manipulację, interpretować efekt całej strategii, a nie izolowanego mechanizmu. Zachować dwustronną H1. Status naukowy i zgody bez zmian.
 
 02.12: T01 F01–F04 odebrane; T02 dokumentacyjne. HOLD.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; prawdopodobieństwo i czas wznowienia z uwzględnieniem cenzorowania. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

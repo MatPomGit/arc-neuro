@@ -39,3 +39,14 @@ T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odręb
 | T05.2 | Odbiór artykułu | Zgodność wyników, źródeł i PDF z wydaniem; decyzja autora | T04.3, T05.1 | BLOCKED | Bez walidacji ludzkiej ani zgłoszenia |
 
 Decyzja projektowa 2026-12-13: Wybrano normalizację skali użyteczności s=1 przez jednostkę bazową reward-minus-cost, przy zachowaniu estymowanej temperatury odwrotnej warunkowo względem tej normalizacji. Nie estymować osobno swobodnego s i beta: identyfikowalny jest ich iloczyn. Zachować istniejące cztery rodziny i zerową, jawne remisy, generator mieszany poza rodziną, podział kontekstów oraz niezależne seedy. Następna kontrola: błędy również cech deservingness i effort, pokrycie przedziałów dla identyfikowalnych parametrów i wrażliwość poza skończoną siatką. Odrębność od P07: P02 dotyczy rozróżnialności mechanizmów kosztu własnego, P07 kosztu społecznie obserwowalnego; warunkowe GO dla syntetycznej pracy, bez nowej deklaracji empirycznej.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; raport zgodny z istniejącymi i ewentualnymi nowymi dowodami, bez nowych twierdzeń empirycznych bez danych. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

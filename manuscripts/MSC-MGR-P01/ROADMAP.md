@@ -14,3 +14,14 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 22.12.2026: T01 częściowa dokumentacyjna ocena podstaw: Ogińska-Bulik i Juczyński (2023), DOI 10.12740/PP/149460, polska walidacja PCL-5; Russell i in. (2026), DOI 10.1001/jamanetworkopen.2026.47599, przekrojowe wykorzystanie chatbotów i objawy depresyjne/lękowe; P01 bada odrębny związek PCL-5/YE. Formalizacja istniejącego OR w main.tex, bez modyfikacji planu. Kanoniczny projekt ma ograniczony dostęp, więc nie przeniesiono materiałów protokołu ani informacji o próbie do publicznego katalogu; pełna zgodność, prawa i wykonalność T01 niepotwierdzone. T02–T06 BLOCKED.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** badanie przekrojowe. Bramka wejściowa: T06; kanoniczny prywatny protokół i tylko dopuszczone publiczne informacje, wyłącznie powiązania, brak informacji chronionych. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

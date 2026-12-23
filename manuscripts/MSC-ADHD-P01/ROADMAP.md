@@ -63,3 +63,14 @@ Decyzja: GO dla dokumentacyjnego T02. Istniejące kontrakty porównać, nie powi
 ## Decyzja audytu 2026-12-13
 
 Retain B as the default behavioral feature model, delta=0.50 and w=3 as the nominated engineering candidate; the existing six-pair and four-model gates remain authoritative, not a freeze. Timing enrichment requires a demonstrated measurement failure that it resolves. Nominate a 30 s monitoring-anchored horizon, conditional on a dry-run proving eight valid trials and three consecutive computable updates can occur strictly before closure, the common probe budget and safety approval. If timing cannot be supported, revise the horizon prospectively before an independent round, not based on observed recovery. Plan 20 child-caregiver dyads in Phase 0 (two rounds of 10, subject to safety stop), 40 children for Phase 1 feasibility, neither an efficacy sample. Select caregiver-rated EDI Reactivity as the single provisional external endpoint for later trial planning, with independent teacher or blinded behavioral corroboration where feasible; not ERICA, BRIEF2 ERI or broad CBCL dysregulation as interchangeable substitutes. The published EDI evidence supports the candidate (10.1002/aur.1947; 10.1080/15374416.2019.1703710); Polish ADHD-specific measurement and longitudinal responsiveness are not established by those studies. Before endpoint freeze verify rights, exact version, scoring, Polish adaptation, age-specific validity, responsiveness and burden; absent adequate evidence defer definitive trial rather than substitute a score after seeing outcomes. Phase 2/3 N depends on endpoint qualification and precision. No recruitment or freeze.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T06; zamrożony estymand powrotu do celu; oddzielić pilotaż od badania potwierdzającego. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

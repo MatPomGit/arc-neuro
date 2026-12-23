@@ -35,3 +35,14 @@ Decyzja **GO dla T02**: wykonalny projekt 2 × 2 z losowaniem jakości dowodu or
 Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex oraz study.yaml. Wymagane niezależna kwalifikacja, plan/symulacja i odbiór przed zamrożeniem; bez danych, zgód i nowego wyniku.
 
 22.12.2026: T02 opracowano koncepcyjnie w [manuskrypcie](main.tex) oraz study.yaml. Wkład: niezależny test wystarczalności przy kontrolowanej formie, nie optymalizacja perswazji. Zweryfikowane precedensy: Habernal i Gurevych (2016), Hackenburg i in. (2025), zob. bibliografia. Nadal potrzebne: rzeczywisty bank, kryteria zatwierdzone przed kwalifikacją, symulacja i odbiór T02/T03; statusów bramek nie zmieniono.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; interakcja jakości dowodów i retoryki, klucz odpowiedzi i kalibracja pewności. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |

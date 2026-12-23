@@ -62,3 +62,14 @@ GO dla dokumentacyjnego T2. Potencjalny wkład: kontrolowany kontrast uzasadnien
 ### Dowody techniczne
 
 F04: zachowano historię, przypięte źródła, zapytania E4 i ograniczenia dostępu. Zmiana tylko ROADMAP.md, PR #112. Audit-live i checkout UNAVAILABLE w poprzedniej iteracji (DNS); lokalnych testów na nowym HEAD nie wykonywano. Odbiór zbiorczy E5 i pełny CI HEAD/merge pozostają wymagane. Nie prowadzono badań, nie zatwierdzono ST-06 ani zgód.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T1–T5 i końcowy odbiór; autonomia, zaufanie i obciążenie opiekuna przy eskalacji; nie utożsamiać testu systemu z efektem użytkowym. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T1–T5 i końcowy odbiór, BLOCKED |
+| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
