@@ -61,3 +61,16 @@ Raport autora z 19.12.2026: 9 scenariuszy, po 10000 replikacji pod H0 i H1. 5/9 
 | joint_adverse | 0.0510 | 0.3426 | Niespełnione |
 
 Nie zmieniono roboczego N. Dalsza analiza obejmie 20 i 40 prób, efekty 0,3 i 0,2 oraz ponowną kalibrację na siatce N co 20. Należy odrębnie sprawdzić obciążenie i zmęczenie uczestników. Raport: [wyniki E1.20](../../scripts/neurorehab/sensitivity_e119_console.json).
+
+## T01 — ukierunkowany przegląd i wykonalność (2026-12-24)
+
+Przegląd celowy, nie systematyczny: wyszukiwanie Alzheimer dementia prospective memory electronic reminders context aware prompting study smartphone prospective memory DOI; weryfikacja metadanych i abstraktów PubMed oraz wydawcy. Nie przeprowadzono pełnej oceny ryzyka bias.
+
+- Oriani i in. (2003), https://doi.org/10.1080/1360786021000045863 (PMID 12554311): pięć osób z prawdopodobną łagodną lub umiarkowaną AD, siedem zadań; elektroniczna pomoc poprawiła realizację względem listy i braku pomocy. Mała próba.
+- El Haj i in. (2021), https://doi.org/10.1093/arclin/acaa060 (PMID 32766676): łagodna AD, kalendarz cyfrowy vs papierowy, dwa tygodnie treningu i trzy tygodnie zadań; mniej pominięć w grupie cyfrowej.
+- Scullin i in. (2022), https://doi.org/10.1111/jgs.17551 (PMID 34786698): RCT, 52 osoby z MCI lub łagodnym otępieniem, cztery tygodnie, dyktafon vs aplikacja przypomnień; wykonalność i poprawa samoopisowa, bez grupy bez interwencji. Nie jest to estymata efektu personalizacji w AD.
+- El Haj i in. (2024, wydanie; online 2025), https://doi.org/10.2174/0115672050369534250127104933 (PMID 39931855): AD, wskazówki czasowo-przestrzenne vs czasowe, trzy intencje tygodniowo przez trzy tygodnie; mniej pominięć przy obu wskazówkach. Liczebność i wielkość efektu nieustalone z abstraktu. Bezpośredni precedens dla projektu.
+
+Wkład: rozszerzenie/replikacja, nie pierwsza demonstracja kontekstu. Izolować personalizację treści przy identycznym harmonogramie i modalności, osobno mierzyć odtwarzanie epizodyczne i kompensację vs transfer. MSC-AAL-P08 (study.md na bazie 74e3a5bec97a7c505c0cdd1a78bfacf5767f1a2b) bada moment wyzwolenia identycznego komunikatu po przerwaniu i wznowienie zadania; AD-P01 bada kliniczną populację i treść wskazówki, nie moment wyzwolenia. Nie łączyć wyników jako niezależnych, jeśli współdzielono uczestników.
+
+GO dla przygotowania dokumentacyjnego T02; wykonalność kliniczna warunkowa: dostęp do zespołu klinicznego i rekrutacji niepotwierdzony, konieczna ocena zdolności do zgody, dostępności interfejsu, zmęczenia, pomocy opiekuna i bezpiecznego przerwania. Zadania bez konsekwencji medycznych. N=60 niezamrożone; brak podstaw do przyjęcia efektu 0,4 z tych abstraktów. HOLD i brak zgód pozostają bez zmian. Nie wykonano pomiarów ani nowych symulacji.
