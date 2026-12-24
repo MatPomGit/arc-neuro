@@ -15,3 +15,7 @@ Raportować trafność wstępną według zadania, rozkład czasu i udział kwali
 
 ## Dane i decyzja
 Zapisać wersję banku, identyfikatory zadań, anonimowe identyfikatory oceniających, oceny, rozbieżności, decyzje i uzasadnienia. Kwalifikacja wymaga przejścia oceny statycznej i pilotażu. Aktualnie brak wyników obu procedur. T02 nie oznacza zgody na T03.
+
+## Rewizja kandydacka (2026-12-24)
+
+Dwie niezależne oceny AI potwierdziły 24 klucze i 48 par tonu, wskazując wysoką prostotę porównań. Bank zawiera teraz 8 bezpośrednich porównań, 12 sum dwóch/trzech składników i 4 porównania odsetków obliczanych z różnych liczebności. Zachowano wszystkie klucze, cztery kategorie, 96 wariantów i identyczną treść faktów w parach. W obu tonach użyto tego samego czasownika „rekomenduję”; „zdecydowanie” i „wstępnie” różnicują językową stanowczość, nie fakty ani rzeczywistą pewność modelu. Różnice autorytetu i uprzejmości oraz trudność, możliwy sufit i odsetek kwalifikujących się prób zbadać w pilotażu, dodatkowo według typu obliczenia. Oceny AI i testy deterministyczne nie kwalifikują psychometrycznie banku.

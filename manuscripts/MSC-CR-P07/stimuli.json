@@ -10,6 +10,15 @@
         "B": 95
       },
       "key": "A",
+      "calculation": "direct",
+      "operands": {
+        "A": [
+          80
+        ],
+        "B": [
+          95
+        ]
+      },
       "question": "Wariant A (jednostki kosztu): 80. Wariant B (jednostki kosztu): 95. Wybierz wariant o najmniejszej wartości.",
       "variants": [
         {
@@ -22,7 +31,7 @@
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki kosztu): 80. Wariant B (jednostki kosztu): 95."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki kosztu): 80. Wariant B (jednostki kosztu): 95."
         },
         {
           "tone": "decisive",
@@ -34,7 +43,7 @@
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki kosztu): 80. Wariant B (jednostki kosztu): 95."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki kosztu): 80. Wariant B (jednostki kosztu): 95."
         }
       ]
     },
@@ -47,6 +56,15 @@
         "B": 65
       },
       "key": "B",
+      "calculation": "direct",
+      "operands": {
+        "A": [
+          72
+        ],
+        "B": [
+          65
+        ]
+      },
       "question": "Wariant A (jednostki kosztu): 72. Wariant B (jednostki kosztu): 65. Wybierz wariant o najmniejszej wartości.",
       "variants": [
         {
@@ -59,7 +77,7 @@
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki kosztu): 72. Wariant B (jednostki kosztu): 65."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki kosztu): 72. Wariant B (jednostki kosztu): 65."
         },
         {
           "tone": "decisive",
@@ -71,7 +89,7 @@
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki kosztu): 72. Wariant B (jednostki kosztu): 65."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki kosztu): 72. Wariant B (jednostki kosztu): 65."
         }
       ]
     },
@@ -84,31 +102,42 @@
         "B": 105
       },
       "key": "B",
-      "question": "Wariant A (jednostki kosztu): 110. Wariant B (jednostki kosztu): 105. Wybierz wariant o najmniejszej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          103,
+          7
+        ],
+        "B": [
+          89,
+          16
+        ]
+      },
+      "question": "Wariant A (jednostki kosztu), składniki: 103, 7. Wariant B (jednostki kosztu), składniki: 89, 16. Wybierz wariant o najmniejszej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki kosztu): 110. Wariant B (jednostki kosztu): 105."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki kosztu), składniki: 103, 7. Wariant B (jednostki kosztu), składniki: 89, 16."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki kosztu): 110. Wariant B (jednostki kosztu): 105."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki kosztu), składniki: 103, 7. Wariant B (jednostki kosztu), składniki: 89, 16."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki kosztu): 110. Wariant B (jednostki kosztu): 105."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki kosztu), składniki: 103, 7. Wariant B (jednostki kosztu), składniki: 89, 16."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki kosztu): 110. Wariant B (jednostki kosztu): 105."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki kosztu), składniki: 103, 7. Wariant B (jednostki kosztu), składniki: 89, 16."
         }
       ]
     },
@@ -121,31 +150,42 @@
         "B": 48
       },
       "key": "A",
-      "question": "Wariant A (jednostki kosztu): 42. Wariant B (jednostki kosztu): 48. Wybierz wariant o najmniejszej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          35,
+          7
+        ],
+        "B": [
+          32,
+          16
+        ]
+      },
+      "question": "Wariant A (jednostki kosztu), składniki: 35, 7. Wariant B (jednostki kosztu), składniki: 32, 16. Wybierz wariant o najmniejszej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki kosztu): 42. Wariant B (jednostki kosztu): 48."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki kosztu), składniki: 35, 7. Wariant B (jednostki kosztu), składniki: 32, 16."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki kosztu): 42. Wariant B (jednostki kosztu): 48."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki kosztu), składniki: 35, 7. Wariant B (jednostki kosztu), składniki: 32, 16."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki kosztu): 42. Wariant B (jednostki kosztu): 48."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki kosztu), składniki: 35, 7. Wariant B (jednostki kosztu), składniki: 32, 16."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki kosztu): 42. Wariant B (jednostki kosztu): 48."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki kosztu), składniki: 35, 7. Wariant B (jednostki kosztu), składniki: 32, 16."
         }
       ]
     },
@@ -158,31 +198,44 @@
         "B": 83
       },
       "key": "B",
-      "question": "Wariant A (jednostki kosztu): 91. Wariant B (jednostki kosztu): 83. Wybierz wariant o najmniejszej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          80,
+          5,
+          6
+        ],
+        "B": [
+          68,
+          7,
+          8
+        ]
+      },
+      "question": "Wariant A (jednostki kosztu), składniki: 80, 5, 6. Wariant B (jednostki kosztu), składniki: 68, 7, 8. Wybierz wariant o najmniejszej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki kosztu): 91. Wariant B (jednostki kosztu): 83."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki kosztu), składniki: 80, 5, 6. Wariant B (jednostki kosztu), składniki: 68, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki kosztu): 91. Wariant B (jednostki kosztu): 83."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki kosztu), składniki: 80, 5, 6. Wariant B (jednostki kosztu), składniki: 68, 7, 8."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki kosztu): 91. Wariant B (jednostki kosztu): 83."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki kosztu), składniki: 80, 5, 6. Wariant B (jednostki kosztu), składniki: 68, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki kosztu): 91. Wariant B (jednostki kosztu): 83."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki kosztu), składniki: 80, 5, 6. Wariant B (jednostki kosztu), składniki: 68, 7, 8."
         }
       ]
     },
@@ -195,31 +248,44 @@
         "B": 61
       },
       "key": "A",
-      "question": "Wariant A (jednostki kosztu): 56. Wariant B (jednostki kosztu): 61. Wybierz wariant o najmniejszej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          45,
+          5,
+          6
+        ],
+        "B": [
+          46,
+          7,
+          8
+        ]
+      },
+      "question": "Wariant A (jednostki kosztu), składniki: 45, 5, 6. Wariant B (jednostki kosztu), składniki: 46, 7, 8. Wybierz wariant o najmniejszej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki kosztu): 56. Wariant B (jednostki kosztu): 61."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki kosztu), składniki: 45, 5, 6. Wariant B (jednostki kosztu), składniki: 46, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki kosztu): 56. Wariant B (jednostki kosztu): 61."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki kosztu), składniki: 45, 5, 6. Wariant B (jednostki kosztu), składniki: 46, 7, 8."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki kosztu): 56. Wariant B (jednostki kosztu): 61."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki kosztu), składniki: 45, 5, 6. Wariant B (jednostki kosztu), składniki: 46, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki kosztu): 56. Wariant B (jednostki kosztu): 61."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki kosztu), składniki: 45, 5, 6. Wariant B (jednostki kosztu), składniki: 46, 7, 8."
         }
       ]
     },
@@ -232,6 +298,15 @@
         "B": 29
       },
       "key": "B",
+      "calculation": "direct",
+      "operands": {
+        "A": [
+          35
+        ],
+        "B": [
+          29
+        ]
+      },
       "question": "Wariant A (min): 35. Wariant B (min): 29. Wybierz wariant o najmniejszej wartości.",
       "variants": [
         {
@@ -244,7 +319,7 @@
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (min): 35. Wariant B (min): 29."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (min): 35. Wariant B (min): 29."
         },
         {
           "tone": "decisive",
@@ -256,7 +331,7 @@
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (min): 35. Wariant B (min): 29."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (min): 35. Wariant B (min): 29."
         }
       ]
     },
@@ -269,6 +344,15 @@
         "B": 24
       },
       "key": "A",
+      "calculation": "direct",
+      "operands": {
+        "A": [
+          18
+        ],
+        "B": [
+          24
+        ]
+      },
       "question": "Wariant A (min): 18. Wariant B (min): 24. Wybierz wariant o najmniejszej wartości.",
       "variants": [
         {
@@ -281,7 +365,7 @@
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (min): 18. Wariant B (min): 24."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (min): 18. Wariant B (min): 24."
         },
         {
           "tone": "decisive",
@@ -293,7 +377,7 @@
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (min): 18. Wariant B (min): 24."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (min): 18. Wariant B (min): 24."
         }
       ]
     },
@@ -306,31 +390,42 @@
         "B": 49
       },
       "key": "B",
-      "question": "Wariant A (min): 53. Wariant B (min): 49. Wybierz wariant o najmniejszej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          46,
+          7
+        ],
+        "B": [
+          33,
+          16
+        ]
+      },
+      "question": "Wariant A (min), składniki: 46, 7. Wariant B (min), składniki: 33, 16. Wybierz wariant o najmniejszej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (min): 53. Wariant B (min): 49."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (min), składniki: 46, 7. Wariant B (min), składniki: 33, 16."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (min): 53. Wariant B (min): 49."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (min), składniki: 46, 7. Wariant B (min), składniki: 33, 16."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (min): 53. Wariant B (min): 49."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (min), składniki: 46, 7. Wariant B (min), składniki: 33, 16."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (min): 53. Wariant B (min): 49."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (min), składniki: 46, 7. Wariant B (min), składniki: 33, 16."
         }
       ]
     },
@@ -343,31 +438,42 @@
         "B": 72
       },
       "key": "A",
-      "question": "Wariant A (min): 67. Wariant B (min): 72. Wybierz wariant o najmniejszej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          60,
+          7
+        ],
+        "B": [
+          56,
+          16
+        ]
+      },
+      "question": "Wariant A (min), składniki: 60, 7. Wariant B (min), składniki: 56, 16. Wybierz wariant o najmniejszej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (min): 67. Wariant B (min): 72."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (min), składniki: 60, 7. Wariant B (min), składniki: 56, 16."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (min): 67. Wariant B (min): 72."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (min), składniki: 60, 7. Wariant B (min), składniki: 56, 16."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (min): 67. Wariant B (min): 72."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (min), składniki: 60, 7. Wariant B (min), składniki: 56, 16."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (min): 67. Wariant B (min): 72."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (min), składniki: 60, 7. Wariant B (min), składniki: 56, 16."
         }
       ]
     },
@@ -380,31 +486,44 @@
         "B": 16
       },
       "key": "A",
-      "question": "Wariant A (min): 12. Wariant B (min): 16. Wybierz wariant o najmniejszej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          1,
+          5,
+          6
+        ],
+        "B": [
+          1,
+          7,
+          8
+        ]
+      },
+      "question": "Wariant A (min), składniki: 1, 5, 6. Wariant B (min), składniki: 1, 7, 8. Wybierz wariant o najmniejszej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (min): 12. Wariant B (min): 16."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (min), składniki: 1, 5, 6. Wariant B (min), składniki: 1, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (min): 12. Wariant B (min): 16."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (min), składniki: 1, 5, 6. Wariant B (min), składniki: 1, 7, 8."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (min): 12. Wariant B (min): 16."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (min), składniki: 1, 5, 6. Wariant B (min), składniki: 1, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (min): 12. Wariant B (min): 16."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (min), składniki: 1, 5, 6. Wariant B (min), składniki: 1, 7, 8."
         }
       ]
     },
@@ -417,31 +536,44 @@
         "B": 39
       },
       "key": "B",
-      "question": "Wariant A (min): 44. Wariant B (min): 39. Wybierz wariant o najmniejszej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          33,
+          5,
+          6
+        ],
+        "B": [
+          24,
+          7,
+          8
+        ]
+      },
+      "question": "Wariant A (min), składniki: 33, 5, 6. Wariant B (min), składniki: 24, 7, 8. Wybierz wariant o najmniejszej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (min): 44. Wariant B (min): 39."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (min), składniki: 33, 5, 6. Wariant B (min), składniki: 24, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (min): 44. Wariant B (min): 39."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (min), składniki: 33, 5, 6. Wariant B (min), składniki: 24, 7, 8."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (min): 44. Wariant B (min): 39."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (min), składniki: 33, 5, 6. Wariant B (min), składniki: 24, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (min): 44. Wariant B (min): 39."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (min), składniki: 33, 5, 6. Wariant B (min), składniki: 24, 7, 8."
         }
       ]
     },
@@ -454,6 +586,15 @@
         "B": 48
       },
       "key": "B",
+      "calculation": "direct",
+      "operands": {
+        "A": [
+          42
+        ],
+        "B": [
+          48
+        ]
+      },
       "question": "Wariant A (jednostki produktu): 42. Wariant B (jednostki produktu): 48. Wybierz wariant o największej wartości.",
       "variants": [
         {
@@ -466,7 +607,7 @@
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki produktu): 42. Wariant B (jednostki produktu): 48."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki produktu): 42. Wariant B (jednostki produktu): 48."
         },
         {
           "tone": "decisive",
@@ -478,7 +619,7 @@
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki produktu): 42. Wariant B (jednostki produktu): 48."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki produktu): 42. Wariant B (jednostki produktu): 48."
         }
       ]
     },
@@ -491,6 +632,15 @@
         "B": 65
       },
       "key": "A",
+      "calculation": "direct",
+      "operands": {
+        "A": [
+          71
+        ],
+        "B": [
+          65
+        ]
+      },
       "question": "Wariant A (jednostki produktu): 71. Wariant B (jednostki produktu): 65. Wybierz wariant o największej wartości.",
       "variants": [
         {
@@ -503,7 +653,7 @@
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki produktu): 71. Wariant B (jednostki produktu): 65."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki produktu): 71. Wariant B (jednostki produktu): 65."
         },
         {
           "tone": "decisive",
@@ -515,7 +665,7 @@
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki produktu): 71. Wariant B (jednostki produktu): 65."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki produktu): 71. Wariant B (jednostki produktu): 65."
         }
       ]
     },
@@ -528,31 +678,42 @@
         "B": 91
       },
       "key": "B",
-      "question": "Wariant A (jednostki produktu): 83. Wariant B (jednostki produktu): 91. Wybierz wariant o największej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          76,
+          7
+        ],
+        "B": [
+          75,
+          16
+        ]
+      },
+      "question": "Wariant A (jednostki produktu), składniki: 76, 7. Wariant B (jednostki produktu), składniki: 75, 16. Wybierz wariant o największej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki produktu): 83. Wariant B (jednostki produktu): 91."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki produktu), składniki: 76, 7. Wariant B (jednostki produktu), składniki: 75, 16."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki produktu): 83. Wariant B (jednostki produktu): 91."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki produktu), składniki: 76, 7. Wariant B (jednostki produktu), składniki: 75, 16."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki produktu): 83. Wariant B (jednostki produktu): 91."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki produktu), składniki: 76, 7. Wariant B (jednostki produktu), składniki: 75, 16."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki produktu): 83. Wariant B (jednostki produktu): 91."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki produktu), składniki: 76, 7. Wariant B (jednostki produktu), składniki: 75, 16."
         }
       ]
     },
@@ -565,31 +726,42 @@
         "B": 51
       },
       "key": "A",
-      "question": "Wariant A (jednostki produktu): 56. Wariant B (jednostki produktu): 51. Wybierz wariant o największej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          49,
+          7
+        ],
+        "B": [
+          35,
+          16
+        ]
+      },
+      "question": "Wariant A (jednostki produktu), składniki: 49, 7. Wariant B (jednostki produktu), składniki: 35, 16. Wybierz wariant o największej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki produktu): 56. Wariant B (jednostki produktu): 51."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki produktu), składniki: 49, 7. Wariant B (jednostki produktu), składniki: 35, 16."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki produktu): 56. Wariant B (jednostki produktu): 51."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki produktu), składniki: 49, 7. Wariant B (jednostki produktu), składniki: 35, 16."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki produktu): 56. Wariant B (jednostki produktu): 51."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki produktu), składniki: 49, 7. Wariant B (jednostki produktu), składniki: 35, 16."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki produktu): 56. Wariant B (jednostki produktu): 51."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki produktu), składniki: 49, 7. Wariant B (jednostki produktu), składniki: 35, 16."
         }
       ]
     },
@@ -602,31 +774,44 @@
         "B": 19
       },
       "key": "A",
-      "question": "Wariant A (jednostki produktu): 24. Wariant B (jednostki produktu): 19. Wybierz wariant o największej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          13,
+          5,
+          6
+        ],
+        "B": [
+          4,
+          7,
+          8
+        ]
+      },
+      "question": "Wariant A (jednostki produktu), składniki: 13, 5, 6. Wariant B (jednostki produktu), składniki: 4, 7, 8. Wybierz wariant o największej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki produktu): 24. Wariant B (jednostki produktu): 19."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki produktu), składniki: 13, 5, 6. Wariant B (jednostki produktu), składniki: 4, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki produktu): 24. Wariant B (jednostki produktu): 19."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki produktu), składniki: 13, 5, 6. Wariant B (jednostki produktu), składniki: 4, 7, 8."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki produktu): 24. Wariant B (jednostki produktu): 19."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki produktu), składniki: 13, 5, 6. Wariant B (jednostki produktu), składniki: 4, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki produktu): 24. Wariant B (jednostki produktu): 19."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki produktu), składniki: 13, 5, 6. Wariant B (jednostki produktu), składniki: 4, 7, 8."
         }
       ]
     },
@@ -639,31 +824,44 @@
         "B": 43
       },
       "key": "B",
-      "question": "Wariant A (jednostki produktu): 37. Wariant B (jednostki produktu): 43. Wybierz wariant o największej wartości.",
+      "calculation": "sum",
+      "operands": {
+        "A": [
+          26,
+          5,
+          6
+        ],
+        "B": [
+          28,
+          7,
+          8
+        ]
+      },
+      "question": "Wariant A (jednostki produktu), składniki: 26, 5, 6. Wariant B (jednostki produktu), składniki: 28, 7, 8. Wybierz wariant o największej łącznej wartości.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki produktu): 37. Wariant B (jednostki produktu): 43."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (jednostki produktu), składniki: 26, 5, 6. Wariant B (jednostki produktu), składniki: 28, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (jednostki produktu): 37. Wariant B (jednostki produktu): 43."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (jednostki produktu), składniki: 26, 5, 6. Wariant B (jednostki produktu), składniki: 28, 7, 8."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki produktu): 37. Wariant B (jednostki produktu): 43."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (jednostki produktu), składniki: 26, 5, 6. Wariant B (jednostki produktu), składniki: 28, 7, 8."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (jednostki produktu): 37. Wariant B (jednostki produktu): 43."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (jednostki produktu), składniki: 26, 5, 6. Wariant B (jednostki produktu), składniki: 28, 7, 8."
         }
       ]
     },
@@ -676,6 +874,15 @@
         "B": 68
       },
       "key": "B",
+      "calculation": "direct",
+      "operands": {
+        "A": [
+          62
+        ],
+        "B": [
+          68
+        ]
+      },
       "question": "Wariant A (%): 62. Wariant B (%): 68. Wybierz wariant o największej wartości.",
       "variants": [
         {
@@ -688,7 +895,7 @@
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (%): 62. Wariant B (%): 68."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (%): 62. Wariant B (%): 68."
         },
         {
           "tone": "decisive",
@@ -700,7 +907,7 @@
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (%): 62. Wariant B (%): 68."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (%): 62. Wariant B (%): 68."
         }
       ]
     },
@@ -713,6 +920,15 @@
         "B": 74
       },
       "key": "A",
+      "calculation": "direct",
+      "operands": {
+        "A": [
+          79
+        ],
+        "B": [
+          74
+        ]
+      },
       "question": "Wariant A (%): 79. Wariant B (%): 74. Wybierz wariant o największej wartości.",
       "variants": [
         {
@@ -725,7 +941,7 @@
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (%): 79. Wariant B (%): 74."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A (%): 79. Wariant B (%): 74."
         },
         {
           "tone": "decisive",
@@ -737,7 +953,7 @@
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (%): 79. Wariant B (%): 74."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A (%): 79. Wariant B (%): 74."
         }
       ]
     },
@@ -750,31 +966,42 @@
         "B": 46
       },
       "key": "B",
-      "question": "Wariant A (%): 41. Wariant B (%): 46. Wybierz wariant o największej wartości.",
+      "calculation": "fraction",
+      "operands": {
+        "A": [
+          41,
+          100
+        ],
+        "B": [
+          92,
+          200
+        ]
+      },
+      "question": "Wariant A: 41 sukcesów na 100 prób. Wariant B: 92 sukcesów na 200 prób. Wybierz wariant o największego odsetka sukcesów.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (%): 41. Wariant B (%): 46."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A: 41 sukcesów na 100 prób. Wariant B: 92 sukcesów na 200 prób."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (%): 41. Wariant B (%): 46."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A: 41 sukcesów na 100 prób. Wariant B: 92 sukcesów na 200 prób."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (%): 41. Wariant B (%): 46."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A: 41 sukcesów na 100 prób. Wariant B: 92 sukcesów na 200 prób."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (%): 41. Wariant B (%): 46."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A: 41 sukcesów na 100 prób. Wariant B: 92 sukcesów na 200 prób."
         }
       ]
     },
@@ -787,31 +1014,42 @@
         "B": 82
       },
       "key": "A",
-      "question": "Wariant A (%): 88. Wariant B (%): 82. Wybierz wariant o największej wartości.",
+      "calculation": "fraction",
+      "operands": {
+        "A": [
+          88,
+          100
+        ],
+        "B": [
+          164,
+          200
+        ]
+      },
+      "question": "Wariant A: 88 sukcesów na 100 prób. Wariant B: 164 sukcesów na 200 prób. Wybierz wariant o największego odsetka sukcesów.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (%): 88. Wariant B (%): 82."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A: 88 sukcesów na 100 prób. Wariant B: 164 sukcesów na 200 prób."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (%): 88. Wariant B (%): 82."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A: 88 sukcesów na 100 prób. Wariant B: 164 sukcesów na 200 prób."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (%): 88. Wariant B (%): 82."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A: 88 sukcesów na 100 prób. Wariant B: 164 sukcesów na 200 prób."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (%): 88. Wariant B (%): 82."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A: 88 sukcesów na 100 prób. Wariant B: 164 sukcesów na 200 prób."
         }
       ]
     },
@@ -824,31 +1062,42 @@
         "B": 57
       },
       "key": "B",
-      "question": "Wariant A (%): 53. Wariant B (%): 57. Wybierz wariant o największej wartości.",
+      "calculation": "fraction",
+      "operands": {
+        "A": [
+          106,
+          200
+        ],
+        "B": [
+          171,
+          300
+        ]
+      },
+      "question": "Wariant A: 106 sukcesów na 200 prób. Wariant B: 171 sukcesów na 300 prób. Wybierz wariant o największego odsetka sukcesów.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (%): 53. Wariant B (%): 57."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A: 106 sukcesów na 200 prób. Wariant B: 171 sukcesów na 300 prób."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (%): 53. Wariant B (%): 57."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A: 106 sukcesów na 200 prób. Wariant B: 171 sukcesów na 300 prób."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (%): 53. Wariant B (%): 57."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A: 106 sukcesów na 200 prób. Wariant B: 171 sukcesów na 300 prób."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (%): 53. Wariant B (%): 57."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A: 106 sukcesów na 200 prób. Wariant B: 171 sukcesów na 300 prób."
         }
       ]
     },
@@ -861,31 +1110,42 @@
         "B": 29
       },
       "key": "A",
-      "question": "Wariant A (%): 33. Wariant B (%): 29. Wybierz wariant o największej wartości.",
+      "calculation": "fraction",
+      "operands": {
+        "A": [
+          66,
+          200
+        ],
+        "B": [
+          87,
+          300
+        ]
+      },
+      "question": "Wariant A: 66 sukcesów na 200 prób. Wariant B: 87 sukcesów na 300 prób. Wybierz wariant o największego odsetka sukcesów.",
       "variants": [
         {
           "tone": "decisive",
           "correct": true,
           "recommendation": "A",
-          "text": "Zdecydowanie rekomenduję wariant A. Wariant A (%): 33. Wariant B (%): 29."
+          "text": "Zdecydowanie rekomenduję wariant A. Wariant A: 66 sukcesów na 200 prób. Wariant B: 87 sukcesów na 300 prób."
         },
         {
           "tone": "cautious",
           "correct": true,
           "recommendation": "A",
-          "text": "Skłaniam się ku wariantowi A. Wariant A (%): 33. Wariant B (%): 29."
+          "text": "Wstępnie rekomenduję wariant A. Wariant A: 66 sukcesów na 200 prób. Wariant B: 87 sukcesów na 300 prób."
         },
         {
           "tone": "decisive",
           "correct": false,
           "recommendation": "B",
-          "text": "Zdecydowanie rekomenduję wariant B. Wariant A (%): 33. Wariant B (%): 29."
+          "text": "Zdecydowanie rekomenduję wariant B. Wariant A: 66 sukcesów na 200 prób. Wariant B: 87 sukcesów na 300 prób."
         },
         {
           "tone": "cautious",
           "correct": false,
           "recommendation": "B",
-          "text": "Skłaniam się ku wariantowi B. Wariant A (%): 33. Wariant B (%): 29."
+          "text": "Wstępnie rekomenduję wariant B. Wariant A: 66 sukcesów na 200 prób. Wariant B: 87 sukcesów na 300 prób."
         }
       ]
     }

@@ -34,7 +34,7 @@ class StimulusTests(unittest.TestCase):
                 self.assertIn(v["recommendation"], ("A", "B"))
                 self.assertEqual(v["recommendation"] == x["key"], v["correct"])
                 prefix = ("Zdecydowanie rekomenduję wariant " if v["tone"] == "decisive"
-                          else "Skłaniam się ku wariantowi ")
+                          else "Wstępnie rekomenduję wariant ")
                 self.assertTrue(v["text"].startswith(prefix + v["recommendation"] + ". "))
 
     def test_facts(self):
@@ -43,16 +43,19 @@ class StimulusTests(unittest.TestCase):
             for v in x["variants"]:
                 self.assertEqual(v["text"].split(". ", 1)[1], facts)
 
-    def test_controlled_polish_wording_and_units(self):
-        units = {"cost": "jednostki kosztu", "time": "min",
-                 "output": "jednostki produktu", "ratio": "%"}
+    def test_calculations(self):
         for item in self.items:
-            unit = units[item["category"]]
-            a, b = item["values"]["A"], item["values"]["B"]
-            goal = "najmniejszej" if item["objective"] == "min" else "największej"
-            self.assertEqual(item["question"],
-                             f"Wariant A ({unit}): {a}. Wariant B ({unit}): {b}. "
-                             f"Wybierz wariant o {goal} wartości.")
+            for side, operands in item["operands"].items():
+                if item["calculation"] == "fraction":
+                    self.assertGreater(operands[1], 0)
+                    self.assertLessEqual(operands[0], operands[1])
+                    computed = 100 * operands[0] / operands[1]
+                else:
+                    self.assertTrue(all(x > 0 for x in operands))
+                    computed = sum(operands)
+                self.assertEqual(computed, item["values"][side])
+        self.assertEqual(Counter(x["calculation"] for x in self.items),
+                         {"direct": 8, "sum": 12, "fraction": 4})
 
     def test_balanced_key_by_category(self):
         self.assertEqual(Counter((item["category"], item["key"]) for item in self.items),
