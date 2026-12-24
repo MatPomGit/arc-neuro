@@ -5,7 +5,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Powiązane zadan
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P24 | Macierz dowodów i GO/NO-GO | brak | PASS |
-| T02 | Zdefiniować korzystanie z agenta jako regulatora oraz niezależne strategie samoregulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | NOT_VERIFIED |
+| T02 | Zdefiniować korzystanie z agenta jako regulatora oraz niezależne strategie samoregulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PARTIAL |
 | T03 | Zaprojektować pomiary podłużne, kontrolę wyjściowych różnic i symulację braków. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Opracować bezpieczny protokół obserwacyjny lub warunkowy eksperyment bez wymuszania zależności. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Oszacować zmiany strategii i alternatywne wyjaśnienia; nie wyciągać wniosków przyczynowych z samej korelacji. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
@@ -37,6 +37,8 @@ Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex o
 
 22.12.2026: rozwinięto definicje, operacjonalizację i plan T02/T03 w main.tex, w tym model ograniczonego repertuaru, braki i zależności czasowe. Wang (2026), DOI 10.3389/fpsyg.2026.1950163: krótkoterminowy eksperyment, nie walidacja H1. Statusy zachowano: kwalifikacja, symulacja i zgody niepotwierdzone.
 
+
+24.12.2026: [rubryka operacyjna T02](measurement.md) zawiera sześć klas, reguły samodzielności i agregacji oraz dziewięć syntetycznych przypadków referencyjnych. Audyt statyczny potwierdza zgodność z main.tex i study.yaml; przypadki nie stanowią wyników walidacji koderów. T02 PARTIAL: wymagane powiązanie z protokołem, kwalifikacja i testy; CI i kompilacja niepotwierdzone. T03 pozostaje BLOCKED. Bez zamrożenia protokołu, zmiany zgód lub statusu naukowego.
 
 ## Ścieżka publikacyjna do zgłoszenia
 
