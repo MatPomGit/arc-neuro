@@ -61,3 +61,17 @@ Raport autora z 19.12.2026: 9 scenariuszy, po 10000 replikacji pod H0 i H1. 4/9 
 | joint_adverse | 0.0554 | 0.3639 | Niespełnione |
 
 Nie zmieniono roboczego N. Dalsza analiza obejmie 20 i 40 prób, efekty 0,3 i 0,2 oraz ponowną kalibrację na siatce N co 20. Należy odrębnie sprawdzić obciążenie i zmęczenie uczestników. Raport: [wyniki E1.20](../../scripts/neurorehab/sensitivity_e119_console.json).
+
+## T02: operacjonalizacja robocza (do decyzji właściciela)
+
+### Retencja i punktacja
+
+Kandydat: pomiar po 7 dniach od ostatniej ekspozycji treningowej danego zestawu (okno 6–8 dni), bez wskazówek i informacji zwrotnej; rzeczywisty odstęp zapisać. Okno odpowiedzi roboczo 20 s od prezentacji bodźca. Poprawna nazwa docelowa lub uprzednio dopuszczony synonim, także samokorekta w oknie bez pomocy, otrzymuje 1; błędna nazwa lub brak odpowiedzi przy prawidłowo przeprowadzonej próbie otrzymuje 0. Nieobserwowalna próba otrzymuje NA, nie 0. Rejestrować odpowiedź dosłowną, czas, samokorektę, przyczynę NA i identyfikatory osoby, bodźca, warunku i okresu. Słownik akceptowanych nazw i zasady oceny zaburzeń artykulacji przygotować z logopedą przed pomiarami; ocena zaślepiona względem warunku, rozbieżności rozstrzygane według uprzednio uzgodnionych reguł. Transfer na nietrenowanych bodźcach osobno.
+
+### Kwalifikacja
+
+Kandydaci: osoby pełnoletnie z klinicznie potwierdzoną afazją anomiczną, zdolne do rozpoznania bodźców i wykonania zadania z odpowiednimi dostosowaniami oraz z ważną zgodą według zatwierdzonej procedury. Wyłączenie przed przydziałem: brak kwalifikacji klinicznej, niemożność bezpiecznego wykonania zadania mimo dostosowań lub brak wymaganej zgody. Etiologia, czas od zachorowania, nasilenie i współwystępujące zaburzenia mowy wymagają decyzji klinicznej; nie wykluczać automatycznie na podstawie niepełnosprawności. Po przydziale nie usuwać uczestnika z powodu słabego wyniku lub nieukończenia treningu; dokumentować odstępstwa, przerwanie i wycofanie zgodnie ze zgodą.
+
+### Braki i zgodność z SAP
+
+Rozróżnić brak odpowiedzi w ważnej próbie (0), awarię, brak sesji, przerwanie z powodu zmęczenia i wycofanie (NA). Raportować liczbę i przyczyny braków według warunku, okresu i osoby. Główny logistyczny GLMM na obserwowalnych próbach, z efektami losowymi osoby i bodźca oraz stałymi warunku, okresu i trudności; założenie MAR warunkowo względem modelu, nie gwarancja. Analiza wrażliwości: scenariusze skrajnych przypisań braków według warunku oraz analiza odstępstw od okna retencji; nie zastępować głównej analizy. Braki całych sesji ograniczają identyfikację efektu; raportować uczestników bez obserwacji w obu warunkach. Nie traktować 15% MCAR z symulacji jako dowodu odporności na MNAR. N=60 pozostaje kandydatem; brak nowej kalibracji. Wszystkie wartości czasowe i reguły są propozycjami, nie zatwierdzonym protokołem. IDEA_HOLD; brak zgody na rekrutację i pomiary.
