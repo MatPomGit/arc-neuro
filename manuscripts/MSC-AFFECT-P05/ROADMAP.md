@@ -4,7 +4,7 @@ Plan kanoniczny, 2026-12-01. [Projekt](study.md), [manuskrypt](main.tex). ROADMA
 
 ## Zakres i bramki
 
-**Publication track P05.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P05-hand-workload.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
+**Publication track P05.** [Migrated research plan](plan.md). [Archived programme methods](https://github.com/MatPomGit/arc-ai/blob/7d8cce35c7b7dec8ba20c1d3084593e202b754e4/archive/arc-affective/source/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
 Leap exact revision/version verified before integration; N=1–3 randomized motor-demand-matched tasks.
