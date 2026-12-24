@@ -33,3 +33,7 @@ GO warunkowe dla dalszego projektowania: krótkie bloki i przerwy, możliwość 
 - Wskaźnik główny: binarna poprawność samodzielnego nazywania w odroczonym pomiarze; transfer oceniany osobno. Okno retencji i reguły punktacji wymagają uzgodnienia.
 - Analiza: istniejący roboczy SAP GLMM z efektami osoby i pozycji; kandydat N=60 analizowalnych, bez ponownej kalibracji. Parametry i kryteria wyłączeń pozostają do odbioru.
 - Bramki: ocena logopedyczna, dostępność, bezpieczeństwo, zgody i decyzja właściciela przed zamrożeniem protokołu. IDEA_HOLD bez zmian.
+
+## T02: odbiór projektu roboczego
+
+Audyt ryzyk i cztery decyzje właściciela D1–D4 zapisano w [study.md](study.md#t02-końcowy-audyt-projektu-roboczego). T02 PARTIAL: oczekuje decyzji dotyczących eksploracji, harmonogramu, dawki i kwalifikacji klinicznej oraz SAP/liczebności. Kandydackie parametry nie są zamrożone. IDEA_HOLD; T03 nie rozpoczynać przed odbiorem T02. Nie wykonano nowych symulacji ani pomiarów.
