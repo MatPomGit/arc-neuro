@@ -282,3 +282,7 @@ Na HEAD b0651ee38c1ee7050291951d8bc2850578ceb8ad porównano sześć ostatnich bl
 ```
 
 144/144 przypisań unikalnych terminów do baz, 18/18 bloków, 264 wystąpienia terminów łącznie. Kontrola tekstowa nie sprawdza semantyki parserów ani pełnego drzewa logicznego. Wykonanie kwerend i formalna selekcja NOT_RUN. T02 PARTIAL.
+
+## E1.8.2 — ograniczenie dostępu (2026-12-24)
+
+Kontrola bezpośredniego rekordu https://pubmed.ncbi.nlm.nih.gov/18229478/ zwróciła HTML z komunikatami `Checking your browser...` oraz `Please wait. This page will refresh automatically.` zamiast metadanych rekordu. Obserwacja dotyczy interfejsu użytego w tej sesji; nie dowodzi awarii PubMed ani ESearch. Wcześniejsze raporty Internal Error bez niezależnego logu pozostają niezweryfikowane. Nie obchodzono kontroli dostępu. Kwerenda v0.3 i eksport NOT_RUN, liczebności UNAVAILABLE. T02 PARTIAL; zachować projekty i audyt jako rezultat częściowy. Nie powtarzać identycznych prób.
