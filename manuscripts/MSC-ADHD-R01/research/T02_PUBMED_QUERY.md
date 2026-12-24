@@ -24,3 +24,17 @@ Status: projekt odtworzonej strategii przed formalną selekcją; wykonanie kwere
 | ACM Digital Library | NOT_VERIFIED | UNAVAILABLE | NOT_RUN |
 
 Inwentaryzacja dostępnych narzędzi nie wykazała dedykowanych konektorów wyszukiwania tych sześciu baz. Dostęp przez inne autoryzowane interfejsy pozostaje niezweryfikowany. SciSpace i Europe PMC mogą służyć pomocniczemu odkrywaniu rekordów, nie jako dowód wykonania kwerendy w konkretnej bazie. Nie wykonano nowych kwerend bazowych w tym etapie. Nie interpretować braków jako zera; T02 PARTIAL, formalna selekcja NOT_RUN. Następny krok: przygotować składnię dla kolejnej bazy i rozliczyć możliwość autoryzowanego eksportu bez kosztów.
+
+## PsycINFO — projekt translacji EBSCOhost, 2026-12-24
+
+Wybrano roboczo składnię EBSCOhost (TI/AB); rzeczywisty dostawca dostępu instytucjonalnego niepotwierdzony. Nie jest to składnia uniwersalna dla PsycINFO. Zachowano wszystkie terminy v0.2, trzy bloki AND, bez dodatkowych filtrów.
+
+```text
+(TI (digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm*) OR AB (digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm*))
+AND
+(TI (perturbation* OR interrupt* OR error* OR stress* OR challenge*) OR AB (perturbation* OR interrupt* OR error* OR stress* OR challenge*))
+AND
+(TI (recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*) OR AB (recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*))
+```
+
+Status: DRAFT, wykonanie NOT_RUN, walidacja parsera i rekordów referencyjnych NOT_RUN. Różnice tokenizacji, fraz, wildcardów i indeksowania wymagają sprawdzenia w rzeczywistym interfejsie; równoważność logiczna nie oznacza identycznej czułości. Dostęp i eksport bez kosztów NOT_VERIFIED. Nie kupować dostępu. T02 PARTIAL. Następna translacja: Scopus TITLE-ABS (bez KEY, aby zachować zakres pól projektu).
