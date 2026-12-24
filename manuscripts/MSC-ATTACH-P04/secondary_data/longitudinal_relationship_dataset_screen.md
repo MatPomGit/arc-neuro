@@ -124,3 +124,20 @@ Weryfikacja publicznych opisów wydań, a nie danych uczestników. Rozszerzenie 
 **Rozstrzygnięcie:** brak GO dla docelowego empirycznego M04; nie występować o dane na potrzeby obecnego estymandu. Najbardziej obiecujący jest S1, lecz wyłącznie warunkowo dla odrębnego pytania lub H1 po sprawdzeniu czasu, pozycji i praw. Nie utożsamiać motywacji z M03, natężenia zachowania z inicjacją ani kontaktu z okazją. Kodbook S2 dokumentuje usunięcie dat, nie dowodzi dostępności czasów w innym wydaniu. Brak uprawnień do importu danych. Wymogi #76 dla pozostałych kandydatów pozostają otwarte; żadne zgody nie zostały rozszerzone.
 
 **Minimalna ścieżka T02:** najpierw syntetyczny smoke test z istniejącego measurement_plan.md; niezależnie przejrzeć publiczny codebook S1 pod kątem A1/A2, okresu retrospekcji zachowania, O1/Y1, czasu końca i otwarcia, braków oraz par. Przy braku któregokolwiek niezbędnego pola utrzymać DEFER/NO-GO. Nie pobierać rekordów i nie projektować nowego badania empirycznego bez decyzji właściciela.
+
+## S1: weryfikacja publicznego codebooka 2026-12-24
+
+Źródło: [ZPID, Zygar et al., v2.1.0](https://rdc-psychology.org/en/zygar_2018), sekcje Codebook (kb3 i kb4, pierwsza strona) oraz Files. Nie pobrano rekordów ani archiwum.
+
+| Pole | Mapowanie i ograniczenie |
+| --- | --- |
+| person_id / dyad_id | `code_new` / `paarid`; katalog opisuje tabelę łączącą, bez weryfikacji rekordów. |
+| observation_time | `Day`, `EventIndex` dają porządek; `EventStartTime`, `EventStartedTime`, `EventCompletedTime` ustawiono na NA. |
+| scheduled delay | `event.lag` oznacza opóźnienie startu względem planu, nie odstęp między pomiarami. |
+| missingness_status | `Var.8`: 1 ukończony, 0 przerwany lub pominięty; NA brak. `EventState` w kb3 opisuje status, bez potwierdzonych kategorii. |
+| baseline adjacent traits | Katalog wymienia PACT, ABC of Social Desires, CSI i Unified Motive Scales; brak równoważności z M03. |
+| A1/A2, O1/Y1 | Dokładne pozycje, skale i okres retrospekcji pozostają niezweryfikowane. |
+
+Dostęp: katalog oznacza również codebooki i materiały pozycji jako Sharing Level 1 (Scientific Use); nie potwierdzono pełnych warunków umowy ani prawa redystrybucji. Nie występowano o dostęp.
+
+Decyzja dla tego wydania: H1 NO-GO (zamiast DEFER) dla rzeczywistego odstępu 1–4 h, ponieważ wymagane zegary usunięto; M04 primary NO-GO pozostaje, benchmark odrębny DEFER. Nie wnioskować o innych wydaniach. Zgodnie z bramką czasową zakończono screening S1 dla docelowego estymandu; brak pełnego mapowania pozycji nie stanowi dowodu ich nieistnienia. T02 PARTIAL, PLANNED; #76 pozostaje otwarte dla pozostałych kandydatów.
