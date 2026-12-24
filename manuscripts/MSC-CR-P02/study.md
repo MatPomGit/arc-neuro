@@ -6,7 +6,7 @@
 
 **Przedmiot:** Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI.
 
-- **Proponowany wynik główny:** Różnica trafności w T2 (7 dni, bez AI), skorygowana o T0; H1 dwustronna, T1 wtórny
+- **Proponowany wynik główny:** Różnica trafności w T2 (7 dni, bez AI), estymowana za pomocą ANCOVA z T0; H1 dwustronna, T1 wtórny
 - **Zakres i odrębność:** Populacja dorosłych, naturalne prompty, podłużne sesje; odrębny od potencjalnej replikacji szkolnej P10.
 - **Metodologia:** randomizacja 1:1, aktywna kontrola, T0/T1/T2 na rozłącznych rotowanych formach (kandydacko 24 pozycje), ANCOVA według przydziału z HC3, MAR/MNAR, symulacja mocy i precyzji po pilocie 20 osób. Bez danych i zamrożenia.
 - **Powiązane MSC:** `MSC-CR-P10`.
@@ -35,4 +35,4 @@ Decyzja T02: główny kontrast trafności bez AI po 7 dniach (T2), ANCOVA z T0; 
 
 ## Doprecyzowanie T02 (kandydackie)
 
-Wynik sesji oblicza się wyłącznie dla 24 rozstrzygniętych pozycji; brak techniczny choćby jednej pozycji oznacza brak wyniku sesji. Jawna odpowiedź błędna ma wartość zero; poprawna odpowiedź nierozstrzygalne zgodna z kluczem ma wartość jeden. Braki wyniku sesji podlegają analizie MAR/MNAR. Wtórny kontrast to różnica efektów przydziału T2 i T1, estymowana interakcją czasu i przydziału w modelu liniowym z T0, czynnikami randomizacji i formą oraz odporną wariancją klastrowaną według uczestnika. Estymand główny jest marginalną średnią różnicą potencjalnych wyników T2 w populacji randomizowanej; ANCOVA jest estymatorem, nie definicją estymandu. Przy interakcjach stosuje się standaryzację do wspólnego rozkładu wyjściowego.
+Wynik sesji oblicza się wyłącznie dla 24 rozstrzygniętych pozycji; brak techniczny choćby jednej pozycji oznacza brak wyniku sesji. Jawna odpowiedź błędna lub zarejestrowana rezygnacja z odpowiedzi ma wartość zero; odpowiedź nierozstrzygalne ocenia się według klucza. Każda niezarejestrowana odpowiedź oznacza brak wyniku sesji. Braki wyniku sesji podlegają analizie MAR/MNAR. Wtórny kontrast to różnica efektów przydziału T2 i T1, estymowana interakcją czasu i przydziału w modelu liniowym z T0, czynnikami randomizacji i formą oraz odporną wariancją klastrowaną według uczestnika. Estymand główny jest marginalną średnią różnicą potencjalnych wyników T2 w populacji randomizowanej; ANCOVA jest estymatorem, nie definicją estymandu. Przy interakcjach stosuje się standaryzację do wspólnego rozkładu wyjściowego.
