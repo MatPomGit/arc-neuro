@@ -4,12 +4,12 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Zdefiniować pełną sesję techniczną, mianownik rozpoczętych prób, konfigurację i backend; odróżnić kwalifikację urządzenia od poprawności oprogramowania P01. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
-| T02 | Ustalić niezależne odniesienie dla jednostek, metadanych i czasu; przygotować testy utraty pakietów, reconnect i jakości sesji. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | BLOCKED |
+| T01 | Zdefiniować pełną sesję techniczną, mianownik rozpoczętych prób, konfigurację i backend; odróżnić kwalifikację urządzenia od poprawności oprogramowania P01. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | GO (offline) |
+| T02 | Ustalić niezależne odniesienie dla jednostek, metadanych i czasu; przygotować testy utraty pakietów, reconnect i jakości sesji. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | NOT_VERIFIED |
 | T03 | Po technicznej autoryzacji wykonać powtarzalne próby dla każdej konfiguracji; raportować odsetki pełnych sesji i przedziały niepewności bez wniosków klinicznych. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, przygotowanie offline; pomiary wymagają odrębnej autoryzacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: 3 próby demonstracyjne; opcjonalna faza niezawodności 40 prób na konfigurację i ścieżkę. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód.
 
@@ -30,3 +30,7 @@ Decyzja projektowa 2026-12-13: 3 próby demonstracyjne; opcjonalna faza niezawod
 
 23.12.2026 (opracowanie lokalne 1.2.0): wprowadzono ostry zbiór identyfikacji liniowego dryfu przy niezależnych parach i założonym ograniczeniu zmiennego opóźnienia. `python timing_identifiability.py timing_identifiability.csv`: 45 przypadków, 135 sprawdzeń offsetu, 9 kontroli regresyjnych PASS, dwa raporty identyczne bajtowo. Nie kwalifikuje to sprzętu ani założonego D; T01/T02/T03 bez awansu; wymagane GO i fizyczne M03. Źródła: Pernet 2019, pełny tekst pp. 1–3; Kothe 2025, sekcja 2.2.5 i opis modelu czasu (fragmenty PDF/indeksu, dostęp HTML ograniczony); dokumentacja LSL 1.13, Time Synchronization, część Recording i Manual Synchronization (pełny tekst). Nie zakłada się użycia LSL w Neurolyze.
 
+
+## Odbiór T01 (24.12.2026)
+
+Macierz dowodów: study.yaml definiuje rozpoczętą próbę i konfigurację p21; protocol.md oraz main.tex definiują 3 próby BLE i 3 BrainFlow, wszystkie rozpoczęte w mianowniku. Przypięty runbook M03 i arkusz M03 (linki w protocol.md, commit fb9191f2710f642f91b2de60adfaba527a239496) potwierdzają rozdzielenie backendów, zachowanie nieudanych prób i ochronę danych. Arkusz pozostaje NOT MEASURED. P01 dotyczy poprawności oprogramowania, P02 fizycznej akwizycji; odrębność publikacji warunkowa. GO dla przygotowania T02 offline; DEFER dla pomiarów i decyzji publikacyjnej. Dostępność stanowiska i autoryzacja pomiarów niepotwierdzone. Bez zmiany statusu PROPOSED, bez nowych testów lub danych.
