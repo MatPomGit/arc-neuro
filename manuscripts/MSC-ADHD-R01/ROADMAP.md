@@ -72,3 +72,5 @@ Choose a reproducible fresh search as the primary recovery path for the systemat
 ## T02: odtworzenie strategii PubMed, 2026-12-24
 
 [Projekt zapytania v0.2 i ograniczenia](research/T02_PUBMED_QUERY.md), commit 6069a6fa00ed43cac7084848e52b973a8f9ae7de, PR #203. Oryginalna pełna strategia UNAVAILABLE; projekt wymaga rejestracji modyfikacji przed selekcją. Liczebność UNAVAILABLE, eksport i deduplikacja NOT_RUN. Ręczne dopasowanie terminów nie jest walidacją wyszukiwarki. T02 PARTIAL; kryteria, protokół, formalne liczebności i zależności bez zmian. Następnie rozliczyć rejestr modyfikacji i dostęp do baz bez ponawiania identycznej nieskutecznej próby.
+
+E1.5: [rejestr A01, projekty sześciu strategii i audyt terminologiczny](research/T02_PUBMED_QUERY.md), commit be7f72c0c6f7ada5523dfb98a81d1f08a38675bb, PR #203. Projekty 6/6, kontrola terminów 132/132, po dwa AND; nie jest to dowód pełnej równoważności logicznej ani walidacji parserów. Pełne kwerendy potwierdzone 0/6, liczebności UNAVAILABLE, formalna selekcja NOT_RUN. T02 PARTIAL; T03–T06 BLOCKED bez zmian. Rozliczyć CI dokładnego HEAD i zapis częściowy przed dalszą pracą; nie powtarzać nieskutecznych prób dostępu.
