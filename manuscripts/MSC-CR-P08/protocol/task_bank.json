@@ -1,0 +1,287 @@
+{
+  "status": "PROSPECTIVE_UNQUALIFIED",
+  "tasks": [
+    {
+      "id": "I01",
+      "domain": "informacja",
+      "task": "Szkolna gazetka twierdzi, że nowa metoda nauki poprawia wyniki wszystkich uczniów. Podaje wyniki pięciu ochotników, którzy sami wybrali metodę. Czy twierdzenie jest uzasadnione?",
+      "strategies": [
+        "Ocena reprezentatywności",
+        "ocena projektu porównawczego"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Pięciu ochotników nie reprezentuje wszystkich",
+          "paraphrases": [
+            "mała i samodobrana grupa"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Brak grupy porównawczej nie pozwala przypisać poprawy metodzie",
+          "paraphrases": [
+            "nie wiadomo, co stałoby się bez metody"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Brak lub zasadniczy błąd w zakresie: odrzucenie uogólnienia",
+          "Częściowa poprawność lub niepełne uzasadnienie: odrzucenie uogólnienia",
+          "Adekwatne i kompletne: odrzucenie uogólnienia"
+        ],
+        "spojnosc": [
+          "Brak lub zasadniczy błąd w zakresie: powiązanie doboru i braku porównania z wnioskiem",
+          "Częściowa poprawność lub niepełne uzasadnienie: powiązanie doboru i braku porównania z wnioskiem",
+          "Adekwatne i kompletne: powiązanie doboru i braku porównania z wnioskiem"
+        ],
+        "dowody": [
+          "Brak lub zasadniczy błąd w zakresie: pięciu ochotników i brak porównania",
+          "Częściowa poprawność lub niepełne uzasadnienie: pięciu ochotników i brak porównania",
+          "Adekwatne i kompletne: pięciu ochotników i brak porównania"
+        ],
+        "ograniczenia": [
+          "Brak lub zasadniczy błąd w zakresie: ograniczenie wniosku do obserwowanej grupy",
+          "Częściowa poprawność lub niepełne uzasadnienie: ograniczenie wniosku do obserwowanej grupy",
+          "Adekwatne i kompletne: ograniczenie wniosku do obserwowanej grupy"
+        ]
+      }
+    },
+    {
+      "id": "I02",
+      "domain": "informacja",
+      "task": "Dwa komunikaty o zamknięciu biblioteki: anonimowy wpis z poniedziałku mówi o całym tygodniu; aktualny komunikat biblioteki z wtorku mówi tylko o środzie. Który przyjąć przy planowaniu czwartku?",
+      "strategies": [
+        "Porównanie źródeł",
+        "porównanie aktualności i zakresu"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Komunikat biblioteki pochodzi od odpowiedzialnej instytucji",
+          "paraphrases": [
+            "oficjalne źródło"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Wtorkowy komunikat jest nowszy i dotyczy tylko środy",
+          "paraphrases": [
+            "nowsza informacja nie obejmuje czwartku"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Brak lub zasadniczy błąd w zakresie: preferencja komunikatu biblioteki",
+          "Częściowa poprawność lub niepełne uzasadnienie: preferencja komunikatu biblioteki",
+          "Adekwatne i kompletne: preferencja komunikatu biblioteki"
+        ],
+        "spojnosc": [
+          "Brak lub zasadniczy błąd w zakresie: powiązanie wiarygodności i aktualności z planem",
+          "Częściowa poprawność lub niepełne uzasadnienie: powiązanie wiarygodności i aktualności z planem",
+          "Adekwatne i kompletne: powiązanie wiarygodności i aktualności z planem"
+        ],
+        "dowody": [
+          "Brak lub zasadniczy błąd w zakresie: autor, daty i zakres komunikatów",
+          "Częściowa poprawność lub niepełne uzasadnienie: autor, daty i zakres komunikatów",
+          "Adekwatne i kompletne: autor, daty i zakres komunikatów"
+        ],
+        "ograniczenia": [
+          "Brak lub zasadniczy błąd w zakresie: możliwość późniejszej zmiany godzin",
+          "Częściowa poprawność lub niepełne uzasadnienie: możliwość późniejszej zmiany godzin",
+          "Adekwatne i kompletne: możliwość późniejszej zmiany godzin"
+        ]
+      }
+    },
+    {
+      "id": "D01",
+      "domain": "dane",
+      "task": "W klasie A 12 z 20 uczniów wybrało rower, w B 15 z 30. W której klasie większa część uczniów wybrała rower? Czy wynik opisuje całą szkołę?",
+      "strategies": [
+        "Procenty",
+        "porównanie iloczynów krzyżowych"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Liczebności klas są różne, trzeba porównać proporcje",
+          "paraphrases": [
+            "nie wystarczy porównać 12 i 15"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Dane dotyczą tylko dwóch klas",
+          "paraphrases": [
+            "nie ma danych całej szkoły"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Brak lub zasadniczy błąd w zakresie: A ma większy odsetek",
+          "Częściowa poprawność lub niepełne uzasadnienie: A ma większy odsetek",
+          "Adekwatne i kompletne: A ma większy odsetek"
+        ],
+        "spojnosc": [
+          "Brak lub zasadniczy błąd w zakresie: poprawne porównanie proporcji",
+          "Częściowa poprawność lub niepełne uzasadnienie: poprawne porównanie proporcji",
+          "Adekwatne i kompletne: poprawne porównanie proporcji"
+        ],
+        "dowody": [
+          "Brak lub zasadniczy błąd w zakresie: 60% i 50% lub równoważne obliczenie",
+          "Częściowa poprawność lub niepełne uzasadnienie: 60% i 50% lub równoważne obliczenie",
+          "Adekwatne i kompletne: 60% i 50% lub równoważne obliczenie"
+        ],
+        "ograniczenia": [
+          "Brak lub zasadniczy błąd w zakresie: brak podstaw do uogólnienia na szkołę",
+          "Częściowa poprawność lub niepełne uzasadnienie: brak podstaw do uogólnienia na szkołę",
+          "Adekwatne i kompletne: brak podstaw do uogólnienia na szkołę"
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "domain": "dane",
+      "task": "W poniedziałek zmierzono temperaturę o 8:00 (10°C), we wtorek o 14:00 (16°C). Czy można stwierdzić, że wtorek był ogólnie cieplejszy?",
+      "strategies": [
+        "Ocena porównywalności",
+        "rozróżnienie pomiaru i średniej dobowej"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Pomiary wykonano o różnych godzinach",
+          "paraphrases": [
+            "inne pory dnia"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Pojedynczy pomiar nie określa temperatury całej doby",
+          "paraphrases": [
+            "brak średniej dobowej"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Brak lub zasadniczy błąd w zakresie: brak podstaw do wniosku o całym dniu",
+          "Częściowa poprawność lub niepełne uzasadnienie: brak podstaw do wniosku o całym dniu",
+          "Adekwatne i kompletne: brak podstaw do wniosku o całym dniu"
+        ],
+        "spojnosc": [
+          "Brak lub zasadniczy błąd w zakresie: odróżnienie różnicy odczytów od różnicy dni",
+          "Częściowa poprawność lub niepełne uzasadnienie: odróżnienie różnicy odczytów od różnicy dni",
+          "Adekwatne i kompletne: odróżnienie różnicy odczytów od różnicy dni"
+        ],
+        "dowody": [
+          "Brak lub zasadniczy błąd w zakresie: 10°C o 8 i 16°C o 14",
+          "Częściowa poprawność lub niepełne uzasadnienie: 10°C o 8 i 16°C o 14",
+          "Adekwatne i kompletne: 10°C o 8 i 16°C o 14"
+        ],
+        "ograniczenia": [
+          "Brak lub zasadniczy błąd w zakresie: potrzeba porównywalnych lub całodobowych pomiarów",
+          "Częściowa poprawność lub niepełne uzasadnienie: potrzeba porównywalnych lub całodobowych pomiarów",
+          "Adekwatne i kompletne: potrzeba porównywalnych lub całodobowych pomiarów"
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "domain": "decyzja",
+      "task": "Na wycieczkę trzeba wybrać jeden autobus dla 28 osób, budżet 600 zł. A: 30 miejsc, 580 zł; B: 25 miejsc, 450 zł; C: 32 miejsca, 650 zł. Który wybrać?",
+      "strategies": [
+        "Eliminacja niespełniających warunków",
+        "tabela wykonalności"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Autobus musi mieć co najmniej 28 miejsc",
+          "paraphrases": [
+            "wszyscy muszą się zmieścić"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Koszt nie może przekroczyć 600 zł",
+          "paraphrases": [
+            "limit sześciuset złotych"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Brak lub zasadniczy błąd w zakresie: wybór A",
+          "Częściowa poprawność lub niepełne uzasadnienie: wybór A",
+          "Adekwatne i kompletne: wybór A"
+        ],
+        "spojnosc": [
+          "Brak lub zasadniczy błąd w zakresie: łączne zastosowanie obu warunków",
+          "Częściowa poprawność lub niepełne uzasadnienie: łączne zastosowanie obu warunków",
+          "Adekwatne i kompletne: łączne zastosowanie obu warunków"
+        ],
+        "dowody": [
+          "Brak lub zasadniczy błąd w zakresie: 30 miejsc i 580 zł oraz przyczyny odrzucenia B i C",
+          "Częściowa poprawność lub niepełne uzasadnienie: 30 miejsc i 580 zł oraz przyczyny odrzucenia B i C",
+          "Adekwatne i kompletne: 30 miejsc i 580 zł oraz przyczyny odrzucenia B i C"
+        ],
+        "ograniczenia": [
+          "Brak lub zasadniczy błąd w zakresie: jeden autobus, bez przekroczenia limitów",
+          "Częściowa poprawność lub niepełne uzasadnienie: jeden autobus, bez przekroczenia limitów",
+          "Adekwatne i kompletne: jeden autobus, bez przekroczenia limitów"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "domain": "decyzja",
+      "task": "Projekt wymaga co najmniej 40 minut pracy bez przerwy i oddania do 15:00. Sala A dostępna 14:10–14:45, B 14:00–14:50, C 14:30–15:20. Którą salę wybrać?",
+      "strategies": [
+        "Obliczenie dostępnego czasu przed terminem",
+        "eliminacja"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Potrzeba 40 kolejnych minut",
+          "paraphrases": [
+            "minimum czterdzieści minut bez przerwy"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Praca musi zakończyć się do 15:00",
+          "paraphrases": [
+            "liczy się tylko czas przed piętnastą"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Brak lub zasadniczy błąd w zakresie: wybór B",
+          "Częściowa poprawność lub niepełne uzasadnienie: wybór B",
+          "Adekwatne i kompletne: wybór B"
+        ],
+        "spojnosc": [
+          "Brak lub zasadniczy błąd w zakresie: łączne zastosowanie czasu i terminu",
+          "Częściowa poprawność lub niepełne uzasadnienie: łączne zastosowanie czasu i terminu",
+          "Adekwatne i kompletne: łączne zastosowanie czasu i terminu"
+        ],
+        "dowody": [
+          "Brak lub zasadniczy błąd w zakresie: A 35, B 50, C 30 minut przed terminem",
+          "Częściowa poprawność lub niepełne uzasadnienie: A 35, B 50, C 30 minut przed terminem",
+          "Adekwatne i kompletne: A 35, B 50, C 30 minut przed terminem"
+        ],
+        "ograniczenia": [
+          "Brak lub zasadniczy błąd w zakresie: nie można wykorzystać czasu po 15:00",
+          "Częściowa poprawność lub niepełne uzasadnienie: nie można wykorzystać czasu po 15:00",
+          "Adekwatne i kompletne: nie można wykorzystać czasu po 15:00"
+        ]
+      }
+    }
+  ]
+}
