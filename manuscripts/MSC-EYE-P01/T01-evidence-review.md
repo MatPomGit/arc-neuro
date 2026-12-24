@@ -14,3 +14,7 @@ Decyzja warunkowa: GO dla przygotowania metodologicznego; DEFER dla pomiarów do
 ## Aktualizacja E00 — 2026-12-24
 
 Zdalny HEAD app-mobile-eyetracking main: `f05a66e2120ea7274b6baeae8bfd722e3a17b984`, identyczny z rewizją audytu 22.12. README tej rewizji potwierdza CameraX, syntetyczne dopasowanie afiniczne i eksport agregatów czasu klatek oraz brak landmarków, estymatora spojrzenia, kalibracji uczestnika i eksportu próbek. E00 pozostaje NO-GO; nie powtarzano audytu kodu ani nie wykonano kwalifikacji fizycznej. Źródło: https://github.com/MatPomGit/app-mobile-eyetracking/blob/f05a66e2120ea7274b6baeae8bfd722e3a17b984/README.md .
+
+## Weryfikacja Krafka i in. (2016), 24.12.2026
+
+DOI 10.1109/CVPR.2016.239; abstrakt i tabele 2–3, https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Krafka_Eye_Tracking_for_CVPR_2016_paper.pdf . Wariant iTracker*: błąd telefonu bez kalibracji 1,71 cm, przy 9 punktach 1,41 cm, przy 13 punktach 1,34 cm; tablet odpowiednio 2,53, 2,29 i 2,12 cm. Autorzy oddzielili lokalizacje kalibracyjne od oceny. Dane literaturowe, nie wyniki P01. Uzasadniają rozłączne cele i ocenę kalibracji, ale nie próg akceptacji Android ani optymalność dziewięciu punktów. Odczyt ograniczony do wskazanych fragmentów.
