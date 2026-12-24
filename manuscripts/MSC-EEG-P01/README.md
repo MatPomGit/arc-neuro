@@ -64,3 +64,11 @@ Zakres pomocy generatywnej w bieżącym opracowaniu: przygotowanie i redakcja te
 Reprodukcja 1.5.0: Python 3.12.16; [requirements-benchmark.txt](requirements-benchmark.txt) zawiera dokładne wersje wszystkich zainstalowanych zależności tego przebiegu (Linux x86_64). Pin źródła i SHA-256 EDF są egzekwowane. Odtworzenie obu JSON oddzielnie i porównanie bajtowe PASS; statystyki odchyleń osobno PSD i alfa, brak przekroczeń tolerancji. ENBW 0.752351 Hz. Nie jest to walidacja fizyczna ani estymacja czułości.
 
 Render 1.5.0: 8 A4 pages; all 8 visually reviewed, no overfull boxes or unresolved citations/references. PDF SHA-256: `0460cd0c0a4e904e96b62a05573fbf243691c7f6d9bc45ee0fb277838db763f1`. The existing canonical PDF is retained to support the repository's manuscript catalog and convenient author review; no duplicate or release/Pages publication. The LaTeX remains authoritative.
+
+## Bezpieczeństwo środowiska benchmarku
+
+[Dependabot #1](https://github.com/MatPomGit/arc-neuro/security/dependabot/1): Pillow 13.0.0, podatność ImageMath dotycząca dzielenia całkowitego i modulo, wpływ na dostępność (CVSS 5.7 według alertu). Na 24.12.2026 w dostarczonym alercie nie wskazano wersji naprawionej. Historyczny lock pozostaje niezmieniony dla reprodukowalności.
+
+Przegląd statyczny czterech skryptów benchmarku oraz modułu wizualizacji Neurolyze w rewizji `fb9191f2710f642f91b2de60adfaba527a239496` nie wykazał bezpośredniego użycia ImageMath ani wejść TIFF. Nie jest to dowód nieosiągalności przez zależności pośrednie; testów dynamicznych bezpieczeństwa nie wykonano.
+
+Do czasu poprawki uruchamiać benchmark w izolowanym środowisku bez uprawnień administracyjnych, wyłącznie na opisanych wejściach EEG i danych syntetycznych. Nie przetwarzać niezaufanych obrazów w tym środowisku. Po wydaniu poprawki zweryfikować zgodność zależności i odtworzyć benchmark w nowym środowisku, zachowując historyczny lock jako dowód reprodukcji. Alert pozostaje otwarty; ocena ekspozycji nie oznacza usunięcia podatności ani formalnej akceptacji ryzyka.
