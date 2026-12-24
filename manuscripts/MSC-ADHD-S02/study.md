@@ -7,8 +7,8 @@
 **Przedmiot:** Reprodukowany schemat zdarzeń recovery i deterministyczny replay.
 
 - **Proponowany wynik główny:** Zgodność syntetycznego korpusu: akceptacja 3/3 referencji, odrzucenie 7/7 mutacji i 7/7 właściwych diagnostyk. Jednostka: przypadek testowy. Są to kryteria odbioru, nie wyniki.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Zakres i odrębność:** Artykuł metody informatycznej: kontrakt recovery i walidacja syntetyczna, nie badanie skuteczności ani pomiarów ludzi. Relacja do xAPI i xAPI-SG: mapowanie reprezentacji oraz dodatkowe niezmienniki, nie deklaracja niekompatybilności.
+- **Metodologia:** ustalone przypadki referencyjne i mutacje, osobne mianowniki dla kolejki, sekwencji i replay; pełna dyskretna dziedzina konfiguracji kontrolera. Wyniki i rewizje w ROADMAP.md i METHOD_VALIDATION_CHECKLIST.md. Brak rekrutacji.
 - **Powiązane MSC:** MSC-ADHD-P01 (definicja recovery), P09 (zgodność pomiarowa), P10 (cenzorowanie), R01 (przegląd miar); odrębność opisana w ROADMAP.md.
 
 ## Stanowisko badawcze
@@ -33,7 +33,7 @@ Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność proto
 
 ## Imported manuscript and scientific contracts
 
-The complete source is [main.tex](main.tex). Methods manuscript; independent execution evidence remains pending. The following contract snapshots complement the manuscript; their presence does not authorize participant recruitment.
+The complete source is [main.tex](main.tex). Methods manuscript; synthetic execution evidence is recorded in ROADMAP.md. Clean independent checkout, package archive and scientific review remain pending. The following contract snapshots complement the manuscript; their presence does not authorize participant recruitment.
 
 - [contracts/config/controller_rules.example.json](contracts/config/controller_rules.example.json)
 - [contracts/config/core_session_state_machine.example.json](contracts/config/core_session_state_machine.example.json)

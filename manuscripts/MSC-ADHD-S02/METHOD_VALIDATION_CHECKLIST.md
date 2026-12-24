@@ -85,7 +85,7 @@ python -m unittest discover -s tests -p 'test_controller_replay.py'
 python scripts/replay_controller.py examples/controller_replay_cases.json --strict
 ```
 
-Run the replay twice and compare semantic outputs. Generator, table-drift script and diagnostic-specificity regression are not present in the inspected trees; their historical commands above are NOT_RUN and blocked until the missing S02-specific harness is located or restored in T03. The corpus manifest paths refer to lib-events migration examples; its historical workflow reference is not an active ARC workflow. No conformance artifact or test result is asserted. Do not copy library implementations into ARC.
+Run the replay twice and compare semantic outputs. Historical snapshot inspection did not locate the generator, table-drift script or diagnostic regression. The restored ARC harness and later historical CI evidence are recorded below; final clean publication-package execution and archival remain NOT_RUN. The corpus manifest paths refer to lib-events migration examples; its historical workflow reference is not an active ARC workflow. No conformance artifact or test result is asserted. Do not copy library implementations into ARC.
 
 ## S02 integration harness (T03, 2026-12-03)
 
@@ -149,3 +149,5 @@ ARC source HEAD `c99bf7057f840896018670c4c80cb6ebabc966cb`, lib-events `78633553
 | Queue and schema-table regressions | 7/7 queue and 3/3 schema-table methods repeated; no storage or deployment evidence |
 
 The exhaustive denominator covers the discrete input domain of the fixed reference configuration only; it is not a participant sample, independently deployed controller, full-session replay, or proof of behavior outside that domain. The local new test remains subject to exact HEAD/merge CI. Final claim-ledger freeze, evidence-package archival/digests, visual PDF and references review, literature positioning and journal eligibility are not complete. T05 remains IN_PROGRESS.
+
+2026-12-24: new regression asserts one start and one end after identity deduplication (extra interior start/end rejected; identical boundary delivery accepted). New three-case regression is separate from historical sequence perturbation counts; exact-HEAD CI required. Final clean package, checksums and visual PDF review remain NOT_RUN.

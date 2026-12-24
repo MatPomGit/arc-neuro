@@ -8,7 +8,7 @@ A Reproducible Challenge--Regulation--Recovery Event Schema for Adaptive Serious
 
 **Tytuł w katalogu:** Reprodukowany schemat zdarzeń recovery i deterministyczny replay
 
-**Status:** Methods manuscript; independent execution evidence remains pending. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
+**Status:** Methods manuscript; finite synthetic validation completed for the documented revisions. Independent clean-checkout replay and final evidence-package review remain pending. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
 
 - [Manuscript](main.tex)
 - [Study record](study.md)

@@ -4,11 +4,11 @@
 
 ## Projekt badania
 
-**Przedmiot:** Identyfikowalność mechanizmów regulacji relacyjnej.
+**Przedmiot:** Identyfikowalność modeli dynamiki regulacji w syntetycznych trajektoriach.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Proponowany wynik główny:** Odsetek odzyskanych nominalnych rodzin na wszystkich rozpoczętych niezależnych trajektoriach według aktualnego simulation_protocol.yaml. Odrębny rozwojowy benchmark odzyskania może liczyć każdą triadę, niepowodzenie jako brak odzyskania; aktualna kalibracja fit/validation/test mierzy wyłącznie warunkowy kontrast końcowego RMSE znanego generatora minus najlepszego konkurenta wybranego na walidacji przy poprawnej parze. Wybór jednostki dla finalnego rozszerzenia wymaga prospektywnej rewizji i zamrożenia protokołu.
+- **Zakres i odrębność:** Samodzielna praca symulacyjna o identyfikowalności; nie wnioskuje o mechanizmach psychologicznych ani nie wymaga uczestników.
+- **Metodologia:** generator i ciągły podział 60/20/20 zgodnie z aktualnym simulation_protocol.yaml; odrębne role fit/validation/test z niezależnymi trajektoriami zastosowano w rozwojowym rozszerzeniu i kalibracji, nie w zamrożonym protokole końcowym. Rozliczenie MCSE, niepowodzeń, near-ties i rozkładów strat; zachowane negatywne wyniki kalibracji 10 200 triad. Zrewidowany budżet rozwojowy 4600/800×20/999 na komórkę (123600 triad), NOT_RUN. Pełny plan i dowody w ROADMAP.md; brak kwalifikacji metody CI i zamrożenia protokołu.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
 ## Stanowisko badawcze

@@ -76,6 +76,26 @@ class ReplayTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, diagnostic):
                     qualify_sequence(variant, manifest, self.queue)
 
+    def test_duplicate_boundaries(self):
+        records = [copy.deepcopy(self.record) for _ in range(3)]
+        for i, record in enumerate(records):
+            record["event"].update(event_id=f"boundary-{i}", sequence_number=i,
+                                   event_type=("session_started", "adaptation_decision",
+                                               "session_ended")[i], monotonic_ms=i)
+        manifest = {k: records[0]["event"][k] for k in (
+            "session_id", "participant_pseudonym", "event_schema_version",
+            "intervention_version", "configuration_hash")}
+        manifest.update(first=0, last=2)
+        duplicates = records + [copy.deepcopy(records[0]), copy.deepcopy(records[-1])]
+        self.assertEqual(qualify_sequence(duplicates, manifest, self.queue),
+                         [r["event"] for r in records])
+        for boundary in ("session_started", "session_ended"):
+            with self.subTest(boundary=boundary):
+                variant = copy.deepcopy(records)
+                variant[1]["event"]["event_type"] = boundary
+                with self.assertRaisesRegex(ValueError, "additional session boundary"):
+                    qualify_sequence(variant, manifest, self.queue)
+
     def test_reference_finite_domain(self):
         """Compare every valid discrete reference input with a separate decision table."""
         root = pinned_checkout(os.environ["S02_ADAPT"], "adapt")
