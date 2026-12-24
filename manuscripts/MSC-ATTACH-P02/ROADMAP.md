@@ -11,7 +11,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | T03 | Raportować obciążenie, pokrycie, przypadki nierozróżnialności i wyniki negatywne; bez twierdzeń o walidacji ludzkiej. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, rozliczyć wykonalność większej kalibracji, w tym koszt, rozłączne seedy i pomiar rzeczywistej precyzji. [Projekt](CLOSED_LOOP_CALIBRATION_PROTOCOL.md#larger-development-calibration-quantitative-planning-2026-12-24) pozostaje NOT_RUN. Nie powtarzać archiwalnych sweepów. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, uzgodnić pełny rejestr seedów i przeprowadzić [większą kalibrację](CLOSED_LOOP_CALIBRATION_PROTOCOL.md#larger-development-calibration-quantitative-planning-2026-12-24), nadal NOT_RUN. Wykonano niezależny pilot o pośrednim budżecie; szczegóły i niespełnione cele precyzji poniżej. Nie powtarzać archiwalnych sweepów. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 
@@ -86,3 +86,15 @@ Pilot uruchomiono bezpośrednio przez funkcję `calibrate`; parametry i SHA-256 
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
 
 **Odbiór zgodności z roadmapą (2026-12-24):** T02: przegląd wcześniejszej kalibracji i planu nie wykazał konieczności korekty; pozostaje PARTIAL. Następnie rozłączny większy przebieg kalibracji z ustalonym budżetem i kryterium precyzji Monte Carlo; nie wykonano go. [CI 51503491009](https://github.com/MatPomGit/arc-neuro/actions/runs/51503491009), HEAD `4d516a94e37544dfd7af31006d1249dad1cddcb6`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+
+## T02 — niezależny pilot pośredni z 999 próbami bootstrapu (2026-12-24)
+
+[Wyniki 18 wierszy](results/m02_calibration_pilot_intermediate/closed_loop_coverage.csv) i [metadane](results/m02_calibration_pilot_intermediate/metadata.json) z kodu `1905a9fa5f181c5e0164e5347dd9f1204ddaeeb9`. Przed wykonaniem ustalono 6 komórek, po 500 prób referencyjnych, 60 × 20 prób kalibracyjnych i 999 replik bootstrapu. NumPy 2.5.5, Python 3.12.16, jeden wątek BLAS; 10 200 triad w 96 s. Zakres seedów [60000000000, 63655029998] rozłączny z odczytanym archiwum i planowaną większą kalibracją; pełny historyczny rejestr pozostaje niepotwierdzony.
+
+Niepowodzenia: 713/3000 prób wzorca oraz 1654/7200 prób kalibracyjnych, wyłącznie warunek combined. 1063/1080 poprawnych przedziałów; po 54–60 na wiersz. Pozorne pokrycie względem oszacowanego wzorca 45,76–96,30%; combined/PID/percentyle 27/59, Wilson 95% [0,337; 0,583]. Stosunek MCSE wzorca do mediany połowy szerokości 0,060–0,300 (4/18 ≤ 0,10), połowa szerokości Wilsona 0,058–0,123 (0/18 ≤ 0,05). Żadna metoda nie jest zakwalifikowana; niestabilność wzorca ogranicza interpretację, a mała liczba prób nie wystarcza do wnioskowania o nominalnym pokryciu. To niezależny pilot rozwojowy, nie zastępuje planu 3200/800; liniowe przeskalowanie pełnego kosztu na podstawie 96 s daje ok. 18 min, nie gwarantuje czasu wykonania. 8/8 testów kalibracji PASS, 18 wierszy i 72 wpisy epsilon oraz SHA-256 CSV zweryfikowane. T02 PARTIAL, T03/T04 BLOCKED; bez wyboru metody, epsilon, zamrożenia i danych ludzi.
+
+Reprodukcja z katalogu repozytorium (nowy katalog wyników, lock NumPy):
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python manuscripts/MSC-ATTACH-P02/analysis/m02_closed_loop_calibration.py --output build/MSC-ATTACH-P02/m02-calibration-pilot-intermediate --conditions reference heavy_tail combined --generators p pid --reference-n 500 --trials 60 --sample-n 20 --bootstraps 999 --seed 60000000000 --coverage 0.95
+```
