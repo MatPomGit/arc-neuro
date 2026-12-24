@@ -1,4 +1,6 @@
-# MSC-ATTACH-P06 — Identyfikowalność modeli porządkowych bliskości i autonomii
+# MSC-ATTACH-P06 — Rozdzielność bliskości i autonomii w różnych kontekstach
+
+**Aktualny tytuł roboczy:** Identyfikowalność modeli porządkowych bliskości i autonomii.
 
 **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_REVIEW`.
 
