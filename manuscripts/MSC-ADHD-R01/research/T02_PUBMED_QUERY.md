@@ -149,3 +149,11 @@ Wcześniejszy opis A01 nie rozróżniał dodania, zastąpienia i usunięcia term
 ## A02 — decyzja projektowa E1.6.1 (2026-12-24)
 
 Rekomendacja przed zamrożeniem: przywrócić jawne frazy "cognitive training" oraz "virtual reality" jako alternatywy OR w pierwszym bloku. Uzasadnienie: obie mogą opisywać kwalifikujące się zadania interaktywne bez wystąpienia pozostałych siedmiu terminów. Nie są samodzielnymi kryteriami kwalifikacji; pozostałe dwa bloki AND oraz IC1–IC3 pozostają bez zmian. W modelu logicznym przy stałej interpretacji pozostałych terminów rozszerzenie OR nie zmniejsza zbioru wyników; rzeczywisty przyrost i swoistość UNAVAILABLE. Proponowana v0.3: 9+5+10=24 unikalne terminy. Zachować v0.2 jako historię, a v0.3 oznaczyć DRAFT do translacji sześciu baz i walidacji parserów. Nie zamrażać ani nie rozpoczynać formalnej selekcji na podstawie tej decyzji. Nie wykonano kwerend ani nie zmieniono istniejących bloków. T02 PARTIAL.
+
+## PubMed v0.3 — DRAFT (E1.6.2, 2026-12-24)
+
+```text
+(digital[tiab] OR computer*[tiab] OR game*[tiab] OR task*[tiab] OR multitask*[tiab] OR "go/no-go"[tiab] OR paradigm*[tiab] OR "cognitive training"[tiab] OR "virtual reality"[tiab]) AND (perturbation*[tiab] OR interrupt*[tiab] OR error*[tiab] OR stress*[tiab] OR challenge*[tiab]) AND (recover*[tiab] OR stabiliz*[tiab] OR stabilis*[tiab] OR resumption[tiab] OR "return to baseline"[tiab] OR "post-error"[tiab] OR "post-interruption"[tiab] OR postinterruption[tiab] OR "sequence errors"[tiab] OR adjustment*[tiab])
+```
+
+Kontrola tekstowa: 24 terminy (9+5+10), dwa AND, zmiana wyłącznie przez dodanie dwóch alternatyw OR w pierwszym bloku. Zachowano v0.2 oraz wszystkie pozostałe bloki i brak dodatkowych filtrów. Pozostałe pięć translacji nadal v0.2; nie mieszać wersji w formalnym wyszukiwaniu. Parser, liczebność, eksport i walidacja rekordów NOT_RUN. T02 PARTIAL.
