@@ -85,3 +85,20 @@ Kontrbalansowanie: dwa rozłączne zestawy A/B dobrane według trudności bazowe
 Ekspozycja: identyczna liczba planowanych prezentacji każdego zestawu, identyczne maksymalne okna odpowiedzi i wskazówek oraz stały czas slotu próby; po sukcesie neutralny ekran do końca slotu, bez dodatkowych wskazówek. Przerwy według wspólnej reguły bezpieczeństwa, bez wymuszania ukończenia. Rejestrować planowany i rzeczywisty czas, liczbę prezentacji, wskazówek według rodzaju i kolejności, odpowiedzi, przerwy i odstępstwa. Równość planowanej dawki nie oznacza równości liczby faktycznie udzielonych wskazówek: jest ona potencjalnym mediatorem, nie zmienną kontrolną głównego GLMM. Raportować różnice ekspozycji opisowo; nie usuwać uczestników z powodu różnic dawki. Konkretne długości slotów treningowych, liczba powtórzeń i treści wskazówek wymagają odbioru logopedycznego i decyzji właściciela.
 
 Zgodność dokumentacji: study.yaml zachowuje hipotezę proposed, sample_size null i protocol_frozen false; ROADMAP.md T02 PARTIAL. Szczegóły robocze pozostają w study.md jako kanonicznym opisie. IDEA_HOLD; brak implementacji, nowych symulacji i zgód na pomiary.
+
+### T02: końcowy audyt projektu roboczego
+
+| Ryzyko | Rozstrzygnięcie audytu |
+| --- | --- |
+| Eksploracja | Reguła zachłanna z remisem S może nigdy nie wybrać F jako pierwszej po sukcesach S. Rekomendacja do decyzji: pierwsze dwie ważne okazje do pierwszej wskazówki dla osoby i bodźca przydzielić kolejno S/F (kolejność zrównoważona między bodźcami), następnie stosować q. Przy mniej niż dwóch okazjach adaptacja pozostaje ograniczona. Raportować udział obu typów i liczbę bodźców bez eksploracji. |
+| Kolejność i transfer | Cztery sekwencje równoważą przydział, ale nie eliminują trwałego uczenia. Rekomendacja: retencja pierwszego zestawu przed treningiem drugiego, wspólny harmonogram obu sekwencji; raportować kontrast pierwszego okresu i interakcję warunek–okres jako eksploracyjne kontrole, nie dowód braku carryover. |
+| Obciążenie i dawka | Rekomendacja robocza: 20 bodźców na warunek, 2 prezentacje treningowe każdego, bloki po 10 prób; slot 60 s (20 s samodzielnie, po 15 s na każdą wskazówkę, 10 s model/neutralny ekran), przerwa co blok i na żądanie. Maksymalnie 40 min slotów na warunek, bez przerw i pomiarów; rozdzielenie sesji wymaga uzgodnienia. Nie wymuszać ukończenia. To kandydat do oceny logopedycznej, nie dowód tolerancji. |
+| SAP | 20 prób retencji na warunek to nie 40 ekspozycji treningowych; mapowanie do generatora wymaga sprawdzenia przed zamrożeniem. N=60 pozostaje kandydatem; moc 0.686 przy efekcie 0.3 i 0.3775 przy 0.2 oraz 0.3639 w scenariuszu niekorzystnym wykluczają deklarację odporności projektu. Zachować GLMM osoba/bodziec, warunek/okres/trudność; nie korygować głównego efektu o mediatory dawki. Zdefiniować populację analizy, kontrast, próg i postępowanie przy niedopasowaniu przed zamrożeniem. |
+
+Minimalne decyzje właściciela (wszystkie oczekujące):
+- D1: zaakceptować wymuszoną początkową eksplorację S/F albo pozostawić heurystykę zachłanną z jej ograniczeniem.
+- D2: zaakceptować harmonogram okresów, okno retencji 6–8 dni i 20 s odpowiedzi oraz kontrolę transferu.
+- D3: zaakceptować kandydacką dawkę, limity obciążenia i zasady przerwania po konsultacji logopedycznej; zatwierdzić populację i punktację.
+- D4: zaakceptować docelowy efekt, liczebność i SAP po sprawdzeniu zgodności generatora z projektem oraz ograniczeń mocy; bez nowej kalibracji w tym audycie.
+
+T02 pozostaje PARTIAL. Rekomendacje nie zastępują wcześniejszej specyfikacji do czasu decyzji. IDEA_HOLD; brak zgody na zamrożenie, implementację T03, rekrutację lub pomiary.
