@@ -25,3 +25,7 @@ Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i 
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+2026-12-24: częściowy dowód T01: [protokół kandydacki ROI i referencji](roi_protocol.md), commit `ef1274d7a69282c7b2d2fa0e88abf6a006556016`, PR #229. Ustalono syntetyczną geometrię pięciu klas, odrębność estymandów P01–P03 i warunkową regułę niepewności referencji. T01 pozostaje NOT_VERIFIED; wymagane rozliczenie źródeł i wykonalności referencji. T02 nadal BLOCKED; brak kwalifikacji sprzętu i zgód.
+
+2026-12-24: CI 51509463806 HEAD/merge PASS. Uzupełniono macierz o dwa bezpośrednie źródła AOI (Vehlen 2022, Wang 2022) i niezależną współrejestrację Kaduk 2024; zawężono wkład do funkcjonalnego kontrastu gry. Doprecyzowano jednostki i indeksy ROI. T01 NOT_VERIFIED (wykonalność sprzętowa), T02 BLOCKED; bez pomiarów.

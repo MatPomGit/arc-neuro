@@ -40,6 +40,8 @@ Praca Krafki i współautorów (2016) dotyczy estymacji współrzędnych spojrze
 \subsection{Uzasadnienie pomiaru funkcjonalnego}
 W badaniu Zhang i współautorów (2015) oceniono estymację opartą na wyglądzie oka przy zróżnicowaniu obrazu i warunków oraz pomiędzy zbiorami danych. W aplikacji interakcyjnej konsekwencją zmiany jakości oszacowania jest jednak nie tylko wzrost odległości od punktu referencyjnego, lecz również zmiana decyzji o obiekcie. Wartość badania polega na powiązaniu przejścia między regionami z błędem estymatora w konkretnym zadaniu, nie na opracowaniu kolejnej architektury sieci. P01 dotyczy punktowego błędu i powtarzalności, P02 odrzucania klatek według ryzyka, natomiast P03 obejmuje wszystkie momenty z ważną etykietą, także abstencje. Rozkład wielkości regionów, położenie bodźca i ruch oka pozostają istotnymi warunkami interpretacji.
 
+Vehlen i współautorzy (2022) w symulacji klasyfikacji fiksacji na twarzy wykazali zależność między błędem położenia a wielkością regionu. Powiększenie regionu mogło ograniczyć przeoczenia przy gorszej dokładności, lecz zwiększało ryzyko nieprawidłowego przypisania. Wang i współautorzy (2022) analizowali 40 wizualizacji z anotowanymi obszarami i zapisami spojrzenia, pokazując, że niepewność pozycji wpływa na przypisania, szczególnie przy sąsiadujących obszarach. Zależność geometryczna nie jest zatem nowym odkryciem P03. Wkład dotyczy porównania zdarzeń decyzyjnych w ustalonej grze mobilnej, z jawnie rozliczanymi abstencjami i sparowanym kontrastem warunków. Progi ilościowe z analiz twarzy i wizualizacji nie stanowią kryterium kwalifikacji P03.
+
 \section{Cel i pytania badawcze}
 
 Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
@@ -70,7 +72,7 @@ dla ważnego oszacowania w tym samym układzie. Nierówność jest warunkiem wys
 \subsection{Warunki i jednostka obserwacji}
 Kandydacki projekt obejmuje dwa urządzenia, dwa mierzone poziomy oświetlenia i jednakowy, deterministyczny zestaw scenariuszy gry. Na obu telefonach stosuje się te same nominalne położenia względne, z odrębnym zapisem wymiarów i geometrii ekranu. Scenariusze zawierają planowo zrównoważone odwiedziny regionów oraz momenty przy granicach i w głębi regionu. Odłożeni uczestnicy wykonują cztery kombinacje w zrównoważonej kolejności, z kontrolą przerwy, pozy i dystansu. Pomiar natężenia światła odbywa się w zdefiniowanym punkcie przy twarzy; rejestruje się również autoekspozycję, odblaski oraz zmianę ustawienia. Wstępny pilot 20 osób, odrębny od oceny głównej, służy wyłącznie kwalifikacji sprzętu, wykonalności zadań, synchronizacji i szacowaniu wariancji do planowania.
 
-Moment decyzji odnosi się do zaplanowanego zdarzenia gry, nie dowolnej liczby klatek zarejestrowanych przez telefon. Przed badaniem należy wybrać stałe okno czasowe i funkcję redukcji (np. mediana ważnych współrzędnych) oraz minimalny wymóg wystarczającej liczby próbek; identyczne reguły stosuje się do wszystkich warunków. Pomiar referencyjny musi pochodzić z niezależnego toru i być przeliczony do tej samej przestrzeni. Polecenie spojrzenia na bodziec nie jest prawdziwą etykietą, gdy uczestnik patrzy gdzie indziej. Niedostępność referencji, brak odczytu i decyzja o tle mają oddzielne kody. Warunki niskiej jakości nie mogą być wyłączane na podstawie wartości wyniku testowego.
+Moment decyzji odnosi się do zaplanowanego zdarzenia gry, nie dowolnej liczby klatek zarejestrowanych przez telefon. Przed badaniem należy wybrać stałe okno czasowe i funkcję redukcji (np. mediana ważnych współrzędnych) oraz minimalny wymóg wystarczającej liczby próbek; identyczne reguły stosuje się do wszystkich warunków. Pomiar referencyjny musi pochodzić z niezależnego toru i być przeliczony do tej samej przestrzeni. Kaduk i współautorzy (2024) równocześnie rejestrowali spojrzenie kamerą internetową i EyeLink 1000 w pięciu zadaniach; stanowi to precedens organizacji porównania, ale nie kwalifikację dostępnej aparatury mobilnej. W P03 należy niezależnie potwierdzić możliwość współrejestracji, transformację i niepewność czasu przed pomiarami. Polecenie spojrzenia na bodziec nie jest prawdziwą etykietą, gdy uczestnik patrzy gdzie indziej. Niedostępność referencji, brak odczytu i decyzja o tle mają oddzielne kody. Warunki niskiej jakości nie mogą być wyłączane na podstawie wartości wyniku testowego.
 
 \section{Plan analizy}
 
@@ -120,7 +122,13 @@ Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygoto
 \hangindent=1.27cm
 Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K. Q. (2017). On calibration of modern neural networks. \textit{Proceedings of the 34th International Conference on Machine Learning, 70}, 1321--1330. \url{https://proceedings.mlr.press/v70/guo17a.html}\par
 \hangindent=1.27cm
+Kaduk, T., Goeke, C., Finger, H., \& König, P. (2024). Webcam eye tracking close to laboratory standards: Comparing a new webcam-based system and the EyeLink 1000. \textit{Behavior Research Methods, 56}, 5002--5022. \url{https://doi.org/10.3758/s13428-023-02237-8}\par
+\hangindent=1.27cm
 Krafka, K., Khosla, A., Kellnhofer, P., Kannan, H., Bhandarkar, S., Matusik, W., \& Torralba, A. (2016). Eye tracking for everyone. \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, 2176--2184. \url{https://openaccess.thecvf.com/content_cvpr_2016/html/Krafka_Eye_Tracking_for_CVPR_2016_paper.html}\par
+\hangindent=1.27cm
+Vehlen, A., Standard, W., \& Domes, G. (2022). How to choose the size of facial areas of interest in interactive eye tracking. \textit{PLOS ONE, 17}(2), e0263594. \url{https://doi.org/10.1371/journal.pone.0263594}\par
+\hangindent=1.27cm
+Wang, Y., Koch, M., Bâce, M., Weiskopf, D., \& Bulling, A. (2022). Impact of gaze uncertainty on AOIs in information visualisations. \textit{ETRA Workshop on Eye Tracking and Visualization}, 1--6. \url{https://doi.org/10.1145/3517031.3531166}\par
 \hangindent=1.27cm
 Zhang, X., Sugano, Y., Fritz, M., \& Bulling, A. (2015). Appearance-based gaze estimation in the wild. \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, 4511--4520. \url{https://doi.org/10.1109/CVPR.2015.7299081}\par
 }
