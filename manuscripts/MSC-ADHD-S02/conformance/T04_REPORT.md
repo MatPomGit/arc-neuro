@@ -1,21 +1,21 @@
 # T04 — Synthetic sequence qualification
 
-Status: IN_PROGRESS. Observed outcomes: NOT_VERIFIED (CI in progress at preparation).
+Status: IN_PROGRESS. Observed outcomes: PASS on the tested HEAD and merge revision; final integration remains pending.
 Scope: offline synthetic sequence qualification, not full-session controller replay.
 
 ## Expected outcomes
 
 | Case | Invariant | Expected outcome / diagnostic | Observed |
 | --- | --- | --- | --- |
-| identical_duplicate | I01, I05 | Accept; canonical equality | NOT_VERIFIED |
-| reordered | I02, I07 | Accept; canonical equality | NOT_VERIFIED |
-| equal_time | I04 | Accept; canonical equality to modified input | NOT_VERIFIED |
-| identity_conflict | I01 | Integrity conflict for event_id | NOT_VERIFIED |
-| sequence_conflict | I02 | sequence conflict or gap | NOT_VERIFIED |
-| internal_gap | I03, I08 | sequence conflict or gap | NOT_VERIFIED |
-| missing_boundary | I03 | missing session boundary | NOT_VERIFIED |
-| clock_regression | I04 | monotonic clock regression | NOT_VERIFIED |
-| version_mismatch | I06 | provenance mismatch: intervention_version | NOT_VERIFIED |
+| identical_duplicate | I01, I05 | Accept; canonical equality | PASS |
+| reordered | I02, I07 | Accept; canonical equality | PASS |
+| equal_time | I04 | Accept; canonical equality to modified input | PASS |
+| identity_conflict | I01 | Integrity conflict for event_id | PASS |
+| sequence_conflict | I02 | sequence conflict or gap | PASS |
+| internal_gap | I03, I08 | sequence conflict or gap | PASS |
+| missing_boundary | I03 | missing session boundary | PASS |
+| clock_regression | I04 | monotonic clock regression | PASS |
+| version_mismatch | I06 | provenance mismatch: intervention_version | PASS |
 
 Acceptance: 9/9 expected outcomes, including six matching rejection diagnostics and three accepted variants. Baseline qualification is a separate prerequisite. Do not combine these denominators with T03.
 
@@ -23,13 +23,13 @@ Acceptance: 9/9 expected outcomes, including six matching rejection diagnostics 
 
 - Test: ../tests/test_replay.py, test_sequence_perturbations.
 - Test blob: 8872980b6ecfcd8d2bfea2135705639381605778.
-- Tested candidate revision: 92f7d8a83bbba8d4d26f54663cddbc57a90c02e1 (execution pending verification).
+- Tested HEAD: `ffa4c654091620615c925d416583331303d54a33`; tested merge revision: `60da7e0924ccfd2dc061a1298f0271f11f632015`.
 - lib-events: 786335535e7362626505e3dfe3a498d9ffd629ad.
 - lib-adapt: f35f59264a1ebadb63d6b699d3fe86c5e4476225.
-- CI: https://github.com/MatPomGit/arc-neuro/actions/runs/51480104001 (in progress when recorded).
-- Environment: workflow declares Ubuntu 24.04; actual Python version and job evidence pending.
+- CI [51480222106](https://github.com/MatPomGit/arc-neuro/actions/runs/51480222106): [HEAD job 159090830008](https://github.com/MatPomGit/arc-neuro/actions/runs/51480222106/job/159090830008), [merge job 159090830433](https://github.com/MatPomGit/arc-neuro/actions/runs/51480222106/job/159090830433), both success.
+- Environment: GitHub-hosted CI; Python 3.12.3, Ubuntu 24.04 workflow. Both jobs logged their exact ARC revision and the pinned dependency preparation step passed.
 
-Record actual job IDs, exact checkout revisions, Python version, test output and verdict before closing T04. Verify unchanged relevant blobs if transferring evidence to a documentation-only revision. Final integration requires CI for the final HEAD and merge revision.
+The `Discover and run manuscript tests and reference checks` logs show `test_exact_corpus_and_diagnostics`, `test_bounded_session`, `test_reference`, and `test_sequence_perturbations` all `ok`, with `Ran 4 tests` and `OK` in both jobs. The nine rows above are assertions within the single perturbation test, not nine separately logged unittest methods. Source inspection confirms the accepted equal-time row compares the canonical output to the changed input, and that all six rejection cases assert the expected diagnostic text. The baseline equality assertion passed. Thus observed qualification is 9/9, with 3/3 accepted variants and 6/6 rejection diagnostics. No case timings or per-row diagnostic strings were emitted by this test; outcomes are inferred from the successful assertions, not a separately captured trace. Separate CI steps verified conformance and dual-process reference replay. Final integration requires CI for the new documentation HEAD and its merge revision.
 
 ## Limitations
 
