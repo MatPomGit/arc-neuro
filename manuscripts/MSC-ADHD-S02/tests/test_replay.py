@@ -61,14 +61,16 @@ class ReplayTests(unittest.TestCase):
         regression[1]["event"]["monotonic_ms"] = 3
         version = copy.deepcopy(records)
         version[1]["event"]["intervention_version"] = "synthetic-other-version"
-        for name, variant in (
-            ("identity_conflict", records + [conflicting_id]),
-            ("sequence_conflict", records + [conflicting_sequence]),
-            ("internal_gap", [records[0], records[2]]),
-            ("missing_boundary", records[:-1]),
-            ("clock_regression", regression),
-            ("version_mismatch", version),
+        boundary = copy.deepcopy(records)
+        boundary[-1]["event"]["event_type"] = "adaptation_decision"
+        for name, variant, diagnostic in (
+            ("identity_conflict", records + [conflicting_id], "Integrity conflict for event_id"),
+            ("sequence_conflict", records + [conflicting_sequence], "sequence conflict or gap"),
+            ("internal_gap", [records[0], records[2]], "sequence conflict or gap"),
+            ("missing_boundary", boundary, "missing session boundary"),
+            ("clock_regression", regression, "monotonic clock regression"),
+            ("version_mismatch", version, "provenance mismatch: intervention_version"),
         ):
             with self.subTest(case=name):
-                with self.assertRaises(ValueError):
+                with self.assertRaisesRegex(ValueError, diagnostic):
                     qualify_sequence(variant, manifest, self.queue)
