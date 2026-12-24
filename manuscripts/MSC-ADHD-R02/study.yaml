@@ -7,7 +7,7 @@
   "hypotheses": [],
   "design": {
     "type": "Systematic scoping review; PRISMA-ScR for final reporting (dated clarification 2026-12-03), PubMed/MEDLINE, PsycINFO, Scopus, Web of Science, IEEE Xplore, ACM Digital Library, Embase if accessible. Exclude diagnostic-only resting-state studies without task relevance, nonhuman studies and unrecoverable methods. Focused temporal credibility scope clarification 2026-12-24; no new eligibility exclusions.",
-    "unit_of_analysis": "Eligible study or report.",
+    "unit_of_analysis": "Deduplicated eligible report (DOI/PMID), with study-level linkage recorded separately.",
     "population": "Pediatric ADHD; related pediatric neurodevelopmental conditions as contextual evidence, under 19 or extractable pediatric subset.",
     "sample_size": null
   },
@@ -15,7 +15,7 @@
     "primary": {
       "name": "Temporal credibility and reporting map",
       "unit": null,
-      "definition": "Field-specific reporting numerator and eligible denominator; stated alignment distinguished from measured latency, jitter and drift."
+      "definition": "Report-level R/NR/NA/U counts (U split by known or unknown applicability), R/(R+NR) assessed-applicable, U/(R+NR+U), conservative bounds; zero denominator NA; unresolved eligibility separate. Stated alignment distinguished from measured latency, jitter and drift."
     },
     "secondary": []
   },
@@ -23,7 +23,7 @@
     "methods": [
       "Extract device, montage, sampling, synchronization, timing error/drift, artifacts, rejected fractions, preprocessing, reliability and reference validation.",
       "Stratify diagnosis/classification, task/state monitoring, intervention evaluation and neurofeedback/BCI; no initial meta-analysis.",
-      "Screen both broad (162) and focused (102) exploratory PubMed strata with two independent reviewers; supplemental citation discovery using Park 2026. Preserve uncertain cohort overlap. No clinical effect pooling or new EEG measurements."
+      "Screen both broad (162) and focused (102) exploratory PubMed strata with two independent human reviewers; supplemental citation discovery using Park 2026. Preserve uncertain cohort overlap. No clinical effect pooling or new EEG measurements."
     ],
     "validation": "First-pass search frozen 2026-10-01; deviations logged and dated. Full protocol not represented as frozen. Dated operational eligibility clarifications in review_protocol.yaml; retain original searches and decisions. If full database access cannot be achieved, document prospective revision before a limited reporting audit; no systematic-completeness claim."
   },

@@ -6,9 +6,9 @@
 
 **Przedmiot:** Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznym ADHD/NDD.
 
-- **Wynik główny:** mapa wiarygodności czasowej; proweniencja znacznika, zegar, deklaracja synchronizacji wobec pomiaru błędu/dryfu, artefakty i mianownik ocenialnych raportów.
+- **Wynik główny:** mapa wiarygodności czasowej; proweniencja znacznika, zegar, deklaracja synchronizacji wobec pomiaru błędu/dryfu, artefakty i liczniki R/NR/NA/U w deduplikowanych kwalifikujących się raportach, R/(R+NR) wśród ocenionych oraz U/(R+NR+U), oddzielna mapa prób; brak mianownika = NA.
 - **Zakres:** wąski metodologiczny scoping bez metaanalizy; ADHD podstawowe, pozostałe pediatryczne populacje kontekstowe. Odrębny od R01 (definicje recovery) i P05 (walidacja sprzętowa/metod).
-- **Metodologia:** PubMed broad 162/focused 102 jako odkrywanie; 60 rekordów dopełnienia nadal do selekcji. Dwie niezależne oceny, rozliczenie baz protokołu, źródła Park jako dodatkowe odkrywanie. Gdy inne bazy niedostępne, najpierw datowana rewizja do ograniczonego audytu raportowania. Bez uczestników, sprzętu i zakupów danych.
+- **Metodologia:** PubMed broad 162/focused 102 jako odkrywanie; 60 rekordów dopełnienia nadal do selekcji. Dwie niezależne oceny ludzi (jeszcze niewykonane), rozliczenie baz protokołu, źródła Park jako dodatkowe odkrywanie. Gdy inne bazy niedostępne, najpierw datowana rewizja do ograniczonego audytu raportowania. Bez uczestników, sprzętu i zakupów danych.
 
 ## Stanowisko badawcze
 

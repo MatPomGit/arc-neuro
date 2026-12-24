@@ -2,12 +2,12 @@
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-R01",
-  "study_type": "review",
+  "study_type": "simulation",
   "research_question": "When do event-linked recovery definitions represent different measurement quantities or disagree under observation error?",
   "hypotheses": [],
   "design": {
     "type": "Methodological taxonomy, purposive source examples and prospective synthetic benchmark; original scoping review retained as historical protocol.",
-    "unit_of_analysis": "Published illustrative report and synthetic trajectory; no study-level prevalence.",
+    "unit_of_analysis": "Individual operational outcome within an illustrative report, and independent synthetic trajectory; no report- or study-level prevalence.",
     "population": "No new participants; illustrative interactive tasks and synthetic trajectories.",
     "sample_size": null
   },
@@ -15,7 +15,7 @@
     "primary": {
       "name": "Paired endpoint disagreement, censoring and conditional timing error",
       "unit": null,
-      "definition": "Common generated trajectory and observation mask; report all-attempted denominators and conditional errors separately."
+      "definition": "E/C/U classification; paired E/C table and disagreement (different status or unequal observed times) among evaluable pairs; unevaluable fraction over all attempts; timing difference on E/E only; signed error against matched noiseless definition on observable reference pairs."
     },
     "secondary": []
   },
@@ -23,7 +23,7 @@
     "methods": [
       "Classify first entry, maintained entry, trajectory and adjustment-only, with explicit reference and observation rules.",
       "Purposively select documented examples; no PRISMA or prevalence inference.",
-      "Synthetic factorial stress test specified in Methods; report Monte Carlo uncertainty and matched-noiseless-definition timing error."
+      "72 factorial cells, 625 independent attempts each; retain E/C/U totals, conditional denominators and MCSE; no outcome-dependent additions."
     ],
     "validation": "Prospective scope revision 2026-12-24; earlier first-pass review search and source protocol retained. Benchmark not run."
   },

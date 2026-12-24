@@ -6,8 +6,8 @@
 
 **Przedmiot:** Taksonomia metodologiczna i syntetyczny benchmark czasowych miar powrotu do regulacji. Rewizja zakresu: 2026-12-24; wcześniejszy protokół przeglądu pozostaje historyczny.
 
-- **Wynik główny:** niezgodność par definicji, odsetek cenzorowania i warunkowy błąd czasu wobec znanej trajektorii odniesienia.
-- **Zakres:** przykład źródłowy dobrany celowo; pierwsze wejście, utrzymane wejście, trajektoria, adjustment-only. Nie jest to przegląd systematyczny. Odrębność od P10 (estymacja czasu) i S02 (schemat zdarzeń).
+- **Wynik główny:** niezgodność statusu lub czasu w ocenialnych parach E/C, udział U i cenzorowania wśród wszystkich prób, różnica czasu w E/E i błąd wobec tej samej definicji na bezszumowym odniesieniu.
+- **Zakres:** pojedyncza operacjonalizacja/wynik z celowo dobranego raportu; raport może obejmować kilka rodzin. Pierwsze wejście, utrzymane wejście, trajektoria, adjustment-only. Nie jest to przegląd systematyczny. Odrębność od P10 (estymacja czasu) i S02 (schemat zdarzeń).
 - **Metodologia:** scenariusze syntetyczne, wspólne realizacje i maski obserwacji, zaplanowane przed wykonaniem; brak nowych pomiarów i uczestników. Parametry i kryterium precyzji w [Methods](sections/02_methods.tex).
 
 ## Stanowisko badawcze

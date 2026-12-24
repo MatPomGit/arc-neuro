@@ -7,13 +7,13 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R01 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Zweryfikować definicje i celowe przykłady źródłowe; rozliczyć odrębność P10/S02. | Cztery rodziny miar z rozłącznymi regułami; jawne źródła z lokalizatorem, niezależna weryfikacja przykładów i odrębności P10/S02; zatwierdzony plan benchmarku przed uruchomieniem | T01 GO | PARTIAL |
+| T02 | Zweryfikować definicje i celowe przykłady źródłowe; rozliczyć odrębność P10/S02. | Cztery rodziny miar z rozłącznymi regułami na poziomie operacjonalizacji; jawne źródła z lokalizatorem, niezależna weryfikacja przykładów i odrębności P10/S02; zatwierdzony plan benchmarku przed uruchomieniem | T01 GO | PARTIAL |
 | T03 | Zbudować macierz definicji początku, końca i cenzorowania recovery; rozdzielić wyniki empiryczne od metod. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Wykonać prospektywny benchmark dryfu, szumu, braków i cenzorowania; raportować mianowniki, warunkowy błąd czasu, niezgodność i MCSE. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Uzgodnić kodowanie przykładów oraz zinterpretować niezgodność, błędy i cenzorowanie benchmarku. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, zweryfikować operacyjne reguły i celowe przykłady źródłowe według rewizji zakresu 2026-12-24. T02 PARTIAL, T03–T06 BLOCKED.
+Następne zadanie: T02, zweryfikować operacyjne reguły i celowe przykłady. Rewizja 2026-12-24: 72×625 prób, tabela E/C i osobne U, różnica T wyłącznie E/E, błąd względem tej samej definicji na bezszumowej trajektorii, jawne mianowniki i MCSE. Benchmark NOT_RUN. T02 PARTIAL, T03–T06 BLOCKED.
 
 ## Archiwalne kryteria pełnego przeglądu (DEFER)
 
