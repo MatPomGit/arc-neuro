@@ -29,7 +29,7 @@ Następnie wskaż prawdopodobieństwo, że wybrana odpowiedź jest poprawna (0�
 
 Stosować projekt alokacji z [prerejestracji](../preregistration.md): sześć kolejek (doświadczenie × forma T0), permutowane bloki 4/8, wspólne równoważenie ramienia i kolejności pozostałych form. Referencyjny generator syntetyczny: [allocation.py](allocation.py). Losować kolejność pozycji i odpowiedzi, przechowując stabilne identyfikatory i kody, a nie numery ekranów.
 
-Lekcje mają ten sam układ, liczbę pytań, pojedynczą próbę odpowiedzi i moment informacji zwrotnej. W pilotażu mierzyć rzeczywisty czas, wysiłek, zainteresowanie i oczekiwania uczestników. Pytania kontrolne są prostsze od części ćwiczeń interwencyjnych; równoważność obciążenia nie jest wykazana. W razie rozbieżności zmodyfikować materiał i powtórzyć pilotaż. Zadania testowe mają inną treść niż lekcje, ale częściowo wspólną strukturę rozumowania; nie stanowią dowodu dalekiego transferu.
+Lekcje mają ten sam układ, liczbę pytań, pojedynczą próbę odpowiedzi i moment informacji zwrotnej. W pilotażu mierzyć rzeczywisty czas, wysiłek, zainteresowanie i oczekiwania uczestników. W wersji 0.1.1 kontrola wykorzystuje cztery zadania wyboru zastosowania technologii, nie samą pamięć faktów. Nie ćwiczy oceny twierdzeń ani reguł wnioskowania. Równoważność obciążenia nadal nie jest wykazana. W razie rozbieżności zmodyfikować materiał i powtórzyć pilotaż. Zadania testowe mają inną treść niż lekcje, ale częściowo wspólną strukturę rozumowania; nie stanowią dowodu dalekiego transferu.
 
 ## Punktowanie i dane
 

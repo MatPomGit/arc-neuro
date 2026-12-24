@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "scientific_owner": "Mateusz Pomianek",
   "study": "MSC-CR-P06",
   "status": "PUBLIC_DRAFT_PILOT_ONLY_NOT_VALIDATED",
@@ -328,10 +328,10 @@
         {
           "id": "B11",
           "domain": "data_interpretation",
-          "premises": "Dwa zespoły uzyskały średnie wyniki 70 i 75 punktów. Nie podano liczebności ani zmienności.",
-          "claim": "Różnica jest istotna statystycznie na poziomie 0,05.",
+          "premises": "Średni wynik zespołu wynosił 75 punktów. Nie podano wyników indywidualnych.",
+          "claim": "Większość członków zespołu uzyskała ponad 75 punktów.",
           "key": "N",
-          "rationale": "Brak informacji do obliczenia niepewności.",
+          "rationale": "Średnia nie określa odsetka wyników ponad nią.",
           "justify": true
         },
         {
@@ -347,7 +347,7 @@
           "id": "B13",
           "domain": "data_interpretation",
           "premises": "Pięć pomiarów wyniosło 3, 3, 3, 3 i 3.",
-          "claim": "Zakres od minimum do maksimum wynosi 3.",
+          "claim": "Rozstęp (maksimum minus minimum) wynosi 3.",
           "key": "S",
           "rationale": "Maksimum minus minimum wynosi zero.",
           "justify": false
@@ -418,10 +418,10 @@
         {
           "id": "B21",
           "domain": "relations",
-          "premises": "Zgodnie z kompletnym zapisem wszystkie trzy urządzenia wyłączono przed północą.",
-          "claim": "Jedno z tych urządzeń pozostało włączone po północy.",
+          "premises": "Zgodnie z kompletnym zapisem wszystkie trzy urządzenia wyłączono przed północą i pozostały wyłączone do końca obserwacji o 1:00.",
+          "claim": "Jedno z tych urządzeń było włączone o 0:30.",
           "key": "S",
-          "rationale": "Zapis przeczy pracy po północy.",
+          "rationale": "Wszystkie urządzenia pozostawały wyłączone także o 0:30.",
           "justify": false
         },
         {
