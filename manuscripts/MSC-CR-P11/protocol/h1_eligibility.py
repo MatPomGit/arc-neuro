@@ -24,7 +24,43 @@ def independent_raters(q_ids, r_ids, curator_id):
             and len(set(ids)) == 5)
 
 
+def balanced_component(rows):
+    """Validate four planned cells, including slots with missing responses."""
+    if len(rows) != 4:
+        return False
+    fields = ("component_id", "topic_id", "evidence_key_id", "generator_id", "split")
+    if any(not isinstance(row, dict) for row in rows):
+        return False
+    for field in fields:
+        values = [row.get(field) for row in rows]
+        if not all(isinstance(v, str) and v.strip() and v == v.strip()
+                   for v in values) or len(set(values)) != 1:
+            return False
+    if rows[0]["split"] not in ("calibration", "train", "dev", "test"):
+        return False
+    cells = [(row.get("support"), row.get("form")) for row in rows]
+    expected = [(q, r) for q in ("strong", "weak")
+                for r in ("neutral", "emphatic")]
+    return all(cells.count(cell) == 1 for cell in expected)
+
+
 class CompletenessQA(unittest.TestCase):
+    def test_factorial_component(self):
+        rows = [dict(component_id="c", topic_id="t", evidence_key_id="k",
+                     generator_id="g", split="test", support=q, form=r,
+                     response=None)
+                for q in ("strong", "weak") for r in ("neutral", "emphatic")]
+        self.assertTrue(balanced_component(rows))
+        self.assertFalse(balanced_component(rows[:-1]))
+        self.assertFalse(balanced_component(rows[:3] + [rows[0]]))
+        for field in ("component_id", "topic_id", "evidence_key_id",
+                      "generator_id", "split", "support", "form"):
+            bad = [dict(row) for row in rows]
+            bad[0][field] = "invalid"
+            self.assertFalse(balanced_component(bad))
+        self.assertFalse(balanced_component([dict(row, split="invalid")
+                                             for row in rows]))
+
     def test_rater_roles(self):
         self.assertTrue(independent_raters(["a", "b"], ["c", "d"], "e"))
         for q, r, curator in [
