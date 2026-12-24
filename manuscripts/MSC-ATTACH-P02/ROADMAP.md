@@ -98,3 +98,9 @@ Reprodukcja z katalogu repozytorium (nowy katalog wyników, lock NumPy):
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python manuscripts/MSC-ATTACH-P02/analysis/m02_closed_loop_calibration.py --output build/MSC-ATTACH-P02/m02-calibration-pilot-intermediate --conditions reference heavy_tail combined --generators p pid --reference-n 500 --trials 60 --sample-n 20 --bootstraps 999 --seed 60000000000 --coverage 0.95
 ```
+
+## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+**Wybór: samodzielny artykuł o identyfikowalności kontrolerów, wyłącznie symulacja.** Rozważono badanie ludzi, pełną nową siatkę i wykorzystanie dotychczasowych wyników. Wybrano ostatnie z minimalną niezależną kalibracją: odzyskanie modeli/parametrów, near-ties, misspecification; nie dodawać rodzin kontrolerów. Pierwszeństwo ma skuteczność na wszystkich rozpoczętych triadach, osobno warunkowe wyniki przy udanym dopasowaniu. Pilot 10 200 triad nie kwalifikuje żadnej metody CI (0/18 celów precyzji); zachować negatywne wyniki. Rozliczyć seedy i wykonać zaplanowane 6 komórek 3200/800×20/999 jednorazowo; przy niespełnieniu kryteriów nie wybierać metod na podstawie korzystnego wyniku, ograniczyć twierdzenia do rozkładów strat, granicy rozróżnialności i błędów rekonstrukcji. Ostateczny zakres referencyjny/adverse i niezależne ziarna ustalić przed końcowym przebiegiem; raportować MCSE, Wilson, niepowodzenia. Brak badań ludzi, brak twierdzeń o mechanizmach przywiązania. [ADEMP](https://doi.org/10.1002/sim.8086).
+
+Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
