@@ -80,3 +80,5 @@ E1.7: [A02 i audyt projektów v0.3](research/T02_PUBMED_QUERY.md), commit 8fc4f9
 Kontrola 2026-12-24: [regresja struktury v0.3](research/T02_PUBMED_QUERY.md#regresja-tekstowa-v03-i-kontrola-identyfikatorów-2026-12-24) 5/5 testów offline PASS; 2/2 referencyjne pary DOI–PMID potwierdzone. Nie wykonano właściwych kwerend ani selekcji; T02 PARTIAL i dalsze blokady bez zmian.
 
 Kontrola 2026-12-24: [przypadek graniczny IC3](research/T02_RECOVERED_REGISTER_01.md#uzupełniająca-kontrola-granicy-kryterium-ic3-2026-12-24), dotyczy rozróżnienia latencji pierwszego wyboru, dawki przerwy i przebiegu recovery. Historyczny CI 51493616190, oba joby 12/12 testów i PDF PASS. T02 PARTIAL, bez nowych formalnych liczebności/selekcji.
+
+Kontrola 2026-12-24: [rzeczywisty parser NCBI ESearch](research/T02_PUBMED_QUERY.md#próba-ograniczona-do-kontroli-identyfikatorów-2026-12-24) potwierdził 2/2 wskazane rekordy po zastosowaniu v0.3 i ograniczenia UID. Brak formalnego korpusu, selekcji i liczebności. CI 51499854904 na wcześniejszym exact HEAD i merge: 12/12 testów i PDF PASS. T02 PARTIAL.
