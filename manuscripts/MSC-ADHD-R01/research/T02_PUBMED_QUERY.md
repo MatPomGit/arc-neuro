@@ -193,3 +193,15 @@ AND
 ```
 
 Kontrola tekstowa: dodano obie frazy do TI i AB pierwszego bloku; pozostałe bloki bez zmian. 24 unikalne terminy, 48 wystąpień pól, dwa AND. Zachowano historię v0.2. Core Collection pozostaje roboczym wyborem; zakres indeksów, dostęp i parser NOT_VERIFIED; wykonanie i eksport NOT_RUN. Migracja v0.3: 4/6 baz. T02 PARTIAL.
+
+## IEEE Xplore v0.3 — DRAFT (E1.6.6, 2026-12-24)
+
+```text
+("Document Title":digital OR "Abstract":digital OR "Document Title":computer* OR "Abstract":computer* OR "Document Title":game* OR "Abstract":game* OR "Document Title":task* OR "Abstract":task* OR "Document Title":multitask* OR "Abstract":multitask* OR "Document Title":"go/no-go" OR "Abstract":"go/no-go" OR "Document Title":paradigm* OR "Document Title":"cognitive training" OR "Document Title":"virtual reality" OR "Abstract":paradigm* OR "Abstract":"cognitive training" OR "Abstract":"virtual reality")
+AND
+("Document Title":perturbation* OR "Abstract":perturbation* OR "Document Title":interrupt* OR "Abstract":interrupt* OR "Document Title":error* OR "Abstract":error* OR "Document Title":stress* OR "Abstract":stress* OR "Document Title":challenge* OR "Abstract":challenge*)
+AND
+("Document Title":recover* OR "Abstract":recover* OR "Document Title":stabiliz* OR "Abstract":stabiliz* OR "Document Title":stabilis* OR "Abstract":stabilis* OR "Document Title":resumption OR "Abstract":resumption OR "Document Title":"return to baseline" OR "Abstract":"return to baseline" OR "Document Title":"post-error" OR "Abstract":"post-error" OR "Document Title":"post-interruption" OR "Abstract":"post-interruption" OR "Document Title":postinterruption OR "Abstract":postinterruption OR "Document Title":"sequence errors" OR "Abstract":"sequence errors" OR "Document Title":adjustment* OR "Abstract":adjustment*)
+```
+
+Kontrola tekstowa: dodano obie frazy do Document Title i Abstract pierwszego bloku; pozostałe bloki bez zmian. 24 unikalne terminy, 48 wystąpień pól, dwa AND. Zachowano historię v0.2. Parser, limity długości i liczby terminów oraz dostęp NOT_VERIFIED; wykonanie i eksport NOT_RUN. Migracja v0.3: 5/6 baz. T02 PARTIAL.
