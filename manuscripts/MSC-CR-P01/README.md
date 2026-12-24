@@ -8,6 +8,10 @@
 
 Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
 
+## Projekt badania
+
+Jedna krótka sesja online, statyczny bank uprzednio zakwalifikowanych tekstów bez płatnego API i aktywnego LLM. Pilotaż 20 osób ocenia wykonalność; liczebność główna wymaga kwalifikacji. Szczegóły: [projekt badania](study.md), [roadmapa](ROADMAP.md).
+
 ## Strategia publikacyjna
 
 [Szczegółowa analiza czasopism](journal-targets.md) (stan: 2026-11-22). **Cel główny:** Computers in Human Behavior, 140 pkt wg wykazu 2024; **alternatywa:** International Journal of Human-Computer Studies, 140 pkt; **rezerwa:** Current Psychology, 70 pkt. Wysyłka wymaga wyników eksperymentalnych, prerejestracji i aktualnej kontroli wymogów redakcji.

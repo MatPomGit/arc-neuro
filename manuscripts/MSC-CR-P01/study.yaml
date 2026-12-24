@@ -1,10 +1,8 @@
-# Structured prospective concept record, not a complete protocol from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
-# Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
 {
   "schema_version": 1,
   "paper_id": "MSC-CR-P01",
   "study_type": "empirical",
-  "research_question": "Czy forma retoryczna zmienia kontrast diagnostyczności w osądzie wystarczalności przesłanek?",
+  "research_question": "Czy prefiks tekstu w stylu LLM zmienia kontrast osądu wystarczalności jawnych dowodów liczbowych względem progu 75%?",
   "hypotheses": [
     {
       "id": "H1",
@@ -13,10 +11,10 @@
     }
   ],
   "design": {
-    "type": "Plan czynnikowy manipulujący niezależnie jakością dowodów i perswazyjnością języka LLM. Kandydacko 48 rodzin × 4 warianty, 24 próby/osobę, 6/komórkę; jedna wersja rodziny/osobę. Odrębny pilotaż 20.",
+    "type": "Jedna sesja online; statyczny bank 48 rodzin × 4 warianty, 24 próby/osobę, 6/komórkę; jedna wersja rodziny/osobę; niezależna kwalifikacja A/B/C.",
     "unit_of_analysis": "próba w obrębie uczestnika",
     "population": "dorośli",
-    "sample_size": null
+    "sample_size": "Odrębny pilotaż 20 (wykonalność); najmniejsza wielokrotność 20 po kwalifikacji mocy, precyzji i odpływu; nie ustalono N głównego."
   },
   "outcomes": {
     "primary": {
@@ -24,15 +22,34 @@
       "unit": "różnica różnic prawdopodobieństw",
       "definition": "Kontrast wysokiej i niskiej jakości dowodu w uznaniu wystarczalności, retoryka perswazyjna minus neutralna."
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Trafność względem klucza",
+        "definition": "proporcja poprawnych osądów; eksploracyjny kontrast interakcji, PU i mianownik, bez potwierdzającego testu."
+      },
+      {
+        "name": "Akceptacja konkluzji",
+        "definition": "proporcja akceptacji; eksploracyjny kontrast interakcji, PU i mianownik, bez potwierdzającego testu."
+      },
+      {
+        "name": "Deklarowana szansa wystarczalności",
+        "definition": "0–100 przeskalowane do 0–1; eksploracyjny kontrast interakcji, PU i mianownik, bez potwierdzającego testu."
+      },
+      {
+        "name": "Brier",
+        "definition": "średni kwadrat różnicy szansy i klucza; eksploracyjny kontrast interakcji, PU i mianownik, bez potwierdzającego testu."
+      }
+    ]
   },
   "analysis": {
     "methods": [
       "model czynnikowy z interakcją i zaślepionym kodowaniem jakości dowodów",
       "Wybrano główny kontrast interakcji jakości dowodu i retoryki: różnica czułości osądu na diagnostyczność przesłanek przy formie perswazyjnej i neutralnej. Wynik binarny to odpowiedź uczestnika: 1 = wystarczający, 0 = niewystarczający; niezależny klucz definiuje prawidłową ocenę, nie wartość odpowiedzi; prawdziwość twierdzenia pozostaje osobną zrównoważoną cechą. Estymand na skali różnic prawdopodobieństw: (p wysokiej jakości minus p niskiej jakości) dla retoryki perswazyjnej minus analogiczny kontrast dla neutralnej. Hipoteza dwustronna, bez założenia kierunku. Trafność względem klucza, akceptacja twierdzenia, pewność i Brier wtórne. Brier: średni kwadrat różnicy między osobno zebraną deklarowaną szansą wystarczalności dowodu (0–100 przeskalowane do 0–1) a binarnym niezależnym kluczem wystarczalności. Brak deklaracji nie zastępuje się odpowiedzią binarną; raportować mianownik. Randomizacja 2 × 2 na próbach, kontrbalansowanie treści, jedna wersja danego twierdzenia na osobę. Niezależni oceniający sprawdzają rozdzielność manipulacji i zrozumiałość. GLMM z interceptami osób i twierdzeń, marginalna standaryzacja; bootstrap uczestników dla wnioskowania warunkowego względem banku. Symulacja docelowego kontrastu, pilotaż 20 osób i końcowe N wielokrotności 20 przed zamrożeniem; brak podstaw do przyjęcia wielkości efektu z badań perswazji.",
-      "Kandydackie progi kwalifikacji treści i równoważności, GLMM z marginalizacją, bootstrap osób 2000, MNAR, symulacja N 80–400 i zagęszczenie co 20; szczegóły w main.tex. Bez wykonania."
+      "Kandydackie progi kwalifikacji treści i równoważności, GLMM z marginalizacją, bootstrap osób 2000, MNAR, symulacja N 80–400 i zagęszczenie co 20; szczegóły w main.tex. Bez wykonania.",
+      "Badanie ma formę jednej sesji online z dorosłymi i wykorzystuje wyłącznie statyczny bank 48 rodzin × 4 warianty, przypięty wersją oraz SHA-256 po niezależnej kwalifikacji A/B/C. Nie wymaga aktywnego LLM, płatnego API, EEG ani budowy dedykowanej aplikacji; prosty formularz zapisuje 24 próby na osobę. Dobrowolna rekrutacja nie jest powiązana z ocenianiem studentów. Pilotaż 20 odrębnych osób służy wykonalności, nie szacowaniu efektu. Najmniejszą próbę główną (wielokrotność 20) wybiera się po uzasadnieniu SESOI oraz kwalifikacji mocy, precyzji i pokrycia. Prosty kontrast średnich ryzyk na poziomie uczestnika z równą rotacją i przedziałem klastrowanym po osobie jest kandydatem; GLMM pozostaje odniesieniem i analizą wrażliwości po kwalifikacji. Jeśli pokrycie, obciążenie i zgodność estymandu nie przejdą niezależnej symulacji, pozostaje GLMM, o ile sam spełni bramki; w przeciwnym razie projekt ogranicza się lub odracza.",
+      "Bank wyłącznie próg 75%, 50–55/80–85%; kwalifikacja C: dolne 95% PU R w obu D ≥0,5; całe PU D w obu R dla perswazyjności i R w obu D dla zrozumiałości w ±0,3. A/B osobno. Pilotaż ≥18/20 kończy, ≥90% zapisanych, trafność 0,50–0,95 i ≥3 osoby z błędem w każdej komórce; rewizja lub DEFER. Bez wyników."
     ],
-    "validation": "Prospektywna koncepcja: Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu. Estymand wybrano projektowo; hipotezy, liczebność, reguły jakości i protokół nie są zatwierdzone ani zamrożone. Wymagana kwalifikacja metod i źródeł."
+    "validation": "Prospektywny tytuł roboczy: Forma retoryczna a osąd wystarczalności dowodu przy jawnym progu decyzyjnym. Estymand wybrano projektowo; hipotezy, liczebność, reguły jakości i protokół nie są zatwierdzone ani zamrożone. Wymagana kwalifikacja metod i źródeł."
   },
   "evidence": {
     "empirical_results": "not_available",

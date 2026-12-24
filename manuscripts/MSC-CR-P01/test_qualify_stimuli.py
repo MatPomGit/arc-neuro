@@ -1,5 +1,5 @@
 import unittest
-from qualify_stimuli import summarize, contrasts, bootstrap_contrasts
+from qualify_stimuli import summarize, contrasts, bootstrap_contrasts, simple_interval_gate, _contrasts
 
 
 class SyntheticTests(unittest.TestCase):
@@ -52,6 +52,21 @@ class SyntheticTests(unittest.TestCase):
         extra = dict(self.rows[0], family="F02")
         self.assertEqual(summarize(self.rows + [extra])["qualification"],
                          "NOT_EVALUATED")
+
+    def test_simple_interval_gate_counterexample(self):
+        def exact(means):
+            return {"status": "CONDITIONAL_DIAGNOSTIC",
+                    "intervals": {k: [v, v] for k, v in _contrasts(means).items()}}
+        good = exact([3, 4, 3, 4])
+        clear = exact([5, 5, 5, 5])
+        reversed_effect = exact([2, 5, 4, 3])
+        self.assertEqual(_contrasts([2, 5, 4, 3])["rhetoric"], 1)
+        self.assertEqual(_contrasts([2, 5, 4, 3])["diagnosticity"], 0)
+        self.assertFalse(simple_interval_gate(reversed_effect, clear))
+        self.assertTrue(simple_interval_gate(good, clear))
+        self.assertFalse(simple_interval_gate(good, None))
+        self.assertFalse(simple_interval_gate(good, exact([5, 5.4, 5, 4.6])))
+        self.assertEqual(summarize(self.rows)["qualification"], "NOT_EVALUATED")
 
 
 class BootstrapTests(unittest.TestCase):
