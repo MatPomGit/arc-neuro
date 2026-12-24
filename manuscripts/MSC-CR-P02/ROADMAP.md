@@ -50,3 +50,5 @@ Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex o
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+2026-12-24: exact CI 51499478646 PASS. Rachunek niezależnych braków 24 pozycji: q=0,5/1/2% daje 11,33/21,43/38,42% braków wyniku sesji. Python potwierdził wartości. Osobno modelować odpływ wizyt i ubytki pozycji; brak oszacowania rzeczywistej utraty lub mocy. T02 READY, T03 BLOCKED.
