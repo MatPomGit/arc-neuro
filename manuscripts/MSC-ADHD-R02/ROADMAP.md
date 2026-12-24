@@ -63,6 +63,10 @@ Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszuki
 **E5:** CSV 56/56 (50 REPORTED, 6 NOT_ASSESSED). [Zależność raportów](analysis/README.md#t03-zależność-raportów-neurofeedbacku-2026-12-03): POSSIBLE_OVERLAP. T03 BLOCKED: korpus, niezależna ocena, dokładne mapowanie prób. T04 BLOCKED.
 
 
+### Audyt dostępu T03 (2026-12-24)
+
+[Raport częściowy](analysis/search_access_audit.md), commit `876df4bbf3be0a2dca754a46fc1b06329cde014b`: brak kompletnego checkpointu w kontrolowanym drzewie manuskryptu, pusty rejestr wyszukiwania, trzy zgłoszone pary DOI–PMID wymagające niezależnej weryfikacji. Brak surowych odpowiedzi i liczebności; dostęp UNAVAILABLE, nie zero. Odbiór PARTIAL; T03 BLOCKED do uzyskania reprodukowalnego korpusu i niezależnej kwalifikacji. T04–T06 bez zmian.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Zakres:** przegląd. Bramka wejściowa: T06; jednoznaczne źródła i selekcja, typy torów EEG oraz granice wnioskowania. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
