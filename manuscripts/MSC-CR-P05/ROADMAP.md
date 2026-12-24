@@ -11,7 +11,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 | T05 | Oszacować różnice rozwojowe z kontrolą doświadczenia AI i bez nadinterpretacji przyczynowej. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, opracować kandydackie pozycje i niezależny klucz, unikając efektu sufitu; następnie kwalifikować DIF i pełny model z ustalonym wsparciem. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, opracować datowaną propozycję zmiany rodzaju pracy na benchmark wspólnego wsparcia i selektywności, przed nową symulacją ustalić scenariusze i porównywane estymatory. Pierwotne badanie rozwojowe odroczone; nie zmieniać hipotezy ani bramek bez jawnej rewizji.
 
 ## T01. Macierz dowodów i decyzja, 2026-12-04
 
@@ -67,3 +67,9 @@ Analiza braków: surowe ryzyko w komórce ograniczono przez n/(d+m) i (n+m)/(d+m
 | Różna, SD=0,8; 10% MCAR | 1 | 84 | 406 | 646 | 823 |
 
 Liczby oznaczają replikacje z pełnym wsparciem banku z 1000. W ostatnim scenariuszu przy N=300 dolna granica Wilsona wyniosła 0,798, a kwantyl 5% najmniejszej liczby obserwacji w komórce pozycja×grupa×porada wyniósł 0 mimo ok. 400 obserwacji w najmniej licznej całej komórce. Kwantyl 95% największej szerokości granic surowego S przy brakach wyniósł 0,225. Nie kwalifikowano mocy ani inwariancji; najpierw dostosować trudność banku bez doboru na danych końcowych, nie zwiększać automatycznie N. Ekran nie obejmuje generowania Z, dopasowania GLMM ani minimalnych progów liczebności. Python 3.12.16/NumPy 2.3.5, 14/14 testów PASS (5 nowych, niezależna kwadratura i zgodność z surowym trial_support). SHA-256 JSON `cad58966336a467199f50eed25cb097db7709a77af185c0f0363fd630488b93f`. Powtórzenie identyczne bajtowo. T02 READY, T03 BLOCKED, PROSPECTIVE.
+
+## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+**Wybór: artykuł metodologiczny o wspólnym wsparciu i selektywności polegania na poradach AI; badanie rozwojowe DEFER.** Pełne porównanie 3 grup wieku wymaga kwalifikacji DIF, 60 osób w pilotażu i osobnych zgód; nawet 300/grupę dało 823/1000 pełnego wsparcia w niekorzystnym scenariuszu, dolna Wilson 0,798, granice braków p95 0,225. Nie zwiększać mechanicznie N, nie zamieniać dzieci na dorosłych pod tym samym pytaniem. Dane wtórne tylko gdy zawierają początkową decyzję, poprawność porady, końcową decyzję, wiek i porównywalny bank. Przed zmianą kierunku zapisać rewizję rodzaju pracy; wykorzystać ekran 20 000 badań, wygenerować Z przy tych samych S i różnych c/e, porównać naiwne uśrednianie zmian z warunkową selektywnością i marginalną standaryzacją wspólnego banku przy heterogeniczności, DIF i brakach. Raportować bias, pokrycie, błąd I, odsetek niewspartych komórek; niezależne seedy. Wyłącznie własności metody i granice identyfikacji, nie rozwój dzieci. Jeśli wkład odrębny niepotwierdzony, HOLD zamiast kolejnej publikacji. [ADEMP](https://doi.org/10.1002/sim.8086).
+
+Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
