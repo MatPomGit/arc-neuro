@@ -217,3 +217,68 @@ AND
 ```
 
 Kontrola tekstowa: dodano obie frazy do Title i Abstract pierwszego bloku; pozostałe bloki bez zmian. 24 unikalne terminy, 48 wystąpień pól, dwa AND. Zachowano historię v0.2. Zapis jest projektem logicznym, nie zweryfikowaną składnią parsera ACM. Zakres kolekcji ACM DL/Guide, dostęp i parser NOT_VERIFIED; wykonanie i eksport NOT_RUN. Migracja v0.3: 6/6 baz. T02 PARTIAL.
+
+## E1.7 — audyt v0.3 (2026-12-24)
+
+Na HEAD b0651ee38c1ee7050291951d8bc2850578ceb8ad porównano sześć ostatnich bloków zapytań z PubMed v0.3: rozdzielenie AND, normalizacja pól i nawiasów, kontrola przynależności terminów do każdego bloku i ich krotności. Wynik:
+
+```json
+[
+  {
+    "db": "PubMed",
+    "blocks": [
+      9,
+      5,
+      10
+    ],
+    "pass": true
+  },
+  {
+    "db": "PsycINFO",
+    "blocks": [
+      9,
+      5,
+      10
+    ],
+    "pass": true
+  },
+  {
+    "db": "Scopus",
+    "blocks": [
+      9,
+      5,
+      10
+    ],
+    "pass": true
+  },
+  {
+    "db": "WoS",
+    "blocks": [
+      9,
+      5,
+      10
+    ],
+    "pass": true
+  },
+  {
+    "db": "IEEE",
+    "blocks": [
+      9,
+      5,
+      10
+    ],
+    "pass": true
+  },
+  {
+    "db": "ACM",
+    "blocks": [
+      9,
+      5,
+      10
+    ],
+    "pass": true
+  }
+]
+```
+
+144/144 przypisań unikalnych terminów do baz, 18/18 bloków, 264 wystąpienia terminów łącznie. Kontrola tekstowa nie sprawdza semantyki parserów ani pełnego drzewa logicznego. Wykonanie kwerend i formalna selekcja NOT_RUN. T02 PARTIAL.
