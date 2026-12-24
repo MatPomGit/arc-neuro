@@ -8,15 +8,15 @@
   "hypotheses": [],
   "design": {
     "type": "Simulation across P/PI/PID, context-only and autoregressive generators, with required ARX/state-space, nonlinear saturation and regime-switching extensions. Vary length, observation interval, measurement noise, missingness, feedback strength and clipping. Contiguous 60/20/20 development split; causal history crosses boundaries.",
-    "unit_of_analysis": "Independent seed triad (fit, validation and final test) in the prospective design; individual trajectory in the historical development grid.",
+    "unit_of_analysis": "Independently generated trajectory (current simulation_protocol.yaml confirmatory design). Independent fit/validation/final seed triads are a separate development calibration and candidate extension; final replication unit awaits protocol revision and freeze.",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
       "name": "Generating-family recovery probability",
-      "unit": "proportion of attempted independent seed triads",
-      "definition": "Nominal family recovery with failures counted as unsuccessful; effective-order recovery reported separately."
+      "unit": "proportion of attempted independent trajectories under current protocol",
+      "definition": "Nominal family recovery with failures counted as unsuccessful; effective-order recovery reported separately. For the independent-role development benchmark, report recovery per attempted seed triad, not per trajectory; no change to the authoritative confirmatory design."
     },
     "secondary": []
   },
@@ -27,7 +27,7 @@
       "One-step conditional prediction given observed history, no future-dependent preprocessing; recursive multistep rollout not implemented.",
       "Intermediate six-cell calibration (10,200 attempted triads) is development evidence only; no interval method qualified. Retain all failed attempts, use conditional paired-loss estimates only with explicit denominators. Fixed larger calibration retains six cells, 3200 reference and 800 x 20 calibration attempts per cell; 999 bootstrap draws and independent seed registry; NOT_RUN."
     ],
-    "validation": "Design structure frozen but numerical grid and confirmatory equivalence rules pending. Prior stress test is motivation only; no human mechanism claims. Require configuration hash, source commit, environment and output checksums."
+    "validation": "Existing contiguous design structure is partially frozen; any adoption of independent roles for the final benchmark requires explicit prospective protocol reconciliation and freeze. Numerical grid and confirmatory equivalence rules pending. Prior stress test is motivation only; no human mechanism claims. Require configuration hash, source commit, environment and output checksums."
   },
   "evidence": {
     "empirical_results": "not_available",

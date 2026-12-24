@@ -6,9 +6,9 @@
 
 **Przedmiot:** Identyfikowalność modeli dynamiki regulacji w syntetycznych trajektoriach.
 
-- **Proponowany wynik główny:** Odsetek odzyskanych nominalnych rodzin na wszystkich rozpoczętych triadach, niepowodzenie liczone jako brak odzyskania; osobno odsetek warunkowy i liczebność par.
+- **Proponowany wynik główny:** Odsetek odzyskanych nominalnych rodzin na wszystkich rozpoczętych niezależnych trajektoriach według aktualnego simulation_protocol.yaml. W rozwojowej kalibracji ról fit/validation/test jednostką jest triada; niepowodzenie liczone jako brak odzyskania, osobno wynik warunkowy i liczebność par. Wybór jednostki dla finalnego rozszerzenia wymaga prospektywnej rewizji i zamrożenia protokołu.
 - **Zakres i odrębność:** Samodzielna praca symulacyjna o identyfikowalności; nie wnioskuje o mechanizmach psychologicznych ani nie wymaga uczestników.
-- **Metodologia:** generator i rozdzielenie fit/validation/test zgodnie z simulation_protocol.yaml. Rozliczenie MCSE, niepowodzeń, near-ties i rozkładów strat; zachowane negatywne wyniki kalibracji 10 200 triad. Pełny plan i dowody w ROADMAP.md; brak kwalifikacji metody CI i zamrożenia protokołu.
+- **Metodologia:** generator i ciągły podział 60/20/20 zgodnie z aktualnym simulation_protocol.yaml; odrębne role fit/validation/test z niezależnymi trajektoriami zastosowano w rozwojowym rozszerzeniu i kalibracji, nie w zamrożonym protokole końcowym. Rozliczenie MCSE, niepowodzeń, near-ties i rozkładów strat; zachowane negatywne wyniki kalibracji 10 200 triad. Pełny plan i dowody w ROADMAP.md; brak kwalifikacji metody CI i zamrożenia protokołu.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
 ## Stanowisko badawcze
