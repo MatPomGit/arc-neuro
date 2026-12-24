@@ -5,7 +5,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować dyfuzję norm językowych, ekspozycję na AI i jednostkę sieciową; odróżnić wpływ od homofilii. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO dla symulacji) |
-| T02 | Zbudować symulację sieci z kontrolowanym wpływem i wspólną ekspozycją; porównać modele zerowe. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | READY |
+| T02 | Zbudować symulację sieci z kontrolowanym wpływem i wspólną ekspozycją; porównać modele zerowe. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL |
 | T03 | Po GO ocenić legalne dane lub zatwierdzony eksperyment; raportować wrażliwość na topologię, zależność i alternatywne mechanizmy. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
@@ -37,6 +37,22 @@ Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex o
 
 2026-12-22: formalizacja modelu i kontrastu, jawna kandydacka siatka ER/WS/SBM oraz plan precyzji MC i kontroli mechanizmów. T02 READY do implementacji i testów; bez wyników ani zmiany statusu.
 
+
+## T02. Dowody implementacji (2026-12-24)
+
+PR #215, zweryfikowany HEAD przed aktualizacją roadmapy: `d41c738124d40a219cb303775132cd2f11f9641a`.
+
+| Artefakt | Zakres | Stan |
+| --- | --- | --- |
+| analysis/simulation.py | Synchroniczna aktualizacja binarna | SOURCE_WRITTEN |
+| analysis/topology.py | ER, WS, SBM | SOURCE_WRITTEN |
+| analysis/paired.py | Rozdzielone strumienie, wspólne losowania, ekspozycja grupowa i parametry homofilii | SOURCE_WRITTEN |
+| analysis/metrics.py | Kontrasty adopcji i różnicy grupowej | SOURCE_WRITTEN |
+| analysis/precision.py | Plan replikacji, przedział t, osiągnięta precyzja | SOURCE_WRITTEN |
+| analysis/runner.py | Rozdzielenie faz planistycznej i właściwej | SOURCE_WRITTEN |
+| tests/test_simulation.py, test_topology.py, test_paired.py, test_metrics.py, test_precision.py, test_runner.py | 30 metod testowych | SOURCE_WRITTEN |
+
+Zapis kodu potwierdzony zdalnie. Brak dowodu wykonania pełnego zestawu testów dla wskazanego HEAD; workflow #1525 ostatnio QUEUED. Do odbioru: wykonanie testów, weryfikacja SciPy, jawna konfiguracja scenariuszy i protokół odtwarzania, kontrola modeli zerowych. Parametry homofilii pozostają kandydackie. Nie wykonano właściwych eksperymentów ani nie uzyskano wyników naukowych. T02 PARTIAL; T03, T04 i ścieżka publikacyjna pozostają BLOCKED.
 
 ## Ścieżka publikacyjna do zgłoszenia
 
