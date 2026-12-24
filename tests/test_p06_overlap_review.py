@@ -79,3 +79,24 @@ class OverlapReviewTests(unittest.TestCase):
     def test_mismatched_reviews(self):
         with self.assertRaises(ValueError):
             review.agreement({"a": (0, 0)}, {"b": (0, 0)})
+
+    def test_malformed_csv_structure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "review.csv"
+            header = list(self.fields)
+            values = [self.rows[0][field] for field in header]
+            cases = [
+                ("missing header", header[:-1], values[:-1]),
+                ("extra header", header + ["extra"], values + [""]),
+                ("duplicate header", header[:-1] + [header[0]], values),
+                ("short row", header, values[:-1]),
+                ("long row", header, values + ["extra"]),
+            ]
+            for name, fields, row in cases:
+                with self.subTest(case=name):
+                    with path.open("w", encoding="utf-8", newline="") as stream:
+                        writer = csv.writer(stream)
+                        writer.writerow(fields)
+                        writer.writerow(row)
+                    with self.assertRaisesRegex(ValueError, "Invalid review (header|row width)"):
+                        review.load_review(path)
