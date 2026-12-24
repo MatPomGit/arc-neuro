@@ -66,3 +66,17 @@ AND
 ```
 
 Status DRAFT; parser, dopasowanie rekordów referencyjnych, wykonanie i eksport NOT_RUN. Różnice indeksowania, lematyzacji, fraz i wildcardów wymagają walidacji w rzeczywistym interfejsie. Nie jest to dowód pokrycia Web of Science. T02 PARTIAL. Następna translacja: IEEE Xplore.
+
+## IEEE Xplore — projekt translacji, 2026-12-24
+
+Roboczy projekt Command Search: pola Document Title i Abstract, bez dodatkowych filtrów. Zachowano wszystkie 22 terminy v0.2 (7+5+10), trzy bloki AND. Każdy termin występuje w obu polach.
+
+```text
+("Document Title":digital OR "Abstract":digital OR "Document Title":computer* OR "Abstract":computer* OR "Document Title":game* OR "Abstract":game* OR "Document Title":task* OR "Abstract":task* OR "Document Title":multitask* OR "Abstract":multitask* OR "Document Title":"go/no-go" OR "Abstract":"go/no-go" OR "Document Title":paradigm* OR "Abstract":paradigm*)
+AND
+("Document Title":perturbation* OR "Abstract":perturbation* OR "Document Title":interrupt* OR "Abstract":interrupt* OR "Document Title":error* OR "Abstract":error* OR "Document Title":stress* OR "Abstract":stress* OR "Document Title":challenge* OR "Abstract":challenge*)
+AND
+("Document Title":recover* OR "Abstract":recover* OR "Document Title":stabiliz* OR "Abstract":stabiliz* OR "Document Title":stabilis* OR "Abstract":stabilis* OR "Document Title":resumption OR "Abstract":resumption OR "Document Title":"return to baseline" OR "Abstract":"return to baseline" OR "Document Title":"post-error" OR "Abstract":"post-error" OR "Document Title":"post-interruption" OR "Abstract":"post-interruption" OR "Document Title":postinterruption OR "Abstract":postinterruption OR "Document Title":"sequence errors" OR "Abstract":"sequence errors" OR "Document Title":adjustment* OR "Abstract":adjustment*)
+```
+
+Status DRAFT; parser, limity długości i liczby operatorów/wildcardów, dopasowanie rekordów, wykonanie i eksport NOT_RUN. Dostęp NOT_VERIFIED. Jeśli interfejs odrzuci pełne zapytanie z powodu limitów, rozważyć rozłączne partie logiczne z sumą zbiorów i deduplikacją; nie usuwać terminów bez rejestru modyfikacji. Nie jest to dowód pokrycia IEEE Xplore. T02 PARTIAL. Następna translacja: ACM Digital Library.
