@@ -7,11 +7,11 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować lag, estymand sprzężenia, zakłócenia, częstotliwość pomiaru i granice identyfikacji. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO wyłącznie dla T02 syntetycznego) |
-| T02 | Porównać legalne zbiory wtórne; symulować braki i wrażliwość. Nowe ESM tylko po decyzji naukowej i zgodach. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (protokół i screening metadanych; brak symulacji) |
+| T02 | Porównać legalne zbiory wtórne; symulować braki i wrażliwość. Nowe ESM tylko po decyzji naukowej i zgodach. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (smoke 20/20 na scenariusz; kwalifikacja i wrażliwość otwarte) |
 | T03 | Ocenić predykcję poza próbą i przewidywania konkurencyjnych modeli; raportować ograniczenia inferencji. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, wykonać syntetyczny smoke test według istniejącego protokołu i domknąć mapowanie metadanych S1. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, ocenić braki implementacji względem planu i przygotować dalszą analizę wrażliwości. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 
@@ -47,3 +47,7 @@ Decyzja projektowa 2026-12-13: wybrano warunkowo ESM zamiast niezgodnych danych 
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## Diagnostyka T02 (2026-12-24)
+
+[Skrypt](analysis/aggregate.py), [wynik i manifest SHA256](analysis/diagnostic.txt). 20 replikacji na scenariusz, N=200, 14 dni × 4 pomiary, MCAR 25%, stały lag 3 h, syntetyczny M03, grupowy holdout i ridge logistic. Średnia Delta_B (SD): efekt 0: -0.0001288981 (0.0005530656); efekt 0.6: 0.0160892115 (0.0051335906). CI wykluczające zero: 2/20 i 18/20; średnia szerokość 0.001187902 i 0.021189706. Diagnostyka techniczna, nie estymacja mocy ani kwalifikacja N. Brak zmiennych lagów, MAR/MNAR, pełnej analizy wrażliwości, rzeczywistego M03 i zgód. T02 PARTIAL, PLANNED; T03 BLOCKED.
