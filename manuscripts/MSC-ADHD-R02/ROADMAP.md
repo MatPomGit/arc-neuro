@@ -76,3 +76,5 @@ Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszuki
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+Kontrola 2026-12-24: [pilotaż Lim 2023 i konflikt numeru rejestracji](analysis/README.md#kontrola-źródłowa-lim-i-wsp-2026-12-24), 16 nowych wierszy, bez formalnej inkluzji. Historyczny CI 51493227175, oba joby 13/13 testów i PDF PASS. T03 BLOCKED, dalsze bramki bez zmian.
