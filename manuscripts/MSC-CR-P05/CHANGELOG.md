@@ -11,3 +11,7 @@ Rozwinięto podstawy, operacjonalizację banku, porównywalność wieku, formaln
 ## 0.1.3 — 2026-12-24
 
 Wykonano syntetyczny ekran wspólnego wsparcia i uściślono stan analizy. Szczegóły [ROADMAP.md](ROADMAP.md); bez kwalifikacji GLMM, liczebności, zmiany statusu i zgód.
+
+## 0.2.0 — 2026-12-24
+
+Prospektywna rewizja zakresu na benchmark wspólnego wsparcia i selektywności. Ujednolicono manuskrypt, formalny plan, roadmapę i metadane. Pierwotny prospekt empiryczny DEFER ([migawka Git](https://github.com/MatPomGit/arc-neuro/tree/b1f56ee863c8a325df4067081013df4ec035552f/manuscripts/MSC-CR-P05)). Wyprowadzono przykład analityczny; dalsza symulacja nie została wykonana, status badań i zgód bez zmiany.

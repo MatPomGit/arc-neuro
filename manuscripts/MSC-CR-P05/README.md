@@ -1,4 +1,4 @@
-# MSC-CR-P05 — Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI
+# MSC-CR-P05 — Wspólne wsparcie i selektywność polegania na poradach AI
 
 **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
 
@@ -8,6 +8,8 @@
 
 Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
 
+Praca dotyczy benchmarku metodologicznego: wpływu trafności początkowej, wspólnego wsparcia banku i braków na estymację selektywności polegania na poradach AI. Pierwotny prospekt rozwojowy pozostaje odroczony [w historii Git](https://github.com/MatPomGit/arc-neuro/tree/b1f56ee863c8a325df4067081013df4ec035552f/manuscripts/MSC-CR-P05). Nie zebrano danych od uczestników.
+
 ## Strategia publikacyjna
 
-[Szczegółowy ranking czasopism](journal-targets.md) (22.11.2026): **Computers in Human Behavior** (140 pkt) jako cel główny, **Computers & Education** (200 pkt) jako ambitny cel wymagający ugruntowania edukacyjnego oraz **Applied Developmental Science** (70 pkt) jako alternatywa rozwojowa. Plan dotyczy projektu prospektywnego i nie oznacza wysłania manuskryptu.
+[Plan czasopism](journal-targets.md): dotychczasowy wybór wymaga ponownej weryfikacji dla artykułu metodologicznego. Preferowana ścieżka bez obowiązkowego APC. Nie zgłoszono artykułu.

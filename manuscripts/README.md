@@ -38,7 +38,7 @@ Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz
 - [MSC-CR-P01 — Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu](MSC-CR-P01/README.md)
 - [MSC-CR-P02 — Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI](MSC-CR-P02/README.md)
 - [MSC-CR-P04 — Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń](MSC-CR-P04/README.md)
-- [MSC-CR-P05 — Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI](MSC-CR-P05/README.md)
+- [MSC-CR-P05 — Wspólne wsparcie i selektywność polegania na poradach AI](MSC-CR-P05/README.md)
 - [MSC-CR-P06 — Krótka edukacja o AI a niezależność poznawcza](MSC-CR-P06/README.md)
 - [MSC-CR-P07 — Pewny ton pierwszej odpowiedzi LLM a bezkrytyczne przyjmowanie rekomendacji](MSC-CR-P07/README.md)
 - [MSC-CR-P08 — Naturalne prompty uczniów a ujawnianie założeń i jakość własnego uzasadnienia](MSC-CR-P08/README.md)

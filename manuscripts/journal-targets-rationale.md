@@ -25,9 +25,9 @@
 | MSC-CR-P04 | Computers in Human Behavior | Ramowanie porad AI i rozpoznawanie założeń |
 | MSC-CR-P04 | International Journal of Human-Computer Studies | Projektowanie prezentacji kontekstu w HCI |
 | MSC-CR-P04 | Current Psychology | Eksperyment psychologii osądu |
-| MSC-CR-P05 | Computers in Human Behavior | Kalibracja zaufania do AI i samodzielność osądu |
-| MSC-CR-P05 | Computers & Education | Kontekst edukacji, transfer umiejętności krytycznego myślenia |
-| MSC-CR-P05 | Applied Developmental Science | Silny wkład do badań rozwoju i porównywalność grup |
+| MSC-CR-P05 | Computers in Human Behavior | Metodologiczny benchmark selektywności, dopasowanie do ponownej weryfikacji |
+| MSC-CR-P05 | Computers & Education | Historyczny cel edukacyjny, DEFER |
+| MSC-CR-P05 | Applied Developmental Science | Historyczny cel rozwojowy, DEFER |
 | MSC-CR-P06 | British Journal of Educational Technology | AI literacy, edukacja i transfer samodzielnego osądu |
 | MSC-CR-P06 | Computers & Education | Rygorystyczna ewaluacja interwencji edukacyjnej |
 | MSC-CR-P06 | Computers in Human Behavior | Behawioralne skutki szkolenia o ograniczeniach AI |
