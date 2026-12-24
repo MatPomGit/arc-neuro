@@ -1,7 +1,7 @@
 """Synthetic-only vignette generator; independent of CA."""
 from itertools import product
 from bisect import bisect_right
-from math import log, sqrt
+from math import isfinite, log, sqrt
 from random import Random
 
 VIGNETTES = tuple(product((0, 1), repeat=3))
@@ -11,9 +11,19 @@ SCENARIOS = ("one", "rho50", "rho80", "rho95")
 RHO = {"rho50": 0.5, "rho80": 0.8, "rho95": 0.95}
 
 
-def generate(n, seed, scenario):
+def means(vignette, scenario):
+    """Fixed synthetic location design, shared by candidate scorers."""
+    context, support, freedom = vignette
+    if scenario == "one":
+        z = 0.4 * (support - freedom) + 0.1 * context
+        return z, -z
+    return (0.5 * support + 0.1 * freedom + 0.1 * context,
+            0.1 * support + 0.5 * freedom + 0.1 * context)
+
+
+def generate(n, seed, scenario, dif_shift=0.0):
     """Return synthetic person blocks; context, support, freedom coded 0/1."""
-    if n < 4 or scenario not in SCENARIOS:
+    if n < 4 or scenario not in SCENARIOS or not isfinite(dif_shift):
         raise ValueError("Invalid sample size or scenario")
     rng = Random(seed)
     ids = list(range(n))
@@ -29,20 +39,18 @@ def generate(n, seed, scenario):
         rng.shuffle(order)
         rows = []
         for context, support, freedom in order:
-            if scenario == "one":
-                z = u + 0.4 * (support - freedom) + 0.1 * context
-                states = (z, -z)
-            else:
-                states = (u + 0.5 * support + 0.1 * freedom + 0.1 * context,
-                          a + 0.1 * support + 0.5 * freedom + 0.1 * context)
+            m_c, m_a = means((context, support, freedom), scenario)
+            states = (u + m_c, (-u if scenario == "one" else a) + m_a)
             responses = []
             for j, loading in enumerate(LOADINGS):
                 p = min(max(rng.random(), 1e-15), 1 - 1e-15)
                 latent = loading * states[j // 3] + log(p / (1 - p))
-                responses.append(1 + bisect_right(THRESHOLDS, latent))
+                # Shift all thresholds of a single item in context 1.
+                shift = dif_shift if context == 1 and j == 0 else 0.0
+                responses.append(1 + bisect_right(THRESHOLDS, latent - shift))
             rows.append({"vignette": (context, support, freedom),
                          "responses": responses})
         people.append({"person": i, "split": "train" if i in train else "test",
                        "rows": rows})
     return {"synthetic": True, "seed": seed, "scenario": scenario,
-            "n": n, "people": people}
+            "n": n, "people": people, "dif_shift": dif_shift}
