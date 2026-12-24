@@ -34,6 +34,6 @@ def run(effect, seed):
         return c,loss(te,p)
     c0,b0=fit(4); c1,b1=fit(5); d=b0-b1
     boot=d[rng.integers(len(d),size=(2000,len(d)))].mean(axis=1)
-    return dict(seed=seed,effect=effect,train_windows=len(tr),test_windows=len(te),test_people=len(d),test_people_excluded=n-len(train_people)-len(d),train_people_excluded=len(train_people)-len(np.unique(g[tr])),brier_base=float(b0.mean()),brier_aug=float(b1.mean()),delta_b=float(d.mean()),ci=np.quantile(boot,[.025,.975]).tolist(),C=[c0,c1])
+    return dict(seed=seed,effect=effect,train_windows=len(tr),test_windows=len(te),test_people=len(d),test_people_excluded=n-len(train_people)-len(d),train_people_excluded=len(train_people)-len(np.unique(g[tr])),brier_base=float(b0.mean()),brier_aug=float(b1.mean()),delta_b=float(d.mean()),relative_delta_b=float(d.mean()/b0.mean()) if b0.mean()>0 else None,ci=np.quantile(boot,[.025,.975]).tolist(),C=[c0,c1])
 if __name__=='__main__':
     print(json.dumps(dict(synthetic=True,replicate=0,python=platform.python_version(),numpy=np.__version__,sklearn=sklearn.__version__,results=[run(0,20261224),run(.6,20261224)]),indent=2,sort_keys=True))
