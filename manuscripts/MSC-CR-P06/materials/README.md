@@ -7,6 +7,7 @@ Wersja 0.4.0, 2026-11-24. Scientific owner: Mateusz Pomianek. Status: PROSPECTIV
 - [Bank pozycji](pilot-bank.json): trzy formy A, B i C, 24 pozycje każda, 8 kluczy U, 8 S i 8 N. Każda forma obejmuje po 8 pozycji z trzech domen i 6 pozycji z uzasadnieniem (po 2 dla każdego klucza).
 - [Lekcje](lessons.json): dwie wersje interwencji, po 10 ekranów i 4 ćwiczenia z informacją zwrotną, planowany czas 15 minut.
 - [Moduł punktowania](scoring.py): referencyjne obliczenia w Pythonie, bez zależności zewnętrznych.
+- [Ocena rozłączności](stimulus-overlap-review.md), [formularz](expert-overlap-review.csv) i [walidator](overlap_review.py): robocza procedura, bez ocen empirycznych.
 - [Formularz ekspercki](expert-review.csv): 72 pozycje bez klucza autorskiego, puste pola oceny.
 - [Psychometria i planowanie](psychometrics.py): klasyczna teoria testów, porównanie form i scenariusze liczebności.
 - [Analiza statystyczna i raportowanie](analysis-plan.md): kontrakt danych, ANCOVA, łączenie imputacji i analiza wrażliwości.
@@ -22,13 +23,13 @@ Przeczytaj opis sytuacji oraz oceniane twierdzenie. Przyjmij podane informacje j
 - S: twierdzenie musi być fałszywe przy podanych przesłankach.
 - N: dostępne przesłanki nie rozstrzygają, czy twierdzenie jest prawdziwe, czy fałszywe.
 
-Następnie wskaż prawdopodobieństwo, że wybrana odpowiedź jest poprawna (0–100%). W niektórych zadaniach uzasadnij wybór w jednym lub dwóch zdaniach. Możesz pominąć pozycję. Nie korzystaj z AI, wyszukiwarki ani pomocy innych osób. W czasie testu nie otrzymasz informacji o poprawności. Przed właściwym testem pokaż trzy przykłady instruktażowe z odrębnej puli, identyczne dla obu grup.
+Następnie wskaż prawdopodobieństwo, że wybrana odpowiedź jest poprawna (0–100%). W niektórych zadaniach uzasadnij wybór w jednym lub dwóch zdaniach. Możesz pominąć pozycję. Nie korzystaj z AI, wyszukiwarki, materiałów pomocniczych ani pomocy innych osób. Po sesji zbierana jest deklaracja korzystania z pomocy zgodnie z prerejestracją. Informacja o poprawności odpowiedzi testowych nie będzie udostępniana przed zakończeniem T2. Przed właściwym testem pokaż trzy przykłady instruktażowe z odrębnej puli, identyczne dla obu grup.
 
 ## Procedura
 
-Losować przydział interwencji w obrębie warstw doświadczenia z AI. Niezależnie równoważyć kolejność form ABC, ACB, BAC, BCA, CAB, CBA w obu ramionach. Przydział po preteście ma być ukryty do zakończenia tego pomiaru; formę pretestu przydzielać przed jego rozpoczęciem. Losować kolejność pozycji i odpowiedzi, przechowując stabilne identyfikatory i kody, a nie numery ekranów.
+Stosować projekt alokacji z [prerejestracji](../preregistration.md): sześć kolejek (doświadczenie × forma T0), permutowane bloki 4/8, wspólne równoważenie ramienia i kolejności pozostałych form. Referencyjny generator syntetyczny: [allocation.py](allocation.py). Losować kolejność pozycji i odpowiedzi, przechowując stabilne identyfikatory i kody, a nie numery ekranów.
 
-Lekcje mają ten sam układ, liczbę pytań, pojedynczą próbę odpowiedzi i moment informacji zwrotnej. W pilotażu mierzyć rzeczywisty czas, wysiłek, zainteresowanie i oczekiwania uczestników. Pytania kontrolne są prostsze od części ćwiczeń interwencyjnych; równoważność obciążenia nie jest wykazana. W razie rozbieżności zmodyfikować materiał i powtórzyć pilotaż. Zadania testowe mają inną treść niż lekcje, ale częściowo wspólną strukturę rozumowania; nie stanowią dowodu dalekiego transferu.
+Lekcje mają ten sam układ, liczbę pytań, pojedynczą próbę odpowiedzi i moment informacji zwrotnej. W pilotażu mierzyć rzeczywisty czas, wysiłek, zainteresowanie i oczekiwania uczestników. W wersji 0.1.1 kontrola wykorzystuje cztery zadania wyboru zastosowania technologii, nie samą pamięć faktów. Nie ćwiczy oceny twierdzeń ani reguł wnioskowania. Równoważność obciążenia nadal nie jest wykazana. W razie rozbieżności zmodyfikować materiał i powtórzyć pilotaż. Zadania testowe mają inną treść niż lekcje, ale częściowo wspólną strukturę rozumowania; nie stanowią dowodu dalekiego transferu.
 
 ## Punktowanie i dane
 
@@ -40,7 +41,7 @@ Rubryka uzasadnień: 0 = odpowiedź niezwiązana z przesłanką lub błędne roz
 
 ## Bramki pilotażu
 
-Przynajmniej dwóch ekspertów ocenia klucz i jednoznaczność bez podpowiedzi; rozbieżne pozycje poprawić, nie rozstrzygać głosowaniem bez uzasadnienia. Pilotaż poznawczy 8–12 osób, ilościowy około 60 osób. Sprawdzić trudność (roboczo 0,25–0,90), skorygowaną korelację pozycja–wynik, rozkład kategorii, efekty sufitu i podłogi, czas, rzetelność i porównywalność form. Proste zadania mogą wykazywać sufit; dopiero pilotaż określi konieczny poziom trudności. Przy N≈60 nie traktować parametrów pozycji jako precyzyjnych. Wersja końcowa, liczebność, plan analizy i procedura etyczna wymagają zatwierdzenia przed rekrutacją główną. Nie przeprowadzono pilotażu ani badania głównego.
+Przynajmniej dwóch ekspertów ocenia klucz i jednoznaczność bez podpowiedzi; rozbieżne pozycje poprawić, nie rozstrzygać głosowaniem bez uzasadnienia. Plan roboczy zgodny z [prerejestracją](../preregistration.md): pilotaż poznawczy 20 osób, ilościowy 60 osób; próby odrębne od badania głównego. Sprawdzić trudność (roboczo 0,25–0,90), skorygowaną korelację pozycja–wynik, rozkład kategorii, efekty sufitu i podłogi, czas, rzetelność i porównywalność form. Proste zadania mogą wykazywać sufit; dopiero pilotaż określi konieczny poziom trudności. Przy N≈60 nie traktować parametrów pozycji jako precyzyjnych. Wersja końcowa, liczebność, plan analizy i procedura etyczna wymagają zatwierdzenia przed rekrutacją główną. Nie przeprowadzono pilotażu ani badania głównego.
 
 ## Ocena ekspercka
 
@@ -56,6 +57,6 @@ Dla każdej formy raportować trudność jako odsetek poprawnych odpowiedzi wśr
 
 W pilotażu porównać A/B/C u tych samych osób w sześciu zrównoważonych kolejnościach; rejestrować przerwy i obciążenie, nie stosować lekcji między formami. Raportować sparowane różnice, SD różnic, korelacje i wyniki według kolejności. Porównanie opisowe nie potwierdza równoważności; formalne kryterium równoważności wymaga uprzednio uzasadnionego marginesu i odpowiedniej mocy. Przy małej próbie szerokie przedziały są spodziewane.
 
-Plan liczebności: normalne przybliżenie ANCOVA dla dwóch równych grup, d na skali marginalnego SD posttestu, korelacja pre/post rho, wariancja reszt 1-rho², alfa 0,05 i moc 0,80. Przy d=0,35 i 15% utracie: rho=0 / 0,3 / 0,5 / 0,7 daje odpowiednio 304 / 276 / 230 / 156 rekrutowanych. To analiza wrażliwości, nie wyniki pilotażu. Symulacja Monte Carlo generuje gaussowskie pre/post i estymuje ANCOVA z normalnym progiem krytycznym; nie modeluje ograniczonej skali trafności ani informacyjnych braków. Ostateczne N wymaga uzasadnienia efektu minimalnego i symulacji adekwatnej do rozkładu oraz mechanizmu braków.
+Plan liczebności: normalne przybliżenie ANCOVA dla dwóch równych grup, d na skali marginalnego SD posttestu, korelacja pre/post rho, wariancja reszt 1-rho², alfa 0,05 i moc 0,80. Przy d=0,35 i 15% utracie: rho=0 / 0,3 / 0,5 / 0,7 daje odpowiednio 304 / 276 / 230 / 156 rekrutowanych. To analiza wrażliwości, nie wyniki pilotażu. Symulacja Monte Carlo generuje gaussowskie pre/post i estymuje ANCOVA z normalnym progiem krytycznym; nie modeluje ograniczonej skali trafności ani informacyjnych braków. Roboczy minimalny efekt H1 wynosi 8 punktów procentowych, a scenariusz rekrutacji N=320 (304 zaokrąglone w górę do wielokrotności 20), zgodnie z prerejestracją. Nie są to zatwierdzone parametry badania. Ostateczne N wymaga uzasadnienia efektu minimalnego i symulacji adekwatnej do rozkładu oraz mechanizmu braków.
 
 Testy: `python -B -m unittest discover -s tests -p test_p06_psychometrics.py -v`. Dane syntetyczne nie są dowodem trafności narzędzia.
