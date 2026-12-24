@@ -4,6 +4,8 @@
 
 ## Projekt badania
 
+**Tytuł roboczy:** Forma retoryczna a osąd wystarczalności dowodu przy jawnym progu decyzyjnym. Bank 75%, zakresy 50–55/80–85%, prefiksy; nie mierzy ogólnej argumentacji ani reakcji aktywnego LLM. Bramka C: sześć prostych kontrastów i PU (qualification.md), nie średnie efekty; oddzielnie A/B. Pilotaż ≥18/20 ukończonych, ≥90% odpowiedzi, trafność 0,50–0,95 i ≥3 osoby z błędem w każdej komórce; przy niepowodzeniu rewizja lub odroczenie. Cztery wtórne kontrasty interakcji eksploracyjne (trafność, akceptacja, szansa, Brier).
+
 **Przedmiot:** Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu.
 
 - **Proponowany wynik główny:** Różnica różnic prawdopodobieństwa uznania przesłanek za wystarczające (forma perswazyjna minus neutralna; wysoka minus niska diagnostyczność).

@@ -117,6 +117,27 @@ def bootstrap_contrasts(rows, field, *, replicates=2000, seed=213):
     return result
 
 
+def simple_interval_gate(persuasion, clarity):
+    """Check only the six proposed C interval conditions; never qualify a bank."""
+    for summary in (persuasion, clarity):
+        if summary is None or summary.get("status") != "CONDITIONAL_DIAGNOSTIC":
+            return False
+    p, c = persuasion.get("intervals"), clarity.get("intervals")
+    if p is None or c is None:
+        return False
+
+    def valid(interval):
+        return (isinstance(interval, (tuple, list)) and len(interval) == 2
+                and all(type(x) in (float, int) and -6 <= x <= 6 for x in interval)
+                and interval[0] <= interval[1])
+
+    positive = [p.get(k) for k in ("rhetoric_at_low", "rhetoric_at_high")]
+    equivalent = [p.get(k) for k in ("diagnosticity_at_neutral", "diagnosticity_at_persuasive")]
+    equivalent += [c.get(k) for k in ("rhetoric_at_low", "rhetoric_at_high")]
+    return (all(valid(x) and x[0] >= .5 for x in positive)
+            and all(valid(x) and x[0] >= -.3 and x[1] <= .3 for x in equivalent))
+
+
 def summarize(rows):
     rows = list(rows)
     validate_assignments(rows)
