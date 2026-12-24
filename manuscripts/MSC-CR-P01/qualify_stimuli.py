@@ -3,6 +3,8 @@ from statistics import mean
 import json
 import sys
 
+from generate_stimuli import generate
+
 
 def contrasts(rows, field):
     cells = {(d, r): [] for d in (0, 1) for r in (0, 1)}
@@ -27,7 +29,28 @@ def contrasts(rows, field):
             "interaction": (d-c)-(b-a)}
 
 
+def validate_assignments(rows):
+    """Enforce one version of a known stimulus family per form assessor."""
+    variants = {(row["family"], row["diagnosticity"], row["rhetoric"])
+                for row in generate()}
+    seen = set()
+    for row in rows:
+        assessor = row.get("assessor_id")
+        family = row.get("family")
+        if not isinstance(assessor, str) or not assessor or assessor != assessor.strip():
+            raise ValueError("Missing or invalid assessor ID")
+        d, r = row.get("diagnosticity"), row.get("rhetoric")
+        if not isinstance(family, str) or type(d) is not int or type(r) is not int or (family, d, r) not in variants:
+            raise ValueError("Unknown stimulus variant")
+        key = (assessor, family)
+        if key in seen:
+            raise ValueError("Assessor received more than one version of a family")
+        seen.add(key)
+
+
 def summarize(rows):
+    rows = list(rows)
+    validate_assignments(rows)
     return {"persuasion": contrasts(rows, "persuasion"),
             "clarity": contrasts(rows, "clarity"),
             "qualification": "NOT_EVALUATED",
