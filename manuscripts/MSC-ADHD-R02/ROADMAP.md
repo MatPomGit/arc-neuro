@@ -65,7 +65,7 @@ Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszuki
 
 ### Audyt dostępu T03 (2026-12-24)
 
-[Raport częściowy](analysis/search_access_audit.md), commit `876df4bbf3be0a2dca754a46fc1b06329cde014b`: brak kompletnego checkpointu w kontrolowanym drzewie manuskryptu, pusty rejestr wyszukiwania, trzy zgłoszone pary DOI–PMID wymagające niezależnej weryfikacji. Brak surowych odpowiedzi i liczebności; dostęp UNAVAILABLE, nie zero. Odbiór PARTIAL; T03 BLOCKED do uzyskania reprodukowalnego korpusu i niezależnej kwalifikacji. T04–T06 bez zmian.
+[Raport częściowy](analysis/search_access_audit.md), commit `876df4bbf3be0a2dca754a46fc1b06329cde014b`: brak kompletnego checkpointu w kontrolowanym drzewie manuskryptu, pusty rejestr wyszukiwania, trzy zgłoszone pary DOI–PMID wymagające niezależnej weryfikacji. Brak surowych odpowiedzi i liczebności; dostęp UNAVAILABLE, nie zero. Odbiór PARTIAL; T03 BLOCKED do uzyskania reprodukowalnego korpusu i niezależnej kwalifikacji. T04–T06 bez zmian. Weryfikacja 2026-12-24: 3/3 par DOI–PMID potwierdzone na publicznych rekordach, parser kontroli i kompletności 13/13 testów offline PASS; [dowód i bloby](analysis/search_access_audit.md#identifier-and-parser-verification-2026-12-24). Nadal bez korpusu oraz kwalifikacji.
 
 ## Ścieżka publikacyjna do zgłoszenia
 
