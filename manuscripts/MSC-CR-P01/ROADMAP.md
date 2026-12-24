@@ -46,3 +46,34 @@ Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex o
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T02. Częściowy zapis techniczny, 2026-12-24
+
+PR [#213](https://github.com/MatPomGit/arc-neuro/pull/213), zweryfikowany HEAD wejściowy `a79ee54fb8494564802faa06e60915f752d9cddd`. Potwierdzono zdalny zapis następujących artefaktów (Git blob SHA):
+
+| Artefakt | Blob SHA |
+| --- | --- |
+| [generate_stimuli.py](generate_stimuli.py) | c316eb8b28cb1894777cfd3a71af12e467942f25 |
+| [stimuli.json](stimuli.json) | 96f75705ef5f657e20c58ef0442b0bfa584afe27 |
+| [test_generate_stimuli.py](test_generate_stimuli.py) | 6c7f36caf5a2ca634610068e655e4fecc85c3d48 |
+| [qualification.md](qualification.md) | 3d899d27d2727ca16a87282d9c8285e743db1035 |
+| [qualify_stimuli.py](qualify_stimuli.py) | 322481bb119bf8261d679cec3c84bd9ed4413464 |
+| [test_qualify_stimuli.py](test_qualify_stimuli.py) | 2212ae5f3ef69b97fe6bcd48a344afb6690215fe |
+
+W chwili zapisu wykonanie dedykowanych testów i zgodność banku z generatorem: NOT_VERIFIED. Poprzedni odczyt CI 51492337496: krok 13 w toku, logi niedostępne (HTTP 404); nie jest to dowód niepowodzenia testów. Kwalifikacja empiryczna: NOT_EVALUATED; bank candidate_unvalidated. Kod kontrastów obejmuje estymaty punktowe, nie przedziały niepewności. Jednorodność scenariuszy i syntetyczna etykieta prawdziwości ograniczają interpretację. T02 częściowo zrealizowane technicznie, bez zmiany statusów tabeli, zatwierdzenia protokołu, zgód lub odblokowania T03. Nie wykonano pomiarów.
+
+24.12: CI 51492611770 HEAD/merge PASS. Kwalifikator C kontroluje pseudonim, znany wariant i jednokrotną ekspozycję rodziny na osobę również przy brakach. 10/10 testów lokalnych Python PASS (4 dodatkowe); brak rzeczywistych ocen i kwalifikacji. T02 READY, T03 BLOCKED.
+
+24.12: dwie kontrole AI wskazały jednolitość zadań i sugestywną etykietę formy mimo zgodnych 192/192 kluczy. Zróżnicowano osiem domen (6 rodzin każda, prawda syntetyczna 3/3), usunięto etykietę i oddzielono instrukcję progu od prawdziwości. Bank nadal kandydacki; A/B/C i pilotaż NOT_RUN, T03 BLOCKED. 10/10 testów lokalnych PASS; SHA-256 banku `c47117a04b0050eb56f662cfd8248a5c87d863c6eecdec68970bc9df8574ad0a`.
+
+**Odbiór zgodności z roadmapą (2026-12-24):** T02: [bank](stimuli.json) po korekcie 192/192 kluczy, osiem domen i 48 rodzin; manipulacje zachowano, bez etykiety sugerującej retorykę. READY, techniczna realizacja częściowa; następnie kwalifikacja protokołu, A/B/C i niezależne oceny przed T03. [CI 51543084331](https://github.com/MatPomGit/arc-neuro/actions/runs/51543084331), HEAD `6261a0c205ae957a057f390ec129fbfb7156d1ff`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+
+**T02, rozwój kwalifikacji (2026-12-24):** [Kod](qualify_stimuli.py), [testy](test_qualify_stimuli.py), [procedura](qualification.md). Kandydackie przedziały dla ocen formy uwzględniają skrzyżowane klastry osób i rodzin, braki i nieestymowalne repliki. Python 3.12.16: 15/15 testów PASS, w tym 5 nowych; bank bez zmian. Syntetyczny przypadek 24 × 24 = 576 ocen, 48 rodzin, 144 oceny/komórkę, seed 213, 2000/2000 estymowalnych replik: retoryka/perswazyjność 1,000 (warunkowe percentyle 0,9496–1,0481), diagnostyczność/perswazyjność 0,000 (−0,0482–0,0466), retoryka/zrozumiałość 0,000 (−0,0504–0,0481). Przypadek rzadki bez wiarygodnych percentyli oraz brak drugiej obserwowanej rodziny kontrolowane testami. Nie jest to kalibracja pokrycia, liczebności ani wynik kwalifikacji A/B/C. T02 READY, technicznie częściowy; T03 BLOCKED.
+
+**Diagnostyka pokrycia T02:** [skrypt](qualification_benchmark.py), `python qualification_benchmark.py --datasets 100 --bootstrap 499`, 100 sparowanych syntetycznych zbiorów (24 osoby × 24 oceny, 48 rodzin) w każdym z trzech mechanizmów: pełne dane, MCAR 10%, selektywny brak zależny od oceny. Łącznie 300 zbiorów i 149700 replik bootstrapu. Wszystkie przedziały estymowalne; pokrycie nominalnej prawdy 100/100 dla każdego kontrastu i mechanizmu (Wilson 95% 0,963–1,000). Średnie szerokości kontrastu retoryki 0,419/0,447/0,450; obciążenia +0,007/+0,011/−0,066, przy średnio 0/9,94/14,31% braków. Dla interakcji szerokości 0,837/0,893/0,900. Wynik wskazuje nadmierną konserwatywność w tym modelu i obciążenie przy selekcji, nie kwalifikację wnioskowania ani równoważności. Ziarna i generator w kodzie; dwukrotny przebieg dał identyczny JSON (SHA-256 `5fe1264596cf4d5f99d1e3aa58898b77eaff37beae9fd7e3a0d55a8387379a80`); 17/17 testów PASS. Kolejny krok: precyzja i pokrycie na niezależnych scenariuszach zgodnych z docelowym przydziałem, po ustaleniu liczby oceniających. A/B/C nadal NOT_RUN, T02 READY, T03 BLOCKED.
+
+## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+**Wybór: jedna krótka sesja z dorosłymi online, bez płatnego API.** Alternatywy: żywy LLM (koszt/zmienność) i sam benchmark (nie odpowiada na pytanie o osąd ludzi). Zachować zamrożone kandydackie bodźce, plan 48 rodzin×4 i 24 próby/osobę; najpierw A/B/C z niezależnymi ludźmi, poprawić odrębność manipulacji i zrozumiałość. Obecny bootstrap nadmiernie konserwatywny w zrealizowanym modelu (100/100, szerokość dla R ~0,42–0,45; selektywne braki obciążają). Porównać prosty marginalny kontrast na poziomie uczestnika z równą rotacją i klastrowym CI (ustalony bank) z GLMM jako wrażliwością; stosować prostszy tylko jeśli kwalifikacja pokrycia/bias/estymandu przejdzie na niezależnych seedach. Pilotaż 20 wyłącznie wykonalność, N główne najmniejsze z siatki po uzasadnieniu SESOI i precyzji/mocy. Dobrowolna rekrutacja niezależna od oceny studentów, zgody, nie zastępować empiryki symulacją. Jeśli nieosiągalne: odrębny benchmark metod, bez twierdzeń o wpływie retoryki. [Lakens](https://doi.org/10.1525/collabra.33267), [ADEMP](https://doi.org/10.1002/sim.8086).
+
+Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
