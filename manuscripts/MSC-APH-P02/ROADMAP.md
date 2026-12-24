@@ -37,3 +37,12 @@ GO warunkowe dla dalszego projektowania: krótkie bloki i przerwy, możliwość 
 ## T02: odbiór projektu roboczego
 
 Audyt ryzyk i cztery decyzje właściciela D1–D4 zapisano w [study.md](study.md#t02-końcowy-audyt-projektu-roboczego). T02 PARTIAL: oczekuje decyzji dotyczących eksploracji, harmonogramu, dawki i kwalifikacji klinicznej oraz SAP/liczebności. Kandydackie parametry nie są zamrożone. IDEA_HOLD; T03 nie rozpoczynać przed odbiorem T02. Nie wykonano nowych symulacji ani pomiarów.
+
+
+## T01/T02: korekta bibliografii i dowód techniczny (2026-12-24)
+
+- [Python, Durand i Masson-Trottier (2025)](https://doi.org/10.1016/j.brainresbull.2025.111269): pełny tekst wydawcy, §§2.8, 4 i 4.1, potwierdza zakres PCA, zróżnicowanie procedur i brak syntezy ilościowej porównania terapii. Poprawiono niezgodny z DOI tytuł, autorów, tom i numer artykułu; nie wykorzystano niespójnych liczników procentowych z abstraktu.
+- [Kendall i wsp. (2019)](https://pubmed.ncbi.nlm.nih.gov/31805247/): potwierdzono DOI z rekordu artykułu i zgodność zakresu RCT z abstraktem; niezależna weryfikacja pełnego tekstu nadal wymagana. [Shenoy i wsp.](https://doi.org/10.1080/02687038.2024.2401421): rok wydania zeszytu 2025, publikacja online 2024; skorygowano bibliografię.
+- [CI 51483303266](https://github.com/MatPomGit/arc-neuro/actions/runs/51483303266): logi zadań [HEAD 159101060847](https://github.com/MatPomGit/arc-neuro/actions/runs/51483303266/job/159101060847) i [merge 159101061268](https://github.com/MatPomGit/arc-neuro/actions/runs/51483303266/job/159101061268) potwierdzają kompilację PDF APH-P02 w rewizjach odpowiednio `622f11f58154eafd4f0968535e7484a392da9f9a` i `85bd6d11457324dc66ea47021c1e03d4b24a3ff4`. Nie jest to dowód wizualnego odbioru ani wynik badania; po korekcie wymagane nowe CI.
+
+T02 PARTIAL i IDEA_HOLD pozostają bez zmian. Nie rozstrzygano D1–D4, nie zmieniano harmonogramu, dawki, modelu ani kandydackiej liczebności.
