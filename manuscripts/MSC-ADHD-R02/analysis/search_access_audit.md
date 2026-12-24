@@ -44,3 +44,15 @@ Used the current script's QUERIES, request, search_result, parse_records and see
 No warninglist in any of these responses; querytranslation contained Title/Abstract, MeSH and the specified UID restriction. EFetch (retmode=xml, id=35629153,34280103,36698168) parsed the three records; seed_controls returned RETRIEVED_PAIR for all 3. Raw EFetch SHA-256 `01582626db84ed04dd224f1c41dcf5f7415081572aa9ad95c00fda452dc5f709`. Raw XML includes third-party abstracts and is not copied into the repository. No positive seed was missed under this bounded test. This supports syntax and known-item sensitivity, not overall recall, complete export, study eligibility or PRISMA counts. Unrestricted broad/focused runs, combined corpus and formal screening remain NOT_RUN. T03 BLOCKED pending reproducible full corpus and independent assessment.
 
 [CI 51503520520](https://github.com/MatPomGit/arc-neuro/actions/runs/51503520520): exact previous HEAD `ed569df68ed468d6502150861320bcb8f70761f1`, job 159167577740; merge test `e99729a367027360be9e90a9455f9da83af54e47`, job 159167577477. Both logs 13/13 R02 tests and PDF PASS.
+
+## Unrestricted PubMed pilot (2026-12-24)
+
+The unchanged script (Git blob `fa8195b50a6bfe2eafc6fd99852e2531eb53c576`) ran against NCBI E-utilities from 2026-12-24T09:27:45.041050+00:00 to 2026-12-24T09:28:48.600042+00:00. A memory-backed output sink was required by the read-only filesystem; network requests, parsing, completeness checks and merging were the original script's actual functions. [Receipt](pubmed_pilot_2026-12-24.json) retains exact queries, query translations, ordered PMIDs, observed SHA-256 values and the manifest; [search log](../search_log.yaml) records both searches.
+
+| Variant | ESearch count | EFetch records | Positive DOI–PMID pairs |
+|---|---:|---:|---:|
+| broad | 162 | 162 | 3/3 |
+| focused | 102 | 102 | 3/3 |
+| deduplicated union | 162 | 162 | 3/3 |
+
+Focused is an exact subset of broad (102 overlap, 60 broad-only, 0 focused-only). There were no conflicting repeated PMID metadata; six union records lacked a DOI, so retain PMID as the primary key. ESearch reported an adjusted maximum of 9999, with no ignored or missing quoted phrases; returned identifier lists matched the counts and every EFetch batch matched its requested IDs. Raw XML (including abstracts) and extracted title CSVs were held in memory only, not committed; their observed checksums, unlike the retained PMID lists, do not establish persistent availability. No automatic exclusion by DOI, no study-level deduplication, and no eligibility decisions. Historical 828-record counts remain unverified. Other databases and independent screening remain unverified; T03 remains BLOCKED.
