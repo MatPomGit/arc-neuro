@@ -25,3 +25,15 @@ Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i 
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T01: ocena wkładu i wykonalności (2026-12-24)
+
+| Źródło | Zakres | Odrębność P02 |
+| --- | --- | --- |
+| Krafka et al. (2016), CVPR | Mobilna estymacja | Selekcja jakości przy stałym estymatorze |
+| Zhang et al. (2015), CVPR | Generalizacja gaze | Ryzyko warunkowe na odłożonym telefonie |
+| Guo et al. (2017), ICML | Kalibracja pewności | Zgodność kątowa z referencją |
+| [Geifman i El-Yaniv (2019)](https://proceedings.mlr.press/v97/geifman19a.html) | Wspólne uczenie predykcji i odrzucania | Porównanie selektorów bez zmiany estymatora |
+| Zheng et al. (2026), CVPR | Niepewność gaze | Prosty selektor logistyczny, bez etykiet docelowego telefonu |
+
+Źródła bibliograficzne zgodne z main.tex; bez twierdzenia o bezwzględnej nowości. Decyzja DEFER: wkład porównawczy uzasadniony, lecz P01 E00 NO-GO. README app-mobile-eyetracking przy f05a66e2120ea7274b6baeae8bfd722e3a17b984 deklaruje brak estymatora, cech twarzy i eksportu badawczego. Warunki wznowienia: kwalifikacja P01, dostępność referencji, cech i praw do danych. T01 nie uzyskuje GO; T02–T04 pozostają zablokowane. Bez pomiarów, zmiany IDEA_HOLD ani zgód.
