@@ -48,7 +48,7 @@ Uzupełnienie dowodów E1.21–E1.29, HEAD `2200066487fc776299c6ae0d423e57cb6df6
 - [Plan analizy](materials/analysis-plan.md): poprawiono dwie ścieżki poleceń po migracji; potwierdzono istnienie skryptów. [Karta badania](study.md) i [README](materials/README.md): uzgodniono alokację, samodzielność, pilotaże 20/60, efekt 8 pp, robocze N=320 i odroczenie informacji zwrotnej do T2.
 - CI dla SHA c0a99e8d166fc7a00a3b285bd679f1670d0545b0: run 51499029464, pending w chwili kontroli, brak logów zadań. Nie jest to dowód wykonania testów ani status aktualnego HEAD. Kompilacja nadal niepotwierdzona.
 
-T02 PARTIAL; T03 i dalsze pozostają BLOCKED do odbioru T02. Następna czynność: rzeczywista weryfikacja testów i zgodności protokołu.
+T02 PARTIAL; T03 i dalsze pozostają BLOCKED do odbioru T02. Następna czynność: ocena ekspercka materiałów i zgodność protokołu (zob. aktualny odbiór poniżej).
 
 ## Ścieżka publikacyjna do zgłoszenia
 
@@ -61,3 +61,5 @@ T02 PARTIAL; T03 i dalsze pozostają BLOCKED do odbioru T02. Następna czynnoś�
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
 
 24.12: dwie oceny AI potwierdziły 72 klucze z uwagami B11/B13/B21. Rewizja 0.1.1 poprawia te pozycje i cztery ćwiczenia kontrolne (dobór technologii), bez zmiany kluczy, domen, losowania i hipotez. Python: 72 pozycje, 2 puste formularze zgodne, 20 ekranów, 8 ćwiczeń; 1440 porównań leksykalnych bez trafień. T02 PARTIAL; niezależne oceny ludzi, pilotaż i CI nowego HEAD wymagane.
+
+**Odbiór zgodności z roadmapą (2026-12-24):** T02: [materiały](materials/stimulus-overlap-review.md) 72 klucze, korekty B11/B13/B21 i aktywnej kontroli zgodne z definicjami; brak zmiany H1. PARTIAL; odbiór ekspercki i pilotaż, potem wyrównanie czasu, wierność i kalibracja mocy (T03 BLOCKED). [CI 51543191306](https://github.com/MatPomGit/arc-neuro/actions/runs/51543191306), HEAD `07de35181f5d9229c47e006fbab52b7c72ecd63b`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
