@@ -46,3 +46,18 @@ Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex o
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T02. Częściowy zapis techniczny, 2026-12-24
+
+PR [#213](https://github.com/MatPomGit/arc-neuro/pull/213), zweryfikowany HEAD wejściowy `a79ee54fb8494564802faa06e60915f752d9cddd`. Potwierdzono zdalny zapis następujących artefaktów (Git blob SHA):
+
+| Artefakt | Blob SHA |
+| --- | --- |
+| [generate_stimuli.py](generate_stimuli.py) | c316eb8b28cb1894777cfd3a71af12e467942f25 |
+| [stimuli.json](stimuli.json) | 96f75705ef5f657e20c58ef0442b0bfa584afe27 |
+| [test_generate_stimuli.py](test_generate_stimuli.py) | 6c7f36caf5a2ca634610068e655e4fecc85c3d48 |
+| [qualification.md](qualification.md) | 3d899d27d2727ca16a87282d9c8285e743db1035 |
+| [qualify_stimuli.py](qualify_stimuli.py) | 322481bb119bf8261d679cec3c84bd9ed4413464 |
+| [test_qualify_stimuli.py](test_qualify_stimuli.py) | 2212ae5f3ef69b97fe6bcd48a344afb6690215fe |
+
+Wykonanie dedykowanych testów Python i zgodność banku z wynikiem generatora: NOT_VERIFIED. Poprzedni odczyt CI 51492337496: krok 13 w toku, logi niedostępne (HTTP 404); nie jest to dowód niepowodzenia testów. Kwalifikacja empiryczna: NOT_EVALUATED; bank candidate_unvalidated. Kod kontrastów obejmuje estymaty punktowe, nie przedziały niepewności. Jednorodność scenariuszy i syntetyczna etykieta prawdziwości ograniczają interpretację. T02 częściowo zrealizowane technicznie, bez zmiany statusów tabeli, zatwierdzenia protokołu, zgód lub odblokowania T03. Nie wykonano pomiarów.
