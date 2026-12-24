@@ -205,3 +205,15 @@ AND
 ```
 
 Kontrola tekstowa: dodano obie frazy do Document Title i Abstract pierwszego bloku; pozostałe bloki bez zmian. 24 unikalne terminy, 48 wystąpień pól, dwa AND. Zachowano historię v0.2. Parser, limity długości i liczby terminów oraz dostęp NOT_VERIFIED; wykonanie i eksport NOT_RUN. Migracja v0.3: 5/6 baz. T02 PARTIAL.
+
+## ACM Digital Library v0.3 — DRAFT (E1.6.7, 2026-12-24)
+
+```text
+([Title: (digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm* OR "cognitive training" OR "virtual reality")] OR [Abstract: (digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm* OR "cognitive training" OR "virtual reality")])
+AND
+([Title: (perturbation* OR interrupt* OR error* OR stress* OR challenge*)] OR [Abstract: (perturbation* OR interrupt* OR error* OR stress* OR challenge*)])
+AND
+([Title: (recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*)] OR [Abstract: (recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*)])
+```
+
+Kontrola tekstowa: dodano obie frazy do Title i Abstract pierwszego bloku; pozostałe bloki bez zmian. 24 unikalne terminy, 48 wystąpień pól, dwa AND. Zachowano historię v0.2. Zapis jest projektem logicznym, nie zweryfikowaną składnią parsera ACM. Zakres kolekcji ACM DL/Guide, dostęp i parser NOT_VERIFIED; wykonanie i eksport NOT_RUN. Migracja v0.3: 6/6 baz. T02 PARTIAL.
