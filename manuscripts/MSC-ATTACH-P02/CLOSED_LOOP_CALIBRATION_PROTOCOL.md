@@ -26,10 +26,10 @@ The default is a **small resource-limited pilot**, not an adequate final
 coverage audit. Cases are reference, heavy-tail and combined adversity,
 with nominal generators P and PID. Each cell generates separate
 large-reference and calibration-trial seed streams. The independent
-reference mean is only a Monte Carlo **estimate** of true expected paired
-RMSE difference, and `reference_mc_se` explicitly records its
+reference mean is only a Monte Carlo **estimate** of the conditional paired
+RMSE difference E[RMSE(known generator) − RMSE(best non-generator chosen on validation) | valid pair], and `reference_mc_se` explicitly records its
 uncertainty. Apparent interval coverage against a noisy reference
-cannot be treated as coverage against a known truth.
+cannot be treated as coverage against a known truth. Paired-loss calibration does not estimate nominal recovery; an independent recovery benchmark must count every attempted triad, treating failed fits as nonrecovery.
 
 ### Outputs
 
@@ -117,14 +117,14 @@ is not guaranteed. Total cost in simulator units: 115200 attempted triads
 before scheduling the full stage. Do not select smaller budgets from
 favorable simulated outcomes.
 
-Candidate command only, after validating fresh seed allocation and resource
+The 3200/800 budget above is historical planning, superseded before execution by the intermediate pilot revision below. Candidate seed allocation, after validating fresh seeds and resource
 availability. The proposed development seed 6000000000 has block range
 [6000000000, 54055029998] for six cells, disjoint from the saved pilot
 range [4000000000, 5255029998]. Check all other archived seed ranges
 before execution; this is not the confirmatory registry.
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python manuscripts/MSC-ATTACH-P02/analysis/m02_closed_loop_calibration.py --output build/MSC-ATTACH-P02/m02-calibration-expansion --conditions reference heavy_tail combined --generators p pid --reference-n 3200 --trials 800 --sample-n 20 --bootstraps 999 --seed 6000000000 --coverage 0.95
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python manuscripts/MSC-ATTACH-P02/analysis/m02_closed_loop_calibration.py --output build/MSC-ATTACH-P02/m02-calibration-expansion --conditions reference heavy_tail combined --generators p pid --reference-n 4600 --trials 800 --sample-n 20 --bootstraps 999 --seed 6000000000 --coverage 0.95
 ```
 
 Record actual reference MCSE ratios, valid/attempted counts, interval
@@ -146,3 +146,18 @@ Exact HEAD `b394cb2c28b3f0ff309ebbb0200a850ddb57e591` was verified by matching a
 The 14 current analysis configs and 13 preserved result config/metadata JSONs (including the migration manifest) at this exact HEAD were checked against Git blob identities. The earlier smoke reserves [731001000, 926030998] (4 cells x 5 blocks); the pilot and pinned replay share [4000000000, 5255029998]. The reviewed current configuration base seeds range from 99 to 17202600 and bootstrap seed 8820260, below those blocks. The candidate [6000000000, 54055029998] is disjoint from these observed development ranges. This check is restricted to the current archive, not evidence that omitted, remote or unpublished executions never used the candidate range; a complete registry is still required before full execution. No new method/epsilon/sample qualification, protocol freeze or empirical inference.
 
 Prior exact-head and merge CI run [51499820617](https://github.com/MatPomGit/arc-neuro/actions/runs/51499820617) passed both 51-test suites and the manuscript PDF (jobs 159155430741 and 159155431140). New revision requires its own CI.
+
+## Revised prospective budget using all 18 intermediate summaries (2026-12-24)
+
+Recomputed the stated formula on all rows of the intermediate pilot CSV (500 attempts per cell). Reference attempted-count proxies (normal/percentile/studentized) and maximum trial-attempt proxy:
+
+| Cell | Reference attempts | Trials (max) |
+| --- | --- | ---: |
+| reference/P | 579/672/242 | 406 |
+| reference/PID | 565/637/504 | 406 |
+| heavy_tail/P | 4148/4290/2434 | 406 |
+| heavy_tail/PID | 4517/4535/2738 | 406 |
+| combined/P | 524/634/212 | 478 |
+| combined/PID | 2276/2945/799 | 466 |
+
+Round to 4600 reference attempts per cell (maximum proxy 4535), retain 800 trials × 20 attempted triads and 999 bootstrap draws. The prior 3200 attempts cannot meet the heavy-tail/PID proxy even at perfect validity. This fixed development budget anticipates 123600 attempted triads (370800 trajectories; +7.29% vs 115200); linear wall estimate from 96 s/10200 ≈19.4 min, excluding scheduling variability. Use the candidate command above only following complete registry verification. Its seed ledger has 6 × 801 = 4806 blocks: cell c=0..5 ordered by condition then generator, stream s=0 reference, 1..800 trials; base seed 6000000000 + (801c+s) × 10000000, offsets through 5029998. Reserve [6000000000,54055029998], unchanged by reference count (<10000). Record every block, counts and failures, bootstrap SeedSequence [seed,ci,gi,trial,31], code/config hashes and environment; compare complete prior registry including remote/unpublished streams before execution. Observed archived intermediate range [60000000000,63655029998] is disjoint; full registry remains unverified. Do not select epsilon/method from pilot outcomes. Targets .10/.05 unchanged; no qualification or new run. If targets fail report inconclusive without dropping cells or selectively rerunning.

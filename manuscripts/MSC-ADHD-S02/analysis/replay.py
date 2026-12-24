@@ -29,6 +29,9 @@ def qualify_sequence(records, manifest, queue):
         raise ValueError("sequence conflict or gap")
     if events[0]["event_type"] != "session_started" or events[-1]["event_type"] != "session_ended":
         raise ValueError("missing session boundary")
+    if any(event["event_type"] in ("session_started", "session_ended")
+           for event in events[1:-1]):
+        raise ValueError("additional session boundary")
     if any(a["monotonic_ms"] > b["monotonic_ms"] for a, b in zip(events, events[1:])):
         raise ValueError("monotonic clock regression")
     return events

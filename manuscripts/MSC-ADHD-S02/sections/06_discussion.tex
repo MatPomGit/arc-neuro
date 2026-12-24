@@ -1,12 +1,12 @@
 \section{Discussion}
 
-The telemetry literature treats inference as a chain from logged behavior to a defensible performance claim. The implemented replay tests exercised one narrower link in that chain: whether an identical event stream reproduces the specified classification, including changes in measurement context and right censoring. The corpus therefore supports an implementation claim at the record level. It does not show that labels represent recovery in children or that the event schema is insensitive to artifacts introduced by other acquisition systems.
+The telemetry literature treats inference as a chain from logged behavior to a defensible performance claim. The tests exercised separate links: the conformance corpus validates individual representations of observed recovery, changed context and right censoring; sequence qualification checks bounded ordered envelopes; controller replay compares nine reference decisions and 2,880 discrete decision inputs with expectations. These checks do not reconstruct recovery classification from a complete event stream. It does not show that labels represent recovery in children or that the event schema is insensitive to artifacts introduced by other acquisition systems.
 
 The central distinction is between a log that records application activity and an evidence object that supports scientific reconstruction. The latter must preserve not only what happened but which prespecified rules made the event eligible, how time was measured, why the system adapted, and why an observation was treated as recovered, censored, invalid, or missing.
 
 \subsection{What conformance can falsify}
 
-Three evidence layers must remain separate. Structural conformance tests whether an event satisfies the declared field and type constraints. Semantic conformance tests cross-field invariants, including terminal-state exclusivity, reference identity and timing eligibility. Deterministic replay tests whether a pinned controller and configuration reproduce expected decisions from an ordered event sequence. A passing result in one layer does not establish a passing result in either of the others.
+Three evidence layers must remain separate. Structural conformance tests whether an event satisfies the declared field and type constraints. Semantic conformance tests cross-field invariants, including terminal-state exclusivity, reference identity and timing eligibility. Reference-controller replay tests whether a pinned controller and configuration reproduce expected decisions for specified inputs; sequence qualification is a separate envelope check. A passing result in one layer does not establish a passing result in either of the others.
 
 A scientifically invalid measurement context may still be represented by a structurally valid event if its invalidity is explicit. Conversely, a syntactically well-formed event with mutually inconsistent recovery and censoring states must be rejected. Negative cases should therefore distinguish \emph{correct representation of invalid data} from \emph{acceptance of an invalid representation}. The declared corpus includes both kinds of case. The finite executed qualification and diagnostic-specificity results are reported in the reference validation section.
 
@@ -18,9 +18,26 @@ A monotonic within-session clock prevents some wall-clock artifacts but does not
 
 The xAPI standard specifies a learning-experience data model and transport interface \parencite{ieeexapi2025}. The public ADL data specification and the Serious Games profile expose extensible activity, context and result representations, including gameplay completion and response events \parencite{adlxpdata,seriousgamesprofile}. A recovery-specific profile could use these mechanisms rather than replace them. The comparison below is a design-level mapping against the published vocabulary and the ten committed S02 cases; it is not an implemented xAPI adapter or an LRS test.
 
-For the three reference records, the actor may be represented by a study pseudonym, the object by an episode activity, and the assessed recovery by a custom verb. An observed event needs its entry latency and confirmation window; a censored event needs the observed follow-up and censoring flag, not a failed score; an invalid-context event needs its invalidity reason without a fabricated endpoint. Context extensions can retain measurement version, challenge identity and reference rule, and result extensions can carry the terminal state and recovery-specific measurements. The original monotonic offsets and sequence identity must be retained: a wall-clock timestamp or duration alone cannot reconstruct the required timing invariants.
+For the three reference records, map the study pseudonym to an Agent with exactly one inverse functional identifier: an account with \texttt{homePage} and \texttt{name}. Map the episode to an Activity IRI and the assessed recovery to a controlled verb IRI. Use namespaced IRI keys for extensions. The mapping is against the pinned public ADL data specification, not an assertion of conformance to the IEEE 2025 edition. An observed event needs its entry latency and confirmation window; a censored event needs the observed follow-up and censoring flag, not a failed score; an invalid-context event needs its invalidity reason without a fabricated endpoint. Context extensions can retain measurement version, challenge identity and reference rule, and result extensions can carry the terminal state and recovery-specific measurements. The original monotonic offsets and sequence identity must be retained: a wall-clock timestamp or duration alone cannot reconstruct the required timing invariants.
 
-The seven mutations illustrate checks that a specialized profile consumer must perform before accepting a scientific result: presence of the schema revision, mutual exclusion of terminal states, challenge eligibility, reference identity, score domain, latency arithmetic and sufficient reference observations. General-purpose statement acceptance is not evidence that these domain checks were made. A profile can express the necessary additional data, but the S02 validation and replay rules must be independently specified and enforced. This comparison therefore supports complementary specialization, not a claim that xAPI cannot encode recovery or that any compliant LRS rejects these seven cases.
+The following design mapping identifies the additional profile checks for the ten cases. A dash in a result field is not a fabricated zero.\par\medskip
+\begin{tabular}{p{0.33\linewidth}p{0.58\linewidth}}
+\hline
+Case & xAPI fields or profile extension requirement \\
+\hline
+Observed & Result extension: entry latency, confirmation window and observed state. \\
+Censored & Result extension: follow-up and censored state, no failed score. \\
+Invalid context & Context extension: validity reason; no recovery endpoint. \\
+Missing schema & Context extension: required S02 schema revision. \\
+Exclusive states & Result extension: exclusive observed/censored/invalid state. \\
+Failed eligibility & Context extension: challenge eligibility and rule. \\
+Wrong reference & Context extension: rule identity matches episode. \\
+Score domain & Result extension: recovery score range. \\
+Latency arithmetic & Result extension: monotonic offsets and arithmetic invariant. \\
+Reference size & Context extension: sufficient timing reference observations. \\
+\hline
+\end{tabular}\par\medskip
+The seven mutations require the specified profile-level checks before accepting a scientific result. General-purpose statement acceptance is not evidence that these domain checks were made. A profile can express the necessary additional data, but the S02 validation and replay rules must be independently specified and enforced. This comparison therefore supports complementary specialization, not a claim that xAPI cannot encode recovery or that any compliant LRS rejects these seven cases.
 
 \subsection{External falsification criteria}
 
