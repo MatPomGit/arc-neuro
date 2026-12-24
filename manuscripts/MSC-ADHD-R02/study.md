@@ -1,10 +1,10 @@
-# MSC-ADHD-R02 — Przegląd niskokanałowego i mobilnego EEG w interwencjach poznawczych
+# MSC-ADHD-R02 — Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznych badaniach ADHD i innych zaburzeń neurorozwojowych
 
 **Program:** `arc-neuro` · **obszar:** `ndd` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `REVIEW_IN_PROGRESS`.
 
 ## Projekt badania
 
-**Przedmiot:** Przegląd niskokanałowego i mobilnego EEG w interwencjach poznawczych.
+**Przedmiot:** Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznych badaniach ADHD i innych zaburzeń neurorozwojowych.
 
 - **Wynik główny:** mapa wiarygodności czasowej; proweniencja znacznika, zegar, deklaracja synchronizacji wobec pomiaru błędu/dryfu, artefakty i mianownik ocenialnych raportów.
 - **Zakres:** wąski metodologiczny scoping bez metaanalizy; ADHD podstawowe, pozostałe pediatryczne populacje kontekstowe. Odrębny od R01 (definicje recovery) i P05 (walidacja sprzętowa/metod).

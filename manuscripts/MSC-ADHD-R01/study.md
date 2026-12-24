@@ -1,4 +1,4 @@
-# MSC-ADHD-R01 — Przegląd czasowych miar powrotu do regulacji
+# MSC-ADHD-R01 — Taksonomia czasowych miar powrotu do regulacji w zadaniach cyfrowych
 
 **Program:** `arc-neuro` · **obszar:** `ndd` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `REVIEW_IN_PROGRESS`.
 

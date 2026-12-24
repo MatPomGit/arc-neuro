@@ -1,4 +1,4 @@
-# ROADMAP — MSC-ADHD-R01 — Przegląd czasowych miar powrotu do regulacji
+# ROADMAP — MSC-ADHD-R01 — Taksonomia czasowych miar powrotu do regulacji w zadaniach cyfrowych
 
 ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
 
@@ -7,21 +7,23 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R01 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Zweryfikować definicje i celowe przykłady źródłowe; rozliczyć odrębność P10/S02. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PARTIAL |
+| T02 | Zweryfikować definicje i celowe przykłady źródłowe; rozliczyć odrębność P10/S02. | Cztery rodziny miar z rozłącznymi regułami; jawne źródła z lokalizatorem, niezależna weryfikacja przykładów i odrębności P10/S02; zatwierdzony plan benchmarku przed uruchomieniem | T01 GO | PARTIAL |
 | T03 | Zbudować macierz definicji początku, końca i cenzorowania recovery; rozdzielić wyniki empiryczne od metod. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
-| T04 | Rozszerzyć syntetyczny benchmark dryfu, szumu, braków i cenzorowania; raportować mianowniki, bias i pokrycie. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
+| T04 | Wykonać prospektywny benchmark dryfu, szumu, braków i cenzorowania; raportować mianowniki, warunkowy błąd czasu, niezgodność i MCSE. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Uzgodnić kodowanie przykładów oraz zinterpretować niezgodność, błędy i cenzorowanie benchmarku. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
 Następne zadanie: T02, zweryfikować operacyjne reguły i celowe przykłady źródłowe według rewizji zakresu 2026-12-24. T02 PARTIAL, T03–T06 BLOCKED.
 
-## Kryteria szczegółowe zachowane w konsolidacji
+## Archiwalne kryteria pełnego przeglądu (DEFER)
+
+Poniższy blok i historyczne zapisy T01–T03 oraz odtworzenia kwerend dotyczą dawnego planu przeglądu. Ich sformułowania o następnych krokach, odzyskiwaniu abstraktów, selekcji i PRISMA-ScR są historyczne, nie obowiązują w aktywnym zakresie. Aktywny jest plan T02–T06 z góry dokumentu.
 
 - independent eligibility rescreening: Preserve source record identities and provenance, independently screen excluded interruption studies, reconcile disagreements and update eligibility flow without automatically changing inclusion counts.
 - recovery benchmark robustness: Extend synthetic recovery benchmark with varied drift, noise, missingness and censoring; report denominators, bias and sensitivity, distinguish synthetic from empirical validation.
 - missing abstract recovery: Recover bibliographic metadata and abstracts for records with incomplete evidence, independently adjudicate eligibility and document unresolved records without fabricating abstracts.
 
-Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka.
+Stan: NOT_VERIFIED do czasu weryfikacji dowodów w odpowiednich etapach. Nie jest to dodatkowa kolejka; wznowienie pełnego przeglądu wymaga odrębnej rewizji zakresu.
 
 ## T01: GO dokumentacyjne
 
@@ -94,6 +96,6 @@ Kontrola 2026-12-24: [TR11, miara edit lag](research/T02_RECOVERED_REGISTER_01.m
 
 ## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
 
-**Wybór roboczy: artykuł metodologiczny, nie pełny przegląd zakresowy.** Rozważono (1) odtworzenie szerokiego przeglądu, (2) zawężony scoping review, (3) taksonomię definicji recovery i benchmark. Wybrano 3 jako najszybszy wariant: A03 nadal daje 7439 rekordów, a 4/4 kontroli nie potwierdza czułości. Wkład: jawne rozróżnienie pierwszego przekroczenia, utrzymanego progu, trajektorii i adjustment-only; przykłady źródłowe z celowej, jawnej selekcji i symulacja niezgodności miar przy szumie, dryfie i cenzorowaniu, bez powielania P10 (estymacja czasu) i S02 (schemat zdarzeń). Zachować v0.3 i protokół przeglądu; przed zmianą rodzaju pracy przygotować datowaną rewizję zakresu i wykazać odrębność. Jeśli obroni się wąski scoping z wykonalnym korpusem, alternatywa po audycie losowych próbek 50+50 A03/dopełnienia, niezależnej ocenie i rozliczeniu baz. Nie przedstawiać celowych przykładów jako PRISMA ani kompletnego przeglądu. Bez uczestników i opłat badawczych. [JBI](https://jbi-global-wiki.refined.site/download/attachments/355599504/JBI%20Manual%20for%20Evidence%20Synthesis%202024.pdf#page=169), [ADEMP](https://doi.org/10.1002/sim.8086).
+**Wybór roboczy: artykuł metodologiczny, nie pełny przegląd zakresowy.** Rozważono (1) odtworzenie szerokiego przeglądu, (2) zawężony scoping review, (3) taksonomię definicji recovery i benchmark. Wybrano 3 jako najszybszy wariant: A03 nadal daje 7439 rekordów, a 4/4 kontroli nie potwierdza czułości. Wkład: jawne rozróżnienie pierwszego przekroczenia, utrzymanego progu, trajektorii i adjustment-only; przykłady źródłowe z celowej, jawnej selekcji i symulacja niezgodności miar przy szumie, dryfie i cenzorowaniu, bez powielania P10 (estymacja czasu) i S02 (schemat zdarzeń). Zachowano v0.3 i protokół przeglądu; datowana rewizja zakresu poniżej. Archiwalna alternatywa (DEFER): wąski scoping po audycie losowych próbek 50+50 A03/dopełnienia, niezależnej ocenie i rozliczeniu baz; poza bieżącym zakresem. Nie przedstawiać celowych przykładów jako PRISMA ani kompletnego przeglądu. Bez uczestników i opłat badawczych. [JBI](https://jbi-global-wiki.refined.site/download/attachments/355599504/JBI%20Manual%20for%20Evidence%20Synthesis%202024.pdf#page=169), [ADEMP](https://doi.org/10.1002/sim.8086).
 
 **Rewizja zakresu 2026-12-24:** właściciel polecił dostosowanie artykułu do wybranego kierunku. Aktywne są T02–T06 w tabeli powyżej; wcześniejsze kryteria selekcji, eksporty v0.3/A03 i protokół nadal jako historia niewykonanego przeglądu. Zaktualizowano manuskrypt, study i datowaną adnotację protokołu. Benchmark NOT_RUN; nie zmienia statusów naukowych ani zgód. Koszt publikacji sprawdzić w PUB1.

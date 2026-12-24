@@ -1,4 +1,4 @@
-# ROADMAP — MSC-ADHD-R02 — Przegląd niskokanałowego i mobilnego EEG w interwencjach poznawczych
+# ROADMAP — MSC-ADHD-R02 — Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznych badaniach ADHD i innych zaburzeń neurorozwojowych
 
 ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
 
@@ -7,8 +7,8 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R02 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
-| T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
+| T02 | Ustalić pytanie o wiarygodność czasową mobilnego i niskokanałowego EEG oraz kryteria kwalifikacji zadań, interwencji i monitorowania stanów. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
+| T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja znaczników zdarzeń, zegara, błędu/dryfu, liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Ocenić ryzyko błędu, porównywalność urządzeń i heterogeniczność miar; nie łączyć nieporównywalnych efektów. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Opracować syntezę i jawne ograniczenia dowodów klinicznych oraz technicznych. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
