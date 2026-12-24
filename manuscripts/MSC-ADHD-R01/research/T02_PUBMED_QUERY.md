@@ -328,3 +328,32 @@ Przed rozpoczęciem jakiejkolwiek nowej formalnej selekcji wykonano nieograniczo
 Stan aktualny: wykonanie rozpoznawcze jednej bazy 1/6, pełny eksport identyfikatorów tej kwerendy PASS; eksport metadanych i abstraktów NOT_RUN, deduplikacja między bazami NOT_RUN, pięć pozostałych baz NOT_VERIFIED, formalna podwójna selekcja NOT_RUN. Liczebność v0.3 dotyczy nowego zbioru kandydatów, nie historycznego eksportu 577 ani liczby PRISMA. Tak szeroki zbiór wymaga audytu swoistości na jawnie wylosowanej próbce przed zamrożeniem kwerendy; ograniczenia nie wolno wprowadzać po cichu. Kontrola identyfikatorów nie rozwiązuje 101 historycznych braków. T02 PARTIAL, T03–T06 BLOCKED.
 
 Kontrola offline: Python `unittest` 6/6 PASS na proponowanych dokładnych treściach (warstwa plików zastąpiona w pamięci wersjami przeznaczonymi do zapisu); nowy test weryfikuje SHA-256, 16440 uporządkowanych unikalnych UID, liczebności zakresów oraz wszystkie cztery ziarna. CI nowego HEAD wymaga odbioru.
+
+
+## A03 — diagnostyka obciążenia selekcją, 2026-12-24
+
+Przed interpretacją liczebności zdefiniowano wariant kandydacki: zachować wszystkie terminy v0.3 oraz trzy pojęcia IC2/IC3, ale wymagać jawnego wskaźnika czasu w tytule/abstrakcie tylko przy ogólnych terminach recovery (recover*, stabiliz*, stabilis*, adjustment*). Nie usuwać task* ani paradigm*: mogą identyfikować computerized experimental tasks. To dodatkowa operacjonalizacja wyszukiwania, nie nowe kryterium włączenia. Kandydat A03 (nie wybrany ani zamrożony):
+
+```text
+(digital[tiab] OR computer*[tiab] OR game*[tiab] OR task*[tiab] OR multitask*[tiab] OR "go/no-go"[tiab] OR paradigm*[tiab] OR "cognitive training"[tiab] OR "virtual reality"[tiab]) AND (perturbation*[tiab] OR interrupt*[tiab] OR error*[tiab] OR stress*[tiab] OR challenge*[tiab]) AND ((resumption[tiab] OR "return to baseline"[tiab] OR "post-error"[tiab] OR "post-interruption"[tiab] OR postinterruption[tiab] OR "sequence errors"[tiab]) OR ((recover*[tiab] OR stabiliz*[tiab] OR stabilis*[tiab] OR adjustment*[tiab]) AND ("time course"[tiab] OR timecourse*[tiab] OR temporal*[tiab] OR trajector*[tiab] OR baseline*[tiab] OR trial*[tiab] OR latenc*[tiab] OR duration*[tiab] OR sequen*[tiab] OR "time to"[tiab] OR "repeated measures"[tiab] OR dynamic*[tiab])))
+```
+
+Ten sam publiczny ESearch, parametry jak w A02, retmax=0 poza kontrolą 4 UID (retmax=4), HTTP 200 dla wszystkich odczytów, brak errorlist/warninglist. Nie pobierano nowego korpusu ani nie kwalifikowano rekordów. W diagnostyce:
+- D = blok kontekstu v0.3 bez task* i paradigm*, pozostałe siedem terminów bez zmian;
+- R = sześć alternatyw resumption, "return to baseline", "post-error", "post-interruption", postinterruption, "sequence errors" z trzeciego bloku, pola [tiab].
+
+| Zapytanie | Date HTTP (UTC) | Count | SHA-256 odpowiedzi |
+| --- | --- | ---: | --- |
+| v0.3 przed | 09:32:47 | 16440 | `c864b46639db36380aa7262a7ca4f17dd9c94143b2882f944ed1f99d3b0a14bb` |
+| (v0.3) AND D | 09:32:51 | 6738 | `e9acbb495c177eb27bef53278a9d56f5e8a508c5a045e5a209980b875bf56c93` |
+| (v0.3) NOT D | 09:33:08 | 9702 | `2a6c4155bd88e4dcb28fd00ddfc7c67935a37c4605bed09a8b0db26ba654923d` |
+| (v0.3) AND R | 09:33:18 | 739 | `f7de03b85dfb550b1f002fe091ab8ca1beb2f47d488b6ad6af20f3fde9829d48` |
+| (v0.3) NOT R | 09:33:24 | 15701 | `90f069fe7d744d1a05221e5b389a282ebd7423a9a7770d6f78f0b41acdbb48fe` |
+| A03 | 09:33:40 | 7439 | `ae348825b3b5abd73357c90fcc2a181749812f1788809467b4d03e4ab25052c8` |
+| (A03) AND cztery kontrolne UID | 09:33:44 | 4 | `b4b0243cf955b1410c159eaad745181da51c8c6019d0d399badb4834ee92288e` |
+| (v0.3) NOT (A03) | 09:34:00 | 9001 | `fc06847d669d83e8ece84bd8f8725e84d5182536d3ec734daa73bdd921c670be` |
+| v0.3 po | 09:34:06 | 16440 | `c864b46639db36380aa7262a7ca4f17dd9c94143b2882f944ed1f99d3b0a14bb` |
+
+Kontrola rozłącznych podziałów: 6738+9702=16440, 739+15701=16440, 7439+9001=16440. A03 odnalazł 4/4 znanych PMID: 18229478, 23294345, 25674058, 37864085. Redukcja obciążenia: 9001/16440=54,75%; 9702 rekordów (59,01%) odpowiada blokowi kontekstu wyłącznie przez task*/paradigm*, a 15701 (95,50%) blokowi recovery wyłącznie przez cztery ogólne terminy. Żadna z tych obserwacji nie jest estymacją swoistości, odsetka niekwalifikowalnych badań ani czułości; brakowało etykiet referencyjnych, a cztery ziarna dobrano celowo. Przed ewentualnym wyborem A03 audytować próbki losowe z obu rozłącznych warstw (A03 i v0.3 NOT A03) według IC1–IC3, z zapisanym seedem i oceną możliwych pominięć, bez zmiany protokołu. Nie odrzucać 9001 rekordów automatycznie. Zachować pełny eksport v0.3, następnie rozliczyć pozostałe bazy. A03 DRAFT, T02 PARTIAL, formalna selekcja NOT_RUN.
+
+Regresja offline na proponowanej treści i dokładnym zachowanym CSV, z odczytem w pamięci: 6/6 PASS; bez nowego artefaktu. CI po zmianie dokumentacji wymagane.

@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | T05 | Uzgodnić rozbieżności selekcji i zaktualizować diagram przepływu; nie fabrykować abstraktów. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, audyt swoistości rozpoznawczej v0.3 na wcześniej określonej próbce; rozliczyć dostęp do pozostałych baz, a przed formalną selekcją zamrozić udokumentowaną strategię. Oryginalny korpus nadal UNAVAILABLE. Pilotaż metodologiczny T03 odebrany; pełne T03 i T04–T06 pozostają BLOCKED. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, ocena swoistości i ryzyka pominięć na losowych próbkach A03 i v0.3 NOT A03; rozliczyć dostęp do pozostałych baz oraz zamrozić strategię przed formalną selekcją. Oryginalny korpus nadal UNAVAILABLE. Pilotaż metodologiczny T03 odebrany; pełne T03 i T04–T06 pozostają BLOCKED. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -89,3 +89,5 @@ Kontrola 2026-12-24: [TR11, miara edit lag](research/T02_RECOVERED_REGISTER_01.m
 
 
 **T02, 2026-12-24, rzeczywiste wyszukiwanie rozpoznawcze:** [PubMed v0.3](research/T02_PUBMED_QUERY.md#wykonanie-rozpoznawcze-v03--2026-12-24-a02) ESearch HTTP 200; 16440 kandydatów, 3 rozłączne partie i [16440 unikalnych PMID](research/T02_PUBMED_V03_PMIDS.csv), 0 duplikatów, 4/4 ziaren. v0.2: 16158 (+282 w v0.3). Zapisano SHA-256 i daty odczytu. Jedna baza rozpoznawczo, pozostałych pięć NOT_VERIFIED; metadane/abstrakty i formalna niezależna kwalifikacja NOT_RUN. Następnie ocenić swoistość v0.3 na wcześniej określonej próbce i udokumentować ewentualną modyfikację przed formalną selekcją. T02 PARTIAL, T03–T06 BLOCKED; historyczne PRISMA i protokół bez zmian.
+
+**T02, A03 (2026-12-24):** [diagnostyka NCBI](research/T02_PUBMED_QUERY.md#a03--diagnostyka-obciążenia-selekcją-2026-12-24), 9/9 odpowiedzi HTTP 200. Kandydat A03 wymaga dodatkowego terminu czasu jedynie przy ogólnych terminach recovery, 7439 rekordów vs 16440 w v0.3 (−54,75%), 9001 w dopełnieniu, 4/4 ziaren. Wykonano kontrolę liczebności, nie ocenę swoistości. V0.3 i pełny eksport pozostają zachowane; A03 DRAFT bez wyboru, następnie audyt losowych próbek obu warstw i rozliczenie dostępu do baz. T02 PARTIAL, T03–T06 BLOCKED, brak nowych formalnych liczebności.
