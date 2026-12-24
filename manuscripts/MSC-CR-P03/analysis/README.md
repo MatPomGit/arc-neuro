@@ -11,7 +11,7 @@ python -c "import sys, scipy; print(sys.version); print(scipy.__version__)"
 python -m unittest discover -s manuscripts/MSC-CR-P03/tests -p "test_*.py" -v
 ```
 
-Na Windows można użyć py zamiast python. Zachować dokładny SHA, wersje środowiska, kod wyjścia i pełny raport testów. Oczekiwane 30 metod testowych; wynik PASS wyłącznie po rzeczywistym wykonaniu. Nie instalować zależności ani nie uruchamiać właściwych obliczeń bez odpowiednich uprawnień.
+Na Windows można użyć py zamiast python. Zachować dokładny SHA, wersje środowiska, kod wyjścia i pełny raport testów. Oczekiwane 33 metody testowe; wynik PASS wyłącznie po rzeczywistym wykonaniu. Nie instalować zależności ani nie uruchamiać właściwych obliczeń bez odpowiednich uprawnień.
 
 ## Kontrasty i scenariusze
 
@@ -25,4 +25,4 @@ Jednostka replikacji: niezależna sieć. Kontrast podstawowy: końcowa adopcja p
 4. Zachować rzeczywiste wyniki, liczbę replikacji, SD planistyczne, przedziały t i osiągniętą połowę szerokości CI. Przekroczenie celu 0,01 raportować jawnie; nie dobierać ponownie liczebności na podstawie wyników fazy właściwej.
 5. Trajektorie i różnice grupowe traktować jako wtórne; przedziały trajektorii są punktowe, bez korekty wielokrotności.
 
-Brak automatycznego uruchamiania przy imporcie modułów. Brak gotowego eksportera manifestu i wyników: pozostaje do implementacji przed właściwą symulacją. T03, T04 i publikacja pozostają zablokowane.
+Brak automatycznego uruchamiania przy imporcie modułów. Moduł export.py udostępnia export_result(path, revision=..., result=...), zapisujący przekazany wynik wraz z manifestem środowiska i sumami SHA-256. Wymaga pełnego SHA zweryfikowanego przez operatora; nie sprawdza samodzielnie stanu Git. Plik docelowy nie może istnieć. Eksporter nie uruchamia symulacji. Testy eksportera zapisano w tests/test_export.py; ich wykonanie pozostaje niepotwierdzone. T03, T04 i publikacja pozostają zablokowane.
