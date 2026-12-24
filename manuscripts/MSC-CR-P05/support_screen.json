@@ -1,0 +1,645 @@
+{
+  "advice_cell_order": [
+    0,
+    1
+  ],
+  "group_order": [
+    "10-12",
+    "15-17",
+    "20-30"
+  ],
+  "interpretation": "support screen only: no fitted GLMM, power, DIF or qualified N",
+  "numpy": "2.3.5",
+  "scenarios": [
+    {
+      "baseline_targets": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "missing_probability": 0.0,
+      "name": "equal_reference",
+      "results": [
+        {
+          "full_support_count": 559,
+          "full_support_wilson_lower_95": 0.5280590840830492,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.6990479166666674,
+            0.69899861111111,
+            0.6983715277777777
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              503.583,
+              216.954
+            ],
+            [
+              502.906,
+              216.348
+            ],
+            [
+              502.875,
+              217.22
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 55.0,
+          "min_trials_p05": 182.0,
+          "n_per_group": 60,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 947,
+          "full_support_wilson_lower_95": 0.9313253831625082,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.6991004166666666,
+            0.6991191666666665,
+            0.6993554166666665
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              839.157,
+              361.316
+            ],
+            [
+              838.655,
+              360.769
+            ],
+            [
+              839.192,
+              360.739
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 93.0,
+          "min_trials_p05": 312.0,
+          "n_per_group": 100,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 998,
+          "full_support_wilson_lower_95": 0.9927371921365078,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.7003510416666665,
+            0.7004760416666674,
+            0.7003580729166671
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              1343.94,
+              574.592
+            ],
+            [
+              1344.793,
+              574.965
+            ],
+            [
+              1344.382,
+              575.007
+            ]
+          ],
+          "min_item_count_p05": 2.0,
+          "min_persons_p05": 150.0,
+          "min_trials_p05": 506.0,
+          "n_per_group": 160,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 1000,
+          "full_support_wilson_lower_95": 0.9961732415144449,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.7001348484848484,
+            0.7002145833333335,
+            0.7000672348484849
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              1848.496,
+              791.784
+            ],
+            [
+              1848.107,
+              790.974
+            ],
+            [
+              1847.969,
+              791.614
+            ]
+          ],
+          "min_item_count_p05": 4.0,
+          "min_persons_p05": 208.0,
+          "min_trials_p05": 705.0,
+          "n_per_group": 220,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 1000,
+          "full_support_wilson_lower_95": 0.9961732415144449,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.699366805555556,
+            0.6994549999999995,
+            0.6995006944444437
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              2517.815,
+              1082.374
+            ],
+            [
+              2518.049,
+              1081.973
+            ],
+            [
+              2519.241,
+              1082.836
+            ]
+          ],
+          "min_item_count_p05": 6.0,
+          "min_persons_p05": 285.0,
+          "min_trials_p05": 973.0,
+          "n_per_group": 300,
+          "replicates": 1000
+        }
+      ],
+      "sd_person_and_item": 0.4
+    },
+    {
+      "baseline_targets": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "missing_probability": 0.1,
+      "name": "equal_adverse",
+      "results": [
+        {
+          "full_support_count": 74,
+          "full_support_wilson_lower_95": 0.05935499258410698,
+          "max_raw_selectivity_bound_width_p95": 0.25253507067202474,
+          "mean_baseline_by_group": [
+            0.6997916666666671,
+            0.7000215277777783,
+            0.6984944444444438
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              453.243,
+              194.347
+            ],
+            [
+              453.605,
+              194.382
+            ],
+            [
+              452.716,
+              195.321
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 50.0,
+          "min_trials_p05": 151.0,
+          "n_per_group": 60,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 501,
+          "full_support_wilson_lower_95": 0.47006583523375295,
+          "max_raw_selectivity_bound_width_p95": 0.24000261210742418,
+          "mean_baseline_by_group": [
+            0.6995470833333329,
+            0.699083333333334,
+            0.6996029166666663
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              755.26,
+              324.958
+            ],
+            [
+              755.292,
+              325.13
+            ],
+            [
+              755.234,
+              324.252
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 86.0,
+          "min_trials_p05": 259.0,
+          "n_per_group": 100,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 834,
+          "full_support_wilson_lower_95": 0.8096691971622606,
+          "max_raw_selectivity_bound_width_p95": 0.23274818687265567,
+          "mean_baseline_by_group": [
+            0.7004317708333329,
+            0.7003312499999998,
+            0.7002638020833326
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              1210.725,
+              517.385
+            ],
+            [
+              1209.586,
+              517.688
+            ],
+            [
+              1209.517,
+              517.628
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 138.0,
+          "min_trials_p05": 424.0,
+          "n_per_group": 160,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 960,
+          "full_support_wilson_lower_95": 0.945990355878742,
+          "max_raw_selectivity_bound_width_p95": 0.22772778857902767,
+          "mean_baseline_by_group": [
+            0.6993511363636356,
+            0.6997443181818183,
+            0.6996575757575765
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              1661.003,
+              713.597
+            ],
+            [
+              1662.477,
+              712.776
+            ],
+            [
+              1661.816,
+              714.188
+            ]
+          ],
+          "min_item_count_p05": 1.0,
+          "min_persons_p05": 192.0,
+          "min_trials_p05": 593.0,
+          "n_per_group": 220,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 983,
+          "full_support_wilson_lower_95": 0.9729440411597701,
+          "max_raw_selectivity_bound_width_p95": 0.22431844961234945,
+          "mean_baseline_by_group": [
+            0.6992041666666652,
+            0.699841805555556,
+            0.6994883333333338
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              2264.87,
+              974.677
+            ],
+            [
+              2266.241,
+              972.417
+            ],
+            [
+              2266.033,
+              973.461
+            ]
+          ],
+          "min_item_count_p05": 1.0,
+          "min_persons_p05": 263.0,
+          "min_trials_p05": 818.0,
+          "n_per_group": 300,
+          "replicates": 1000
+        }
+      ],
+      "sd_person_and_item": 0.8
+    },
+    {
+      "baseline_targets": [
+        0.55,
+        0.7,
+        0.85
+      ],
+      "missing_probability": 0.0,
+      "name": "heterogeneous_reference",
+      "results": [
+        {
+          "full_support_count": 53,
+          "full_support_wilson_lower_95": 0.04074650524859453,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.5503798611111116,
+            0.6996451388888885,
+            0.8501951388888891
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              396.052,
+              323.505
+            ],
+            [
+              503.739,
+              216.25
+            ],
+            [
+              612.072,
+              107.791
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 44.95,
+          "min_trials_p05": 89.0,
+          "n_per_group": 60,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 536,
+          "full_support_wilson_lower_95": 0.5050118052369239,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.5504925,
+            0.6998283333333336,
+            0.8499675000000004
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              660.964,
+              539.782
+            ],
+            [
+              839.559,
+              359.971
+            ],
+            [
+              1020.261,
+              180.339
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 76.0,
+          "min_trials_p05": 154.0,
+          "n_per_group": 100,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 914,
+          "full_support_wilson_lower_95": 0.8949999687497208,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.5493322916666655,
+            0.6993726562500006,
+            0.8499247395833331
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              1054.922,
+              865.486
+            ],
+            [
+              1342.365,
+              576.774
+            ],
+            [
+              1632.504,
+              288.793
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 123.95,
+          "min_trials_p05": 250.0,
+          "n_per_group": 160,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 987,
+          "full_support_wilson_lower_95": 0.9778855576244204,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.5494549242424237,
+            0.6995111742424247,
+            0.8494863636363649
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              1450.587,
+              1189.465
+            ],
+            [
+              1847.391,
+              793.972
+            ],
+            [
+              2242.819,
+              397.531
+            ]
+          ],
+          "min_item_count_p05": 1.0,
+          "min_persons_p05": 171.0,
+          "min_trials_p05": 349.0,
+          "n_per_group": 220,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 998,
+          "full_support_wilson_lower_95": 0.9927371921365078,
+          "max_raw_selectivity_bound_width_p95": 0.0,
+          "mean_baseline_by_group": [
+            0.5500272222222222,
+            0.7004355555555557,
+            0.8500501388888888
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              1980.314,
+              1620.118
+            ],
+            [
+              2521.474,
+              1078.338
+            ],
+            [
+              3060.418,
+              540.057
+            ]
+          ],
+          "min_item_count_p05": 2.0,
+          "min_persons_p05": 234.0,
+          "min_trials_p05": 480.0,
+          "n_per_group": 300,
+          "replicates": 1000
+        }
+      ],
+      "sd_person_and_item": 0.4
+    },
+    {
+      "baseline_targets": [
+        0.55,
+        0.7,
+        0.85
+      ],
+      "missing_probability": 0.1,
+      "name": "heterogeneous_adverse",
+      "results": [
+        {
+          "full_support_count": 1,
+          "full_support_wilson_lower_95": 0.00017654637062607817,
+          "max_raw_selectivity_bound_width_p95": 0.26210568443881627,
+          "mean_baseline_by_group": [
+            0.548207638888889,
+            0.7000583333333339,
+            0.8492277777777779
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              356.401,
+              293.352
+            ],
+            [
+              453.437,
+              194.33
+            ],
+            [
+              550.577,
+              97.663
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 38.0,
+          "min_trials_p05": 73.95,
+          "n_per_group": 60,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 84,
+          "full_support_wilson_lower_95": 0.06835881367776428,
+          "max_raw_selectivity_bound_width_p95": 0.24647619587696043,
+          "mean_baseline_by_group": [
+            0.5499295833333343,
+            0.6994658333333331,
+            0.8505900000000006
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              593.932,
+              486.364
+            ],
+            [
+              755.881,
+              324.901
+            ],
+            [
+              918.777,
+              161.583
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 65.0,
+          "min_trials_p05": 126.0,
+          "n_per_group": 100,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 406,
+          "full_support_wilson_lower_95": 0.37597870513494724,
+          "max_raw_selectivity_bound_width_p95": 0.23626758427440014,
+          "mean_baseline_by_group": [
+            0.5501877604166664,
+            0.7002130208333346,
+            0.850278124999999
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              950.667,
+              777.715
+            ],
+            [
+              1210.53,
+              518.769
+            ],
+            [
+              1470.077,
+              258.828
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 104.95,
+          "min_trials_p05": 207.95,
+          "n_per_group": 160,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 646,
+          "full_support_wilson_lower_95": 0.6158536169290485,
+          "max_raw_selectivity_bound_width_p95": 0.22962248926206744,
+          "mean_baseline_by_group": [
+            0.5484301136363644,
+            0.6984806818181808,
+            0.8485535984848475
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              1303.295,
+              1073.883
+            ],
+            [
+              1659.482,
+              716.665
+            ],
+            [
+              2015.969,
+              359.32
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 146.0,
+          "min_trials_p05": 292.95,
+          "n_per_group": 220,
+          "replicates": 1000
+        },
+        {
+          "full_support_count": 823,
+          "full_support_wilson_lower_95": 0.7981212935038732,
+          "max_raw_selectivity_bound_width_p95": 0.22521915481986493,
+          "mean_baseline_by_group": [
+            0.5500487500000006,
+            0.6997170833333343,
+            0.8499584722222224
+          ],
+          "mean_trials_by_group_and_advice": [
+            [
+              1782.244,
+              1458.239
+            ],
+            [
+              2266.703,
+              973.12
+            ],
+            [
+              2752.341,
+              486.036
+            ]
+          ],
+          "min_item_count_p05": 0.0,
+          "min_persons_p05": 201.0,
+          "min_trials_p05": 399.95,
+          "n_per_group": 300,
+          "replicates": 1000
+        }
+      ],
+      "sd_person_and_item": 0.8
+    }
+  ],
+  "seed": 20261224,
+  "synthetic": true
+}

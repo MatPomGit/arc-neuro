@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 0.1.2 — 2026-12-22
 
 Rozwinięto podstawy, operacjonalizację banku, porównywalność wieku, formalny model, wsparcie, niepewność i plan symulacji. Bez wyników lub zmiany bramek.
+
+## 0.1.3 — 2026-12-24
+
+Wykonano syntetyczny ekran wspólnego wsparcia i uściślono stan analizy. Szczegóły [ROADMAP.md](ROADMAP.md); bez kwalifikacji GLMM, liczebności, zmiany statusu i zgód.

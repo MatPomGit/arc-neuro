@@ -19,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.2}
+\date{Szkic naukowy, wersja 0.1.3}
 
 \begin{document}
 
@@ -80,7 +80,7 @@ z efektem losowym osoby i zadania, opcjonalną wcześniej uzgodnioną kontrolą 
 Wspólne wsparcie wymaga dostatecznych prób początkowej niezgodności w obu kierunkach w każdej grupie i pokrycia banku. Minimalne liczby osób i prób ustala się przed zamrożeniem, za pomocą symulacji. Dla każdej grupy i typu niezgodności podaje się licznik przejścia, mianownik, liczbę osób oraz zakres zadań. Nie włącza się zgodnych prób jako zer w mianowniku. Brak odpowiedzi po poradzie jest brakiem obserwacji, a nie odrzuceniem porady; wrażliwość obejmuje skrajne przypisania brakujących $Z$ do 0 lub 1, oddzielnie w każdej komórce.
 
 \subsection{Plan kwalifikacji liczebności}
-W generatorze najpierw powstaje odpowiedź bazowa (z efektami osoby i zadania), niezależnie losowana jest poprawność porady i dopiero dla niezgodności generowane jest przejście. Kandydackie scenariusze obejmują 60, 100, 160, 220, 300 osób/grupę; średnie trafności bazowe 0,55, 0,70 i 0,85, również różne między grupami; odchylenia efektów losowych 0,4 i 0,8 na skali logitowej; 0 i 10\% brakujących odpowiedzi. Porównuje się scenariusz równych $S_g$ mimo odmiennych par $c_g,e_g$ oraz kontrasty 0,10 i 0,15 jako kandydackie wielkości praktyczne, nie oczekiwane efekty. Na skali ryzyka generator należy skalibrować po marginalizacji. Co najmniej 1000 niezależnych replik na scenariusz i ponowna weryfikacja wybranej liczebności na odrębnych ziarnach. Kandydackie kryteria: dolna granica Wilsona poprawnych estymacji co najmniej 0,95, górna granica błędu I rodzaju 0,075, dolna granica mocy 0,80 dla uzgodnionego minimalnego kontrastu. Raportować częstość braku wsparcia, a nie usuwać tych replik z mianownika sukcesu/mocy. Zagęścić siatkę co 20/grupę, wybrać najmniejsze wystarczające N po kwalifikacji zadań. Bez spełnienia warunków nie wykonywać potwierdzającej analizy globalnej. Symulacji nie przeprowadzono.
+W generatorze najpierw powstaje odpowiedź bazowa (z efektami osoby i zadania), niezależnie losowana jest poprawność porady i dopiero dla niezgodności generowane jest przejście. Kandydackie scenariusze obejmują 60, 100, 160, 220, 300 osób/grupę; średnie trafności bazowe 0,55, 0,70 i 0,85, również różne między grupami; odchylenia efektów losowych 0,4 i 0,8 na skali logitowej; 0 i 10\% brakujących odpowiedzi. Porównuje się scenariusz równych $S_g$ mimo odmiennych par $c_g,e_g$ oraz kontrasty 0,10 i 0,15 jako kandydackie wielkości praktyczne, nie oczekiwane efekty. Na skali ryzyka generator należy skalibrować po marginalizacji. Co najmniej 1000 niezależnych replik na scenariusz i ponowna weryfikacja wybranej liczebności na odrębnych ziarnach. Kandydackie kryteria: dolna granica Wilsona poprawnych estymacji co najmniej 0,95, górna granica błędu I rodzaju 0,075, dolna granica mocy 0,80 dla uzgodnionego minimalnego kontrastu. Raportować częstość braku wsparcia, a nie usuwać tych replik z mianownika sukcesu/mocy. Zagęścić siatkę co 20/grupę, wybrać najmniejsze wystarczające N po kwalifikacji zadań. Bez spełnienia warunków nie wykonywać potwierdzającej analizy globalnej. Wstępny ekran symulacyjny ocenił jedynie dostępność niezgodnych prób i pokrycie banku. Nie przeprowadzono jeszcze kwalifikacji modelu, mocy ani liczebności.
 
 \section{Wyniki}
 

@@ -11,7 +11,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 | T05 | Oszacować różnice rozwojowe z kontrolą doświadczenia AI i bez nadinterpretacji przyczynowej. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, operacjonalizacja, estymand i protokół. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, opracować kandydackie pozycje i niezależny klucz, unikając efektu sufitu; następnie kwalifikować DIF i pełny model z ustalonym wsparciem. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja, 2026-12-04
 
@@ -54,3 +54,16 @@ Decyzja T02 (2026-12-13): selektywność, globalny kontrast trzech grup wieku, w
 2026-12-24: PR #217, Python 3.12.16: 6/6 testów lokalnych PASS. Diagnostyka odrzuca niespójny przydział tej samej osoby do grup oraz raportuje trafność bazową i mianowniki także dla zgodnych prób i brakującej odpowiedzi końcowej. Testy: bieżące wsparcie jest nadal opisowe, nie kwalifikacją GLMM. T02 READY, T03 BLOCKED, bez danych; CI 51504010219 HEAD+merge PASS.
 
 Analiza braków: surowe ryzyko w komórce ograniczono przez n/(d+m) i (n+m)/(d+m), gdzie n to przejścia, d obserwowane niezgodności, m brakujące wyniki. Brak wszystkich obserwacji nie daje wsparcia, a przedział [0,1] nie jest estymatą punktową. 9/9 testów Python PASS; 75 konfiguracji, w tym 464 niepuste uzupełnienia. To diagnostyka, nie standaryzacja GLMM ani kwalifikacja liczebności.
+
+## T02: ekran wsparcia (2026-12-24)
+
+[Generator](support_screen.py), [wyniki](support_screen.json), [testy](test_support_screen.py): 20 000 badań syntetycznych (4 scenariusze × 5 N × 1000), seedy z drzewa 20261224. Zrównoważone bloki trzyosobowe: każda pozycja dwukrotnie/blok, 8 zadań i 4 poprawne porady w domenie losowane niezależnie od odpowiedzi. Intercepty skalibrowano marginalnie do założonych trafności; osoba i wspólna pozycja mają efekty losowe. Liczono obecność obserwowanej niezgodności dla każdej z 36 pozycji w każdej z sześciu komórek.
+
+| Scenariusz | N=60 | 100 | 160 | 220 | 300 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trafność równa 0,70, SD=0,4 | 559 | 947 | 998 | 1000 | 1000 |
+| Równa, SD=0,8; 10% MCAR | 74 | 501 | 834 | 960 | 983 |
+| 0,55/0,70/0,85, SD=0,4 | 53 | 536 | 914 | 987 | 998 |
+| Różna, SD=0,8; 10% MCAR | 1 | 84 | 406 | 646 | 823 |
+
+Liczby oznaczają replikacje z pełnym wsparciem banku z 1000. W ostatnim scenariuszu przy N=300 dolna granica Wilsona wyniosła 0,798, a kwantyl 5% najmniejszej liczby obserwacji w komórce pozycja×grupa×porada wyniósł 0 mimo ok. 400 obserwacji w najmniej licznej całej komórce. Kwantyl 95% największej szerokości granic surowego S przy brakach wyniósł 0,225. Nie kwalifikowano mocy ani inwariancji; najpierw dostosować trudność banku bez doboru na danych końcowych, nie zwiększać automatycznie N. Ekran nie obejmuje generowania Z, dopasowania GLMM ani minimalnych progów liczebności. Python 3.12.16/NumPy 2.3.5, 14/14 testów PASS (5 nowych, niezależna kwadratura i zgodność z surowym trial_support). SHA-256 JSON `cad58966336a467199f50eed25cb097db7709a77af185c0f0363fd630488b93f`. Powtórzenie identyczne bajtowo. T02 READY, T03 BLOCKED, PROSPECTIVE.
