@@ -41,5 +41,11 @@ class TaskBankTest(unittest.TestCase):
                 self.assertEqual(len(set(anchors)), 3)
                 self.assertTrue(all(a.strip() for a in anchors))
 
+    def test_information_task_explicit_missing_thursday(self):
+        task = next(t for t in self.tasks if t["id"] == "I02")
+        self.assertIn("nie podaje informacji o czwartku", task["task"])
+        self.assertNotIn("tylko o środzie", task["task"])
+        self.assertIn("status czwartku za niepotwierdzony", task["q"]["trafnosc"][2])
+
 if __name__ == "__main__":
     unittest.main()
