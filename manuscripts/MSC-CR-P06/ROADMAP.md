@@ -5,7 +5,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Przed realizacj�
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P06 | Macierz dowodów i GO/NO-GO | brak | PASS (GO do T02) |
-| T02 | Zdefiniować krótką interwencję edukacyjną o AI, aktywną kontrolę i niezależny test. | Jawne definicje, estymand i protokół | T01 GO | READY |
+| T02 | Zdefiniować krótką interwencję edukacyjną o AI, aktywną kontrolę i niezależny test. | Jawne definicje, estymand i protokół | T01 GO | PARTIAL |
 | T03 | Przygotować materiały o wyrównanym czasie, ocenę wierności interwencji i symulację mocy. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
 | T04 | Po zgodach przeprowadzić randomizację z odroczonym pomiarem transferu. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
 | T05 | Oszacować efekt edukacji na samodzielny osąd i kalibrację polegania na AI. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
@@ -31,6 +31,19 @@ Rewizja źródeł: `59e83d8b729e53931060f8678d70f183a674a112` (gałąź robocza)
 
 Decyzja projektowa 2026-12-13: Decyzja projektowa: minimalny efekt H1 = 8 punktów procentowych (około dwóch pozycji z 24), bez utożsamiania go z d=0,35 przy dowolnym SD. Scenariusz rekrutacji 320 (304 zaokrąglone w górę); niezależne pilotaże 20 poznawczy i 60 ilościowy. Przed zamrożeniem sprawdzić moc dla 8 pp z rozrzutem, brakami i estymatorem ANCOVA/HC3/MI; wybrać najmniejsze wystarczające N podzielne przez 20. Nie dobierać efektu na podstawie różnicy ramion w pilotażu. Randomizacja 1:1 z uwzględnieniem form i warstw; dopuszczalne końcowe niepełne bloki, bez zmiany wcześniejszych przydziałów. Bez wykonania nowej symulacji, zamrożenia protokołu ani zmiany statusu.
 
+
+## T02. Dowody częściowej realizacji, 2026-12-24
+
+PR #218, zweryfikowany HEAD przed aktualizacją roadmapy: `7846f8b93453ca46580a48bad1f99b0803680290`.
+
+- [Preregistracja](preregistration.md): sześć kolejek alokacji, bloki 4/8, ukrycie przydziału i deklaracja pomocy zewnętrznej.
+- [Generator alokacji](materials/allocation.py) i [testy](../../tests/test_p06_allocation.py): implementacja referencyjna, nie infrastruktura produkcyjna.
+- [Przegląd rozłączności](materials/stimulus-overlap-review.md): kontrola leksykalna i wstępna ocena semantyczna; [formularz](materials/expert-overlap-review.csv), [walidator](materials/overlap_review.py) i [testy](../../tests/test_p06_overlap_review.py).
+- [Manuskrypt](main.tex) i [instrukcja materiałów](materials/README.md): aktualizacja opisów protokołu.
+- Odbiór techniczny pozostaje otwarty: wymagane rzeczywiste wykonanie testów, kontrola zgodności dokumentów i kompilacji. Ostatni odczyt CI dla wcześniejszego SHA e5983faf713ea755b39018752407c0561b2495fb: pending, run 51498549256; nie przenosić statusu na nowszy HEAD.
+- Brak ocen niezależnych ekspertów, pilotażu, zamrożenia protokołu i zgód. Nie interpretować formularzy ani danych syntetycznych jako wyników badania.
+
+T02 PARTIAL; T03 i dalsze pozostają BLOCKED do odbioru T02. Następna czynność: rzeczywista weryfikacja testów i zgodności protokołu.
 
 ## Ścieżka publikacyjna do zgłoszenia
 
