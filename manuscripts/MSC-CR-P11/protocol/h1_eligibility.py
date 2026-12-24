@@ -114,7 +114,47 @@ def statistical_gates(calibration_alpha, test_alpha, valid_reps, delta):
             and type(delta) in (int, float) and -2 <= delta <= 2)
 
 
+def classify_h1(coverage_ok, calibration_alpha, test_alpha, valid_reps,
+                delta, ci, represented_components):
+    """Classify supplied results; no estimation or empirical execution."""
+    if type(represented_components) is not int or not 0 <= represented_components <= 60:
+        return "not_estimable"
+    if represented_components < 20:
+        return "descriptive_only"
+    if (type(delta) not in (int, float) or not -2 <= delta <= 2
+            or not isinstance(ci, (tuple, list)) or len(ci) != 2
+            or not all(type(v) in (int, float) and -2 <= v <= 2 for v in ci)
+            or ci[0] > ci[1]):
+        return "not_estimable"
+    if (coverage_ok is not True or represented_components != 60
+            or not statistical_gates(calibration_alpha, test_alpha, valid_reps, delta)):
+        return "exploratory"
+    if ci[0] > 0:
+        return "supports_h1"
+    if ci[1] < 0:
+        return "opposite_direction"
+    return "inconclusive"
+
+
 class CompletenessQA(unittest.TestCase):
+    def test_classify_h1(self):
+        a = [0.67, 0.8, 1]
+        for ci, expected in [
+            ([0.01, 0.3], "supports_h1"),
+            ([-0.3, -0.01], "opposite_direction"),
+            ([0, 0.3], "inconclusive"),
+            ([-0.3, 0], "inconclusive"),
+            ([-0.3, 0.3], "inconclusive"),
+            ([0.3, -0.3], "not_estimable"),
+            ([float("nan"), 0.3], "not_estimable"),
+        ]:
+            self.assertEqual(classify_h1(True, a, a, 5000, 0.1, ci, 60), expected)
+        self.assertEqual(classify_h1(False, a, a, 5000, 0.1, [0.01, 0.3], 60), "exploratory")
+        self.assertEqual(classify_h1(True, a, a, 4749, 0.1, [0.01, 0.3], 60), "exploratory")
+        self.assertEqual(classify_h1(True, a, a, 5000, 0.1, [0.01, 0.3], 59), "exploratory")
+        self.assertEqual(classify_h1(False, a, a, 5000, 0.1, [0.01, 0.3], 19), "descriptive_only")
+        self.assertEqual(classify_h1(False, a, a, 5000, 0.1, [0.01, 0.3], 20), "exploratory")
+
     def test_statistical_gates(self):
         a = [0.67, 0.8, 1.0]
         self.assertTrue(statistical_gates(a, a, 4750, 0.0))
