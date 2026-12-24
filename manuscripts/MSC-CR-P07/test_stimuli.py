@@ -1,5 +1,7 @@
 """Structural tests; not evidence of human manipulation validity."""
 import unittest
+import json
+from pathlib import Path
 from collections import Counter
 from stimuli import generate
 
@@ -40,6 +42,11 @@ class StimulusTests(unittest.TestCase):
             facts = x["question"].split(" Wybierz", 1)[0]
             for v in x["variants"]:
                 self.assertEqual(v["text"].split(". ", 1)[1], facts)
+
+    def test_snapshot(self):
+        snapshot = Path(__file__).with_name('stimuli.json')
+        expected = json.dumps(generate(), ensure_ascii=False, indent=2) + '\n'
+        self.assertEqual(snapshot.read_text(encoding='utf-8'), expected)
 
     def test_determinism(self):
         self.assertEqual(generate(), generate())
