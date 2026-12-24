@@ -9,11 +9,11 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-S02 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
 | T02 | Zdefiniować schemat zdarzeń recovery, zegar monotoniczny i semantykę braków. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | COMPLETED |
 | T03 | Zaimplementować deterministyczny replay i walidator schematu z testami regresji. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | COMPLETED |
-| T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | IN_PROGRESS |
-| T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
+| T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | COMPLETED |
+| T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | IN_PROGRESS |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T04, syntetyczne perturbacje sekwencji z oddzielnym raportem i dowodami. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T05, powiązanie twierdzeń z wynikami i odbiór pozostałych bramek. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-03)
 
@@ -46,6 +46,14 @@ T03 E4 CI integration: existing arc-contract-tests.yml HEAD/merge matrix uses cl
 PASS dla kryterium T03 na podstawie [CI 47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445), zakończonego sukcesem na ARC `0f233e6c86fc40b7ca2685b80d4e49c821415030` (potwierdzony checkout w logu). Przypięte zależności zgodne z T01. Odczytane JSON/CSV: 3/3 referencje przyjęte, 7/7 mutacji odrzuconych, 7/7 diagnostyk zgodnych z oczekiwaniami; 9/9 decyzji kontrolera zgodnych z referencją. Dwa odrębne procesy generowania korpusu oraz replay: porównania `cmp` wszystkich trzech plików zakończone sukcesem. Trzy lokalne testy S02 (`test_exact_corpus_and_diagnostics`, `test_bounded_session`, `test_reference`) PASS. Weryfikacja na roboczym HEAD `0c3c627e3b024745798e19774cf8d8a042a3f5ba`: identyczne bloby obu skryptów analizy, obu testów, oczekiwań, konfiguracji kontrolera, obu schematów i workflow; wcześniejszy wynik pozostaje dowodem dla niezmienionego zakresu, nie zastępuje CI nowego HEAD. Wyniki syntetyczne, determinizm wewnątrz jednej implementacji; brak walidacji pomiaru, pełnego replay aplikacji i dowodu interoperacyjności. T04 wymaga osobnego sprawdzenia perturbacji sekwencji I01–I08; pełny pakiet publikacyjny i niezależny odbiór pozostałych bramek checklisty nie są rozliczone. Bez zmiany statusu naukowego ani zgód.
 
 
+## T04. Dowód syntetycznych perturbacji (2026-12-24)
+
+[Raport T04](conformance/T04_REPORT.md) rozlicza dziewięć uprzednio określonych przypadków: 3/3 akceptacje i 6/6 odrzuceń z właściwą diagnostyką (oddzielnie od korpusu T03). Odczyt logów CI [51480222106](https://github.com/MatPomGit/arc-neuro/actions/runs/51480222106): HEAD `ffa4c654091620615c925d416583331303d54a33` i merge `60da7e0924ccfd2dc061a1298f0271f11f632015`, Python 3.12.3, oba zadania success; wszystkie 4 metody unittest S02, w tym test perturbacji z dziewięcioma asercjami przypadków, `ok`. Blob testu `8872980b6ecfcd8d2bfea2135705639381605778`. To odbiór syntetycznego kryterium, nie pełne odtworzenie aplikacji. T04 zakończono po niezależnym odczycie powtórnego CI i ocenie raportu, zgodnie z poniższym wpisem. Bez zmian schematów, bibliotek, statusu naukowego ani zgód.
+
+## T04 odbiór / T05: wyniki w manuskrypcie
+
+[CI 51493234356](https://github.com/MatPomGit/arc-neuro/actions/runs/51493234356): logi 159133914726 (HEAD 064d5fa0635636e13a91c4c0c57d2f9b1bbe6239) i 159133915222 (merge 8c6e092bdb4d42d65c0608e31d5d24f7fb3d612a) potwierdzają ponownie 4/4 testy S02, 3/3 referencje, 7/7 odrzuceń i diagnostyk, 9/9 decyzji oraz porównania dwóch procesów. T04 COMPLETED syntetycznie; [sekcja walidacji](sections/04_replay_validation.tex) zawiera wyniki i granice dowodu. T05 IN_PROGRESS: [dowód kolejki 7/7](METHOD_VALIDATION_CHECKLIST.md#t05-synthetic-queue-record-evidence-2026-12-24), niezależny test rekordów z przypiętych blobów, bez transportu sieciowego; dalsze bramki artefaktów i walidacji pozostają otwarte. CI 51503532603: PDF/sekwencje PASS. Lokalny test driftu tabeli 3/3 (41/41 pól, 32 wymagane), [dowód](METHOD_VALIDATION_CHECKLIST.md#t05-descriptive-schema-table-drift-check-2026-12-24); nowy CI wymagany. T06 BLOCKED. Bez zmian statusu naukowego ani zgód.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Zakres:** reprodukowalna metoda informatyczna. Bramka wejściowa: T06; kanoniczne zdarzenia, deterministyczne replay i kontrakt czasu; nie wnioskować o skuteczności klinicznej. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
@@ -55,3 +63,13 @@ PASS dla kryterium T03 na podstawie [CI 47110148554, job 144266442445](https://g
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T05: niezależny komparator reguł i walidacja warstw (2026-12-24)
+
+[Dowód i ograniczenia](METHOD_VALIDATION_CHECKLIST.md#t05-independent-finite-domain-and-validator-layer-comparison-2026-12-24). Python 3.12.16, exact bloby, wirtualne I/O: 28/28 testów walidatora (w tym NaN/Inf), 6/6 replay, 7/7 kolejki i 3/3 tabeli PASS. Niezależny Draft 2020-12: 3/3 referencje przyjęte, 3/7 mutacji odrzuconych strukturalnie, 4 pozostałe wymagają walidacji semantycznej; 7/7 odrzucono z oczekiwaną diagnostyką. Nowy test [replay](tests/test_replay.py): 2880/2880 decyzji na całej dyskretnej dziedzinie przypiętej konfiguracji; 4/4 metod lokalnych PASS. [Sekcję walidacji](sections/04_replay_validation.tex) uzgodniono z faktycznym kodem i wynikami. Nie zmieniono reguł, schematów ani statusu. T05 IN_PROGRESS; exact CI nowej rewizji, końcowa archiwizacja dowodów, konfrontacja z literaturą i odbiór pakietu nadal wymagane. T06 BLOCKED.
+
+## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+**Wybór: artykuł metody informatycznej z syntetycznym benchmarkiem zgodności.** Zamiast nowych pomiarów uczestników lub pełnej integracji wielu gier wybrać kontrakt zdarzeń recovery, zegara i deterministycznego replay. Wykorzystać 2880/2880 decyzji oraz walidację strukturalną/semantyczną; nie powtarzać zaliczonych testów. Następnie rzeczywisty clean checkout przypiętego kodu, niezależne odtworzenie CLI, wersji i SHA wyników, tabela twierdzenie→dowód oraz porównanie zakresu z publicznym [xAPI](https://standards.ieee.org/ieee/39274-1-1/12268/) oraz [profilem xAPI-SG](https://github.com/e-ucm/xapi-seriousgames/blob/master/xAPI%20Profile.md): sprawdzić mapowanie referencji i mutacji, nie twierdzić, że xAPI nie może reprezentować recovery; semantyka missing/invalid/censored, niezmienniki, replay. Minimalny drugi syntetyczny generator tylko jeżeli brak demonstracji przenośności. Nie deklarować pomiarowej ani klinicznej walidacji lub pełnej interoperacyjności. Najwyższy priorytet redakcji, bez aparatury i rekrutacji; T05/T06 i odbiór naukowy nadal wymagane.
+
+Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
