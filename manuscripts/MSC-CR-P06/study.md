@@ -11,6 +11,12 @@
 - **Metodologia:** dwuramienny randomizowany eksperyment internetowy z aktywną kontrolą, pretestem, posttestem i pomiarem odroczonym. Szczegółowy projekt i plan analizy znajdują się w [manuskrypcie](main.tex); nie stanowią zatwierdzonego protokołu ani potwierdzenia uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
+## Alokacja i niezależność pomiaru
+
+Projekt alokacji 1:1 obejmuje jednostajne losowanie formy T0 (A/B/C), następnie sześć kolejek według doświadczenia AI i formy T0 oraz losowe bloki 4/8 równoważące ramię i kolejność pozostałych form. Przydział po kwalifikacji i preteście, centralny, atomowy i ukryty; bez retrospektywnego wyrównywania niepełnych bloków. Szczegóły kanoniczne: [prerejestracja](preregistration.md#alokacja-i-pomiar). Referencyjny [alokator syntetyczny](materials/allocation.py) nie stanowi produkcyjnej usługi randomizacji.
+
+T0–T2 bez AI, wyszukiwarek, materiałów i pomocy innych osób; deklaracja po każdej sesji, bez informacji zwrotnej o poprawności przed zakończeniem T2. Deklaracja nie dowodzi samodzielności i nie stanowi podstawy wykluczenia po randomizacji. Szczegóły: [prerejestracja](preregistration.md#niezależność-pomiaru-bez-ai). Procedury pozostają robocze, wymagają walidacji i zatwierdzenia.
+
 ## Materiały pilotażowe
 
 [Bank 72 pozycji, dwie lekcje i reguły punktowania](materials/README.md) są przygotowane w wersji roboczej. Status `DRAFT_NOT_VALIDATED`: brak pilotażu, danych i zatwierdzonego protokołu. Publiczne pozycje z kluczem nie stanowią zamrożonego testu głównego; jego formy wymagają odrębnego opracowania z kontrolą dostępu.
