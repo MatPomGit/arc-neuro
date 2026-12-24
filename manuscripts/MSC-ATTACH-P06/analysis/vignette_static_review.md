@@ -1,0 +1,13 @@
+## T02 static audit (2026-12-24)
+Reviewed SHA `b958b9508fc583f68acfb3e95353e0145ad25314` against main.tex and ROADMAP.md.
+
+- Logistic noise and ordered thresholds implement the cumulative logistic model; opposite signs in the one-factor scenario are equivalent to negative autonomy loadings. The two-factor Gaussian construction gives unit marginal variances and the specified residual correlations analytically.
+- Full 2x2x2 design and person-level split agree with the baseline protocol. Shared thresholds and zero interactions are baseline choices, not qualified parameters. Two-factor support/freedom contrasts are both 0.4; one-factor scenario is a distinct null design.
+- Existing tests cover structure and reproducibility but do not test the generative mechanism: scenario-specific latent covariance, loading signs or manipulation coefficients. Add deterministic parameter-level tests using explicit latent-state transformation; do not infer latent correlation directly from ordinal observed scores. Check scenario-independent split and category boundary behavior. A positive-loading one-factor sensitivity scenario remains future work, not a defect in the requested baseline.
+- DIF, missingness, local dependence and marginal scoring remain pending qualification work. No runtime tests executed in this audit; no PASS claim. T02 NOT_VERIFIED. CA and permissions unchanged.
+
+## Follow-up measurement desk review (2026-12-24)
+
+The separate CA candidate instrument contains ten items and four comprehension-only examples spanning the intended high/low closeness and voluntariness combinations. These examples do not constitute the main P06 vignette bank. The six synthetic response positions in the main generator have no established participant-facing item wording; model structure cannot qualify item content.
+
+Candidate CA cognitive probes (after first unprompted answer, no new scores): ask whether X_approach and X_distance refer to emotional closeness/distance, contact frequency, or time apart; contrast initiating contact without a wish for closeness and wishing for solitude without taking action. Ask how respondents distinguish attempted action from a wish, internal regulation from contact change, and intensity from frequency or duration. Probe whether someone could report both actions in one interval. Do not equate X_distance with autonomy or reverse X_approach automatically. Keep the existing instrument, anchors, scoring and thresholds unchanged pending human review; these probes are proposals, not validated wording or empirical findings. T02 NOT_VERIFIED, no protocol freeze or acquisition.

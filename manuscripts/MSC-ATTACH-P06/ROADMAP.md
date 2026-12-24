@@ -1,17 +1,15 @@
 # ROADMAP — MSC-ATTACH-P06
 
-ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności. Nie przyznaje nowych zgód.
-
-Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+Kanoniczny plan, statusy i dowody; Issues tylko dla usterek i blokad. Źródła: [study.md](study.md), [main.tex](main.tex), [plan programu](../../ROADMAP.md#attachment-dynamics). Bez zmiany statusu naukowego ani zgód.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Utrzymać IDEA_REVIEW; zdefiniować bliskość i autonomię oraz konteksty, odróżnić od teorii P01. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO dla T02; dowody poniżej) |
-| T02 | Porównać modele jednowymiarowy i dwuwymiarowy, symulować identyfikowalność i niezmienniczość. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | NOT_VERIFIED (wykonalne syntetycznie) |
+| T02 | Porównać modele jednowymiarowy i dwuwymiarowy, symulować identyfikowalność i niezmienniczość. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (diagnostyka ograniczona; pełna kwalifikacja NOT_VERIFIED) |
 | T03 | Po GO ocenić dostępność legalnych danych, a ewentualne badanie po zgodach; raportować rozdzielność konstruktów i niepewność. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, protokół i syntetyczna ocena identyfikowalności oraz inwariancji; bez akwizycji danych. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, przygotować jawny zakres metodologiczny i pełne dopasowanie modeli porządkowych z nieznanymi parametrami na rozłącznych ziarnach; braki informacyjne, pokrycie H2 i brzmienie pozycji, bez akwizycji danych. Oryginalna walidacja konstruktu wymaga odrębnych danych i zgód.
 
 ## T01. Macierz dowodów i decyzja o wykonalności
 
@@ -36,7 +34,7 @@ P06: pytanie o predykcyjną rozdzielność ocen bliskości i autonomii oraz stab
 
 GO wyłącznie dla przygotowania protokołu i symulacji syntetycznych T02; DEFER dla akwizycji, badań z ludźmi, analizy danych bez potwierdzonych praw i publikacji. Status IDEA / IDEA_REVIEW pozostaje bez zmian. T02 powinno porównać jednoczynnikowy model (z dopuszczalnymi znakami ładunków) z dwoma skorelowanymi czynnikami na tych samych odpowiedziach, z rozdziałem osób między dopasowaniem i testem; wynik główny to różnica logarytmicznego wyniku predykcyjnego. Rozdzielić ocenę trafności predykcyjnej i inwariancję progów/ładunków. Przetestować ryzyko błędnego wyboru przy jednym czynniku, wysokiej korelacji, małej próbie i zmianach parametrów między kontekstami. Nie przyjmować arbitralnego progu GO jako dowodu empirycznego.
 
-Odbiór T01: sprawdzono zgodność definicji, kontekstów i hipotez z main.tex oraz study.yaml, trzy identyfikatory DOI z publicznymi źródłami i zakres P01; macierz i decyzja spełniają kryterium naukowe T01. Brak danych, wyników empirycznych i nowych zgód. Ryzyko zmiany dokumentacyjnej R1. Pełny audit-live i lokalne walidatory repozytorium: UNAVAILABLE w tym środowisku; CI na nowym SHA wymaga sprawdzenia. Definicje poszczególnych E0-E8 nie są wyszczególnione w odczytanych AGENTS.md i roadmapie: UNAVAILABLE; kontynuacja według ID zadań.
+Odbiór T01: zgodność definicji, kontekstów i hipotez z main.tex i study.yaml, trzy DOI oraz zakres P01 sprawdzone. Macierz i decyzja spełniają kryterium T01. Bez empiryki i zgód. R1; audit-live i lokalne walidatory UNAVAILABLE; CI wymagało sprawdzenia. Definicje E0–E8 UNAVAILABLE; kontynuacja wg ID zadań.
 
 Decyzja T02 (2026-12-13): porządkowe modele czynnikowe, marginalny score na nowych osobach, osobna ocena inwariancji; scenariusz 400+20 do kwalifikacji syntetycznej. [Manuskrypt](main.tex). Bez zgód i akwizycji.
 
@@ -52,3 +50,13 @@ Decyzja T02 (2026-12-13): porządkowe modele czynnikowe, marginalny score na now
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+2026-12-24: niezależny przegląd treści CA (10 pozycji, 4 winiety rozumienia) i syntetycznego generatora. [Uwagi i kandydackie sondy poznawcze](analysis/vignette_static_review.md): kontakt a bliskość emocjonalna, działanie a życzenie, intensywność a częstość. Sześć syntetycznych pozycji głównego projektu nadal bez ustalonego brzmienia dla uczestnika. Odtworzenie trzech istniejących testów generatora w Pythonie: 3/3 PASS. Instrument, progi i CA bez zmian; T02 NOT_VERIFIED, brak ocen ludzi i zamrożenia.
+
+**T02 (2026-12-24):** [Diagnostyka ograniczona](analysis/README.md#t02-diagnostyka-marginalnego-log-score-odrębna-od-ca), [wyniki](analysis/vignette_marginal_report.json): 72 zbiory, 15 840 bloków syntetycznych; 11/11 testów lokalnych PASS. Przy n=400 średnie Δ (naty/odpowiedź) null +0,000066 (4/6 dodatnich), ρ=0,5/0,8/0,95: +0,021923/+0,005405/+0,000723; DIF 0,5 rozpoznany 5/6 (40) i 6/6 (400). Parametry pomiarowe znane, nie pełne dopasowanie; wynik nie kwalifikuje N, H1/H2 ani CA. Kontrola 61/121 węzłów: maks. różnica score 0,0000723; szczegółowe ograniczenia w raporcie i README. Historyczny [CI 51550500489](https://github.com/MatPomGit/arc-neuro/actions/runs/51550500489) na HEAD `dea5531a3c11ac09ca1f58acdfab8ac9eef71ad5` PASS przed diagnostyką. Nowy HEAD oczekuje CI. T03, T04, PUB1–PUB3 BLOCKED.
+
+## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+**Wybór: metodologiczny artykuł psychometryczny o identyfikowalności i inwariancji.** Zamiast kosztownego badania nowych uczestników (i dublowania CA), użyć symulacji; ewentualne badanie online tylko po pełnej kwalifikacji. Wkład: porównanie itemwise marginal log-score i whole-person-block marginal log-score; przy tych samych marginaliach pozycji tylko rozkład wspólny zawiera informację o zależności i liczbie czynników. Wynik przy ρ=0,95 był bliski zeru, a null dawał 4/6 dodatnich wyników, więc znak nie wystarcza. Dopasować rzeczywiście nieznane progi/ładunki w obu modelach na tych samych odpowiedziach, holdout całych osób 70/30, sparowany bootstrap, praktyczna strefa nierozstrzygalności ustalona przed wynikami; rho 0,5/0,8/0,95, null oraz DIF/lokalna zależność/braki. Kwalifikacyjny ekran N40/100/200/400, zwiększenie replik tylko ze względu na MCSE; nie uznawać N400 za potrzebną empiryczną próbę. H2 wymaga kotwic i pokrycia. Zmiana rodzaju pracy jawna przed końcowym eksperymentem; CA i hipoteza konstruktu pozostają oddzielne. [ADEMP](https://doi.org/10.1002/sim.8086), [inwariancja ordinalna](https://doi.org/10.1007/s11336-016-9506-0).
+
+Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
