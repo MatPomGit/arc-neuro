@@ -4,11 +4,11 @@
 
 ## Projekt badania
 
-**Przedmiot:** Identyfikowalność mechanizmów regulacji relacyjnej.
+**Przedmiot:** Identyfikowalność modeli dynamiki regulacji w syntetycznych trajektoriach.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Proponowany wynik główny:** Odsetek odzyskanych nominalnych rodzin na wszystkich rozpoczętych triadach, niepowodzenie liczone jako brak odzyskania; osobno odsetek warunkowy i liczebność par.
+- **Zakres i odrębność:** Samodzielna praca symulacyjna o identyfikowalności; nie wnioskuje o mechanizmach psychologicznych ani nie wymaga uczestników.
+- **Metodologia:** generator i rozdzielenie fit/validation/test zgodnie z simulation_protocol.yaml. Rozliczenie MCSE, niepowodzeń, near-ties i rozkładów strat; zachowane negatywne wyniki kalibracji 10 200 triad. Pełny plan i dowody w ROADMAP.md; brak kwalifikacji metody CI i zamrożenia protokołu.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
 ## Stanowisko badawcze

@@ -8,7 +8,7 @@
   "research_question": "Czy schemat zdarzeń i semantyczny walidator poprawnie odróżniają reprezentacje poprawne i naruszenia inwariantów?",
   "hypotheses": [],
   "design": {
-    "type": "Referencyjny korpus zgodności, deterministyczne mutacje, osobne testy replay i idempotencji kolejki.",
+    "type": "Referencyjny korpus zgodności, deterministyczne mutacje, osobne testy replay i idempotencji kolejki. Porównanie mapowania dziesięciu przypadków do modelu xAPI/xAPI-SG na poziomie specyfikacji, bez adaptera.",
     "unit_of_analysis": "Przypadek testowy",
     "population": null,
     "sample_size": null
@@ -26,7 +26,7 @@
       "Walidacja JSON Schema i semantyki, oddzielny test specyficzności diagnostyk, raport JSON/CSV z każdą porażką.",
       "Kontrola niezmienników I01–I08 zgodnie z protokołem T02 w study.md: tożsamość, deduplikacja, porządek, kompletność zakresu, monotoniczność, wersje, replay i braki. Osobne mianowniki dla testów sekwencji."
     ],
-    "validation": "Archiwizacja SHA, poleceń, środowiska, raportu i testów replay/kolejki. Brak deklarowanego wyniku wykonania. Odtwarzanie pełnej sesji wymaga wiarygodnych granic, ciągłości i zgodności czasu; rozróżnić od replay pojedynczej decyzji. Nie przypisywać limitu obserwacji jako rzeczywistego czasu przedwczesnego cenzorowania."
+    "validation": "Archiwizacja SHA, poleceń, środowiska, raportu i testów replay/kolejki. Wyniki syntetyczne i exact SHA w ROADMAP.md; niezależny pełny checkout i końcowy pakiet jeszcze wymagane. Odtwarzanie pełnej sesji wymaga wiarygodnych granic, ciągłości i zgodności czasu; rozróżnić od replay pojedynczej decyzji. Nie przypisywać limitu obserwacji jako rzeczywistego czasu przedwczesnego cenzorowania."
   },
   "evidence": {
     "empirical_results": "not_available",

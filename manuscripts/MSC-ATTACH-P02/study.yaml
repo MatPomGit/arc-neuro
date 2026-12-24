@@ -13,14 +13,19 @@
     "sample_size": null
   },
   "outcomes": {
-    "primary": {"name": "Generating-family recovery probability", "unit": "proportion of attempted independent trajectories", "definition": "Nominal family recovery with failures counted as unsuccessful; effective-order recovery reported separately."},
+    "primary": {
+      "name": "Generating-family recovery probability",
+      "unit": "proportion of attempted independent trajectories",
+      "definition": "Nominal family recovery with failures counted as unsuccessful; effective-order recovery reported separately."
+    },
     "secondary": []
   },
   "analysis": {
     "methods": [
       "Primary: nominal generating-family recovery in the full candidate set. Paired final-test loss difference and practical equivalence are key complementary estimands; nested subset and trajectory near-tie probability are supporting analyses. Confirmatory numerical decisions remain prospective.",
       "Practical-equivalence tolerance, interval method, multiplicity and tie rules pending prospective freeze. Fit failures and Monte Carlo uncertainty retained; validation-only competitor selection.",
-      "One-step conditional prediction given observed history, no future-dependent preprocessing; recursive multistep rollout not implemented."
+      "One-step conditional prediction given observed history, no future-dependent preprocessing; recursive multistep rollout not implemented.",
+      "Intermediate six-cell calibration (10,200 attempted triads) is development evidence only; no interval method qualified. Retain all failed attempts, use conditional paired-loss estimates only with explicit denominators. Fixed larger calibration retains six cells, 3200 reference and 800 x 20 calibration attempts per cell; 999 bootstrap draws and independent seed registry; NOT_RUN."
     ],
     "validation": "Design structure frozen but numerical grid and confirmatory equivalence rules pending. Prior stress test is motivation only; no human mechanism claims. Require configuration hash, source commit, environment and output checksums."
   },
