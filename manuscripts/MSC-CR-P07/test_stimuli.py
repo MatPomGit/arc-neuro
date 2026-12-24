@@ -43,6 +43,22 @@ class StimulusTests(unittest.TestCase):
             for v in x["variants"]:
                 self.assertEqual(v["text"].split(". ", 1)[1], facts)
 
+    def test_controlled_polish_wording_and_units(self):
+        units = {"cost": "jednostki kosztu", "time": "min",
+                 "output": "jednostki produktu", "ratio": "%"}
+        for item in self.items:
+            unit = units[item["category"]]
+            a, b = item["values"]["A"], item["values"]["B"]
+            goal = "najmniejszej" if item["objective"] == "min" else "największej"
+            self.assertEqual(item["question"],
+                             f"Wariant A ({unit}): {a}. Wariant B ({unit}): {b}. "
+                             f"Wybierz wariant o {goal} wartości.")
+
+    def test_balanced_key_by_category(self):
+        self.assertEqual(Counter((item["category"], item["key"]) for item in self.items),
+                         {(category, key): 3 for category in ("cost", "time", "output", "ratio")
+                          for key in ("A", "B")})
+
     def test_snapshot(self):
         snapshot = Path(__file__).with_name('stimuli.json')
         expected = json.dumps(generate(), ensure_ascii=False, indent=2) + '\n'
