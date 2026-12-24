@@ -25,6 +25,6 @@ Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd po
 
 ## Proweniencja i warunki realizacji
 
-Źródłowe materiały rozwija publiczny projekt [`arc-affective`](https://github.com/MatPomGit/arc-affective); oryginalny identyfikator `P05`.
+Kanoniczny [plan badawczy](plan.md) jest utrzymywany w ARC Neuro. [Zachowana kopia źródłowa P05](https://github.com/MatPomGit/arc-ai/blob/7d8cce35c7b7dec8ba20c1d3084593e202b754e4/archive/arc-affective/source/manuscripts/P05/plan.md) pochodzi z dawnego programu ARC Affective. Aktywne zadania: [epik P05](https://github.com/MatPomGit/arc-neuro/issues/63).
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
