@@ -30,3 +30,45 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(len(qualify_sequence(records, manifest, self.queue)), 2)
         with self.assertRaises(ValueError):
             qualify_sequence(records[:1], manifest, self.queue)
+
+    def test_sequence_perturbations(self):
+        records = [copy.deepcopy(self.record) for _ in range(3)]
+        for i, record in enumerate(records):
+            record["event"].update(event_id=f"synthetic-{i}", sequence_number=i,
+                                   event_type=("session_started", "adaptation_decision",
+                                               "session_ended")[i], monotonic_ms=i)
+        manifest = {k: records[0]["event"][k] for k in (
+            "session_id", "participant_pseudonym", "event_schema_version",
+            "intervention_version", "configuration_hash")}
+        manifest.update(first=0, last=2)
+        expected = [r["event"] for r in records]
+        self.assertEqual(qualify_sequence(records, manifest, self.queue), expected)
+        for name, variant in (
+            ("identical_duplicate", records + [copy.deepcopy(records[1])]),
+            ("reordered", list(reversed(records))),
+        ):
+            with self.subTest(case=name):
+                self.assertEqual(qualify_sequence(variant, manifest, self.queue), expected)
+        equal_time = copy.deepcopy(records)
+        equal_time[1]["event"]["monotonic_ms"] = 0
+        self.assertEqual(qualify_sequence(equal_time, manifest, self.queue),
+                         [r["event"] for r in equal_time])
+        conflicting_id = copy.deepcopy(records[1])
+        conflicting_id["event"]["monotonic_ms"] = 2
+        conflicting_sequence = copy.deepcopy(records[1])
+        conflicting_sequence["event"]["event_id"] = "synthetic-conflict"
+        regression = copy.deepcopy(records)
+        regression[1]["event"]["monotonic_ms"] = 3
+        version = copy.deepcopy(records)
+        version[1]["event"]["intervention_version"] = "synthetic-other-version"
+        for name, variant in (
+            ("identity_conflict", records + [conflicting_id]),
+            ("sequence_conflict", records + [conflicting_sequence]),
+            ("internal_gap", [records[0], records[2]]),
+            ("missing_boundary", records[:-1]),
+            ("clock_regression", regression),
+            ("version_mismatch", version),
+        ):
+            with self.subTest(case=name):
+                with self.assertRaises(ValueError):
+                    qualify_sequence(variant, manifest, self.queue)
