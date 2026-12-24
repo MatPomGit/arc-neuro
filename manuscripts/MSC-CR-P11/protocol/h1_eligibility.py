@@ -44,7 +44,60 @@ def balanced_component(rows):
     return all(cells.count(cell) == 1 for cell in expected)
 
 
+def disjoint_splits(components):
+    """Check canonical IDs across planned pools; aliases must be resolved upstream."""
+    pools = {"calibration", "train", "dev", "test"}
+    seen_pools, seen_components, owners = set(), set(), {}
+    for rows in components:
+        if not balanced_component(rows):
+            return False
+        first = rows[0]
+        cid, split = first["component_id"], first["split"]
+        if cid in seen_components:
+            return False
+        seen_components.add(cid)
+        seen_pools.add(split)
+        for row in rows:
+            sources = row.get("source_ids")
+            if not isinstance(sources, (list, tuple)) or not sources:
+                return False
+            if not all(isinstance(v, str) and v.strip() and v == v.strip()
+                       for v in sources):
+                return False
+            if len(set(sources)) != len(sources):
+                return False
+            if set(sources) != set(first["source_ids"]):
+                return False
+            tokens = [("topic", row["topic_id"]), ("key", row["evidence_key_id"])]
+            tokens.extend(("source", source) for source in sources)
+            for token in tokens:
+                if token in owners and owners[token] != cid:
+                    return False
+                owners[token] = cid
+    return seen_pools == pools
+
+
 class CompletenessQA(unittest.TestCase):
+    def test_disjoint_splits(self):
+        components = [
+            [dict(component_id=split, topic_id=split, evidence_key_id=split,
+                  generator_id="g", split=split, support=q, form=r,
+                  source_ids=[split])
+             for q in ("strong", "weak") for r in ("neutral", "emphatic")]
+            for split in ("calibration", "train", "dev", "test")
+        ]
+        self.assertTrue(disjoint_splits(components))
+        self.assertFalse(disjoint_splits(components[:-1]))
+        self.assertFalse(disjoint_splits(components + [components[0]]))
+        for field in ("topic_id", "evidence_key_id", "source_ids"):
+            bad = [[dict(row) for row in group] for group in components]
+            for row in bad[-1]:
+                row[field] = bad[0][0][field]
+            self.assertFalse(disjoint_splits(bad))
+        bad = [[dict(row) for row in group] for group in components]
+        bad[-1][0]["source_ids"] = ["other"]
+        self.assertFalse(disjoint_splits(bad))
+
     def test_factorial_component(self):
         rows = [dict(component_id="c", topic_id="t", evidence_key_id="k",
                      generator_id="g", split="test", support=q, form=r,
