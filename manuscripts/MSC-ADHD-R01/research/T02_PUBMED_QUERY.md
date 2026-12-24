@@ -52,3 +52,17 @@ AND
 ```
 
 Status DRAFT; parser, dopasowanie rekordów referencyjnych, wykonanie i eksport NOT_RUN. Dostęp instytucjonalny NOT_VERIFIED. Różnice indeksowania i interpretacji fraz oraz wildcardów wymagają walidacji w rzeczywistym interfejsie. Nie jest to dowód pokrycia Scopus. T02 PARTIAL. Następna translacja: Web of Science, pola TI i AB.
+
+## Web of Science — projekt translacji, 2026-12-24
+
+Roboczo przyjęto Advanced Search w Core Collection, pola TI i AB zamiast TS (które obejmuje dodatkowe pola). Zakres indeksów i dostęp instytucjonalny NOT_VERIFIED. Zachowano wszystkie terminy v0.2, trzy bloki AND, bez dodatkowych filtrów.
+
+```text
+(TI=(digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm*) OR AB=(digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm*))
+AND
+(TI=(perturbation* OR interrupt* OR error* OR stress* OR challenge*) OR AB=(perturbation* OR interrupt* OR error* OR stress* OR challenge*))
+AND
+(TI=(recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*) OR AB=(recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*))
+```
+
+Status DRAFT; parser, dopasowanie rekordów referencyjnych, wykonanie i eksport NOT_RUN. Różnice indeksowania, lematyzacji, fraz i wildcardów wymagają walidacji w rzeczywistym interfejsie. Nie jest to dowód pokrycia Web of Science. T02 PARTIAL. Następna translacja: IEEE Xplore.
