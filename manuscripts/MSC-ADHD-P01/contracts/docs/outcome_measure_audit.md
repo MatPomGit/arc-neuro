@@ -94,3 +94,10 @@ Evidence checked:
 
 
 [Continue to part 2](outcome_measure_audit-part-2.md)
+
+
+## T02 – kwalifikacja EDI Reactivity (2026-12-24)
+
+Na podstawie wcześniejszego przeglądu: [Mazefsky i in. (2018)](https://doi.org/10.1002/aur.1947) oraz [walidacja populacyjna](https://pubmed.ncbi.nlm.nih.gov/31910035/) wspierają kandydaturę EDI, lecz nie potwierdzają równoważności polskiej adaptacji ani responsywności w polskiej populacji ADHD 8–12 lat. Preferowany projekt: informant-opiekun, Reactivity short form (7 pozycji, odpowiedzi 0–4, suma 0–28, retrospekcja 7 dni); dokładną wersję, oficjalny scoring, parametry IRT i obsługę braków należy potwierdzić przed zamrożeniem. Surowa suma nie jest wynikiem IRT.
+
+Wcześniejszy audyt wskazuje rozbieżność między klasyfikacją public domain w dokumentacji Joint Commission a zastrzeżeniem praw na formularzu autorskim. Nie rozstrzyga to prawa do tłumaczenia lub reprodukcji. Polska adaptacja, jej walidacja i prawa pozostają UNVERIFIED/UNRESOLVED. Nie powtarzano wyszukiwania źródeł; szczegóły formularza pozostają kandydackie. T02 PARTIAL; bez zamrożenia, rekrutacji i pomiarów.
