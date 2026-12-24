@@ -148,3 +148,23 @@ T04 (2026-12-15): [S03 N=500, 420–479](results/batches/S03-500-420-480.json), 
 - S03 N200 1-KM MCSE pokrycia 0,01165 przekraczało kryterium; [rozszerzenie](results/precision-extension/summary.json) 500 dodatkowych indeksów 1000–1499, odrębna kopia konfiguracji replications=1500, canonical generator bez zmian. 1500/1500 replik, MCSE pokrycia 1-KM 0,00951, AJ/IPCW 0,00594, wszystkie MCSE bias ≤0,00117; po rozszerzeniu kryteria spełnione w każdym punkcie.
 - [Horizon audit](results/horizon-audit.json): 8000/8000 odtworzonych zrealizowanych odsetków wewnątrz ostrych granic S03–S06; 2000/2000 odtworzonych granic S06 zgodnych z archiwum. Udział prób S06 zawierających CIF populacji 0,633 i 0,835, nie jest pokryciem PU. S05 N500 średnia szer. 0,20864, S06 N500 0,063818. Analiza q w {0,.25,.5,.75,1} dla nierozstrzygniętych zdarzeń, nie obserwowalny parametr.
 - Reprodukcja z katalogu manuskryptu: `python analysis/collect_batches.py --directory results/batches --output /tmp/adhd10-all.json`; `python analysis/summarize.py /tmp/adhd10-all.json results/T04-summary.json`; `python analysis/precision_extension.py --collected /tmp/adhd10-all.json --directory results/precision-extension --out results/precision-extension/summary.json`; `python analysis/horizon_audit.py --collected /tmp/adhd10-all.json --out results/horizon-audit.json`. Wszystkie trzy raporty odtworzone bajtowo. T04 PASS dla benchmarku, T05 PASS w zakresie syntetycznej wrażliwości; T06 wymaga dalszego odbioru publikacyjnego. DEFER dla pomiarów ludzi i klinicznej walidacji pozostaje.
+
+## T06: częściowy odbiór manuskryptu (2026-12-24)
+
+- Porównano manuskrypt z zapisanymi raportami T04, rozszerzenia precyzji i audytu horyzontowego w rewizji `5da04ea78c7032f549f80afb4839294ab678ec47`. Wartości tabelaryczne, kontrasty H1, diagnostyka wag i wyniki rozszerzenia są zgodne po zaokrągleniu. Nie powtarzano symulacji.
+- Zachowano rozróżnienie CIF, ryzyka netto, granic zrealizowanego odsetka i pokrycia populacyjnego CIF. Uzupełniono bibliografię i cytowania dotyczące cenzorowania przedziałowego i zależnego (commity `ef0496c5f9fec56d84f61edb323c8c7bfe799d54`, `7ffb5e625d1327471383c67bf2e8834dbe738274`).
+- T06 PARTIAL: pozostają kontrola metadanych bibliografii, kompilacja, odbiór PDF i decyzja właściciela. Bez zmian statusu DEFER i bez zgody na publikację.
+
+### T06 — kryteria odbioru PDF (2026-12-24)
+
+| ID | Kryterium | Status |
+|---|---|---|
+| PDF01 | Kompilacja bez błędów | PENDING |
+| PDF02 | Brak nierozwiązanych cytowań | PENDING |
+| PDF03 | Widoczność wszystkich sześciu pozycji bibliograficznych | PENDING |
+| PDF04 | Tabele mieszczą się w obszarze tekstu | PENDING |
+| PDF05 | Poprawne wzory i symbole matematyczne | PENDING |
+| PDF06 | Poprawna paginacja i czytelność | PENDING |
+| PDF07 | Zgodność PDF z dokładną rewizją HEAD | PENDING |
+
+Dowody: logi kompilacji, kontrola bibliografii oraz inspekcja PDF przypisanego do dokładnej rewizji. T06 pozostaje PARTIAL; odbiór naukowy i decyzja właściciela pozostają odrębnymi bramkami. Nie ponawiać benchmarku.
