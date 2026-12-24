@@ -49,3 +49,15 @@ Podstawa: `a7a6e2f5827d72950f629c5c98f7ea66f1b57eaa`. Kontrola statyczna CSV: 18
 | Delorme i in. (2021), DOI 10.1109/NER49283.2021.9441399 | Jakość i spójność EEG-BIDS | Porównanie próbek i treści zdarzeń ze źródłem; kontrolowane usterki |
 
 Dowody uzupełniające: [EDF](real-eeg-benchmark.json) — 32896 binów i 128 mocy alfa bez przekroczeń tolerancji; [BIDS](bids-semantics.json) — 7/7 usterek, 3/3 kontroli, 6 usterek bez błędów walidatora. Decyzja T01: GO dla przyrostowego wkładu metodologicznego, bez twierdzenia o absolutnej nowości. Ocena Delorme oparta na dostępnych opisach bibliograficznych i istniejącym manuskrypcie, bez niezależnego pełnotekstowego odbioru. Status PROPOSED, odbiór autora, wydanie źródła, T02–T04 i bramki publikacyjne pozostają odrębne.
+
+
+## T02 — niezależny odbiór techniczny BIDS (24.12.2026)
+
+Rewizja ARC `69b50418cd46c49da46e0fb1e06da40997131f9d`, źródło Neurolyze `fb9191f2710f642f91b2de60adfaba527a239496`. W odrębnym izolowanym środowisku cloud wykonano dokładne zmodyfikowane testy, Python 3.12.16, zależności z requirements-benchmark.txt (pip check PASS):
+
+- `python -B -m unittest -v test_bids_workflow`: 1/1 PASS, 4 kanały × 1152 próbek, 4 zdarzenia, maks. błąd 7.566563482e−7 µV; validator 3.1.1: 0 błędów i 50 ostrzeżeń;
+- `python -B test_bids_semantics.py`: exit 0, 7/7 wykrytych usterek i 3/3 zaakceptowanych kontroli. Wynik JSON identyczny bajtowo z zachowanym [bids-semantics.json](bids-semantics.json), SHA-256 `1698cdca214946843c4741c3c95ddca9f1759f07749c9e3f9389c771fb078adf`.
+
+Dokładne SHA-256 źródeł (potwierdzone niezależnie na blobach z Git): test_bids_workflow.py `855d2d54542fec27712e303187ccdc2d3300f9c7628c149abd0bc369fd982712`; test_bids_semantics.py `5f0de360938a2313261784cb2cababbdf26eff41837302cd705e9bf601fe796f`; requirements-benchmark.txt `f5a8add21329362f2919b56075d4c9b56f2610eac39d168374fc3faf4e299f5b`. Nie wykonywano nowego EDF ani badań fizjologicznych.
+
+CI [51505657817](https://github.com/MatPomGit/arc-neuro/actions/runs/51505657817): oba zadania zgłosiły `UNAVAILABLE: manuscripts/MSC-EEG-P01 (eeg_athenalyze)`; merge `66abe3faab9722a7f5c1d2ade507ed23c17e992d` zakończony sukcesem, PDF PASS (job 159174730498), HEAD anulowany podczas kompilacji, MkDocs pominięty (job 159174730877). Odrębny rzeczywisty replay nie zastępuje wymaganego CI obu rewizji. Nie rozszerzać globalnego CI o instalację historycznego locku z otwartym alertem bezpieczeństwa bez izolowanej oceny zależności; potrzeba ukierunkowanego, odtwarzalnego testu BIDS w CI pozostaje jawna. T02 NOT_VERIFIED, T03/T04 BLOCKED, PROPOSED bez zmian.
