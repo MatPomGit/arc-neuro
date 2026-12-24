@@ -49,3 +49,7 @@ Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex o
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T02: implementacja bramki agregacji (2026-12-24)
+
+[Kontrakt](measurement.md), [implementacja](analysis/p24_aggregation.py), [testy](analysis/test_p24_aggregation.py), [raport](analysis/test_report.md). Wydzielono agregację z fixture testowego, dodano walidację kodów, rozdzielono nieobserwowalność wskaźników i zaimplementowano kandydackie reguły kompletności 6/7 oraz wrażliwości 7/7 z main.tex. 21/21 testów PASS, w tym 125 kombinacji możliwych rozstrzygnięć porównanych z pełnym wyliczeniem. Bez danych uczestników, walidacji koderów, zamrożenia i zgód. T02 PARTIAL, T03 BLOCKED; CI bieżącego HEAD i odbiór metodologiczny pozostają wymagane.
