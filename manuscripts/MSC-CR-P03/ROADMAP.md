@@ -58,6 +58,10 @@ Zapis kodu potwierdzony zdalnie. Brak dowodu wykonania pełnego zestawu testów 
 
 PR #215, HEAD przed aktualizacją dokumentacji: e307d743519ca751088a88c34c8ad1d8632f42ae. Dodano scenarios.json (CANDIDATE), scenarios.py, export.py, analysis/README.md oraz test_export.py i test_scenarios.py. Łącznie 8 modułów i 37 metod testowych według inwentarza implementacji. Enumeracja kombinatoryczna: 108 warunków, 27 redundantnych przy ba = 0, 81 po redukcji. Wynik enumeracji kodu Python i pełnego zestawu testów pozostaje niepotwierdzony. Wcześniejszy workflow #1531 dla d134ea155a70ab3f7f0d53b2b632f153a3183b36 wykazał SUCCESS kroku testów manuskryptów, bez dostępnego indywidualnego logu P03; nie stanowi dowodu odbioru aktualnego HEAD. Parametry homofilii i master_seed pozostają nieustalone. T02 PARTIAL, bez wykonania właściwych eksperymentów.
 
+### Potwierdzona kwalifikacja historyczna (2026-12-24)
+
+[Workflow #1531, contract (head)](https://github.com/MatPomGit/arc-neuro/actions/runs/51495265584/job/159140696313), rewizja d134ea155a70ab3f7f0d53b2b632f153a3183b36. Log z 02:54:09 UTC: Testing manuscripts/MSC-CR-P03/tests; Ran 33 tests in 0.507s; OK. Python 3.12.3 według logu joba. Krok testów manuskryptów SUCCESS; indywidualny kod wyjścia procesu i wersja SciPy dla P03 nie są jawnie rozliczone w dostępnym dowodzie. Cały job CANCELLED, zatem nie jest to pozytywny odbiór integracyjny. Wynik 33/33 dotyczy wyłącznie wskazanej rewizji, przed dodaniem enumeratora i czterech jego testów. Aktualny zestaw 37 testów wymaga odrębnego potwierdzenia. T02 PARTIAL; brak wyników właściwej symulacji.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Zakres:** modelowanie sieciowe. Bramka wejściowa: T04; niezależne strumienie, homofilia i wspólna ekspozycja; inferencja tylko warunkowa względem modelu. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
