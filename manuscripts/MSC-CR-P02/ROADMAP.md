@@ -35,6 +35,8 @@ Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex o
 2026-12-22: rozwinięto konstrukty, H1 dwustronną, model ANCOVA, kandydackie formy, kontrolę MAR/MNAR i plan symulacji. T02 READY do odbioru po pełnej kwalifikacji; T03 wymaga rzeczywistych materiałów i testów. Bez wyników i zmian zgód.
 
 
+2026-12-24: T02 — częściowa realizacja potwierdzona w PR #214, commit `0007bfc9fedf2f95a0e6c9b2270c3f407ea34588`. W main.tex, study.md i study.yaml zapisano regułę kompletności 24 pozycji (brak techniczny oznacza brak wyniku sesji), wtórny kontrast czasu i przydziału z wariancją klastrowaną według uczestnika oraz rozróżnienie marginalnego estymandu od estymatora ANCOVA. Potwierdzono zdalny odczyt trzech plików i parsowanie study.yaml jako JSON. Reguła kompletności jest kandydacka i wymaga oceny w T03. Niezależna kwalifikacja, kompilacja i końcowy odbiór pozostają niepotwierdzone. T02 READY, T03 BLOCKED, PROSPECTIVE; bez zamrożenia i badań.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; różnica zmian i rezygnacja; oddzielić wydajność z AI od transferu. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
