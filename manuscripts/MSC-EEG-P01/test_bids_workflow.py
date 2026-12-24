@@ -58,8 +58,8 @@ class SyntheticBidsWorkflow(unittest.TestCase):
             self.assertEqual(len(events), len(expected))
             for actual, event in zip(events, expected):
                 self.assertEqual(actual["trial_type"], event["condition"])
-                self.assertAlmostEqual(float(actual["onset"]), event["onset_seconds"])
-                self.assertAlmostEqual(float(actual["duration"]), event["duration_seconds"])
+                self.assertAlmostEqual(float(actual["onset"]), event["onset_seconds"], delta=1e-9)
+                self.assertAlmostEqual(float(actual["duration"]), event["duration_seconds"], delta=1e-9)
             self.assertEqual(hashlib.sha256(source.read_bytes()).digest(), digest)
             self.assertEqual(validate_bids(dataset), 0)
             report = json.loads((root / "dataset.bids-validation.json").read_text())
