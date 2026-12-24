@@ -83,4 +83,4 @@ Kontrola 2026-12-24: [przypadek graniczny IC3](research/T02_RECOVERED_REGISTER_0
 
 Kontrola 2026-12-24: [rzeczywisty parser NCBI ESearch](research/T02_PUBMED_QUERY.md#próba-ograniczona-do-kontroli-identyfikatorów-2026-12-24) potwierdził 2/2 wskazane rekordy po zastosowaniu v0.3 i ograniczenia UID. Brak formalnego korpusu, selekcji i liczebności. CI 51499854904 na wcześniejszym exact HEAD i merge: 12/12 testów i PDF PASS. T02 PARTIAL.
 
-Kontrola 2026-12-24: [TR11, miara edit lag](research/T02_RECOVERED_REGISTER_01.md#tr11-odczyt-źródłowy-miary-następującej-po-wznowieniu-2026-12-24) rozlicza następny odstęp po wznowieniu i warunkowanie poprawnością; adjustment-only, kwalifikacja nadal PENDING. CI 51503503671 exact HEAD/merge 12/12 testów i PDF PASS. T02 PARTIAL.
+Kontrola 2026-12-24: [TR11, miara edit lag](research/T02_RECOVERED_REGISTER_01.md#tr11-odczyt-źródłowy-miary-następującej-po-wznowieniu-2026-12-24) rozlicza odniesienie bez przerwania, kolejny odstęp i poprawność; adjustment-only, kwalifikacja nadal PENDING. CI 51503503671 exact HEAD/merge 12/12 testów i PDF PASS. T02 PARTIAL.
