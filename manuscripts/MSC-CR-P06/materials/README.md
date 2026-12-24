@@ -7,6 +7,7 @@ Wersja 0.4.0, 2026-11-24. Scientific owner: Mateusz Pomianek. Status: PROSPECTIV
 - [Bank pozycji](pilot-bank.json): trzy formy A, B i C, 24 pozycje każda, 8 kluczy U, 8 S i 8 N. Każda forma obejmuje po 8 pozycji z trzech domen i 6 pozycji z uzasadnieniem (po 2 dla każdego klucza).
 - [Lekcje](lessons.json): dwie wersje interwencji, po 10 ekranów i 4 ćwiczenia z informacją zwrotną, planowany czas 15 minut.
 - [Moduł punktowania](scoring.py): referencyjne obliczenia w Pythonie, bez zależności zewnętrznych.
+- [Ocena rozłączności](stimulus-overlap-review.md), [formularz](expert-overlap-review.csv) i [walidator](overlap_review.py): robocza procedura, bez ocen empirycznych.
 - [Formularz ekspercki](expert-review.csv): 72 pozycje bez klucza autorskiego, puste pola oceny.
 - [Psychometria i planowanie](psychometrics.py): klasyczna teoria testów, porównanie form i scenariusze liczebności.
 - [Analiza statystyczna i raportowanie](analysis-plan.md): kontrakt danych, ANCOVA, łączenie imputacji i analiza wrażliwości.
@@ -22,11 +23,11 @@ Przeczytaj opis sytuacji oraz oceniane twierdzenie. Przyjmij podane informacje j
 - S: twierdzenie musi być fałszywe przy podanych przesłankach.
 - N: dostępne przesłanki nie rozstrzygają, czy twierdzenie jest prawdziwe, czy fałszywe.
 
-Następnie wskaż prawdopodobieństwo, że wybrana odpowiedź jest poprawna (0–100%). W niektórych zadaniach uzasadnij wybór w jednym lub dwóch zdaniach. Możesz pominąć pozycję. Nie korzystaj z AI, wyszukiwarki ani pomocy innych osób. W czasie testu nie otrzymasz informacji o poprawności. Przed właściwym testem pokaż trzy przykłady instruktażowe z odrębnej puli, identyczne dla obu grup.
+Następnie wskaż prawdopodobieństwo, że wybrana odpowiedź jest poprawna (0–100%). W niektórych zadaniach uzasadnij wybór w jednym lub dwóch zdaniach. Możesz pominąć pozycję. Nie korzystaj z AI, wyszukiwarki, materiałów pomocniczych ani pomocy innych osób. Po sesji zbierana jest deklaracja korzystania z pomocy zgodnie z prerejestracją. W czasie testu nie otrzymasz informacji o poprawności. Przed właściwym testem pokaż trzy przykłady instruktażowe z odrębnej puli, identyczne dla obu grup.
 
 ## Procedura
 
-Losować przydział interwencji w obrębie warstw doświadczenia z AI. Niezależnie równoważyć kolejność form ABC, ACB, BAC, BCA, CAB, CBA w obu ramionach. Przydział po preteście ma być ukryty do zakończenia tego pomiaru; formę pretestu przydzielać przed jego rozpoczęciem. Losować kolejność pozycji i odpowiedzi, przechowując stabilne identyfikatory i kody, a nie numery ekranów.
+Stosować projekt alokacji z [prerejestracji](../preregistration.md): sześć kolejek (doświadczenie × forma T0), permutowane bloki 4/8, wspólne równoważenie ramienia i kolejności pozostałych form. Referencyjny generator syntetyczny: [allocation.py](allocation.py). Losować kolejność pozycji i odpowiedzi, przechowując stabilne identyfikatory i kody, a nie numery ekranów.
 
 Lekcje mają ten sam układ, liczbę pytań, pojedynczą próbę odpowiedzi i moment informacji zwrotnej. W pilotażu mierzyć rzeczywisty czas, wysiłek, zainteresowanie i oczekiwania uczestników. Pytania kontrolne są prostsze od części ćwiczeń interwencyjnych; równoważność obciążenia nie jest wykazana. W razie rozbieżności zmodyfikować materiał i powtórzyć pilotaż. Zadania testowe mają inną treść niż lekcje, ale częściowo wspólną strukturę rozumowania; nie stanowią dowodu dalekiego transferu.
 
@@ -40,7 +41,7 @@ Rubryka uzasadnień: 0 = odpowiedź niezwiązana z przesłanką lub błędne roz
 
 ## Bramki pilotażu
 
-Przynajmniej dwóch ekspertów ocenia klucz i jednoznaczność bez podpowiedzi; rozbieżne pozycje poprawić, nie rozstrzygać głosowaniem bez uzasadnienia. Pilotaż poznawczy 8–12 osób, ilościowy około 60 osób. Sprawdzić trudność (roboczo 0,25–0,90), skorygowaną korelację pozycja–wynik, rozkład kategorii, efekty sufitu i podłogi, czas, rzetelność i porównywalność form. Proste zadania mogą wykazywać sufit; dopiero pilotaż określi konieczny poziom trudności. Przy N≈60 nie traktować parametrów pozycji jako precyzyjnych. Wersja końcowa, liczebność, plan analizy i procedura etyczna wymagają zatwierdzenia przed rekrutacją główną. Nie przeprowadzono pilotażu ani badania głównego.
+Przynajmniej dwóch ekspertów ocenia klucz i jednoznaczność bez podpowiedzi; rozbieżne pozycje poprawić, nie rozstrzygać głosowaniem bez uzasadnienia. Plan roboczy zgodny z [prerejestracją](../preregistration.md): pilotaż poznawczy 20 osób, ilościowy 60 osób; próby odrębne od badania głównego. Sprawdzić trudność (roboczo 0,25–0,90), skorygowaną korelację pozycja–wynik, rozkład kategorii, efekty sufitu i podłogi, czas, rzetelność i porównywalność form. Proste zadania mogą wykazywać sufit; dopiero pilotaż określi konieczny poziom trudności. Przy N≈60 nie traktować parametrów pozycji jako precyzyjnych. Wersja końcowa, liczebność, plan analizy i procedura etyczna wymagają zatwierdzenia przed rekrutacją główną. Nie przeprowadzono pilotażu ani badania głównego.
 
 ## Ocena ekspercka
 
