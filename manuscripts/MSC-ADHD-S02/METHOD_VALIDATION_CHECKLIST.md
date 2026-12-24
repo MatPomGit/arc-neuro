@@ -44,7 +44,7 @@ Execution status for this checklist revision: **NOT_RUN** (GitHub connector does
 
 | Claim or artifact | Required evidence | Failure condition | Current state |
 | --- | --- | --- | --- |
-| Pinned structural inventory | Schema blob matches the cited v0.6.0 blob and generated table passes `--check` on the same SHA | Changed blob, table drift or missing log | NOT_RUN |
+| Pinned structural inventory | Pinned schema and descriptive table match, schema-table regression | Changed blob or table drift | PARTIAL: 3/3 tests locally; exact ARC CI pending |
 | Positive and negative conformance | Generator outputs JSON/CSV; all three declared reference cases and seven declared mutations are evaluated with diagnostic-location assertions | Any unexpected acceptance/rejection, missing artifact or diagnostic mismatch | NOT_RUN |
 | Replay determinism | Controller replay tests run twice from the same SHA, configuration and runtime; compare normalized outputs | Different semantic outputs or unreported nondeterminism | NOT_RUN |
 | Queue semantics | Telemetry queue tests and recovery-event validator regressions pass with raw logs | Missing, reordered or silently reclassified events | PARTIAL: 7/7 pinned record and identity checks, see below |
@@ -131,3 +131,8 @@ OK
 ```
 
 Raw local transcript SHA-256 `4ab9b00caca4bc60f75ef3c43b685876ffdb7277b0dec5a712c4e4664e039f39`; durable method and outcomes above, original local log not committed. These seven methods are finite assertions, not a population error rate, end-to-end queue test or clinical validation. No recovery-event regulator/transport test or schema-table drift execution is implied. T05 remains IN_PROGRESS; exact ARC CI and remaining artifact gates separate.
+
+
+## T05: descriptive schema-table drift check (2026-12-24)
+
+Executed a new independent regression `tests/test_schema_table.py` against the byte-verified ARC blobs `0a7ee0a3c7e8db771d64c2aa188692fbe0f6c751` (schema) and `5f0881600e5caa3e390721445ee68146ce6cfdd1` (table) from HEAD `01b9d5547d7ed67144f37e19f06a0f58e632f2ae`. The test computes expected rows from the schema top-level properties and selected-constraint convention, independently of the table formatting. It checks ordered identity, type, requiredness, selected constraints, version, and detects deliberate changes to a required flag and lower bound in memory. Python 3.12.16; `python3 -B -m unittest discover -s tests -p test_schema_table.py -v`; exit 0. Ran 3 tests, all OK (test_inventory, test_schema_version, test_detect_changed_requirement_and_constraint). All 41 rows and 32 required fields matched. Schema/table were not modified. This is a semantic drift regression, not recreation of the historical generator or a complete nested JSON Schema conformance result. Previous exact CI 51503532603 confirmed S02 PDF and sequence test on HEAD `01b9d5547d7ed67144f37e19f06a0f58e632f2ae` and merge `74da7c4fff734c2b9e1124ac423de29ad8f93473` (jobs 159167616599 and 159167616964). Current test CI and independent evidence-package review remain open; T05 IN_PROGRESS.
