@@ -154,3 +154,17 @@ T04 (2026-12-15): [S03 N=500, 420–479](results/batches/S03-500-420-480.json), 
 - Porównano manuskrypt z zapisanymi raportami T04, rozszerzenia precyzji i audytu horyzontowego w rewizji `5da04ea78c7032f549f80afb4839294ab678ec47`. Wartości tabelaryczne, kontrasty H1, diagnostyka wag i wyniki rozszerzenia są zgodne po zaokrągleniu. Nie powtarzano symulacji.
 - Zachowano rozróżnienie CIF, ryzyka netto, granic zrealizowanego odsetka i pokrycia populacyjnego CIF. Uzupełniono bibliografię i cytowania dotyczące cenzorowania przedziałowego i zależnego (commity `ef0496c5f9fec56d84f61edb323c8c7bfe799d54`, `7ffb5e625d1327471383c67bf2e8834dbe738274`).
 - T06 PARTIAL: pozostają kontrola metadanych bibliografii, kompilacja, odbiór PDF i decyzja właściciela. Bez zmian statusu DEFER i bez zgody na publikację.
+
+### T06 — kryteria odbioru PDF (2026-12-24)
+
+| ID | Kryterium | Status |
+|---|---|---|
+| PDF01 | Kompilacja bez błędów | PENDING |
+| PDF02 | Brak nierozwiązanych cytowań | PENDING |
+| PDF03 | Widoczność wszystkich sześciu pozycji bibliograficznych | PENDING |
+| PDF04 | Tabele mieszczą się w obszarze tekstu | PENDING |
+| PDF05 | Poprawne wzory i symbole matematyczne | PENDING |
+| PDF06 | Poprawna paginacja i czytelność | PENDING |
+| PDF07 | Zgodność PDF z dokładną rewizją HEAD | PENDING |
+
+Dowody: logi kompilacji, kontrola bibliografii oraz inspekcja PDF przypisanego do dokładnej rewizji. T06 pozostaje PARTIAL; odbiór naukowy i decyzja właściciela pozostają odrębnymi bramkami. Nie ponawiać benchmarku.
