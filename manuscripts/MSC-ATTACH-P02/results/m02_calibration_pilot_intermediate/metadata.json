@@ -1,0 +1,91 @@
+{
+  "status": "exploratory_closed_loop_method_calibration",
+  "run_scope": "bounded development pilot, not precision-qualified full expansion",
+  "source_commit": "1905a9fa5f181c5e0164e5347dd9f1204ddaeeb9",
+  "seed_allocation": "disjoint 10-million blocks per cell and reference/trial; v2",
+  "seed_range": [
+    60000000000,
+    63655029998
+  ],
+  "seed_status": "disjoint from current archived development ranges and planned larger expansion; complete historical and confirmatory registry not established",
+  "numpy_version": "2.5.5",
+  "python_version": "3.12.16",
+  "blas_threads": 1,
+  "wall_seconds": 96.01162418300004,
+  "process_cpu_seconds": 95.94754103400001,
+  "config_sha256": "ac122bf27407ea1184862207c76fbef67ca3ca458bb31b461c03cf637c8c233e",
+  "output_sha256": "340bbaca6320e9b2d8da4a2c8d21087504471b5777d304f1a4152ef7e4d779df",
+  "reference_truth": "independent Monte Carlo estimate, not exact; uncertainty given",
+  "coverage_diagnostic": "Wilson intervals conditional on valid trials and fixed estimated reference; reference-band sensitivity is not a coverage correction",
+  "equivalence_rule": "strict interval containment, reference-band approximate, ambiguous references not labelled",
+  "attempted_triads": 10200,
+  "args": {
+    "config": "analysis/configs/m02_robustness_development.json",
+    "conditions": [
+      "reference",
+      "heavy_tail",
+      "combined"
+    ],
+    "generators": [
+      "p",
+      "pid"
+    ],
+    "reference_n": 500,
+    "trials": 60,
+    "sample_n": 20,
+    "bootstraps": 999,
+    "seed": 60000000000,
+    "coverage": 0.95
+  },
+  "input_git_blobs": {
+    "analysis/arc_model.py": "d7339f3bc806c6adc4957a0fe703346bcd09684f",
+    "analysis/configs/m02_robustness_development.json": "369de9a374f50e6149830eb598cc5cb486ebac19",
+    "analysis/controller_identifiability_robustness.py": "d11eeba7a70aef3e73667f86320d4c83ac23b225",
+    "analysis/controller_identifiability_split.py": "b2e568d8f32b3f5c4cdaa2a58d493741117a5749",
+    "analysis/controller_identifiability_suite.py": "3c9f3c4a434456150f30e20593589d03671daefc",
+    "analysis/fit_controller.py": "d637c96362262fc82b6fdf5a1414b6b9ce86b332",
+    "analysis/m02_closed_loop_calibration.py": "bed9cc951db830ee3872671221e4adeedfc3796e",
+    "analysis/m02_interval_calibration.py": "277c24f8d14d7fcca4118a5fd4842586bd0794af",
+    "analysis/requirements-lock.txt": "95ed0d1097c1f81effb4745d144bd69520080e9d"
+  },
+  "archive_audit": {
+    "checked_blobs": 57,
+    "archived_development_ranges": [
+      [
+        731001000,
+        926030998
+      ],
+      [
+        4000000000,
+        5255029998
+      ]
+    ],
+    "reserved_larger_expansion_range": [
+      6000000000,
+      54055029998
+    ],
+    "limits": "current tracked material only; no complete historical or confirmatory seed registry"
+  },
+  "local_tests": {
+    "suite": "test_m02_closed_loop_calibration.py",
+    "passed": 8,
+    "failed": 0,
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "matplotlib": "not used by calibration"
+  },
+  "validation": {
+    "rows": 18,
+    "epsilon_records": 72,
+    "reference_failures": 713,
+    "reference_attempts": 3000,
+    "calibration_triads_failed": 1654,
+    "calibration_triads_attempted": 7200,
+    "valid_intervals": 1063,
+    "attempted_intervals": 1080,
+    "all_accounting_checks": "PASS",
+    "pointwise_actual_wilson_halfwidth_target_0_05_rows_passing": 0,
+    "reference_ratio_target_0_10_rows_passing": 4,
+    "precision_qualified": false
+  }
+}
