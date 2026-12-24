@@ -79,3 +79,7 @@ Wykonano 72 scenariusze po 5000 replik syntetycznych (360000 replik); kod i peł
 ## T05: porównanie testów H2 (2026-12-24)
 
 [Plan i ograniczenia](protocol/T05.md), [kod](protocol/p16_compare.py), [checkpoint](protocol/p16_compare.json), commit `464c876ee239eeb51cf38129a6b1524cc151e329`. Jeden scenariusz syntetyczny, 5000 sparowanych replik: IUT Welch 84,78%, score 84,86%. Nie jest to pełna kalibracja score ani dowód empiryczny. Pozostaje ocena błędu I rodzaju, wykonalności i decyzja właściciela przed zamrożeniem. T05 PARTIAL, T06 BLOCKED; bez zmiany zgód i statusu naukowego.
+
+## T05: skończona enumeracja granicy H2 (2026-12-24)
+
+[Skrypt](protocol/p16_h2_boundary.py), [wyniki](protocol/p16_h2_boundary.json) i [testy](protocol/test_p16_h2_boundary.py). W 50 scenariuszach z ustalonymi liczebnościami obserwowanymi i równym prawdopodobieństwem H2 w R/W, dokładna suma mas dwumianowych wykazała częstość odrzucenia score 0,0285–0,0583 oraz Welch 0,0449–0,0591. Oba przybliżenia przekroczyły 0,05 na badanej siatce. Wykonano pięć testów jednostkowych (5/5 PASS), bez losowania, bez danych uczestników. Warunkowa kontrola H2 nie stanowi pełnej kalibracji kompozytowego H0 ani kwalifikacji IUT/N. Potrzeba porównania z metodą odporną na małe liczności i dalszej oceny H1; T05 PARTIAL, T06 BLOCKED. Brak zmian zgód i statusu naukowego.
