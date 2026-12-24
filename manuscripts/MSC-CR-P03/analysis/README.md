@@ -11,7 +11,7 @@ python -c "import sys, scipy; print(sys.version); print(scipy.__version__)"
 python -m unittest discover -s manuscripts/MSC-CR-P03/tests -p "test_*.py" -v
 ```
 
-Na Windows można użyć py zamiast python. Zachować dokładny SHA, wersje środowiska, kod wyjścia i pełny raport testów. Oczekiwane 33 metody testowe; wynik PASS wyłącznie po rzeczywistym wykonaniu. Nie instalować zależności ani nie uruchamiać właściwych obliczeń bez odpowiednich uprawnień.
+Na Windows można użyć py zamiast python. Zachować dokładny SHA, wersje środowiska, kod wyjścia i pełny raport testów. Oczekiwane 37 metod testowych; wynik PASS wyłącznie po rzeczywistym wykonaniu. Nie instalować zależności ani nie uruchamiać właściwych obliczeń bez odpowiednich uprawnień.
 
 ## Kontrasty i scenariusze
 
@@ -19,7 +19,7 @@ Jednostka replikacji: niezależna sieć. Kontrast podstawowy: końcowa adopcja p
 
 ## Procedura po odbiorze i autoryzacji
 
-1. Uzgodnić parametry homofilii, ziarno główne, siatkę i zasady eliminacji redundantnych warunków.
+1. Uzgodnić parametry homofilii, ziarno główne, siatkę. Enumerator scenarios.enumerate_scenarios() zwraca 81 konfiguracji kandydackich z 108, pomijając 27 warunków ba = 0 i shared = true; nie uruchamia symulacji. Redukcja dotyczy dynamiki modelu, nie empirycznej równoważności.
 2. Zapisać niezmienny manifest konfiguracji i wersji kodu oraz środowiska.
 3. Dla każdej konfiguracji użyć runner.analyze z jawnym ziarnem i parametrami. Strumienie planning i main są rozdzielone; faza planistyczna liczy 200 replikacji, właściwa 200–10000 według precision.planned_replicates.
 4. Zachować rzeczywiste wyniki, liczbę replikacji, SD planistyczne, przedziały t i osiągniętą połowę szerokości CI. Przekroczenie celu 0,01 raportować jawnie; nie dobierać ponownie liczebności na podstawie wyników fazy właściwej.
