@@ -47,6 +47,10 @@ Dla idealnego warunkowego modelu liniowego z obserwowaną pełną historią, zna
 Decyzja 2026-12-13: zgodnie z manuskryptem główny estymand to nominal recovery pełnego zbioru modeli na wszystkich próbach (nieudane = brak odzyskania). Paired loss i równoważność jako uzupełniające, podzbiór P/PI/PID i near-tie jako wspierające. Wilson punktowo; bootstrap sparowanych triad wymaga kalibracji. Tolerancja równoważności zależna od jawnej rozdzielczości predykcji, nie od wyników historycznych. Nie zamrażać siatki ani nie powtarzać archiwalnych sweepów.
 
 
+## T02 — dowód techniczny CI (2026-12-24)
+
+Na rewizji `a7a6e2f5827d72950f629c5c98f7ea66f1b57eaa` potwierdzono 8/8 testów kalibracji w [CI](https://github.com/MatPomGit/arc-neuro/actions/runs/51477962300/job/159083379834). Zachowano oryginalne 12 rekordów [diagnostyki](results/m02_calibration_smoke/diagnostics.json) i [metadane](results/m02_calibration_smoke/metadata.json): 144 triady, 0 niepowodzeń, 48/48 poprawnych przedziałów. Git blob SHA-1 zweryfikowany; SHA-256 UNAVAILABLE. Nie powtarzano obliczeń. Smoke nie stanowi niezależnej kalibracji pokrycia ani podstawy wyboru metody. T02 PARTIAL; niezależny pilot rozwojowy pozostaje do wykonania zgodnie z protokołem. T03 i T04 BLOCKED; bez zamrożenia protokołu, badań ludzi lub publikacji.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Zakres:** modelowanie i identyfikowalność. Bramka wejściowa: T04; warunki identyfikacji, konkurencyjne modele, rzeczywiste symulacje i ograniczenia. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
