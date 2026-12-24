@@ -7,13 +7,15 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować lag, estymand sprzężenia, zakłócenia, częstotliwość pomiaru i granice identyfikacji. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO wyłącznie dla T02 syntetycznego) |
-| T02 | Porównać legalne zbiory wtórne; symulować braki i wrażliwość. Nowe ESM tylko po decyzji naukowej i zgodach. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (smoke 20/20 na scenariusz oraz 240/240 replik diagnostycznych; kwalifikacja otwarta) |
+| T02 | Benchmark ΔB w selektywnie maskowanych oknach, niezależne pełne odniesienie, identyfikowalność ważenia MAR i wrażliwość MNAR. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (smoke 20/20 na scenariusz oraz 240/240 replik diagnostycznych; kwalifikacja otwarta) |
 | T03 | Ocenić odzyskanie pełnego ΔB, bias, pokrycie i stabilność pod selekcją; raportować ograniczenia inferencji. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
 Następne zadanie: T02, ekran N=100–500 × 100 z niezależnym pełnym odniesieniem i porównaniem complete-case/MAR. Pierwotne ESM DEFER.
 
-## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
+## Historyczne kryteria ESM (DEFER, zachowane dla proweniencji)
+
+#76, M04-H1, M03 i dyady wyłącznie dla ESM DEFER, nie aktywnego benchmarku.
 
 ### [#76](https://github.com/MatPomGit/arc-neuro/issues/76) — [dataset] [P0] Attachment Dynamics: legally reusable longitudinal relationship datasets
 - [ ] Search candidate longitudinal/ESM relationship datasets and document original constructs, timings, population, licensing and access.
@@ -23,7 +25,7 @@ Następne zadanie: T02, ekran N=100–500 × 100 z niezależnym pełnym odniesie
 ### Definition of Done
 Provenance-backed feasibility matrix with sample/interval suitability, access restrictions and explicit no-go when incompatible.
 
-### Etap szczegółowy — [analyze] [P1] MSC-ATTACH-P04: M04 longitudinal estimands and GO/NO-GO
+### Odroczony etap empiryczny — [analyze] [P1] MSC-ATTACH-P04: M04 longitudinal estimands and GO/NO-GO
 - [x] AI: formally specify lag/estimand, confounds, temporal sampling and identification limitations.
 - [ ] AI: test synthetic missingness and sensitivity, and compare available lawful secondary datasets.
 - [ ] Human gate: approve any new prospective diary/ESM protocol only if secondary evidence cannot answer the hypothesis; obtain ethics approval separately.
@@ -33,7 +35,7 @@ Independent M04 analysis/readiness report, precommitted feasibility criteria and
 
 ## Odbiór T01 i częściowy rezultat T02 (2026-12-03)
 
-T01 REUSED/PASS: [measurement_plan.md](human_study/measurement_plan.md), sekcja T01, blob f7b259fea3d0e4afd133d694f6131abfdb158f7c na HEAD ac66009e2c67aabbb5af22d3fd93615d3911c4df. Istnieje formalny Delta_B, macierz identyfikacji, definicja 1–4 h, rozdzielenie estymandu międzyosobniczego i sprzężenia wewnątrzosobniczego, zasady grupowego holdoutu, okazji, zakłóceń oraz braków. GO wyłącznie dla symulacji i metadanych; DEFER dla potwierdzającego M04, STOP dla inferencji przyczynowej/PID. Nie utożsamiać rzeczywistego czasu kwalifikacji z cechą predykcyjną dostępną przed oknem. T02 PARTIAL: [aktualizacja screeningu](secondary_data/longitudinal_relationship_dataset_screen.md#aktualizacja-metadanych-2026-12-03-bez-pobierania-rekordów), dwa nowe wydania ESM, w tym jawnie usunięte daty S2. Nie uruchomiono symulacji ani nie pobrano rekordów. #76/#78 pozostają otwarte. Status naukowy PLANNED bez zmian.
+T01 REUSED/PASS: [measurement_plan.md](human_study/measurement_plan.md), sekcja T01, blob f7b259fea3d0e4afd133d694f6131abfdb158f7c na HEAD ac66009e2c67aabbb5af22d3fd93615d3911c4df. Istnieje formalny Delta_B, macierz identyfikacji, definicja 1–4 h, rozdzielenie estymandu międzyosobniczego i sprzężenia wewnątrzosobniczego, zasady grupowego holdoutu, okazji, zakłóceń oraz braków. GO wyłącznie dla symulacji i metadanych; DEFER dla potwierdzającego M04, STOP dla inferencji przyczynowej/PID. Nie używać przyszłego lagu jako predyktora. T02 PARTIAL: [aktualizacja screeningu](secondary_data/longitudinal_relationship_dataset_screen.md#aktualizacja-metadanych-2026-12-03-bez-pobierania-rekordów), dwa nowe wydania ESM, w tym jawnie usunięte daty S2. Nie uruchomiono symulacji ani nie pobrano rekordów. #76/#78 pozostają otwarte. Status naukowy PLANNED bez zmian.
 
 Decyzja projektowa 2026-12-13: wybrano warunkowo ESM zamiast niezgodnych danych wtórnych; 14 dni × 4 pomiary, Delta_B 0,01, ridge logistic; scenariusz 300 + 20 pilotażowych, do kwalifikacji. [Plan](human_study/measurement_plan.md). T02 PARTIAL; brak symulacji, M03, etyki i autoryzacji akwizycji.
 
@@ -71,6 +73,6 @@ Przy zerowym efekcie dodatnie odrzucenia 0/20 w pięciu scenariuszach i 1/20 w M
 
 ## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
 
-**Wybór: metodologiczny benchmark predykcji czasowej przy selektywnych brakach; pierwotne badanie ESM wstrzymać.** Porównanie 5 wtórnych zbiorów nie wykazało zgodności M03/O1/Y1 i lag 1–4 h; 240 symulacji wykazało szerokości CI ok. 0,018–0,023 i zmianę rozpowszechnienia Y pod MNAR. Alternatywy to poszukiwanie pełnego legalnego zbioru albo nowy ESM, kosztowne i zależne od kwalifikacji M03. Przy jawnej prospektywnej rewizji rodzaju pracy porównać complete-case ΔB na unseen people z MAR weighting (wagi tylko z treningu, sprawdzić positivity), na tych samych kompletnych oknach niezależnej populacji syntetycznej; osobny dwustopniowy model szansy okazji/działania tylko dla odrębnego estymandu wszystkich okien. MNAR: granice/wrażliwość, nie pozorna korekta. Ekran N=100–500×100, ≥1000 replik tylko dla uprzednio wybranych scenariuszy null/praktycznego Δ=0,01/reference/adverse i właściwego pokrycia. Publikować metodę/ograniczenia, nie efekt relacji; brak walidacji M03 i ESM. [ADEMP](https://doi.org/10.1002/sim.8086), [proper scoring](https://doi.org/10.1198/016214506000001437).
+**Wybór: metodologiczny benchmark predykcji czasowej przy selektywnych brakach; pierwotne ESM DEFER.** P04 ocenia przyrost predykcyjny na nowych osobach, nie odzyskanie parametrów dynamiki (P02) ani ogólne modelowanie nieregularnego czasu i braków (P05, DEFER). Porównanie 5 wtórnych zbiorów nie wykazało zgodności M03/O1/Y1 i lag 1–4 h; 240 symulacji wykazało szerokości CI ok. 0,018–0,023 i zmianę rozpowszechnienia Y pod MNAR. Porównać complete-case ΔB na unseen people z MAR weighting (wagi tylko z treningu, sprawdzić positivity), na tych samych kompletnych oknach niezależnej populacji syntetycznej; osobny dwustopniowy model szansy okazji/działania tylko dla odrębnego estymandu wszystkich okien. MNAR: granice/wrażliwość, nie pozorna korekta. Ekran N=100–500×100, ≥1000 replik tylko dla uprzednio wybranych scenariuszy null/praktycznego Δ=0,01/reference/adverse i właściwego pokrycia. Publikować metodę, nie efekt relacji. [ADEMP](https://doi.org/10.1002/sim.8086), [proper scoring](https://doi.org/10.1198/016214506000001437).
 
 Rewizja zakresu wdrożona 2026-12-24 na polecenie właściciela, przed nowymi symulacjami. Pierwotny plan empiryczny DEFER; bramki T/PUB utrzymane. Koszt publikacji sprawdzić w PUB1.

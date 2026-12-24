@@ -1,16 +1,14 @@
 # Czasopisma docelowe MSC-ATTACH-P04
 
-Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+Wersja 0.2.0, 2026-12-24. Propozycja robocza, nie decyzja o zgłoszeniu.
 
 ## Kryterium dopasowania
 
-Podłużna predykcja zachowania w relacjach z oddzieleniem poziomów analizy. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](study.md).
+Porównanie estymatorów przyrostu trafności predykcyjnej przy selektywnych brakach, z pełnym odniesieniem syntetycznym i jawnymi ograniczeniami identyfikacji. Źródło: [manuskrypt](main.tex) i [opis badania](study.md).
 
-## Kandydaci w kolejności tematycznej
+## Kandydat metodologiczny
 
-1. [Journal of Social and Personal Relationships](https://journals.sagepub.com/author-instructions/spr). Warunek: istotny wkład w teorię lub badania relacji interpersonalnych.
-2. [Personality and Individual Differences](https://shop.elsevier.com/journals/personality-and-individual-differences/0191-8869). Warunek: wyjaśnienie mechanizmów różnic indywidualnych, a nie wyłącznie korelacja.
-3. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+[Psychological Methods](https://www.apa.org/pubs/journals/met/about) obejmuje rozwój metod badawczych, pomiaru i analizy ilościowej (zakres sprawdzony 2026-12-24). Warunek: wykazać uogólnialny wkład metodologiczny po pełnym benchmarku; nie deklarować gotowości ani budżetu publikacji. Dawni kandydaci dziedzinowi dotyczą odroczonego badania empirycznego. Aktualny typ pracy, alternatywy, politykę AI, pełne wymogi i koszty potwierdzić w PUB1.
 
 ## Warunki zgłoszenia
 

@@ -1,6 +1,4 @@
-# MSC-ATTACH-P04 — Badanie podłużne predykcji zachowania w relacjach
-
-**Aktualny tytuł roboczy:** Predykcja czasowa zachowania w relacjach przy selektywnych brakach danych.
+# MSC-ATTACH-P04 — Predykcja czasowa zachowania w relacjach przy selektywnych brakach danych
 
 **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
 

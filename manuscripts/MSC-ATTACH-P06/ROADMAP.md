@@ -11,7 +11,7 @@ Kanoniczny plan, statusy i dowody; Issues tylko dla usterek i blokad. Źródła:
 
 Następne zadanie: T02, rzeczywiste dopasowanie modeli z nieznanymi parametrami i porównanie ocen itemwise/block; ekran N40/100/200/400 i rozłączne ziarna. CA odrębne.
 
-## T01. Macierz dowodów i decyzja o wykonalności
+## Historyczna macierz T01 (empiryczny projekt i CA pozostają DEFER)
 
 Wersja 0.1.0, 2026-12-03. Właściciel naukowy: Mateusz Pomianek. Odczyt P06 (main.tex, study.md, study.yaml, references.bib) i P01 (sections/03_framework.tex, sections/06_falsification.tex, ROADMAP.md) na SHA 1d15cb30730f4a2f148c2b633f608e2e1a6b3e95; baza PR: 0f233e6c86fc40b7ca2685b80d4e49c821415030. Przegląd celowany, nie systematyczny. A = abstrakt i metadane PubMed; FT = dostępny tekst pełny, sprawdzono wskazane ustalenia, nie odtwarzano analiz.
 
