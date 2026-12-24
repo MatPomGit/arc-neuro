@@ -77,7 +77,56 @@ def disjoint_splits(components):
     return seen_pools == pools
 
 
+def confirmatory_coverage(components):
+    """D07 coverage only; agreement and bootstrap gates are separate."""
+    if len(components) != 60:
+        return False
+    counts = {(q, r): 0 for q in ("strong", "weak")
+              for r in ("neutral", "emphatic")}
+    seen = set()
+    for rows in components:
+        if not balanced_component(rows) or rows[0]["split"] != "test":
+            return False
+        cid = rows[0]["component_id"]
+        if cid in seen:
+            return False
+        seen.add(cid)
+        complete = 0
+        for row in rows:
+            if complete_h1(row.get("q1"), row.get("q2"),
+                           row.get("evidence"), row.get("style")):
+                counts[(row["support"], row["form"])] += 1
+                complete += 1
+        if complete == 0:
+            return False
+    return sum(counts.values()) >= 216 and min(counts.values()) >= 54
+
+
 class CompletenessQA(unittest.TestCase):
+    def test_confirmatory_coverage(self):
+        components = [
+            [dict(component_id=str(i), topic_id=str(i), evidence_key_id=str(i),
+                  generator_id="g", split="test", support=q, form=r,
+                  q1=[0, 1, 2], q2=[2, 1, 0], evidence=0.1, style=0.2)
+             for q in ("strong", "weak") for r in ("neutral", "emphatic")]
+            for i in range(60)
+        ]
+        self.assertTrue(confirmatory_coverage(components))
+        self.assertFalse(confirmatory_coverage(components[:-1]))
+        self.assertFalse(confirmatory_coverage(components[:-1] + [components[0]]))
+        for i in range(24):
+            components[i][i % 4]["q1"] = None
+        self.assertTrue(confirmatory_coverage(components))
+        components[24][0]["q1"] = None
+        self.assertFalse(confirmatory_coverage(components))
+        components[24][0]["q1"] = [0, 1, 2]
+        components[1][0]["q1"] = None
+        components[1][1]["q1"] = [0, 1, 2]
+        self.assertFalse(confirmatory_coverage(components))
+        for row in components[59]:
+            row["q1"] = None
+        self.assertFalse(confirmatory_coverage(components))
+
     def test_disjoint_splits(self):
         components = [
             [dict(component_id=split, topic_id=split, evidence_key_id=split,
