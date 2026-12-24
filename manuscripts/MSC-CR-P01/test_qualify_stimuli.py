@@ -1,5 +1,5 @@
 import unittest
-from qualify_stimuli import summarize, contrasts
+from qualify_stimuli import summarize, contrasts, bootstrap_contrasts
 
 
 class SyntheticTests(unittest.TestCase):
@@ -52,6 +52,65 @@ class SyntheticTests(unittest.TestCase):
         extra = dict(self.rows[0], family="F02")
         self.assertEqual(summarize(self.rows + [extra])["qualification"],
                          "NOT_EVALUATED")
+
+
+class BootstrapTests(unittest.TestCase):
+    @staticmethod
+    def balanced(vary=False):
+        rows = []
+        # 24 synthetic assessors, 24 families per assessor, 6 per cell;
+        # every family is observed three times per cell.
+        for i in range(24):
+            for j in range(24):
+                family = 24 * (i % 2) + j + 1
+                d, r = divmod((j + i // 2) % 4, 2)
+                offset = (i % 3 + j % 3) / 4 if vary else 0
+                rows.append(dict(assessor_id=f"A{i:02d}", family=f"F{family:02d}",
+                                 diagnosticity=d, rhetoric=r,
+                                 persuasion=3 + r + offset, clarity=5 + offset))
+        return rows
+
+    def test_constant_cells_known_zero_width(self):
+        rows = self.balanced()
+        x = bootstrap_contrasts(rows, "persuasion", replicates=100)
+        self.assertEqual(x["estimable"], 100)
+        self.assertEqual(x["intervals"]["rhetoric"], [1, 1])
+        self.assertEqual(x["intervals"]["interaction"], [0, 0])
+
+    def test_order_and_seed_reproducible(self):
+        rows = self.balanced(vary=True)
+        a = bootstrap_contrasts(rows, "persuasion", replicates=100)
+        b = bootstrap_contrasts(rows[::-1], "persuasion", replicates=100)
+        self.assertEqual(a, b)
+        self.assertGreater(a["intervals"]["rhetoric"][1],
+                           a["intervals"]["rhetoric"][0])
+
+    def test_sparse_replicates_not_qualified(self):
+        rows = [dict(assessor_id=f"A{i}", family=f"F{i+1:02d}",
+                     diagnosticity=i//2, rhetoric=i%2, persuasion=3)
+                for i in range(4)]
+        x = bootstrap_contrasts(rows, "persuasion", replicates=200)
+        self.assertGreater(x["nonestimable"], 0)
+        self.assertIsNone(x["intervals"])
+        self.assertEqual(x["estimable"] + x["nonestimable"], 200)
+        self.assertEqual(x["status"], "TOO_FEW_ESTIMABLE_REPLICATES")
+
+    def test_single_observed_family_cannot_support_interval(self):
+        rows = [dict(row, persuasion=None) if row["family"] != "F01" else row
+                for row in self.balanced()]
+        x = bootstrap_contrasts(rows, "persuasion", replicates=100)
+        self.assertEqual(x["status"], "INSUFFICIENT_OBSERVED_CLUSTERS")
+        self.assertEqual(x["attempted"], 0)
+        self.assertIsNone(x["intervals"])
+
+    def test_invalid_args_and_duplicate_missing(self):
+        rows = self.balanced()
+        for arg in (0, 1, True, 2.5):
+            with self.assertRaises(ValueError):
+                bootstrap_contrasts(rows, "persuasion", replicates=arg)
+        with self.assertRaisesRegex(ValueError, "more than one version"):
+            bootstrap_contrasts(rows + [dict(rows[0], persuasion=None)], "persuasion")
+
 
 
 if __name__ == "__main__":
