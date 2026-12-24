@@ -80,3 +80,17 @@ AND
 ```
 
 Status DRAFT; parser, limity długości i liczby operatorów/wildcardów, dopasowanie rekordów, wykonanie i eksport NOT_RUN. Dostęp NOT_VERIFIED. Jeśli interfejs odrzuci pełne zapytanie z powodu limitów, rozważyć rozłączne partie logiczne z sumą zbiorów i deduplikacją; nie usuwać terminów bez rejestru modyfikacji. Nie jest to dowód pokrycia IEEE Xplore. T02 PARTIAL. Następna translacja: ACM Digital Library.
+
+## ACM Digital Library — projekt translacji, 2026-12-24
+
+Robocza reprezentacja pól Title i Abstract w Advanced Search; poniższa notacja jest projektem logicznym do odwzorowania w formularzu, nie potwierdzoną składnią parsera ACM. Zachowano 22 terminy (7+5+10), trzy bloki AND, bez dodatkowych filtrów.
+
+```text
+([Title: (digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm*)] OR [Abstract: (digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm*)])
+AND
+([Title: (perturbation* OR interrupt* OR error* OR stress* OR challenge*)] OR [Abstract: (perturbation* OR interrupt* OR error* OR stress* OR challenge*)])
+AND
+([Title: (recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*)] OR [Abstract: (recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*)])
+```
+
+Zakres kolekcji ACM DL versus ACM Guide to Computing Literature wymaga jawnego rozstrzygnięcia zgodnie z protokołem przed wykonaniem. Parser, wildcardy, frazy, dostęp, wykonanie, liczebność i eksport niezweryfikowane. Nie jest to dowód pokrycia ACM. Przygotowano projekty dla 6/6 baz, pełne wykonanie potwierdzone dla 0/6. T02 PARTIAL. Następny krok: kontrola zgodności wszystkich translacji i rozliczenie zapisu, bez powtarzania nieskutecznych prób dostępu.
