@@ -5,6 +5,9 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 ARMS = ("intervention", "control")
+FIELDS = ("item_id", "premises", "claim", "intervention_screen_ids",
+          "intervention_overlap_0_3", "control_screen_ids",
+          "control_overlap_0_3", "rationale", "proposed_revision")
 
 
 def load_review(path):
@@ -14,7 +17,12 @@ def load_review(path):
     screens = {a["arm"]: {s["id"] for s in a["screens"]} for a in lessons["arms"]}
     ratings = {}
     with open(path, encoding="utf-8-sig", newline="") as stream:
-        for row in csv.DictReader(stream):
+        reader = csv.DictReader(stream)
+        if reader.fieldnames is None or len(reader.fieldnames) != len(FIELDS) or set(reader.fieldnames) != set(FIELDS):
+            raise ValueError("Invalid review header")
+        for row in reader:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError("Invalid review row width")
             item = row["item_id"]
             if item not in expected or item in ratings:
                 raise ValueError("Unknown or duplicate item")
