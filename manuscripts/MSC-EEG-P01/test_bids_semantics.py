@@ -155,8 +155,10 @@ def main():
                                validator_errors=sum(x["severity"]=="error" for x in issues),
                                validator_warnings=sum(x["severity"]=="warning" for x in issues),
                                semantic_errors=semantic))
-        assert report[0]["validator_exit"]==0
-        assert all(r["validator_exit"]==0 for r in report[:4])
+        for row in report:
+            expected_errors = int(row["fault"] == "nonfinite_time")
+            assert row["validator_errors"] == expected_errors, row
+            assert (row["validator_exit"] != 0) == bool(expected_errors), row
     print(json.dumps(report,indent=2))
 
 
