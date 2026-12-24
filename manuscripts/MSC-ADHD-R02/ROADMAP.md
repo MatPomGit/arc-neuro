@@ -78,3 +78,5 @@ Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszuki
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
 
 Kontrola 2026-12-24: [pilotaż Lim 2023 i konflikt numeru rejestracji](analysis/README.md#kontrola-źródłowa-lim-i-wsp-2026-12-24), 16 nowych wierszy, bez formalnej inkluzji. Historyczny CI 51493227175, oba joby 13/13 testów i PDF PASS. T03 BLOCKED, dalsze bramki bez zmian.
+
+Kontrola 2026-12-24: [oficjalny rejestr NCT01344044](analysis/README.md#rozstrzygnięcie-zakresu-rejestru-nct01344044-2026-12-24) potwierdził 2 fazy; raport 2023 nie odpowiada ich projektowi ani okresowi rejestru, zachowano konflikt identyfikatora oraz powiązanie z odrębnym raportem 2019. CI 51499944580 na wcześniejszym exact HEAD i merge: 13/13 testów i PDF PASS. T03 BLOCKED.
