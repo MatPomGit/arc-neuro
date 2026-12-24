@@ -1,4 +1,4 @@
-# ROADMAP — MSC-ADHD-R02 — Przegląd niskokanałowego i mobilnego EEG w interwencjach poznawczych
+# ROADMAP — MSC-ADHD-R02 — Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznym ADHD/NDD
 
 ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
 
@@ -7,8 +7,8 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R02 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Ustalić pytanie przeglądu mobilnego EEG i kryteria kwalifikacji interwencji poznawczych. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
-| T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
+| T02 | Ustalić pytanie o wiarygodność czasową mobilnego i niskokanałowego EEG oraz kryteria kwalifikacji zadań, interwencji i monitorowania stanów. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |
+| T03 | Przeprowadzić reprodukowalne wyszukiwanie i niezależną kwalifikację źródeł; ekstrakcja znaczników zdarzeń, zegara, błędu/dryfu, liczby kanałów, referencji i artefaktów. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Ocenić ryzyko błędu, porównywalność urządzeń i heterogeniczność miar; nie łączyć nieporównywalnych efektów. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
 | T05 | Opracować syntezę i jawne ograniczenia dowodów klinicznych oraz technicznych. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
@@ -95,6 +95,6 @@ Weryfikacja spójności manifestu, zbiorów PMID, hashy i rejestru kwerend: PASS
 
 ## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
 
-**Wybór: wąski przegląd zakresowy wiarygodności czasowego EEG.** Rozważono szeroką syntezę kliniczną, audyt raportowania i badanie sprzętowe. Wybrano metodologiczny scoping bez metaanalizy i bez nowych pomiarów: 162 broad/102 focused to wykonalny punkt wyjścia, lecz nie wolno automatycznie odrzucić 60 rekordów. Rozliczyć dostęp do baz przewidzianych protokołem, użyć finansowanego już dostępu uczelni, list źródeł [Park i wsp. 2026](https://www.jmir.org/2026/1/e84707) tylko do odkrywania/przekrojowej kontroli. Dwóch niezależnych oceniających, deduplikacja na poziomie raportu i badania, macierz znakowania zdarzeń, referencji, zegara, dryfu, artefaktów i jawnych mianowników. Rozdzielać REPORTED/NOT_REPORTED/NA i deklarację od pomiaru; zachować POSSIBLE_OVERLAP dla Chen. W razie niedostępności baz przygotować jawnie ograniczony audyt raportowania PubMed + Park jako odrębny zakres, nie deklarować ukończenia zamrożonego przeglądu. Bez zakupów danych i EEG. [PRISMA-ScR](https://www.prisma-statement.org/scoping), [JBI](https://jbi-global-wiki.refined.site/download/attachments/355599504/JBI%20Manual%20for%20Evidence%20Synthesis%202024.pdf#page=169).
+**Wybór: wąski przegląd zakresowy wiarygodności czasowego EEG.** Rozważono szeroką syntezę kliniczną, audyt raportowania i badanie sprzętowe. Wybrano metodologiczny scoping bez metaanalizy i bez nowych pomiarów: 162 broad/102 focused to wykonalny punkt wyjścia, lecz nie wolno automatycznie odrzucić 60 rekordów. Rozliczyć dostęp do baz przewidzianych protokołem, użyć finansowanego już dostępu uczelni, list źródeł [Park i wsp. 2026](https://www.jmir.org/2026/1/e84707) tylko do odkrywania/przekrojowej kontroli. Dwóch niezależnych oceniających, deduplikacja na poziomie raportu i badania, macierz znakowania zdarzeń, referencji, zegara, dryfu, artefaktów i jawnych mianowników. Rozdzielać R/NR/NA/U (U także o nieznanej stosowalności), R/(R+NR) i U/(R+NR+U) dla deduplikowanego kwalifikującego się raportu; nierozstrzygniętą inkluzję osobno, mianownik zerowy=NA. Rozdzielać deklarację od pomiaru; zachować POSSIBLE_OVERLAP dla Chen. W razie niedostępności baz przygotować jawnie ograniczony audyt raportowania PubMed + Park jako odrębny zakres, nie deklarować ukończenia zamrożonego przeglądu. Bez zakupów danych i EEG. [PRISMA-ScR](https://www.prisma-statement.org/scoping), [JBI](https://jbi-global-wiki.refined.site/download/attachments/355599504/JBI%20Manual%20for%20Evidence%20Synthesis%202024.pdf#page=169).
 
-Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
+**Doprecyzowanie 2026-12-24:** manuskrypt, study i protokół uzgodniono z wąskim zakresem wiarygodności czasowej. Kryteria kwalifikacji pozostają bez zmian, T03 BLOCKED do dostępu i niezależnej selekcji; PubMed 162/102 to odkrywanie. W razie braku baz odrębna prospektywna rewizja przed ograniczonym audytem. Statusy naukowe i zgody bez zmian; koszt publikacji sprawdzić w PUB1.

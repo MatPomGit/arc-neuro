@@ -1,32 +1,31 @@
-# Summary of review_protocol.yaml at 8eb4add45455435c195c6103b1c0ffcde7c8febb; source protocol is authoritative.
-# Partial freezes remain partial; no new hypothesis IDs or data claims.
+# Current methodological plan; original review_protocol.yaml preserved with dated revision.
 {
   "schema_version": 1,
   "paper_id": "MSC-ADHD-R01",
-  "study_type": "review",
-  "research_question": "How are temporally defined recovery processes operationalized after discrete perturbations in interactive digital mental-health and cognitive-training research?",
+  "study_type": "simulation",
+  "research_question": "When do event-linked recovery definitions represent different measurement quantities or disagree under observation error?",
   "hypotheses": [],
   "design": {
-    "type": "Systematic scoping review; PRISMA 2020, search across PubMed/MEDLINE, PsycINFO, Scopus, Web of Science, IEEE Xplore and ACM Digital Library. Include event-linked recovery definitions; exclude generic response time and pre/post-only symptom change.",
-    "unit_of_analysis": "Eligible study or report; handle multiple reports consistently.",
-    "population": "Human participants of any age in eligible interactive or computer-based tasks.",
+    "type": "Methodological taxonomy, purposive source examples and prospective synthetic benchmark; original scoping review retained as historical protocol.",
+    "unit_of_analysis": "Individual operational outcome within an illustrative report, and independent synthetic trajectory; no report- or study-level prevalence.",
+    "population": "No new participants; illustrative interactive tasks and synthetic trajectories.",
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Taxonomy and structured narrative of event-linked recovery operationalizations.",
+      "name": "Paired endpoint disagreement, censoring and conditional timing error",
       "unit": null,
-      "definition": "Taxonomy and structured narrative of event-linked recovery operationalizations."
+      "definition": "E/C/U classification; paired E/C table and disagreement (different status or unequal observed times) among evaluable pairs; unevaluable fraction over all attempts; timing difference on E/E only; signed error against matched noiseless definition on observable reference pairs."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Extract perturbation, temporal origin, thresholds, stability, censoring, missingness, normalization, sampling, reliability, validity and external outcomes.",
-      "Structured narrative synthesis; meta-analysis not planned because of expected construct heterogeneity.",
-      "Choose a reproducible fresh search as the primary recovery path for the systematic scoping review rather than reconstructing 101 unidentified historical abstracts or treating the 23-row derivative register as the sampling frame. Retain the frozen 2026-10-01 search strategy as the starting specification, preserving historical records; log any amendments before new screening, record database/query/date/filters/count/export/deduplication separately for each actual run. Search all six named databases where authorized; if coverage cannot be obtained, label the resulting synthesis as limited-scope, not a completed six-database systematic review. Preserve seed/derivative records as supplementary discovery and deduplicate them against fresh exports. Keep IC1-IC3: ordered adjustment after a perturbation may enter the taxonomy, but distinguish recovery with explicit reference/endpoint, trajectory without threshold, and adjustment only; exclude isolated resumption-lag contrasts from the primary taxonomy unless full text documents a temporal process. Code missing thresholds as not reported; two independent screeners and adjudication required for formal counts. Use PRISMA-ScR in addition to the existing PRISMA 2020 flow; no meta-analysis. No new searches or formal inclusion counts were executed by this decision."
+      "Classify first entry, maintained entry, trajectory and adjustment-only, with explicit reference and observation rules.",
+      "Purposively select documented examples; no PRISMA or prevalence inference.",
+      "72 factorial cells, 625 independent attempts each; retain E/C/U totals, conditional denominators and MCSE; no outcome-dependent additions."
     ],
-    "validation": "First-pass search frozen 2026-10-01 according to source. Subsequent changes must be logged; whole protocol not represented as fully frozen."
+    "validation": "Prospective scope revision 2026-12-24; earlier first-pass review search and source protocol retained. Benchmark not run."
   },
   "evidence": {
     "empirical_results": "not_available",

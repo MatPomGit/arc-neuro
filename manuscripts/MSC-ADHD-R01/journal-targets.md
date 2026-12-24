@@ -1,12 +1,12 @@
 # Czasopisma docelowe MSC-ADHD-R01
 
-Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+Wersja 0.2.0, 2026-12-24. Propozycja robocza, nie decyzja o zgłoszeniu.
 
 ## Kryterium dopasowania
 
-Przegląd czasowych miar powrotu do regulacji; jawna strategia wyszukiwania i synteza. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](study.md).
+Taksonomia metodologiczna i odtwarzalny benchmark symulacyjny, nie pełny przegląd. W PUB1 wyszukać czasopisma przyjmujące metodologiczne prace o pomiarze behawioralnym i modelowaniu oraz sprawdzić bezpłatną ścieżkę. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](study.md).
 
-## Kandydaci w kolejności tematycznej
+## Historyczni kandydaci dla pełnego przeglądu (niezatwierdzeni dla nowego zakresu)
 
 1. [Journal of Attention Disorders](https://journals.sagepub.com/home/jad). Warunek: wkład dotyczący uwagi lub ADHD, odpowiednia populacja i zwalidowany pomiar.
 2. [Clinical Psychology Review](https://shop.elsevier.com/journals/clinical-psychology-review/0272-7358). Warunek: obszerny i rygorystyczny przegląd o znaczeniu klinicznym, nie pierwotne badanie empiryczne.
