@@ -5,6 +5,7 @@ from pathlib import Path
 import statistics
 import unittest
 
+from h1_eligibility import CompletenessQA
 import precision
 import validate_benchmark as benchmark
 
