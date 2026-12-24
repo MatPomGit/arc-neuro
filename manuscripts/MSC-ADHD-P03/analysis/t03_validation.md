@@ -25,3 +25,25 @@ Dla wartości x, rozszerzonej niepewności U i limitu L: PASS gdy x+U <= L; FAIL
 - W zewnętrznym rejestrze stanowiska zachować identyfikację konfiguracji, kalibrację, surowe ślady, przeliczenia, uzasadnienie limitów, niepewność i decyzję osoby odpowiedzialnej. Nie przenosić chronionych danych do publicznego ARC. Ewaluator weryfikuje tylko dostarczone podsumowania; nie weryfikuje ich proweniencji ani dawki kumulowanej, która wymaga osobnego sprawdzenia.
 
 Testy: z katalogu analysis uruchomić `python -m unittest -v test_t03_acceptance`. Lokalne wykonanie Python 3.13.5: 7/7 PASS; dane wyłącznie sztuczne, nie limity bezpieczeństwa. Blob kodu d3c68c074daa3aa1d47e26e419abe748b5453035, testów 41ac6d18dc32ec9d85c74cc9a8816a517bc97213. CI nowego HEAD niezweryfikowane. Brak autoryzacji i pomiarów stanowiska; T03 nadal PARTIAL, ekspozycja NO-GO.
+
+
+## Agregacja powtórzeń i regresja (2026-12-24)
+
+Dotychczasowy ewaluator przyjmuje pojedyncze podsumowanie, więc nie wykrywa zamiany wyniku najgorszego przypadku na korzystną średnią. Funkcja `evaluate_repeats(repeats, expected_ids, limits)` ocenia każde zadeklarowane powtórzenie oddzielnie tymi samymi uprzednio ustalonymi limitami i niepewnościami, a dla każdej metryki zachowuje najgorszy status w porządku FAIL > NOT_VERIFIED > INCONCLUSIVE > PASS. Znane naruszenie dominuje braki; brakujące powtórzenie wciąż ma status NOT_VERIFIED, nieplanowane identyfikatory oraz zduplikowane identyfikatory planu są odrzucane. Zestaw oczekiwanych identyfikatorów musi wynikać z zewnętrznego, uprzednio zatwierdzonego planu stanowiska. Kod nie ustala minimalnej liczby powtórzeń, limitów ekspozycji, dawki, wag ani konfiguracji i nie może potwierdzić ich autoryzacji lub kompletności fizycznej. Nie używać średniej pomiarów do zastąpienia indywidualnych naruszeń. Niezależnie od wyniku liczbowego physical_qualification to NOT_VERIFIED i participant_ready to false.
+
+Dowód techniczny na podstawie HEAD `6fdd3d9930bfb90e67ef55f99b2743183d53ec87`: Python 3.12.16, NumPy 2.3.5, `python -m unittest -v test_t03_acceptance test_t03_audio_fixture` w katalogu analysis: 23/23 PASS, w tym 13 testów odbioru i 10 niezmienionych testów cyfrowej reprezentacji. Dodano 72 deterministyczne podprzypadki granicy guard-band (dwa rodzaje metryki, dziewięć odchyleń od limitu, cztery niepewności) oraz pięć testów agregacji, braków i tożsamości powtórzeń. Bloby zmienionego kodu `66bcdcbecf503b136ae1ce6348bf2538e8bb607d`, testów `6ff2eaa34e521d0a1a0bfac1e26f45a192bd901e`. Bloby trzech niezmienionych plików cyfrowych są zgodne z E4 powyżej. Wszystkie wartości wyłącznie sztuczne; nie są limitami bezpieczeństwa ani wynikami stanowiskowymi. Brak fizycznego SPL, pomiaru synchronizacji, kalibracji, zatwierdzenia limitów oraz autoryzacji ekspozycji. CI nowego HEAD wymaga potwierdzenia; T03 PARTIAL/BLOCKED, ekspozycja NO-GO.
+
+## Specyfikacja odbioru dokumentacji pomiarowej (2026-12-24)
+
+Przed interpretacją liczbowego raportu sprawdzić, czy dla każdego oczekiwanego powtórzenia istnieje spójny dowód źródłowy, a nie tylko końcowa wartość w słowniku ewaluatora.
+
+| Grupa metryk | Minimalny dowód zewnętrzny |
+| --- | --- |
+| Poziomy Leq i szczytowe | Identyfikator konfiguracji i toru, niezależne pomiary obu uszu A_L, A_R, B i C; jednostka, ważenie, okno, zakres przyrządu i kalibracja przed i po pomiarze. |
+| Niedopasowanie energii i widma | Parowanie pomiarów A_L/B i A_R/B w identycznych oknach dla każdego ucha; zachować gorszy wynik z odpowiadającą mu niepewnością, definicję pasma i miary widmowej. |
+| Przesłuch | Oddzielne pary pożądanego i niepożądanego sygnału w obu kierunkach, wspólne odniesienie, zakres dynamiczny i sposób postępowania przy wyniku poniżej zdolności rozdzielczej. |
+| Początek, koniec, jitter, dryf i zatrzymanie | Niezależny ślad żądania i odpowiedzi, wspólna oś czasu lub zweryfikowane odwzorowanie zegarów; jednostka, rozdzielczość, definicja estymatora i cenzurowania zdarzeń utraconych lub niewykrytych. |
+
+Przed pomiarami zatwierdzić mapowanie identyfikatorów powtórzeń na konfiguracje i scenariusze. Dla każdej wartości x zachować jednostkę, niepewność U, metodę jej wyznaczenia i poziom pokrycia oraz powiązanie ze źródłowym śladem i wersją analizy. Nie zastępować wartości nieoznaczalnych zerem: brak śladu albo brak uzasadnionej niepewności pozostawia wynik NOT_VERIFIED. Nie traktować powtórzeń wykonanych po zmianie urządzenia, toru, oprogramowania lub kalibracji jako zamienników pierwotnego zestawu; wymagają odrębnej oceny. Ewaluator cyfrowy nie dowodzi kompletności tych dokumentów, bezpieczeństwa ekspozycji ani skuteczności klinicznej. Przedstawione wymagania mają charakter dokumentacyjny, nie są zatwierdzonym planem pomiarów lub ekspozycji.
+
+Historyczny [CI 51493392346](https://github.com/MatPomGit/arc-neuro/actions/runs/51493392346) na HEAD `facc169d2555a3e4873bd6a0258092f681862e55` (job 159134445762) i scaleniu testowym `183dec758509b7ccc1c404342733eef0038bfb2c` (job 159134446158): SUCCESS obu; 23/23 testy P03 i PDF PASS w obu logach. T03 PARTIAL/BLOCKED, ekspozycja NO-GO. Nie przeprowadzono nowych fizycznych pomiarów.
