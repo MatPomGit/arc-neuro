@@ -102,7 +102,33 @@ def confirmatory_coverage(components):
     return sum(counts.values()) >= 216 and min(counts.values()) >= 54
 
 
+def statistical_gates(calibration_alpha, test_alpha, valid_reps, delta):
+    """Check D07 statistical prerequisites, not the direction of H1."""
+    for values in (calibration_alpha, test_alpha):
+        if not isinstance(values, (tuple, list)) or len(values) != 3:
+            return False
+        if not all(type(v) in (int, float) and 0.67 <= v <= 1
+                   for v in values):
+            return False
+    return (type(valid_reps) is int and 4750 <= valid_reps <= 5000
+            and type(delta) in (int, float) and -2 <= delta <= 2)
+
+
 class CompletenessQA(unittest.TestCase):
+    def test_statistical_gates(self):
+        a = [0.67, 0.8, 1.0]
+        self.assertTrue(statistical_gates(a, a, 4750, 0.0))
+        self.assertTrue(statistical_gates(a, a, 5000, -2.0))
+        for bad in ([0.669, 0.8, 1], [None, 0.8, 1],
+                    [float("nan"), 0.8, 1], [True, 0.8, 1],
+                    [1.01, 0.8, 1], [0.8, 1]):
+            self.assertFalse(statistical_gates(bad, a, 4750, 0))
+            self.assertFalse(statistical_gates(a, bad, 4750, 0))
+        for n in (4749, 5001, 4750.0, None):
+            self.assertFalse(statistical_gates(a, a, n, 0))
+        for d in (None, float("nan"), float("inf"), 2.01, True):
+            self.assertFalse(statistical_gates(a, a, 4750, d))
+
     def test_confirmatory_coverage(self):
         components = [
             [dict(component_id=str(i), topic_id=str(i), evidence_key_id=str(i),
