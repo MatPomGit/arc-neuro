@@ -4,7 +4,7 @@ Status: IDEA_HOLD. Właściciel naukowy: Mateusz Pomianek. Kanoniczny opis: [stu
 
 | Zadanie | Zależność | Status | Rezultat i kryterium odbioru | Dowód |
 | --- | --- | --- | --- | --- |
-| T01 | brak | PARTIAL | Przegląd literatury i wykonalności dla pytania: Czy adaptacyjny dobór hierarchii wskazówek semantycznych i fonologicznych poprawia odroczone nazywanie względem stałej hierarchii wskazówek? Wskazać rzeczywiste źródła, wkład i odrębność oraz uzasadnić GO/NO-GO. | [Synteza T01](main.tex), [DOI](references.bib); GO naukowe warunkowe, pełne metadane i wykonalność do potwierdzenia |
+| T01 | brak | PARTIAL | Przegląd literatury i wykonalności dla pytania: Czy adaptacyjny dobór hierarchii wskazówek semantycznych i fonologicznych poprawia odroczone nazywanie względem stałej hierarchii wskazówek? Wskazać rzeczywiste źródła, wkład i odrębność oraz uzasadnić GO/NO-GO. | [Synteza T01](main.tex), [DOI](references.bib); GO naukowe warunkowe, metadane pięciu DOI uzupełnione; warunki wykonalności poniżej |
 | T02 | T01 GO | NOT_RUN | Zamrozić warunki porównania, definicję wskaźnika głównego (Poprawne samodzielne nazywanie po odroczeniu), plan analizy, liczebność lub liczbę replikacji, kryteria wyłączeń i bramki etyczne. Uzyskać właściwą decyzję właściciela. | [Wstępna kalibracja GLMM i SAP](study.md#kalibracja-i-analiza-wrażliwości-sap-wersja-robocza); [raport wrażliwości](study.md#wyniki-analizy-wrażliwości-e120); potrzebne pełne metadane, optymalizacja projektu i decyzja właściciela |
 | T03 | T02 | NOT_RUN | Przygotować minimalne narzędzie pomiarowe i sprawdzić poprawność, dostępność oraz mechanizm przerwania na danych syntetycznych. Odbiór: testy na przypiętej wersji. | Brak |
 | T04 | T03 | NOT_RUN | Po wymaganych zgodach przeprowadzić pilotaż wykonalności i zaktualizować parametry przed badaniem głównym. Odbiór: kompletna ewidencja i kryteria protokołu. | Brak |
@@ -22,3 +22,7 @@ Następne zadanie: T01 (audyt wartości naukowej i wykonalności). Nie rozpoczyn
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T01: wykonalność i decyzja naukowa (2026-12-24)
+
+GO warunkowe dla dalszego projektowania: krótkie bloki i przerwy, możliwość przerwania sesji, równy czas ekspozycji i rejestr dawki wskazówek, jednolita punktacja przez logopedę z zaślepieniem względem warunku, niezależny pomiar retencji. Dostępność populacji, współpraca kliniczna i tolerancja obciążenia niepotwierdzone. IDEA_HOLD pozostaje; brak zgody na rekrutację lub pomiary. Kompilacja niezweryfikowana. T01 PARTIAL do rozliczenia tych ograniczeń.
