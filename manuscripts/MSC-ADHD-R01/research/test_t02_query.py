@@ -3,6 +3,7 @@
 No vendor parser, bibliographic API, corpus export or screening is exercised.
 """
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 import re
 import unittest
@@ -112,6 +113,21 @@ class DraftQueryTests(unittest.TestCase):
         for database in DATABASES:
             with self.subTest(database=database), self.assertRaises(ValueError):
                 validate_draft(database, self.drafts[database].replace('"virtual reality"', '"digital therapy"'))
+
+
+    def test_exploratory_uid_export(self):
+        data = SOURCE.with_name("T02_PUBMED_V03_PMIDS.csv").read_bytes()
+        self.assertEqual(sha256(data).hexdigest(),
+                         "2427cc45a456bc1466e7e653fd1b8566eea43bfebebccc9fe1bb1d3defa36404")
+        header, *rows = data.decode("ascii").splitlines()
+        self.assertEqual(header, "pmid")
+        ids = [int(x) for x in rows]
+        self.assertEqual(len(ids), 16440)
+        self.assertEqual(ids, sorted(set(ids)))
+        self.assertEqual(sum(1 <= i <= 30_000_000 for i in ids), 5949)
+        self.assertEqual(sum(30_000_001 <= i <= 36_000_000 for i in ids), 2904)
+        self.assertEqual(sum(36_000_001 <= i <= 999_999_999 for i in ids), 7587)
+        self.assertTrue({18229478, 23294345, 25674058, 37864085}.issubset(ids))
 
 
 if __name__ == "__main__":

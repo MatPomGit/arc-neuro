@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | T05 | Uzgodnić rozbieżności selekcji i zaktualizować diagram przepływu; nie fabrykować abstraktów. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: kontynuacja T02 po odzyskaniu korpusu lub udokumentowanej nowej kwerendzie. Pilotaż metodologiczny T03 odebrany; pełne T03 i T04–T06 pozostają BLOCKED. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, audyt swoistości rozpoznawczej v0.3 na wcześniej określonej próbce; rozliczyć dostęp do pozostałych baz, a przed formalną selekcją zamrozić udokumentowaną strategię. Oryginalny korpus nadal UNAVAILABLE. Pilotaż metodologiczny T03 odebrany; pełne T03 i T04–T06 pozostają BLOCKED. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -86,3 +86,6 @@ Kontrola 2026-12-24: [rzeczywisty parser NCBI ESearch](research/T02_PUBMED_QUERY
 Kontrola 2026-12-24: [TR11, miara edit lag](research/T02_RECOVERED_REGISTER_01.md#tr11-odczyt-źródłowy-miary-następującej-po-wznowieniu-2026-12-24) rozlicza odniesienie bez przerwania, kolejny odstęp i poprawność; adjustment-only, kwalifikacja nadal PENDING. CI 51503503671 exact HEAD/merge 12/12 testów i PDF PASS. T02 PARTIAL.
 
 **Odbiór zgodności z roadmapą (2026-12-24):** T02: doprecyzowanie TR11 ([rejestr](research/T02_RECOVERED_REGISTER_01.md)) zgodne z IC3; odniesienie grupowe 1669 vs 4072 ms nie wyznacza indywidualnego recovery. Nadal PARTIAL; następnie rzeczywisty eksport i niezależna kwalifikacja, bez zmiany liczebności PRISMA. [CI 51543161178](https://github.com/MatPomGit/arc-neuro/actions/runs/51543161178), HEAD `826dcf63653853608b257106d4361e12ff6a2c8e`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+
+
+**T02, 2026-12-24, rzeczywiste wyszukiwanie rozpoznawcze:** [PubMed v0.3](research/T02_PUBMED_QUERY.md#wykonanie-rozpoznawcze-v03--2026-12-24-a02) ESearch HTTP 200; 16440 kandydatów, 3 rozłączne partie i [16440 unikalnych PMID](research/T02_PUBMED_V03_PMIDS.csv), 0 duplikatów, 4/4 ziaren. v0.2: 16158 (+282 w v0.3). Zapisano SHA-256 i daty odczytu. Jedna baza rozpoznawczo, pozostałych pięć NOT_VERIFIED; metadane/abstrakty i formalna niezależna kwalifikacja NOT_RUN. Następnie ocenić swoistość v0.3 na wcześniej określonej próbce i udokumentować ewentualną modyfikację przed formalną selekcją. T02 PARTIAL, T03–T06 BLOCKED; historyczne PRISMA i protokół bez zmian.

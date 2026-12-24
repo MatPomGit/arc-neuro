@@ -12,7 +12,7 @@ Bez dodatkowych filtrów. Próba ESearch (db=pubmed, retmode=json, retmax=0) zak
 
 Status: projekt odtworzonej strategii przed formalną selekcją; wykonanie kwerendy niepotwierdzone. Punkt odniesienia: zamrożona specyfikacja 2026-10-01 (pełny oryginalny ciąg niedostępny). Zmiana względem roboczej v0.1: rozszerzenie bloku zadania o task*, multitask*, paradigm*, go/no-go oraz bloku recovery o resumption, post-error, postinterruption, sequence errors i adjustment*. Uzasadnienie: ograniczenie ryzyka pominięcia badań opisujących paradygmat bez jawnego terminu cyfrowego. Szersze terminy mogą obniżyć swoistość; kwalifikacja nadal według IC1–IC3. Cztery celowo dobrane rekordy służą wyłącznie kontroli pilotażowej, nie niezależnej estymacji czułości. Brak zmian populacji, kryteriów, baz i formalnych liczebności. Przed selekcją utrwalić rzeczywiste zapytanie, datę, filtry, liczebność, eksport i deduplikację osobno dla każdej bazy. Brak dostępu do bazy oznaczyć jako ograniczenie pokrycia, nie zero wyników. T02 PARTIAL.
 
-## Pokrycie baz — 2026-12-24
+## Pokrycie baz przed wykonaniem rozpoznawczym — 2026-12-24
 
 | Baza | Stan kwerendy | Liczebność | Eksport |
 | --- | --- | --- | --- |
@@ -306,3 +306,25 @@ Bezpośredni, publiczny NCBI ESearch (`https://eutils.ncbi.nlm.nih.gov/entrez/eu
 W drugim żądaniu przekazano dokładny tekst zapytania v0.3 z powyższej sekcji, nie jego nazwę. Odpowiedź obu żądań: header type=esearch, version=0.3; retstart=0, retmax=2, translationset=[]; nie zwrócono pola errorlist ani warninglist. Querytranslation dla drugiego żądania zawierało wszystkie 24 terminy w trzech grupach OR z polem Title/Abstract, połączonych AND z czwartą grupą UID. Wynik potwierdza akceptację składni przez rzeczywisty parser PubMed i obecność obu znanych rekordów (2/2). Nie jest to oszacowanie czułości, swoistości ani kompletności strategii: testowano tylko dwa wybrane wcześniej identyfikatory. Przez ograniczenie UID liczebność formalnego korpusu pozostaje UNAVAILABLE. Pełne wyszukiwanie 0/6, eksport i niezależna kwalifikacja NOT_RUN. T02 PARTIAL.
 
 Odbiór poprzedniej rewizji: [CI 51499854904](https://github.com/MatPomGit/arc-neuro/actions/runs/51499854904), HEAD `1af76689b2be5954f33c32bd2088b708e921fc0d` (job 159155543397) i merge testowy `983355c2c2c790d1806fe15339a90695b385bf14` (job 159155543844); oba logi 12/12 testów R01 i PDF PASS.
+
+
+## Wykonanie rozpoznawcze v0.3 — 2026-12-24 (A02)
+
+Przed rozpoczęciem jakiejkolwiek nowej formalnej selekcji wykonano nieograniczoną kwerendę pilotażową v0.3 w publicznym NCBI ESearch. Odtworzona strategia v0.3 pozostaje DRAFT; zapytanie, rejestr A01/A02 i IC1–IC3 bez zmian. Endpoint [ESearch](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi), db=pubmed, retmode=json, tool=arc-neuro-audit, retstart=0, bez filtrów języka, daty i rodzaju publikacji. Zapytanie jest dokładnie blokiem PubMed v0.3 powyżej. HTTP 200; querytranslation zachowało 24 terminy [Title/Abstract], trzy grupy OR połączone AND, brak warninglist/errorlist w końcowych odczytach.
+
+[Dokumentacja NCBI](https://www.ncbi.nlm.nih.gov/books/NBK25499/) opisuje limit pobrania 10 000 PMID z jednego ESearch; [informacja NCBI](https://ncbiinsights.ncbi.nlm.nih.gov/2022/11/22/updated-pubmed-eutilities-live/) potwierdza możliwość partycjonowania UID. Pierwszą próbę dwóch zakresów z retmax=10000 odrzucono (ostrzeżenie ograniczenia; drugi zakres przekraczałby limit). Przy retmax=9998 pobrano trzy rozłączne zakresy `(v0.3) AND (lo:hi[UID])`, wyłącznie jako techniczny podział eksportu, a nie filtr merytoryczny.
+
+| Odczyt | Date HTTP (UTC) | Count / liczba pobranych PMID | SHA-256 odpowiedzi |
+| --- | --- | --- | --- |
+| v0.3, retmax=0, przed eksportem | 09:29:06 | 16440 / 0 | `c864b46639db36380aa7262a7ca4f17dd9c94143b2882f944ed1f99d3b0a14bb` |
+| 1:30000000[UID] | 09:29:12 | 5949 / 5949 | `90f8a3b5837f5222a2924fcb21607365730225f073ebd130488f9f7089151f35` |
+| 30000001:36000000[UID] | 09:29:31 | 2904 / 2904 | `765f7f638ac9fe57d57cdad6db50fa6159c2306aeb17103548e68797d555e823` |
+| 36000001:999999999[UID] | 09:29:34 | 7587 / 7587 | `3046e510cde26b1e4c6e1f6b8284cf18b6ecc53896fea1c93b1c4bf7dd8379a4` |
+| v0.3, retmax=0, po eksporcie | 09:29:48 | 16440 / 0 | `c864b46639db36380aa7262a7ca4f17dd9c94143b2882f944ed1f99d3b0a14bb` |
+| v0.2, retmax=0, kontrola A02 | 09:29:52 | 16158 / 0 | `72b49e12d6618fe7f563782eda751b204d3e1668a1d3b28abc58382a4c77c152` |
+
+[T02_PUBMED_V03_PMIDS.csv](T02_PUBMED_V03_PMIDS.csv): publiczne identyfikatory (bez abstraktów i kopii publikacji), LF, jeden nagłówek `pmid`, rosnąca kolejność numeryczna. Suma trzech partii 5949+2904+7587=16440, wszystkie UID w przypisanych zakresach; 0 duplikatów PMID, 16440 unikalnych, liczebność przed/po identyczna. SHA-256 eksportu: `2427cc45a456bc1466e7e653fd1b8566eea43bfebebccc9fe1bb1d3defa36404`. Cztery rekordy referencyjne 18229478, 23294345, 25674058, 37864085 są w zbiorze (4/4). Jest to kontrola wybranych ziaren, nie oszacowanie czułości. Różnica v0.3–v0.2: +282 rekordy (+1,75% względem v0.2); same liczebności nie dowodzą kwalifikowalności rekordów.
+
+Stan aktualny: wykonanie rozpoznawcze jednej bazy 1/6, pełny eksport identyfikatorów tej kwerendy PASS; eksport metadanych i abstraktów NOT_RUN, deduplikacja między bazami NOT_RUN, pięć pozostałych baz NOT_VERIFIED, formalna podwójna selekcja NOT_RUN. Liczebność v0.3 dotyczy nowego zbioru kandydatów, nie historycznego eksportu 577 ani liczby PRISMA. Tak szeroki zbiór wymaga audytu swoistości na jawnie wylosowanej próbce przed zamrożeniem kwerendy; ograniczenia nie wolno wprowadzać po cichu. Kontrola identyfikatorów nie rozwiązuje 101 historycznych braków. T02 PARTIAL, T03–T06 BLOCKED.
+
+Kontrola offline: Python `unittest` 6/6 PASS na proponowanych dokładnych treściach (warstwa plików zastąpiona w pamięci wersjami przeznaczonymi do zapisu); nowy test weryfikuje SHA-256, 16440 uporządkowanych unikalnych UID, liczebności zakresów oraz wszystkie cztery ziarna. CI nowego HEAD wymaga odbioru.
