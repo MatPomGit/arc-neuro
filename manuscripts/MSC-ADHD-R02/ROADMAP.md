@@ -83,4 +83,4 @@ Kontrola 2026-12-24: [oficjalny rejestr NCT01344044](analysis/README.md#rozstrzy
 
 Kontrola 2026-12-24: [rzeczywisty ograniczony test ESearch/EFetch](analysis/search_access_audit.md#real-pubmed-positive-control-request-2026-12-24) 3/3 par DOI–PMID w obu wariantach broad/focused ograniczonych do UID; brak formalnego eksportu. CI 51503520520 exact HEAD/merge 13/13 testów i PDF PASS. T03 BLOCKED.
 
-Kontrola 2026-12-24: [rodzina Chen 2021–2022](analysis/README.md#potencjalna-zależność-raportów-chen-20212022-2026-12-24), publiczna rozprawa (metadane i spis treści) potwierdza wspólną linię badawczą; zachować POSSIBLE_OVERLAP. Pilotaż 9 pól dla Chen 2021, 4 REPORTED, 5 NOT_ASSESSED. CI 51507847037 exact HEAD/merge: 13/13 testów i PDF PASS. T03 BLOCKED, brak formalnej kwalifikacji.
+Kontrola 2026-12-24: [rodzina Chen 2021–2022](analysis/README.md#potencjalna-zależność-raportów-chen-20212022-2026-12-24), publiczna rozprawa (metadane i spis treści) potwierdza wspólną linię badawczą; zachować POSSIBLE_OVERLAP. Po odczycie metod Chen 2021: 8/9 REPORTED, dryf NOT_ASSESSED. Historyczny CI 51507847037: 13/13 testów i PDF PASS. T03 BLOCKED, brak formalnej kwalifikacji.
