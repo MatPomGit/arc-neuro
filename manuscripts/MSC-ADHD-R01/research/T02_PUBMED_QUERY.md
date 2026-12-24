@@ -94,3 +94,50 @@ AND
 ```
 
 Zakres kolekcji ACM DL versus ACM Guide to Computing Literature wymaga jawnego rozstrzygnięcia zgodnie z protokołem przed wykonaniem. Parser, wildcardy, frazy, dostęp, wykonanie, liczebność i eksport niezweryfikowane. Nie jest to dowód pokrycia ACM. Przygotowano projekty dla 6/6 baz, pełne wykonanie potwierdzone dla 0/6. T02 PARTIAL. Następny krok: kontrola zgodności wszystkich translacji i rozliczenie zapisu, bez powtarzania nieskutecznych prób dostępu.
+
+## Audyt translacji E1.5 — 2026-12-24
+
+Kontrola tekstowa sześciu zapisanych bloków kodu na HEAD 6bf09bed9b3ab5424ef01e46b9a45affb4e01280: normalizacja oznaczeń pól i nawiasów, rozdzielenie operatorów AND/OR, porównanie terminów z PubMed v0.2. Wynik (kolejność: PubMed, PsycINFO, Scopus, WoS, IEEE, ACM):
+
+```json
+[
+  {
+    "terms": 22,
+    "missing": [],
+    "extra": [],
+    "and": 2
+  },
+  {
+    "terms": 44,
+    "missing": [],
+    "extra": [],
+    "and": 2
+  },
+  {
+    "terms": 44,
+    "missing": [],
+    "extra": [],
+    "and": 2
+  },
+  {
+    "terms": 44,
+    "missing": [],
+    "extra": [],
+    "and": 2
+  },
+  {
+    "terms": 44,
+    "missing": [],
+    "extra": [],
+    "and": 2
+  },
+  {
+    "terms": 44,
+    "missing": [],
+    "extra": [],
+    "and": 2
+  }
+]
+```
+
+Kontrola dotyczy terminów i liczby operatorów AND, nie pełnej równoważności parserów ani wyników. PubMed tiab może obejmować również słowa kluczowe autorów, więc mapowanie wyłącznie tytułu i abstraktu nie gwarantuje identycznego zakresu indeksowania. Projekty wymagają walidacji w rzeczywistych interfejsach. Brak pełnych kwerend i formalnej selekcji; T02 PARTIAL. Następnie rozliczyć roadmapę i CI istniejącego PR.
