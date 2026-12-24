@@ -4,12 +4,12 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Zdefiniować błąd punktowy w pikselach i stopniach kąta oraz powtarzalność między sesjami; rozdzielić od klasyfikacji ROI P03. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
-| T02 | Przygotować niezależną referencję, kalibrację i kontrolę geometrii telefonu, odległości, oświetlenia i ruchu głowy. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | BLOCKED |
+| T01 | Zdefiniować błąd punktowy w pikselach i stopniach kąta oraz powtarzalność między sesjami; rozdzielić od klasyfikacji ROI P03. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | GO |
+| T02 | Przygotować niezależną referencję, kalibrację i kontrolę geometrii telefonu, odległości, oświetlenia i ruchu głowy. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | READY (przygotowanie) |
 | T03 | Po GO i zgodach przeprowadzić sparowane sesje testowe; raportować dokładność, precyzję, powtarzalność i brak obserwacji. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, przygotowanie protokołu i testów syntetycznych bez akwizycji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: Pilotaż 20, cele precyzji 0,5 stopnia i 5 pp, scenariusz główny 60. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód.
 
@@ -29,3 +29,5 @@ Decyzja projektowa 2026-12-13: Pilotaż 20, cele precyzji 0,5 stopnia i 5 pp, sc
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
 
 24.12.2026: [T01-evidence-review.md](T01-evidence-review.md) dokumentuje macierz dwóch istniejących źródeł, odrębność P01/P02/P03 oraz warunkową decyzję GO dla przygotowania metodologicznego i DEFER dla pomiarów. Potwierdzono niezmieniony HEAD aplikacji f05a66e2120ea7274b6baeae8bfd722e3a17b984; E00 NO-GO. Nie przeprowadzono ponownej weryfikacji pełnych tekstów ani fizycznej kwalifikacji. T01 pozostaje NOT_VERIFIED; zależności T02–T04 i status PLANNED bez zmian. PR #227.
+
+24.12.2026 (E1.7): odbiór metodologiczny T01: GO na podstawie macierzy źródeł i rozdzielenia P01/P02/P03 w T01-evidence-review.md oraz definicji estymandów w main.tex i study.md. Zweryfikowano wskazane fragmenty Krafka (2016) i Kaduk (2024). T02 dopuszczone wyłącznie w zakresie przygotowania; E00 NO-GO, pomiary DEFER, T03–T04 i PUB bez zmian. Status artykułu PLANNED. Wcześniejsze wpisy NOT_VERIFIED są historyczne. Brak kwalifikacji fizycznej i nowych zgód.
