@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | T05 | Uzgodnić rozbieżności selekcji i zaktualizować diagram przepływu; nie fabrykować abstraktów. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: kontynuacja T02 po odzyskaniu korpusu lub udokumentowanej nowej kwerendzie. Pilotaż metodologiczny T03 odebrany; pełne T03 i T04–T06 pozostają BLOCKED. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, przygotować datowaną propozycję zmiany rodzaju pracy na taksonomię i benchmark, z audytem odrębności P10/S02 oraz kryteriami doboru przykładów. Dotychczasowy protokół przeglądu i eksport v0.3 pozostają zachowane; do rewizji zakresu nie zmieniać formalnej selekcji. T02 PARTIAL, T03–T06 BLOCKED.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -68,3 +68,32 @@ Choose a reproducible fresh search as the primary recovery path for the systemat
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T02: odtworzenie strategii PubMed, 2026-12-24
+
+[Projekt zapytania v0.2 i ograniczenia](research/T02_PUBMED_QUERY.md), commit 6069a6fa00ed43cac7084848e52b973a8f9ae7de, PR #203. Oryginalna pełna strategia UNAVAILABLE; projekt wymaga rejestracji modyfikacji przed selekcją. Liczebność UNAVAILABLE, eksport i deduplikacja NOT_RUN. Ręczne dopasowanie terminów nie jest walidacją wyszukiwarki. T02 PARTIAL; kryteria, protokół, formalne liczebności i zależności bez zmian. Następnie rozliczyć rejestr modyfikacji i dostęp do baz bez ponawiania identycznej nieskutecznej próby.
+
+E1.5: [rejestr A01, projekty sześciu strategii i audyt terminologiczny](research/T02_PUBMED_QUERY.md), commit be7f72c0c6f7ada5523dfb98a81d1f08a38675bb, PR #203. Projekty 6/6, kontrola terminów 132/132, po dwa AND; nie jest to dowód pełnej równoważności logicznej ani walidacji parserów. Pełne kwerendy potwierdzone 0/6, liczebności UNAVAILABLE, formalna selekcja NOT_RUN. T02 PARTIAL; T03–T06 BLOCKED bez zmian. Rozliczyć CI dokładnego HEAD i zapis częściowy przed dalszą pracą; nie powtarzać nieskutecznych prób dostępu.
+
+E1.7: [A02 i audyt projektów v0.3](research/T02_PUBMED_QUERY.md), commit 8fc4f9a7c4abc5fd76d3946bf279b88c26d6e0ea, PR #203. Przywrócono cognitive training i virtual reality; projekty 6/6, kontrola terminów 144/144, bloków 18/18, wystąpień 264. v0.2 zachowana historycznie. v0.3 DRAFT, parsery i rzeczywiste kwerendy NOT_RUN, liczebności UNAVAILABLE, selekcja formalna NOT_RUN. Wcześniejszy błąd ESearch bez niezależnego logu nie dowodzi niedostępności PubMed. T02 PARTIAL; T03–T06 BLOCKED. Rozliczyć aktualny CI i zakres PR przed integracją częściową; nie traktować projektu jako ukończonego wyszukiwania.
+
+Kontrola 2026-12-24: [regresja struktury v0.3](research/T02_PUBMED_QUERY.md#regresja-tekstowa-v03-i-kontrola-identyfikatorów-2026-12-24) 5/5 testów offline PASS; 2/2 referencyjne pary DOI–PMID potwierdzone. Nie wykonano właściwych kwerend ani selekcji; T02 PARTIAL i dalsze blokady bez zmian.
+
+Kontrola 2026-12-24: [przypadek graniczny IC3](research/T02_RECOVERED_REGISTER_01.md#uzupełniająca-kontrola-granicy-kryterium-ic3-2026-12-24), dotyczy rozróżnienia latencji pierwszego wyboru, dawki przerwy i przebiegu recovery. Historyczny CI 51493616190, oba joby 12/12 testów i PDF PASS. T02 PARTIAL, bez nowych formalnych liczebności/selekcji.
+
+Kontrola 2026-12-24: [rzeczywisty parser NCBI ESearch](research/T02_PUBMED_QUERY.md#próba-ograniczona-do-kontroli-identyfikatorów-2026-12-24) potwierdził 2/2 wskazane rekordy po zastosowaniu v0.3 i ograniczenia UID. Brak formalnego korpusu, selekcji i liczebności. CI 51499854904 na wcześniejszym exact HEAD i merge: 12/12 testów i PDF PASS. T02 PARTIAL.
+
+Kontrola 2026-12-24: [TR11, miara edit lag](research/T02_RECOVERED_REGISTER_01.md#tr11-odczyt-źródłowy-miary-następującej-po-wznowieniu-2026-12-24) rozlicza odniesienie bez przerwania, kolejny odstęp i poprawność; adjustment-only, kwalifikacja nadal PENDING. CI 51503503671 exact HEAD/merge 12/12 testów i PDF PASS. T02 PARTIAL.
+
+**Odbiór zgodności z roadmapą (2026-12-24):** T02: doprecyzowanie TR11 ([rejestr](research/T02_RECOVERED_REGISTER_01.md)) zgodne z IC3; odniesienie grupowe 1669 vs 4072 ms nie wyznacza indywidualnego recovery. Nadal PARTIAL; następnie rzeczywisty eksport i niezależna kwalifikacja, bez zmiany liczebności PRISMA. [CI 51543161178](https://github.com/MatPomGit/arc-neuro/actions/runs/51543161178), HEAD `826dcf63653853608b257106d4361e12ff6a2c8e`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+
+
+**T02, 2026-12-24, rzeczywiste wyszukiwanie rozpoznawcze:** [PubMed v0.3](research/T02_PUBMED_QUERY.md#wykonanie-rozpoznawcze-v03--2026-12-24-a02) ESearch HTTP 200; 16440 kandydatów, 3 rozłączne partie i [16440 unikalnych PMID](research/T02_PUBMED_V03_PMIDS.csv), 0 duplikatów, 4/4 ziaren. v0.2: 16158 (+282 w v0.3). Zapisano SHA-256 i daty odczytu. Jedna baza rozpoznawczo, pozostałych pięć NOT_VERIFIED; metadane/abstrakty i formalna niezależna kwalifikacja NOT_RUN. Następnie ocenić swoistość v0.3 na wcześniej określonej próbce i udokumentować ewentualną modyfikację przed formalną selekcją. T02 PARTIAL, T03–T06 BLOCKED; historyczne PRISMA i protokół bez zmian.
+
+**T02, A03 (2026-12-24):** [diagnostyka NCBI](research/T02_PUBMED_QUERY.md#a03--diagnostyka-obciążenia-selekcją-2026-12-24), 9/9 odpowiedzi HTTP 200. Kandydat A03 wymaga dodatkowego terminu czasu jedynie przy ogólnych terminach recovery, 7439 rekordów vs 16440 w v0.3 (−54,75%), 9001 w dopełnieniu, 4/4 ziaren. Wykonano kontrolę liczebności, nie ocenę swoistości. V0.3 i pełny eksport pozostają zachowane; A03 DRAFT bez wyboru, następnie audyt losowych próbek obu warstw i rozliczenie dostępu do baz. T02 PARTIAL, T03–T06 BLOCKED, brak nowych formalnych liczebności.
+
+## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+**Wybór roboczy: artykuł metodologiczny, nie pełny przegląd zakresowy.** Rozważono (1) odtworzenie szerokiego przeglądu, (2) zawężony scoping review, (3) taksonomię definicji recovery i benchmark. Wybrano 3 jako najszybszy wariant: A03 nadal daje 7439 rekordów, a 4/4 kontroli nie potwierdza czułości. Wkład: jawne rozróżnienie pierwszego przekroczenia, utrzymanego progu, trajektorii i adjustment-only; przykłady źródłowe z celowej, jawnej selekcji i symulacja niezgodności miar przy szumie, dryfie i cenzorowaniu, bez powielania P10 (estymacja czasu) i S02 (schemat zdarzeń). Zachować v0.3 i protokół przeglądu; przed zmianą rodzaju pracy przygotować datowaną rewizję zakresu i wykazać odrębność. Jeśli obroni się wąski scoping z wykonalnym korpusem, alternatywa po audycie losowych próbek 50+50 A03/dopełnienia, niezależnej ocenie i rozliczeniu baz. Nie przedstawiać celowych przykładów jako PRISMA ani kompletnego przeglądu. Bez uczestników i opłat badawczych. [JBI](https://jbi-global-wiki.refined.site/download/attachments/355599504/JBI%20Manual%20for%20Evidence%20Synthesis%202024.pdf#page=169), [ADEMP](https://doi.org/10.1002/sim.8086).
+
+Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
