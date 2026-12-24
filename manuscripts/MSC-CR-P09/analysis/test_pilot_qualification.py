@@ -20,6 +20,21 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(self.result()["status"], "PASS")
         self.assertEqual(len(self.result()["checks"]), 23)
 
+    def test_stratified_diagnostics(self):
+        r = self.result()
+        self.assertEqual(len(r["diagnostics"]), 56)
+        self.assertEqual(r["diagnostics"]["factor0_cell_00"]["planned"], 80)
+        self.assertEqual(r["diagnostics"]["factor1_age_12-14_cell_00"]["planned"], 40)
+        self.assertEqual(r["diagnostics"]["factor1_age_12-14_V01"]["planned"], 20)
+        keys = [k for k in self.rows if k[2] == "V01" and self.groups[k[0]] == "12-14"]
+        for k in keys[:8]:
+            a, b, points = self.rows[k]
+            self.rows[k] = (1-a, b, points)
+        r = self.result()
+        self.assertTrue(r["checks"]["factor0_V01"]["passed"])
+        self.assertEqual(r["diagnostics"]["factor0_age_12-14_V01"]["correct"], 12)
+        self.assertEqual(r["status"], "PASS")  # diagnostic only, no new qualification gate
+
     def test_missing(self):
         self.rows.clear()
         self.para.clear()

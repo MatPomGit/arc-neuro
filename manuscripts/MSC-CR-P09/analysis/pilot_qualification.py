@@ -50,5 +50,21 @@ def qualify(block_groups, responses, paraphrases):
         check(f"paraphrase_{group}", (
             paraphrases.get(key) is True for key in people
             if block_groups[key[0]] == group), 80)
-    return {"status": "PASS" if all(c["passed"] for c in checks.values()) else "REVISE",
+    diagnostics = {}
+    for factor in (0, 1):
+        def summarize(name, records):
+            records = list(records)
+            n = len(records)
+            correct = sum(responses.get(key, (None, None, None))[factor] == info[factor+1]
+                          for key, info in records)
+            diagnostics[name] = dict(correct=correct, planned=n, proportion=correct/n)
+        for a in (0, 1):
+            for b in (0, 1):
+                summarize(f"factor{factor}_cell_{a}{b}", ((k, v) for k, v in ledger.items() if v[1:] == (a, b)))
+                for group in GROUPS:
+                    summarize(f"factor{factor}_age_{group}_cell_{a}{b}", ((k, v) for k, v in ledger.items() if v == (group, a, b)))
+        for group in GROUPS:
+            for item in ITEMS:
+                summarize(f"factor{factor}_age_{group}_{item}", ((k, v) for k, v in ledger.items() if v[0] == group and k[2] == item))
+    return {"diagnostics": diagnostics, "status": "PASS" if all(c["passed"] for c in checks.values()) else "REVISE",
             "checks": checks}
