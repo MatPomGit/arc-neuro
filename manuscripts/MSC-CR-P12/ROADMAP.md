@@ -28,3 +28,16 @@ Decyzja projektowa 2026-12-13: Decyzja projektowa: 20 wywiadów poznawczych, odr
 ## Uzupełnienie koncepcyjne 23.12.2026
 
 [Analiza skali](analysis_sdt_scale.py) i [testy](test_sdt_scale.py): 36 komórek ilustracyjnych, rozdzielenie kontrastu warunkowego od marginalnego, kontrprzykład H3. Benjamin, Diaz i Wee (2009), [tekst pełny, teoria i eksperyment pamięciowy](https://pmc.ncbi.nlm.nih.gov/articles/PMC2862236/), DOI 10.1037/a0014351. Nie zamyka T01 ani kwalifikacji modelu; T02–T05 pozostają BLOCKED, brak danych i decyzji GO.
+
+## T01 — ocena wykonalności 24.12.2026
+
+| Kryterium | Dowód i ocena |
+| --- | --- |
+| Odrębność P01 | [Karta P01](../MSC-CR-P01/study.md): interakcja diagnostyczności i retoryki; P12 randomizuje trening i mierzy odroczoną zmianę czułości. |
+| Odrębność P06 | [Karta P06](../MSC-CR-P06/study.md): bezpośrednia trafność bez AI; P12 bada odroczone rozróżnianie porad w dwóch nietrenowanych domenach. |
+| Obciążenie | [Protokół](protocol.md): 3 fale × 3 domeny × 16 prób = 144 próby/osobę; przy scenariuszu N=640 maksymalnie 92 160 prób pomiarowych i 5 120 ćwiczeń. Osobno 20 wywiadów i pilotaż 80 osób. |
+| Moc | Historyczny test Welcha nie kwalifikuje hierarchicznego estymatora probitowego; N=640 pozostaje scenariuszem. |
+| Infrastruktura | Prototyp lokalny nie potwierdza serwerowej randomizacji, powrotu ani bezpiecznego zapisu. |
+| Wkład | Odroczony transfer z rozdzieleniem czułości i kryterium; bez roszczenia do pierwszeństwa. |
+
+Rekomendacja: warunkowe GO dla przygotowania koncepcji, DEFER dla rozpoczęcia badania. Formalne GO właściciela dla T01 niepotwierdzone; zachować IDEA_REVIEW, T01 częściowo udokumentowane, T02–T05 BLOCKED. Bez nowych danych, zgód, kwalifikacji mocy ani zamrożenia. Porównanie dokumentacyjne, nie pełny audit-live ani niezależna recenzja literatury.
