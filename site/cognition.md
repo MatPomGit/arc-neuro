@@ -34,9 +34,9 @@ Praca analizuje wpływ sposobu ramowania porad modelu językowego i pomijania is
 
 ---
 
-#### **MSC-CR-P05 — Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI**
+#### **MSC-CR-P05 — Wspólne wsparcie i selektywność polegania na poradach AI**
 
-Projekt analizuje zaufanie do systemów AI oraz samodzielność myślenia na różnych etapach rozwoju. Porównanie tych wymiarów ma wskazać, jak zmienia się sposób oceny rekomendacji i w jakim stopniu użytkownicy polegają na własnych uzasadnieniach.
+Projekt metodologiczny bada wpływ różnej trafności początkowej, wspólnego wsparcia zadań i braków na pomiar selektywności polegania na poradach AI. Benchmark wykorzystuje scenariusze syntetyczne, aby porównać błąd i niepewność alternatywnych estymatorów.
 
 ---
 

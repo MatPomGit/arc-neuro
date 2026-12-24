@@ -1,34 +1,15 @@
-# MSC-CR-P05 — Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI
+# MSC-CR-P05 — Wspólne wsparcie i selektywność polegania na poradach AI
 
 **Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PROSPECTIVE`.
 
-## Projekt badania
+## Rewizja zakresu, 24.12.2026
 
-**Przedmiot:** Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI.
+Wprowadzono metodologiczny benchmark syntetyczny zamiast porównania rozwojowego. Pierwotne badanie grup 10–12, 15–17 i 20–30 lat pozostaje DEFER; [pełny wcześniejszy prospekt, protokół i metadane](https://github.com/MatPomGit/arc-neuro/tree/b1f56ee863c8a325df4067081013df4ec035552f/manuscripts/MSC-CR-P05). Nie rozpoczęto rekrutacji ani nie zmieniono zgód.
 
-- **Proponowany wynik główny:** Selektywność polegania na poprawnych względem błędnych porad w próbach początkowej niezgodności; globalny kontrast grup wieku. Zadania binarne; osobno korekta błędu i pogorszenie poprawnego osądu, pełne mianowniki i brak estymaty przy braku wspólnego wsparcia. Szczegóły main.tex i study.yaml.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+**Pytanie:** jak trafność bazowa, niejednakowe wsparcie banku, DIF i braki wpływają na estymację selektywności polegania na poradach AI? Docelowy kontrast to różnica średnich po równoważnie ważonym wspólnym banku warunkowych składników korekty i pogorszenia. Weryfikacja obejmuje oddzielne mianowniki, nieestymowalność, błąd, pokrycie i niepewność Monte Carlo. [Manuskrypt](main.tex), [formalny plan](study.yaml), [stan i kryteria](ROADMAP.md).
 
-## Stanowisko badawcze
+**Materiał:** dotychczasowy ekran wsparcia jest syntetyczny; dalsze scenariusze z generowaniem Z są prospektywne. Nie przypisuje się wyników grupom wieku ani rzeczywistym użytkownikom. Wystarczy lokalny Python; stanowisko ST-07 i aplikacje pozostają opcjonalnymi zależnościami wyłącznie dla odroczonego prospektu. Nie są potrzebne do benchmarku.
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+**Decyzja po recenzji:** wyłącznie binarne zadania i wybór między własną odpowiedzią a poradą. H1 dla zmian $c\ne e$, dla przyrostu $c+e>0$. Nowa siatka N=60/102/162/222/300 zapewnia pełne trójki; historyczne 100/160/220 pozostają wyłącznie ekranem opisowym. Wnioskowanie warunkowe na banku używa bootstrapu całych bloków w grupie (999 replik, próg 95% estymowalnych); raportować mianowniki wszystkich prób i oddzielnie wydanych przedziałów, bez imputacji brakującego wsparcia.
 
-## Aplikacje
-
-- **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
-
-## Biblioteki
-
-- **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
-- **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
-- **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
-
-## Proweniencja i warunki realizacji
-
-Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
-
-Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
-
-22.12.2026: opisano bank, kwalifikację równoważności, jawny model i globalny kontrast na skali ryzyka oraz plan symulacji. Bez zatwierdzenia próby i bez danych. [main.tex](main.tex).
+**Warunek realizacji:** zamrozić parametry generatora, porównania, kryteria i odrębne ziarna; przed publikacją potwierdzić wkład wobec istniejących metod i odtwarzalność. Brak danych empirycznych nie jest wynikiem zerowym. Zgłoszenie wymaga odrębnej decyzji autora.

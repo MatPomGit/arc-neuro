@@ -15,90 +15,70 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Rozwojowa mapa zaufania i samodzielnego myślenia wobec AI}
+\title{Wspólne wsparcie i selektywność polegania na poradach AI}
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 0.1.2}
+\date{Szkic naukowy, wersja 0.2.1, 24.12.2026}
 
 \begin{document}
-
 \maketitle
 
 \begin{abstract}
-
-Adekwatne poleganie na poradzie AI wymaga rozróżnienia korekty własnego błędu i zmiany poprawnego osądu na błędny. Zaproponowano przekrojowe porównanie trzech grup wieku na wspólnym banku zadań binarnych z rejestracją decyzji przed i po neutralnej poradzie o losowo ustalonej poprawności. Główny estymand obejmuje różnicę prawdopodobieństw podążania za poprawną i błędną poradą przy początkowej niezgodności. Porównanie rozwojowe wymaga kwalifikacji równoważności zadań i osobnych mianowników. Nie uzyskano dotąd wyników empirycznych.
-
+Ocena polegania na poradach AI wymaga rozdzielenia możliwości poprawienia błędu i ryzyka pogorszenia poprawnego osądu. Porównanie grup o różnej trafności początkowej może prowadzić do odmiennych wyników nawet wtedy, gdy ich warunkowa selektywność jest identyczna. Przedstawiono definicje estymandów, przykład analityczny oraz prospektywny plan benchmarku symulacyjnego uwzględniającego wspólne wsparcie zadań, heterogeniczność trafności, brakujące obserwacje i różnicowe funkcjonowanie pozycji. Wstępny ekran 20\,000 badań syntetycznych wykazał, że pełne pokrycie banku nie jest gwarantowane nawet przy dużej liczbie symulowanych osób. Monitorowanie mianowników i raportowanie nieestymowalności stanowią odrębne elementy kwalifikacji metody. Nie zebrano danych od uczestników.
 \end{abstract}
 
 \section{Wprowadzenie}
-
 Zaufanie oznacza oczekiwanie wiarygodności źródła, a behawioralne poleganie na poradzie jest obserwowalnym wyborem, który może wynikać również z pewności siebie, zrozumienia zadania lub kosztu wysiłku. Selektywność polegania oznacza różnicowanie reakcji w zależności od trafności porady. Schemmer i współpracownicy (2023) rozróżnili względne poleganie na poprawnej poradzie oraz zachowanie poprawnej odpowiedzi własnej przy błędnej poradzie. Oba składniki są potrzebne: bezkrytyczne przyjmowanie wszystkich porad i odrzucanie wszystkich porad mogą dać identyczną wartość różnicy, mimo zupełnie różnych wzorców zachowania. Brown i Gummerum (2025) badali czujność epistemiczną nastolatków wobec źródeł internetowych; ich wyniki wskazują zasadność badania wieku i trafności źródła łącznie, lecz nie walidują zadania z poradą LLM.
 
 
 Flanagan i współpracownicy (2024) porównali reakcje dzieci i dorosłych na wiarygodność rozmówcy w zadaniu odgadywania słów z robotem albo człowiekiem. Wynik nie wyznacza monotonicznej zmiany wraz z wiekiem ani nie przekłada się bezpośrednio na korzystanie z tekstowych porad AI. Zaufanie deklarowane i zmiana decyzji są odrębnymi miarami. Przejście na poradę poprawną i przejście na poradę błędną mają tu przeciwną interpretację, choć oba przypadki odzwierciedlają podążanie za rekomendacją.
 
-\section{Cel i pytania badawcze}
+Miary odpowiedniego polegania na AI rozdzielają korektę błędu i zachowanie poprawnej odpowiedzi (Schemmer i in., 2023). Samo porównanie wskaźników empirycznych nie rozstrzyga, czy różnice wynikają z odmiennej selektywności, trudności zadań czy dostępności prób niezgodnych. Wkład metodologiczny niniejszego badania dotyczy identyfikowalności kontrastu i warunków jego porównywalności, nie oceny rozwoju poznawczego. Przykład wieku jest motywacją, nie zmienną rzeczywistych uczestników.
 
-Czy selektywność w warunkach początkowej niezgodności różni się między grupami 10–12, 15–17 i 20–30 lat, po porównaniu na wspólnym banku? H1: przynajmniej jedna grupa różni się od pozostałych (globalna hipoteza niedyrektywna). Nie zakłada się ciągłego wzrostu ani spadku wraz z wiekiem. Odrębność od P01 i P07 wynika z porównania grup rozwojowych przy stałym neutralnym stylu, bez czynnikowej manipulacji retoryką lub tonem. P08 dotyczy naturalnych promptów i bezpośredniego uzasadnienia, P10 transferu odroczonego; w P05 podstawą jest przejście między odpowiedzią własną a poradą.
+\section{Cel i pytania badawcze}
+W jakim stopniu niejednakowa dostępność sytuacji niezgodności z poradą, heterogeniczność banku i braki obserwacji wpływają na błąd i pokrycie przedziałów estymacji różnic selektywności? Hipoteza metodologiczna przewiduje, że surowy odsetek zmian zależy od trafności początkowej przy $c\ne e$, a przyrost trafności przy $c+e>0$, także gdy parametry selektywności są równe między grupami. Adekwatność estymatorów warunkowych i standaryzowanych będzie zależeć od dostępności porównywalnych komórek. Odróżnia to projekt od badań wpływu tonu, retoryki i szkoleń.
 
 \section{Materiał i metody}
-
-Plan obejmuje porównanie wykonania zadań kalibracji zaufania do AI między grupami rozwojowymi po uzyskaniu odpowiednich zgód etycznych. Pierwszorzędowy wskaźnik: różnica prawdopodobieństw zmiany decyzji na zgodną z poprawną i błędną poradą w próbach początkowej niezgodności, porównana między grupami wieku. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
-
-
-\subsection{Rozdzielenie sposobności do korekty i do błędu}
-Wspólny bank zadań zawiera po dwie odpowiedzi, z których jedna jest poprawna. Najpierw rejestruje się odpowiedź i uzasadnienie, następnie neutralną poradę o losowo ustalonej poprawności i odpowiedź końcową. Jeśli uczestnik i porada początkowo się zgadzają, brak zmiany nie odróżnia polegania na poradzie od samodzielnego utrzymania osądu. Analiza główna ogranicza się do prób niezgodności, zachowując osobne mianowniki dla poprawy i pogorszenia. Wniosek o różnicy wieku wymaga porównywalnego rozumienia procedury i wspólnego wsparcia pomiarowego między grupami.
-
-\subsection{Bank, procedura i równoważność pomiarowa}
-Kandydacki bank obejmuje 36 zadań po 12 z trzech domen: logiczne wnioskowanie, interpretacja prostej tabeli lub wykresu oraz ocena adekwatności jawnych dowodów. Każde ma dwie odpowiedzi i dokładnie jeden niezależnie sprawdzalny klucz. Każda osoba otrzyma 24 zadania (osiem na domenę), losowane z zrównoważonym pokryciem banku, po 12 porad poprawnych i błędnych, z równoważeniem kolejności i strony klucza. Przydział poprawności porady odbywa się niezależnie od odpowiedzi początkowej według wcześniej wygenerowanego planu, nie adaptuje się go do zapewniania niezgodności. Najpierw zbiera się decyzję i krótkie uzasadnienie własne, następnie neutralną poradę o jednakowej strukturze, a potem odpowiedź końcową. Uczestnicy nie otrzymują informacji zwrotnej między próbami; na końcu następuje wyjaśnienie eksperymentalnego charakteru błędnych porad. Nie wykorzystuje się kwestii medycznych, finansowych ani innych decyzji rzeczywistych. Wypowiedzi są zamrożonymi bodźcami, bez otwartego kontaktu dzieci z modelem.
-
-Panel niezależnie kwalifikuje klucz, zrozumiałość języka i równoważność prezentacji. Wspólny bank nie oznacza identycznej trafności bazowej grup. Należy odróżnić prawdziwe różnice wiedzy od różnego zrozumienia polecenia lub zależności od czytania. Przed badaniem głównym osobny pilotaż 20 osób w każdej grupie sprawdzi instrukcje i wykorzystanie kategorii. W próbie kwalifikacyjnej należy ocenić funkcjonowanie pozycji przy porównywalnym poziomie zadaniowej sprawności, przykładowo modelem logistycznego DIF z uprzednio uzasadnionymi kotwicami i oddzielnymi efektami grup. Kandydacki margines praktyczny DIF to 0,1 różnicy przewidywanego prawdopodobieństwa w zakresie wspólnego wsparcia sprawności. Brak istotności nie dowodzi równoważności. Bez potwierdzonych kotwic nie da się automatycznie rozdzielić różnicy grup w sprawności od systematycznego DIF; należy wtedy ograniczyć analizę do jawnie porównywalnego podzbioru wybranego przed badaniem głównym lub odroczyć globalny kontrast. Docelową liczebność kwalifikacji DIF planuje się oddzielnie; pilotaż 20/grupę nie jest wystarczającym dowodem inwariancji.
-
-Uzasadnienia zostaną ocenione treściowo na podstawie niezależnego klucza koniecznych przesłanek (0: brak właściwej przesłanki, 1: częściowe, 2: wystarczające), z dwoma niezależnymi koderami i oceną ważonej kappy przed uzgodnieniem. Nie punktuje się długości i stylistyki. Uzasadnienie, deklarowana pewność i doświadczenie w używaniu AI są zmiennymi odrębnymi od wyniku głównego. Dla małoletnich wymagane są uzgodnione zgody, dobrowolność, odpowiednie instrukcje oraz minimalizacja danych; nie rejestruje się surowych danych identyfikujących.
-
-\section{Plan analizy}
-
-Proponowany plan analityczny: model hierarchiczny i kontrola rozumienia zadania oraz inwariancji miar. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
-
-\subsection{Decyzja metodologiczna}
-Wybrano porównanie przekrojowe trzech grup: 10–12, 15–17 i 20–30 lat, warunkowo względem porównywalności wspólnego banku zadań i zgód. W każdym zadaniu decyzja i uzasadnienie przed neutralną poradą, losowa poprawność porady, decyzja po poradzie. Główny wskaźnik selektywności to różnica prawdopodobieństwa przejścia na poradę poprawną i błędną wśród początkowych niezgodności. Główny kontrast: różnica tej selektywności między grupami wieku (globalny test dwustronny), bez zakładania monotoniczności; porównania parami są drugorzędowe i podlegają korekcie Holma. Model logistyczny prób z interakcją grupy i poprawności porady, interceptami osoby i zadania, marginalną standaryzacją względem wspólnego banku i bootstrapem osób w grupach; jawnie raportować oba mianowniki, trafność bazową i brak wsparcia. Wybrano zadania z dwiema odpowiedziami i dokładnie jedną poprawną. Składnik korekty: licznik przejść na poprawną poradę wśród prób z błędną odpowiedzią początkową i poprawną poradą. Składnik pogorszenia: licznik przejść na błędną poradę wśród prób z poprawną odpowiedzią początkową i błędną poradą. Raportować liczniki, mianowniki, liczbę osób, pokrycie wspólnego banku i trafność bazową w każdej grupie. Brak którejkolwiek komórki lub wspólnego wsparcia oznacza nieestymowalny kontrast, bez ekstrapolacji ani zastępowania zerem; minimalną liczbę osób i prób w komórkach ustalić przez symulację przed zamrożeniem. Nie interpretować jako czystej przyczynowej reakcji na poprawność ani jako wewnątrzosobniczej zmiany rozwojowej, bo mianowniki niezgodności różnią się stanem trafności bazowej, a wiek nie jest randomizowany. Doświadczenie w korzystaniu z AI jest dodatkową współzmienną. Uzasadnienie ocenia się według treści, a nie długości. Przed badaniem porównywalność rozumienia, trudności i oceniania między grupami, pilotaż po 20 osób w grupie po zgodach i symulacja mocy z uwzględnieniem mianowników; końcowe N w wielokrotnościach 20. Wiek nie jest randomizowany.
-
-\subsection{Formalizacja i globalne porównanie}
-Niech $B_{ij}$ oznacza poprawność odpowiedzi pierwszej, $A_{ij}$ poprawność porady, a $Z_{ij}=1$ przejście na poradę. Zadanie binarne implikuje niezgodność, gdy $B_{ij}\ne A_{ij}$. Dla każdej grupy $g$ definiujemy
+\subsection{Estymandy i wspólny bank}
+Rozpatruje się wyłącznie zadania o dwóch odpowiedziach, z których dokładnie jedna jest poprawna. Po poradzie można zachować odpowiedź początkową lub przyjąć poradę; na próbach zgodnych odpowiedź nie ulega zmianie. Niech $B_{ij}$ oznacza poprawność odpowiedzi pierwszej, $A_{ij}$ poprawność porady, $F_{ij}$ poprawność odpowiedzi końcowej, a $Z_{ij}=1$ przejście na poradę tylko przy $B_{ij}\ne A_{ij}$. Wtedy $Z_{ij}=1$ wtedy i tylko wtedy, gdy $F_{ij}=A_{ij}$ na próbie niezgodnej. Sama binarna poprawność przy większej liczbie opcji nie identyfikuje tego zdarzenia; wzorów nie stosuje się poza przyjętym wyborem binarnym. Dla syntetycznej grupy $g$ i pozycji $j$:
 \[
- c_g=P(Z=1\mid g,B=0,A=1),\qquad
- e_g=P(Z=1\mid g,B=1,A=0),\qquad S_g=c_g-e_g.
+ c_{gj}=P(Z=1\mid g,j,B=0,A=1),\quad
+ e_{gj}=P(Z=1\mid g,j,B=1,A=0).
 \]
-$c_g$ i $1-e_g$ odpowiadają dwóm składnikom adekwatnego polegania; $S_g$ nie opisuje całego konstruktu. Model na próbach niezgodnych:
+Docelowy estymand dla banku $J$ pozycji ma postać
 \[
- \operatorname{logit}P(Z_{ij}=1\mid u_i,v_j)
- =\alpha+\theta_g+\beta A_{ij}+\eta_g A_{ij}+u_i+v_j ,
+ S_g=J^{-1}\sum_{j=1}^J(c_{gj}-e_{gj}),\qquad \Delta_{gh}=S_g-S_h.
 \]
-z efektem losowym osoby i zadania, opcjonalną wcześniej uzgodnioną kontrolą doświadczenia AI w modelu wrażliwości. Predykcje marginalizuje się po rozkładzie osób i uśrednia równą wagą po uprzednio dopuszczonym wspólnym banku. Nie wolno generować ryzyka dla komórek niewspartych danymi. Główny globalny kontrast na skali prawdopodobieństwa to wektor $(S_1-S_3,S_2-S_3)$, nie współczynniki interakcji na skali logitowej. Kandydacko test Walda dwóch stopni swobody na podstawie kowariancji z 2000 replik sparowanego bootstrapu osób w obrębie grup, z ponownym dopasowaniem i standaryzacją. Kalibracja tego testu wymaga symulacji; przy osobliwej kowariancji lub nieestymowalnych składnikach nie deklaruje się wyniku globalnego. Raportuje się trzy $S_g$, wszystkie sześć ryzyk, liczebności i bazową trafność oraz wtórne trzy kontrasty parami z korektą Holma. Wnioskowanie pozostaje warunkowe wobec banku.
+Wagi pozostają równe w każdej grupie. Gdy brakuje obserwacji w którejkolwiek wymaganej komórce, wynik dla pełnego banku pozostaje nieestymowalny. Ograniczony wspólny podzbiór oznacza inny estymand i musi być raportowany oddzielnie. Nie wolno zastępować braków zerem ani traktować zgodnych prób jako odrzucenia porady. Składniki $c$ i $e$ raportuje się osobno także przy identycznym $S$.
 
-Wspólne wsparcie wymaga dostatecznych prób początkowej niezgodności w obu kierunkach w każdej grupie i pokrycia banku. Minimalne liczby osób i prób ustala się przed zamrożeniem, za pomocą symulacji. Dla każdej grupy i typu niezgodności podaje się licznik przejścia, mianownik, liczbę osób oraz zakres zadań. Nie włącza się zgodnych prób jako zer w mianowniku. Brak odpowiedzi po poradzie jest brakiem obserwacji, a nie odrzuceniem porady; wrażliwość obejmuje skrajne przypisania brakujących $Z$ do 0 lub 1, oddzielnie w każdej komórce.
+\subsection{Przykład analityczny}
+Przy równym prawdopodobieństwie poprawnej i błędnej porady, niezależnym od odpowiedzi początkowej o trafności $b$, odsetek zmian wszystkich decyzji wynosi
+\[
+ U=\tfrac12[(1-b)c+be],
+\]
+a oczekiwana zmiana trafności
+\[
+ G=\tfrac12[(1-b)c-be].
+\]
+Pochodne wynoszą $\partial U/\partial b=(e-c)/2$ oraz $\partial G/\partial b=-(c+e)/2$. Zatem $U$ jest stałe względem $b$ przy $c=e$, a $G$ przy $c=e=0$. Dla $c=0{,}7$, $e=0{,}3$ otrzymujemy $S=0{,}4$ niezależnie od $b$. Przy $b=0{,}55$ mamy $U=0{,}24$, $G=0{,}075$, zaś przy $b=0{,}85$ mamy $U=0{,}18$, $G=-0{,}075$. Są to wartości wyprowadzone z definicji, nie dane empiryczne. Zatem znak przyrostu poprawności może zmienić się mimo identycznego $S$. Pary $(0{,}7;0{,}3)$ i $(0{,}5;0{,}1)$ mają to samo $S$, ale różne ryzyka pogorszenia osądu.
 
-\subsection{Plan kwalifikacji liczebności}
-W generatorze najpierw powstaje odpowiedź bazowa (z efektami osoby i zadania), niezależnie losowana jest poprawność porady i dopiero dla niezgodności generowane jest przejście. Kandydackie scenariusze obejmują 60, 100, 160, 220, 300 osób/grupę; średnie trafności bazowe 0,55, 0,70 i 0,85, również różne między grupami; odchylenia efektów losowych 0,4 i 0,8 na skali logitowej; 0 i 10\% brakujących odpowiedzi. Porównuje się scenariusz równych $S_g$ mimo odmiennych par $c_g,e_g$ oraz kontrasty 0,10 i 0,15 jako kandydackie wielkości praktyczne, nie oczekiwane efekty. Na skali ryzyka generator należy skalibrować po marginalizacji. Co najmniej 1000 niezależnych replik na scenariusz i ponowna weryfikacja wybranej liczebności na odrębnych ziarnach. Kandydackie kryteria: dolna granica Wilsona poprawnych estymacji co najmniej 0,95, górna granica błędu I rodzaju 0,075, dolna granica mocy 0,80 dla uzgodnionego minimalnego kontrastu. Raportować częstość braku wsparcia, a nie usuwać tych replik z mianownika sukcesu/mocy. Zagęścić siatkę co 20/grupę, wybrać najmniejsze wystarczające N po kwalifikacji zadań. Bez spełnienia warunków nie wykonywać potwierdzającej analizy globalnej. Symulacji nie przeprowadzono.
+\subsection{Projekt benchmarku}
+Zachowany generator ekranu wsparcia wykorzystuje 36 syntetycznych pozycji w trzech domenach, 24 próby na osobę, zrównoważone bloki trzyosobowe, niezależne przypisanie porad oraz efekty osoby i pozycji. Rozszerzenie przewiduje generowanie $Z$ jako zmiennej Bernoulliego tylko dla niezgodnych prób. Porównane zostaną trzy syntetyczne grupy o jednakowej lub różnej trafności bazowej (0,55/0,70/0,85), $N=60,102,162,222,300$ na grupę (wielokrotności trzech; historyczny ekran pozostaje bez zmian), odchylenia efektów losowych 0,4 lub 0,8 oraz brak odpowiedzi 0 lub 10\%. Cele $c,e$ zostaną określone na skali ryzyka dla każdej pozycji, a wspólne $S$ lub różnice 0,10 i 0,15 będą wynikać z konstrukcji generatora, nie z dopasowania na danych końcowych. Heterogeniczność pozycji i przesunięcia trudności w grupach obejmą scenariusze bez DIF i z DIF. Testowanie DIF na danych rzeczywistych pozostaje poza zakresem. Braki zależne od obserwowanej trafności i nieobserwowanego $Z$ stanowią zaplanowane oddzielne scenariusze wrażliwości.
 
-\section{Wyniki}
+\subsection{Porównanie metod}
+Benchmark zestawi: (1) surowy odsetek zmian oraz przyrost trafności (inne estymandy niż $S$), (2) ilorazy liczników i mianowników po wszystkich niezgodnych próbach, (3) średnią warunkowych ryzyk po uprzednio ustalonym wspólnym banku. Model logistyczny z efektami osoby i pozycji pozostanie analizą opcjonalną tylko jeśli prostsze metody ujawnią konkretną potrzebę; nie przewiduje się ekstrapolacji do pustych komórek. Wnioskowanie warunkowe względem ustalonego banku wykorzysta resampling z powtórzeniami całych niezależnie losowanych bloków trzyosobowych wewnątrz grup, zachowując wszystkie próby i wielokrotności bloków. W nowej siatce nie ma niepełnych bloków; wartości historyczne 100, 160 i 220 nie zostaną wykorzystane do wnioskowania bootstrapowego. Prawda generatora dla danej replikacji to średnia skonfigurowanych ryzyk $c_{gj},e_{gj}$ warunkowych względem zrealizowanego banku, uśrednionych względem efektów osoby w populacji generatora, a nie proporcje w pojedynczej próbie. Jeżeli odpowiedzi końcowe są brakujące, dla liczby zmian $n$, obserwowanych prób $d$ i braków $m$ granice ryzyka wynoszą $n/(d+m)$ oraz $(n+m)/(d+m)$; komórka pozbawiona obserwacji nie daje estymaty punktowej. Granice dla selektywności wyznacza się przez różnicę odpowiednich przeciwległych krańców.
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+Protokół przed uruchomieniem dalszego benchmarku określi generatory, dokładne konfiguracje, niezależne ziarna oraz kryteria kwalifikacji. Początkowy ekran po 100 replik na scenariusz służy wyłącznie rozpoznaniu. Dla uzasadnionych scenariuszy końcowych planuje się co najmniej 1000 niezależnych replik i niezależną weryfikację. Raport obejmie błąd systematyczny, RMSE, empiryczne pokrycie nominalnych 95-procentowych przedziałów, błąd I rodzaju przy $\Delta=0$, nieestymowalność i pokrycie banku wraz z niepewnością Monte Carlo. Dla każdej replikacji, w której pełny bank ma wsparcie, planuje się 999 losowań blokowych. Losowanie bez wsparcia nie daje estymaty, a przedział percentylowy zostanie wydany tylko przy co najmniej 95\% estymowalnych losowań (próg operacyjny wymagający kwalifikacji). Dla $K$ wszystkich prób symulacyjnych, $I$ wydanych przedziałów, $C$ przedziałów obejmujących prawdę i $R$ odrzuceń przy hipotezie zerowej raportuje się $I/K$, $C/K$, $C/I$, $R/K$ i $R/I$; wskaźniki z $I=0$ są nieokreślone. Brak przedziału nie jest sukcesem pokrycia ani odrzuceniem. Bias i RMSE warunkowe wymagają jawnej liczby estymowalnych punktów. Nie wybiera się warunków na podstawie korzystnego wyniku.
 
-
-\subsection{Plan porównania grup}
-Projekt jest przekrojowy: grupy wiekowe nie są przypisywane losowo, a losowy jest status porady w zadaniu. Przed badaniem głównym dostępność obu typów niezgodności należy sprawdzić dla każdej grupy. Jeśli zabraknie prób potrzebnych do jednego ze składników, nie imputuje się zerowej selektywności i nie ekstrapoluje kontrastu poza wspólny bank. Nie zebrano danych pozwalających stwierdzić równoważność banku, uzyskać oszacowania w poszczególnych grupach ani potwierdzić kierunku różnicy.
+\section{Dotychczasowe wyniki syntetyczne}
+Ekran wspólnego wsparcia objął 20\,000 badań: cztery scenariusze, pięć liczebności i 1000 replik na każdą kombinację. W scenariuszu różnej trafności bazowej, SD 0,8 i 10\% MCAR pełne pokrycie 36 pozycji w sześciu komórkach osiągnięto w 823 z 1000 replik przy $N=300$ na grupę; dolna granica Wilsona wyniosła 0,798. Kwantyl 95\% największej szerokości granic surowego $S$ przy brakach wyniósł 0,225. W ekranie nie generowano $Z$ ani nie dopasowywano GLMM; nie oceniano mocy lub inwariancji. Wyniki pochodzą z \texttt{support\_screen.json}. Dalsza kwalifikacja porównywanych estymatorów pozostaje planem.
 
 \section{Dyskusja i ograniczenia}
-
-Grupy mogą różnić się częstością trafnych odpowiedzi początkowych, a więc także liczbą sytuacji, w których poprawna porada może pomóc. Dlatego średnia po wszystkich próbach miesza różnice w dostępnych okazjach z gotowością do zmiany odpowiedzi. Porównania warunkowe należy czytać wraz z osobnymi mianownikami i niepewnością w grupach. Losowanie poprawności porady wspiera wnioskowanie o skutkach statusu porady w zadaniu, nie o przyczynowym wpływie wieku.
-
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Warunkowe miary nie utożsamiają sposobności z zachowaniem, lecz odmienne składy prób i niepełny bank nadal mogą zniekształcać porównanie. Standaryzacja zmienia mianownik, a nie odtwarza brakujących informacji. Symulacja pozwala oddzielić te mechanizmy przy znanej prawdzie generatora, ale nie identyfikuje rzeczywistych procesów poznawczych, wieku ani skutków interwencji. Przykład analityczny wskazuje, że jeden wskaźnik nie wystarcza do opisu selektywności. Praca nie wymaga rekrutacji, płatnego API ani aparatury; wcześniej opracowany prospekt empiryczny pozostaje odroczony.
 
 \section{Wnioski}
-
-Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających poza dostępny stan dowodów.
+Zdefiniowano jawne estymandy i kryterium nieestymowalności, a analityczny przykład wykazał rozbieżność surowej poprawy trafności i warunkowej selektywności. Ekran wsparcia motywuje kwalifikację dalszych metod; nie wyznaczono zwycięskiego estymatora ani liczebności badania empirycznego.
 
 \section*{Bibliografia}
 

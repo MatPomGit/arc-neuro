@@ -25,9 +25,9 @@
 | MSC-CR-P04 | główny | Computers in Human Behavior | 0747-5632 | 1873-7692 | 140 |
 | MSC-CR-P04 | alternatywny | International Journal of Human-Computer Studies | 1071-5819 | — | 140 |
 | MSC-CR-P04 | rezerwowy | Current Psychology | 1046-1310 | 1936-4733 | 70 |
-| MSC-CR-P05 | główny | Computers in Human Behavior | 0747-5632 | 1873-7692 | 140 |
-| MSC-CR-P05 | ambitny, warunkowy | Computers & Education | 0360-1315 | 1873-782X | 200 |
-| MSC-CR-P05 | rozwojowy, warunkowy | Applied Developmental Science | 1088-8691 | — | 70 |
+| MSC-CR-P05 | kandydat metodologiczny, do weryfikacji | Computers in Human Behavior | 0747-5632 | 1873-7692 | 140 |
+| MSC-CR-P05 | historyczny, DEFER | Computers & Education | 0360-1315 | 1873-782X | 200 |
+| MSC-CR-P05 | historyczny, DEFER | Applied Developmental Science | 1088-8691 | — | 70 |
 | MSC-CR-P06 | główny | British Journal of Educational Technology | 0007-1013 | 1467-8535 | 140 |
 | MSC-CR-P06 | ambitny, warunkowy | Computers & Education | 0360-1315 | 1873-782X | 200 |
 | MSC-CR-P06 | alternatywny | Computers in Human Behavior | 0747-5632 | 1873-7692 | 140 |
