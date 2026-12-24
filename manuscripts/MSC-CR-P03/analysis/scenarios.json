@@ -1,0 +1,48 @@
+{
+  "status": "CANDIDATE",
+  "execution_authorized": false,
+  "common": {
+    "n": 200,
+    "steps": 50,
+    "exposure": 0.3
+  },
+  "grid": {
+    "topology": [
+      "ER",
+      "WS",
+      "SBM"
+    ],
+    "initial": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "ba": [
+      0,
+      1
+    ],
+    "bs": [
+      0,
+      1,
+      2
+    ],
+    "shared": [
+      false,
+      true
+    ]
+  },
+  "homophily": {
+    "topology": "SBM",
+    "group_initial": null,
+    "bx": null,
+    "status": "PARAMETERS_UNRESOLVED"
+  },
+  "planning": {
+    "replicates": 200,
+    "target_half_width": 0.01,
+    "min_replicates": 200,
+    "max_replicates": 10000,
+    "rounding_block": 200
+  },
+  "master_seed": null
+}

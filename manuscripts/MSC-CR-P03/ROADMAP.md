@@ -5,7 +5,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować dyfuzję norm językowych, ekspozycję na AI i jednostkę sieciową; odróżnić wpływ od homofilii. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO dla symulacji) |
-| T02 | Zbudować symulację sieci z kontrolowanym wpływem i wspólną ekspozycją; porównać modele zerowe. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | READY |
+| T02 | Zbudować symulację sieci z kontrolowanym wpływem i wspólną ekspozycją; porównać modele zerowe. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL |
 | T03 | Po GO ocenić legalne dane lub zatwierdzony eksperyment; raportować wrażliwość na topologię, zależność i alternatywne mechanizmy. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
@@ -38,6 +38,30 @@ Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex o
 2026-12-22: formalizacja modelu i kontrastu, jawna kandydacka siatka ER/WS/SBM oraz plan precyzji MC i kontroli mechanizmów. T02 READY do implementacji i testów; bez wyników ani zmiany statusu.
 
 
+## T02. Dowody implementacji (2026-12-24)
+
+PR #215, zweryfikowany HEAD przed aktualizacją roadmapy: `d41c738124d40a219cb303775132cd2f11f9641a`.
+
+| Artefakt | Zakres | Stan |
+| --- | --- | --- |
+| analysis/simulation.py | Synchroniczna aktualizacja binarna | SOURCE_WRITTEN |
+| analysis/topology.py | ER, WS, SBM | SOURCE_WRITTEN |
+| analysis/paired.py | Rozdzielone strumienie, wspólne losowania, ekspozycja grupowa i parametry homofilii | SOURCE_WRITTEN |
+| analysis/metrics.py | Kontrasty adopcji i różnicy grupowej | SOURCE_WRITTEN |
+| analysis/precision.py | Plan replikacji, przedział t, osiągnięta precyzja | SOURCE_WRITTEN |
+| analysis/runner.py | Rozdzielenie faz planistycznej i właściwej | SOURCE_WRITTEN |
+| tests/test_simulation.py, test_topology.py, test_paired.py, test_metrics.py, test_precision.py, test_runner.py | 30 metod testowych | SOURCE_WRITTEN |
+
+Zapis zdalny potwierdzony; historyczny workflow #1525 oczekiwał. Parametry homofilii kandydackie; T02 PARTIAL, T03–T04 BLOCKED, bez właściwej symulacji.
+
+### Aktualizacja dowodów T02 (2026-12-24)
+
+HEAD e307d743519ca751088a88c34c8ad1d8632f42ae: dodano scenarios.json (CANDIDATE), scenarios.py, export.py, analysis/README.md oraz test_export.py i test_scenarios.py: 8 modułów, 37 testów. Enumeracja 108→81 (27 redundantnych ba=0). Parametry homofilii i master_seed nieustalone. T02 PARTIAL, bez właściwych eksperymentów.
+
+### Potwierdzona kwalifikacja historyczna (2026-12-24)
+
+[Workflow #1531, contract (head)](https://github.com/MatPomGit/arc-neuro/actions/runs/51495265584/job/159140696313), d134ea155a70ab3f7f0d53b2b632f153a3183b36: log 02:54:09 UTC, 33/33 testów OK, 0,507 s, Python 3.12.3; wersji SciPy nie potwierdzono. Job CANCELLED; nie stanowi odbioru integracyjnego. Późniejsze 37 testów wymagają odrębnego dowodu.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Zakres:** modelowanie sieciowe. Bramka wejściowa: T04; niezależne strumienie, homofilia i wspólna ekspozycja; inferencja tylko warunkowa względem modelu. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
@@ -47,3 +71,5 @@ Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex o
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+24.12: CI 51496290955 HEAD/merge PASS (37 testów). Jądro odrzuca współczynniki NaN i nieskończone i przepełniony logit zamiast generować pozorną adopcję; paired waliduje je również dla 0 kroków. 40/40 testów lokalnych Python PASS. T02 PARTIAL, master_seed/parametry homofilii nierozstrzygnięte, execution_authorized=false; brak właściwej symulacji.
