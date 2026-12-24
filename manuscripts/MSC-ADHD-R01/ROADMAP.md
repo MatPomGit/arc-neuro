@@ -68,3 +68,7 @@ Choose a reproducible fresh search as the primary recovery path for the systemat
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T02: odtworzenie strategii PubMed, 2026-12-24
+
+[Projekt zapytania v0.2 i ograniczenia](research/T02_PUBMED_QUERY.md), commit 6069a6fa00ed43cac7084848e52b973a8f9ae7de, PR #203. Oryginalna pełna strategia UNAVAILABLE; projekt wymaga rejestracji modyfikacji przed selekcją. Liczebność UNAVAILABLE, eksport i deduplikacja NOT_RUN. Ręczne dopasowanie terminów nie jest walidacją wyszukiwarki. T02 PARTIAL; kryteria, protokół, formalne liczebności i zależności bez zmian. Następnie rozliczyć rejestr modyfikacji i dostęp do baz bez ponawiania identycznej nieskutecznej próby.
