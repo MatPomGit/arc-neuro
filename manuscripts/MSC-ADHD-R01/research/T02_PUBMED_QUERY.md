@@ -169,3 +169,15 @@ AND
 ```
 
 Kontrola tekstowa: dodano obie frazy do TI i AB pierwszego bloku; pozostałe bloki bez zmian. 24 unikalne terminy, 48 wystąpień pól, dwa AND. Zachowano historię v0.2. EBSCOhost pozostaje roboczym wyborem, dostawca i parser NOT_VERIFIED; wykonanie i eksport NOT_RUN. Migracja v0.3: 2/6 baz. T02 PARTIAL.
+
+## Scopus v0.3 — DRAFT (E1.6.4, 2026-12-24)
+
+```text
+(TITLE(digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm* OR "cognitive training" OR "virtual reality") OR ABS(digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm* OR "cognitive training" OR "virtual reality"))
+AND
+(TITLE(perturbation* OR interrupt* OR error* OR stress* OR challenge*) OR ABS(perturbation* OR interrupt* OR error* OR stress* OR challenge*))
+AND
+(TITLE(recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*) OR ABS(recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*))
+```
+
+Kontrola tekstowa: dodano obie frazy do TITLE i ABS pierwszego bloku; pozostałe bloki bez zmian. 24 unikalne terminy, 48 wystąpień pól, dwa AND. Zachowano historię v0.2. Zakres TITLE/ABS nie gwarantuje identycznego indeksowania z PubMed tiab. Dostęp i parser NOT_VERIFIED; wykonanie i eksport NOT_RUN. Migracja v0.3: 3/6 baz. T02 PARTIAL.
