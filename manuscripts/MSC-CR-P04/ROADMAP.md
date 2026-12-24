@@ -50,6 +50,10 @@ Decyzja 2026-12-13: pilotaż 80, scenariusze 320/560/1600 głównych według ist
 [Skrypt](analysis/criterion_benchmark.py), [raport](results/criterion-benchmark.json), 252 konfiguracje SDT, 86 przypadków |Delta|>=0,15 przy identycznym d; 48 000 sztucznych doświadczeń (32×1500) z 12 skorelowanymi odpowiedziami/osobę. 4 nowe testy oraz 13 istniejących PASS, raport identyczny bajtowo. Uczestnikowy i naiwny test Walda porównano wyłącznie jako analizę metodologiczną, nie moc głównego bootstrapu. Zachowano T03 PARTIAL, T04/T05 BLOCKED i PROSPECTIVE; brak rekrutacji i zmiany protokołu.
 
 
+## 2026-12-24: częściowy odbiór semantyczny T03
+
+[Raport kontroli modelowej](protocol/semantic_review.md), commit `8be09eba985d52bfac6d4826da1c5f77bdda80b0`, PR #216. W 12/12 scenariuszy nie wykryto logicznego wynikania celu w kontekście I; kontrole oceniono jako potencjalnie istotne. Bank i klucz bez zmian. Ocena modelowa nie zastępuje niezależnego kodowania, adjudykacji ani pilotażu; te pozostają NOT_RUN. T03 PARTIAL, PROSPECTIVE, T04–T06 BLOCKED. Wcześniejsze 13/13 testów banku PASS nie stanowi dowodu CI nowego HEAD; odbiór techniczny wymaga osobnego potwierdzenia.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; trafność wykrywania założeń, fałszywe alarmy i ramowanie; benchmark syntetyczny odrębny od eksperymentu. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
