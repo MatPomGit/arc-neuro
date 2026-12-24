@@ -43,6 +43,11 @@ PR #218, zweryfikowany HEAD przed aktualizacją roadmapy: `7846f8b93453ca46580a4
 - Odbiór techniczny pozostaje otwarty: wymagane rzeczywiste wykonanie testów, kontrola zgodności dokumentów i kompilacji. Ostatni odczyt CI dla wcześniejszego SHA e5983faf713ea755b39018752407c0561b2495fb: pending, run 51498549256; nie przenosić statusu na nowszy HEAD.
 - Brak ocen niezależnych ekspertów, pilotażu, zamrożenia protokołu i zgód. Nie interpretować formularzy ani danych syntetycznych jako wyników badania.
 
+Uzupełnienie dowodów E1.21–E1.29, HEAD `2200066487fc776299c6ae0d423e57cb6df67314`:
+- Statycznie potwierdzono zgodność kluczy ramion i 20 identyfikatorów ekranów z walidatorem. Dodano kontrolę dziewięciu nagłówków CSV i szerokości wierszy oraz pięć podtestów regresyjnych (brak, nadmiar, duplikat nagłówka, krótki i długi wiersz). Audyt statyczny testów nie zastępuje ich wykonania.
+- [Plan analizy](materials/analysis-plan.md): poprawiono dwie ścieżki poleceń po migracji; potwierdzono istnienie skryptów. [Karta badania](study.md) i [README](materials/README.md): uzgodniono alokację, samodzielność, pilotaże 20/60, efekt 8 pp, robocze N=320 i odroczenie informacji zwrotnej do T2.
+- CI dla SHA c0a99e8d166fc7a00a3b285bd679f1670d0545b0: run 51499029464, pending w chwili kontroli, brak logów zadań. Nie jest to dowód wykonania testów ani status aktualnego HEAD. Kompilacja nadal niepotwierdzona.
+
 T02 PARTIAL; T03 i dalsze pozostają BLOCKED do odbioru T02. Następna czynność: rzeczywista weryfikacja testów i zgodności protokołu.
 
 ## Ścieżka publikacyjna do zgłoszenia
