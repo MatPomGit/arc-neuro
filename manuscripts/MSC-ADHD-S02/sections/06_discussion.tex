@@ -8,7 +8,7 @@ The central distinction is between a log that records application activity and a
 
 Three evidence layers must remain separate. Structural conformance tests whether an event satisfies the declared field and type constraints. Semantic conformance tests cross-field invariants, including terminal-state exclusivity, reference identity and timing eligibility. Deterministic replay tests whether a pinned controller and configuration reproduce expected decisions from an ordered event sequence. A passing result in one layer does not establish a passing result in either of the others.
 
-A scientifically invalid measurement context may still be represented by a structurally valid event if its invalidity is explicit. Conversely, a syntactically well-formed event with mutually inconsistent recovery and censoring states must be rejected. Negative cases should therefore distinguish \emph{correct representation of invalid data} from \emph{acceptance of an invalid representation}. The declared corpus includes both kinds of case, but its execution and diagnostic specificity must be demonstrated at the cited revision before reporting results.
+A scientifically invalid measurement context may still be represented by a structurally valid event if its invalidity is explicit. Conversely, a syntactically well-formed event with mutually inconsistent recovery and censoring states must be rejected. Negative cases should therefore distinguish \emph{correct representation of invalid data} from \emph{acceptance of an invalid representation}. The declared corpus includes both kinds of case. The finite executed qualification and diagnostic-specificity results are reported in the reference validation section.
 
 \subsection{Timing and transport threats}
 

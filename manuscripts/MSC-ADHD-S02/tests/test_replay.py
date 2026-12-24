@@ -1,4 +1,5 @@
 import copy
+import itertools
 import os
 import sys
 import unittest
@@ -74,3 +75,54 @@ class ReplayTests(unittest.TestCase):
             with self.subTest(case=name):
                 with self.assertRaisesRegex(ValueError, diagnostic):
                     qualify_sequence(variant, manifest, self.queue)
+
+    def test_reference_finite_domain(self):
+        """Compare every valid discrete reference input with a separate decision table."""
+        root = pinned_checkout(os.environ["S02_ADAPT"], "adapt")
+        controller = load_module(root / "scripts/replay_controller.py", "s02_finite")
+        rules = load_json(Path(__file__).resolve().parents[1] /
+                          "contracts/config/controller_rules.example.json")
+        self.assertEqual(rules["cognitive_level"], {"minimum": 0, "maximum": 4, "step": 1})
+        self.assertEqual(rules["sensory_level"], {"minimum": 0, "maximum": 3, "step": 1})
+        # The table evaluates named predicates in the specification's priority
+        # order. A separate transition table supplies signed level increments.
+        conditions = (
+            ("safety_override", "safe_stop"),
+            ("child_stop", "safe_stop"),
+            ("child_pause", "pause"),
+            ("sensory_overload", "decrease_sensory"),
+            ("performance_below_with_sensory_load", "decrease_sensory"),
+            ("performance_below", "decrease_cognitive"),
+            ("recovery_not_observed", "hold"),
+            ("performance_above", "increase_cognitive"),
+            ("hold", "hold"),
+        )
+        self.assertEqual(rules["priority"], [reason for reason, _ in conditions])
+        self.assertEqual(rules["actions"], dict(conditions))
+        steps = {"decrease_sensory": (0, -1), "decrease_cognitive": (-1, 0),
+                 "increase_cognitive": (1, 0)}
+        flags = ("safety_override", "child_stop", "child_pause", "sensory_overload")
+        count = 0
+        for bits, performance, recovery, cognitive, sensory in itertools.product(
+                itertools.product((False, True), repeat=4),
+                ("above", "within", "below"), ("none", "stable", "not_observed"),
+                range(5), range(4)):
+            inputs = dict(zip(flags, bits))
+            inputs.update(performance_state=performance, recovery_state=recovery,
+                          cognitive_level=cognitive, sensory_level=sensory)
+            active = (*bits, performance == "below" and sensory != 0,
+                      performance == "below", recovery == "not_observed",
+                      performance == "above", True)
+            reason, action = next(pair for pair, enabled in zip(conditions, active) if enabled)
+            dc, ds = steps.get(action, (0, 0))
+            proposed = cognitive + dc, sensory + ds
+            bounded = (min(4, max(0, proposed[0])), min(3, max(0, proposed[1])))
+            expected = {"controller_version": rules["controller_version"],
+                        "reason_code": reason, "proposed_action": action,
+                        "previous_cognitive_level": cognitive,
+                        "previous_sensory_level": sensory,
+                        "cognitive_level": bounded[0], "sensory_level": bounded[1],
+                        "clipped": proposed != bounded}
+            self.assertEqual(controller.replay_decision(inputs, rules), expected, inputs)
+            count += 1
+        self.assertEqual(count, 2880)
