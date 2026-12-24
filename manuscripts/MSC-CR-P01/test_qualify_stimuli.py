@@ -113,5 +113,33 @@ class BootstrapTests(unittest.TestCase):
 
 
 
+class BenchmarkTests(unittest.TestCase):
+    def test_dataset_balance_and_paired_missingness(self):
+        from collections import Counter
+        from qualification_benchmark import dataset
+        complete = dataset(202612240100, "complete")
+        missing = dataset(202612240100, "mcar_10")
+        self.assertEqual(len(complete), 576)
+        self.assertEqual(Counter((r["diagnosticity"], r["rhetoric"]) for r in complete),
+                         {(0, 0): 144, (0, 1): 144, (1, 0): 144, (1, 1): 144})
+        for a,b in zip(complete, missing):
+            self.assertEqual({k:v for k,v in a.items() if k != "persuasion"},
+                             {k:v for k,v in b.items() if k != "persuasion"})
+            self.assertIn(b["persuasion"], (None, a["persuasion"]))
+        self.assertTrue(all(1 <= r["persuasion"] <= 7 for r in complete))
+
+    def test_benchmark_smoke_reproducibility(self):
+        from qualification_benchmark import benchmark
+        x = benchmark(2, 39)
+        self.assertEqual(x, benchmark(2, 39))
+        self.assertEqual(x["status"], "SYNTHETIC_DEVELOPMENT_DIAGNOSTIC")
+        for scenario in x["scenarios"].values():
+            self.assertEqual(scenario["datasets"], 2)
+            for summary in scenario["contrasts"].values():
+                self.assertEqual(summary["valid"] + scenario["interval_unavailable"], 2)
+                self.assertLessEqual(summary["covered"], summary["valid"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
