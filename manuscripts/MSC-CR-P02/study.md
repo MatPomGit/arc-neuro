@@ -8,7 +8,7 @@
 
 - **Proponowany wynik główny:** Różnica trafności w T2 (7 dni, bez AI), estymowana za pomocą ANCOVA z T0; H1 dwustronna, T1 wtórny
 - **Zakres i odrębność:** Populacja dorosłych, naturalne prompty, podłużne sesje; odrębny od potencjalnej replikacji szkolnej P10.
-- **Metodologia:** randomizacja 1:1, aktywna kontrola, T0/T1/T2 na rozłącznych rotowanych formach (kandydacko 24 pozycje), ANCOVA według przydziału z HC3, MAR/MNAR, symulacja mocy i precyzji po pilocie 20 osób. Bez danych i zamrożenia.
+- **Metodologia:** Dwie wizyty online z dorosłymi: T0, uczenie i T1 w pierwszej sesji; T2 po 7 dniach (6–8). Jedna lokalna instancja LLM o potwierdzonej licencji do planowanego użycia, z przypiętą wersją modelu, SHA-256 wag, wersją środowiska, ustawieniami generacji i identycznym limitem czasu; brak płatnego API, sprzętu specjalistycznego i wymogu budowy dedykowanej aplikacji. Naturalny dialog pozostaje istotnym składnikiem interwencji, nie zastępuje się go statyczną poradą. Wspólny materiał i czas, trzy rotowane formy po 24 rozłączne pozycje, automatyczny zapis i wznowienie nieukończonej sesji bez ujawniania klucza. Przed pilotażem sprawdzić latencję, dostępność, ochronę danych i izolację identyfikatorów; do analizy wystarczą znaczniki czasu, liczba interakcji i status techniczny bez surowych promptów. Pilotaż 20 osób spoza próby głównej sprawdza logistykę i formy, nie efekt. N główne jako najmniejsza wielokrotność 20 spełniająca uprzednio określone cele dla najmniejszego interesującego efektu, precyzji, mocy i odpływu. ANCOVA HC3 z T0, MAR i delta-MNAR pozostają bez zmian. Jeśli projekt informatywnie niewykonalny, ograniczyć do raportu wykonalności lub odroczyć bez wniosku o efekcie transferu.
 - **Powiązane MSC:** `MSC-CR-P10`.
 
 ## Stanowisko badawcze

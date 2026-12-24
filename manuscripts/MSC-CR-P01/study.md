@@ -8,7 +8,7 @@
 
 - **Proponowany wynik główny:** Różnica różnic prawdopodobieństwa uznania przesłanek za wystarczające (forma perswazyjna minus neutralna; wysoka minus niska diagnostyczność).
 - **Zakres i odrębność:** Główny kontrast wiarygodność dowodu vs forma retoryczna; nie specyficzne framing/brak kontekstu P04 lub ton pierwszego kontaktu P07.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Metodologia:** Badanie ma formę jednej sesji online z dorosłymi i wykorzystuje wyłącznie statyczny bank 48 rodzin × 4 warianty, przypięty wersją oraz SHA-256 po niezależnej kwalifikacji A/B/C. Nie wymaga aktywnego LLM, płatnego API, EEG ani budowy dedykowanej aplikacji; prosty formularz zapisuje 24 próby na osobę. Dobrowolna rekrutacja nie jest powiązana z ocenianiem studentów. Pilotaż 20 odrębnych osób służy wykonalności, nie szacowaniu efektu. Najmniejszą próbę główną (wielokrotność 20) wybiera się po uzasadnieniu SESOI oraz kwalifikacji mocy, precyzji i pokrycia. Prosty kontrast średnich ryzyk na poziomie uczestnika z równą rotacją i przedziałem klastrowanym po osobie jest kandydatem; GLMM pozostaje odniesieniem i analizą wrażliwości po kwalifikacji. Jeśli pokrycie, obciążenie i zgodność estymandu nie przejdą niezależnej symulacji, pozostaje GLMM, o ile sam spełni bramki; w przeciwnym razie projekt ogranicza się lub odracza.
 - **Powiązane MSC:** `MSC-CR-P04`, `MSC-CR-P07`.
 
 ## Stanowisko badawcze
@@ -17,7 +17,7 @@
 
 ## Aplikacje
 
-- **`app-study-web`** (`APP-ARC-06`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; status repozytorium `PLANNED_NOT_CREATED`.
+- **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `SOURCE_VALIDATION`; status repozytorium `PLANNED_NOT_CREATED`.
 
 ## Biblioteki
 

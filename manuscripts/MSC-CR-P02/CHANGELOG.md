@@ -11,3 +11,7 @@ Rozwinięto teorię transferu i samodzielnego osądu, kandydackie zadania, H1/H2
 ## 0.1.3 (2026-12-24)
 
 Uzupełniono porównanie z randomizowanym badaniem Contractor i Reyes (2026), odróżniając utrzymanie wiedzy tematycznej od transferu samodzielnego osądu. Protokołu i danych nie zmieniono.
+
+## 0.2.0 — 2026-12-24
+
+Doprecyzowano prospektywny projekt niskokosztowy, warunki kwalifikacji i dobór próby. Bez zamrożenia protokołu, nowych danych, zmian statusów ani zgód.

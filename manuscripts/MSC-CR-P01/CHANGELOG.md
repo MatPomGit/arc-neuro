@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 0.1.2 — 2026-12-22
 
 Rozwinięto problem, bank i niezależny klucz, formalny model, estymand, kwalifikację bodźców, niepewność i plan symulacji. Bez wyników lub zmiany bramek.
+
+## 0.2.0 — 2026-12-24
+
+Doprecyzowano prospektywny projekt niskokosztowy, warunki kwalifikacji i dobór próby. Bez zamrożenia protokołu, nowych danych, zmian statusów ani zgód.
