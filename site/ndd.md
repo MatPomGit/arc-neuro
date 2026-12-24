@@ -58,13 +58,13 @@ Projekt dotyczy estymacji czasu powrotu do zadania w sytuacji, gdy obserwacja ko
 
 ---
 
-#### **MSC-ADHD-R01 — Taksonomia czasowych miar powrotu do regulacji w zadaniach cyfrowych**
+#### **MSC-ADHD-R01 — Taksonomia czasowych miar powrotu do regulacji**
 
 Artykuł porządkuje definicje powrotu do regulacji po zdarzeniu w zadaniach cyfrowych, rozróżniając pierwszy próg, trwałą stabilizację, trajektorię i samą zmianę zachowania. Zaplanowany benchmark syntetyczny bada niezgodność miar przy szumie, dryfie i brakach danych.
 
 ---
 
-#### **MSC-ADHD-R02 — Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznych badaniach ADHD i innych zaburzeń neurorozwojowych**
+#### **MSC-ADHD-R02 — Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznym ADHD/NDD**
 
 Przegląd metodologiczny dotyczy wiarygodności czasowego EEG mobilnego i niskokanałowego w pediatrycznym ADHD oraz pokrewnych zaburzeniach neurorozwojowych. Ocenia proweniencję znaczników, synchronizację, dryf zegara, artefakty i rozdziela deklaracje od wyników pomiaru.
 

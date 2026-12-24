@@ -1,10 +1,10 @@
-# MSC-ADHD-R02 — Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznych badaniach ADHD i innych zaburzeń neurorozwojowych
+# MSC-ADHD-R02 — Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznym ADHD/NDD
 
 **Program:** `arc-neuro` · **obszar:** `ndd` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `REVIEW_IN_PROGRESS`.
 
 ## Projekt badania
 
-**Przedmiot:** Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznych badaniach ADHD i innych zaburzeń neurorozwojowych.
+**Przedmiot:** Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznym ADHD/NDD.
 
 - **Wynik główny:** mapa wiarygodności czasowej; proweniencja znacznika, zegar, deklaracja synchronizacji wobec pomiaru błędu/dryfu, artefakty i mianownik ocenialnych raportów.
 - **Zakres:** wąski metodologiczny scoping bez metaanalizy; ADHD podstawowe, pozostałe pediatryczne populacje kontekstowe. Odrębny od R01 (definicje recovery) i P05 (walidacja sprzętowa/metod).

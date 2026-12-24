@@ -6,7 +6,7 @@ Temporal Credibility of Wearable and Low-Density EEG in Pediatric ADHD and Neuro
 
 **Etap:** `REVIEW_IN_PROGRESS`
 
-**Tytuł w katalogu:** Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznych badaniach ADHD i innych zaburzeń neurorozwojowych
+**Tytuł w katalogu:** Wiarygodność czasowa mobilnego i niskokanałowego EEG w pediatrycznym ADHD/NDD
 
 **Status:** Prospective methodological scoping review of temporal credibility; broad/focused PubMed discovery completed, independent screening and synthesis not completed. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
 

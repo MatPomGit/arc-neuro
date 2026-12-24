@@ -6,7 +6,7 @@ Beyond Accuracy and Symptom Scores: A Methodological Taxonomy of Event-Linked Re
 
 **Etap:** `REVIEW_IN_PROGRESS`
 
-**Tytuł w katalogu:** Taksonomia czasowych miar powrotu do regulacji w zadaniach cyfrowych
+**Tytuł w katalogu:** Taksonomia czasowych miar powrotu do regulacji
 
 **Status:** Methodological taxonomy and prospective synthetic benchmark; no completed systematic review or benchmark results. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
 

@@ -1,4 +1,4 @@
-# ROADMAP — MSC-ADHD-R01 — Taksonomia czasowych miar powrotu do regulacji w zadaniach cyfrowych
+# ROADMAP — MSC-ADHD-R01 — Taksonomia czasowych miar powrotu do regulacji
 
 ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
 
