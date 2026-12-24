@@ -10,4 +10,6 @@ Wprowadzono metodologiczny benchmark syntetyczny zamiast porównania rozwojowego
 
 **Materiał:** dotychczasowy ekran wsparcia jest syntetyczny; dalsze scenariusze z generowaniem Z są prospektywne. Nie przypisuje się wyników grupom wieku ani rzeczywistym użytkownikom. Wystarczy lokalny Python; stanowisko ST-07 i aplikacje pozostają opcjonalnymi zależnościami wyłącznie dla odroczonego prospektu. Nie są potrzebne do benchmarku.
 
+**Decyzja po recenzji:** wyłącznie binarne zadania i wybór między własną odpowiedzią a poradą. H1 dla zmian $c\ne e$, dla przyrostu $c+e>0$. Nowa siatka N=60/102/162/222/300 zapewnia pełne trójki; historyczne 100/160/220 pozostają wyłącznie ekranem opisowym. Wnioskowanie warunkowe na banku używa bootstrapu całych bloków w grupie (999 replik, próg 95% estymowalnych); raportować mianowniki wszystkich prób i oddzielnie wydanych przedziałów, bez imputacji brakującego wsparcia.
+
 **Warunek realizacji:** zamrozić parametry generatora, porównania, kryteria i odrębne ziarna; przed publikacją potwierdzić wkład wobec istniejących metod i odtwarzalność. Brak danych empirycznych nie jest wynikiem zerowym. Zgłoszenie wymaga odrębnej decyzji autora.

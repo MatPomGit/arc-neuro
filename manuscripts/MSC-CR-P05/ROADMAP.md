@@ -11,7 +11,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Rewizja zakresu 
 | T05 | Wykonać benchmark i analizę wrażliwości | Bias, RMSE, pokrycie, błąd I, nieestymowalność i MCSE | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, ustalić dokładne parametry c/e i przesunięcia pozycji, niezależną siatkę i testy przed generowaniem Z. REVISE, bez badań z ludźmi.
+Następne zadanie: T02, ustalić dokładne parametry c/e i przesunięcia pozycji, niezależne ziarna oraz testy przed generowaniem Z. Po recenzji #217 przyjęto wybór binarny, zmianę U przy c≠e, G przy c+e>0. Nowa siatka N=60/102/162/222/300 daje pełne trójki; odrzucono bootstrap pojedynczych osób oraz komplikację resamplingu niepełnego bloku. T03: bootstrap 999 całych bloków/grupę, próg 95% estymowalnych dla przedziału; prawda warunkowa względem banku (średnie ryzyka marginalne po osobach). T04: zamrozić reguły i rozliczać I/K, C/K, C/I, R/K, R/I (I wydane przedziały, K wszystkie próby, C pokrycie, R odrzucenia przy null); brak wsparcia bez imputacji, bias/RMSE z mianownikiem estymowalnych punktów. REVISE, bez badań z ludźmi.
 
 ## T01. Dowody i historyczna decyzja
 

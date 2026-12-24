@@ -7,12 +7,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Surowy odsetek zmian i przyrost trafności zależą od trafności bazowej także przy identycznym S; identyfikowalność kontrastu standaryzowanego wymaga wspólnego wsparcia.",
+      "statement": "W zadaniu binarnym surowy odsetek zmian zależy od trafności bazowej przy c≠e, a przyrost trafności przy c+e>0 także przy identycznym S; identyfikowalność kontrastu standaryzowanego wymaga wspólnego wsparcia.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "Benchmark symulacyjny: trzy syntetyczne grupy, 36 pozycji/24 próby na osobę, niezależne przypisanie poprawności porad; zmienna trafność, DIF, braki oraz znane c/e.",
+    "type": "Benchmark symulacyjny: trzy syntetyczne grupy, 36 pozycji/24 próby na osobę, wyłącznie dwie opcje, zachowanie odpowiedzi lub przyjęcie porady, brak zmiany na zgodnych próbach; niezależne przypisanie poprawności porad; zmienna trafność, DIF, braki oraz znane c/e.",
     "unit_of_analysis": "Niezależna replikacja syntetycznego badania",
     "population": null,
     "sample_size": null
@@ -27,8 +27,8 @@
   },
   "analysis": {
     "methods": [
-      "Porównanie surowych zmian i przyrostu trafności (inne estymandy), ryzyk warunkowych zagregowanych oraz standaryzacji wspólnego banku. Brak wsparcia nie jest zerem. Resampling osób, skrajne granice braków.",
-      "Siatka N 60–300/grupę; trafność 0,55–0,85, SD 0,4/0,8, brak 0/10%; równe S mimo różnych c/e, różnice 0,10/0,15, heterogeniczność/DIF/MAR/MNAR. Ekran 100 replik, kwalifikacja >=1000 i niezależne ziarna. Raport bias, RMSE, pokrycie, błąd I, nieestymowalność i MCSE."
+      "Porównanie surowych zmian i przyrostu trafności (inne estymandy), ryzyk warunkowych zagregowanych oraz standaryzacji wspólnego banku. Brak wsparcia nie jest zerem. Resampling całych niezależnych 3-osobowych bloków z powtórzeniami w grupach, 999 losowań; tylko pełne bloki, co najmniej 95% estymowalnych losowań dla przedziału percentylowego; skrajne granice braków. Prawda warunkowa na ustalonym banku: skonfigurowane ryzyka c/e uśrednione względem efektów osoby.",
+      "Prospektywna siatka N=60,102,162,222,300/grupę (pełne bloki, poprzedni ekran bez zmian); trafność 0,55–0,85, SD 0,4/0,8, brak 0/10%; równe S mimo różnych c/e, różnice 0,10/0,15, heterogeniczność/DIF/MAR/MNAR. Ekran 100 replik, kwalifikacja >=1000 i niezależne ziarna. Raport bias/RMSE z mianownikiem punktów estymowalnych, I/K (wydane przedziały/wszystkie próby), C/K i C/I (pokrycie), R/K i R/I (błąd I przy null), nieestymowalność i MCSE; brak wsparcia bez imputacji, przy I=0 wynik warunkowy nieokreślony."
     ],
     "validation": "Rewizja prospektywna 2026-12-24. Wstępny ekran 20000 badań mierzył wyłącznie wsparcie; nie generował Z. Dalsza kwalifikacja niewykonana; empiryczny protokół wieku DEFER i zachowany w Git."
   },

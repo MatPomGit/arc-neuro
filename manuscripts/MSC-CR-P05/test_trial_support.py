@@ -1,4 +1,5 @@
 import itertools
+from fractions import Fraction
 import unittest
 from trial_support import summarize
 
@@ -25,6 +26,26 @@ class SupportTests(unittest.TestCase):
         self.assertEqual(cells["g", 0]["baseline_proportion"], .5)
         self.assertEqual(sum(c["baseline_numerator"] for c in cells.values()), 2)
         self.assertEqual(sum(c["baseline_denominator"] for c in cells.values()), 6)
+
+    def test_concordant_choice_cannot_change(self):
+        for b in (0, 1):
+            with self.assertRaisesRegex(ValueError, "Concordant binary choice"):
+                summarize([("g", "p", "i", b, b, 1-b)], ["g"], ["i"])
+
+    def test_binary_transition_identities(self):
+        # Exhaustive probability-weighted enumeration of admissible choices.
+        for b, c, e in itertools.product((Fraction(0), Fraction(1, 2), Fraction(1)), repeat=3):
+            u = g = Fraction(0)
+            for initial, advice in itertools.product((0, 1), repeat=2):
+                mass = (b if initial else 1-b) / 2
+                chance = c if (initial, advice) == (0, 1) else e
+                finals = ((initial, 1),) if initial == advice else (
+                    (initial, 1-chance), (advice, chance))
+                for final, p in finals:
+                    u += mass*p*(final != initial)
+                    g += mass*p*(final-initial)
+            self.assertEqual(u, ((1-b)*c+b*e)/2)
+            self.assertEqual(g, ((1-b)*c-b*e)/2)
 
     def test_empty(self):
         cells, supported = summarize([], ["g"], ["i"])

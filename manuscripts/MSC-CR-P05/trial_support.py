@@ -4,7 +4,10 @@
 def summarize(rows, groups, bank):
     """Rows: (group, person, item, initial_correct, advice_correct, final_correct).
 
-    Correctness is binary; final_correct=None denotes missing response.
+    Binary-choice tasks only: exactly two options, one correct. The final
+    choice must retain the initial answer or accept the advice. Correctness
+    alone cannot identify acceptance for tasks with more than two options.
+    final_correct=None denotes missing response.
     Baseline counts include all recorded initial decisions for each group/advice
     cell, irrespective of disagreement or final missingness. Group baseline
     accuracy uses the sum of these numerators divided by the summed denominators.
@@ -31,6 +34,8 @@ def summarize(rows, groups, bank):
         baseline[g, a][0] += int(b)
         baseline[g, a][1] += 1
         if b == a:
+            if f is not None and f != b:
+                raise ValueError("Concordant binary choice cannot change")
             continue
         cell = cells[g, a]
         if f is None:
