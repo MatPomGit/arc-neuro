@@ -1,6 +1,6 @@
 # MSC-ADHD-R02
 
-Wearable and Low-Density EEG for Task-Locked Monitoring in ADHD and Pediatric Neurodevelopmental Research: A Systematic Scoping Review
+Temporal Credibility of Wearable and Low-Density EEG in Pediatric ADHD and Neurodevelopmental Research: A Methodological Scoping Review
 
 **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`).
 
@@ -8,7 +8,7 @@ Wearable and Low-Density EEG for Task-Locked Monitoring in ADHD and Pediatric Ne
 
 **Tytuł w katalogu:** Przegląd niskokanałowego i mobilnego EEG w interwencjach poznawczych
 
-**Status:** Prospective scoping review protocol; synthesis not completed. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
+**Status:** Prospective methodological scoping review of temporal credibility; broad/focused PubMed discovery completed, independent screening and synthesis not completed. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
 
 - [Manuscript](main.tex)
 - [Study record](study.md)

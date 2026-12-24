@@ -7,13 +7,13 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: ni
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-R01 | Macierz dowodów i GO/NO-GO | brak | GO |
-| T02 | Odzyskać brakujące abstrakty i metadane; niezależnie ponownie ocenić kwalifikację badań przerwania i regulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PARTIAL |
+| T02 | Zweryfikować definicje i celowe przykłady źródłowe; rozliczyć odrębność P10/S02. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PARTIAL |
 | T03 | Zbudować macierz definicji początku, końca i cenzorowania recovery; rozdzielić wyniki empiryczne od metod. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
 | T04 | Rozszerzyć syntetyczny benchmark dryfu, szumu, braków i cenzorowania; raportować mianowniki, bias i pokrycie. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
-| T05 | Uzgodnić rozbieżności selekcji i zaktualizować diagram przepływu; nie fabrykować abstraktów. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
+| T05 | Uzgodnić kodowanie przykładów oraz zinterpretować niezgodność, błędy i cenzorowanie benchmarku. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T02, przygotować datowaną propozycję zmiany rodzaju pracy na taksonomię i benchmark, z audytem odrębności P10/S02 oraz kryteriami doboru przykładów. Dotychczasowy protokół przeglądu i eksport v0.3 pozostają zachowane; do rewizji zakresu nie zmieniać formalnej selekcji. T02 PARTIAL, T03–T06 BLOCKED.
+Następne zadanie: T02, zweryfikować operacyjne reguły i celowe przykłady źródłowe według rewizji zakresu 2026-12-24. T02 PARTIAL, T03–T06 BLOCKED.
 
 ## Kryteria szczegółowe zachowane w konsolidacji
 
@@ -61,7 +61,7 @@ Choose a reproducible fresh search as the primary recovery path for the systemat
 
 ## Ścieżka publikacyjna do zgłoszenia
 
-**Zakres:** przegląd zakresowy. Bramka wejściowa: T06; rozliczone źródła, selekcja i diagram PRISMA-ScR; nie zastępować historycznych braków wymyślonymi rekordami. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+**Zakres:** artykuł metodologiczny. Bramka wejściowa: T06; rozliczone przykłady, rzeczywiste wyniki i odtwarzalność benchmarku; nie deklarować ukończenia wcześniejszego przeglądu. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
 
 | Etap | Czynność i kryterium odbioru | Zależność / stan |
 | --- | --- | --- |
@@ -96,4 +96,4 @@ Kontrola 2026-12-24: [TR11, miara edit lag](research/T02_RECOVERED_REGISTER_01.m
 
 **Wybór roboczy: artykuł metodologiczny, nie pełny przegląd zakresowy.** Rozważono (1) odtworzenie szerokiego przeglądu, (2) zawężony scoping review, (3) taksonomię definicji recovery i benchmark. Wybrano 3 jako najszybszy wariant: A03 nadal daje 7439 rekordów, a 4/4 kontroli nie potwierdza czułości. Wkład: jawne rozróżnienie pierwszego przekroczenia, utrzymanego progu, trajektorii i adjustment-only; przykłady źródłowe z celowej, jawnej selekcji i symulacja niezgodności miar przy szumie, dryfie i cenzorowaniu, bez powielania P10 (estymacja czasu) i S02 (schemat zdarzeń). Zachować v0.3 i protokół przeglądu; przed zmianą rodzaju pracy przygotować datowaną rewizję zakresu i wykazać odrębność. Jeśli obroni się wąski scoping z wykonalnym korpusem, alternatywa po audycie losowych próbek 50+50 A03/dopełnienia, niezależnej ocenie i rozliczeniu baz. Nie przedstawiać celowych przykładów jako PRISMA ani kompletnego przeglądu. Bez uczestników i opłat badawczych. [JBI](https://jbi-global-wiki.refined.site/download/attachments/355599504/JBI%20Manual%20for%20Evidence%20Synthesis%202024.pdf#page=169), [ADEMP](https://doi.org/10.1002/sim.8086).
 
-Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
+**Rewizja zakresu 2026-12-24:** właściciel polecił dostosowanie artykułu do wybranego kierunku. Aktywne są T02–T06 w tabeli powyżej; wcześniejsze kryteria selekcji, eksporty v0.3/A03 i protokół nadal jako historia niewykonanego przeglądu. Zaktualizowano manuskrypt, study i datowaną adnotację protokołu. Benchmark NOT_RUN; nie zmienia statusów naukowych ani zgód. Koszt publikacji sprawdzić w PUB1.

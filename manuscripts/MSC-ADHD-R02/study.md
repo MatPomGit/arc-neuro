@@ -6,10 +6,9 @@
 
 **Przedmiot:** Przegląd niskokanałowego i mobilnego EEG w interwencjach poznawczych.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+- **Wynik główny:** mapa wiarygodności czasowej; proweniencja znacznika, zegar, deklaracja synchronizacji wobec pomiaru błędu/dryfu, artefakty i mianownik ocenialnych raportów.
+- **Zakres:** wąski metodologiczny scoping bez metaanalizy; ADHD podstawowe, pozostałe pediatryczne populacje kontekstowe. Odrębny od R01 (definicje recovery) i P05 (walidacja sprzętowa/metod).
+- **Metodologia:** PubMed broad 162/focused 102 jako odkrywanie; 60 rekordów dopełnienia nadal do selekcji. Dwie niezależne oceny, rozliczenie baz protokołu, źródła Park jako dodatkowe odkrywanie. Gdy inne bazy niedostępne, najpierw datowana rewizja do ograniczonego audytu raportowania. Bez uczestników, sprzętu i zakupów danych.
 
 ## Stanowisko badawcze
 
@@ -32,7 +31,7 @@ Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność proto
 
 ## Imported manuscript and scientific contracts
 
-The complete source is [main.tex](main.tex). Prospective scoping review protocol; synthesis not completed. The following contract snapshots complement the manuscript; their presence does not authorize participant recruitment.
+The complete source is [main.tex](main.tex). Focused methodological scoping review; discovery counts available, independent screening and synthesis not completed. The following contract snapshots complement the manuscript; their presence does not authorize participant recruitment.
 
 - [contracts/docs/reference_audit_2026.md](contracts/docs/reference_audit_2026.md)
 - [contracts/docs/statistical_reporting_policy.md](contracts/docs/statistical_reporting_policy.md)

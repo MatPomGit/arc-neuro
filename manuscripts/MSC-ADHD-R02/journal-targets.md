@@ -1,12 +1,12 @@
 # Czasopisma docelowe MSC-ADHD-R02
 
-Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+Wersja 0.2.0, 2026-12-24. Propozycja robocza, nie decyzja o zgłoszeniu.
 
 ## Kryterium dopasowania
 
-Przegląd mobilnego, niskokanałowego EEG; rozdzielić jakość techniczną od efektu klinicznego. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](study.md).
+Wąski przegląd metodologiczny temporal credibility mobilnego i niskokanałowego EEG; priorytet czasopism metod pomiarowych i EEG. W PUB1 zweryfikować typ pracy, zakres, wymagania i ścieżkę bez opłat. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](study.md).
 
-## Kandydaci w kolejności tematycznej
+## Kandydaci historyczni do ponownej oceny w PUB1
 
 1. [Neuroscience & Biobehavioral Reviews](https://shop.elsevier.com/journals/neuroscience-and-biobehavioral-reviews/0149-7634). Warunek: nowatorska synteza zależności mózg–zachowanie; odpowiedni typ przeglądu.
 2. [Journal of Attention Disorders](https://journals.sagepub.com/home/jad). Warunek: wkład dotyczący uwagi lub ADHD, odpowiednia populacja i zwalidowany pomiar.

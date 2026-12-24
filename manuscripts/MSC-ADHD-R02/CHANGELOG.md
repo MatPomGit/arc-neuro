@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-12-03: T02, doprecyzowanie protokołu
 
 Zachowano historyczne pola pierwszej fazy wyszukiwania. Dodano datowane definicje operacyjne, zasady kwalifikacji i PRISMA-ScR, zsynchronizowano opis metod. Nie dodano wyników ani nie zmieniono statusu naukowego.
+
+## 2026-12-24: rewizja kierunku metodologicznego
+
+Doprecyzowano zakres wiarygodności czasowego EEG, niezależną selekcję i mianowniki; zachowano pierwszą fazę protokołu. Uzgodniono manuskrypt, study, roadmapę i cele publikacyjne. Brak nowych wyników lub zgód; status naukowy bez zmian.
