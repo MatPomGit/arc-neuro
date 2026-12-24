@@ -28,9 +28,9 @@ Projekt obejmuje opracowanie narzędzia pomiarowego do oceny regulacji w relacja
 
 ---
 
-#### **MSC-ATTACH-P04 — Badanie podłużne predykcji zachowania w relacjach**
+#### **MSC-ATTACH-P04 — Predykcja czasowa zachowania w relacjach przy selektywnych brakach danych**
 
-Praca analizuje wartość zmian w regulacji relacyjnej rejestrowanych w kolejnych pomiarach jako predyktorów późniejszego zachowania. Badanie koncentruje się na zależnościach czasowych i możliwościach odróżniania zmian przejściowych od bardziej trwałych.
+Praca porównuje metody oceny przyrostu predykcyjnego wyniku Brier przy selektywnych brakach obserwacji. Benchmark na syntetycznych sekwencjach oddziela błąd selekcji od jakości prognoz, sprawdzając warunki identyfikowalności względem niezależnego pełnego odniesienia.
 
 ---
 
@@ -40,9 +40,9 @@ Badanie dotyczy wpływu nieregularnych odstępów między pomiarami oraz braków
 
 ---
 
-#### **MSC-ATTACH-P06 — Rozdzielność bliskości i autonomii w różnych kontekstach**
+#### **MSC-ATTACH-P06 — Identyfikowalność modeli porządkowych bliskości i autonomii**
 
-Praca bada, czy bliskość i autonomia stanowią rozdzielne wymiary regulacji relacyjnej oraz czy ich znaczenie zmienia się zależnie od sytuacji. Celem jest ocena, w jakim zakresie oba procesy można modelować niezależnie i interpretować w kontekście relacji.
+Praca porównuje predykcyjną ocenę pojedynczych odpowiedzi oraz wspólnych bloków w modelach porządkowych. Symulacje na niezależnych syntetycznych osobach służą ocenie rozróżnialności struktury czynnikowej przy wysokich korelacjach, brakach danych i DIF.
 
 ---
 

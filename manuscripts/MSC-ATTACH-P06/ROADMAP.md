@@ -6,12 +6,12 @@ Kanoniczny plan, statusy i dowody; Issues tylko dla usterek i blokad. Źródła:
 | --- | --- | --- | --- | --- |
 | T01 | Utrzymać IDEA_REVIEW; zdefiniować bliskość i autonomię oraz konteksty, odróżnić od teorii P01. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO dla T02; dowody poniżej) |
 | T02 | Porównać modele jednowymiarowy i dwuwymiarowy, symulować identyfikowalność i niezmienniczość. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (diagnostyka ograniczona; pełna kwalifikacja NOT_VERIFIED) |
-| T03 | Po GO ocenić dostępność legalnych danych, a ewentualne badanie po zgodach; raportować rozdzielność konstruktów i niepewność. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
+| T03 | Po GO wykonać końcowy benchmark porównań predykcyjnych i raportować identyfikowalność oraz niepewność. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, przygotować jawny zakres metodologiczny i pełne dopasowanie modeli porządkowych z nieznanymi parametrami na rozłącznych ziarnach; braki informacyjne, pokrycie H2 i brzmienie pozycji, bez akwizycji danych. Oryginalna walidacja konstruktu wymaga odrębnych danych i zgód.
+Następne zadanie: T02, rzeczywiste dopasowanie modeli z nieznanymi parametrami i porównanie ocen itemwise/block na pełnych blokach i osobna diagnostyka masked-score; ekran N40/100/200/400 i rozłączne ziarna. CA odrębne.
 
-## T01. Macierz dowodów i decyzja o wykonalności
+## Historyczna macierz T01 (empiryczny projekt i CA pozostają DEFER)
 
 Wersja 0.1.0, 2026-12-03. Właściciel naukowy: Mateusz Pomianek. Odczyt P06 (main.tex, study.md, study.yaml, references.bib) i P01 (sections/03_framework.tex, sections/06_falsification.tex, ROADMAP.md) na SHA 1d15cb30730f4a2f148c2b633f608e2e1a6b3e95; baza PR: 0f233e6c86fc40b7ca2685b80d4e49c821415030. Przegląd celowany, nie systematyczny. A = abstrakt i metadane PubMed; FT = dostępny tekst pełny, sprawdzono wskazane ustalenia, nie odtwarzano analiz.
 
@@ -43,7 +43,7 @@ Decyzja T02 (2026-12-13): porządkowe modele czynnikowe, marginalny score na now
 
 ## Ścieżka publikacyjna do zgłoszenia
 
-**Zakres:** psychometria zależna od kontekstu. Bramka wejściowa: T04; odrębność bliskości i autonomii, pomiar, porównanie modeli i niepewność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+**Zakres:** benchmark metodologiczny ocen predykcyjnych modeli porządkowych. Bramka wejściowa: T04; porównanie predykcji i identyfikacji parametrów na syntetycznych blokach, nie kwalifikacja konstruktów. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
 
 | Etap | Czynność i kryterium odbioru | Zależność / stan |
 | --- | --- | --- |
@@ -59,4 +59,6 @@ Decyzja T02 (2026-12-13): porządkowe modele czynnikowe, marginalny score na now
 
 **Wybór: metodologiczny artykuł psychometryczny o identyfikowalności i inwariancji.** Zamiast kosztownego badania nowych uczestników (i dublowania CA), użyć symulacji; ewentualne badanie online tylko po pełnej kwalifikacji. Wkład: porównanie itemwise marginal log-score i whole-person-block marginal log-score; przy tych samych marginaliach pozycji tylko rozkład wspólny zawiera informację o zależności i liczbie czynników. Wynik przy ρ=0,95 był bliski zeru, a null dawał 4/6 dodatnich wyników, więc znak nie wystarcza. Dopasować rzeczywiście nieznane progi/ładunki w obu modelach na tych samych odpowiedziach, holdout całych osób 70/30, sparowany bootstrap, praktyczna strefa nierozstrzygalności ustalona przed wynikami; rho 0,5/0,8/0,95, null oraz DIF/lokalna zależność/braki. Kwalifikacyjny ekran N40/100/200/400, zwiększenie replik tylko ze względu na MCSE; nie uznawać N400 za potrzebną empiryczną próbę. H2 wymaga kotwic i pokrycia. Zmiana rodzaju pracy jawna przed końcowym eksperymentem; CA i hipoteza konstruktu pozostają oddzielne. [ADEMP](https://doi.org/10.1002/sim.8086), [inwariancja ordinalna](https://doi.org/10.1007/s11336-016-9506-0).
 
-Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
+Rewizja zakresu wdrożona 2026-12-24 na polecenie właściciela, przed nowymi symulacjami. Pierwotny plan empiryczny DEFER; bramki T/PUB utrzymane. Koszt publikacji sprawdzić w PUB1.
+
+**Rozliczenie recenzji #232 (24.12):** [P06 P2/P3](https://github.com/MatPomGit/arc-neuro/pull/232#issuecomment-8030612726). Pełny niezależny blok jest głównym targetem; masked-score oddzielny, O_i=∅ bez wyniku, MNAR nie jest warunkowym log-score. Lokalizacja: średnia referencyjna zero bez interceptu, skala jednostkowa i znak kotwicy; DIF na niekotwiczonej pozycji przy dwóch inwariantnych pozycjach na czynnik. Kontrola równych marginaliów i różnej zależności (równe progi/ładunki/średnie, różna korelacja), predykcja odrębna od odzyskania parametrów. Nowy benchmark NOT_RUN; CA/empiryka DEFER, T02 PARTIAL.

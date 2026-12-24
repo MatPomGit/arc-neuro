@@ -1,31 +1,29 @@
-# Summary of existing sections at ffeace87c2c8129682979bc534402c6920434bbf: 01_scope_methods.
-# Hypothesis labels in this summary are local; source hypotheses and freezes remain authoritative.
-# Null means unresolved or not representable as a single endpoint in this summary.
 {
   "schema_version": 1,
   "paper_id": "MSC-ATTACH-P04",
-  "study_type": "empirical",
-  "research_question": "Czy zamrożona miara regulacji relacyjnej przewiduje późniejsze naturalne działania ponad cechy, kontekst i okazję?",
+  "study_type": "simulation",
+  "research_question": "W jakich warunkach selektywne braki zniekształcają osobową różnicę Brier, a ważenie MAR odtwarza pełne odniesienie?",
   "hypotheses": [],
   "design": {
-    "type": "Pilotaż ekologiczny, następnie niezależne prospektywne pomiary powtarzane bez manipulacji relacją.",
-    "unit_of_analysis": "Uczestnik lub para jako grupa podziału; pomiary zagnieżdżone",
-    "population": "Dorośli",
+    "type": "Benchmark MCAR/MAR/MNAR i jitter; niezależne pełne osoby referencyjne bez maskowania. Główny scenariusz: O i m_i znane niezależnie od R, R oznacza wspólną obserwowalność obu kolejnych promptów.",
+    "unit_of_analysis": "Niezależna osoba syntetyczna",
+    "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Późniejsze inicjowanie działania relacyjnego",
-      "unit": null,
-      "definition": "Binarne inicjowanie w kwalifikowanym oknie 1–4 h, warunkowo względem okazji; Delta_B bazowy minus rozszerzony, równe wagi osób; cel 0,01."
+      "name": "Błąd estymatora Delta_B względem kompletnego odniesienia",
+      "unit": "różnica Brier",
+      "definition": "Warunkowa względem ustalonej pary prognoz różnica Brier na pełnych oknach z okazją, równa waga wszystkich osób z m_i>0. HT dzieli przez pełny n_+, także osoby bez obserwowanych okien; complete-case ogranicza się do osób obserwowanych."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Rozdzielić predykcję międzyosobniczą i sekwencje wewnątrzosobnicze; grupowy holdout osób/par, odrębna walidacja czasowa znanych osób."
+      "HT z prawdopodobieństwem wspólnej obserwowalności dwóch promptów, estymowanym tylko w treningu; pełne O/m_i niezależne od R; osoba bez obserwacji wnosi zero do HT. Braki O i MNAR osobno: bounds/wrażliwość.",
+      "Coverage względem niezależnego conditional reference; błąd I rodzaju tylko gdy górna granica błędu MC reference <=0, nierozstrzygnięte osobno. Bootstrap całych osób z ustalonymi prognozami i wagami; N100–500 ×100, potwierdzające komórki >=1000."
     ],
-    "validation": "Wybrano prospektywne ESM 14 dni × 4, scenariusz 300 + 20 do kwalifikacji; warunkowe na niezależnym potwierdzeniu skali M03; bez zmian skali na zbiorze końcowym; nie wnioskować o przyczynowości."
+    "validation": "Prospektywna rewizja 2026-12-24; dotychczasowa diagnostyka nie kwalifikuje metody. Projekty empiryczne pozostają DEFER; brak danych ludzkich, nowe badania wymagają odrębnej decyzji."
   },
   "evidence": {
     "empirical_results": "not_available",

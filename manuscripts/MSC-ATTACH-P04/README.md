@@ -1,10 +1,10 @@
-# MSC-ATTACH-P04 — Badanie podłużne predykcji zachowania w relacjach
+# MSC-ATTACH-P04 — Predykcja czasowa zachowania w relacjach przy selektywnych brakach danych
 
 **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
 
 **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PLANNED`.
 
-Manuskrypt planowanego badania podłużnego. [Plan pomiarowy](human_study/measurement_plan.md), [projekt ESM](human_study/online_esm_blueprint.md), [plan wyników](RESULTS_PLAN.md). Wymaga uprzedniej walidacji skali P03; brak danych ludzkich.
+Benchmark metodologiczny predykcji czasowej ΔB przy selektywnych brakach; porównanie complete-case i wag MAR na niezależnym pełnym odniesieniu syntetycznym. Pierwotne badanie empiryczne odroczono; jego dokumentacja pozostaje dostępna w [human_study](human_study/measurement_plan.md).
 
 [Manuskrypt lub szkic](main.tex) · [Karta badania](study.md) · [Metadane](paper.json).
 
