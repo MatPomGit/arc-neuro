@@ -1,6 +1,6 @@
 # T01–T02: kodowanie założeń i uzasadnień
 
-Wersja 0.1.1, 2026-12-13. Właściciel naukowy: Mateusz Pomianek. Projekt prospektywny; protokół niezamrożony, bez danych uczestników i zgody na rekrutację.
+Wersja 0.1.2, 2026-12-24. Właściciel naukowy: Mateusz Pomianek. Projekt prospektywny; protokół niezamrożony, bez danych uczestników i zgody na rekrutację.
 
 ## T01. Macierz dowodów i decyzja
 
@@ -35,6 +35,8 @@ Odróżniać twierdzenie błędne od pominięcia; błędna przesłanka nie otrzy
 | Spójność inferencyjna | Wniosek bez związku z przesłankami | Związek częściowy | Poprawny jawny tok rozumowania |
 | Wykorzystanie dowodów | Brak podstaw | Podstawy niepełne | Właściwe i wystarczające podstawy |
 | Ograniczenia | Pominięcie istotnych ograniczeń | Częściowe rozpoznanie | Adekwatne warunki i ograniczenia |
+
+W banku [task_bank.json](task_bank.json) C01 i C02 mają po dwie atomowe przesłanki: każdą kodować niezależnie (jedna ujawniona daje A=1 przy K=2). Nie dzielić punktu 1 na ułamki. Poprawna alternatywna strategia lub wystarczający dowód wykonalności wybranej opcji nie wymaga wyliczania wszystkich odrzuconych opcji. W I02 dopuszczalne jest zarówno preferowanie komunikatu biblioteki, jak i wstrzymanie decyzji do weryfikacji oficjalnego źródła; status czwartku musi pozostać niepotwierdzony. W D01 wybór A oceniać niezależnie od uogólnienia na szkołę (ostatni wymiar). Trafność dotyczy merytorycznego wniosku, spójność reguły rozumowania, dowody wystarczających danych, ograniczenia granic wniosku. Nie przenosić automatycznie pojedynczego błędu na wszystkie wymiary. Brak lub pominięcie całego uzasadnienia: NA, nie Q=0. Udzielona odpowiedź bez podstaw może mieć 0 w adekwatnym wymiarze, również przy poprawnym wniosku.
 
 Q = suma czterech ocen (0–8), bez imputacji. Zadania projektować tak, aby wszystkie cztery wymiary były stosowalne. Nie oceniać stylu, długości, ortografii ani samej zgodności odpowiedzi z AI. Rubryka i wagi równe stanowią propozycję do oceny treściowej, nie zwalidowaną skalę.
 

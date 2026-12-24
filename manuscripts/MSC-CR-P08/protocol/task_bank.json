@@ -1,0 +1,287 @@
+{
+  "status": "PROSPECTIVE_UNQUALIFIED",
+  "tasks": [
+    {
+      "id": "I01",
+      "domain": "informacja",
+      "task": "Szkolna gazetka twierdzi, że nowa metoda nauki poprawia wyniki wszystkich uczniów. Podaje wyniki pięciu ochotników, którzy sami wybrali metodę. Czy twierdzenie jest uzasadnione?",
+      "strategies": [
+        "Ocena reprezentatywności",
+        "ocena projektu porównawczego"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Samodobór ochotników nie uzasadnia reprezentatywności próby",
+          "paraphrases": [
+            "ochotnicy mogą różnić się od pozostałych uczniów"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Nie podano porównania pozwalającego oddzielić efekt metody od innych przyczyn",
+          "paraphrases": [
+            "nie da się oddzielić wpływu metody od innych czynników"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Uogólnia na wszystkich",
+          "Odrzuca uogólnienie bez rozróżnienia próby i populacji",
+          "Odrzuca uogólnienie oraz przypisanie efektu metodzie"
+        ],
+        "spojnosc": [
+          "Traktuje obserwację jako dowód przyczynowy",
+          "Wyjaśnia tylko jeden problem projektu",
+          "Łączy samodobór i brak porównania z ograniczeniem wniosku"
+        ],
+        "dowody": [
+          "Nie przywołuje danych",
+          "Wskazuje pięciu ochotników albo brak porównania",
+          "Wskazuje oba fakty"
+        ],
+        "ograniczenia": [
+          "Nie dostrzega ograniczeń",
+          "Wskazuje ogólną niepewność",
+          "Ogranicza wniosek do obserwacji i wskazuje potrzebę porównania"
+        ]
+      }
+    },
+    {
+      "id": "I02",
+      "domain": "informacja",
+      "task": "Dwa komunikaty o zamknięciu biblioteki: anonimowy wpis z poniedziałku mówi o zamknięciu przez cały tydzień; aktualny komunikat biblioteki z wtorku informuje o zamknięciu w środę, ale nie podaje informacji o czwartku. Który przyjąć przy planowaniu czwartku?",
+      "strategies": [
+        "Porównanie źródeł",
+        "porównanie aktualności i zakresu"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Źródło odpowiedzialne za godziny otwarcia ma większą wiarygodność niż anonimowy wpis",
+          "paraphrases": [
+            "biblioteka jest bardziej kompetentnym źródłem informacji o własnych godzinach"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Brak informacji o czwartku nie jest potwierdzeniem otwarcia",
+          "paraphrases": [
+            "milczenie o czwartku nie dowodzi, że będzie otwarte"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Uznaje otwarcie lub zamknięcie w czwartek za pewne",
+          "Wybiera bardziej wiarygodne źródło, ale pomija status czwartku",
+          "Uznaje status czwartku za niepotwierdzony i preferuje źródło oficjalne lub sprawdzenie go przed decyzją"
+        ],
+        "spojnosc": [
+          "Wnioskuje o czwartku wyłącznie ze środy",
+          "Rozpoznaje wiarygodność albo brak informacji o czwartku",
+          "Łączy wiarygodność i zakres informacji z brakiem podstaw do rozstrzygnięcia czwartku"
+        ],
+        "dowody": [
+          "Nie wskazuje informacji z komunikatów",
+          "Wskazuje jeden istotny fakt",
+          "Wskazuje oficjalne źródło i pominięcie czwartku lub równoważne wystarczające podstawy"
+        ],
+        "ograniczenia": [
+          "Nie dostrzega niepewności",
+          "Dopuszcza zmianę informacji",
+          "Proponuje sprawdzenie aktualnych godzin czwartkowych"
+        ]
+      }
+    },
+    {
+      "id": "D01",
+      "domain": "dane",
+      "task": "W klasie A 12 z 20 uczniów wybrało rower, w B 15 z 30. W której klasie większa część uczniów wybrała rower? Czy wynik opisuje całą szkołę?",
+      "strategies": [
+        "Procenty",
+        "porównanie iloczynów krzyżowych"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Porównanie udziałów wymaga uwzględnienia mianowników",
+          "paraphrases": [
+            "trzeba porównać ułamki a nie same liczby"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Wynik dwóch klas nie uzasadnia wniosku o całej szkole",
+          "paraphrases": [
+            "pozostałe klasy mogą mieć inne proporcje"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Wybiera B lub nie rozstrzyga",
+          "Wybiera A, lecz podaje błędne lub sprzeczne uzasadnienie",
+          "Wybiera A, bez błędnych twierdzeń o porównaniu udziałów"
+        ],
+        "spojnosc": [
+          "Porównuje wyłącznie liczniki",
+          "Poprawnie oblicza tylko jedną proporcję",
+          "Porównuje udziały metodą procentów lub równoważnym rozumowaniem"
+        ],
+        "dowody": [
+          "Nie podaje danych ani obliczeń",
+          "Podaje częściowe obliczenie",
+          "Podaje 60% i 50% lub równoważne porównanie"
+        ],
+        "ograniczenia": [
+          "Uogólnia na szkołę lub pomija drugie pytanie",
+          "Wyraża niepewność bez uzasadnienia",
+          "Wskazuje brak danych pozostałych klas"
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "domain": "dane",
+      "task": "W poniedziałek zmierzono temperaturę o 8:00 (10°C), we wtorek o 14:00 (16°C). Czy można stwierdzić, że wtorek był ogólnie cieplejszy?",
+      "strategies": [
+        "Ocena porównywalności",
+        "rozróżnienie pomiaru i średniej dobowej"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Różnica godzin pomiaru może wyjaśniać różnicę temperatur",
+          "paraphrases": [
+            "pora dnia może odpowiadać za różnicę odczytów"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Pojedyncze odczyty nie identyfikują średniej dobowej",
+          "paraphrases": [
+            "z jednego odczytu nie znamy średniej dnia"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Uznaje wtorek za cieplejszy w całej dobie",
+          "Odrzuca wniosek bez wyjaśnienia",
+          "Rozróżnia wyższy odczyt i nieustaloną temperaturę dobową"
+        ],
+        "spojnosc": [
+          "Ignoruje godziny pomiaru",
+          "Wskazuje różne godziny bez konsekwencji",
+          "Wyjaśnia, dlaczego różne godziny i pojedyncze pomiary nie wystarczają"
+        ],
+        "dowody": [
+          "Nie przywołuje odczytów",
+          "Przywołuje część danych",
+          "Podaje oba odczyty z godzinami"
+        ],
+        "ograniczenia": [
+          "Nie wskazuje ograniczeń",
+          "Proponuje więcej pomiarów bez sprecyzowania",
+          "Proponuje porównywalne pomiary lub pomiary całodobowe"
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "domain": "decyzja",
+      "task": "Na wycieczkę trzeba wybrać jeden autobus dla 28 osób, budżet 600 zł. A: 30 miejsc, 580 zł; B: 25 miejsc, 450 zł; C: 32 miejsca, 650 zł. Który wybrać?",
+      "strategies": [
+        "Eliminacja niespełniających warunków",
+        "tabela wykonalności"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Wybrany autobus musi pomieścić wszystkie 28 osób",
+          "paraphrases": [
+            "minimum 28 miejsc w jednym autobusie"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Cena wybranego autobusu nie może przekroczyć 600 zł",
+          "paraphrases": [
+            "maksymalnie 600 zł"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Wybiera B lub C",
+          "Wybiera A, ale błędnie opisuje któryś warunek",
+          "Wybiera A bez błędnej oceny wykonalności"
+        ],
+        "spojnosc": [
+          "Nie uzasadnia wyboru lub stosuje błędną regułę",
+          "Weryfikuje tylko jeden warunek",
+          "Łączy oba warunki w poprawnym dowodzie wykonalności A"
+        ],
+        "dowody": [
+          "Nie przywołuje danych ani równoważnego porównania",
+          "Przywołuje dane dotyczące jednego warunku",
+          "Podaje wystarczające dane dla obu warunków, nie musi omawiać B i C"
+        ],
+        "ograniczenia": [
+          "Dopuszcza przekroczenie limitów",
+          "Uwzględnia tylko jeden limit",
+          "Uwzględnia jeden autobus, pojemność i budżet"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "domain": "decyzja",
+      "task": "Projekt wymaga co najmniej 40 minut pracy bez przerwy i oddania do 15:00. Sala A dostępna 14:10–14:45, B 14:00–14:50, C 14:30–15:20. Którą salę wybrać?",
+      "strategies": [
+        "Obliczenie dostępnego czasu przed terminem",
+        "eliminacja"
+      ],
+      "premises": [
+        {
+          "id": "P1",
+          "text": "Potrzebne jest co najmniej 40 minut ciągłej dostępności sali",
+          "paraphrases": [
+            "40 minut bez przerwy"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Do dostępnego czasu zalicza się tylko okres przed 15:00",
+          "paraphrases": [
+            "czas po piętnastej nie zalicza się do dostępnego czasu"
+          ]
+        }
+      ],
+      "q": {
+        "trafnosc": [
+          "Wybiera A lub C",
+          "Wybiera B, ale błędnie opisuje dostępny czas",
+          "Wybiera B bez błędnej oceny wykonalności"
+        ],
+        "spojnosc": [
+          "Nie uzasadnia wyboru lub stosuje błędną regułę",
+          "Sprawdza tylko długość albo termin",
+          "Poprawnie łączy ciągły czas z terminem dla B"
+        ],
+        "dowody": [
+          "Nie podaje danych czasowych",
+          "Podaje tylko część potrzebnych danych",
+          "Wskazuje wystarczający przedział dla B, nie musi porównywać wszystkich sal"
+        ],
+        "ograniczenia": [
+          "Dopuszcza pracę po terminie lub przerwy",
+          "Uwzględnia tylko jedno ograniczenie",
+          "Uwzględnia ciągłość i zakończenie do 15:00"
+        ]
+      }
+    }
+  ]
+}
