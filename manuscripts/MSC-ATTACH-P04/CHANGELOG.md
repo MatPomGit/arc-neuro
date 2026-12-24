@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-12-22: rozwinięcie manuskryptu
 
 Uzupełniono podstawy teoretyczne, abstrakt, operacjonalizację, formalny Delta_B, modele porównawcze, ESM, selekcję okazji i niepewność. Przeniesiono do tekstu metodologię istniejącego planu human_study/measurement_plan.md bez zmiany protokołu, statusu T02, zgód lub dowodów. Zweryfikowano dane bibliograficzne Pusch i in. (wersja zeszytowa 2023).
+
+## 2026-12-24: prospektywna zmiana zakresu
+
+Benchmark metodologiczny predykcji czasowej ΔB przy selektywnych brakach; porównanie complete-case i wag MAR na niezależnym pełnym odniesieniu syntetycznym. Zachowano pierwotne protokoły, dowody diagnostyczne, status naukowy i bramki. Bez nowych wyników lub zgód.

@@ -9,3 +9,7 @@ The CA pilot already owns initial measure comprehension and ESM feasibility, and
 - [ ] P1 GO only if an independent estimand and sufficient sample/power remain; otherwise include findings in CA/M03/M04.
 
 **Do not expand human recruitment now.** Continue M01/M02 and necessary H1/CA readiness gates while evaluating method novelty. No new journal targets asserted.
+
+## 2026-12-24: methodological scope
+
+The empirical proposal above remains deferred. The current manuscript compares itemwise and block marginal predictive scores in ordinal simulations with unknown fitted parameters and equal response blocks. CA is unchanged. The final simulation configuration, practical indifference and checks must be frozen before execution. No participant data or new recruitment are required.

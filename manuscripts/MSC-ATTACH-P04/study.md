@@ -1,19 +1,17 @@
-# MSC-ATTACH-P04 — Badanie podłużne predykcji zachowania w relacjach
+# MSC-ATTACH-P04 — Predykcja czasowa zachowania w relacjach przy selektywnych brakach danych
 
 **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
 
 ## Projekt badania
 
-**Przedmiot:** Badanie podłużne predykcji zachowania w relacjach.
+Benchmark metodologiczny predykcji czasowej ΔB przy selektywnych brakach; porównanie complete-case i wag MAR na niezależnym pełnym odniesieniu syntetycznym.
 
-- **Proponowany wynik główny:** Delta_B: przyrost trafności predykcyjnej Brier w nowych osobach, warunkowo względem okazji; ESM 14 dni × 4, scenariusz 300 + 20 do symulacji i pilotażu, po kwalifikacji M03. [Plan](human_study/measurement_plan.md).
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-- **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+- **Metodologia:** osobowy holdout 70/30, zamrożone prognozy, niezależne kompletne okna z okazją, ocena błędu/coverage i selekcji; MAR tylko przy identyfikowalności, MNAR wrażliwość.
+- **Status:** dotychczasowe diagnostyki nie kwalifikują metody. Pełny benchmark prospektywny. Oryginalny projekt empiryczny DEFER, bez zmiany protokołu i zgód.
 
 ## Stanowisko badawcze
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Dotyczy wyłącznie odroczonego projektu empirycznego, nie benchmarku.
 
 ## Aplikacje
 

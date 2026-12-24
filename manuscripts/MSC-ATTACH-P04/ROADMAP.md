@@ -2,16 +2,16 @@
 
 ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności. Nie przyznaje nowych zgód.
 
-Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. 
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Zdefiniować lag, estymand sprzężenia, zakłócenia, częstotliwość pomiaru i granice identyfikacji. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO wyłącznie dla T02 syntetycznego) |
 | T02 | Porównać legalne zbiory wtórne; symulować braki i wrażliwość. Nowe ESM tylko po decyzji naukowej i zgodach. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (smoke 20/20 na scenariusz oraz 240/240 replik diagnostycznych; kwalifikacja otwarta) |
-| T03 | Ocenić predykcję poza próbą i przewidywania konkurencyjnych modeli; raportować ograniczenia inferencji. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
+| T03 | Ocenić odzyskanie pełnego ΔB, bias, pokrycie i stabilność pod selekcją; raportować ograniczenia inferencji. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, przygotować prospektywną rewizję zakresu na benchmark metodologiczny, następnie ekran N=100–500 przy harmonogramie referencyjnym (100 replik na komórkę) i niezależnym odniesieniu. Oryginalny ESM odroczony; nie zmieniać bramek i zgód.
+Następne zadanie: T02, ekran N=100–500 × 100 z niezależnym pełnym odniesieniem i porównaniem complete-case/MAR. Pierwotne ESM DEFER.
 
 ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 
@@ -40,7 +40,7 @@ Decyzja projektowa 2026-12-13: wybrano warunkowo ESM zamiast niezgodnych danych 
 
 ## Ścieżka publikacyjna do zgłoszenia
 
-**Zakres:** badanie podłużne. Bramka wejściowa: T04; kwalifikacja pomiaru, próby i lagów; rozdzielone dane, predykcja i niepewność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+**Zakres:** benchmark metodologiczny predykcji przy selektywnych brakach. Bramka wejściowa: T04; kwalifikacja pomiaru, próby i lagów; rozdzielone dane, predykcja i niepewność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
 
 | Etap | Czynność i kryterium odbioru | Zależność / stan |
 | --- | --- | --- |
@@ -73,4 +73,4 @@ Przy zerowym efekcie dodatnie odrzucenia 0/20 w pięciu scenariuszach i 1/20 w M
 
 **Wybór: metodologiczny benchmark predykcji czasowej przy selektywnych brakach; pierwotne badanie ESM wstrzymać.** Porównanie 5 wtórnych zbiorów nie wykazało zgodności M03/O1/Y1 i lag 1–4 h; 240 symulacji wykazało szerokości CI ok. 0,018–0,023 i zmianę rozpowszechnienia Y pod MNAR. Alternatywy to poszukiwanie pełnego legalnego zbioru albo nowy ESM, kosztowne i zależne od kwalifikacji M03. Przy jawnej prospektywnej rewizji rodzaju pracy porównać complete-case ΔB na unseen people z MAR weighting (wagi tylko z treningu, sprawdzić positivity), na tych samych kompletnych oknach niezależnej populacji syntetycznej; osobny dwustopniowy model szansy okazji/działania tylko dla odrębnego estymandu wszystkich okien. MNAR: granice/wrażliwość, nie pozorna korekta. Ekran N=100–500×100, ≥1000 replik tylko dla uprzednio wybranych scenariuszy null/praktycznego Δ=0,01/reference/adverse i właściwego pokrycia. Publikować metodę/ograniczenia, nie efekt relacji; brak walidacji M03 i ESM. [ADEMP](https://doi.org/10.1002/sim.8086), [proper scoring](https://doi.org/10.1198/016214506000001437).
 
-Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
+Rewizja zakresu wdrożona 2026-12-24 na polecenie właściciela, przed nowymi symulacjami. Pierwotny plan empiryczny DEFER; bramki T/PUB utrzymane. Koszt publikacji sprawdzić w PUB1.

@@ -1,9 +1,9 @@
-# MSC-ATTACH-P06 — Rozdzielność bliskości i autonomii w różnych kontekstach
+# MSC-ATTACH-P06 — Identyfikowalność modeli porządkowych bliskości i autonomii
 
 **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
 
 **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_REVIEW`.
 
-[Propozycja badawcza](research-proposal.md), [protokół pilotażu](protocol/protocol.md), [plan analizy](protocol/analysis_reporting_plan.md), [bramki przed zbieraniem danych](protocol/precollection_checklist.md). Pilotaż nie jest niezależnym badaniem potwierdzającym; brak danych ludzkich.
+Symulacyjne porównanie marginalnej predykcji pojedynczych odpowiedzi i wspólnych bloków modeli porządkowych; bez walidacji konstruktu. Pierwotne badanie empiryczne odroczono; jego dokumentacja pozostaje dostępna w [protokole CA](protocol/protocol.md).
 
 [Manuskrypt lub szkic](main.tex) · [Karta badania](study.md) · [Metadane](paper.json).

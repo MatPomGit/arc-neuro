@@ -1,19 +1,17 @@
-# MSC-ATTACH-P06 — Rozdzielność bliskości i autonomii w różnych kontekstach
+# MSC-ATTACH-P06 — Identyfikowalność modeli porządkowych bliskości i autonomii
 
 **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_REVIEW`.
 
 ## Projekt badania
 
-**Przedmiot:** Rozdzielność bliskości i autonomii w różnych kontekstach.
+Symulacyjne porównanie marginalnej predykcji pojedynczych odpowiedzi i wspólnych bloków modeli porządkowych; bez walidacji konstruktu.
 
-- **Proponowany wynik główny:** Różnica marginalnego log-score modeli jedno- i dwuczynnikowego na odłożonych osobach, z całkowaniem po czynnikach latentnych. Szczegóły main.tex i study.yaml.
-- **Zakres i odrębność:** P06 dotyczy pomiarowej rozdzielności bliskości i dobrowolności w sytuacjach, nie dynamiki stanu/celu P01; pilotaż CA osobno.
-- **Metodologia:** osiem winiet 2 × 2 × 2, porządkowe modele 1/2 czynników, rozłączność osób 70/30, marginalna predykcja bloku, bootstrap osób, inwariancja i kontrasty H2 po kotwiczeniu. Symulacja korelacji, DIF, braków i fałszywego wyboru; 400+20 kandydacko, bez zmiany osobnego CA (12–18 wywiadów i 24 ESM). Nie uzyskano wyników.
-- **Powiązane MSC:** `MSC-ATTACH-P01`.
+- **Metodologia:** syntetyczne winiety 2×2×2; modele 1/2 czynników z nieznanymi parametrami, whole-person holdout, porównanie itemwise/block, kwadratura, null, DIF, braki i korelacje 0,5/0,8/0,95.
+- **Status:** dotychczasowe diagnostyki nie kwalifikują metody. Pełny benchmark prospektywny. Oryginalny projekt empiryczny DEFER, bez zmiany protokołu i zgód.
 
 ## Stanowisko badawcze
 
-**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+**`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Dotyczy wyłącznie odroczonego projektu empirycznego, nie benchmarku.
 
 ## Aplikacje
 

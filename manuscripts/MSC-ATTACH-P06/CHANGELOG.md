@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 1.1.0 — 2026-12-22
 
 Rozwinięto teorię, model odpowiedzi porządkowej, wyniki predykcyjne i zasady inwariancji; uzupełniono opis istniejącego CA bez zmiany protokołu. Bez nowych danych i wyników.
+
+## 2026-12-24: prospektywna zmiana zakresu
+
+Symulacyjne porównanie marginalnej predykcji pojedynczych odpowiedzi i wspólnych bloków modeli porządkowych; bez walidacji konstruktu. Zachowano pierwotne protokoły, dowody diagnostyczne, status naukowy i bramki. Bez nowych wyników lub zgód.

@@ -1,6 +1,6 @@
-# M04: prospective longitudinal results plan
+# M04: deferred empirical results plan
 
-No results exist. All outcomes require separately frozen design and evidence provenance.
+No human results exist. The table below applies only to the deferred empirical protocol. All outcomes require separately frozen design and evidence provenance.
 
 | Output | Required content |
 |---|---|
@@ -14,3 +14,7 @@ No results exist. All outcomes require separately frozen design and evidence pro
 | Figure 3 | Secondary observed trajectories/uncertainty, private data never released as identifying traces |
 
 Omit an unadopted optional module instead of filling it with invented evidence. Negative incremental prediction, non-identifiable dynamics and inadequate feasibility are distinct reportable outcomes. No M03 factor-validation results or M02 generator-recovery matrices are primary M04 outputs.
+
+## Current methodological benchmark
+
+Report generator and seed ledger, paired complete-case/weighted estimates against complete-window reference, bias, coverage, width, null rejection, positivity and failed fits; distinguish known-opportunity simulations from missing opportunity. Compare MNAR bounds without claiming recovery. Prior 240 synthetic replications are diagnostics only.

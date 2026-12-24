@@ -1,31 +1,28 @@
-# Summary of existing sections at ffeace87c2c8129682979bc534402c6920434bbf: 01_scope_methods.
-# Hypothesis labels in this summary are local; source hypotheses and freezes remain authoritative.
-# Null means unresolved or not representable as a single endpoint in this summary.
 {
   "schema_version": 1,
   "paper_id": "MSC-ATTACH-P04",
-  "study_type": "empirical",
-  "research_question": "Czy zamrożona miara regulacji relacyjnej przewiduje późniejsze naturalne działania ponad cechy, kontekst i okazję?",
+  "study_type": "simulation",
+  "research_question": "W jakich warunkach selektywne braki zniekształcają osobową różnicę Brier, a ważenie MAR odtwarza pełne odniesienie?",
   "hypotheses": [],
   "design": {
-    "type": "Pilotaż ekologiczny, następnie niezależne prospektywne pomiary powtarzane bez manipulacji relacją.",
-    "unit_of_analysis": "Uczestnik lub para jako grupa podziału; pomiary zagnieżdżone",
-    "population": "Dorośli",
+    "type": "Symulacyjny benchmark MCAR/MAR/MNAR i jitter; niezależne osoby referencyjne bez maskowania.",
+    "unit_of_analysis": "Niezależna osoba syntetyczna",
+    "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Późniejsze inicjowanie działania relacyjnego",
-      "unit": null,
-      "definition": "Binarne inicjowanie w kwalifikowanym oknie 1–4 h, warunkowo względem okazji; Delta_B bazowy minus rozszerzony, równe wagi osób; cel 0,01."
+      "name": "Błąd estymatora Delta_B względem kompletnego odniesienia",
+      "unit": "różnica Brier",
+      "definition": "Różnica względem niezależnej kompletnej populacji, warunkowo względem okazji; równa waga osób."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Rozdzielić predykcję międzyosobniczą i sekwencje wewnątrzosobnicze; grupowy holdout osób/par, odrębna walidacja czasowa znanych osób."
+      "Complete-case i wagi MAR dopasowane w treningu; odrębne MNAR bounds, positivity, coverage i bias. N100–500 ×100, potwierdzające komórki >=1000."
     ],
-    "validation": "Wybrano prospektywne ESM 14 dni × 4, scenariusz 300 + 20 do kwalifikacji; warunkowe na niezależnym potwierdzeniu skali M03; bez zmian skali na zbiorze końcowym; nie wnioskować o przyczynowości."
+    "validation": "Prospektywna rewizja 2026-12-24; dotychczasowa diagnostyka nie kwalifikuje metody. Projekty empiryczne pozostają DEFER; brak danych ludzkich, nowe badania wymagają odrębnej decyzji."
   },
   "evidence": {
     "empirical_results": "not_available",
