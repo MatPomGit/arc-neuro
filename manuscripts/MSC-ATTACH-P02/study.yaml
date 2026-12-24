@@ -8,14 +8,14 @@
   "hypotheses": [],
   "design": {
     "type": "Simulation across P/PI/PID, context-only and autoregressive generators, with required ARX/state-space, nonlinear saturation and regime-switching extensions. Vary length, observation interval, measurement noise, missingness, feedback strength and clipping. Contiguous 60/20/20 development split; causal history crosses boundaries.",
-    "unit_of_analysis": "Independently generated trajectory.",
+    "unit_of_analysis": "Independent seed triad (fit, validation and final test) in the prospective design; individual trajectory in the historical development grid.",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
       "name": "Generating-family recovery probability",
-      "unit": "proportion of attempted independent trajectories",
+      "unit": "proportion of attempted independent seed triads",
       "definition": "Nominal family recovery with failures counted as unsuccessful; effective-order recovery reported separately."
     },
     "secondary": []
