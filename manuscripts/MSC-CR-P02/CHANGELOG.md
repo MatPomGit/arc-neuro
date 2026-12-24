@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 0.1.2 — 2026-12-22
 
 Rozwinięto teorię transferu i samodzielnego osądu, kandydackie zadania, H1/H2, estymand i analizę braków; plan symulacji. Bez danych i wyników.
+
+## 0.1.3 (2026-12-24)
+
+Uzupełniono porównanie z randomizowanym badaniem Contractor i Reyes (2026), odróżniając utrzymanie wiedzy tematycznej od transferu samodzielnego osądu. Protokołu i danych nie zmieniono.
