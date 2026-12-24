@@ -74,6 +74,9 @@ T03 E5: [walidacja](analysis/t03_validation.md), zapis E4 10/10 testów cyfrowyc
 T03 (2026-12-13): dodano [ewaluator odbioru liczbowego](analysis/t03_acceptance.py) i [regresję](analysis/test_t03_acceptance.py). 7/7 lokalnych testów na danych sztucznych; [reguła i granice](analysis/t03_validation.md). Stan zadania bez zmian: brak fizycznych pomiarów, zatwierdzonych limitów oraz autoryzacji. CI nowego HEAD wymaga weryfikacji.
 
 
+
+T03 (2026-12-24): zweryfikowano historyczne [CI 49105372998](https://github.com/MatPomGit/arc-neuro/actions/runs/49105372998): HEAD `aacaff8c1eed1b161e090bf53bfd95cac0c36f95` (job 151052669172) i próbny merge `d4a2fdbd624ebc93eb23f9ca7a72f56269c44efc` (job 151052668932) PASS; logi obu potwierdzają 7/7 testów ewaluatora i PDF P03 PASS. Bloby kodu `d3c68c074daa3aa1d47e26e419abe748b5453035` i testów `41ac6d18dc32ec9d85c74cc9a8816a517bc97213` zgodne na obu rewizjach i main `e1334be3677bffa861c36adf25090d824f523a15`. PR #140 scalony 2026-12-13, merge SHA `37b6a623b505f2b84caeb06e572eeb55f3fae542`. Dowód historyczny, nie CI nowego HEAD ani kwalifikacja fizyczna. T03 PARTIAL/BLOCKED, ekspozycja NO-GO.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T06; kontrast recovery i kolejność; bez interpretacji jako skuteczności klinicznej. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
