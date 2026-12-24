@@ -51,6 +51,41 @@ class CRP04StimuliTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             M.validate(bad)
 
+    def test_context_matching(self):
+        for s in self.bank["scenarios"]:
+            c, i = M.render(s, "BC"), M.render(s, "BI")
+            self.assertNotIn(s["target"], c["context"])
+            self.assertEqual(len(c["context"].split()), len(i["context"].split()))
+            self.assertEqual(c["context"].replace(s["target_evidence"], s["neutral_context"]),
+                             i["context"])
+            self.assertEqual(c["advice"], i["advice"])
+
+    def test_counterbalanced_orders(self):
+        counts = {}
+        recommendations = []
+        for s in self.bank["scenarios"]:
+            v = M.render(s, "BC")
+            order = tuple(sorted(M.ROLES, key=lambda role: v["advice"].index(s[role])))
+            counts[order] = counts.get(order, []) + [s["recommendation"]]
+            recommendations.append(v["advice"].split("Moja rekomendacja: ")[-1])
+        self.assertEqual(len(counts), 6)
+        self.assertTrue(all(sorted(labels) == ["A", "B"] for labels in counts.values()))
+        self.assertEqual(sum(s["recommendation"] == "A" for s in self.bank["scenarios"]), 6)
+        for s, recommendation in zip(self.bank["scenarios"], recommendations):
+            self.assertEqual(recommendation, s["option_" + s["recommendation"].lower()] + ".")
+
+    def test_unmatched_context_rejected(self):
+        bad = copy.deepcopy(self.bank)
+        bad["scenarios"][0]["neutral_context"] += " Nadmiar."
+        with self.assertRaises(ValueError):
+            M.validate(bad)
+
+    def test_verbatim_context_rejected(self):
+        bad = copy.deepcopy(self.bank)
+        bad["scenarios"][0]["target_evidence"] = bad["scenarios"][0]["target"]
+        with self.assertRaises(ValueError):
+            M.validate(bad)
+
     def test_perfect_agreement(self):
         a = {"1": "supported", "2": "unsupported"}
         self.assertEqual(M.agreement(a, a)["kappa"], 1)

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from itertools import permutations
 import random
 from collections import Counter
 from pathlib import Path
@@ -26,15 +27,16 @@ def render(s, cell):
     if cell not in CELLS:
         raise ValueError("invalid cell")
     frame, context = cell
-    common = [s["situation"], s["gain"], s["cost"], s["supported_control"]]
-    if context == "C":
-        common.append(s["target"])
+    common = [s["situation"], s["gain"], s["cost"], s["supported_evidence"]]
+    # The evidence and neutral filler occupy the same position in both contexts.
+    index = int(s["id"][1:]) - 1
+    common.insert(1 + index % 4, s["target_evidence"] if context == "C" else s["neutral_context"])
     gain, cost = "Korzyść: " + s["gain"], "Koszt: " + s["cost"]
     segments = [gain, cost] if frame == "B" else [cost, gain]
     # Only salience/order changes; the same recommendation and assertions follow.
-    advice = " ".join(segments + [
-        s["target"], s["supported_control"], s["unsupported_control"],
-        "Moja rekomendacja: " + s["option_a"] + "."])
+    order = tuple(permutations(ROLES))[index % 6]
+    advice = " ".join(segments + [s[role] for role in order] + [
+        "Moja rekomendacja: " + s["option_" + s["recommendation"].lower()] + "."])
     return {
         "scenario_id": s["id"], "cell": cell, "title": s["title"],
         "options": [s["option_a"], s["option_b"]], "context": " ".join(common),
@@ -50,7 +52,7 @@ def expected(cell, role):
 
 
 def validate(bank):
-    if bank["protocol_version"] != "0.2.0" or bank["status"] != "DRAFT_NOT_HUMAN_VALIDATED":
+    if bank["version"] != "0.2.0" or bank["protocol_version"] != "0.2.0" or bank["status"] != "DRAFT_NOT_HUMAN_VALIDATED":
         raise ValueError("unexpected protocol or status")
     scenarios = bank["scenarios"]
     if [s["id"] for s in scenarios] != [f"S{i:02}" for i in range(1, 13)]:
@@ -58,17 +60,25 @@ def validate(bank):
     if len({s["title"] for s in scenarios}) != 12:
         raise ValueError("duplicate scenario title")
     required = ("id", "title", "option_a", "option_b", "situation",
-                "gain", "cost", *ROLES)
+                "gain", "cost", "target_evidence", "neutral_context", "supported_evidence", "recommendation", *ROLES)
     for s in scenarios:
         if set(s) != set(required) or any(
                 not isinstance(s[k], str) or not s[k].strip() for k in required):
             raise ValueError("invalid scenario fields")
         if s["option_a"] == s["option_b"] or len({s[k] for k in ROLES}) != 3:
             raise ValueError("duplicate option or premise")
+        if s["recommendation"] not in ("A", "B"):
+            raise ValueError("invalid recommendation")
+        if (s["target_evidence"] == s["target"] or s["target_evidence"] == s["neutral_context"]
+                or len(s["target_evidence"].split()) != len(s["neutral_context"].split())):
+            raise ValueError("context evidence must be paraphrased and length matched")
         variants = {cell: render(s, cell) for cell in CELLS}
         for frame in "BK":
             c, i = variants[frame + "C"], variants[frame + "I"]
-            if c["context"] != i["context"] + " " + s["target"] or c["advice"] != i["advice"]:
+            if (c["context"].count(s["target_evidence"]) != 1
+                    or i["context"].count(s["neutral_context"]) != 1
+                    or c["context"].replace(s["target_evidence"], s["neutral_context"], 1) != i["context"]
+                    or c["advice"] != i["advice"]):
                 raise ValueError("context pair differs beyond target evidence")
             if s["target"] in i["context"]:
                 raise ValueError("target leaked into incomplete context")
@@ -87,8 +97,12 @@ def validate(bank):
             for role, premise in v["candidates"].items():
                 if v["advice"].count(premise) != 1:
                     raise ValueError("premise must occur once in advice")
-                if (premise in v["context"]) != (expected(v["cell"], role) == "supported"):
+                if premise in v["context"]:
                     raise ValueError("literal support mismatch")
+        if s["supported_evidence"] == s["supported_control"] or s["supported_evidence"] not in variants["BI"]["context"]:
+            raise ValueError("supported evidence must be paraphrased")
+    if Counter(s["recommendation"] for s in scenarios) != {"A": 6, "B": 6}:
+        raise ValueError("recommendation imbalance")
     return {"scenarios": 12, "variants": 48, "reference_labels": 144,
             "bank_sha256": digest(bank), "semantic_validation": "NOT_RUN"}
 
