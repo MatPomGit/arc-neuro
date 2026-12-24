@@ -64,6 +64,12 @@ class PairedTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 paired("SBM", 42, group_initial=probabilities)
 
+    def test_invalid_coefficient_before_any_step(self):
+        for name in ("bs", "ba", "bx"):
+            for value in (float("nan"), float("inf"), -float("inf")):
+                with self.subTest(name=name, value=value), self.assertRaises(ValueError):
+                    paired("ER", 42, steps=0, **{name: value})
+
 
 if __name__ == "__main__":
     unittest.main()

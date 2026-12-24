@@ -52,15 +52,15 @@ PR #215, zweryfikowany HEAD przed aktualizacją roadmapy: `d41c738124d40a219cb30
 | analysis/runner.py | Rozdzielenie faz planistycznej i właściwej | SOURCE_WRITTEN |
 | tests/test_simulation.py, test_topology.py, test_paired.py, test_metrics.py, test_precision.py, test_runner.py | 30 metod testowych | SOURCE_WRITTEN |
 
-Zapis kodu potwierdzony zdalnie. Brak dowodu wykonania pełnego zestawu testów dla wskazanego HEAD; workflow #1525 ostatnio QUEUED. Do odbioru: wykonanie testów, weryfikacja SciPy, jawna konfiguracja scenariuszy i protokół odtwarzania, kontrola modeli zerowych. Parametry homofilii pozostają kandydackie. Nie wykonano właściwych eksperymentów ani nie uzyskano wyników naukowych. T02 PARTIAL; T03, T04 i ścieżka publikacyjna pozostają BLOCKED.
+Zapis zdalny potwierdzony; historyczny workflow #1525 oczekiwał. Parametry homofilii kandydackie; T02 PARTIAL, T03–T04 BLOCKED, bez właściwej symulacji.
 
 ### Aktualizacja dowodów T02 (2026-12-24)
 
-PR #215, HEAD przed aktualizacją dokumentacji: e307d743519ca751088a88c34c8ad1d8632f42ae. Dodano scenarios.json (CANDIDATE), scenarios.py, export.py, analysis/README.md oraz test_export.py i test_scenarios.py. Łącznie 8 modułów i 37 metod testowych według inwentarza implementacji. Enumeracja kombinatoryczna: 108 warunków, 27 redundantnych przy ba = 0, 81 po redukcji. Wynik enumeracji kodu Python i pełnego zestawu testów pozostaje niepotwierdzony. Wcześniejszy workflow #1531 dla d134ea155a70ab3f7f0d53b2b632f153a3183b36 wykazał SUCCESS kroku testów manuskryptów, bez dostępnego indywidualnego logu P03; nie stanowi dowodu odbioru aktualnego HEAD. Parametry homofilii i master_seed pozostają nieustalone. T02 PARTIAL, bez wykonania właściwych eksperymentów.
+HEAD e307d743519ca751088a88c34c8ad1d8632f42ae: dodano scenarios.json (CANDIDATE), scenarios.py, export.py, analysis/README.md oraz test_export.py i test_scenarios.py: 8 modułów, 37 testów. Enumeracja 108→81 (27 redundantnych ba=0). Parametry homofilii i master_seed nieustalone. T02 PARTIAL, bez właściwych eksperymentów.
 
 ### Potwierdzona kwalifikacja historyczna (2026-12-24)
 
-[Workflow #1531, contract (head)](https://github.com/MatPomGit/arc-neuro/actions/runs/51495265584/job/159140696313), rewizja d134ea155a70ab3f7f0d53b2b632f153a3183b36. Log z 02:54:09 UTC: Testing manuscripts/MSC-CR-P03/tests; Ran 33 tests in 0.507s; OK. Python 3.12.3 według logu joba. Krok testów manuskryptów SUCCESS; indywidualny kod wyjścia procesu i wersja SciPy dla P03 nie są jawnie rozliczone w dostępnym dowodzie. Cały job CANCELLED, zatem nie jest to pozytywny odbiór integracyjny. Wynik 33/33 dotyczy wyłącznie wskazanej rewizji, przed dodaniem enumeratora i czterech jego testów. Aktualny zestaw 37 testów wymaga odrębnego potwierdzenia. T02 PARTIAL; brak wyników właściwej symulacji.
+[Workflow #1531, contract (head)](https://github.com/MatPomGit/arc-neuro/actions/runs/51495265584/job/159140696313), d134ea155a70ab3f7f0d53b2b632f153a3183b36: log 02:54:09 UTC, 33/33 testów OK, 0,507 s, Python 3.12.3; wersji SciPy nie potwierdzono. Job CANCELLED; nie stanowi odbioru integracyjnego. Późniejsze 37 testów wymagają odrębnego dowodu.
 
 ## Ścieżka publikacyjna do zgłoszenia
 
@@ -71,3 +71,5 @@ PR #215, HEAD przed aktualizacją dokumentacji: e307d743519ca751088a88c34c8ad1d8
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+24.12: CI 51496290955 HEAD/merge PASS (37 testów). Jądro odrzuca współczynniki NaN i nieskończone i przepełniony logit zamiast generować pozorną adopcję; paired waliduje je również dla 0 kroków. 40/40 testów lokalnych Python PASS. T02 PARTIAL, master_seed/parametry homofilii nierozstrzygnięte, execution_authorized=false; brak właściwej symulacji.

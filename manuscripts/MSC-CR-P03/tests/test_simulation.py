@@ -38,6 +38,17 @@ class KernelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             step([[]], [0], [0], [0], [1.0])
 
+    def test_nonfinite_coefficients(self):
+        args = ([[]], [0], [0], [0], [.4])
+        for name in ("b0", "bx", "bp", "ba", "bs"):
+            for value in (float("nan"), float("inf"), -float("inf")):
+                with self.subTest(name=name, value=value), self.assertRaises(ValueError):
+                    step(*args, **{name: value})
+
+    def test_overflowed_logit(self):
+        with self.assertRaisesRegex(ValueError, "Non-finite logit"):
+            step([[]], [1], [0], [0], [.4], b0=1e308, bp=1e308)
+
 
 if __name__ == "__main__":
     unittest.main()

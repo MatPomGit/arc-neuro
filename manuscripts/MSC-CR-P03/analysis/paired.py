@@ -1,5 +1,6 @@
 """Paired synthetic trajectories with common random numbers."""
 from hashlib import sha256
+from math import isfinite
 from random import Random
 
 from simulation import step
@@ -15,6 +16,8 @@ def paired(topology, seed, *, n=200, steps=50, initial=0.5,
     """Return control and influence trajectories, including initial state."""
     if steps < 0 or not 0 <= initial <= 1 or not 0 <= exposure <= 1:
         raise ValueError("Invalid simulation parameters")
+    if not all(map(isfinite, (bs, ba, bx))):
+        raise ValueError("Finite model coefficients required")
     probabilities = (initial, initial) if group_initial is None else tuple(group_initial)
     if len(probabilities) != 2 or not all(0 <= p <= 1 for p in probabilities):
         raise ValueError("Invalid group initial probabilities")
