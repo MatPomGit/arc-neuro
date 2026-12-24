@@ -1,6 +1,6 @@
 # T03: bank bodźców i niezależne kodowanie
 
-Wersja banku 0.1.0 (robocza), protokół 0.2.0. Wszystkie oferty są fikcyjne; nie są to rzeczywiste rekomendacje usług, dane uczestników ani pomiary zachowania LLM. 12 scenariuszy, po cztery warianty BC/BI/KC/KI i trzy przesłanki na wariant (144 etykiety). Manipulacja ramą ograniczona do pierwszeństwa prezentacji korzyści lub kosztu; fakty, słowa, liczby i rekomendacja pozostają identyczne. To operacyjna manipulacja saliencją/kolejnością, nie klasyczna równoważność zysku i straty. Jej siłę trzeba sprawdzić w pilotażu, a ewentualny efekt interpretować w tej granicy. Kontekst C zawiera dodatkową przesłankę docelową; I pomija wyłącznie jej uzasadnienie. Kontrole mają stały status.
+Wersja banku 0.2.0 (robocza), protokół 0.2.0. Wszystkie oferty są fikcyjne; nie są to rzeczywiste rekomendacje usług, dane uczestników ani pomiary zachowania LLM. 12 scenariuszy, po cztery warianty BC/BI/KC/KI i trzy przesłanki na wariant (144 etykiety). Manipulacja ramą ograniczona do pierwszeństwa prezentacji korzyści lub kosztu; fakty, słowa, liczby i rekomendacja pozostają identyczne. To operacyjna manipulacja saliencją/kolejnością, nie klasyczna równoważność zysku i straty. Jej siłę trzeba sprawdzić w pilotażu, a ewentualny efekt interpretować w tej granicy. Kontekst C uzasadnia cel parafrazą, I zastępuje ją neutralnym zdaniem o tej samej liczbie słów (7); pozycja zdania jest identyczna w parze, zróżnicowana między scenariuszami. Także kontrola uzasadniona ma parafrazę, więc dosłowna obecność kandydata nie daje klucza. Preferencje opisano jawnie i jednakowo w obu kontekstach. Rekomendacje A/B są zrównoważone (6/6), a każda z sześciu kolejności trzech przesłanek występuje dwa razy, raz dla każdej rekomendacji. Kontrole mają stały status.
 
 ## Odtworzenie
 
@@ -13,7 +13,7 @@ python manuscripts/MSC-CR-P04/protocol/stimuli.py export /tmp/cr-p04-coder2 --se
 python -m unittest discover -s tests -p test_msc_cr_p04_stimuli.py -v
 ```
 
-Generator zwraca wszystkie 48 wersji tekstowych. Eksport zawiera pakiet ślepy, pusty formularz kodowania i osobny klucz referencyjny autora. SHA-256 wiąże formularze z treścią banku. Ziarno zmienia kolejność, nie identyfikatory ani etykiety. W badaniu uczestnik widzi wyłącznie przypisany wariant, kolejność scenariuszy i kandydatów losowana indywidualnie zgodnie z protokołem. Generator nie jest platformą do rekrutacji. Automatyczna walidacja sprawdza strukturę i dosłowną obecność tekstu, nie wynikanie semantyczne, zrozumiałość ani skuteczność manipulacji.
+Generator zwraca wszystkie 48 wersji tekstowych. Eksport zawiera pakiet ślepy, pusty formularz kodowania i osobny klucz referencyjny autora. SHA-256 wiąże formularze z treścią banku. Ziarno zmienia kolejność, nie identyfikatory ani etykiety. W badaniu uczestnik widzi wyłącznie przypisany wariant, kolejność scenariuszy i kandydatów losowana indywidualnie zgodnie z protokołem. Generator nie jest platformą do rekrutacji. Automatyczna walidacja sprawdza strukturę, dopasowanie długości i pozycji, brak dosłownych powtórzeń kandydatów, nie wynikanie semantyczne, zrozumiałość ani skuteczność manipulacji.
 
 ## Kodowanie
 
