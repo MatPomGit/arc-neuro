@@ -1,3 +1,4 @@
+import itertools
 import unittest
 from trial_support import summarize
 
@@ -51,6 +52,40 @@ class SupportTests(unittest.TestCase):
         cells, _ = summarize(rows, ["g"], ["i", "j"])
         self.assertEqual(cells["g", 0]["persons"], 0)
         self.assertEqual(cells["g", 0]["baseline_proportion"], 1)
+
+    def test_missing_outcome_bounds(self):
+        rows = [("g", "p1", "i", 0, 1, 1),
+                ("g", "p2", "i", 0, 1, 0),
+                ("g", "p3", "i", 0, 1, None),
+                ("g", "p4", "i", 1, 1, None)]
+        cells, supported = summarize(rows, ["g"], ["i"])
+        self.assertAlmostEqual(cells["g", 1]["missing_lower"], 1/3)
+        self.assertAlmostEqual(cells["g", 1]["missing_upper"], 2/3)
+        self.assertIsNone(cells["g", 0]["missing_lower"])
+        self.assertFalse(supported)
+
+    def test_all_missing_is_not_support(self):
+        cells, supported = summarize([("g", "p", "i", 0, 1, None)], ["g"], ["i"])
+        self.assertIsNone(cells["g", 1]["proportion"])
+        self.assertEqual((cells["g", 1]["missing_lower"],
+                          cells["g", 1]["missing_upper"]), (0, 1))
+        self.assertFalse(supported)
+
+    def test_bounds_equal_enumeration(self):
+        for d in range(5):
+            for n in range(d + 1):
+                for m in range(5):
+                    rows = [("g", str(i), "i", 0, 1, f)
+                            for i, f in enumerate([1]*n + [0]*(d-n) + [None]*m)]
+                    c = summarize(rows, ["g"], ["i"])[0]["g", 1]
+                    if not d + m:
+                        self.assertIsNone(c["missing_lower"])
+                        self.assertIsNone(c["missing_upper"])
+                        continue
+                    completions = [(n + sum(z))/(d+m)
+                                   for z in itertools.product((0, 1), repeat=m)]
+                    self.assertEqual(c["missing_lower"], min(completions))
+                    self.assertEqual(c["missing_upper"], max(completions))
 
 
 if __name__ == "__main__":

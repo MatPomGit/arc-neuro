@@ -8,6 +8,8 @@ def summarize(rows, groups, bank):
     Baseline counts include all recorded initial decisions for each group/advice
     cell, irrespective of disagreement or final missingness. Group baseline
     accuracy uses the sum of these numerators divided by the summed denominators.
+    Missing-outcome bounds assign all missing discordant trials to 0 or 1.
+    They describe raw cell proportions, not standardized GLMM predictions.
     """
     groups, bank = set(groups), set(bank)
     if not groups or not bank:
@@ -41,10 +43,13 @@ def summarize(rows, groups, bank):
     result = {}
     for (g, a), (n, d, missing, persons, items) in cells.items():
         bn, bd = baseline[g, a]
+        total = d + missing
         result[g, a] = dict(numerator=n, denominator=d, missing=missing,
                             persons=len(persons), items=sorted(items),
                             coverage=len(items)/len(bank),
                             proportion=n/d if d else None,
+                            missing_lower=n/total if total else None,
+                            missing_upper=(n+missing)/total if total else None,
                             baseline_numerator=bn, baseline_denominator=bd,
                             baseline_proportion=bn/bd if bd else None)
     return result, all(c["denominator"] and c["coverage"] == 1 for c in result.values())
