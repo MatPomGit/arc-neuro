@@ -4,12 +4,12 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex). Stan ź
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Zweryfikować nowość publikacji metod oprogramowania i istniejące dowody zgodności PSD/mocy alfa ze SciPy w 18 syntetycznych przypadkach. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
-| T02 | Przypiąć wersje, parametry i tolerancje testów; rozszerzyć przypadki graniczne bez zmiany pierwotnego benchmarku. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | BLOCKED |
+| T01 | Zweryfikować nowość publikacji metod oprogramowania i istniejące dowody zgodności PSD/mocy alfa ze SciPy w 18 syntetycznych przypadkach. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | GO |
+| T02 | Przypiąć wersje, parametry i tolerancje testów; rozszerzyć przypadki graniczne bez zmiany pierwotnego benchmarku. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | NOT_VERIFIED |
 | T03 | Odtworzyć benchmark na niezależnym środowisku, raportować błędy i ograniczenia; nie deklarować kwalifikacji urządzeń, która należy do P02. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02 — odbiór protokołu i przypiętych zależności. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: utrzymać walidację oprogramowania i istniejący benchmark 18 przypadków; odrębna rozszerzona kontrola granic i niezależny replay/eksport BIDS. [Manuskrypt](main.tex). T01 do odbioru; nie odtwarzano benchmarku w tej iteracji ani nie kwalifikowano sprzętu.
 
@@ -36,3 +36,16 @@ Decyzja projektowa 2026-12-13: utrzymać walidację oprogramowania i istniejący
 | PUB1 | Zweryfikować Journal of Neuroscience Methods (warunkowy kandydat z istniejącego planu; ponowna weryfikacja): zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## Odbiór T01 — 24.12.2026
+
+Podstawa: `a7a6e2f5827d72950f629c5c98f7ea66f1b57eaa`. Kontrola statyczna CSV: 18 unikatowych konfiguracji (3 częstotliwości × 2 długości × 3 sygnały), maks. różnica PSD 3.979039320e−13, sześć zerowych przypadków z zerowym PSD i mocą alfa. Historyczny replay 22.12 opisany powyżej; nie wykonywano nowego replay. CSV nie zawiera osobnej kolumny błędu alfa.
+
+| Źródło | Zakres | Odrębność |
+| --- | --- | --- |
+| Welch (1967) | Estymacja PSD | Weryfikacja implementacji, nie nowy estymator |
+| Pernet i in. (2019) | EEG-BIDS | Wierność względem archiwum źródłowego |
+| Appelhoff i in. (2019) | MNE-BIDS | Kontrola eksportu względem źródła |
+| Delorme i in. (2021), DOI 10.1109/NER49283.2021.9441399 | Jakość i spójność EEG-BIDS | Porównanie próbek i treści zdarzeń ze źródłem; kontrolowane usterki |
+
+Dowody uzupełniające: [EDF](real-eeg-benchmark.json) — 32896 binów i 128 mocy alfa bez przekroczeń tolerancji; [BIDS](bids-semantics.json) — 7/7 usterek, 3/3 kontroli, 6 usterek bez błędów walidatora. Decyzja T01: GO dla przyrostowego wkładu metodologicznego, bez twierdzenia o absolutnej nowości. Ocena Delorme oparta na dostępnych opisach bibliograficznych i istniejącym manuskrypcie, bez niezależnego pełnotekstowego odbioru. Status PROPOSED, odbiór autora, wydanie źródła, T02–T04 i bramki publikacyjne pozostają odrębne.
