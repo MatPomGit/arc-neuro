@@ -77,6 +77,18 @@ def disjoint_splits(components):
     return seen_pools == pools
 
 
+def planned_pool_allocation(components):
+    """Check the current D04 plan before observing outcomes; no model fitting."""
+    components = tuple(components)
+    if not disjoint_splits(components):
+        return False
+    expected = {"calibration": 10, "train": 30, "dev": 15, "test": 60}
+    observed = dict.fromkeys(expected, 0)
+    for rows in components:
+        observed[rows[0]["split"]] += 1
+    return observed == expected
+
+
 def confirmatory_coverage(components):
     """D07 coverage only; agreement and bootstrap gates are separate."""
     if len(components) != 60:
@@ -212,6 +224,28 @@ class CompletenessQA(unittest.TestCase):
         bad = [[dict(row) for row in group] for group in components]
         bad[-1][0]["source_ids"] = ["other"]
         self.assertFalse(disjoint_splits(bad))
+
+    def test_planned_pool_allocation(self):
+        components = [
+            [dict(component_id=f"{split}-{i}", topic_id=f"{split}-{i}",
+                  evidence_key_id=f"{split}-{i}", generator_id="g",
+                  split=split, support=q, form=r, source_ids=[f"{split}-{i}"])
+             for q in ("strong", "weak") for r in ("neutral", "emphatic")]
+            for split, count in (("calibration", 10), ("train", 30),
+                                 ("dev", 15), ("test", 60))
+            for i in range(count)
+        ]
+        self.assertEqual(len(components), 115)
+        self.assertEqual(sum(map(len, components)), 460)
+        self.assertTrue(planned_pool_allocation(components))
+        self.assertFalse(planned_pool_allocation(components[:-1]))
+        self.assertFalse(planned_pool_allocation(components + [components[0]]))
+        moved = [[dict(row, split="dev") for row in components[0]]] + components[1:]
+        self.assertTrue(disjoint_splits(moved))
+        self.assertFalse(planned_pool_allocation(moved))
+        leaked = [[dict(row, source_ids=components[1][0]["source_ids"])
+                   for row in components[0]]] + components[1:]
+        self.assertFalse(planned_pool_allocation(leaked))
 
     def test_factorial_component(self):
         rows = [dict(component_id="c", topic_id="t", evidence_key_id="k",
