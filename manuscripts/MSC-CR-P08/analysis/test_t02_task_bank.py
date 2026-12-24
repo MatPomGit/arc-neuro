@@ -46,6 +46,16 @@ class TaskBankTest(unittest.TestCase):
         self.assertIn("nie podaje informacji o czwartku", task["task"])
         self.assertNotIn("tylko o środzie", task["task"])
         self.assertIn("status czwartku za niepotwierdzony", task["q"]["trafnosc"][2])
+        self.assertIn("sprawdzenie go przed decyzją", task["q"]["trafnosc"][2])
+
+    def test_decision_keys_are_atomic(self):
+        tasks = {t["id"]: t for t in self.tasks}
+        for task_id, expected in (("C01", ("28 osób", "600 zł")), ("C02", ("40 minut", "15:00"))):
+            task = tasks[task_id]
+            self.assertEqual(len(task["premises"]), 2)
+            for premise, target in zip(task["premises"], expected):
+                self.assertIn(target, premise["text"])
+            self.assertIn("nie musi", task["q"]["dowody"][2])
 
 if __name__ == "__main__":
     unittest.main()

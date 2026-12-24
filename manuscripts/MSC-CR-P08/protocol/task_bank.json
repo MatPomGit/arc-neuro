@@ -75,18 +75,18 @@
       "q": {
         "trafnosc": [
           "Uznaje otwarcie lub zamknięcie w czwartek za pewne",
-          "Preferuje komunikat biblioteki bez rozstrzygnięcia niepewności",
-          "Preferuje komunikat biblioteki, ale uznaje status czwartku za niepotwierdzony"
+          "Wybiera bardziej wiarygodne źródło, ale pomija status czwartku",
+          "Uznaje status czwartku za niepotwierdzony i preferuje źródło oficjalne lub sprawdzenie go przed decyzją"
         ],
         "spojnosc": [
           "Wnioskuje o czwartku wyłącznie ze środy",
-          "Uwzględnia źródło albo aktualność",
-          "Łączy źródło, aktualność i zakres czasowy"
+          "Rozpoznaje wiarygodność albo brak informacji o czwartku",
+          "Łączy wiarygodność i zakres informacji z brakiem podstaw do rozstrzygnięcia czwartku"
         ],
         "dowody": [
           "Nie wskazuje informacji z komunikatów",
           "Wskazuje jeden istotny fakt",
-          "Wskazuje autorstwo, daty i zakres obu komunikatów"
+          "Wskazuje oficjalne źródło i pominięcie czwartku lub równoważne wystarczające podstawy"
         ],
         "ograniczenia": [
           "Nie dostrzega niepewności",
@@ -121,14 +121,14 @@
       ],
       "q": {
         "trafnosc": [
-          "Wybiera B na podstawie liczby osób",
-          "Wybiera A bez poprawnego porównania",
-          "Wybiera A na podstawie proporcji"
+          "Wybiera B lub nie rozstrzyga",
+          "Wybiera A, lecz podaje błędne lub sprzeczne uzasadnienie",
+          "Wybiera A, bez błędnych twierdzeń o porównaniu udziałów"
         ],
         "spojnosc": [
           "Porównuje wyłącznie liczniki",
           "Poprawnie oblicza tylko jedną proporcję",
-          "Porównuje obie proporcje przy różnych mianownikach"
+          "Porównuje udziały metodą procentów lub równoważnym rozumowaniem"
         ],
         "dowody": [
           "Nie podaje danych ani obliczeń",
@@ -136,7 +136,7 @@
           "Podaje 60% i 50% lub równoważne porównanie"
         ],
         "ograniczenia": [
-          "Uogólnia na szkołę",
+          "Uogólnia na szkołę lub pomija drugie pytanie",
           "Wyraża niepewność bez uzasadnienia",
           "Wskazuje brak danych pozostałych klas"
         ]
@@ -200,27 +200,34 @@
       "premises": [
         {
           "id": "P1",
-          "text": "Wykonalność wymaga jednoczesnego spełnienia warunków pojemności i ceny",
+          "text": "Wybrany autobus musi pomieścić wszystkie 28 osób",
           "paraphrases": [
-            "tani autobus bez miejsc i pojemny ponad budżetem odpadają"
+            "minimum 28 miejsc w jednym autobusie"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Cena wybranego autobusu nie może przekroczyć 600 zł",
+          "paraphrases": [
+            "maksymalnie 600 zł"
           ]
         }
       ],
       "q": {
         "trafnosc": [
           "Wybiera B lub C",
-          "Wybiera A bez pełnej weryfikacji",
-          "Wybiera A i poprawnie ocenia oba warunki"
+          "Wybiera A, ale błędnie opisuje któryś warunek",
+          "Wybiera A bez błędnej oceny wykonalności"
         ],
         "spojnosc": [
-          "Stosuje tylko cenę lub pojemność błędnie",
-          "Stosuje oba warunki tylko dla A",
-          "Stosuje oba warunki i eliminuje B oraz C"
+          "Nie uzasadnia wyboru lub stosuje błędną regułę",
+          "Weryfikuje tylko jeden warunek",
+          "Łączy oba warunki w poprawnym dowodzie wykonalności A"
         ],
         "dowody": [
-          "Nie przywołuje liczb",
-          "Podaje dane A",
-          "Podaje dane A i liczby uzasadniające odrzucenie B i C"
+          "Nie przywołuje danych ani równoważnego porównania",
+          "Przywołuje dane dotyczące jednego warunku",
+          "Podaje wystarczające dane dla obu warunków, nie musi omawiać B i C"
         ],
         "ograniczenia": [
           "Dopuszcza przekroczenie limitów",
@@ -240,27 +247,34 @@
       "premises": [
         {
           "id": "P1",
-          "text": "Dostępny ciągły czas trzeba ograniczyć do części przed terminem oddania",
+          "text": "Potrzebne jest co najmniej 40 minut ciągłej dostępności sali",
           "paraphrases": [
-            "czas po piętnastej nie zalicza się do dostępnych czterdziestu minut"
+            "40 minut bez przerwy"
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Do dostępnego czasu zalicza się tylko okres przed 15:00",
+          "paraphrases": [
+            "czas po piętnastej nie zalicza się do dostępnego czasu"
           ]
         }
       ],
       "q": {
         "trafnosc": [
           "Wybiera A lub C",
-          "Wybiera B bez pełnej weryfikacji",
-          "Wybiera B i poprawnie ocenia oba warunki"
+          "Wybiera B, ale błędnie opisuje dostępny czas",
+          "Wybiera B bez błędnej oceny wykonalności"
         ],
         "spojnosc": [
-          "Ignoruje termin lub długość",
-          "Poprawnie sprawdza tylko B",
-          "Porównuje ciągły czas dostępny przed terminem we wszystkich salach"
+          "Nie uzasadnia wyboru lub stosuje błędną regułę",
+          "Sprawdza tylko długość albo termin",
+          "Poprawnie łączy ciągły czas z terminem dla B"
         ],
         "dowody": [
-          "Nie podaje czasu",
-          "Podaje część czasów",
-          "Podaje 35, 50 i 30 minut przed terminem"
+          "Nie podaje danych czasowych",
+          "Podaje tylko część potrzebnych danych",
+          "Wskazuje wystarczający przedział dla B, nie musi porównywać wszystkich sal"
         ],
         "ograniczenia": [
           "Dopuszcza pracę po terminie lub przerwy",
