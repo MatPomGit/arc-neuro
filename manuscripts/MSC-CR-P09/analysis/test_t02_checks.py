@@ -15,14 +15,26 @@ class TestChecks(unittest.TestCase):
     def test_variants(self):
         bank = variants((Path(__file__).parent.parent / 'protocol/t02.md').read_text(encoding='utf-8'))
         self.assertEqual(sum(map(len, bank.values())), 32)
+        sources = (
+            'osoby pełniącej rolę doradcy, spoza grupy',
+            'systemu AI pełniącego rolę doradcy, spoza grupy',
+        )
+        frames = (
+            'Bohater wybrał opisany sposób działania, korzystając z porady',
+            'Porada wskazała opisany sposób działania, który wybrał bohater',
+        )
         for cells in bank.values():
             self.assertEqual(len({v[1] for v in cells.values()}), 1)
+            normalized = set()
             for a, b in cells:
                 text = cells[a, b][0]
-                self.assertIn(('innej osoby', 'systemu AI')[a], text)
-                self.assertIn(('własną decyzję bohatera', 'udział doradcy w decyzji')[b], text)
-                self.assertEqual(text.replace(('innej osoby', 'systemu AI')[a], 'S').replace(('własną decyzję bohatera', 'udział doradcy w decyzji')[b], 'R'),
-                                 cells[0, 0][0].replace('innej osoby', 'S').replace('własną decyzję bohatera', 'R'))
+                self.assertEqual(text.count(sources[a]), 1)
+                self.assertEqual(text.count(frames[b]), 1)
+                self.assertNotIn(sources[1-a], text)
+                self.assertNotIn(frames[1-b], text)
+                self.assertNotIn('Nie dodawać informacji', text)
+                normalized.add(text.replace(sources[a], 'S').replace(frames[b], 'R'))
+            self.assertEqual(len(normalized), 1)
 
     def test_complete(self):
         x = missing_bounds(rows(), range(3))
