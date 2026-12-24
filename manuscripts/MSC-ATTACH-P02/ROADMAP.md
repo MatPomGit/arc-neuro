@@ -11,7 +11,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | T03 | Raportować obciążenie, pokrycie, przypadki nierozróżnialności i wyniki negatywne; bez twierdzeń o walidacji ludzkiej. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, zaprojektować większą kalibrację, uwzględniając niepowodzenia oraz niepewność wzorca. Nie powtarzać archiwalnych sweepów. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, rozliczyć wykonalność większej kalibracji, w tym koszt, rozłączne seedy i pomiar rzeczywistej precyzji. [Projekt](CLOSED_LOOP_CALIBRATION_PROTOCOL.md#larger-development-calibration-quantitative-planning-2026-12-24) pozostaje NOT_RUN. Nie powtarzać archiwalnych sweepów. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 
@@ -72,6 +72,8 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python manuscripts/MSC-ATTACH-P02/analy
 ```
 
 Pilot uruchomiono bezpośrednio przez funkcję `calibrate`; parametry i SHA-256 wejść są zapisane w metadanych. Powtórzenie z NumPy 2.5.5: [CSV](results/m02_calibration_pilot_pinned/closed_loop_coverage.csv), [metadane](results/m02_calibration_pilot_pinned/metadata.json). Te same seedy, nie jest to niezależny dowód. Wszystkie liczebności i decyzje kategoryczne identyczne; 122 pola numeryczne różniły się wyłącznie w granicach maksymalnego błędu bezwzględnego 1,610e-15 (tolerancja porównania 1e-12). 51/51 testów analizy PASS przy NumPy 2.5.5, bez oddzielnego przypięcia matplotlib. Zaprojektować większą kalibrację z odpowiednim kryterium błędu Monte Carlo. Nie zmieniono bramek. T02 PARTIAL; T03, T04 BLOCKED. Bez badań ludzi, zamrożenia protokołu, kwalifikacji próby ani publikacji.
+
+**Projekt zwiększonej kalibracji:** 6 komórek, wspólny budżet 3200 prób wzorca oraz 800 prób ×20; wyliczenia, założenia i kryteria w [protokole](CLOSED_LOOP_CALIBRATION_PROTOCOL.md#larger-development-calibration-quantitative-planning-2026-12-24). NOT_RUN, T02 PARTIAL. Odbiór techniczny [CI 51493580506](https://github.com/MatPomGit/arc-neuro/actions/runs/51493580506): 51/51 testów i kompilacja PDF PASS na HEAD `f0c56e287809248374be30f87f4e4399bb729218` oraz rewizji merge `ba33c71cfb7d65a259818445674debc5e9eeb22d`, bez zmiany bramek.
 
 ## Ścieżka publikacyjna do zgłoszenia
 

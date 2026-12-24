@@ -66,3 +66,75 @@ The calibration allocates disjoint ten-million seed blocks for each reference an
 ## Exploratory equivalence diagnostics (revision 3)
 
 Use the existing four epsilon values from the robustness configuration, without selecting a threshold based on observed calibration outcomes. For each interval method and epsilon, report strict interval-containment declarations, rates over valid and attempted trials, and pointwise Wilson uncertainty. Classify the approximate reference band as wholly inside, wholly outside, or ambiguous relative to the equivalence region. Report apparent false-equivalence rates only when the reference band is outside, and apparent detection rates only when it is inside; ambiguous cells remain undecided. These are conditional diagnostics against an estimated mean, not calibrated type-I error or power at a known population parameter. A bounded multicell CI smoke test exercises 4 cells with 12 reference attempts and 4 trials of 6 attempts each (144 triads total); it logs diagnostics solely to verify functionality. It cannot determine interval coverage or an optimal method.
+
+
+## Larger development calibration: quantitative planning (2026-12-24)
+
+Status: **planned, NOT_RUN**. This next-stage sizing illustration uses the
+[pinned pilot CSV](results/m02_calibration_pilot_pinned/closed_loop_coverage.csv)
+(blob `61f85b9a5d528d97d259e3eee92938f6f0568ff1`) and retains all six
+condition/generator cells and all three existing interval methods. It does
+not select a method or epsilon from observed coverage or equivalence results.
+
+For each cell, let `n_r` be the number of successful reference triads,
+`q_r` the largest pilot ratio of reference MCSE to median interval
+half-width across the three methods, and `L_r` the pointwise 95% Wilson
+lower bound on the reference success fraction. An illustrative engineering
+target is `q_r <= 0.10`. Assuming comparable conditional variance and
+interval width at the same sample size, the required successful reference
+count is `ceil(n_r * (q_r / 0.10)^2)`. Divide by `L_r` and round up to
+obtain an attempted-reference budget. This is a conservative planning proxy,
+not a confidence guarantee; the proxy can fail if the variance or validity
+fraction changes. For k successes in n attempts, use p=k/n and
+`L(k,n) = (p + z*z/(2*n) - z*sqrt(p*(1-p)/n + z*z/(4*n*n))) / (1 + z*z/n)`.
+
+For pointwise coverage reporting, the worst-case Wilson half-width is
+`z / (2 * sqrt(n + z*z))` at p=0.5. With z=1.959963984540054 and an
+illustrative target 0.05, 380 valid trials give 0.0500198 and 381 give
+0.0499548. Use 381 as the planning minimum for each method. Divide by the
+smallest pointwise 95% Wilson lower bound on each method's valid-trial
+fraction in that cell, and round up. The denominator is valid intervals,
+not subject count or attempted triads.
+
+| Cell | Reference successful / attempted | Largest MCSE ratio | Required reference successes | Reference attempt proxy | Minimum valid trials / attempted | Trial attempt proxy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| reference / P | 200/200 | 0.375724 | 2824 | 2879 | 20/20 | 455 |
+| reference / PID | 200/200 | 0.172421 | 595 | 607 | 20/20 | 455 |
+| heavy_tail / P | 200/200 | 0.232041 | 1077 | 1098 | 20/20 | 455 |
+| heavy_tail / PID | 200/200 | 0.306199 | 1876 | 1913 | 20/20 | 455 |
+| combined / P | 63/200 | 0.212151 | 284 | 1116 | 14/20 | 793 |
+| combined / PID | 68/200 | 0.191909 | 251 | 904 | 17/20 | 596 |
+
+The worst reference and trial proxies are respectively 2879 and 793.
+Round upward to a common fixed budget of 3200 reference attempts and
+800 calibration trials per cell, retaining 20 attempted pairs per trial.
+Use 999 bootstrap draws as a development setting; evaluate bootstrap
+quantile stability separately. The smallest pilot Wilson lower bound
+for trial validity is 0.481027; 800 trials correspond to 384.82 expected
+valid intervals at that lower-bound fraction. The minimum valid count
+is not guaranteed. Total cost in simulator units: 115200 attempted triads
+(345600 trajectories), including failed attempts. Benchmark resource use
+before scheduling the full stage. Do not select smaller budgets from
+favorable simulated outcomes.
+
+Candidate command only, after validating fresh seed allocation and resource
+availability. The proposed development seed 6000000000 has block range
+[6000000000, 54055029998] for six cells, disjoint from the saved pilot
+range [4000000000, 5255029998]. Check all other archived seed ranges
+before execution; this is not the confirmatory registry.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python manuscripts/MSC-ATTACH-P02/analysis/m02_closed_loop_calibration.py --output build/MSC-ATTACH-P02/m02-calibration-expansion --conditions reference heavy_tail combined --generators p pid --reference-n 3200 --trials 800 --sample-n 20 --bootstraps 999 --seed 6000000000 --coverage 0.95
+```
+
+Record actual reference MCSE ratios, valid/attempted counts, interval
+half-widths, condition-specific failures and conditional coverage Wilson
+intervals. If any target fails, retain that result as inconclusive. Do not
+drop a cell or rerun selectively. This pointwise precision calculation
+does not qualify simultaneous inference, recovery, parameter intervals,
+human sample size, or true coverage against an exact reference. Keep all
+previous gates; design the confirmatory family and untouched seed registry
+separately. Arithmetic checked in the available JavaScript tool runtime
+from the exact CSV, including integer rounding and boundary half-widths;
+no Python simulation or timing benchmark was run for this expansion.
+
