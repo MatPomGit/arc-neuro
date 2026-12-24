@@ -5,7 +5,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
 | T01 | Zamrozić kontrast tonu pewności przy identycznych faktach i dowodach; odróżnić pierwszy kontakt od P01/P04. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | GO (projektowanie) |
-| T02 | Przygotować sparowane odpowiedzi i niezależnie zweryfikować manipulację tonu oraz równoważność treści. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | READY |
+| T02 | Przygotować sparowane odpowiedzi i niezależnie zweryfikować manipulację tonu oraz równoważność treści. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | PARTIAL |
 | T03 | Po zgodach przeprowadzić randomizowane zadania akceptacji rekomendacji z kontrolą pierwszej ekspozycji. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
 | T04 | Oszacować różnicę odsetka akceptacji i kalibrację pewności z uwzględnieniem uczestników i bodźców. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
@@ -39,3 +39,14 @@ Decyzja projektowa T02 (2026-12-13): efekt proksymalny bieżącego losowania w h
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T02: dowody częściowej realizacji (2026-12-24)
+
+PR [#219](https://github.com/MatPomGit/arc-neuro/pull/219), zweryfikowany HEAD przed aktualizacją: `cbba9a11703dd99eab0a7aba4525b54fe3d74375`.
+
+- [Generator](stimuli.py) i [bank](stimuli.json): 24 zadania, 96 wariantów; syntetyczne, niezwalidowane.
+- [Testy](test_stimuli.py): siedem testów, w tym zgodność migawki z generatorem; wykonanie niepotwierdzone.
+- [Protokół kwalifikacji](stimulus_validation.md): niezależna ocena klucza i treści, estymand stanowczości, TOST uprzejmości, proponowane progi i plan pilotażu.
+- CI [51500232777](https://github.com/MatPomGit/arc-neuro/actions/runs/51500232777) dla powyższego HEAD: pending w chwili odczytu; brak dowodu PASS.
+
+T02 PARTIAL: artefakty i plan zapisane; niezależna ocena, zatwierdzenie progów, pilotaż i jego liczebność pozostają otwarte. Nie zmieniać głównego estymandu ani nie rozpoczynać T03. Brak danych empirycznych i zamrożenia protokołu.
