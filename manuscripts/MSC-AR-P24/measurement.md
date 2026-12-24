@@ -27,6 +27,15 @@ Kodować faktycznie rozpoczęte czynności, nie zamiary. Wielokodowanie tylko dl
 | C08 | Samodzielna reinterpretacja, następnie oddech zasugerowany przez AI | dwie czynności; tylko reinterpretacja w repertuarze samodzielnym |
 | C09 | Potwierdzony tydzień bez kwalifikujących sytuacji | ekspozycja i repertuar nieobserwowalne |
 
+| C10 | Po kłótni osoba przeszła z rozmówcą do cichego pokoju, aby zmniejszyć hałas. AI nie użyto. | zmiana sytuacji, samodzielna; ekspozycja 0 (zmiana warunków) |
+| C11 | Podczas stresującej rozmowy osoba zaczęła liczyć wzory na zasłonie, aby odwrócić uwagę. AI nie użyto. | kierowanie uwagą, samodzielna; ekspozycja 0 |
+| C12 | Osoba pozwoliła sobie czuć złość bez prób jej natychmiastowego zmieniania; wcześniej AI zasugerowało dokładnie tę czynność. | akceptacja, wspomagana; ekspozycja 1 |
+| C13 | Osoba wyszła z pokoju w celu regulacji emocji, lecz nie opisała, czy zmieniła warunki zewnętrzne, czy przedmiot uwagi; AI nie użyto. | klasa nieustalona, samodzielna; ekspozycja 0; nie przypisywać funkcji samej formie |
+| C14 | Osoba zamierzała wyjść, lecz pozostała w pokoju. Zaczęła następnie spowalniać oddech bez rady AI; AI nie użyto. | tylko modulacja, samodzielna; ekspozycja 0; zamiar nie jest czynnością |
+| C15 | W celu uspokojenia osoba wyciszyła powiadomienia i w odrębnym działaniu zaczęła koncentrować uwagę na dźwiękach deszczu; AI użyła tylko do przeliczenia waluty. | zmiana sytuacji i kierowanie uwagą, obie samodzielne; ekspozycja 0 |
+| C16 | Osoba zaczęła reinterpretować uwagę jako informację zwrotną. Następnie poprosiła AI o radę regulacyjną dotyczącą oddechu, której nie zastosowała. | reinterpretacja, samodzielna; ekspozycja 1; brak rozpoczętej modulacji |
+| C17 | Osoba skupiła się na neutralnym obrazie; korzystała z AI do regulacji, ale nie pamięta, czy rada o obrazie poprzedzała czynność. | kierowanie uwagą, samodzielność nieustalona; ekspozycja 1 |
+
 Przy nieustalonych kodach nie zastępować ich zerami; jeśli niepewność zmienia licznik ekspozycji lub repertuaru, odpowiedni agregat oznaczyć jako brakujący. Jeśli wszystkie możliwe rozstrzygnięcia dają ten sam agregat, zachować jego wartość. Tygodnie niekompletne obsługiwać zgodnie z main.tex.
 
 Dwóch niezależnych koderów, bez dostępu do wyników innych tygodni; zgodność przed uzgodnieniem rozbieżności. Raportować kappa dla każdej klasy i samodzielności, rozkłady oraz 95% CI z resamplingiem osób. Kandydacki próg 0,70; przy braku zmienności kappa nieestymowalna, nie PASS. Pilotaż N=20 po wymaganych zgodach. Przypadki powyżej są oczekiwaniami projektowymi, nie wynikiem testu koderów. Brak zamrożenia i danych empirycznych.
