@@ -11,3 +11,16 @@ Bez dodatkowych filtrów. Próba ESearch (db=pubmed, retmode=json, retmax=0) zak
 ## Rejestr modyfikacji A01 — 2026-12-24
 
 Status: projekt odtworzonej strategii przed formalną selekcją; wykonanie kwerendy niepotwierdzone. Punkt odniesienia: zamrożona specyfikacja 2026-10-01 (pełny oryginalny ciąg niedostępny). Zmiana względem roboczej v0.1: rozszerzenie bloku zadania o task*, multitask*, paradigm*, go/no-go oraz bloku recovery o resumption, post-error, postinterruption, sequence errors i adjustment*. Uzasadnienie: ograniczenie ryzyka pominięcia badań opisujących paradygmat bez jawnego terminu cyfrowego. Szersze terminy mogą obniżyć swoistość; kwalifikacja nadal według IC1–IC3. Cztery celowo dobrane rekordy służą wyłącznie kontroli pilotażowej, nie niezależnej estymacji czułości. Brak zmian populacji, kryteriów, baz i formalnych liczebności. Przed selekcją utrwalić rzeczywiste zapytanie, datę, filtry, liczebność, eksport i deduplikację osobno dla każdej bazy. Brak dostępu do bazy oznaczyć jako ograniczenie pokrycia, nie zero wyników. T02 PARTIAL.
+
+## Pokrycie baz — 2026-12-24
+
+| Baza | Stan kwerendy | Liczebność | Eksport |
+| --- | --- | --- | --- |
+| PubMed | UNAVAILABLE (wcześniej raportowany błąd ESearch) | UNAVAILABLE | NOT_RUN |
+| PsycINFO | NOT_VERIFIED | UNAVAILABLE | NOT_RUN |
+| Scopus | NOT_VERIFIED | UNAVAILABLE | NOT_RUN |
+| Web of Science | NOT_VERIFIED | UNAVAILABLE | NOT_RUN |
+| IEEE Xplore | NOT_VERIFIED | UNAVAILABLE | NOT_RUN |
+| ACM Digital Library | NOT_VERIFIED | UNAVAILABLE | NOT_RUN |
+
+Inwentaryzacja dostępnych narzędzi nie wykazała dedykowanych konektorów wyszukiwania tych sześciu baz. Dostęp przez inne autoryzowane interfejsy pozostaje niezweryfikowany. SciSpace i Europe PMC mogą służyć pomocniczemu odkrywaniu rekordów, nie jako dowód wykonania kwerendy w konkretnej bazie. Nie wykonano nowych kwerend bazowych w tym etapie. Nie interpretować braków jako zera; T02 PARTIAL, formalna selekcja NOT_RUN. Następny krok: przygotować składnię dla kolejnej bazy i rozliczyć możliwość autoryzowanego eksportu bez kosztów.
