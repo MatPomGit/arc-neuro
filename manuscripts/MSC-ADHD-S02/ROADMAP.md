@@ -13,7 +13,7 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | IN_PROGRESS |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T05, powiązanie twierdzeń manuskryptu z wynikami i oddzielny odbiór pozostałych bramek. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T05, powiązanie twierdzeń z wynikami i odbiór pozostałych bramek. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-03)
 
@@ -52,7 +52,7 @@ PASS dla kryterium T03 na podstawie [CI 47110148554, job 144266442445](https://g
 
 ## T04 odbiór / T05: wyniki w manuskrypcie
 
-[CI 51493234356](https://github.com/MatPomGit/arc-neuro/actions/runs/51493234356): logi 159133914726 (HEAD 064d5fa0635636e13a91c4c0c57d2f9b1bbe6239) i 159133915222 (merge 8c6e092bdb4d42d65c0608e31d5d24f7fb3d612a) potwierdzają ponownie 4/4 testy S02, 3/3 referencje, 7/7 odrzuceń i diagnostyk, 9/9 decyzji oraz porównania dwóch procesów. Raport T04 i kryterium sekwencji odebrane; T04 COMPLETED w zakresie syntetycznym. Uzupełniono [sekcję walidacji](sections/04_replay_validation.tex) o konkretne wyniki z rozłącznymi mianownikami i granicami dowodu. T05 IN_PROGRESS: niezależny dowód kolejki, kontrola artefaktów/powiązań twierdzeń i nowa kompilacja pozostają otwarte. T06 BLOCKED. Bez zmian statusu naukowego ani zgód.
+[CI 51493234356](https://github.com/MatPomGit/arc-neuro/actions/runs/51493234356): logi 159133914726 (HEAD 064d5fa0635636e13a91c4c0c57d2f9b1bbe6239) i 159133915222 (merge 8c6e092bdb4d42d65c0608e31d5d24f7fb3d612a) potwierdzają ponownie 4/4 testy S02, 3/3 referencje, 7/7 odrzuceń i diagnostyk, 9/9 decyzji oraz porównania dwóch procesów. Raport T04 i kryterium sekwencji odebrane; T04 COMPLETED w zakresie syntetycznym. Uzupełniono [sekcję walidacji](sections/04_replay_validation.tex) o konkretne wyniki z rozłącznymi mianownikami i granicami dowodu. T05 IN_PROGRESS: [dowód kolejki 7/7](METHOD_VALIDATION_CHECKLIST.md#t05-synthetic-queue-record-evidence-2026-12-24), niezależny test rekordów z przypiętych blobów, bez transportu sieciowego; dalsze bramki artefaktów i walidacji pozostają otwarte. CI 51500262143 (HEAD 9bd2f4a, merge 40dcd97) potwierdziło kompilację i test sekwencji poprzedniej rewizji. T06 BLOCKED. Bez zmian statusu naukowego ani zgód.
 
 ## Ścieżka publikacyjna do zgłoszenia
 

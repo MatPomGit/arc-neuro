@@ -47,7 +47,7 @@ Execution status for this checklist revision: **NOT_RUN** (GitHub connector does
 | Pinned structural inventory | Schema blob matches the cited v0.6.0 blob and generated table passes `--check` on the same SHA | Changed blob, table drift or missing log | NOT_RUN |
 | Positive and negative conformance | Generator outputs JSON/CSV; all three declared reference cases and seven declared mutations are evaluated with diagnostic-location assertions | Any unexpected acceptance/rejection, missing artifact or diagnostic mismatch | NOT_RUN |
 | Replay determinism | Controller replay tests run twice from the same SHA, configuration and runtime; compare normalized outputs | Different semantic outputs or unreported nondeterminism | NOT_RUN |
-| Queue semantics | Telemetry queue tests and recovery-event validator regressions pass with raw logs | Missing, reordered or silently reclassified events | NOT_RUN |
+| Queue semantics | Telemetry queue tests and recovery-event validator regressions pass with raw logs | Missing, reordered or silently reclassified events | PARTIAL: 7/7 pinned record and identity checks, see below |
 | Reproducible package | SHA-256 hashes, runtime versions, exact command exit codes and artifact manifest are retained | Missing provenance, nonzero exit status or unaccounted artifact difference | NOT_RUN |
 | Manuscript PDF and references | latexmk/Biber log, bibliography verification and PDF digest correspond to the tested source revision | Build failure, unresolved citation or untraceable PDF | NOT_RUN |
 
@@ -102,3 +102,32 @@ The harness compares all reference decisions across two calls and tests the decl
 ## Existing contract CI integration (T03, 2026-12-03)
 
 The existing public GitHub-hosted contract matrix prepares detached clean checkouts of the two public pinned dependencies under RUNNER_TEMP, without credentials or dependency installation. The S02 step runs conformance and replay in separate Python processes, compares JSON/CSV outputs byte-for-byte, and prints synthetic evidence in the job log. The existing manuscript discovery step runs S02 unittest tests with the same dependency roots. No new runner, workflow, secret, paid service or publication is introduced. Both HEAD and merge jobs must pass; configuration is not execution evidence. Inspect the exact SHA and step logs before acceptance.
+
+
+## T05: synthetic queue record evidence (2026-12-24)
+
+Executed a minimal isolated extraction of the public dependency `lib-events` at `786335535e7362626505e3dfe3a498d9ffd629ad`, path `migration/arc-adhd`. Verified Git blob SHA-1 against decoded file bytes before running; no dependency source was modified. Python 3.12.16; Linux x86_64, command `PYTHONPATH=. python3 -B -m unittest discover -s tests -p test_telemetry_queue.py -v`; exit 0. No participants or network transport.
+
+| Input | Git blob |
+| --- | --- |
+| tests/test_telemetry_queue.py | f6baef13b714d7bee36f3b7578ce2131e6a4dba8 |
+| scripts/validate_telemetry_queue.py | a54f49cd52e75539dd3c72ea6a9fbfe9e2c9c2b4 |
+| examples/telemetry_queue.pending.json | 5de887e00cd67506515f6dd4efaea97f5b866372 |
+| examples/telemetry_queue.acknowledged.json | 7b4901f1b95a47f6e1597c330affb24730a3ad37 |
+| schemas/telemetry_queue_record.schema.json | bcd8f39cb0261be8e671ab68da52e77d1305ef5d |
+
+Observed unittest transcript (outcomes, omitting docstrings):
+
+```text
+test_acknowledged_record_requires_ack_id ... ok
+test_direct_identity_key_in_payload_is_rejected ... ok
+test_pending_record_cannot_be_acknowledged ... ok
+test_precise_location_key_is_rejected ... ok
+test_reference_records_are_valid ... ok
+test_same_event_id_with_different_payload_is_conflict ... ok
+test_same_event_id_with_same_payload_is_idempotent ... ok
+Ran 7 tests in 0.001s
+OK
+```
+
+Raw local transcript SHA-256 `4ab9b00caca4bc60f75ef3c43b685876ffdb7277b0dec5a712c4e4664e039f39`; durable method and outcomes above, original local log not committed. These seven methods are finite assertions, not a population error rate, end-to-end queue test or clinical validation. No recovery-event regulator/transport test or schema-table drift execution is implied. T05 remains IN_PROGRESS; exact ARC CI and remaining artifact gates separate.
