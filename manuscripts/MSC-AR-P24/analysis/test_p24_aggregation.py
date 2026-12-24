@@ -33,5 +33,18 @@ class TestReferenceCases(unittest.TestCase):
     def test_invariant(self): self.assertEqual(aggregate([(1, [[R], [R, Z]])]), (1, 1))
 
 
+    def test_fractional_exposure(self):
+        self.assertEqual(aggregate([(0, [[R]]), (1, [[H]])]), (0.5, 2))
+
+    def test_full_repertoire(self):
+        classes = ['situation', 'attention', 'reappraisal', 'acceptance', 'response', 'support']
+        actions = [[frozenset({name})] for name in classes]
+        self.assertEqual(aggregate([(0, actions)]), (0, 6))
+
+    def test_incomplete_week(self):
+        # Upstream completeness gate represents an excluded week as None.
+        self.assertEqual(aggregate(None), (None, None))
+
+
 if __name__ == '__main__':
     unittest.main()
