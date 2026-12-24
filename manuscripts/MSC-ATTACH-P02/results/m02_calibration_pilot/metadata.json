@@ -1,0 +1,49 @@
+{
+  "status": "exploratory_closed_loop_method_calibration",
+  "source_commit": "676bd689cbd34cb4c5ddc45b8c24ff62ba05ff87",
+  "source_files_sha256": {
+    "m02_closed_loop_calibration.py": "326cab2137c1cf07d857bda90cd64005278d370ddfe6e6f188046734bfc2f470",
+    "controller_identifiability_robustness.py": "bb1d07ed6bbaac88d43a656b4bfbe76d54fb91af4d25d939c90f3032075a1ad0",
+    "controller_identifiability_suite.py": "7967601602b88fd15163aa2e1bb77eea7835c64b13eb0f7cc4b85465c20dc6c7",
+    "controller_identifiability_split.py": "93290821b772eb8818806f50f00218c2cded3fd8fa7497e5464a6a1b23b3f970",
+    "m02_interval_calibration.py": "7c31cab6fd47c13ceeecf6babde2ecb46ba59778dfdd1b054a252a6f1ca12374",
+    "arc_model.py": "9e659241d953df358eeaf0784234bc7383be9b985357ff56565fd950d41b1962",
+    "configs/m02_robustness_development.json": "ac122bf27407ea1184862207c76fbef67ca3ca458bb31b461c03cf637c8c233e",
+    "requirements-lock.txt": "8154f38703ee2247a5984e8471b2c0e2138736b2f842228368314d4227896744",
+    "fit_controller.py": "82b9a7beb6a5ac088cc396a01dbdbff182f1cea6981a4bf9afff0bdb4c6b7a67"
+  },
+  "args": {
+    "conditions": [
+      "reference",
+      "heavy_tail",
+      "combined"
+    ],
+    "generators": [
+      "p",
+      "pid"
+    ],
+    "reference_n": 200,
+    "trials": 20,
+    "sample_n": 20,
+    "bootstraps": 199,
+    "seed": 4000000000,
+    "coverage": 0.95
+  },
+  "python": "3.12.16",
+  "numpy_version": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "thread_controls": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "config_sha256": "ac122bf27407ea1184862207c76fbef67ca3ca458bb31b461c03cf637c8c233e",
+  "output_sha256": "df15df273396b46d91959695035d51572006b0540a9ac6e5efc3c4100d114251",
+  "attempted_triads": 3600,
+  "stream_block_stride": 10000000,
+  "stream_start": 4000000000,
+  "stream_end_upper_bound": 5255029998,
+  "seed_status": "development only; fresh range beyond preserved smoke and historical config seed ranges; not a frozen registry",
+  "reference_truth": "Independent Monte Carlo estimate, not exact. Reference SE and band included.",
+  "warning": "Exploratory pilot only. NumPy environment differs from the current lock. Repeat pinned execution before confirmatory method selection. Do not select thresholds based on results.",
+  "execution_entrypoint": "Direct call to calibrate() with exact source files verified against Git tree; CSV written by csv.DictWriter with the CLI column order. No git checkout required; metadata records the actual source tree and environment."
+}

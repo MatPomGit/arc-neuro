@@ -11,7 +11,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | T03 | Raportować obciążenie, pokrycie, przypadki nierozróżnialności i wyniki negatywne; bez twierdzeń o walidacji ludzkiej. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, wykonać brakujący pilot kalibracji bez powtarzania symulacji rozwojowych. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, odtworzyć pilot kalibracji w przypiętym środowisku i zaprojektować większą kalibrację, uwzględniając niepowodzenia oraz niepewność wzorca. Nie powtarzać archiwalnych sweepów. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 
@@ -49,7 +49,29 @@ Decyzja 2026-12-13: zgodnie z manuskryptem główny estymand to nominal recovery
 
 ## T02 — dowód techniczny CI (2026-12-24)
 
-Na rewizji `a7a6e2f5827d72950f629c5c98f7ea66f1b57eaa` potwierdzono 8/8 testów kalibracji w [CI](https://github.com/MatPomGit/arc-neuro/actions/runs/51477962300/job/159083379834). Zachowano oryginalne 12 rekordów [diagnostyki](results/m02_calibration_smoke/diagnostics.json) i [metadane](results/m02_calibration_smoke/metadata.json): 144 triady, 0 niepowodzeń, 48/48 poprawnych przedziałów. Git blob SHA-1 zweryfikowany; SHA-256 UNAVAILABLE. Nie powtarzano obliczeń. Smoke nie stanowi niezależnej kalibracji pokrycia ani podstawy wyboru metody. T02 PARTIAL; niezależny pilot rozwojowy pozostaje do wykonania zgodnie z protokołem. T03 i T04 BLOCKED; bez zamrożenia protokołu, badań ludzi lub publikacji.
+Na rewizji `a7a6e2f5827d72950f629c5c98f7ea66f1b57eaa` potwierdzono 8/8 testów kalibracji w [CI](https://github.com/MatPomGit/arc-neuro/actions/runs/51477962300/job/159083379834). Zachowano oryginalne 12 rekordów [diagnostyki](results/m02_calibration_smoke/diagnostics.json) i [metadane](results/m02_calibration_smoke/metadata.json): 144 triady, 0 niepowodzeń, 48/48 poprawnych przedziałów. Git blob SHA-1 zweryfikowany. SHA-256 pliku diagnostics.json, obliczony z dokładnego blobu podczas późniejszego odbioru: `b2f40d3004a97195937f2e5aa2497268b13b00bf821b9d1404a4e82fa6f789b6`. Nie powtarzano obliczeń. Smoke nie stanowi niezależnej kalibracji pokrycia ani podstawy wyboru metody. T02 PARTIAL; niezależny pilot rozwojowy pozostaje do wykonania zgodnie z protokołem. T03 i T04 BLOCKED; bez zamrożenia protokołu, badań ludzi lub publikacji.
+
+## T02 — niezależny pilot rozwojowy (2026-12-24)
+
+Wykonano przewidziany w protokole pilot na dokładnych źródłach `676bd689cbd34cb4c5ddc45b8c24ff62ba05ff87`. Wykorzystano 3 warunki, 2 generatory, po 200 prób wzorcowych i 20 prób kalibracyjnych po 20 triad, oraz 199 replik bootstrapu. Seed 4000000000, rozłączne bloki po 10 milionów w obrębie bieżącego uruchomienia; zakres nie nachodzi na zachowany smoke. Wyniki: [CSV](results/m02_calibration_pilot/closed_loop_coverage.csv), [metadane](results/m02_calibration_pilot/metadata.json). 8/8 testów jednostkowych kalibracji PASS, Python 3.12.16, NumPy 2.3.5 (niezgodny z lockiem 2.5.5, konieczne odtworzenie w przypiętym środowisku).
+
+| Wskaźnik techniczny | Wynik |
+| --- | ---: |
+| Próby triad (wzorzec + kalibracja) | 3600 |
+| Niepowodzenia wzorcowe | 269/1200 |
+| Niepowodzenia kalibracyjne | 581/2400 |
+| Poprawne przedziały (3 metody) | 341/360 |
+| Warunek combined, liczebność wzorca P / PID | 63/200 / 68/200 |
+
+Mediana szerokości i niepewność wzorca są raportowane osobno dla każdego warunku i metody. Iloraz błędu standardowego wzorca do mediany połowy szerokości przedziału wynosił 0,103–0,376; wzorzec nie jest znaną prawdą. W warunku combined próby z niepowodzeniem zmniejszają liczebność wzorca i prób kalibracyjnych. Pozorna częstość pokrycia jest warunkowa wobec poprawnych przedziałów oraz tego oszacowania wzorca, nie stanowi formalnej kwalifikacji metody. Nie wybierać metody ani epsilon na podstawie tych wyników.
+
+Odtworzenie w rzeczywistym checkout exact SHA, z NumPy 2.3.5 oraz jednowątkowym BLAS:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python manuscripts/MSC-ATTACH-P02/analysis/m02_closed_loop_calibration.py --output build/MSC-ATTACH-P02/m02-calibration-pilot --conditions reference heavy_tail combined --generators p pid --reference-n 200 --trials 20 --sample-n 20 --bootstraps 199 --seed 4000000000 --coverage 0.95
+```
+
+Pilot uruchomiono bezpośrednio przez funkcję `calibrate`; parametry i SHA-256 wejść są zapisane w metadanych. Następnie odtworzyć w środowisku przypiętym w repo i rozliczyć różnice, zaprojektować większą kalibrację z odpowiednim kryterium błędu Monte Carlo. Nie zmieniono bramek. T02 PARTIAL; T03, T04 BLOCKED. Bez badań ludzi, zamrożenia protokołu, kwalifikacji próby ani publikacji.
 
 ## Ścieżka publikacyjna do zgłoszenia
 
