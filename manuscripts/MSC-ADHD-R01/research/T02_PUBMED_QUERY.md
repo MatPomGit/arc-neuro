@@ -38,3 +38,17 @@ AND
 ```
 
 Status: DRAFT, wykonanie NOT_RUN, walidacja parsera i rekordów referencyjnych NOT_RUN. Różnice tokenizacji, fraz, wildcardów i indeksowania wymagają sprawdzenia w rzeczywistym interfejsie; równoważność logiczna nie oznacza identycznej czułości. Dostęp i eksport bez kosztów NOT_VERIFIED. Nie kupować dostępu. T02 PARTIAL. Następna translacja: Scopus TITLE-ABS (bez KEY, aby zachować zakres pól projektu).
+
+## Scopus — projekt translacji, 2026-12-24
+
+Zastosowano osobne pola TITLE i ABS zamiast TITLE-ABS-KEY, aby nie rozszerzać wyszukiwania o słowa kluczowe. Zachowano wszystkie terminy v0.2, trzy bloki AND, bez dodatkowych filtrów.
+
+```text
+(TITLE(digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm*) OR ABS(digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm*))
+AND
+(TITLE(perturbation* OR interrupt* OR error* OR stress* OR challenge*) OR ABS(perturbation* OR interrupt* OR error* OR stress* OR challenge*))
+AND
+(TITLE(recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*) OR ABS(recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*))
+```
+
+Status DRAFT; parser, dopasowanie rekordów referencyjnych, wykonanie i eksport NOT_RUN. Dostęp instytucjonalny NOT_VERIFIED. Różnice indeksowania i interpretacji fraz oraz wildcardów wymagają walidacji w rzeczywistym interfejsie. Nie jest to dowód pokrycia Scopus. T02 PARTIAL. Następna translacja: Web of Science, pola TI i AB.
