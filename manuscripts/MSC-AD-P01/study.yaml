@@ -12,28 +12,28 @@
     }
   ],
   "design": {
-    "type": "Prospektywne porównanie wewnątrzosobnicze w bezpiecznych, równoważnych zadaniach; kontrbalansowanie kolejności i treści wskazówek. Najpierw ocena wykonalności i dostępności poznawczej.",
-    "unit_of_analysis": "Osoba; intencje zagnieżdżone w osobach",
-    "population": "Osoby z rozpoznaną chorobą Alzheimera; etap i kryteria kliniczne do ustalenia z zespołem klinicznym",
+    "type": "Randomizowane porównanie wewnątrzosobnicze AB/BA, dwa równoważne zestawy intencji, pełne bloki czterech kombinacji; identyczny harmonogram i modalność, różna personalizacja treści. Roboczo 20 prób łącznie, 10 na warunek, dwa okresy w osobnych sesjach; parametry w study.md.",
+    "unit_of_analysis": "Zaplanowana okazja w obrębie osoby i współdzielonej intencji; randomizacja na poziomie osoby",
+    "population": "Kandydat: klinicznie potwierdzona łagodna AD; kryteria i dostępność wymagają akceptacji klinicznej",
     "sample_size": null
   },
   "outcomes": {
     "primary": {
       "name": "Poprawna realizacja odroczonych intencji",
       "unit": "proporcja",
-      "definition": "Odsetek zaplanowanych intencji wykonanych poprawnie w zdefiniowanym oknie, z oddzielnym kodowaniem braków obserwacji."
+      "definition": "Y=1 przy potwierdzonym poprawnym wykonaniu w oknie [60,90) s; Y=0 tylko przy pełnej obserwacji ważnej okazji bez sukcesu; inaczej brak Y. Parametry robocze."
     },
     "secondary": [
       {
         "name": "Odtworzenie kontekstu zdarzenia, pominięcia i powtórzenia czynności",
         "unit": null,
-        "definition": "Ustalić osobne definicje i sposób raportowania w protokole."
+        "definition": "Odtworzenie czasu, miejsca i czynności (każde 0/1); pominięcia, powtórzenia, pomoc opiekuna i wykonanie samodzielne osobno; transfer na nowych intencjach eksploracyjnie."
       }
     ]
   },
   "analysis": {
     "methods": [
-      "Porównanie sparowane na poziomie osoby z przedziałami niepewności; uwzględnić okres i równoważność zadań oraz braki danych.",
+      "Logistyczny GLMM: warunek, okres, trudność, losowe intercepty osoby i intencji; dwustronny skalibrowany test kontrastu warunkowego, marginalna różnica ryzyk po standaryzacji z 95% CI; MAR i granice skrajnych przypisań; analiza pierwszego okresu jako wrażliwość.",
       "Prospektywna kalibracja GLMM oraz analiza wrażliwości przy stałym progu: zob. study.md. Liczebność robocza, nie zatwierdzona.",
       "E1.20: analiza wrażliwości z raportu autora; kryteria przedziałowe obliczone ponownie, pełna kwalifikacja wymaga pliku wynikowego. Szczegóły w study.md."
     ],
