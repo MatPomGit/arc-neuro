@@ -4,7 +4,7 @@ Status: IDEA_HOLD. Właściciel naukowy: Mateusz Pomianek. Kanoniczny opis: [stu
 
 | Zadanie | Zależność | Status | Rezultat i kryterium odbioru | Dowód |
 | --- | --- | --- | --- | --- |
-| T01 | brak | NOT_RUN | Przegląd literatury i wykonalności dla pytania: Czy adaptacyjny dobór hierarchii wskazówek semantycznych i fonologicznych poprawia odroczone nazywanie względem stałej hierarchii wskazówek? Wskazać rzeczywiste źródła, wkład i odrębność oraz uzasadnić GO/NO-GO. | Brak |
+| T01 | brak | PARTIAL | Przegląd literatury i wykonalności dla pytania: Czy adaptacyjny dobór hierarchii wskazówek semantycznych i fonologicznych poprawia odroczone nazywanie względem stałej hierarchii wskazówek? Wskazać rzeczywiste źródła, wkład i odrębność oraz uzasadnić GO/NO-GO. | [Synteza T01](main.tex), [DOI](references.bib); GO naukowe warunkowe, pełne metadane i wykonalność do potwierdzenia |
 | T02 | T01 GO | NOT_RUN | Zamrozić warunki porównania, definicję wskaźnika głównego (Poprawne samodzielne nazywanie po odroczeniu), plan analizy, liczebność lub liczbę replikacji, kryteria wyłączeń i bramki etyczne. Uzyskać właściwą decyzję właściciela. | [Wstępna kalibracja GLMM i SAP](study.md#kalibracja-i-analiza-wrażliwości-sap-wersja-robocza); [raport wrażliwości](study.md#wyniki-analizy-wrażliwości-e120); potrzebne pełne metadane, optymalizacja projektu i decyzja właściciela |
 | T03 | T02 | NOT_RUN | Przygotować minimalne narzędzie pomiarowe i sprawdzić poprawność, dostępność oraz mechanizm przerwania na danych syntetycznych. Odbiór: testy na przypiętej wersji. | Brak |
 | T04 | T03 | NOT_RUN | Po wymaganych zgodach przeprowadzić pilotaż wykonalności i zaktualizować parametry przed badaniem głównym. Odbiór: kompletna ewidencja i kryteria protokołu. | Brak |
