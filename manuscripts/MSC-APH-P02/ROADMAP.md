@@ -42,7 +42,7 @@ Audyt ryzyk i cztery decyzje właściciela D1–D4 zapisano w [study.md](study.m
 ## T01/T02: korekta bibliografii i dowód techniczny (2026-12-24)
 
 - [Python, Durand i Masson-Trottier (2025)](https://doi.org/10.1016/j.brainresbull.2025.111269): pełny tekst wydawcy, §§2.8, 4 i 4.1, potwierdza zakres PCA, zróżnicowanie procedur i brak syntezy ilościowej porównania terapii. Poprawiono niezgodny z DOI tytuł, autorów, tom i numer artykułu; nie wykorzystano niespójnych liczników procentowych z abstraktu.
-- [Kendall i wsp. (2019)](https://pubmed.ncbi.nlm.nih.gov/31805247/): potwierdzono DOI z rekordu artykułu i zgodność zakresu RCT z abstraktem; niezależna weryfikacja pełnego tekstu nadal wymagana. [Shenoy i wsp.](https://doi.org/10.1080/02687038.2024.2401421): rok wydania zeszytu 2025, publikacja online 2024; skorygowano bibliografię.
+- [Kendall i wsp. (2019)](https://pubmed.ncbi.nlm.nih.gov/31805247/): potwierdzono DOI z rekordu artykułu i zgodność zakresu RCT z abstraktem; pełny tekst wersji autorskiej zweryfikowano w kolejnym przebiegu (poniżej). [Shenoy i wsp.](https://doi.org/10.1080/02687038.2024.2401421): rok wydania zeszytu 2025, publikacja online 2024; skorygowano bibliografię.
 - [CI 51483303266](https://github.com/MatPomGit/arc-neuro/actions/runs/51483303266): logi zadań [HEAD 159101060847](https://github.com/MatPomGit/arc-neuro/actions/runs/51483303266/job/159101060847) i [merge 159101061268](https://github.com/MatPomGit/arc-neuro/actions/runs/51483303266/job/159101061268) potwierdzają kompilację PDF APH-P02 w rewizjach odpowiednio `622f11f58154eafd4f0968535e7484a392da9f9a` i `85bd6d11457324dc66ea47021c1e03d4b24a3ff4`. Nie jest to dowód wizualnego odbioru ani wynik badania; po korekcie wymagane nowe CI.
 
 T02 PARTIAL i IDEA_HOLD pozostają bez zmian. Nie rozstrzygano D1–D4, nie zmieniano harmonogramu, dawki, modelu ani kandydackiej liczebności.
@@ -50,3 +50,8 @@ T02 PARTIAL i IDEA_HOLD pozostają bez zmian. Nie rozstrzygano D1–D4, nie zmie
 ## T02: kontrola zgodności projektu z generatorem
 
 [CI 51493504841](https://github.com/MatPomGit/arc-neuro/actions/runs/51493504841) potwierdziło kompilację PDF po korektach bibliografii (HEAD 792414a53c1890549d39306cc36a8d7ebca42387, job 159134818766; merge 1401d9cb6c92fd9b5f366ad2be8a279f18166f48, job 159134819034). Zidentyfikowano rozbieżność mianowników: generator E1.18 ma 20 ocen retencji łącznie/osobę, tj. 10 na warunek; kandydackie 20 pozycji na warunek daje 40 ocen/osobę, a nie liczbę ekspozycji treningowych. Uzupełniono [kontrolę D4](study.md#t02-kontrola-mapowania-generatora-na-projekt-d4-nadal-otwarte) i tekst SAP. T02 PARTIAL, IDEA_HOLD; żadna z decyzji D1–D4 nie została rozstrzygnięta. Nowych symulacji, kwalifikacji próby ani pomiarów nie wykonano. Nowa rewizja wymaga CI.
+
+
+## T01: weryfikacja pełnego tekstu Kendall (2019)
+
+[Repozytorium University of Pretoria](https://repository.up.ac.za/bitstream/handle/2263/75004/Kendall_Phonomotor_2019.pdf#page=1), wersja autorska, tab. 5–7 i opis wyników s. 23–26: rozdzielenie transferu niepowiązanego (3,67/4,26 p.p., kontrast p=0,797) od powiązanego (4,23/5,06 p.p.), różnica między oceną między grupami a wewnątrz grup. Uzupełniono interpretację w manuskrypcie; nie przyjęto tych wartości jako efektu polityki adaptacyjnej, nie zatwierdzono żadnego D1–D4. Poprzedni CI 51499434548 (HEAD 035ffb32, merge d1afafc5) wykazał PASS PDF. T02 PARTIAL i IDEA_HOLD bez zmian. Nowe CI wymagane.
