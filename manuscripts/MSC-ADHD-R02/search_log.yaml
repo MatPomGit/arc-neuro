@@ -1,6 +1,22 @@
 schema_version: 1
 review_id: ARC_ADHD_R02
-searches: []
+searches:
+  - search_id: pubmed_pilot_20261224_broad
+    database: PubMed_MEDLINE
+    date: "2026-12-24"
+    exact_query: "(ADHD[tiab] OR \"attention deficit\"[tiab] OR \"Attention Deficit Disorder with Hyperactivity\"[Mesh] OR neurodevelopment*[tiab] OR \"Neurodevelopmental Disorders\"[Mesh] OR autis*[tiab] OR \"developmental disabilit*\"[tiab]) AND (EEG[tiab] OR electroencephalograph*[tiab] OR \"Electroencephalography\"[Mesh]) AND (wearab*[tiab] OR wireless[tiab] OR portable[tiab] OR mobile[tiab] OR \"low-density\"[tiab] OR \"low-channel\"[tiab] OR \"few-channel\"[tiab] OR \"dry electrode*\"[tiab] OR headband*[tiab] OR single-channel[tiab])"
+    filters: "No explicit date, language or age filters; pilot only; pediatric eligibility NOT_PERFORMED."
+    results_returned: 162
+    export_filename_or_immutable_reference: analysis/pubmed_pilot_2026-12-24.json
+    deduplication_batch: pubmed_pilot_20261224
+  - search_id: pubmed_pilot_20261224_focused
+    database: PubMed_MEDLINE
+    date: "2026-12-24"
+    exact_query: "(ADHD[tiab] OR \"attention deficit\"[tiab] OR \"Attention Deficit Disorder with Hyperactivity\"[Mesh] OR neurodevelopment*[tiab] OR \"Neurodevelopmental Disorders\"[Mesh] OR autis*[tiab] OR \"developmental disabilit*\"[tiab]) AND (EEG[tiab] OR electroencephalograph*[tiab] OR \"Electroencephalography\"[Mesh]) AND (wearab*[tiab] OR wireless[tiab] OR portable[tiab] OR mobile[tiab] OR \"low-density\"[tiab] OR \"low-channel\"[tiab] OR \"few-channel\"[tiab] OR \"dry electrode*\"[tiab] OR headband*[tiab] OR single-channel[tiab]) AND (task*[tiab] OR intervention*[tiab] OR neurofeedback[tiab] OR monitoring[tiab] OR \"event-related\"[tiab] OR synchron*[tiab] OR training[tiab] OR BCI[tiab])"
+    filters: "No explicit date, language or age filters; pilot only; pediatric eligibility NOT_PERFORMED."
+    results_returned: 102
+    export_filename_or_immutable_reference: analysis/pubmed_pilot_2026-12-24.json
+    deduplication_batch: pubmed_pilot_20261224
 required_fields:
   - search_id
   - database

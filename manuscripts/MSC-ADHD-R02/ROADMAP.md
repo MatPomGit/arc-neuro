@@ -63,6 +63,10 @@ Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszuki
 **E5:** CSV 56/56 (50 REPORTED, 6 NOT_ASSESSED). [Zależność raportów](analysis/README.md#t03-zależność-raportów-neurofeedbacku-2026-12-03): POSSIBLE_OVERLAP. T03 BLOCKED: korpus, niezależna ocena, dokładne mapowanie prób. T04 BLOCKED.
 
 
+### Audyt dostępu T03 (2026-12-24)
+
+[Raport częściowy](analysis/search_access_audit.md), commit `876df4bbf3be0a2dca754a46fc1b06329cde014b`: brak kompletnego checkpointu w kontrolowanym drzewie manuskryptu, pusty rejestr wyszukiwania, trzy zgłoszone pary DOI–PMID wymagające niezależnej weryfikacji. Brak surowych odpowiedzi i liczebności; dostęp UNAVAILABLE, nie zero. Odbiór PARTIAL; T03 BLOCKED do uzyskania reprodukowalnego korpusu i niezależnej kwalifikacji. T04–T06 bez zmian. Weryfikacja 2026-12-24: 3/3 par DOI–PMID potwierdzone na publicznych rekordach, parser kontroli i kompletności 13/13 testów offline PASS; [dowód i bloby](analysis/search_access_audit.md#identifier-and-parser-verification-2026-12-24). Nadal bez korpusu oraz kwalifikacji.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 **Zakres:** przegląd. Bramka wejściowa: T06; jednoznaczne źródła i selekcja, typy torów EEG oraz granice wnioskowania. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
@@ -72,3 +76,25 @@ Procedura i testy offline przyjęte częściowo na podstawie raportu E4. Wyszuki
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+Kontrola 2026-12-24: [pilotaż Lim 2023 i konflikt numeru rejestracji](analysis/README.md#kontrola-źródłowa-lim-i-wsp-2026-12-24), 16 nowych wierszy, bez formalnej inkluzji. Historyczny CI 51493227175, oba joby 13/13 testów i PDF PASS. T03 BLOCKED, dalsze bramki bez zmian.
+
+Kontrola 2026-12-24: [oficjalny rejestr NCT01344044](analysis/README.md#rozstrzygnięcie-zakresu-rejestru-nct01344044-2026-12-24) potwierdził 2 fazy; raport 2023 nie odpowiada ich projektowi ani okresowi rejestru, zachowano konflikt identyfikatora oraz powiązanie z odrębnym raportem 2019. CI 51499944580 na wcześniejszym exact HEAD i merge: 13/13 testów i PDF PASS. T03 BLOCKED.
+
+Kontrola 2026-12-24: [rzeczywisty ograniczony test ESearch/EFetch](analysis/search_access_audit.md#real-pubmed-positive-control-request-2026-12-24) 3/3 par DOI–PMID w obu wariantach broad/focused ograniczonych do UID; brak formalnego eksportu. CI 51503520520 exact HEAD/merge 13/13 testów i PDF PASS. T03 BLOCKED.
+
+Kontrola 2026-12-24: [rodzina Chen 2021–2022](analysis/README.md#potencjalna-zależność-raportów-chen-20212022-2026-12-24), publiczna rozprawa (metadane i spis treści) potwierdza wspólną linię badawczą; zachować POSSIBLE_OVERLAP. Po odczycie metod Chen 2021: 8/9 REPORTED, dryf NOT_ASSESSED. Historyczny CI 51507847037: 13/13 testów i PDF PASS. T03 BLOCKED, brak formalnej kwalifikacji.
+
+**Odbiór zgodności z roadmapą (2026-12-24):** T03: ekstrakcja Chen 2021 ([CSV](analysis/pilot_extraction.csv)) 8/9 pól REPORTED, dryf NOT_ASSESSED, zależność raportów 2021/2022 nadal POSSIBLE_OVERLAP. Pilotaż zgodny z planem, pełne T03 BLOCKED do uzyskania korpusu oraz niezależnej selekcji. [CI 51543159444](https://github.com/MatPomGit/arc-neuro/actions/runs/51543159444), HEAD `6bd1dd69eec1c8c670e08c61382ba44a4fa72810`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+
+### T03: rzeczywisty pilotaż PubMed (2026-12-24)
+
+[Rejestr dwóch kwerend](search_log.yaml), [dowód z identyfikatorami i manifestem](analysis/pubmed_pilot_2026-12-24.json), [audyt](analysis/search_access_audit.md#unrestricted-pubmed-pilot-2026-12-24). Niezmienione zapytania: broad 162, focused 102, wszystkie wspólne z broad; EFetch 100% pokrycia, 162 unikatowe PMID, 6 bez DOI, 3/3 kontrole w obu wariantach. Zachowano listy PMID i rzeczywiste hashe odpowiedzi; XML i CSV tytułów przetworzono w pamięci, nie zapisano trwale. Nie są to liczebności PRISMA ani niezależna kwalifikacja. T03 BLOCKED nadal wymaga pozostałych baz, niezależnej selekcji i rozstrzygnięcia rodzin raportów. T04–T06/PUB bez zmian.
+
+Weryfikacja spójności manifestu, zbiorów PMID, hashy i rejestru kwerend: PASS (Python, 162/102). [NCT04469335](analysis/README.md#uzupełnienie-rejestru-nct04469335-2026-12-24): oficjalny rejestr potwierdził planowaną N=165, nie tożsamość uczestników; utrzymano POSSIBLE_OVERLAP.
+
+## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+**Wybór: wąski przegląd zakresowy wiarygodności czasowego EEG.** Rozważono szeroką syntezę kliniczną, audyt raportowania i badanie sprzętowe. Wybrano metodologiczny scoping bez metaanalizy i bez nowych pomiarów: 162 broad/102 focused to wykonalny punkt wyjścia, lecz nie wolno automatycznie odrzucić 60 rekordów. Rozliczyć dostęp do baz przewidzianych protokołem, użyć finansowanego już dostępu uczelni, list źródeł [Park i wsp. 2026](https://www.jmir.org/2026/1/e84707) tylko do odkrywania/przekrojowej kontroli. Dwóch niezależnych oceniających, deduplikacja na poziomie raportu i badania, macierz znakowania zdarzeń, referencji, zegara, dryfu, artefaktów i jawnych mianowników. Rozdzielać REPORTED/NOT_REPORTED/NA i deklarację od pomiaru; zachować POSSIBLE_OVERLAP dla Chen. W razie niedostępności baz przygotować jawnie ograniczony audyt raportowania PubMed + Park jako odrębny zakres, nie deklarować ukończenia zamrożonego przeglądu. Bez zakupów danych i EEG. [PRISMA-ScR](https://www.prisma-statement.org/scoping), [JBI](https://jbi-global-wiki.refined.site/download/attachments/355599504/JBI%20Manual%20for%20Evidence%20Synthesis%202024.pdf#page=169).
+
+Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
