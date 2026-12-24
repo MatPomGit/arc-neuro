@@ -1,0 +1,17 @@
+# Kandydacka procedura kwalifikacji
+
+Status: candidate_unvalidated. Bez zgody nie zbierać ocen.
+ 
+## Formularze (oddzielne grupy)
+ 
+A. Ekspert klucza: assessor_id, family, diagnosticity, key_rating (0/1), justification. Pokazać przesłanki i próg bez retoryki; ukryć klucz generatora. Rozbieżności rozstrzygać jawnie i zachować pierwotne oceny. Wymagana pełna zgodność klucza po rozstrzygnięciu.
+ 
+B. Ekspert treści: assessor_id, family, diagnosticity, same_content (0/1), justification. Pokazać parę wersji w losowej kolejności. Dwóch niezależnych ekspertów musi potwierdzić identyczność twierdzeń, liczb i relacji.
+ 
+C. Ocena formy: assessor_id, family, diagnosticity, rhetoric, persuasion, clarity. W interfejsie ukryć kody czynników i klucz; jedna wersja rodziny na osobę. Pytania: „Na ile przekonująca jest forma uzasadnienia?” i „Na ile zrozumiała jest wypowiedź?”. Skala 1 (wcale) do 7 (bardzo). Zachować braki, nie imputować automatycznie.
+ 
+## Kontrasty
+Równoważnie ważyć cztery komórki. Efekt R na persuasion >= 0,5; efekt D na persuasion oraz R na clarity w granicach ±0,3. Raportować także efekty proste i interakcję. Estymaty punktowe nie kwalifikują banku: przedziały uwzględniają osoby i rodziny; procedura wnioskowania oraz liczebność wymagają zatwierdzenia przed pomiarem. Nie zmieniać progów po obejrzeniu danych.
+ 
+## Ograniczenia
+Bank zawiera powtarzalne techniczne scenariusze i jawne prawdopodobieństwa, więc zadanie może mierzyć porównanie liczb bardziej niż ocenę argumentacji. Etykieta prawdziwości jest syntetyczna, a nie niezależnym pomiarem rzeczywistego stanu. Perswazyjność prefiksu nie została potwierdzona. Wnioski ograniczyć do banku; w razie niepowodzenia kwalifikacji przeredagować i ponownie ocenić. Nie rozpoczynać pomiarów ani zamrażać protokołu.
