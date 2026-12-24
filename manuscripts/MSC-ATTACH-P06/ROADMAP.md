@@ -9,7 +9,7 @@ Kanoniczny plan, statusy i dowody; Issues tylko dla usterek i blokad. Źródła:
 | T03 | Po GO ocenić dostępność legalnych danych, a ewentualne badanie po zgodach; raportować rozdzielność konstruktów i niepewność. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, pełne dopasowanie porządkowych modeli z nieznanymi parametrami i kwalifikacja na rozłącznych ziarnach; braki informacyjne, pokrycie H2 i brzmienie pozycji, bez akwizycji danych. Rekrutacja, pomiary i publikacja wymagają zgód.
+Następne zadanie: T02, przygotować jawny zakres metodologiczny i pełne dopasowanie modeli porządkowych z nieznanymi parametrami na rozłącznych ziarnach; braki informacyjne, pokrycie H2 i brzmienie pozycji, bez akwizycji danych. Oryginalna walidacja konstruktu wymaga odrębnych danych i zgód.
 
 ## T01. Macierz dowodów i decyzja o wykonalności
 
@@ -54,3 +54,9 @@ Decyzja T02 (2026-12-13): porządkowe modele czynnikowe, marginalny score na now
 2026-12-24: niezależny przegląd treści CA (10 pozycji, 4 winiety rozumienia) i syntetycznego generatora. [Uwagi i kandydackie sondy poznawcze](analysis/vignette_static_review.md): kontakt a bliskość emocjonalna, działanie a życzenie, intensywność a częstość. Sześć syntetycznych pozycji głównego projektu nadal bez ustalonego brzmienia dla uczestnika. Odtworzenie trzech istniejących testów generatora w Pythonie: 3/3 PASS. Instrument, progi i CA bez zmian; T02 NOT_VERIFIED, brak ocen ludzi i zamrożenia.
 
 **T02 (2026-12-24):** [Diagnostyka ograniczona](analysis/README.md#t02-diagnostyka-marginalnego-log-score-odrębna-od-ca), [wyniki](analysis/vignette_marginal_report.json): 72 zbiory, 15 840 bloków syntetycznych; 11/11 testów lokalnych PASS. Przy n=400 średnie Δ (naty/odpowiedź) null +0,000066 (4/6 dodatnich), ρ=0,5/0,8/0,95: +0,021923/+0,005405/+0,000723; DIF 0,5 rozpoznany 5/6 (40) i 6/6 (400). Parametry pomiarowe znane, nie pełne dopasowanie; wynik nie kwalifikuje N, H1/H2 ani CA. Kontrola 61/121 węzłów: maks. różnica score 0,0000723; szczegółowe ograniczenia w raporcie i README. Historyczny [CI 51550500489](https://github.com/MatPomGit/arc-neuro/actions/runs/51550500489) na HEAD `dea5531a3c11ac09ca1f58acdfab8ac9eef71ad5` PASS przed diagnostyką. Nowy HEAD oczekuje CI. T03, T04, PUB1–PUB3 BLOCKED.
+
+## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+**Wybór: metodologiczny artykuł psychometryczny o identyfikowalności i inwariancji.** Zamiast kosztownego badania nowych uczestników (i dublowania CA), użyć symulacji; ewentualne badanie online tylko po pełnej kwalifikacji. Wkład: porównanie itemwise marginal log-score i whole-person-block marginal log-score; przy tych samych marginaliach pozycji tylko rozkład wspólny zawiera informację o zależności i liczbie czynników. Wynik przy ρ=0,95 był bliski zeru, a null dawał 4/6 dodatnich wyników, więc znak nie wystarcza. Dopasować rzeczywiście nieznane progi/ładunki w obu modelach na tych samych odpowiedziach, holdout całych osób 70/30, sparowany bootstrap, praktyczna strefa nierozstrzygalności ustalona przed wynikami; rho 0,5/0,8/0,95, null oraz DIF/lokalna zależność/braki. Kwalifikacyjny ekran N40/100/200/400, zwiększenie replik tylko ze względu na MCSE; nie uznawać N400 za potrzebną empiryczną próbę. H2 wymaga kotwic i pokrycia. Zmiana rodzaju pracy jawna przed końcowym eksperymentem; CA i hipoteza konstruktu pozostają oddzielne. [ADEMP](https://doi.org/10.1002/sim.8086), [inwariancja ordinalna](https://doi.org/10.1007/s11336-016-9506-0).
+
+Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
