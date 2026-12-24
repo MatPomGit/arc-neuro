@@ -11,3 +11,7 @@ Rozwinięto teorię, model odpowiedzi porządkowej, wyniki predykcyjne i zasady 
 ## 2026-12-24: prospektywna zmiana zakresu
 
 Symulacyjne porównanie marginalnej predykcji pojedynczych odpowiedzi i wspólnych bloków modeli porządkowych; bez walidacji konstruktu. Zachowano pierwotne protokoły, dowody diagnostyczne, status naukowy i bramki. Bez nowych wyników lub zgód.
+
+## 2026-12-24: korekta po niezależnej recenzji PR #232
+
+Doprecyzowano pełny referencyjny blok, diagnostykę maskowania, kotwice DIF i kontrolę równych marginaliów. Plan prospektywny; bez nowych wyników, zmiany statusów i protokołów empirycznych.

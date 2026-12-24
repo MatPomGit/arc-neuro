@@ -12,4 +12,4 @@ The CA pilot already owns initial measure comprehension and ESM feasibility, and
 
 ## 2026-12-24: methodological scope
 
-The empirical proposal above remains deferred. The current manuscript compares itemwise and block marginal predictive scores in ordinal simulations with unknown fitted parameters and equal response blocks. CA is unchanged. The final simulation configuration, practical indifference and checks must be frozen before execution. No participant data or new recruitment are required.
+The empirical proposal above remains deferred. The current manuscript compares itemwise and joint-block scores marginalized over the latent factor in ordinal simulations with unknown fitted parameters, complete independent test blocks, and separate masked-score diagnostics. Reference latent location and invariant DIF anchors are specified; equal-marginal controls distinguish prediction from parameter recovery. CA is unchanged. The final simulation configuration, practical indifference and checks must be frozen before execution. No participant data or new recruitment are required.

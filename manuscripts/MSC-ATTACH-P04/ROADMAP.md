@@ -11,7 +11,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | T03 | Ocenić odzyskanie pełnego ΔB, bias, pokrycie i stabilność pod selekcją; raportować ograniczenia inferencji. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, ekran N=100–500 × 100 z niezależnym pełnym odniesieniem i porównaniem complete-case/MAR. Pierwotne ESM DEFER.
+Następne zadanie: T02, ekran N=100–500 × 100 z niezależnym pełnym odniesieniem i porównaniem complete-case/HT-MAR, z pełnym mianownikiem osób i wspólną obserwowalnością promptów. Pierwotne ESM DEFER.
 
 ## Historyczne kryteria ESM (DEFER, zachowane dla proweniencji)
 
@@ -42,7 +42,7 @@ Decyzja projektowa 2026-12-13: wybrano warunkowo ESM zamiast niezgodnych danych 
 
 ## Ścieżka publikacyjna do zgłoszenia
 
-**Zakres:** benchmark metodologiczny predykcji przy selektywnych brakach. Bramka wejściowa: T04; kwalifikacja pomiaru, próby i lagów; rozdzielone dane, predykcja i niepewność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+**Zakres:** benchmark metodologiczny predykcji przy selektywnych brakach. Bramka wejściowa: T04; kwalifikacja symulacyjnego estymandu, dokładność odniesienia i oceny predykcji, nie walidacja aparatury lub ESM. Kryteria empiryczne pozostają DEFER; statusy T/PUB utrzymane.
 
 | Etap | Czynność i kryterium odbioru | Zależność / stan |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Decyzja projektowa 2026-12-13: wybrano warunkowo ESM zamiast niezgodnych danych 
 
 [Skrypt](analysis/aggregate.py), [wynik i manifest SHA256](analysis/diagnostic.txt). 20 replikacji na scenariusz, N=200, 14 dni × 4 pomiary, MCAR 25%, stały lag 3 h, syntetyczny M03, grupowy holdout i ridge logistic. Średnia Delta_B (SD): efekt 0: -0.0001288981 (0.0005530656); efekt 0.6: 0.0160892115 (0.0051335906). Odrzucenie kierunkowe (dolna granica CI > 0): 1/20 (5%) i 18/20 (90%); dwustronne wykluczenie zera: 2/20 (10%) i 18/20 (90%). Średnia szerokość CI 0.001187902 i 0.021189706 (alternatywa powyżej roboczego progu 0.02). Wszystkie 20 hashy checkpointów zgodne; ponownie obliczono wyłącznie agregację; 2/2 testy kierunkowe PASS. O1/Y1 doprecyzowano jako propozycje do wywiadu kognitywnego, bez walidacji. Diagnostyka techniczna, nie estymacja mocy ani kwalifikacja N. Brak zmiennych lagów, MAR/MNAR, pełnej analizy wrażliwości, rzeczywistego M03 i zgód. T02 PARTIAL, PLANNED; T03 BLOCKED.
 
-**Odbiór zgodności z roadmapą (2026-12-24):** T02: kierunkowe i dwustronne kryteria rozdzielono w [diagnostyce](analysis/diagnostic.txt), odpowiednio 5% i 10% przy zerowym efekcie (20 replik). Próg szerokości 0,02 niespełniony w alternatywie; PARTIAL, następnie analiza wrażliwości i kwalifikacja pomiaru, nie zatwierdzenie N. [CI 51543218822](https://github.com/MatPomGit/arc-neuro/actions/runs/51543218822), HEAD `aaea2d061121f3db97cb75ecbe9f3fa7867ae40c`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+**Odbiór zgodności z roadmapą (2026-12-24):** T02: kierunkowe i dwustronne kryteria rozdzielono w [diagnostyce](analysis/diagnostic.txt), odpowiednio 5% i 10% przy zerowym efekcie (20 replik). Próg szerokości 0,02 niespełniony w alternatywie; PARTIAL, następnie analiza wrażliwości, nie zatwierdzenie N; kwalifikacja pomiaru dotyczy ESM DEFER. [CI 51543218822](https://github.com/MatPomGit/arc-neuro/actions/runs/51543218822), HEAD `aaea2d061121f3db97cb75ecbe9f3fa7867ae40c`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
 
 ## Wrażliwość T02 (2026-12-24)
 
@@ -76,3 +76,5 @@ Przy zerowym efekcie dodatnie odrzucenia 0/20 w pięciu scenariuszach i 1/20 w M
 **Wybór: metodologiczny benchmark predykcji czasowej przy selektywnych brakach; pierwotne ESM DEFER.** P04 ocenia przyrost predykcyjny na nowych osobach, nie odzyskanie parametrów dynamiki (P02) ani ogólne modelowanie nieregularnego czasu i braków (P05, DEFER). Porównanie 5 wtórnych zbiorów nie wykazało zgodności M03/O1/Y1 i lag 1–4 h; 240 symulacji wykazało szerokości CI ok. 0,018–0,023 i zmianę rozpowszechnienia Y pod MNAR. Porównać complete-case ΔB na unseen people z MAR weighting (wagi tylko z treningu, sprawdzić positivity), na tych samych kompletnych oknach niezależnej populacji syntetycznej; osobny dwustopniowy model szansy okazji/działania tylko dla odrębnego estymandu wszystkich okien. MNAR: granice/wrażliwość, nie pozorna korekta. Ekran N=100–500×100, ≥1000 replik tylko dla uprzednio wybranych scenariuszy null/praktycznego Δ=0,01/reference/adverse i właściwego pokrycia. Publikować metodę, nie efekt relacji. [ADEMP](https://doi.org/10.1002/sim.8086), [proper scoring](https://doi.org/10.1198/016214506000001437).
 
 Rewizja zakresu wdrożona 2026-12-24 na polecenie właściciela, przed nowymi symulacjami. Pierwotny plan empiryczny DEFER; bramki T/PUB utrzymane. Koszt publikacji sprawdzić w PUB1.
+
+**Rozliczenie recenzji #232 (24.12):** [P04 P2/P3](https://github.com/MatPomGit/arc-neuro/pull/232#issuecomment-8030613134). Główny HT używa pełnego n_+ i znanych m_i/O, także osób bez obserwowanych okien; R to wspólna obserwowalność pary. Coverage i kierunkowy błąd I rodzaju względem conditional reference dla ustalonej pary prognoz; band MC nierozstrzygnięty osobno. Bootstrap osób z ustalonymi wagami. Historyczne ESM DEFER; nowy benchmark NOT_RUN, T02 PARTIAL.

@@ -11,3 +11,7 @@ Uzupełniono podstawy teoretyczne, abstrakt, operacjonalizację, formalny Delta_
 ## 2026-12-24: prospektywna zmiana zakresu
 
 Benchmark metodologiczny predykcji czasowej ΔB przy selektywnych brakach; porównanie complete-case i wag MAR na niezależnym pełnym odniesieniu syntetycznym. Zachowano pierwotne protokoły, dowody diagnostyczne, status naukowy i bramki. Bez nowych wyników lub zgód.
+
+## 2026-12-24: korekta po niezależnej recenzji PR #232
+
+Doprecyzowano estymator HT, wspólną obserwowalność okien, warunkowe odniesienie i mianowniki błędu I rodzaju. Plan prospektywny; bez nowych wyników, zmiany statusów i protokołów empirycznych.

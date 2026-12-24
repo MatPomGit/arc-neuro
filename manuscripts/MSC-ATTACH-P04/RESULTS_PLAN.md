@@ -17,4 +17,4 @@ Omit an unadopted optional module instead of filling it with invented evidence. 
 
 ## Current methodological benchmark
 
-Report generator and seed ledger, paired complete-case/weighted estimates against complete-window reference, bias, coverage, width, null rejection, positivity and failed fits; distinguish known-opportunity simulations from missing opportunity. Compare MNAR bounds without claiming recovery. Prior 240 synthetic replications are diagnostics only.
+Report generator and seed ledger, paired complete-case/weighted estimates against complete-window reference, bias, coverage against fit-conditional reference, width, directional rejection in reference-nonpositive, reference-positive and reference-indeterminate strata, positivity and failed fits. Report full HT person denominator including zero-observed-window people, separate complete-case denominator and joint prompt inclusion; distinguish known-opportunity simulations from missing opportunity. Compare MNAR bounds without claiming recovery. Prior 240 synthetic replications are diagnostics only.

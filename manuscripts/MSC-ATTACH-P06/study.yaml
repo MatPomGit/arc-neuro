@@ -5,7 +5,7 @@
   "research_question": "Kiedy ocena wspólnego bloku odpowiedzi odróżnia strukturę czynnikową niewidoczną w marginaliach pojedynczych pozycji?",
   "hypotheses": [],
   "design": {
-    "type": "Symulacyjne modele porządkowe 1/2 czynników, null, rho 0.5/0.8/0.95, DIF, braki i zależności lokalne.",
+    "type": "Symulacyjne modele porządkowe 1/2 czynników, null, rho 0.5/0.8/0.95, kontrola równych pełnych marginaliów i różnej zależności, DIF, braki i zależności lokalne.",
     "unit_of_analysis": "Niezależna osoba syntetyczna",
     "population": null,
     "sample_size": null
@@ -14,13 +14,15 @@
     "primary": {
       "name": "Różnica log-score modeli jedno- i dwuczynnikowych",
       "unit": "naty na pozycję",
-      "definition": "Porównanie itemwise i whole-person block z tymi samymi odpowiedziami i dopasowaniem na grupie rozwojowej."
+      "definition": "Itemwise vs log-score wspólnego bloku z marginalizacją czynnika; główna ocena na pełnych, niezależnych blokach osób, bez dostępu fit do testu. Masked-score diagnostyczny, O_i pusty bez wyniku."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Nieznane progi i ładunki, podział 70/30, sparowany bootstrap całych osób, kwadratura, N40/100/200/400; strefa nierozstrzygalności i precyzja MCSE przed wykonaniem."
+      "Nieznane progi i ładunki; bez interceptu, zero średniej w warunku referencyjnym, wariancja 1, znak dodatni kotwicy; DIF: co najmniej dwie inwariantne pozycje na czynnik (progi/ładunki).",
+      "Kontrola równych pełnych marginaliów i różnej kowariancji, osobno predykcja i odzyskanie parametrów. Masked-score MNAR nie jest oceną warunkową względem mechanizmu braków.",
+      "Podział 70/30, sparowany bootstrap całych osób, kwadratura, N40/100/200/400; strefa nierozstrzygalności i precyzja MCSE przed wykonaniem."
     ],
     "validation": "Prospektywna rewizja 2026-12-24; dotychczasowa diagnostyka nie kwalifikuje metody. Projekty empiryczne pozostają DEFER; brak danych ludzkich, nowe badania wymagają odrębnej decyzji."
   },

@@ -5,7 +5,7 @@
   "research_question": "W jakich warunkach selektywne braki zniekształcają osobową różnicę Brier, a ważenie MAR odtwarza pełne odniesienie?",
   "hypotheses": [],
   "design": {
-    "type": "Symulacyjny benchmark MCAR/MAR/MNAR i jitter; niezależne osoby referencyjne bez maskowania.",
+    "type": "Benchmark MCAR/MAR/MNAR i jitter; niezależne pełne osoby referencyjne bez maskowania. Główny scenariusz: O i m_i znane niezależnie od R, R oznacza wspólną obserwowalność obu kolejnych promptów.",
     "unit_of_analysis": "Niezależna osoba syntetyczna",
     "population": null,
     "sample_size": null
@@ -14,13 +14,14 @@
     "primary": {
       "name": "Błąd estymatora Delta_B względem kompletnego odniesienia",
       "unit": "różnica Brier",
-      "definition": "Różnica względem niezależnej kompletnej populacji, warunkowo względem okazji; równa waga osób."
+      "definition": "Warunkowa względem ustalonej pary prognoz różnica Brier na pełnych oknach z okazją, równa waga wszystkich osób z m_i>0. HT dzieli przez pełny n_+, także osoby bez obserwowanych okien; complete-case ogranicza się do osób obserwowanych."
     },
     "secondary": []
   },
   "analysis": {
     "methods": [
-      "Complete-case i wagi MAR dopasowane w treningu; odrębne MNAR bounds, positivity, coverage i bias. N100–500 ×100, potwierdzające komórki >=1000."
+      "HT z prawdopodobieństwem wspólnej obserwowalności dwóch promptów, estymowanym tylko w treningu; pełne O/m_i niezależne od R; osoba bez obserwacji wnosi zero do HT. Braki O i MNAR osobno: bounds/wrażliwość.",
+      "Coverage względem niezależnego conditional reference; błąd I rodzaju tylko gdy górna granica błędu MC reference <=0, nierozstrzygnięte osobno. Bootstrap całych osób z ustalonymi prognozami i wagami; N100–500 ×100, potwierdzające komórki >=1000."
     ],
     "validation": "Prospektywna rewizja 2026-12-24; dotychczasowa diagnostyka nie kwalifikuje metody. Projekty empiryczne pozostają DEFER; brak danych ludzkich, nowe badania wymagają odrębnej decyzji."
   },

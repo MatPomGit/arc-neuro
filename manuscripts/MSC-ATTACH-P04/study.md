@@ -6,7 +6,7 @@
 
 Benchmark metodologiczny predykcji czasowej ΔB przy selektywnych brakach; porównanie complete-case i wag MAR na niezależnym pełnym odniesieniu syntetycznym.
 
-- **Metodologia:** osobowy holdout 70/30, zamrożone prognozy, niezależne kompletne okna z okazją, ocena błędu/coverage i selekcji; MAR tylko przy identyfikowalności, MNAR wrażliwość.
+- **Metodologia:** Osobowy holdout 70/30 i niezależne kompletne odniesienie dla ustalonej pary prognoz. HT przy jawnie znanych okazjach (m_i>0, również osoby bez obserwowanych okien) i wspólnej obserwowalności dwóch promptów; wagi wyłącznie z treningu. Complete-case: tylko osoby z obserwowanymi oknami. Błąd I rodzaju warunkowo względem niepozytywnego ΔB odniesienia, nie zerowego współczynnika. Niedostępne okazje i MNAR: wrażliwość.
 - **Status:** dotychczasowe diagnostyki nie kwalifikują metody. Pełny benchmark prospektywny. Oryginalny projekt empiryczny DEFER, bez zmiany protokołu i zgód.
 
 ## Stanowisko badawcze

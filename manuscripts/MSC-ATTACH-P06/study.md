@@ -6,7 +6,7 @@
 
 Symulacyjne porównanie marginalnej predykcji pojedynczych odpowiedzi i wspólnych bloków modeli porządkowych; bez walidacji konstruktu.
 
-- **Metodologia:** syntetyczne winiety 2×2×2; modele 1/2 czynników z nieznanymi parametrami, whole-person holdout, porównanie itemwise/block, kwadratura, null, DIF, braki i korelacje 0,5/0,8/0,95.
+- **Metodologia:** syntetyczne winiety 2×2×2; modele 1/2 czynników z nieznanymi parametrami, whole-person holdout pełnych niezależnych bloków, osobna diagnostyka masked-score (MNAR bez wniosku o pełnej identyfikacji). Zero średniej w referencji bez interceptu, jednostkowa wariancja, znak ładunku i min. dwie inwariantne kotwice na czynnik przy DIF. Kontrola równych pełnych marginaliów/różnej zależności, null, rho 0,5/0,8/0,95; predykcja i odzyskanie parametrów osobno.
 - **Status:** dotychczasowe diagnostyki nie kwalifikują metody. Pełny benchmark prospektywny. Oryginalny projekt empiryczny DEFER, bez zmiany protokołu i zgód.
 
 ## Stanowisko badawcze

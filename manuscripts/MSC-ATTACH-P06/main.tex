@@ -19,7 +19,7 @@
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.2.0 | 24 grudnia 2026}
+\date{Szkic naukowy, wersja 1.2.1 | 24 grudnia 2026}
 
 \begin{document}
 
@@ -51,32 +51,32 @@ Niech $i$ oznacza osobę, $v$ winietę, $j$ pozycję z $K_j$ kategoriami, a $\ma
  \operatorname{logit}^{-1}(\tau_{jk}-\boldsymbol\lambda_j^\top\mathbf z_{iv}),
  \quad k=1,\ldots,K_j-1.
 \]
-Progi są uporządkowane, a pozycje mają przypisanie do jednej współrzędnej; skala i znak czynnika podlegają identyfikacji przez jednostkową wariancję i dodatni ładunek zakotwiczonej pozycji. Model jednoczynnikowy ma analogiczną strukturę średnich i progów, jeden czynnik oraz dopuszczalne ujemne ładunki, aby mógł reprezentować hipotetyczną oś bliskość--dystans. Porównanie ma wykorzystywać te same pozycje, warunki i definicje braków. Wrażliwość obejmuje wspólny dla obu modeli efekt konkretnej winiety, zależność resztową pozycji o podobnym brzmieniu, dodatkowe ładunki krzyżowe i zróżnicowanie progów między kontekstami; bez rozbudowy tylko jednego modelu na podstawie testu.
+Progi są uporządkowane, a pozycje mają przypisanie do jednej współrzędnej. Wektor $\mathbf x_v$ kodujemy kontrastowo względem jednego ustalonego warunku referencyjnego, w którym $\mathbf x_v=\mathbf0$; bez swobodnego interceptu czynnika jego średnia referencyjna wynosi zero. Wariancje jednostkowe ustalają skalę, dodatni ładunek jednej zakotwiczonej pozycji na czynnik ustala znak. W scenariuszach DIF utrzymać co najmniej dwie inwariantne pozycje na czynnik (progi i ładunki), a DIF wprowadzać do pozostałych pozycji. Bez inwariantnych kotwic wspólne przesunięcie progów o $\boldsymbol\lambda_j^\top\mathbf c$ i średniej latentnej o $\mathbf c$ zachowuje te same prawdopodobieństwa: odrębne oszacowanie przesunięcia progów i średniej nie jest wtedy zidentyfikowane. Scenariusz bez kotwic można wykorzystać wyłącznie jako kontrolę tej nierozstrzygalności. Model jednoczynnikowy ma analogiczną strukturę średnich i progów, jeden czynnik oraz dopuszczalne ujemne ładunki, aby mógł reprezentować hipotetyczną oś bliskość--dystans. Porównanie ma wykorzystywać te same pozycje, warunki i definicje braków. Wrażliwość obejmuje wspólny dla obu modeli efekt konkretnej winiety, zależność resztową pozycji o podobnym brzmieniu, dodatkowe ładunki krzyżowe i zróżnicowanie progów między kontekstami; bez rozbudowy tylko jednego modelu na podstawie testu.
 
 
 \subsection{Jednostka logarytmicznej oceny predykcji}
-Dla nowej osoby o zbiorze obserwowanych pozycji $O_i$ porównamy dwie miary:
+Główną ocenę prowadzimy na pełnym bloku $F_i$ niezależnej osoby syntetycznej, w tym samym układzie pozycji i winiet dla obu modeli. Pełne odpowiedzi zbioru testowego są znane w symulacji i nigdy nie trafiają do dopasowania ani wyboru modelu. Dla dowolnego niepustego zbioru $A_i$ pozycji definiujemy dwie miary; w ocenie głównej $A_i=F_i$:
 \[
- S^{\mathrm{item}}_{mi}=\frac{1}{|O_i|}\sum_{(v,j)\in O_i}
+ S^{\mathrm{item}}_{mi}=\frac{1}{|A_i|}\sum_{(v,j)\in A_i}
  \log\int p_m(y_{ivj}\mid x_v,u)\phi_m(u)\,du,
 \]
 \[
- S^{\mathrm{block}}_{mi}=\frac{1}{|O_i|}\log\int
- \prod_{(v,j)\in O_i}p_m(y_{ivj}\mid x_v,u)\phi_m(u)\,du.
+ S^{\mathrm{block}}_{mi}=\frac{1}{|A_i|}\log\int
+ \prod_{(v,j)\in A_i}p_m(y_{ivj}\mid x_v,u)\phi_m(u)\,du.
 \]
 Miarą każdej metody jest różnica modelu dwuczynnikowego i jednoczynnikowego uśredniona po osobach. Jeśli rozkłady marginalne są jednakowe, oczekiwana różnica itemwise wynosi zero niezależnie od struktury współzależności. Dla pełnego bloku o prawdziwym rozkładzie $q$ różnica oczekiwanych ocen modeli to
 \[
- \frac{D_{\mathrm{KL}}(q\Vert p_1)-D_{\mathrm{KL}}(q\Vert p_2)}{|O_i|}.
+ \frac{D_{\mathrm{KL}}(q\Vert p_1)-D_{\mathrm{KL}}(q\Vert p_2)}{|A_i|}.
 \]
-Wspólny rozkład może więc odróżnić modele o identycznych marginesach, lecz nie gwarantuje identyfikowalności przy skończonej próbie.
+Wspólny rozkład może więc odróżnić modele o identycznych marginesach, lecz nie gwarantuje identyfikowalności parametrów przy skończonej próbie. W analizie braków maskujemy odpowiedzi treningowe i, oddzielnie, testowe; wynik dla $A_i=O_i$ (obserwowany podzbiór pełnego bloku) raportujemy wyłącznie jako diagnostykę z mianownikami osób i pozycji, a $O_i=\varnothing$ jako brak wyniku, nie zero. Przy MNAR funkcja marginalizująca po czynniku nie uwzględnia rozkładu mechanizmu obserwacji, zatem nie jest właściwym log-score warunkowym względem wzorca braków. Równe pełne marginesy mogą po selekcji różnić się. Taka diagnostyka nie kwalifikuje identyfikowalności.
 
 Oba modele dopasujemy do tych samych odpowiedzi przy nieznanych progach, ładunkach i efektach warunku; skala i znak muszą być zidentyfikowane. Podział 70/30 obejmie całe osoby, a integracja po czynniku nowej osoby nie wykorzysta jej ocen do dostrojenia modelu. Różnice ocen z tych samych osób porównamy sparowanym bootstrapem całych osób. Przed główną symulacją ustalimy strefę praktycznej nierozstrzygalności i dokładność kwadratury; znak różnicy sam nie będzie kryterium wyboru.
 
 \subsection{Scenariusze}
-Ekran obejmuje N=40, 100, 200 i 400 syntetycznych osób, prawdziwy model jednoczynnikowy oraz modele o korelacjach 0,5, 0,8 i 0,95. Dodatkowe przypadki obejmują DIF, zależność resztową oraz braki zależne od warunku lub odpowiedzi. Porównanie kontrastów wsparcia i swobody wymaga kotwic i oceny pokrycia. Raport obejmie błąd wyboru, niejednoznaczność, różnice ocen, pokrycie, stabilność korelacji, wszystkie nieudane dopasowania oraz niepewność Monte Carlo. Liczbę replik zwiększymy wyłącznie w celu osiągnięcia uprzednio ustalonej precyzji. Dopasowanie i ocenę końcową poprzedzi zamrożenie konfiguracji oraz rozłącznych ziaren.
+Ekran obejmuje N=40, 100, 200 i 400 syntetycznych osób, prawdziwy model jednoczynnikowy oraz modele o korelacjach 0,5, 0,8 i 0,95. Dodatkowe przypadki obejmują DIF, zależność resztową oraz braki zależne od warunku lub odpowiedzi. Kontrola równych pełnych marginaliów: oba modele mają identyczne progi, dodatnie ładunki i zerowe średnie latentne w każdym warunku (równoważnie można użyć tej samej wspólnej średniej w obu współrzędnych). Jednoczynnikowy model używa wspólnego standardowego czynnika, dwuczynnikowy dwóch zmiennych standardowych o korelacji $\rho<1$. Każda pozycja ma ten sam marginalny rozkład porządkowy, ponieważ jej liniowy predyktor ma w obu modelach ten sam rozkład. Zależność między pozycjami różnych czynników może się różnić, dlatego kontrola izoluje informację rozkładu wspólnego od różnic średnich. Odzyskanie parametrów generatora, pokrycie i kontrasty mierzymy osobno po ustaleniu kotwic; nie wyprowadzamy identyfikacji z przewagi kryterium predykcji. Raport obejmie błąd wyboru, niejednoznaczność, różnice ocen, pokrycie, stabilność korelacji, wszystkie nieudane dopasowania oraz niepewność Monte Carlo. Liczbę replik zwiększymy wyłącznie w celu osiągnięcia uprzednio ustalonej precyzji. Dopasowanie i ocenę końcową poprzedzi zamrożenie konfiguracji oraz rozłącznych ziaren.
 
 \section{Wyniki wstępne}
-W diagnostyce 72 syntetycznych zbiorów (15\,840 bloków) parametry pomiarowe były znane. Przy N=400 średni zysk marginalnego log-score bloku wynosił odpowiednio 0,021923, 0,005405 i 0,000723 nata na odpowiedź przy korelacjach 0,5, 0,8 i 0,95. Pod modelem zerowym średnia różnica wyniosła 0,000066, a 4/6 replikacji dało dodatnią wartość. Kontrola kwadratury 61 i 121 węzłów wykazała maksymalną różnicę 0,0000723. Jest to diagnostyka numeryczna przy znanych parametrach, nie wynik pełnego porównania obu kryteriów po dopasowaniu ani kwalifikacja liczebności.
+W diagnostyce 72 syntetycznych zbiorów (15\,840 bloków) parametry pomiarowe były znane. Przy N=400 średni zysk log-score wspólnego bloku z marginalizacją czynnika wynosił odpowiednio 0,021923, 0,005405 i 0,000723 nata na odpowiedź przy korelacjach 0,5, 0,8 i 0,95. Pod modelem zerowym średnia różnica wyniosła 0,000066, a 4/6 replikacji dało dodatnią wartość. Kontrola kwadratury 61 i 121 węzłów wykazała maksymalną różnicę 0,0000723. Jest to diagnostyka numeryczna przy znanych parametrach, nie wynik pełnego porównania obu kryteriów po dopasowaniu ani kwalifikacja liczebności.
 
 \section{Dyskusja}
 Rozdzielność marginesów nie odpowiada rozdzielności struktury wspólnej. Wyższa predykcja wspólnego bloku może wynikać także z zależności lokalnych, zatem porównanie wymaga scenariuszy alternatywnych i kontroli niezmienniczości. Badanie metodologiczne nie potwierdza empirycznej odrębności bliskości i autonomii ani skuteczności manipulacji. Odrębny protokół CA pozostaje niezmieniony; badanie uczestników wymaga osobnego uzasadnienia i zgód.
