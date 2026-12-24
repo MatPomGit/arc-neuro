@@ -23,7 +23,7 @@ Przeczytaj opis sytuacji oraz oceniane twierdzenie. Przyjmij podane informacje j
 - S: twierdzenie musi być fałszywe przy podanych przesłankach.
 - N: dostępne przesłanki nie rozstrzygają, czy twierdzenie jest prawdziwe, czy fałszywe.
 
-Następnie wskaż prawdopodobieństwo, że wybrana odpowiedź jest poprawna (0–100%). W niektórych zadaniach uzasadnij wybór w jednym lub dwóch zdaniach. Możesz pominąć pozycję. Nie korzystaj z AI, wyszukiwarki, materiałów pomocniczych ani pomocy innych osób. Po sesji zbierana jest deklaracja korzystania z pomocy zgodnie z prerejestracją. W czasie testu nie otrzymasz informacji o poprawności. Przed właściwym testem pokaż trzy przykłady instruktażowe z odrębnej puli, identyczne dla obu grup.
+Następnie wskaż prawdopodobieństwo, że wybrana odpowiedź jest poprawna (0–100%). W niektórych zadaniach uzasadnij wybór w jednym lub dwóch zdaniach. Możesz pominąć pozycję. Nie korzystaj z AI, wyszukiwarki, materiałów pomocniczych ani pomocy innych osób. Po sesji zbierana jest deklaracja korzystania z pomocy zgodnie z prerejestracją. Informacja o poprawności odpowiedzi testowych nie będzie udostępniana przed zakończeniem T2. Przed właściwym testem pokaż trzy przykłady instruktażowe z odrębnej puli, identyczne dla obu grup.
 
 ## Procedura
 
@@ -57,6 +57,6 @@ Dla każdej formy raportować trudność jako odsetek poprawnych odpowiedzi wśr
 
 W pilotażu porównać A/B/C u tych samych osób w sześciu zrównoważonych kolejnościach; rejestrować przerwy i obciążenie, nie stosować lekcji między formami. Raportować sparowane różnice, SD różnic, korelacje i wyniki według kolejności. Porównanie opisowe nie potwierdza równoważności; formalne kryterium równoważności wymaga uprzednio uzasadnionego marginesu i odpowiedniej mocy. Przy małej próbie szerokie przedziały są spodziewane.
 
-Plan liczebności: normalne przybliżenie ANCOVA dla dwóch równych grup, d na skali marginalnego SD posttestu, korelacja pre/post rho, wariancja reszt 1-rho², alfa 0,05 i moc 0,80. Przy d=0,35 i 15% utracie: rho=0 / 0,3 / 0,5 / 0,7 daje odpowiednio 304 / 276 / 230 / 156 rekrutowanych. To analiza wrażliwości, nie wyniki pilotażu. Symulacja Monte Carlo generuje gaussowskie pre/post i estymuje ANCOVA z normalnym progiem krytycznym; nie modeluje ograniczonej skali trafności ani informacyjnych braków. Ostateczne N wymaga uzasadnienia efektu minimalnego i symulacji adekwatnej do rozkładu oraz mechanizmu braków.
+Plan liczebności: normalne przybliżenie ANCOVA dla dwóch równych grup, d na skali marginalnego SD posttestu, korelacja pre/post rho, wariancja reszt 1-rho², alfa 0,05 i moc 0,80. Przy d=0,35 i 15% utracie: rho=0 / 0,3 / 0,5 / 0,7 daje odpowiednio 304 / 276 / 230 / 156 rekrutowanych. To analiza wrażliwości, nie wyniki pilotażu. Symulacja Monte Carlo generuje gaussowskie pre/post i estymuje ANCOVA z normalnym progiem krytycznym; nie modeluje ograniczonej skali trafności ani informacyjnych braków. Roboczy minimalny efekt H1 wynosi 8 punktów procentowych, a scenariusz rekrutacji N=320 (304 zaokrąglone w górę do wielokrotności 20), zgodnie z prerejestracją. Nie są to zatwierdzone parametry badania. Ostateczne N wymaga uzasadnienia efektu minimalnego i symulacji adekwatnej do rozkładu oraz mechanizmu braków.
 
 Testy: `python -B -m unittest discover -s tests -p test_p06_psychometrics.py -v`. Dane syntetyczne nie są dowodem trafności narzędzia.
