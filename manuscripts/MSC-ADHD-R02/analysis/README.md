@@ -54,3 +54,17 @@ Odczyt oficjalnego API [ClinicalTrials.gov, NCT01344044](https://clinicaltrials.
 Suma raportowanych N=20 i N=172 odpowiada liczbie 192 w rejestrze, ale ta zgodność arytmetyczna nie dowodzi rozłączności osób. Raport 2023 posiada jawny KONFLIKT_ZAKRESU_REJESTRU: daty i projekt nie odpowiadają opisowi NCT01344044. Nie oznacza to automatycznie błędu autorów ani potwierdzonego wspólnego lub rozłącznego uczestnictwa. Zachować trzy odrębne identyfikatory raportów i roboczą rodzinę NCT01344044_candidate; nie obliczać liczby niezależnych prób do czasu potwierdzenia ich mapowania i rozliczenia konfliktu. Nie imputować alternatywnego numeru rejestracji. Nie kontaktowano się z autorami. T03 BLOCKED, żadna formalna inkluzja.
 
 Historyczny [CI 51499944580](https://github.com/MatPomGit/arc-neuro/actions/runs/51499944580): HEAD `bc19e26ae1a0f678bde6ff392b06df5b655cb934` (job 159155835522), próbny merge `7abc7d5b22e9e4e3de7d8e2084593104cb3d84db` (job 159155835798), oba 13/13 testów R02 i PDF PASS.
+
+## Potencjalna zależność raportów Chen 2021–2022 (2026-12-24)
+
+Oba raporty są empirycznymi kontrolami pozytywnymi w search_sensitivity_set.yaml; ich niezależność nie wynika z różnicy DOI.
+
+| Źródło pierwotne | Dane |
+| --- | --- |
+| [Chen i wsp. (2021), DOI 10.1109/TNSRE.2021.3097551](https://pubmed.ncbi.nlm.nih.gov/34280103/), abstrakt | 49 dzieci (29 ADHD, 20 TD); K-CPT, bezprzewodowy EEG, warunki szybkie i wolne, moc widmowa. |
+| [Chen i wsp. (2022), DOI 10.3390/jpm12050731](https://pmc.ncbi.nlm.nih.gov/articles/PMC9143733/), Methods 2.1, Abstract | 73 dzieci (42 ADHD, 31 TD), K-CPT, bezprzewodowy EEG, spoczynek oraz dwa tempa zadania; grupowanie ADHD według CPI. |
+| [Chen, I.-C. (2022), rozprawa doktorska, NYCU](https://hdl.handle.net/20.500.14371/81511), [publiczny spis treści](https://thesis.lib.nycu.edu.tw/handle/20.500.14371/81511/full) | Rozdziały 3 i 4 odpowiadają obu tytułom, poprzedza je wspólny rozdział 2 dotyczący uczestników, K-CPT, EEG, procedury oraz przetwarzania. Dalsze rozdziały 5 i 6 opisują inne analizy tej linii badawczej. |
+
+POSSIBLE_OVERLAP w rodzinie `chen_preschool_eeg_candidate`: źródło instytucjonalne bezpośrednio wykazuje wspólny program badawczy, ale nie identyczność uczestników. Różne N mogą wynikać z rozszerzenia próby lub innych analiz; nie wolno zakładać, że różnica 24 to nowi uczestnicy ani że 49 i 73 są niezależnymi liczebnościami. Rozprawa nie udostępnia pełnego tekstu. Nie kopiować danych rekrutacji, elektrod, częstotliwości próbkowania czy odrzutu artefaktów z Chen 2022 do Chen 2021 bez dowodu z właściwego raportu. W CSV dodano tylko cztery pola z abstraktu 2021 i pięć pól NOT_ASSESSED, bez formalnej selekcji. Raporty identyfikować po DOI; powiązanie rodzinne tymczasowe, T03 nadal BLOCKED. Wznowienie mapowania po uzyskaniu odpowiednich sekcji metod i rozstrzygnięciu na poziomie badań; brak kontaktu z autorami.
+
+[CI 51507847037](https://github.com/MatPomGit/arc-neuro/actions/runs/51507847037), wcześniejszy HEAD `d5ef41fd310df9cc3ed5bab68bb7f5b9882cf981` job 159181801781; merge testowy `28bbeed45bd59cc63807bc4c71f6ed43a178d311` job 159181801365. Oba logi 13/13 testów R02 i PDF PASS.

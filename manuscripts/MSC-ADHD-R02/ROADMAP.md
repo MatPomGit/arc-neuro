@@ -82,3 +82,5 @@ Kontrola 2026-12-24: [pilotaż Lim 2023 i konflikt numeru rejestracji](analysis/
 Kontrola 2026-12-24: [oficjalny rejestr NCT01344044](analysis/README.md#rozstrzygnięcie-zakresu-rejestru-nct01344044-2026-12-24) potwierdził 2 fazy; raport 2023 nie odpowiada ich projektowi ani okresowi rejestru, zachowano konflikt identyfikatora oraz powiązanie z odrębnym raportem 2019. CI 51499944580 na wcześniejszym exact HEAD i merge: 13/13 testów i PDF PASS. T03 BLOCKED.
 
 Kontrola 2026-12-24: [rzeczywisty ograniczony test ESearch/EFetch](analysis/search_access_audit.md#real-pubmed-positive-control-request-2026-12-24) 3/3 par DOI–PMID w obu wariantach broad/focused ograniczonych do UID; brak formalnego eksportu. CI 51503520520 exact HEAD/merge 13/13 testów i PDF PASS. T03 BLOCKED.
+
+Kontrola 2026-12-24: [rodzina Chen 2021–2022](analysis/README.md#potencjalna-zależność-raportów-chen-20212022-2026-12-24), publiczna rozprawa (metadane i spis treści) potwierdza wspólną linię badawczą; zachować POSSIBLE_OVERLAP. Pilotaż 9 pól dla Chen 2021, 4 REPORTED, 5 NOT_ASSESSED. CI 51507847037 exact HEAD/merge: 13/13 testów i PDF PASS. T03 BLOCKED, brak formalnej kwalifikacji.
