@@ -11,7 +11,7 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zmi
 | T03 | Ocenić predykcję poza próbą i przewidywania konkurencyjnych modeli; raportować ograniczenia inferencji. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
 | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-Następne zadanie: T02, wykonać ekran N=100–500 przy harmonogramie referencyjnym (100 replik na komórkę), następnie rozwinąć symulację łącznych warunków niekorzystnych i kalibrację niezależnym odniesieniem. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T02, przygotować prospektywną rewizję zakresu na benchmark metodologiczny, następnie ekran N=100–500 przy harmonogramie referencyjnym (100 replik na komórkę) i niezależnym odniesieniu. Oryginalny ESM odroczony; nie zmieniać bramek i zgód.
 
 ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
 
@@ -68,3 +68,9 @@ Decyzja projektowa 2026-12-13: wybrano warunkowo ESM zamiast niezgodnych danych 
 | Jitter, MCAR 25% | 0,01672 | 0,02110 | 19/20 | 720 |
 
 Przy zerowym efekcie dodatnie odrzucenia 0/20 w pięciu scenariuszach i 1/20 w MNAR; górna granica Wilsona odpowiednio 0,161 i 0,236, zatem nie potwierdzono bramki ≤7%. MNAR zmienił częstość działania w oknach testowych (0,409→0,318), jitter pozostawił 81,59% czasowo kwalifikujących się okien przed uwzględnieniem braków i okazji. Jedynie MCAR 10% miał średnią szerokość CI ≤0,02. Nie jest to dowód mocy, pokrycia CI ani odpowiedniej liczebności. Pokrycie i prawdziwa skala efektu Brier wymagają niezależnej populacji referencyjnej. Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0; `python analysis/sensitivity.py`; powtórzenie zachowało wszystkie wyniki, 8/8 lokalnych testów PASS. SHA-256 JSON `bdbaf6d5afe8bf6f212240ef857b500aa8e41e792bd8886a5c688a43d566a592`. T02 PARTIAL, T03–T04 BLOCKED, PLANNED; brak walidacji M03 i danych ludzkich.
+
+## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+**Wybór: metodologiczny benchmark predykcji czasowej przy selektywnych brakach; pierwotne badanie ESM wstrzymać.** Porównanie 5 wtórnych zbiorów nie wykazało zgodności M03/O1/Y1 i lag 1–4 h; 240 symulacji wykazało szerokości CI ok. 0,018–0,023 i zmianę rozpowszechnienia Y pod MNAR. Alternatywy to poszukiwanie pełnego legalnego zbioru albo nowy ESM, kosztowne i zależne od kwalifikacji M03. Przy jawnej prospektywnej rewizji rodzaju pracy porównać complete-case ΔB na unseen people z MAR weighting (wagi tylko z treningu, sprawdzić positivity), na tych samych kompletnych oknach niezależnej populacji syntetycznej; osobny dwustopniowy model szansy okazji/działania tylko dla odrębnego estymandu wszystkich okien. MNAR: granice/wrażliwość, nie pozorna korekta. Ekran N=100–500×100, ≥1000 replik tylko dla uprzednio wybranych scenariuszy null/praktycznego Δ=0,01/reference/adverse i właściwego pokrycia. Publikować metodę/ograniczenia, nie efekt relacji; brak walidacji M03 i ESM. [ADEMP](https://doi.org/10.1002/sim.8086), [proper scoring](https://doi.org/10.1198/016214506000001437).
+
+Nie zmienia statusów naukowych ani zgód. Rewizja ewentualnej zmiany zakresu przed wykonaniem; koszt publikacji sprawdzić w PUB1.
