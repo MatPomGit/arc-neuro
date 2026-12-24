@@ -157,3 +157,15 @@ Rekomendacja przed zamrożeniem: przywrócić jawne frazy "cognitive training" o
 ```
 
 Kontrola tekstowa: 24 terminy (9+5+10), dwa AND, zmiana wyłącznie przez dodanie dwóch alternatyw OR w pierwszym bloku. Zachowano v0.2 oraz wszystkie pozostałe bloki i brak dodatkowych filtrów. Pozostałe pięć translacji nadal v0.2; nie mieszać wersji w formalnym wyszukiwaniu. Parser, liczebność, eksport i walidacja rekordów NOT_RUN. T02 PARTIAL.
+
+## PsycINFO v0.3 — DRAFT (E1.6.3, 2026-12-24)
+
+```text
+(TI (digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm* OR "cognitive training" OR "virtual reality") OR AB (digital OR computer* OR game* OR task* OR multitask* OR "go/no-go" OR paradigm* OR "cognitive training" OR "virtual reality"))
+AND
+(TI (perturbation* OR interrupt* OR error* OR stress* OR challenge*) OR AB (perturbation* OR interrupt* OR error* OR stress* OR challenge*))
+AND
+(TI (recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*) OR AB (recover* OR stabiliz* OR stabilis* OR resumption OR "return to baseline" OR "post-error" OR "post-interruption" OR postinterruption OR "sequence errors" OR adjustment*))
+```
+
+Kontrola tekstowa: dodano obie frazy do TI i AB pierwszego bloku; pozostałe bloki bez zmian. 24 unikalne terminy, 48 wystąpień pól, dwa AND. Zachowano historię v0.2. EBSCOhost pozostaje roboczym wyborem, dostawca i parser NOT_VERIFIED; wykonanie i eksport NOT_RUN. Migracja v0.3: 2/6 baz. T02 PARTIAL.
