@@ -9,11 +9,11 @@ Plan prospektywny. [Projekt](study.md), [manuskrypt](main.tex). Zależności: [p
 | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-S02 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
 | T02 | Zdefiniować schemat zdarzeń recovery, zegar monotoniczny i semantykę braków. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | COMPLETED |
 | T03 | Zaimplementować deterministyczny replay i walidator schematu z testami regresji. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | COMPLETED |
-| T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | IN_PROGRESS |
-| T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
+| T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | COMPLETED |
+| T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | IN_PROGRESS |
 | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
 
-Następne zadanie: T04, syntetyczne perturbacje sekwencji z oddzielnym raportem i dowodami. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: T05, powiązanie twierdzeń manuskryptu z wynikami i oddzielny odbiór pozostałych bramek. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 ## T01. Macierz dowodów i decyzja (2026-12-03)
 
@@ -48,7 +48,11 @@ PASS dla kryterium T03 na podstawie [CI 47110148554, job 144266442445](https://g
 
 ## T04. Dowód syntetycznych perturbacji (2026-12-24)
 
-[Raport T04](conformance/T04_REPORT.md) rozlicza dziewięć uprzednio określonych przypadków: 3/3 akceptacje i 6/6 odrzuceń z właściwą diagnostyką (oddzielnie od korpusu T03). Odczyt logów CI [51480222106](https://github.com/MatPomGit/arc-neuro/actions/runs/51480222106): HEAD `ffa4c654091620615c925d416583331303d54a33` i merge `60da7e0924ccfd2dc061a1298f0271f11f632015`, Python 3.12.3, oba zadania success; wszystkie 4 metody unittest S02, w tym test perturbacji z dziewięcioma asercjami przypadków, `ok`. Blob testu `8872980b6ecfcd8d2bfea2135705639381605778`. To odbiór syntetycznego kryterium, nie pełne odtworzenie aplikacji. T04 pozostaje IN_PROGRESS do weryfikacji aktualnego finalnego HEAD/merge i odbioru raportu; T05/T06 BLOCKED. Bez zmian schematów, bibliotek, statusu naukowego ani zgód.
+[Raport T04](conformance/T04_REPORT.md) rozlicza dziewięć uprzednio określonych przypadków: 3/3 akceptacje i 6/6 odrzuceń z właściwą diagnostyką (oddzielnie od korpusu T03). Odczyt logów CI [51480222106](https://github.com/MatPomGit/arc-neuro/actions/runs/51480222106): HEAD `ffa4c654091620615c925d416583331303d54a33` i merge `60da7e0924ccfd2dc061a1298f0271f11f632015`, Python 3.12.3, oba zadania success; wszystkie 4 metody unittest S02, w tym test perturbacji z dziewięcioma asercjami przypadków, `ok`. Blob testu `8872980b6ecfcd8d2bfea2135705639381605778`. To odbiór syntetycznego kryterium, nie pełne odtworzenie aplikacji. T04 zakończono po niezależnym odczycie powtórnego CI i ocenie raportu, zgodnie z poniższym wpisem. Bez zmian schematów, bibliotek, statusu naukowego ani zgód.
+
+## T04 odbiór / T05: wyniki w manuskrypcie
+
+[CI 51493234356](https://github.com/MatPomGit/arc-neuro/actions/runs/51493234356): logi 159133914726 (HEAD 064d5fa0635636e13a91c4c0c57d2f9b1bbe6239) i 159133915222 (merge 8c6e092bdb4d42d65c0608e31d5d24f7fb3d612a) potwierdzają ponownie 4/4 testy S02, 3/3 referencje, 7/7 odrzuceń i diagnostyk, 9/9 decyzji oraz porównania dwóch procesów. Raport T04 i kryterium sekwencji odebrane; T04 COMPLETED w zakresie syntetycznym. Uzupełniono [sekcję walidacji](sections/04_replay_validation.tex) o konkretne wyniki z rozłącznymi mianownikami i granicami dowodu. T05 IN_PROGRESS: niezależny dowód kolejki, kontrola artefaktów/powiązań twierdzeń i nowa kompilacja pozostają otwarte. T06 BLOCKED. Bez zmian statusu naukowego ani zgód.
 
 ## Ścieżka publikacyjna do zgłoszenia
 
