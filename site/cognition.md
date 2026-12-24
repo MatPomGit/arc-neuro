@@ -36,7 +36,7 @@ Praca analizuje wpływ sposobu ramowania porad modelu językowego i pomijania is
 
 #### **MSC-CR-P05 — Wspólne wsparcie i selektywność polegania na poradach AI**
 
-Projekt metodologiczny bada wpływ różnej trafności początkowej, wspólnego wsparcia zadań i braków na pomiar selektywności polegania na poradach AI. Benchmark wykorzystuje scenariusze syntetyczne.
+Projekt metodologiczny bada wpływ różnej trafności początkowej, wspólnego wsparcia zadań i braków na pomiar selektywności polegania na poradach AI. Benchmark wykorzystuje scenariusze syntetyczne, aby porównać błąd i niepewność alternatywnych estymatorów.
 
 ---
 
