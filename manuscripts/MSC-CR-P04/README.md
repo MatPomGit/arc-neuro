@@ -23,3 +23,5 @@ cmp /tmp/cr-p04.json manuscripts/MSC-CR-P04/results/criterion-benchmark.json
 ```
 
 **PDF 0.3.0:** 6 stron A4, Tectonic 0.17.0/Biber 2.17/APA, kontrola wizualna 6/6 stron, 5 kluczy bibliograficznych, brak przepełnień, niezdefiniowanych odwołań lub brakujących glifów; tylko ostrzeżenie o przestarzałej komendzie stylu APA. SHA-256: `2d254c0843b0e46bf3cb130355b6857edf06aaef859b3908b1b063e3eecc4148`. Niezależne przeliczenie SDT w JS zgadzało się w 252/252 konfiguracjach (maksymalna różnica prawdopodobieństwa < 7e-8), wartości tabel i mianowniki symulacji sprawdzono względem raportu. Brak niezależnej recenzji naukowej i zgłoszenia.
+
+Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P04`).

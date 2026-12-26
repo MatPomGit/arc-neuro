@@ -13,3 +13,5 @@ Praca dotyczy benchmarku metodologicznego: wpływu trafności początkowej, wsp�
 ## Strategia publikacyjna
 
 [Plan czasopism](journal-targets.md): dotychczasowy wybór wymaga ponownej weryfikacji dla artykułu metodologicznego. Preferowana ścieżka bez obowiązkowego APC. Nie zgłoszono artykułu.
+
+Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P05`).

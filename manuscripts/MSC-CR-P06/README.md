@@ -11,3 +11,5 @@ Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze port
 ## Strategia publikacyjna
 
 [Szczegółowa analiza czasopism](journal-targets.md) z 22.11.2026: **British Journal of Educational Technology** (140 pkt) jako cel główny, **Computers & Education** (200 pkt) jako ambitny cel warunkowy, **Computers in Human Behavior** (140 pkt) jako alternatywa. Punkty z wykazu 2024. Konieczne jest badanie interwencyjne, pomiar transferu niezależnego osądu i ponowna weryfikacja zasad przed zgłoszeniem.
+
+Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P06`).

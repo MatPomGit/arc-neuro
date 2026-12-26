@@ -11,3 +11,5 @@ Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze port
 ## Strategia publikacyjna
 
 [Szczegółowa analiza czasopism](journal-targets.md) (22.11.2026) wskazuje **Computers in Human Behavior** (140 pkt według wykazu 2024) jako cel główny, **Journal of Computer-Mediated Communication** (200 pkt) jako cel ambitny oraz **Journal of Social and Personal Relationships** (100 pkt) jako alternatywę warunkową. Projekt wymaga eksperymentalnego rozdzielenia źródła rady od przypisania odpowiedzialności i oceny rzeczywistych następstw relacyjnych.
+
+Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P09`).

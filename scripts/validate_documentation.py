@@ -6,10 +6,28 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = "config/documentation-policy.json"
+
+
+def _submodule_prefixes(root: Path) -> tuple[str, ...]:
+    """Return normalized submodule paths from .gitmodules so external repos are skipped."""
+    gitmodules = root / ".gitmodules"
+    if not gitmodules.is_file():
+        return ()
+    try:
+        text = gitmodules.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return ()
+    prefixes = []
+    for match in re.finditer(r"^\s*path\s*=\s*(.+?)\s*$", text, flags=re.MULTILINE):
+        rel = match.group(1).strip().replace("\\", "/").strip("/")
+        if rel:
+            prefixes.append(rel + "/")
+    return tuple(prefixes)
 
 
 def _valid_rel_path(value: str, allow_glob: bool = False) -> bool:
@@ -50,6 +68,7 @@ def check_documentation(root: Path = ROOT) -> list[str]:
     if errors:
         return sorted(set(errors))
 
+    submodule_prefixes = _submodule_prefixes(root)
     selected = {path: value for path, value in exact.items()}
     for pattern, limit in glob.items():
         try:
@@ -59,6 +78,8 @@ def check_documentation(root: Path = ROOT) -> list[str]:
             continue
         for file in matched:
             rel = file.relative_to(root).as_posix()
+            if rel.startswith(submodule_prefixes):
+                continue
             if rel not in exact:
                 selected[rel] = min(limit, selected.get(rel, limit))
 

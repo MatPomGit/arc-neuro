@@ -11,3 +11,5 @@ Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze port
 ## Strategia publikacyjna
 
 [Szczegółowa analiza czasopism](journal-targets.md) (22.11.2026). **Cel główny:** British Journal of Educational Technology (140 pkt według wykazu z 2024 r.). **Ambitny cel:** Learning and Instruction (200 pkt). **Alternatywa:** Journal of Computer Assisted Learning (140 pkt). Najważniejsze wymagania to porównywalność skal pomiędzy etapami kształcenia, odroczony pomiar transferu bez AI i rzetelna analiza hierarchiczna.
+
+Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P10`).

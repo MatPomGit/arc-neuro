@@ -11,3 +11,5 @@ Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze port
 ## Strategia publikacyjna
 
 [Szczegółowy dobór czasopism](journal-targets.md) (22.11.2026): **Computers in Human Behavior** (140 pkt) jako cel główny; **New Media & Society** i **Journal of Computer-Mediated Communication** (po 200 pkt) jako ambitne warianty warunkowe. Do zgłoszenia konieczna jest walidacja modelu dyfuzji, a dla celów za 200 pkt wskazana niezależna walidacja zachowań ludzi.
+
+Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P03`).

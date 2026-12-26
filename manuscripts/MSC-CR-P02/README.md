@@ -15,3 +15,5 @@ Dwie krótkie wizyty online z odroczonym T2 po tygodniu; jedna lokalna, przypię
 ## Strategia publikacyjna
 
 [Szczegółowa analiza czasopism](journal-targets.md), stan na 2026-11-22. **Cel główny:** Computers in Human Behavior (140 pkt w wykazie 2024). **Alternatywa:** International Journal of Human-Computer Studies (140 pkt). **Cel ambitny, warunkowy:** Learning and Instruction (200 pkt), przy wyraźnym osadzeniu w teorii uczenia się i transferu. Publikacja wymaga przeprowadzenia badania i kontroli aktualnej punktacji oraz kosztów.
+
+Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P02`).

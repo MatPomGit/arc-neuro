@@ -17,3 +17,13 @@ Stosować APA 7 jako domyślny styl cytowań i bibliografii, chyba że udokument
 ## Walidacja i migracja
 
 python scripts/validate_arc_standard.py kontroluje strukturę i wspólne budżety offline. Opcja --report pokazuje istniejące braki, --strict wymaga pełnej struktury także dla historycznych prac. W CI test regresji blokuje nowe braki, a config/arc-standard-legacy.json zawiera wyłącznie zastane wyjątki per ścieżka; po uzupełnieniu pliku usuwa się jego wyjątek. Nie dodawać wyjątków dla nowych prac ani nie podnosić statusu naukowego na podstawie obecności plików. Nie zastępować historycznych źródeł lub zamrożonych protokołów. Kompilację LaTeX i walidację Pages utrzymywać jako odrębne kontrole; publikacja i zgłoszenie artykułu wymagają osobnej zgody. Zachować bezpieczeństwo i zero-spend; nie wykonywać niezaufanego kodu na stałym runnerze. Limit WIP wynosi 4 PR i 4 aktywne gałęzie na każde ARC niezależnie, bez sumowania portfela.
+
+## Indeks manuskryptów i submodułów
+
+Każde repozytorium `arc-*` utrzymuje jeden generowany spis `manuscripts/INDEX.md` (`python scripts/build_manuscripts_index.py`), który jawnie rozdziela:
+
+- `LOCAL` — lokalne katalogi `manuscripts/MSC-*` (filtrowane case-sensitive),
+- `SUBMODULE` — zewnętrzne repozytoria z `.gitmodules` (wraz z przypiętym SHA), bez duplikowania ich treści lokalnie,
+- `SOFTWARE` — submoduły oprogramowania spoza `manuscripts/`.
+
+Wspólne skrypty `scripts/validate_arc_standard.py`, `scripts/validate_documentation.py` (pomija wnętrze submodułów z `.gitmodules`) oraz `scripts/build_manuscripts_index.py` są identyczne we wszystkich programach `arc-*`.

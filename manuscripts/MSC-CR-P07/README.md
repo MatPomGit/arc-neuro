@@ -11,3 +11,5 @@ Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze port
 ## Strategia publikacyjna
 
 [Szczegółowy ranking czasopism](journal-targets.md) (22.11.2026): **Computers in Human Behavior** (140 pkt) jako cel główny; **International Journal of Human-Computer Studies** (140 pkt) jako alternatywa HCI; **Current Psychology** (70 pkt) jako rezerwa. Do zgłoszenia wymagane jest badanie oddzielające ton pewności, poprawność porady i faktyczne poleganie na AI.
+
+Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P07`).

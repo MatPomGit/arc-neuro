@@ -15,3 +15,5 @@ Jedna krótka sesja online, statyczny bank uprzednio zakwalifikowanych tekstów 
 ## Strategia publikacyjna
 
 [Szczegółowa analiza czasopism](journal-targets.md) (stan: 2026-11-22). **Cel główny:** Computers in Human Behavior, 140 pkt wg wykazu 2024; **alternatywa:** International Journal of Human-Computer Studies, 140 pkt; **rezerwa:** Current Psychology, 70 pkt. Wysyłka wymaga wyników eksperymentalnych, prerejestracji i aktualnej kontroli wymogów redakcji.
+
+Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P01`).

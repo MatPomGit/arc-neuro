@@ -9,3 +9,5 @@
 [Manuskrypt lub szkic](main.tex) · [Karta badania](study.md) · [Metadane](paper.json).
 
 [Historyczna specyfikacja modelu ARC i słownik pomiarowy](model/README.md).
+
+Archiwalne repozytorium źródłowe (kod, dane, dokumenty i szablony zgłoszeniowe): `MatPomGit/msc-attachment-dynamics` (`9e56486`). Pliki zgłoszeniowe: `abstract_submission.tex`, `anonymous_manuscript.tex`, `title_page.tex`.
