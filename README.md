@@ -16,9 +16,9 @@ ARC Neuro integruje badania nad poznaniem, afektem, neurorozwojem, zachowaniem s
 
 ## Manuskrypty i projekty
 
-W katalogu [`manuscripts/`](manuscripts/README.md) znajduje się 73 robocze manuskrypty i koncepcje LaTeX, opisane w pięciu liniach badawczych. Są to projekty badawcze. Kanoniczne identyfikatory i stany prac są ujęte w [katalogu manuskryptów](manuscripts/catalog.json).
+W katalogu [`manuscripts/`](manuscripts/README.md) znajduje się 77 roboczych manuskryptów i koncepcji LaTeX, opisane w pięciu liniach badawczych. Są to projekty badawcze. Kanoniczne identyfikatory i stany prac są ujęte w [katalogu manuskryptów](manuscripts/catalog.json).
 
-[Katalog manuskryptów](manuscripts/catalog.json) określa identyfikatory, klasyfikację i stan prac. [Konfiguracja publicznych projektów](config/public-projects.json) obejmuje wyłącznie publiczne metadane projektów zewnętrznych. Dane i protokoły projektów zewnętrznych pozostają w ich repozytoriach kanonicznych.
+[Generowany indeks](manuscripts/INDEX.md) rozdziela lokalne pakiety i submoduły. [Katalog manuskryptów](manuscripts/catalog.json) określa identyfikatory, klasyfikację i stan prac. [Konfiguracja publicznych projektów](config/public-projects.json) obejmuje wyłącznie publiczne metadane projektów zewnętrznych. Dane i protokoły projektów zewnętrznych pozostają w ich repozytoriach kanonicznych.
 
 ## Publiczna witryna
 

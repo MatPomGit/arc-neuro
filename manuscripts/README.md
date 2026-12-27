@@ -1,6 +1,6 @@
 # Manuskrypty ARC Neuro
 
-Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz własny szkic `main.tex`. Tytuły i etapy prac pochodzą z centralnej macierzy portfolio. Katalog obejmuje **77 pozycji** w pięciu obszarach naukowych.
+Każdy artykuł i kandydatura ma osobny katalog pod identyfikatorem **MSC** oraz własny szkic `main.tex`. Tytuły i etapy prac pochodzą z centralnej macierzy portfolio. Katalog obejmuje **77 pozycji** w pięciu obszarach naukowych. [Indeks techniczny](INDEX.md) jest generowany na podstawie katalogów i submodułów.
 
 ## [Neurorozwój i neuroróżnorodność](ndd/README.md) (17)
 

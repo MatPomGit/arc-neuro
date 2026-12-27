@@ -13,12 +13,13 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SUBMISSION_SOURCES = ("abstract_submission.tex", "anonymous_manuscript.tex", "title_page.tex")
 
 
 def run_direct_build(src: Path, dest: Path, bibliography: bool, timeout: int) -> subprocess.CompletedProcess:
     """Build without latexmk for Windows TeX distributions affected by latexmk crashes."""
     common = ["-no-shell-escape", "-halt-on-error", "-file-line-error",
-              "-interaction=nonstopmode", f"-output-directory={dest}", "main.tex"]
+              "-interaction=nonstopmode", f"-output-directory={dest}", src.name]
     pdflatex = shutil.which("pdflatex")
     passes = 2
     if bibliography:
@@ -37,7 +38,7 @@ def run_direct_build(src: Path, dest: Path, bibliography: bool, timeout: int) ->
 
     if bibliography:
         result = subprocess.run(
-            [biber, f"--output-directory={dest}", "main"], cwd=src.parent,
+            [biber, f"--output-directory={dest}", src.stem], cwd=src.parent,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, text=True, errors="replace", check=False,
             timeout=timeout,
@@ -89,11 +90,16 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 return errors
         staging = Path(tmp) / "export"
         staging.mkdir()
-        for src in files:
+        # Check optional submission wrappers without adding them to the manuscript catalog or exports.
+        submission_sources = [src.parent / name for src in files for name in SUBMISSION_SOURCES
+                              if (src.parent / name).exists() or (src.parent / name).is_symlink()]
+        for src in [*files, *submission_sources]:
             rel = src.relative_to(root).as_posix()
             dest = Path(tmp) / src.parent.name
+            if src.name != "main.tex":
+                dest = dest / src.stem
             dest.mkdir(parents=True, exist_ok=True)
-            if src.is_symlink() or src.parent.is_symlink():
+            if not src.is_file() or src.is_symlink() or src.parent.is_symlink():
                 errors.append(f"{rel}: symlink denied")
                 continue
             try:
@@ -107,13 +113,13 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 command = [latexmk, "-norc", "-pdf", "-halt-on-error",
                            "-interaction=nonstopmode", "-Werror",
                            "-pdflatex=pdflatex -no-shell-escape -file-line-error %O %S",
-                           f"-outdir={dest}", "main.tex"]
+                           f"-outdir={dest}", src.name]
                 result = subprocess.run(
                     command,
                     cwd=src.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     text=True, errors="replace", timeout=max(timeout, 180), check=False,
                 )
-                pdf = dest / "main.pdf"
+                pdf = dest / f"{src.stem}.pdf"
                 latexmk_crashed = (
                     result.returncode == 4294967295
                     or "Corrupted regexp opcode" in result.stdout
@@ -127,20 +133,20 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                         detail = "\n".join(lines[-25:])
                     errors.append(f"{rel}: LaTeX FAIL exit={result.returncode} {detail}")
                 elif (
-                    not (dest / "main.log").is_file()
+                    not (dest / f"{src.stem}.log").is_file()
                     or re.search(
                         r"(?:Citation .* undefined|Reference .* undefined|There were undefined (?:references|citations))",
-                        (dest / "main.log").read_text(errors="replace"),
+                        (dest / f"{src.stem}.log").read_text(errors="replace"),
                         re.IGNORECASE,
                     )
                     or (bibliography and (
-                        not (dest / "main.blg").is_file()
-                        or "ERROR -" in (dest / "main.blg").read_text(errors="replace")
+                        not (dest / f"{src.stem}.blg").is_file()
+                        or "ERROR -" in (dest / f"{src.stem}.blg").read_text(errors="replace")
                     ))
                 ):
                     errors.append(f"{rel}: bibliography/reference validation failed")
                 else:
-                    if pdf_dir is not None or in_place:
+                    if src.name == "main.tex" and (pdf_dir is not None or in_place):
                         shutil.copyfile(pdf, staging / (src.parent.name + ".pdf"))
                     print(f"PASS PDF: {rel}")
             except (subprocess.TimeoutExpired, OSError) as exc:

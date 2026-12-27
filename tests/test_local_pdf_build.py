@@ -33,9 +33,10 @@ class LocalPDFTests(unittest.TestCase):
     def fake_build(self, command, **kwargs):
         out = Path(next(a.split("=", 1)[1] for a in command
                         if a.startswith("-outdir=")))
-        (out / "main.pdf").write_bytes(b"%PDF-1.4\n" + b"x" * 400)
-        (out / "main.aux").write_text("temporary")
-        (out / "main.log").write_text("complete")
+        stem = Path(command[-1]).stem
+        (out / f"{stem}.pdf").write_bytes(b"%PDF-1.4\n" + b"x" * 400)
+        (out / f"{stem}.aux").write_text("temporary")
+        (out / f"{stem}.log").write_text("complete")
         return subprocess.CompletedProcess(command, 0, "")
 
     def test_build_replaces_only_id_pdfs_and_cleans_temporary_files(self):
@@ -120,6 +121,39 @@ class LocalPDFTests(unittest.TestCase):
                    side_effect=lambda name: f"/fake/{name}") , \
              patch("compile_manuscripts.subprocess.run", side_effect=build):
             self.assertEqual(compile_all(self.root, in_place=True), [])
+
+    def test_submission_wrappers_are_checked_but_not_exported(self):
+        names = ("abstract_submission.tex", "anonymous_manuscript.tex", "title_page.tex")
+        first = self.papers[0]
+        for name in names:
+            (first / name).write_text(r"\documentclass{article}")
+        calls = []
+        def build(command, **kwargs):
+            calls.append((kwargs["cwd"], command[-1]))
+            return self.fake_build(command, **kwargs)
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=build):
+            self.assertEqual(compile_all(self.root, in_place=True), [])
+        self.assertEqual({name for folder, name in calls if folder == first},
+                         {"main.tex", *names})
+        self.assertEqual(set(p.name for p in first.glob("*.pdf")),
+                         {first.name + ".pdf", "figure.pdf"})
+
+    def test_submission_failure_preserves_main_pdfs(self):
+        first = self.papers[0]
+        (first / "title_page.tex").write_text(r"\documentclass{article}")
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"previous")
+        def build(command, **kwargs):
+            if command[-1] == "title_page.tex":
+                return subprocess.CompletedProcess(command, 1, "! Error.")
+            return self.fake_build(command, **kwargs)
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=build):
+            self.assertTrue(any("title_page.tex" in err for err in
+                                compile_all(self.root, in_place=True)))
+        for p in self.papers:
+            self.assertEqual((p / (p.name + ".pdf")).read_bytes(), b"previous")
 
     def test_launcher_is_executable_and_has_valid_shell_syntax(self):
         if os.name == "nt":

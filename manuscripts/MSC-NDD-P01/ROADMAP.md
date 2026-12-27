@@ -27,3 +27,7 @@ Decyzja projektowa 2026-12-13: Przyrost predykcji niezależnie kodowanego powrot
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T01: wcześniejsza praca i zakres migracji (2026-12-27)
+
+Publiczny preprint Mateusza Pomianka i Anny Łężniak-Serugi, [arXiv:2610.04705v1](https://arxiv.org/abs/2610.04705v1), 03.10.2026, opisuje architekturę koncepcyjną oddzielającą jakość i dostępność modalności, kontekst oraz niepewność. Nie raportuje badania uczestników ani wytrenowanego systemu. Porównać jego zakres z bieżącym, niezależnie kodowanym powrotem do zadania w oknie 30 s; nie przypisywać dawnych wyników temu estymandowi. Przed wykorzystaniem wcześniejszych materiałów sprawdzić odrębność, autorstwo i prawa, zachować historyczne wersje oraz zidentyfikować niezależnie dostępne dowody. T01 pozostaje NOT_VERIFIED; T02–PUB3 bez zmian.

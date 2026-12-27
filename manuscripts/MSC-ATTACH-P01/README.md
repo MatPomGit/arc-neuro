@@ -10,4 +10,4 @@
 
 [Historyczna specyfikacja modelu ARC i słownik pomiarowy](model/README.md).
 
-Archiwalne repozytorium źródłowe (kod, dane, dokumenty i szablony zgłoszeniowe): `MatPomGit/msc-attachment-dynamics` (`9e56486`). Pliki zgłoszeniowe: `abstract_submission.tex`, `anonymous_manuscript.tex`, `title_page.tex`.
+Historyczny snapshot aktywnego repozytorium źródłowego (kod, dokumenty i szablony zgłoszeniowe): `MatPomGit/msc-attachment-dynamics` (`9e56486`). Pliki zgłoszeniowe: [abstrakt](abstract_submission.tex), [manuskrypt anonimowy](anonymous_manuscript.tex), [strona tytułowa](title_page.tex). Standardowa kompilacja sprawdza również te źródła w izolacji; eksport nadal zapisuje wyłącznie PDF głównego manuskryptu.
