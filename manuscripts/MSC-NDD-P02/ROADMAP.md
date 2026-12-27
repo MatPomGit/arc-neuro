@@ -27,3 +27,7 @@ Decyzja projektowa 2026-12-13: Częstość powrotów do celu na godzinę obserwo
 | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
 | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+## T01: zgodność wcześniejszego protokołu (2026-12-27)
+
+Przed dalszą konsolidacją porównać starszy plan obserwacji z aktualną jednostką zdarzenia i częstością powrotów do celu na godzinę obserwacji. Rozliczyć kodowanie kontekstu i zachowania, mianowniki ekspozycji, kryteria QC, niezależną zgodność obserwatorów przed uzgodnieniem ocen oraz granice wnioskowania dla odmiennych wyników. Zachować wcześniejsze wersje i rozstrzygnąć prawa oraz zakres wykorzystania; nie zastępować zamrożonego protokołu ani nie przenosić chronionych danych. T01 pozostaje NOT_VERIFIED; T02–PUB3 bez zmian.

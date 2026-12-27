@@ -69,16 +69,22 @@ def submodule_articles(root: Path) -> dict[str, list[str]]:
 
 def build_index(root: Path = ROOT) -> str:
     ms_dir = root / "manuscripts"
+    modules = parse_gitmodules(root)
+    subs = [s for s in modules if s["path"].startswith("manuscripts/")]
+    sw_subs = [s for s in modules if not s["path"].startswith("manuscripts/")]
+    sub_paths = {s["path"] for s in subs}
     locals_ = sorted(
-        p.name for p in ms_dir.iterdir() if p.is_dir() and p.name.startswith("MSC-")
+        p.name for p in ms_dir.iterdir()
+        if p.is_dir() and p.name.startswith("MSC-")
+        and p.relative_to(root).as_posix() not in sub_paths
     )
-    subs = [s for s in parse_gitmodules(root) if s["path"].startswith("manuscripts/")]
-    sw_subs = [s for s in parse_gitmodules(root) if not s["path"].startswith("manuscripts/")]
     shas = gitlink_shas(root)
     mapped = submodule_articles(root)
+    program = root / "program.json"
+    programme = json.loads(program.read_text(encoding="utf-8")).get("programme") if program.is_file() else None
 
     lines = [
-        f"# Indeks manuskryptów — `{root.name}`",
+        f"# Indeks manuskryptów — `{programme or root.name}`",
         "",
         "Plik generowany przez `scripts/build_manuscripts_index.py`. "
         "Jednoznacznie oddziela lokalne katalogi (`LOCAL`) od submodułów (`SUBMODULE`).",

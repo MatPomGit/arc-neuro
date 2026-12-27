@@ -46,6 +46,8 @@ jobs:
         run: python3 -B scripts/validate_repository.py --phase scaffold
       - name: Verify complete ARC package structure without legacy exceptions
         run: python3 -B scripts/validate_arc_standard.py --strict --report
+      - name: Verify generated manuscript index
+        run: python3 -B scripts/build_manuscripts_index.py --check
       - name: Verify optional programme branding
         run: python3 -B scripts/site_branding.py
       - name: Enforce Unicode budgets, public Pages and Issues/JUMP contracts
