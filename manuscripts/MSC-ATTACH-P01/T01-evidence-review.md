@@ -44,3 +44,17 @@ GO dla dalszego przygotowania teoretycznego i doprecyzowania falsyfikacji, warun
 ## Decyzja audytu 2026-12-13
 
 Decyzja naukowa w granicach wersji zamrożonej: pozostawić ARC jako porównawczą, falsyfikowalną operacjonalizację istniejących teorii sprzężenia zwrotnego, nie nowy udowodniony mechanizm ani identyfikację PID u ludzi. Preferować test współczynników H1-P1 i H1-P2 z ustalonym SESOI i Holm nad selekcją modeli wyłącznie przez RMSE; M0/M1 i nieograniczony M2 pozostają konkurentami, M3 ograniczeniem do podpisanej rozbieżności, M4 wrażliwością asymetrii. Nie wymuszać M3, jeśli ograniczenia niezgodne z danymi. Zachować H2 jako moderację kanału działania, H3 jako warunkowy przyrost informacji o recovery, H4/H5 jako odrębne testy, nie wnioski kliniczne. Priorytet przyszłej rewizji: przyjąć istniejące propozycje R01–R06 z T01-evidence-review.md po odrębnej autoryzacji redakcyjnej; nie edytować zamrożonego LaTeX ani bibliografii. Nie zmieniać 50 000 replikacji porównywalnego lagu ani kryteriów; finalne N po istniejącej rekalibracji. Do planu rekrutacji zaokrąglać liczbę osób do wielokrotności 20 z zachowaniem całych par i oddzielnego bufora retencji; nie zaokrąglać w dół liczby par wymaganej przez symulację. Decyzja GO dla porównawczego wkładu teoretycznego w przygotowaniu; odbiór źródeł i status zgłoszenia nadal wymagają weryfikacji. Nie zastępuje niezależnej recenzji.
+
+
+## Rewizja przedzgłoszeniowa 0.2.3 — 2026-12-28
+
+Uzupełnienia do istniejącej matrycy; bez zmiany protokołu, hipotez, planu analizy lub wyników.
+
+| Źródło / zakres | Lokalizator | Ocena i granica |
+| --- | --- | --- |
+| Eisele i in. (2022), obciążenie i jakość ESM | [10.1177/1073191120957102](https://doi.org/10.1177/1073191120957102), [FT](https://www.ppw.kuleuven.be/okp/_pdf/Eisele2022TEOSF.pdf), abstrakt i dyskusja, s. 136–151 | Długość ankiety związana z gorszą jakością; brak wystarczającego dowodu na zwiększanie obciążenia przez samą częstotliwość w próbie studentów. Nie uogólniać na pary. |
+| Eisele i in. (2023), reaktywność | [10.1037/pas0001177](https://doi.org/10.1037/pas0001177), [FT](https://cris.maastrichtuniversity.nl/ws/files/112520617/Viechtbauer_2022_A_Mixed_Method_Investigation_Into_Measurement.pdf), dyskusja Changes in Response Behavior, s. 68–81 | Spadek zmienności wewnątrzosobniczej i czasu odpowiedzi; niepewne źródło zmian. Diagnostyka, nie kryterium automatycznego wykluczenia. |
+| Groh i Haydon (2024), ASA | [10.1080/14616734.2024.2367324](https://doi.org/10.1080/14616734.2024.2367324), tekst wydawcy, sekcja ASA, s. 203–211 | Narracyjny pomiar secure-base script knowledge; kandydat na operacjonalizację S, nie walidacja recovery. |
+| Haydon i Groh (2024), funkcjonowanie par | [10.1080/14616734.2024.2367329](https://doi.org/10.1080/14616734.2024.2367329), [A: PMID 38989772](https://pubmed.ncbi.nlm.nih.gov/38989772/), s. 253–271 | 208 par; związek SBSK z satysfakcją nieodporny na kowariaty. Wniosek ograniczony do abstraktu; pełny tekst niedostępny w przeglądzie. Nie potwierdza H3. |
+
+Decyzja: zachować M0–M4 i H1–H5, dodać przykład wzajemnej eskalacji/koregulacji, rozróżnienie celu chwilowego i trwałej reprezentacji, niepewność różnicy z kowariancją błędów, pomiar ASA z testem przyrostu ponad ECR-R i wsparcie. Wartości planu i wyniki pozostają w istniejących plikach.

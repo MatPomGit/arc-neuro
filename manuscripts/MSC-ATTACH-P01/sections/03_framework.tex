@@ -16,7 +16,7 @@ ARC distinguishes person-level modulators from momentary process variables.
 \end{equation}
 The subsequent regulatory action is \(\mathbf a_{i,t+1}\), followed by measured partner or environmental feedback \(\mathbf p_{i,t+1}\), an updated relational state, and recovery or persistence.
 
-The core sequence is therefore:
+The core sequence is summarized in Figure~\ref{fig:arc2-framework}:
 \[
 \hat{\mathbf r}_{t},\mathbf r^\ast_t
 \rightarrow
@@ -37,10 +37,10 @@ Relational state can be scalar in an initial pilot or multidimensional when the 
 
 A natural two-coordinate extension is
 \[
-\mathbf r_{i,t}=
+\hat{\mathbf r}_{i,t}=
 \begin{bmatrix}
-r^{\mathrm{close}}_{i,t}\\
-r^{\mathrm{aut}}_{i,t}
+\hat r^{\mathrm{close}}_{i,t}\\
+\hat r^{\mathrm{aut}}_{i,t}
 \end{bmatrix},
 \qquad
 \mathbf e_{i,t}=
@@ -49,11 +49,11 @@ r^{\ast,\mathrm{close}}_{i,t}-\hat r^{\mathrm{close}}_{i,t}\\
 r^{\ast,\mathrm{aut}}_{i,t}-\hat r^{\mathrm{aut}}_{i,t}
 \end{bmatrix}.
 \]
-This representation permits simultaneously high desired closeness and high desired autonomy. It does not assume that the two coordinates are opposite ends of one axis. Whether they behave as approximately separable regulatory loops or require cross-coordinate coupling is an empirical question represented by the off-diagonal elements of \(\mathbf B_{e,i}\) in Equation~\ref{eq:minimal-action}. A two-coordinate extension therefore requires separate matched state and target ratings and its own measurement and design evaluation. It is not an additional confirmatory variable in the current scalar H1 pilot. ARC does not assume one universal set point; targets may differ between people, partners, contexts, and episodes.
+This representation permits simultaneously high desired closeness and high desired autonomy. It does not assume that the two coordinates are opposite ends of one axis. Whether they behave as approximately separable regulatory loops or require cross-coordinate coupling is an empirical question represented by the off-diagonal elements of \(\mathbf B_{e,i}\) in Equation~\ref{eq:minimal-action}. A two-coordinate extension therefore requires separate matched state and target ratings and its own measurement and design evaluation. It is not an additional confirmatory variable in the current scalar H1 pilot. A momentary target is the level of closeness or autonomy the person wants now, not a timeless ideal or an objectively optimal relationship. It may vary with mood, the partner, or an upcoming demand. Distinguish such wishes from a person's longer-term relational expectations; averaging momentary desires does not by itself identify a stable attachment representation.
 
 \subsection{Minimal action model}
 
-The first empirical model should be deliberately modest:
+The first action model is deliberately modest. Here \(i\) denotes a person and \(t\) an observation; a hat denotes a perceived-state estimate, an asterisk a desired state, and boldface a vector or matrix. The context \(\mathbf c\) and prior action account for situational influences and behavioral persistence:
 \begin{equation}
 \mathbf a_{i,t+1}
 =
@@ -69,7 +69,7 @@ The first empirical model should be deliberately modest:
 \label{eq:minimal-action}
 \end{equation}
 
-Crucially, the discrepancy term is a testable restriction rather than a mandatory preprocessing step. For a scalar state and target, the unconstrained target-aware model can be written as
+Crucially, the discrepancy term is a testable restriction rather than a mandatory preprocessing step. For the scalar within-person comparison, \(x^{\mathrm{WP}}_{i,t}=x_{i,t}-\bar x_i\), with \(\bar x_i\) the person's mean over the training observations, not the couple's mean. Holding prior action, context, and between-person terms constant, the unconstrained target-aware component can be written as
 \begin{equation}
 a_{i,t+1}
 =
@@ -86,7 +86,7 @@ a_{i,t+1}
 \epsilon_{i,t+1}.
 \label{eq:unconstrained-target-state}
 \end{equation}
-Substituting \(e^{\mathrm{WP}}_{i,t}=r^{\ast,\mathrm{WP}}_{i,t}-\hat r^{\mathrm{WP}}_{i,t}\) into Equation~\ref{eq:minimal-action} shows that the signed-discrepancy model imposes
+In the scalar, within-person form of Equation~\ref{eq:minimal-action}, substituting \(e^{\mathrm{WP}}_{i,t}=r^{\ast,\mathrm{WP}}_{i,t}-\hat r^{\mathrm{WP}}_{i,t}\) implies
 \begin{equation}
 \beta_{r^\ast}=\beta_e,
 \qquad
@@ -165,7 +165,9 @@ g_A\!\left(
 +
 \boldsymbol{\nu}_{A,t+1},
 \]
-with an analogous equation for \(B\). Thus partner feedback is generated partly by the partner's regulatory action but need not equal that action one-to-one. A later APIM-style or dynamic dyadic model can estimate actor, partner, and reciprocal cross-lagged paths while keeping perceived responsiveness distinct from partner-reported behavior.
+with an analogous equation for \(B\). Thus partner feedback is generated partly by the partner's regulatory action but need not equal that action one-to-one. Figure~\ref{fig:arc2-framework} depicts one actor's feedback loop; the two partner-specific loops share a context and influence one another. A later actor--partner interdependence model (APIM) or dynamic dyadic model can compare actor and partner lagged associations, without identifying a unique contemporaneous causal direction.
+
+Consider partners who both want more closeness after a difficult conversation. One asks repeatedly for reassurance. The other also wants closeness but disengages when the bids feel intrusive; their withdrawal can increase the first partner's discrepancy. Alternatively, an invitation to pause and reconnect may reduce both discrepancies while respecting autonomy. These hypothetical trajectories illustrate mutual escalation or buffering, not fixed attachment types or validated causal pathways. The same outward silence may be experienced as rejection, a respectful pause, or uncertainty; contextual reports and nonverbal behavior help distinguish these possibilities. Synchronized reports cannot order actions within a shared interval. Shared stressors, serial dependence, and high correlation between state and target may obscure or weaken identification of component coefficients. The first H1 test therefore estimates lagged associations with couple-clustered uncertainty; reciprocal pathways and their temporal ordering remain separate questions.
 
 \subsection{Discrepancy reduction can occur through two routes}
 
@@ -191,7 +193,7 @@ k_i &= \inf\{k\in\mathcal K_i:\|\mathbf e_{i,j}\|<\delta\\
 &\qquad\quad \text{ for all }j=k-m+1,\ldots,k\},\nonumber\\
 T_i^{\mathrm{rec}} &= \tau_{i,k_i}-\tau_{i,t_0}.
 \end{align}
-Here \(\mathcal V_i\) contains valid observed intervals after the perturbation, and \(\|\mathbf e\|\) is absolute discrepancy for a scalar or a norm with prespecified scaling and weights for multiple dimensions. \(\mathcal K_i\) contains the end indices of runs of \(m\) valid consecutive post-perturbation observations within prespecified gap limits. Recovery time is measured to confirmation at \(k_i\), not in observation counts. If no such run is observed, time is right-censored at the final valid follow-up timestamp. \(B_i\) is time-weighted discrepancy burden and \(T_i^{\mathrm{rec}}\) is elapsed time to confirmed functional tolerance. Overshoot, return to constructive activity, and the relative contribution of state and target change are additional candidate outcomes. The measures remain separate; combining them into an index would require validation.
+Here \(\mathcal V_i\) contains valid consecutive observed intervals after the perturbation, excluding intervals spanning missing observations or exceeding a prespecified maximum gap. \(\|\mathbf e\|\) denotes absolute scalar discrepancy or a norm with prespecified scaling and weights. \(\mathcal K_i\) contains end indices of runs of \(m\) valid consecutive post-perturbation observations with each adjacent time gap within the prespecified limit; a missing observation or excessive gap breaks a run. Recovery time is measured to confirmation at \(k_i\), not in observation counts. An empty set of qualifying runs yields right censoring at the final valid follow-up timestamp, provided follow-up exists. \(B_i\) measures observed, time-weighted discrepancy burden, not burden across unobserved gaps; report valid elapsed-time coverage when comparing episodes. \(T_i^{\mathrm{rec}}\) measures elapsed time to confirmed discrepancy tolerance, not functional recovery by itself. Overshoot, return to constructive activity, and the relative contribution of state and target change are additional candidate outcomes. The measures remain separate; combining them into an index would require validation.
 
 H3 makes a specific prediction. Positive secure-base representation should improve prediction of one prespecified primary recovery outcome beyond low \Anx\ and \Avo. Secondary recovery outcomes provide convergent evidence but cannot compensate for failure on the primary endpoint. Until the promotion criterion is met, \Sec\ remains outside the required person-level core.
 
@@ -207,7 +209,7 @@ R_2=R_1+\Sec.
 \]
 \(R_0\) contains preregistered episode-level and design covariates. Promotion of \Sec\ to the ARC person-level core requires \(R_2\) to improve prediction of a preregistered primary recovery outcome relative to \(R_1\), with the increment surviving held-out or otherwise genuinely out-of-sample evaluation. A correlation between \Sec\ and recovery is insufficient if the same information is already contained in low \Anx\ and \Avo. Promotion should occur only after the incremental effect is independently replicated or supported by a second preregistered design; secondary recovery metrics provide convergence but cannot substitute for failure on the primary outcome.
 
-A stronger extension adds proximal partner support or observed dyadic coping to form \(R_3\). This distinguishes a positive person-level secure-base representation from the support actually available in a given episode. If \Sec\ loses all incremental value once proximal support is included, it should not be promoted as an independent core construct; the theory should instead emphasize episode-level support or coregulation.
+A stronger extension adds proximal partner support or observed dyadic coping to form \(R_3\). Assess the additional contribution of \Sec\ by comparing models with the same proximal support terms, with and without \Sec. This separates a person-level representation from support available in an episode. Check dependence between predictors and the precision and out-of-sample stability of the increment; an uncertain estimate under collinearity does not prove redundancy or mediation. If independent incremental value is not reproducibly established, retain \Sec\ as a candidate.
 
 \subsection{Candidate moderators}
 
@@ -220,6 +222,7 @@ ARC does not define adult disorganization as high \Anx\ plus high \Avo, raw vari
 \begin{figure}[htbp]
 \centering
 \resizebox{\linewidth}{!}{\input{figures/arc2_framework}}
+\vspace{4pt}
 \caption{Parsimonious ARC architecture. Anxiety and avoidance form the current person-level core and may modulate relational policy. Positive secure-base representation is a prespecified candidate for promotion to the core if it adds recovery information beyond anxiety and avoidance. Mentalized affectivity and emotion-regulation flexibility remain optional moderators.}
 \label{fig:arc2-framework}
 \end{figure}
