@@ -4,7 +4,7 @@
 
 **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `ACTIVE`.
 
-Źródło manuskryptu teoretycznego w `main.tex`, wersja 0.2.2 (28.12.2026). Zaktualizowana synteza dla Journal of Social and Personal Relationships; wcześniejszy preprint pozostaje dostępny pod [arXiv:2610.13312v1](https://arxiv.org/abs/2610.13312v1). H1: [protokół](protocol/protocol.md), [plan analizy](protocol/analysis_plan.md), [rekalibracja](protocol/h1_comparable_lag_recalibration_plan.md). Nie zebrano danych ludzkich; ostateczne N niezamrożone.
+Źródło manuskryptu teoretycznego w `main.tex`, wersja 0.2.3 (28.12.2026). Zaktualizowana synteza dla Journal of Social and Personal Relationships; wcześniejszy preprint pozostaje dostępny pod [arXiv:2610.13312v1](https://arxiv.org/abs/2610.13312v1). H1: [protokół](protocol/protocol.md), [plan analizy](protocol/analysis_plan.md), [rekalibracja](protocol/h1_comparable_lag_recalibration_plan.md). Nie zebrano danych ludzkich; ostateczne N niezamrożone.
 
 [Manuskrypt lub szkic](main.tex) · [Karta badania](study.md) · [Metadane](paper.json).
 

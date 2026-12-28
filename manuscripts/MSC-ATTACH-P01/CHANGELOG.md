@@ -1,5 +1,9 @@
 # Historia zmian MSC-ATTACH-P01
 
+## 0.2.3 — 2026-12-28
+
+Rewizja przedzgłoszeniowa: uporządkowanie notacji, rozwinięcie dynamiki diadycznej i kontekstu relacyjnego, niepewność pomiaru, reaktywność EMA oraz operacjonalizacja bezpieczeństwa przez ASA. Skrócono szczegóły procedur bez zmiany hipotez, protokołu, liczebności, kryteriów ani wyników.
+
 ## 0.2.2 — 2026-12-28
 
 Redakcja języka angielskiego we wszystkich dziewięciu sekcjach: zróżnicowanie długości zdań, składni i przejść, redukcja powtórzeń. Cytowania oraz równania zachowane; brak zmian protokołu, hipotez i wyników.
