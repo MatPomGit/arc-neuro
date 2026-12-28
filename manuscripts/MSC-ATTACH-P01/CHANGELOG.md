@@ -1,5 +1,9 @@
 # Historia zmian MSC-ATTACH-P01
 
+## 0.2.1 — 2026-12-28
+
+Korekta po niezależnej recenzji E3.1: definicja czasu regeneracji w jednostkach czasu i cenzorowanie, jedna główna miara H3, język asocjacji H1 oraz metadane Pietras, Ruan i Carnelley. Protokół, hipotezy i wyniki bez zmian.
+
 ## 0.2.0 — 2026-12-28
 
 Rewizja integracyjna dla JSPR (Review Article). Zwięzła synteza relacji romantycznych z porównaniem mutual cyclical growth, doprecyzowana H1 (M2/M3, SESOI, Holm i kryteria strukturalne), poprawione Pusch i Xie. Szczegóły protokołów pozostają w istniejących plikach; brak zmian danych, hipotez, zgód i wyników symulacji. Wcześniejszy stan: [6d9a6a6](https://github.com/MatPomGit/arc-neuro/tree/6d9a6a606563be8a4e13a15421ce686774fab031/manuscripts/MSC-ATTACH-P01).

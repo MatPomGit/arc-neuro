@@ -184,21 +184,16 @@ This decomposition is especially important for adult relationships. A person may
 
 \subsection{Recovery as a multidimensional outcome}
 
-Recovery is not defined by one exponential return coefficient. Following an attachment-relevant perturbation at \(t_0\), candidate preregistered quantities include
+Recovery is not defined by one exponential return coefficient. Following an attachment-relevant perturbation at observation index \(t_0\), let \(\tau_{i,t}\) denote the actual time of observation and \(\Delta t_{i,t}=\tau_{i,t+1}-\tau_{i,t}\). Candidate preregistered quantities include
 \begin{align}
-B_i &= \sum_{t=t_0}^{t_1} |\mathbf e_{i,t}|\,\Delta t_{i,t},
-\\
-T^{\mathrm{rec}}_i
-&=
-\inf\left\{
-t>t_0:
-|\mathbf e_{i,t}|<\delta
-\text{ for }m\text{ consecutive observations}
-\right\},
+B_i &= \sum_{t\in\mathcal V_i} \|\mathbf e_{i,t}\|\,\Delta t_{i,t},\\
+k_i &= \inf\{k\in\mathcal K_i:\|\mathbf e_{i,j}\|<\delta\\
+&\qquad\quad \text{ for all }j=k-m+1,\ldots,k\},\nonumber\\
+T_i^{\mathrm{rec}} &= \tau_{i,k_i}-\tau_{i,t_0}.
 \end{align}
-together with overshoot, return to constructive activity, and the relative contribution of state change versus target change. \(B_i\) is discrepancy burden and \(T^{\mathrm{rec}}_i\) is time to a preregistered functional tolerance. These are parallel outcomes, not ingredients of a single unvalidated recovery index.
+Here \(\mathcal V_i\) contains valid observed intervals after the perturbation, and \(\|\mathbf e\|\) is absolute discrepancy for a scalar or a norm with prespecified scaling and weights for multiple dimensions. \(\mathcal K_i\) contains the end indices of runs of \(m\) valid consecutive post-perturbation observations within prespecified gap limits. Recovery time is measured to confirmation at \(k_i\), not in observation counts. If no such run is observed, time is right-censored at the final valid follow-up timestamp. \(B_i\) is time-weighted discrepancy burden and \(T_i^{\mathrm{rec}}\) is elapsed time to confirmed functional tolerance. Overshoot, return to constructive activity, and the relative contribution of state and target change are additional candidate outcomes. These are parallel measures, not ingredients of a single unvalidated recovery index.
 
-The H3 promotion claim is correspondingly specific: positive secure-base representation should predict more effective recovery beyond low \Anx\ and \Avo\ across preregistered recovery outcomes. Evidence should be reproducible and not depend on one selectively favorable metric. Until that criterion is met, \Sec\ remains outside the required person-level core.
+The H3 promotion claim is correspondingly specific: positive secure-base representation should improve prediction of one prespecified primary recovery outcome beyond low \Anx\ and \Avo. Secondary recovery outcomes provide convergent evidence but cannot compensate for failure on the primary endpoint. Until the promotion criterion is met, \Sec\ remains outside the required person-level core.
 
 \subsection{Positive security must earn promotion to the core}
 

@@ -44,5 +44,5 @@ Decyzja naukowa w granicach wersji zamrożonej: pozostawić ARC jako porównawcz
 | Etap | Czynność i kryterium odbioru | Zależność / stan |
 | --- | --- | --- |
 | PUB1 | Zweryfikować dokładną wersję zgłoszoną, identyfikator, czasopismo i status na podstawie dowodu autora/systemu; jeśli nie złożono, ustalić docelowe czasopismo. | T01, PARTIAL (wybór JSPR potwierdzony; dokładny poprzedni plik do weryfikacji) |
-| PUB2 | Po decyzji autora przygotować rewizję teoretyczną; sprawdzić źródła, wymagania JSPR, limit 9000 słów, PDF i granice twierdzeń. T02–T04 nadal dotyczą przyszłych badań; brak danych ludzkich nie blokuje syntezy teoretycznej. | PUB1, PARTIAL (rewizja 0.2.0 przygotowana, odbiór oczekuje) |
+| PUB2 | Po decyzji autora przygotować rewizję teoretyczną; sprawdzić źródła, wymagania JSPR, limit 9000 słów, PDF i granice twierdzeń. T02–T04 nadal dotyczą przyszłych badań; brak danych ludzkich nie blokuje syntezy teoretycznej. | PUB1, PARTIAL (rewizja 0.2.1 po korektach E3.1, odbiór oczekuje) |
 | PUB3 | Autor zatwierdza i składa dokładną wersję z potwierdzonymi deklaracjami i DOI preprintu; zachować faktyczne potwierdzenie i identyfikator. | PUB2, BLOCKED |
