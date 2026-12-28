@@ -22,7 +22,7 @@
 \draw[arrow] (update) -- (recovery);
 \draw[arrow] (update.north) to[bend right=24] (state.south);
 \draw[dashedarrow] (traits) -- (state);
-\draw[dashedarrow] (traits.south) to[bend right=28] (action.west);
+\draw[dashedarrow] (traits.south) -- ++(0,-5mm) -| (action.south west);
 \draw[dashedarrow] (secure.east) to[bend right=18] (recovery.west);
 \draw[dashedarrow] (mods) -- (state);
 \draw[dashedarrow] (mods) -- (action);
