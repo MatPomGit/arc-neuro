@@ -39,10 +39,10 @@ Decyzja naukowa w granicach wersji zamrożonej: pozostawić ARC jako porównawcz
 
 ## Ścieżka publikacyjna do zgłoszenia
 
-**Punkt wyjścia:** nie edytować zamrożonej wersji; najpierw ustalić rzeczywisty stan redakcyjny, dokładny plik i ID, jeśli istnieje. Nie składać ponownie bez ustalenia stanu istniejącego zgłoszenia.
+**Punkt wyjścia:** wcześniejszą wersję zachowano w Git. Autor 28.12.2026 zaakceptował przygotowanie nowej rewizji dla JSPR; szczegóły redakcyjne pozostają poza publicznym repozytorium. Zob. [wybór czasopisma](journal-targets.md). Nie zmieniać zamrożonych protokołów ani wcześniejszego preprintu.
 
 | Etap | Czynność i kryterium odbioru | Zależność / stan |
 | --- | --- | --- |
-| PUB1 | Zweryfikować dokładną wersję zgłoszoną, identyfikator, czasopismo i status na podstawie dowodu autora/systemu; jeśli nie złożono, ustalić docelowe czasopismo. | T01, NOT_VERIFIED |
-| PUB2 | Po decyzji autora i odbiorze T02–T04 przygotować jedynie uzgodnioną rewizję lub nową wersję; skontrolować źródła, wymagania wydawcy, PDF i odpowiedzi recenzenckie, jeśli dotyczy. | PUB1, BLOCKED |
-| PUB3 | Autor zatwierdza dokładną wersję i składa uzgodnioną rewizję lub pierwszy artykuł tylko, gdy stan systemu to uzasadnia; zachować faktyczne potwierdzenie i identyfikator. | PUB2, BLOCKED |
+| PUB1 | Zweryfikować dokładną wersję zgłoszoną, identyfikator, czasopismo i status na podstawie dowodu autora/systemu; jeśli nie złożono, ustalić docelowe czasopismo. | T01, PARTIAL (wybór JSPR potwierdzony; dokładny poprzedni plik do weryfikacji) |
+| PUB2 | Po decyzji autora przygotować rewizję teoretyczną; sprawdzić źródła, wymagania JSPR, limit 9000 słów, PDF i granice twierdzeń. T02–T04 nadal dotyczą przyszłych badań; brak danych ludzkich nie blokuje syntezy teoretycznej. | PUB1, PARTIAL (rewizja 0.2.2 po korekcie językowej, odbiór oczekuje) |
+| PUB3 | Autor zatwierdza i składa dokładną wersję z potwierdzonymi deklaracjami i DOI preprintu; zachować faktyczne potwierdzenie i identyfikator. | PUB2, BLOCKED |
