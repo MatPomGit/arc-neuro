@@ -1,5 +1,9 @@
 # Historia zmian MSC-ATTACH-P01
 
+## 0.2.2 — 2026-12-28
+
+Redakcja języka angielskiego we wszystkich dziewięciu sekcjach: zróżnicowanie długości zdań, składni i przejść, redukcja powtórzeń. Cytowania oraz równania zachowane; brak zmian protokołu, hipotez i wyników.
+
 ## 0.2.1 — 2026-12-28
 
 Korekta po niezależnej recenzji E3.1: definicja czasu regeneracji w jednostkach czasu i cenzorowanie, jedna główna miara H3, język asocjacji H1 oraz metadane Pietras, Ruan i Carnelley. Protokół, hipotezy i wyniki bez zmian.

@@ -1,6 +1,6 @@
 # Czasopisma docelowe MSC-ATTACH-P01
 
-Wersja 0.2.1, 2026-12-28. Wybrane czasopismo do przygotowania rewizji, nie zgłoszenie.
+Wersja 0.2.2, 2026-12-28. Wybrane czasopismo do przygotowania rewizji, nie zgłoszenie.
 
 ## Kryterium dopasowania
 
@@ -22,4 +22,4 @@ Przykład bezpośrednio powiązanej pracy: Beck, Lemay i Witting (2024), [DOI](h
 
 Wersja przed rewizją w [Git](https://github.com/MatPomGit/arc-neuro/tree/6d9a6a606563be8a4e13a15421ce686774fab031/manuscripts/MSC-ATTACH-P01). Nie utożsamiać jej automatycznie z plikiem przesłanym redakcji. Publiczny preprint [arXiv:2610.13312v1](https://arxiv.org/abs/2610.13312v1), DOI 10.48550/arXiv.2610.13312, 9.10.2026; zgodnie z zasadami czasopisma autor podaje DOI w systemie. Nie aktualizowano preprintu ani nie przesyłano manuskryptu.
 
-Odbiór lokalny po korekcie E3.1 (28.12.2026): 32 strony, 8143 słowa głównego PDF (z nagłówkami i numerami stron), anonimowy PDF 8141 + strona tytułowa 54 = 8195; limit 9000. Cztery źródła LaTeX skompilowane; 47 kluczy cytowań, 3 tabele i 1 rysunek, sprawdzony układ. Bez nieznanych cytowań, odwołań i przepełnionych wierszy. Uzupełniono metadane [Pietras](https://pubmed.ncbi.nlm.nih.gov/38881400/), [Ruan](https://pubmed.ncbi.nlm.nih.gov/31414835/) oraz [Carnelley](https://pubmed.ncbi.nlm.nih.gov/40776739/). Protokół i wyniki symulacji bez zmian. Odbiór końcowy oczekuje na CI i ponowną recenzję; autor obsługuje zgłoszenie. Odbiór nie oznacza potwierdzenia hipotez.
+Odbiór lokalny po korekcie E3.1 i redakcji języka (28.12.2026): 32 strony, 8105 słów głównego PDF (z nagłówkami i numerami stron), anonimowy PDF 8103 + strona tytułowa 54 = 8157; limit 9000. Cztery źródła LaTeX skompilowane; 47 kluczy cytowań, 3 tabele i 1 rysunek, sprawdzony układ. Bez nieznanych cytowań, odwołań i przepełnionych wierszy. Uzupełniono metadane [Pietras](https://pubmed.ncbi.nlm.nih.gov/38881400/), [Ruan](https://pubmed.ncbi.nlm.nih.gov/31414835/) oraz [Carnelley](https://pubmed.ncbi.nlm.nih.gov/40776739/). Protokół i wyniki symulacji bez zmian. Odbiór końcowy oczekuje na CI i ponowną recenzję; autor obsługuje zgłoszenie. Odbiór nie oznacza potwierdzenia hipotez.
