@@ -2,7 +2,7 @@
 
 ## 0.2.3 — 2026-12-28
 
-Rewizja przedzgłoszeniowa: uporządkowanie notacji, rozwinięcie dynamiki diadycznej i kontekstu relacyjnego, niepewność pomiaru, reaktywność EMA oraz operacjonalizacja bezpieczeństwa przez ASA. Skrócono szczegóły procedur bez zmiany hipotez, protokołu, liczebności, kryteriów ani wyników.
+Rewizja przedzgłoszeniowa: uporządkowanie notacji, rozwinięcie dynamiki diadycznej i kontekstu relacyjnego, niepewność pomiaru, reaktywność EMA oraz operacjonalizacja bezpieczeństwa przez ASA. Skrócono szczegóły procedur bez zmiany hipotez, protokołu, liczebności, kryteriów ani wyników. Zwiększono czytelność schematu ARC, z zachowaniem rozróżnienia sekwencji i hipotez.
 
 ## 0.2.2 — 2026-12-28
 

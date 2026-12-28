@@ -1,29 +1,43 @@
+% ARC schematic, visual revision 1.1.0; the model and hypotheses are unchanged.
 \begin{tikzpicture}[
-  node distance=11mm and 11mm,
-  box/.style={draw, rounded corners, align=center, inner sep=5pt, minimum height=10mm},
-  mod/.style={draw, dashed, rounded corners, align=center, inner sep=5pt},
-  arrow/.style={-{Latex[length=2.1mm]}, thick},
-  dashedarrow/.style={-{Latex[length=2.1mm]}, thick, dashed}
+  font=\small\linespread{1}\selectfont,
+  process/.style={draw=black!85, line width=0.65pt, rounded corners=2pt,
+    align=center, text width=42mm, minimum height=16mm, inner sep=3pt, fill=black!3},
+  core/.style={process,fill=black!10},
+  candidate/.style={process,draw=black!70,dashed,fill=white},
+  seq/.style={-{Latex[length=2.2mm]},line width=0.85pt,draw=black!90},
+  mod/.style={-{Latex[length=2.1mm]},line width=0.7pt,dashed,draw=black!65}
 ]
-\node[box] (traits) {Core person level\\\(\Anx,\Avo\)};
-\node[mod, below=of traits] (secure) {Candidate core\\\(\Sec\) via H3};
-\node[box, right=of traits] (state) {Perceived + desired state\\\(\hat{\mathbf r}_t,\mathbf r^\ast_t\)};
-\node[box, right=of state] (error) {Discrepancy\\\(\mathbf e_t\)};
-\node[box, right=of error] (action) {Regulatory action\\\(\mathbf a_{t+1}\)};
-\node[box, below=of action] (feedback) {Partner feedback\\\(\mathbf p_{t+1}\)};
-\node[box, left=of feedback] (update) {Updated state\\\(\hat{\mathbf r}_{t+1}\)};
-\node[box, left=of update] (recovery) {Recovery /\\persistence};
-\node[mod, above=of error] (mods) {Optional moderators\\\(\MentAff,\Flex\)};
+% Person-level factors and the momentary regulatory sequence are visually separated.
+\node[candidate] (mental) at (0,2.50) {\textbf{Optional moderator}\\Mentalized\\affectivity \(\MentAff\)};
+\node[core] (traits) at (5.55,2.50) {\textbf{Person-level core}\\Anxiety \(\Anx\)\\Avoidance \(\Avo\)};
+\node[candidate] (flexibility) at (11.10,2.50) {\textbf{Optional moderator}\\Regulation\\flexibility \(\Flex\)};
 
-\draw[arrow] (state) -- (error);
-\draw[arrow] (error) -- (action);
-\draw[arrow] (action) -- (feedback);
-\draw[arrow] (feedback) -- (update);
-\draw[arrow] (update) -- (recovery);
-\draw[arrow] (update.north) to[bend right=24] (state.south);
-\draw[dashedarrow] (traits) -- (state);
-\draw[dashedarrow] (traits.south) -- ++(0,-5mm) -| (action.south west);
-\draw[dashedarrow] (secure.east) to[bend right=18] (recovery.west);
-\draw[dashedarrow] (mods) -- (state);
-\draw[dashedarrow] (mods) -- (action);
+\node[process] (state) at (0,0) {\textbf{Perceived and}\\\textbf{desired state}\\\(\hat{\mathbf r}_t,\;\mathbf r^\ast_t\)};
+\node[process] (error) at (5.55,0) {\textbf{Discrepancy}\\\(\mathbf e_t=\mathbf r^\ast_t-\hat{\mathbf r}_t\)};
+\node[process] (action) at (11.10,0) {\textbf{Regulatory action}\\\(\mathbf a_{t+1}\)};
+
+\node[process] (recovery) at (0,-2.50) {\textbf{Recovery or persistence}\\{\footnotesize Functional outcome check}};
+\node[process] (update) at (5.55,-2.50) {\textbf{Updated perception}\\\(\hat{\mathbf r}_{t+1}\)};
+\node[process] (feedback) at (11.10,-2.50) {\textbf{Partner feedback}\\\(\mathbf p_{t+1}\)};
+
+\node[candidate] (secure) at (0,-4.75) {\textbf{Candidate core (H3)}\\Secure-base\\representation \(\Sec\)};
+
+\draw[seq] (state) -- (error);
+\draw[seq] (error) -- (action);
+\draw[seq] (action) -- (feedback);
+\draw[seq] (feedback) -- (update);
+\draw[seq] (update) -- (recovery);
+\draw[seq] (update.north west) to[out=155,in=-30]
+  node[pos=.52,fill=white,inner sep=1.5pt,font=\footnotesize\linespread{1}\selectfont] {Next step} (state.south east);
+\draw[mod] (mental.south) -- (state.north);
+\draw[mod] (traits.south west) -- (state.north east);
+\draw[mod] (traits.south east) -- (action.north west);
+\draw[mod] (flexibility.south) -- (action.north);
+\draw[mod] (secure.north) -- (recovery.south);
+
+\draw[seq] (3.40,-4.37) -- (4.15,-4.37);
+\node[anchor=west,font=\footnotesize\linespread{1}\selectfont] at (4.27,-4.37) {Proposed temporal sequence};
+\draw[mod] (3.40,-5.00) -- (4.15,-5.00);
+\node[anchor=west,font=\footnotesize\linespread{1}\selectfont] at (4.27,-5.00) {Hypothesized modulation};
 \end{tikzpicture}
