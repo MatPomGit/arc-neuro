@@ -1,0 +1,193 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P16
+  title: 'Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji'
+  area: affect
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P16/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AR-P16/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AR-P16 — Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_UNREVIEWED`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P16
+    study_type: empirical
+    research_question: Czy redukcja trudności ogranicza frustrację podczas treningu, lecz zmniejsza prawdopodobieństwo poprawnego wznowienia po wyłączeniu adaptacji?
+    hypotheses:
+    - id: H1
+      statement: Adaptacja redukująca trudność obniży deklarowaną frustrację podczas treningu względem adaptacji utrzymującej wyzwanie.
+      status: proposed
+    - id: H2
+      statement: Po wyłączeniu adaptacji grupa utrzymująca wyzwanie częściej poprawnie wznowi zadanie w ciągu 30 s od standardowego zakłócenia niż grupa, w której uprzednio redukowano trudność.
+      status: proposed
+    design:
+      type: H2 stanowi kontrast główny w randomizowanym porównaniu. Zakłócenie i poziom kolejnej trudności muszą być identyczne we wszystkich grupach. Interfejs statyczny jest dodatkowym punktem odniesienia. H1 oceni odrębna skala bezpośrednio po treningu.
+      unit_of_analysis: uczestnik; jedna uprzednio określona próba główna
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: prawdopodobieństwo poprawnego wznowienia zadania po wyłączeniu adaptacji
+        unit: wynik binarny 0/1 na uczestnika
+        definition: 'Pierwsza poprawna odpowiedź do 30 s włącznie od ponownego udostępnienia działania po wspólnym zakłóceniu, bez adaptacji: 1; pełne okno bez poprawnej odpowiedzi: 0. Awaria, wycofanie zgody lub przerwanie bezpieczeństwa przed klasyfikacją: brak wyniku.'
+      secondary:
+      - name: deklarowana frustracja sytuacyjna podczas treningu (H1)
+        unit: proponowana skala numeryczna 0–10
+        definition: 'Identyczne pytanie bezpośrednio po treningu: „Jak silną frustrację odczuwałeś(-aś) podczas właśnie zakończonego treningu?”; 0 brak frustracji, 10 maksymalna odczuwana frustracja; miara robocza.'
+      - name: retencja T1 (eksploracyjna)
+        unit: 0/1 na uczestnika
+        definition: Równoległa forma zadania bez adaptacji; poprawna odpowiedź do 30 s, T1 po 7 dniach (okno 6–8 dni).
+      - name: bliski transfer T1 (eksploracyjny)
+        unit: 0/1 na uczestnika
+        definition: Nowe bodźce i konfiguracja, ta sama reguła odpowiedzi, bez adaptacji; poprawna odpowiedź do 30 s.
+    analysis:
+      methods:
+      - 'H2: marginalna różnica prawdopodobieństw wznowienia (utrzymanie wyzwania minus redukcja trudności), według randomizowanego przydziału; oczekiwany znak dodatni.'
+      - 'H1: różnica średnich frustracji (redukcja trudności minus utrzymanie wyzwania); oczekiwany znak ujemny.'
+      - 'Paradoks wymaga dowodów dla obu kontrastów. Robocze cele praktyczne: 1 punkt frustracji (10% zakresu skali) i 0,15 różnicy ryzyka wznowienia (15 dodatkowych wznowień na 100 uczestników). To cele projektowe, nie zwalidowane MCID. Przy SD frustracji ≤3,33, około 10% braków i dotychczasowym przybliżeniu 191 obserwowanych na ramię, scenariusz rekrutacji wynosi 220 R + 220 W + 60 S (500 łącznie); S tylko opisowy/eksploracyjny. Symulacja planistyczna 72 scenariuszy potwierdziła warunkowo moc 0,8394–0,8598 przy 220 na ramię i 10% MCAR, lecz nie gwarancję przy 20% MCAR. Ustalić końcowe N wielokrotności 20 po niezależnej kalibracji SD, bazowego ryzyka, braków i aktualizacji symulacji mocy IUT; nie zwiększać efektu, aby dopasować N. Brak odporności znaku na skrajne braki wyklucza twierdzenie o odporności na MNAR.'
+      - 'Osobno rejestrować latencję pierwszej próby niezależnie od poprawności, poprawność i latencję pierwszej poprawnej odpowiedzi. IUT: oba jednostronne testy w postulowanych kierunkach przy alfa 0,05; globalne p=max(pH1,pH2). Odrębne twierdzenia wymagają kontroli wielokrotności. Braki według grup i przyczyn; skrajne granice H2 przez przypisanie braków 0 lub 1, H1 przez 0 lub 10, z uwzględnieniem zasad zgody i retencji.'
+      - 'T1: kontrasty W minus R oddzielnie dla retencji i bliskiego transferu; kolejność prób równoważona, odnotować odstęp i braki. Wyniki eksploracyjne, bez wnioskowania o czystym zaniku.'
+      - 'T04: okno docelowe 144–192 h od końca T0 do początku T1, włącznie. Wizyty poza oknem jako brak w analizie docelowej; analiza wrażliwości wszystkich dostępnych wizyt z rzeczywistym odstępem. Kolejność prób losowana w zrównoważonych parach w obrębie grupy. Przerwanie ma pierwszeństwo przy remisie czasowym; przyczyna oddzielnie od wyniku, zgodnie ze zgodą.'
+      validation: 'Zakres: Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem.'
+    scientific_owner: Mateusz Pomianek
+  description: "# MSC-AR-P16 — Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji\n\n**Program:** `arc-neuro` · **obszar:** `affect` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.\n\nWłaściciel naukowy (`scientific_owner`): Mateusz Pomianek.\n\n## Projekt badania\n\n**Przedmiot:** Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji.\n\n- **Proponowany wynik główny:** Prawdopodobieństwo poprawnego wznowienia zadania po wyłączeniu adaptacji, w ciągu 30 s od standardowego zakłócenia (H2, zgodnie z [manuskryptem](main.tex) i [planem](article.yaml)). H1 dotyczy deklarowanej frustracji podczas treningu, ocenianej odrębnie po treningu. Estymand, kryteria poprawności, jednostka analizy i zasadność progu wymagają doprecyzowania przed akwizycją.\n- **Zakres i odrębność:** Wstępny audyt [T01](article.yaml) potwierdza odrębność hipotez od MSC-AR-P08: wznowienie po zakłóceniu wobec poprawności nowego zadania po odroczeniu.\
+    \ Wznowienie nie jest swoistą miarą tolerancji frustracji. Pełna nowość i trafność konstruktu pozostają niepotwierdzone.\n- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.\n- **Powiązane MSC:** `MSC-AR-P08`.\n\n## Operacjonalizacja T02 (projekt prospektywny)\n\nOchrona przed dyskomfortem oznacza politykę redukującą trudność w odpowiedzi na zdefiniowany sygnał frustracji, a nie cechę uczestnika. Komparator aktywny utrzymuje wyzwanie w bezpiecznych granicach; warunek statyczny jest dodatkowym punktem odniesienia. Szczegóły polityk i granice bezpieczeństwa należą do T03.\n\nH1: frustracja sytuacyjna oznacza deklarowane nasilenie frustracji związanej z treningiem. Kandydat miary: pojedyncza skala numeryczna 0–10 (0: brak frustracji, 10: maksymalna odczuwana frustracja), bezpośrednio po treningu, z identycznym pytaniem w każdej grupie:\
+    \ „Jak silną frustrację odczuwałeś(-aś) podczas właśnie zakończonego treningu?” Nie jest to zwalidowana skala cechy. Kontrast: średnia w grupie redukcji trudności minus średnia w grupie utrzymania wyzwania; oczekiwany znak ujemny.\n\nH2: behawioralny wskaźnik tolerancji frustracji oznacza wznowienie działania po wspólnym zakłóceniu, bez adaptacji. Jednostka analizy: uczestnik, jedna uprzednio określona próba główna. Początek okna: moment ponownego udostępnienia działania po zakończeniu zakłócenia; zdarzenie: pierwsza poprawna odpowiedź zgodna z regułą zadania, do 30 s włącznie. Y=1 dla zdarzenia; Y=0 dla pełnego obserwowanego okna bez zdarzenia. Awaria, wycofanie zgody lub przerwanie ze względów bezpieczeństwa przed klasyfikacją oznaczają brak wyniku, nie automatycznie Y=0. Raportować przyczyny i liczebności według przydziału. Próg 30 s pochodzi z istniejącej H2, pozostaje roboczy; ocena wrażliwości i wykonalności przed zamrożeniem protokołu.\n\nKandydat estymandu głównego: różnica marginalnych\
+    \ prawdopodobieństw Y=1 między przydziałem do utrzymania wyzwania a przydziałem do redukcji trudności, w populacji randomizowanej; oczekiwany znak dodatni. Analiza według przydziału; braki mogą być informacyjne, zwłaszcza przerwania bezpieczeństwa. Raportować je według przydziału i przyczyny; dla binarnego H2 przedstawić granice skrajne różnicy ryzyka, przypisując brakom w każdej grupie kolejno 0 lub 1. Nie zastępować tych granic analizą kompletnych przypadków. Dla H1 analogiczne granice wykorzystują zakres 0–10. Analizę główną i założenia identyfikacyjne ustalić przed akwizycją z uwzględnieniem zasad zgody i retencji danych. Wynik nie identyfikuje samodzielnie mechanizmu emocjonalnego. Kontrolować kompetencje bazowe przez pomiar przed randomizacją, rejestrować osobno latencję pierwszej próby działania (niezależnie od poprawności), poprawność i latencję pierwszej poprawnej odpowiedzi oraz deklarowaną frustrację; nie uzależniać głównego kontrastu od zmiennych potreningowych.\n\nParadoks\
+    \ oznacza współwystępowanie oczekiwanych kierunków H1 i H2, a nie różnicę między wynikami o różnych jednostkach. Wniosek o paradoksie wymaga dowodów dla obu kontrastów; sam H2 nie wystarcza. Proponowana reguła koniunkcyjna (intersection-union test, IUT): oba jednostronne testy muszą odrzucić odpowiednio H0F: różnica średnich ≥ 0 i H0Y: różnica ryzyka ≤ 0 przy alfa=0,05 każdy. Globalne p to maksimum obu p; korekta Bonferroniego nie jest wymagana dla samej koniunkcji. Osobne twierdzenia potwierdzające poza koniunkcją wymagają odrębnej kontroli wielokrotności. Raportować oba efekty z przedziałami ufności i wrażliwość na braki; minimalne efekty praktyczne i plan mocy ustalić przed zamrożeniem. Brak danych, zgody i walidacji pomiaru; projekt nie jest zatwierdzonym protokołem.\n\n## Procedura T03\n\n[Projekt warunków i bezpieczeństwa](protocol/T03.md) oraz [model offline](protocol/policy.py). Parametry wymagają zatwierdzenia; model nie steruje ekspozycją ludzi.\n\n## Pomiar odroczony T04\n\
+    \n[Projekt retencji i bliskiego transferu](protocol/T04.md): proponowany T1 po 7 dniach, okno 6–8 dni, dwie równoważone próby bez adaptacji. Wyniki eksploracyjne; H2 pozostaje pierwszorzędowy. Okno T1: 144–192 godzin od zakończenia T0 do rozpoczęcia T1; poza oknem brak w analizie docelowej i osobna analiza wrażliwości. Kolejność losowana w zrównoważonych parach w obrębie grupy. Przy równoczesnym przerwaniu i odpowiedzi lub końcu okna pierwszeństwo ma przerwanie; przyczynę rejestrować odrębnie zgodnie ze zgodą. [Klasyfikator offline](protocol/transfer.py) służy wyłącznie testom syntetycznym.\n\n## Stanowisko badawcze\n\n**`ST-03`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.\n\n## Aplikacje\n\n- **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.\n\n## Biblioteki\n\n- **`lib-audio`**: status `SCOPE_CONSOLIDATED_PLAN`, proponowana zależność\
+    \ przez `app-xr`. Brak potwierdzonej integracji.\n- **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.\n- **`lib-track`**: status `NEW_SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.\n- **`lib-unity`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.\n- **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.\n- **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.\n- **`OptiCore`**: status `PRIVATE_REPOSITORY_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.\n\n## Proweniencja i warunki realizacji\n\nŹródłowe materiały rozwija publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); oryginalny identyfikator `XR-IDEA-10`.\n\nPrzed wykonaniem badania należy sprawdzić prawa do danych,\
+    \ kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.\n\nDecyzja projektowa 2026-12-13 ([T05](protocol/T05.md)): Robocze cele praktyczne: 1 punkt frustracji (10% zakresu skali) i 0,15 różnicy ryzyka wznowienia (15 dodatkowych wznowień na 100 uczestników). To cele projektowe, nie zwalidowane MCID. Przy SD frustracji ≤3,33, około 10% braków i dotychczasowym przybliżeniu 191 obserwowanych na ramię, scenariusz rekrutacji wynosi 220 R + 220 W + 60 S (500 łącznie); S tylko opisowy/eksploracyjny. Ustalić końcowe N wielokrotności 20 po niezależnej kalibracji SD, bazowego ryzyka, braków i dokładnej symulacji mocy IUT; nie zwiększać efektu, aby dopasować N. Brak odporności znaku na skrajne braki wyklucza twierdzenie o odporności na MNAR.\n\n\n## T05: symulacja planistyczna IUT (2026-12-23)\n\
+    Wykonano 72 scenariusze po 5000 replik syntetycznych (360000 replik); kod i pełny CSV: [iut_planning.py](protocol/iut_planning.py), [iut_planning.csv](protocol/iut_planning.csv). Dla roboczych efektów 1 pkt/0,15, 220 na ramię i 10% MCAR: moc koniunkcji 0,8394–0,8598; przy 20% MCAR 0,7792–0,8166. Maksimum odrzucenia w badanych scenariuszach zerowych 0,0554 (MC SE około 0,0031 przy p=0,05). Wynik modelowy, bez danych ludzi; nie stanowi zamrożenia protokołu, zatwierdzenia N ani odporności na MNAR. T05 PARTIAL, T06 BLOCKED. Berger i Hsu (1996, sekcja 3, tw. 1), pełny tekst autora; Soderstrom i Bjork (2015, s. 176–177, pożądane trudności), pełny tekst autorów. \n"
+  provenance: '# Projekt prospektywny T02; definicje robocze zgodne z study.md. Protokół niezamrożony.'
+dependencies:
+  tools:
+  - ref: app-xr
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-AR-P16/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-audio
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P16/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCOPE_CONSOLIDATED_PLAN; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P16/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-track
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P16/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: NEW_SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-unity
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P16/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P16/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P16/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: "# ROADMAP — MSC-AR-P16 — Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji\n\nPlan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Powiązane zadania: Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.\n\n| ID | Zadanie | Kryterium odbioru | Zależność | Stan |\n| --- | --- | --- | --- | --- |\n| T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P16 | Macierz dowodów i GO/NO-GO | brak | PASS |\n| T02 | Zdefiniować paradoks ochrony przed dyskomfortem i tolerancję frustracji jako odrębne wyniki. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PASS |\n| T03 | Przygotować równoważne warunki adaptacji i kontroli; ustalić granice bezpieczeństwa. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | PASS |\n| T04 | Zaplanować pomiar transferu i odroczonej tolerancji\
+    \ bez celowego narażania na nadmierny stres. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | PASS |\n| T05 | Rozdzielić korzyść natychmiastową od kosztu późniejszego, z analizą niepewności. | Wyniki, niepewność i ograniczenia | T04 | PARTIAL |\n| T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |\n\nNastępne zadanie: T05, zatwierdzenie i zamrożenie planu po ustaleniu wykonalności; wyniki empiryczne zablokowane do autoryzacji i akwizycji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.\n\n## T01: wstępna macierz dowodów (2026-12-03, E1)\n\n| Źródło | Wniosek dla projektu | Ograniczenie |\n| --- | --- | --- |\n| Gross (1998), https://doi.org/10.1037/1089-2680.2.3.271 | Modyfikacja sytuacji jako regulacja emocji | Nie testuje transferu po wyłączeniu adaptacji |\n| Bonanno i Burton (2013), https://doi.org/10.1177/1745691613504116\
+    \ | Skuteczność regulacji zależy od kontekstu | Ramy teoretyczne, nie dowód H2 |\n| Soderstrom i Bjork (2015), https://doi.org/10.1177/1745691615569000 | Bieżące wykonanie nie jest równoważne trwałemu uczeniu się | Analogia do transferu, nie bezpośredni dowód tolerancji frustracji |\n| Leyro i in. (2010), https://pubmed.ncbi.nlm.nih.gov/20565169/ | Rozróżnienie deklarowanej i behawioralnej tolerancji dyskomfortu | Wznowienie zadania wymaga walidacji konstruktu |\n| https://pubmed.ncbi.nlm.nih.gov/30475031/ | Behawioralny pomiar tolerancji frustracji jest możliwy | Nie waliduje proponowanego progu 30 s |\n| https://doi.org/10.1016/j.lindif.2024.102517 | Adaptacja trudności nie gwarantuje przewagi transferu funkcji wykonawczych | Nie bada postulowanego paradoksu emocjonalnego |\n| https://games.jmir.org/2026/1/e101438/ | Adaptacja emocjonalna i wykonaniowa może poprawiać doświadczenie podczas treningu | Nie potwierdza późniejszego kosztu po wyłączeniu adaptacji |\n\nPrzegląd celowany,\
+    \ niesystematyczny, na podstawie dostępnych opisów i abstraktów; brak podstaw do twierdzenia o pełnej nowości. Odrębność proponowana: kontrast dwóch polityk adaptacyjnych i wspólna próba po wyłączeniu wsparcia, a nie sama adaptacja trudności. Historyczne ograniczenie E1 dotyczące P08 i XR-IDEA-10 usunięto w E2; odrębność hipotez potwierdzono dokumentacyjnie. Audit-live UNAVAILABLE; ST-03 niezweryfikowane. Wykonalność koncepcyjna: prosty interfejs komputerowy, bez konieczności XR, z randomizacją, jednakowym zakłóceniem i pomiarem frustracji oraz wznowienia. Ryzyka: różna dawka treningu, kompetencje, motywacja, uczenie się, rezygnacja i arbitralny próg 30 s. Wymagane ograniczenie obciążenia, możliwość przerwania i zgoda przed rekrutacją. Wstępna decyzja: GO warunkowe wyłącznie dla dalszej oceny projektu; NO-GO dla akwizycji. T01 odebrano w E5. Nie zmieniono statusu naukowego ani zgód.\n\n## T01: weryfikacja odrębności (E2, 2026-12-03)\n\nKorekta ograniczenia z E1: MSC-AR-P08 należy do\
+    \ arc-xr. Odczyt [main.tex MSC-AR-P08](https://github.com/MatPomGit/arc-xr/blob/9aafd33d065e755e75a92426c9a3ca64c6e22161/manuscripts/MSC-AR-P08/main.tex) (blob 10104a7811a5c7a7dc0970474f44870f5444ba44) potwierdza kontrast adaptacji trudności ze stałym treningiem i pierwszorzędową poprawność nowego zadania po odroczeniu. MSC-AR-P16 porównuje dwie polityki adaptacyjne, a głównym wynikiem jest wznowienie działania po standaryzowanym zakłóceniu. Odrębność hipotez potwierdzona na poziomie dokumentacji, nie niezależność przyszłych danych. [Pierwotna koncepcja, pozycja 10](https://github.com/MatPomGit/arc-xr/blob/9aafd33d065e755e75a92426c9a3ca64c6e22161/docs/pomysly.md) odnaleziona w wyniku wyszukiwania treści: zgodność pytania o ochronę przed dyskomfortem i tolerancję frustracji.\n\nWarunek rozróżnienia konstruktów: w T02 zdefiniować wznowienie jako zachowanie po zakłóceniu, osobno mierzyć poprawność wykonania i frustrację, uwzględnić kompetencje bazowe. Nie utożsamiać efektu polityki adaptacji\
+    \ z dowodem mechanizmu emocjonalnego; nie publikować tego samego wyniku jako niezależnych odkryć w P08 i P16. Wykonalność koncepcyjna PASS; gotowość sprzętu, audit-live i etyka niepotwierdzone. GO dla opracowania protokołu po odbiorze T01, NO-GO dla akwizycji. T01 odebrano w E5; bez zmiany statusu naukowego.\n\n## T01–T02: odbiór i historia\n\nPełne wpisy etapów, dowody i ograniczenia: [migawka przed konsolidacją](https://github.com/MatPomGit/arc-neuro/blob/a9378dd1aa1e20f4c83546dfa2e75d276e40cca8/manuscripts/MSC-AR-P16/ROADMAP.md). T01 PASS wyłącznie dla projektu, T02 PASS dla definicji H1/H2, estymandów, IUT i granic braków w study.md, study.yaml i main.tex. Bez potwierdzenia trafności empirycznej, aparatury, etyki, audit-live i integracji.\n\n## T03: E1 (2026-12-03)\n\n[Projekt procedury i bezpieczeństwa](protocol/T03.md), commit `49caa1be482281284ba53bf6aab42cea09ed3487`. E2: [kod](protocol/policy.py), [testy](../../tests/test_msc_ar_p16_policy.py); E4: poprawiono stany końcowe i\
+    \ walidację, E5: 14/14 PASS lokalnie; odbiór T03, dowody w protokole. Bez zgody na akwizycję.\n\n## T04: E1 (2026-12-03)\n\n[Projekt pomiaru transferu i odroczenia](protocol/T04.md), commit `e334cb8d70b36eef8e1c474913944b2811836808`. H2 bez zmian; T1 po 7 dniach (roboczo), retencja i bliski transfer eksploracyjne. Testy syntetyczne NOT_RUN; zgody NOT_VERIFIED.\n\nE2: [klasyfikator](protocol/transfer.py), [9 testów](../../tests/test_msc_ar_p16_transfer.py), synchronizacja study.md i study.yaml. Wykonanie NOT_RUN; odbiór po recenzji.\n\nE4: poprawiono klasyfikator i 11 testów, doprecyzowano okno, kolejność i przerwania oraz zsynchronizowano manuskrypt 0.1.3. Wykonanie testów NOT_RUN, do odbioru E5.\n\nE5: 11/11 testów lokalnych PASS, dowody w [T04](protocol/T04.md). Odbiór projektu, nie walidacji empirycznej; T05 odblokowane tylko do projektowania analizy.\n\nE4.0, F10 (2026-12-03): manuskrypt 0.1.4 opisuje polityki R/W/S zgodnie z [T03](protocol/T03.md); nie zmieniono protokołu, hipotez\
+    \ ani statusów. Kompilacja nowej rewizji do odbioru.\n\n## T05: projekt analizy (2026-12-03)\n\n[Plan prospektywny](protocol/T05.md), commit `c2dd029c546b7d676429a8889fc58e902495a30d`. Rozdzielono estymatory H1/H2, przedziały niepewności, IUT, założenia identyfikacyjne braków i granice skrajne. Python: wykonano sześć deterministycznych obliczeń orientacyjnej liczebności (bez danych empirycznych), zgodnych z tabelą. Przy założonych różnicach H2 0,10/0,15/0,20: 429/191/108 osób na ramię R/W. Wymagane ustalenie minimalnych efektów, populacji, parametrów mocy i strategii braków przed zamrożeniem; brak zgód i akwizycji. T05 PARTIAL, T06 BLOCKED. Pełne definicje E0–E8 w AGENTS.md i tej roadmapie UNAVAILABLE; audit-live i pełne testy repozytorium NOT_RUN. Bez zmiany statusu naukowego.\n\nT05 (2026-12-10): [kalibracja odporności na braki](protocol/T05.md), commit `3dcf38a01b72b0559421d091f3f362e934fcd7d3`. Wyprowadzono granicę odsetka braków dla odporności znaku kontrastu i zweryfikowano deterministycznie\
+    \ Pythonem scenariusze liczebności. T05 PARTIAL; bez danych, zamrożenia i zgód. T06 BLOCKED.\n\nDecyzja T05 (2026-12-13): robocze progi 1 pkt i 0,15 RD; scenariusz 220+220+60, warunkowy względem SD, braków i mocy IUT. [Plan](protocol/T05.md). Brak nowej symulacji, zgód i akwizycji; T05 pozostaje PARTIAL.\n\n\n## Ścieżka publikacyjna do zgłoszenia\n\n**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; oddzielenie korzyści natychmiastowej od kosztu późniejszego oraz niepewność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.\n\n| Etap | Czynność i kryterium odbioru | Zależność / stan |\n| --- | --- | --- |\n| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |\n| PUB2 | Zamknąć odbiór naukowy i\
+    \ redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |\n| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |\n\n\n## T05: symulacja planistyczna IUT (2026-12-23)\nWykonano 72 scenariusze po 5000 replik syntetycznych (360000 replik); kod i pełny CSV: [iut_planning.py](protocol/iut_planning.py), [iut_planning.csv](protocol/iut_planning.csv). Dla roboczych efektów 1 pkt/0,15, 220 na ramię i 10% MCAR: moc koniunkcji 0,8394–0,8598; przy 20% MCAR 0,7792–0,8166. Maksimum odrzucenia w badanych scenariuszach zerowych 0,0554 (MC SE około 0,0031 przy p=0,05). Wynik modelowy, bez danych ludzi; nie stanowi zamrożenia protokołu, zatwierdzenia N ani odporności\
+    \ na MNAR. T05 PARTIAL, T06 BLOCKED. Berger i Hsu (1996, sekcja 3, tw. 1), pełny tekst autora; Soderstrom i Bjork (2015, s. 176–177, pożądane trudności), pełny tekst autorów. \n\n## T05: porównanie testów H2 (2026-12-24)\n\n[Plan i ograniczenia](protocol/T05.md), [kod](protocol/p16_compare.py), [checkpoint](protocol/p16_compare.json), commit `464c876ee239eeb51cf38129a6b1524cc151e329`. Jeden scenariusz syntetyczny, 5000 sparowanych replik: IUT Welch 84,78%, score 84,86%. Nie jest to pełna kalibracja score ani dowód empiryczny. Pozostaje ocena błędu I rodzaju, wykonalności i decyzja właściciela przed zamrożeniem. T05 PARTIAL, T06 BLOCKED; bez zmiany zgód i statusu naukowego.\n\n## T05: skończona enumeracja granicy H2 (2026-12-24)\n\n[Skrypt](protocol/p16_h2_boundary.py), [wyniki](protocol/p16_h2_boundary.json) i [testy](protocol/test_p16_h2_boundary.py). W 50 scenariuszach z ustalonymi liczebnościami obserwowanymi i równym prawdopodobieństwem H2 w R/W, dokładna suma mas dwumianowych wykazała\
+    \ częstość odrzucenia score 0,0285–0,0583 oraz Welch 0,0449–0,0591. Oba przybliżenia przekroczyły 0,05 na badanej siatce. Wykonano pięć testów jednostkowych (5/5 PASS), bez losowania, bez danych uczestników. Warunkowa kontrola H2 nie stanowi pełnej kalibracji kompozytowego H0 ani kwalifikacji IUT/N. Potrzeba porównania z metodą odporną na małe liczności i dalszej oceny H1; T05 PARTIAL, T06 BLOCKED. Brak zmian zgód i statusu naukowego.\n\n## T05: kandydat dokładnego testu warunkowego H2 (2026-12-24)\n\n[Implementacja](protocol/p16_h2_fisher.py) i [testy](protocol/test_p16_h2_fisher.py). Przy ustalonych obserwowanych nR/nW i sumie sukcesów licznik W ma na granicy równości rozkład hipergeometryczny. Jednostronna reguła odrzucenia wykorzystuje pełny górny ogon (bez mid-p). Na każdym ustalonym marginesie prawdopodobieństwo odrzucenia nie przekracza 0,05; ważona suma tych prawdopodobieństw daje marginalny błąd na granicy. Niezależne pomocnicze wyliczenie mas kombinatorycznych w dostępnej konsoli\
+    \ (log-factorials, wszystkie 50 dotychczasowych scenariuszy) dało zakres 0,006263–0,040666, maksymalny warunkowy błąd 0,049910. Python 3.12.16 (NumPy 2.3.5, SciPy 1.17.0), odczyt dokładnych blobów HEAD `601610f5632701f1e9433f0645418d2e884c02fe`: 9/9 testów H2 PASS, zakres 0,006263–0,040666 potwierdzony do 1e-12; CI [51499401908](https://github.com/MatPomGit/arc-neuro/actions/runs/51499401908) HEAD/merge PASS. Potrzebna dalsza ocena H1, wpływu informacyjnych braków i kwalifikacja całej koniunkcji. Wynik warunkowy dotyczy niezależnych obserwowanych prób, nie dowodzi identyfikacji estymandu po brakach MNAR. T05 PARTIAL, T06 BLOCKED; bez danych, zatwierdzenia N i zamrożenia protokołu.\n\n[Porównanie mocy na tych samych replikach](protocol/p16_h2_power.py), [wynik](protocol/p16_h2_power.json), [test](protocol/test_p16_h2_power.py). Odtworzono wcześniejszy checkpoint (ziarno 16271358, 5000 replik, nR=nW=220, MCAR 10%, rho=0, efekty 1 pkt/0,15); wszystkie wcześniejsze liczniki zgodne. H2 Fisher\
+    \ 4455/5000, Welch 4549 i score 4553; IUT odpowiednio 4153/5000 (83,06%), 4239 (84,78%) i 4243 (84,86%). Fisher zmniejszył odsetek koniunkcji o 1,72/1,80 p.p. względem Welch/score w tym jednym scenariuszu, zachowując na badanej siatce kontrolę granicy H2. Test odtworzenia 1/1 PASS lokalnie. Ograniczenia: to wyłącznie warunkowa kalibracja i jeden scenariusz mocy przy niezależności, nie kwalifikacja całego IUT, efektów i N; brak danych empirycznych. T05 PARTIAL, T06 BLOCKED.\n\n## T05: granica równości H1 dla rozkładów dyskretnych (2026-12-24)\n\n[Symulacja](protocol/p16_h1_boundary.py), [checkpoint](protocol/p16_h1_boundary.json), [testy](protocol/test_p16_h1_boundary.py): pięć wcześniejszych par liczebności obserwowanych × pięć konfiguracji równych średnich na nośniku 1/5/9 (symetryczny wspólny, różny rozrzut, asymetria z zachowaniem średniej), po 100 000 niezależnych replik; 2,5 mln łącznie. Jednostronna reguła Welch W−R > 0 zgodna z dotychczasową symulacją. Częstość odrzucenia 0,04714–0,05336;\
+    \ maksimum nR=nW=198, średnie 4,2, różny rozrzut i asymetria, MCSE 0,000711, punktowy 95% Wilson 0,05198–0,05477. Pięć indywidualnych przedziałów ma dolną granicę >0,05, bez jednoczesnej korekty; 0 statystyk niedostępnych. Nie stanowi to kwalifikacji Welch na pełnej złożonej H0 ani dowodu przekroczenia błędu IUT. Wskazuje konieczność dalszej kwalifikacji H1, w tym alternatyw odpornych na kształt i braki. Python 3.12.16/NumPy 2.3.5/SciPy 1.17.0; 4/4 testów PASS (w tym zgodność z referencją SciPy, replay checkpointu i brak wariancji). Poprzedni paired replay H2 CI [51503417264](https://github.com/MatPomGit/arc-neuro/actions/runs/51503417264) PASS HEAD/merge. T05 PARTIAL, T06 BLOCKED; bez danych, kwalifikacji N i zmiany zgód.\n\n2026-12-24: [H1 Hoeffding, kandydat konserwatywny](protocol/T05.md#h1-granica-hoeffdinga) — 2,5 mln replik granicznych i 5000 replik sparowanych; koszt mocy koniunkcji 20,36% vs 83,06% dla Welch+Fisher. T05 PARTIAL, T06 BLOCKED.\n"
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P16
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Ochrona przed dyskomfortem wobec tolerancji frustracji; mechanizm regulacji w XR. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Cognition and Emotion](https://www.tandfonline.com/journals/pcem20/about-this-journal). Warunek: jasny mechanizm powiązania emocji z procesami poznawczymi.
+    2. [Computers in Human Behavior](https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632). Warunek: mechanizm psychologiczny korzystania z technologii i jego konsekwencje.
+    3. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P16
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-AR-P16). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-03: 0.1.1 (szkic)
+
+  T02: doprecyzowano robocze definicje H1/H2, jednostkę analizy, estymandy oraz klasyfikację zdarzenia i braków w study.md, study.yaml i main.tex. Skorygowano oznaczenie wersji szkicu z 1.0.0 na 0.1.1 zgodnie ze standardem ARC. Bez zmiany hipotez, statusu naukowego, zgód i bez danych empirycznych.
+
+  ## 2026-12-03: 0.1.2 (szkic)
+
+  T02/E4: rozdzielono latencję pierwszej próby od poprawności, doprecyzowano pytanie H1, dodano roboczą regułę IUT i granice wrażliwości na braki. W study.md i study.yaml jawnie wskazano właściciela naukowego. Bez zmiany hipotez, zgód i statusu naukowego.
+
+  ## 2026-12-03: 0.1.3 (szkic)
+
+  T04/E4: doprecyzowano odroczony pomiar eksploracyjny, równoważenie kolejności, okno czasowe i pierwszeństwo przerwania. Bez zmiany H1/H2 i statusu naukowego.
+
+  ## 2026-12-03: 0.1.4 (szkic)
+
+  Uzupełniono opis kontrastu R/W/S w main.tex zgodnie z protokołem T03, bez zmiany hipotez, estymandów, statusu naukowego ani zgód.
+
+  ## 0.1.5 — 2026-12-23
+  - Rozbudowano teorię i planistyczną symulację mocy koniunkcji; bez zmiany statusu i hipotez.

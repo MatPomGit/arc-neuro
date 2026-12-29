@@ -3,7 +3,7 @@
 Status: projekt techniczny, bez kwalifikacji sprzętu, zgody badawczej i wyników empirycznych.
 
 ## Odrębność
-P01 (study.md): błąd punktowy i powtarzalność. P02 (study.md): różnica ryzyka selekcji przy pokryciu 70%. P03: makro-F1 decyzji o regionie, abstencje i błędne przełączenia. Współdzielenie estymatora nie oznacza tożsamości estymandów.
+P01 (article.yaml, study.description): błąd punktowy i powtarzalność. P02 (article.yaml, study.description): różnica ryzyka selekcji przy pokryciu 70%. P03: makro-F1 decyzji o regionie, abstencje i błędne przełączenia. Współdzielenie estymatora nie oznacza tożsamości estymandów.
 
 ## Geometria syntetyczna
 D=[0,1]², R1=[0.1,0.4)×[0.1,0.4), R2=[0.6,0.9)×[0.1,0.4), R3=[0.1,0.4)×[0.6,0.9), R4=[0.6,0.9)×[0.6,0.9), R0=D minus suma R1–R4. K=5; w macierzy klas indeksy 1–5 odpowiadają R0–R4, odpowiednio. Współrzędne poza D lub niefinitywne: brak referencji albo abstencja predykcji, zależnie od toru. Tło jest klasą, nie abstencją. Geometria dotyczy benchmarku, nie zatwierdzonej gry.
@@ -15,7 +15,7 @@ Niezależny skalibrowany tor pomiaru spojrzenia, wspólna przestrzeń ekranu i s
 Krafka et al. (2016), Zhang et al. (2015) i Guo et al. (2017): źródła już wskazane w main.tex, odpowiednio estymacja mobilna, zmienność warunków i kalibracja pewności. Nie dowodzą trafności ROI w P03. Macierz źródeł poniżej rozlicza zasadność naukową.
 
 ## Decyzja
-Warunkowe GO dla przygotowania technicznego i syntetycznych testów, nie dla pomiarów. T01 pozostaje NOT_VERIFIED do rozliczenia wykonalności referencji. T02 wymaga formalnego T01 GO zgodnie z ROADMAP.md.
+Warunkowe GO dla przygotowania technicznego i syntetycznych testów, nie dla pomiarów. T01 pozostaje NOT_VERIFIED do rozliczenia wykonalności referencji. T02 wymaga formalnego T01 GO zgodnie z article.yaml (roadmap.plan).
 
 ## Macierz źródeł (2026-12-24)
 

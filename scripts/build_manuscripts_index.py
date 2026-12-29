@@ -106,7 +106,8 @@ def build_index(root: Path = ROOT) -> str:
         lines.append(f"| {link} | `SUBMODULE` | `{path}` @ `{sha}` | {art} |")
 
     for mid in locals_:
-        lines.append(f"| [{mid}]({mid}/README.md) | `LOCAL` | `manuscripts/{mid}` | — |")
+        filename = "article.yaml" if (ms_dir / mid / "article.yaml").is_file() else "README.md"
+        lines.append(f"| [{mid}]({mid}/{filename}) | `LOCAL` | `manuscripts/{mid}` | — |")
 
     if sw_subs:
         lines.extend(["", "## Submoduły oprogramowania", "", "| Nazwa | Ścieżka | SHA |", "| --- | --- | --- |"])

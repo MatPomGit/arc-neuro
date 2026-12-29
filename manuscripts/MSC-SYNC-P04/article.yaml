@@ -1,0 +1,212 @@
+schema_version: 1
+metadata:
+  id: MSC-SYNC-P04
+  title: Przedziały niepewności synchronizacji smartfon–EEG przy dryfie i utracie pakietów
+  area: psychometrics
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-SYNC-P04/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-SYNC-P04/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-SYNC-P04 — Przedziały niepewności synchronizacji smartfon–EEG przy dryfie i utracie pakietów
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `STOP_STANDALONE`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-SYNC-P04
+    study_type: simulation
+    research_question: Czy model dryfu zegara poprawia pokrycie przedziałów synchronizacji?
+    hypotheses:
+    - id: H1
+      statement: Przy monotonicznym dryfie model estymujący nachylenie daje pokrycie bliższe 95% niż model stałego przesunięcia.
+      status: proposed
+    design:
+      type: Symulacja z zadaną mapą czasu, losowa i blokowa utrata pakietów, zdarzenia niewykorzystane do dopasowania.
+      unit_of_analysis: Niezależny scenariusz symulacyjny
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica bezwzględnych odchyleń pokrycia
+        unit: null
+        definition: Porównanie odległości od nominalnego 95%; także szerokość przedziału.
+      secondary: []
+    analysis:
+      methods:
+      - Porównanie pokrycia i szerokości na zdarzeniach testowych; oddzielne mechanizmy utraty pakietów.
+      validation: Walidacja komponentu przy zachowaniu decyzji o wstrzymaniu samodzielnego artykułu.
+  description: |
+    # MSC-SYNC-P04 — Przedziały niepewności synchronizacji smartfon–EEG przy dryfie i utracie pakietów
+
+    **Program:** `arc-neuro` · **obszar:** `eeg-event-time-qualification` · **rodzaj:** `IDEA` · **etap źródłowy:** `STOP_STANDALONE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Przedziały niepewności synchronizacji smartfon–EEG przy dryfie i utracie pakietów.
+
+    - **Proponowany wynik główny:** Pokrycie nominalnych 95-proc. przedziałów niepewności czasu i ich szerokość względem niezależnej referencji zegarowej
+    - **Zakres i odrębność:** Metrologiczna kalibracja interwału czasu przy utracie pakietów, nie wpływ opóźnienia na wynik recovery w MSC-SYNC-P01. Źródłowe STOP_STANDALONE nadal obowiązuje do nowej oceny nowości.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-ADHD-P05`.
+
+    ## Stanowisko badawcze
+
+    **`ST-00`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-regulation-mobile`** (`APP-ARC-02`): rola `SIGNAL_SOURCE`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-eeg-neurolyze`** (`APP-ARC-03`): rola `SIGNAL_SOURCE`, decyzja `DEVICE_RIGHTS`; status repozytorium `ALTERNATE_EXISTING_APP`, istniejący odpowiednik `eeg-neurolyze`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`, `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sig`**: status `RENAMED_PARTIAL_CORE`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: '# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.'
+dependencies:
+  tools:
+  - ref: app-regulation-mobile
+    role: SIGNAL_SOURCE
+    contract_path: manuscripts/MSC-SYNC-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-eeg-neurolyze
+    role: SIGNAL_SOURCE
+    contract_path: manuscripts/MSC-SYNC-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: ALTERNATE_EXISTING_APP; proposed dependency only.'
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-SYNC-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-SYNC-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-sig
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-SYNC-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_PARTIAL_CORE; proposed dependency only.'
+  - ref: lib-sim
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-SYNC-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-SYNC-P04
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: STOP_STANDALONE; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Utrzymać STOP_STANDALONE; ocenić nowość metrologicznej kalibracji przedziałów wobec SYNC-P01 i ADHD-P05 oraz zdecydować, czy wynik powinien pozostać częścią innego artykułu. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | VERIFIED_STOP |
+    | T02 | Wyłącznie po odrębnej decyzji o wznowieniu zdefiniować niezależną referencję zegarową i testy dryfu, utraty pakietów oraz offsetu. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | BLOCKED |
+    | T03 | Jeżeli wznowienie zostanie zatwierdzone, raportować pokrycie nominalnych 95% przedziałów i ich szerokość, z analizą scenariuszy; inaczej zachować STOP i nie uruchamiać odrębnej pracy. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: brak dopuszczalnego zadania naukowego przy decyzji STOP. T02–T04 pozostają nieaktywne do odrębnej decyzji właściciela o wznowieniu. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## T01: ocena odrębności i wykonalności (2026-12-13)
+
+    Przegląd porównawczy źródeł kanonicznych, nie systematyczny przegląd literatury. Baza arc-neuro: `9d362e2d59e9538e31110e8750932bfcd9b80a9d`; baza arc-ai: `9365eaee0c93865d5d7c4fa917beb4326e372d50`.
+
+    | Źródło | Estymand i metoda | Znaczenie dla P04 |
+    | --- | --- | --- |
+    | [SYNC-P04: study.md](article.yaml), [main.tex](main.tex) | Pokrycie i szerokość nominalnych 95% przedziałów czasu zdarzenia; kontrast odchylenia pokrycia od 0,95 dla modelu dryfu i stałego offsetu, walidacja poza dopasowaniem, losowe i blokowe braki. | Odrębny cel metrologiczny, ale brak wyników, zatwierdzonego protokołu i kwalifikacji aparatury. |
+    | [SYNC-P01: main.tex](https://github.com/MatPomGit/arc-ai/blob/9365eaee0c93865d5d7c4fa917beb4326e372d50/manuscripts/MSC-SYNC-P01/main.tex), [study.md](https://github.com/MatPomGit/arc-ai/blob/9365eaee0c93865d5d7c4fa917beb4326e372d50/manuscripts/MSC-SYNC-P01/study.md) | Bezwzględny błąd czasu i propagacja do czasu recovery; modele naiwne, afiniczne i odcinkowe, wstrzykiwanie dryfu, niezależna walidacja. Status DEFER. | Wspólne modele zegara i referencja; pokrycie przedziałów byłoby dodatkową miarą, a nie tym samym estymandem. |
+    | [ADHD-P05: synchronizacja](https://github.com/MatPomGit/arc-neuro/blob/9d362e2d59e9538e31110e8750932bfcd9b80a9d/manuscripts/MSC-ADHD-P05/sections/03_synchronization_pipeline.tex), [rozszerzenie walidacji](https://github.com/MatPomGit/arc-neuro/blob/9d362e2d59e9538e31110e8750932bfcd9b80a9d/manuscripts/MSC-ADHD-P05/sections/05a_validation_extension.tex) | Afiniczna transformacja zegarów, niezależne znaczniki referencyjne o udokumentowanej niepewności, rozłączne pary kalibracyjne i walidacyjne, błędy czasowe, dryf, luki i utrata pakietów; kwalifikacja okien EEG. | Bezpośrednie miejsce dla ewentualnego rozszerzenia metrologicznego, bez tworzenia drugiego niezależnego benchmarku. |
+
+    ### Rozstrzygnięcie: STOP
+
+    Różnica estymandów jest rzeczywista: niski błąd punktowy nie gwarantuje kalibracji przedziałów, a wysokie pokrycie może wynikać z nadmiernej szerokości. Nie jest to jednak wystarczający argument za odrębnym artykułem przy współdzielonej aparaturze, modelach i walidacji. Przyrost wartości naukowej pozostaje możliwy jako analiza jakości synchronizacji w ADHD-P05, jeżeli zostanie osobno zatwierdzona; wpływ błędu na recovery pozostaje domeną SYNC-P01. Nie zmieniano tych prac. Nie ustalono bezwzględnej nowości w literaturze; decyzja opiera się na odrębności wyników, wykonalności i oszczędności wspólnego protokołu, zgodnie z polityką wkładu z 2026-12-10.
+
+    Do ewentualnej przyszłej oceny przyjąć rozróżnienie między przedziałem predykcji czasu pojedynczego zdarzenia a przedziałem ufności parametrów zegara; mianownik pokrycia powinien dotyczyć niezależnie zweryfikowanych zdarzeń, a brak możliwości wyznaczenia przedziału raportować oddzielnie. Jest to uwaga metodologiczna T01, nie zatwierdzony protokół T02. Bez niezależnej referencji, danych o brakach i praw do akwizycji nie można potwierdzić nominalnego pokrycia fizycznego ani klinicznej przydatności.
+
+    Kryterium T01: macierz trzech prac, odrębność estymandów, decyzja STOP i proponowane miejsce wykorzystania wyniku spełnione. Stan źródłowy STOP_STANDALONE pozostaje bez zmian; brak nowych wyników empirycznych lub symulacyjnych i brak aktywacji badań.
+
+    ## Uzupełnienie redakcyjne T01 (2026-12-15)
+
+    Wersja 1.1.0 `main.tex` rozszerza uzasadnienie decyzji, definicje map czasu i przedziałów predykcji, pokrycie na wspólnym zbiorze zdarzeń oraz osobne miary dostępności i szerokości. Są to propozycje metodyczne, nie aktywacja T02. Przejrzane źródła: Bland i Altman (1986), sekcje Measuring Agreement i Precision of Estimated Limits of Agreement; Pernet et al. (2020), Box 1 i opis parametrów akwizycji; Kothe et al. (2025), wprowadzenie i omówienie opóźnień toru; Gneiting i Raftery (2007), sekcja 6.2, równanie 43. DOI w bibliografii. Nie zmieniono study.md, study.yaml, paper.json, aparatury ani zakresu innych prac. Decyzja STOP_STANDALONE pozostaje aktualna; następny krok naukowy wyłącznie po odrębnej decyzji właściciela.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Stan:** nie zgłaszać osobno; tylko zaakceptowany wynik przenieść do odpowiedniego istniejącego projektu po odrębnym uzgodnieniu. Ten plan nie jest upoważnieniem do wznowienia ani zgłoszenia.
+
+    1. Rozliczyć decyzję STOP/ARCHIVED i udokumentować istniejące dowody zgodnie z roadmapą.
+    2. Tylko po odrębnym GO dla odrębnego pytania albo przeniesienia materiału do zaakceptowanego manuskryptu wybrać odpowiednią formę i czasopismo.
+    3. Przeprowadzić odbiór naukowy oraz przygotować PDF/pakiet wg aktualnych instrukcji wydawcy; autor zatwierdza wersję i dokonuje ewentualnego zgłoszenia. Zapisać rzeczywisty identyfikator tylko po potwierdzeniu.
+
+    Stan etapów publikacyjnych: BLOCKED. Bez automatycznej reaktywacji.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-SYNC-P04
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Przedziały niepewności synchronizacji smartfon–EEG przy dryfie i utracie pakietów. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [IEEE Transactions on Instrumentation and Measurement](https://ieee-ims.org/publication/ieee-tim). Warunek: innowacja metrologiczna, kalibracja i niepewność pomiaru.
+    2. [Journal of Neuroscience Methods](https://shop.elsevier.com/journals/journal-of-neuroscience-methods/0165-0270). Warunek: innowacyjna metoda neuronaukowa z niezależną walidacją.
+    3. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-SYNC-P04
+
+  ## 2026-12-15: wersja 1.1.0
+
+  Rozszerzenie redakcyjne opracowania koncepcyjnego: model relacji zegarów, niepewność predykcji, rozdzielenie typów braków, estymand pokrycia na wspólnych zdarzeniach, dostępność i szerokość przedziałów oraz ograniczenia inferencji. Uzupełniono bibliografię o Kothe et al. (2025) i Gneiting & Raftery (2007). Status STOP_STANDALONE, hipoteza H1 i decyzja T01 zachowane. Nie uruchomiono eksperymentu ani symulacji.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-SYNC-P04). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

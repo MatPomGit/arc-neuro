@@ -1,0 +1,258 @@
+schema_version: 1
+metadata:
+  id: MSC-PAIN-P08
+  title: Rozbieżność aktualizacji faktów i norm moralnych
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-PAIN-P08/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-PAIN-P08/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-PAIN-P08 — Rozbieżność aktualizacji faktów i norm moralnych
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_REVIEW`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 1.1.0 obejmuje analizę metrologiczną porównywalności skal, symulację bootstrapu i kandydatów bodźców. [PDF](MSC-PAIN-P08.pdf), [kod](analysis/measurement_benchmark.py), [wyniki](results/measurement-benchmark.json), [siatka](results/measurement-grid.csv). Bez danych uczestników.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Shared research resources
+
+  [Kanoniczny rejestr zasobów](../../docs/arc-pain/resource-register.csv) określa rolę, źródło i proweniencję każdego odnośnika. Powiązania dokumentują kontekst lub odtwarzalność, nie nowe wyniki empiryczne. Zob. [granice wkładów programu](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).
+
+  - [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
+  - [Literature and evidence matrix](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) (`PAIN-R019`).
+  - [Historical survey design options](../../docs/arc-pain/legacy/docs/ONLINE_SURVEY_EXTENSION_MATRIX.md) (`PAIN-R044`).
+  - [P04 historical correction-study option](../MSC-PAIN-P04/ONLINE_CORRECTION_STUDY_OPTION.md) (`PAIN-R121`).
+  - [P04 secondary-evidence study](../MSC-PAIN-P04/article.yaml) (`PAIN-R122`).
+
+  Wykorzystanie kontekstu naukowego nie zastępuje odrębnego protokołu, danych ani walidacji planowanego badania.
+
+  ## Aktualny stan (2026-12-05)
+
+  Szkic eksperymentu korekta × czas × rodzaj oceny; bez przygotowanych bodźców, walidacji skal, danych i zamrożenia protokołu. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](article.yaml) i [karta badania](article.yaml). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](article.yaml). [Zachowany PDF](MSC-PAIN-P08.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-PAIN-P08
+    study_type: empirical
+    research_question: Czy korekta zmienia ocenę faktograficzną bardziej niż powiązaną ocenę normatywną względem neutralnej kontroli?
+    hypotheses:
+    - id: H1
+      statement: Korekta dostarczy większej zmiany oceny zgodnej z informacją eksperymentalną w przypadku twierdzeń o faktach niż w przypadku oceny normatywnej powiązanej z tym samym scenariuszem, względem warunku neutralnego.
+      status: proposed
+    design:
+      type: Randomizowana korekta vs neutralna, oba pomiary przed i po w obu domenach 0–100; porównywalność wymaga kwalifikacji psychometrycznej, nie wynika z jednakowej rozpiętości.
+      unit_of_analysis: null
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: trójczynnikowa interakcja warunku korekty, czasu i rodzaju oceny
+        unit: null
+        definition: trójczynnikowa interakcja warunku korekty, czasu i rodzaju oceny; operacjonalizacja według manuskryptu.
+      secondary: []
+    analysis:
+      methods:
+      - Wybrano kontrast różnic zmian faktów i norm standaryzowanych względem SD bazowego każdej domeny, różnica średnich według przydziału i 95% CI z bootstrapu osób; 20 osób pilotażowych; surowe skale/ANCOVA jako wrażliwość; bez porównania domen jeśli niewiarygodna rzetelność lub SD.
+      - Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.
+      - 'R03: przedział percentylowy 95% z 5000 bootstrapów osób w ramionach, w każdej replice ponowne oszacowanie obu wspólnych SD T0 na wszystkich randomizowanych z ważną bazą i kontrastu zmian; reguły nieestymowalności i braków w main.tex. H1 wymaga dodatniej dolnej granicy CI; brak roszczenia o różnicę latentną.'
+      validation: 'Zakres: Rozbieżność aktualizacji faktów i norm moralnych. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem. P08 przejmuje plan eksperymentu pierwotnego z historycznej opcji P04; P04 zachowuje wyłącznie syntezę danych zastanych. Równa rozpiętość skal nie wystarcza: uzasadnić porównywalność, rzetelność i efekty sufitowe przed zamrożeniem. Stan artefaktów 2026-12-05: Szkic kontrastu i planu analizy; brak gotowych bodźców, walidacji skal, protokołu i danych. Szczegółowe dowody i kryteria: ROADMAP.md.'
+  description: |
+    # MSC-PAIN-P08 — Rozbieżność aktualizacji faktów i norm moralnych
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap katalogowy:** `IDEA_REVIEW`.
+
+    Właściciel naukowy (scientific_owner): Mateusz Pomianek.
+
+    ## Projekt badania
+
+    **Przedmiot:** Rozbieżność aktualizacji faktów i norm moralnych.
+
+    - **Wynik główny:** interakcja warunku korekty, czasu i rodzaju oceny.
+    - **Zakres i odrębność:** jedyny prospektywny eksperyment korekty w programie; [P04](../MSC-PAIN-P04/article.yaml) analizuje dane zastane. [Historyczna opcja P04](../MSC-PAIN-P04/ONLINE_CORRECTION_STUDY_OPTION.md) dostarcza materiału projektowego.
+    - **Metodologia:** Pomiar przed i po korekcie względem neutralnej kontroli. Przed zamrożeniem uzasadnić wspólną metrykę zmian, rzetelność i efekty sufitowe; zgodnie z [manuskryptem](main.tex). Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
+    - **Powiązane MSC:** `MSC-PAIN-P04`.
+
+    ## Analiza metodologiczna (1.1.0)
+
+    [Wyniki](results/measurement-benchmark.json) i [kod](analysis/measurement_benchmark.py): 1200 dokładnych konfiguracji, 4000 syntetycznych prób z bootstrapem, 3500 estymowalnych. Równa rozpiętość i standaryzacja nie gwarantują równości latentnej; 230/400 przypadków równych zmian różniło się o ≥0,10 w jednostkach SD, 92/800 miało odwrócony znak. Warunkowa redukcja liczebności przez wielopozycyjny pomiar zależy od korelacji błędów. Kandydaci do czterech par bodźców znajdują się w manuskrypcie, wymagają niezależnej kontroli. Bez zmiany H1 i statusu IDEA_REVIEW, bez danych empirycznych.
+
+    ## Współdzielone zasoby badawcze
+
+    Źródłem projektu jest [historyczna opcja P04](../MSC-PAIN-P04/ONLINE_CORRECTION_STUDY_OPTION.md); [macierz literatury](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) stanowi kontekst doboru bodźców. Nie zastępuje walidacji skal, pilotażu ani danych P08. Pełna lista i pochodzenie: [zasoby wspólne](article.yaml).
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, historyczna decyzja dotycząca propozycji narzędzia `RESEARCH_GO` (nie GO badania); status źródłowy repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Stan realizacji (2026-12-05)
+
+    Szkic eksperymentu korekta × czas × rodzaj oceny; bez przygotowanych bodźców, walidacji skal, danych i zamrożenia protokołu. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](article.yaml). Uzasadnienie porównywalności skal i przygotowanie sparowanych bodźców. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+
+    E4.0 R03: R03: przedział percentylowy 95% z 5000 bootstrapów osób w ramionach, w każdej replice ponowne oszacowanie obu wspólnych SD T0 na wszystkich randomizowanych z ważną bazą i kontrastu zmian; reguły nieestymowalności i braków w main.tex. H1 wymaga dodatniej dolnej granicy CI; brak roszczenia o różnicę latentną.
+  provenance: |-
+    # Stan źródeł i plan uzgodniony z ROADMAP.md, 2026-12-05; null oznacza brak zatwierdzonej wartości.
+    # Shared research resources: README.md#shared-research-resources; ../../docs/arc-pain/resource-register.csv
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-PAIN-P08/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-PAIN-P08/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-PAIN-P08/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-PAIN-P08/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-PAIN-P08
+
+    Plan i stan realizacji oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: IDEA_REVIEW; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](article.yaml).
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Utrzymać IDEA_REVIEW, wykazać odrębność od syntezy P04 i zdefiniować osobne miary aktualizacji faktów i norm. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL (GO metodologiczne) | [Manuskrypt](main.tex), [karta](article.yaml) i [dawna opcja P04](../MSC-PAIN-P04/ONLINE_CORRECTION_STUDY_OPTION.md) wyznaczają zakres interakcji warunek × czas × rodzaj oceny oraz odrębność od P04; GO otwarte. |
+    | T02 | Przygotować sparowane bodźce z korektą faktów i kontrolą, niezależnie zweryfikować zrozumiałość oraz pomiar norm. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | Kandydaci czterech par bodźców i analiza pomiarowa; bez walidacji i zamrożenia. |
+    | T03 | Po GO i zgodach przeprowadzić pilotaż i zatwierdzony eksperyment; kontrolować efekt kolejności i reaktancję. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED | Brak pilotażu, zgody i rekrutacji. |
+    | T04 | Oszacować rozbieżność aktualizacji z uwzględnieniem skali pomiaru, niepewności i alternatywnych wyjaśnień. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED | Brak danych i estymacji. |
+    | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI kompilacja szkicu PASS; odbiór merytoryczny pozostaje po badaniu. |
+
+    ## Odbiór istniejących artefaktów (2026-12-05)
+
+    Stan: **IDEA_REVIEW; szkic badawczy bez bodźców i protokołu**. Szkic definiuje główny kontrast korekta × czas × rodzaj oceny. Brak materiałów, walidacji skal i danych; odrębny od metaanalizy P04.
+
+    Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P08), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
+
+    **Następne zadanie:** T01.2: Nowość, porównywalność i GO. Kryterium: Uzasadniona wspólna metryka, ograniczenia rzetelności i efektów sufitowych; decyzja GO/DEFER/STOP.
+
+    ## Podzadania wykonawcze (2026-12-05)
+
+    T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+    | --- | --- | --- | --- | --- | --- |
+    | T01.1 | Definicja pytania i kontrastu | Projekt korekta × czas × rodzaj oceny; odrębność P04 zapisana | — | PASS | [main.tex](main.tex), [study](article.yaml) |
+    | T01.2 | Nowość, porównywalność i GO | Uzasadniona wspólna metryka, ograniczenia rzetelności i efektów sufitowych; decyzja GO/DEFER/STOP | T01.1 | PARTIAL | Model porównywalności i ograniczenia zweryfikowane obliczeniowo; pozostaje ocena skal i bodźców. |
+    | T02.1 | Bodźce i instrukcje | Sparowane materiały korekta/kontrola oraz reguły prezentacji | T01.2 | BLOCKED | Brak gotowego zestawu |
+    | T02.2 | Plan pomiaru i walidacji | Reguły porównywalności, zrozumiałości i zamrożony projekt pilotażu | T02.1 | BLOCKED | Bez udziału osób przed zgodami |
+    | T03.1 | Zgody i pilotaż | Właściwe zgody, autoryzacja i ocena materiałów/skal | T02.2 | BLOCKED | Brak pilotażu |
+    | T03.2 | Zamrożenie i realizacja | Zatwierdzony protokół, N i rejestracja; eksperyment po odrębnej zgodzie | T03.1 | BLOCKED | Brak danych |
+    | T04.1 | Analiza | Interakcja potrójna, PU, alternatywne wyjaśnienia i analiza wrażliwości | T03.2 | BLOCKED | Prospektywna |
+    | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+    | T05.2 | Odbiór publikacyjny | Zgodność wyników, źródeł, PDF i decyzja autora | T04.1, T05.1 | BLOCKED | Zgłoszenie osobno |
+
+    Decyzja projektowa 2026-12-13: Wybrano wspólne odniesienie do SD bazowego osobno dla domen, sparowany kontrast zmian i różnicę średnich według przydziału; 20 pilotażowych, kontrola rzetelności/sufitu, surowe skale i ANCOVA jako wrażliwość. Bez moralnej etykiety błędu. T01 PARTIAL do niezależnego audytu bodźców i porównywalności.
+
+    E4.0 R03: propagacja niepewności SD bazowych do CI i jawne założenia braków; [plan analizy](main.tex). Bez nowych danych i kwalifikacji pokrycia.
+
+
+    ### T01.2 i T02 — analiza metodologiczna 1.1.0
+
+    Odrębność od P04 (wtórna synteza) potwierdzono w historycznej opcji eksperymentu przekazanej P08. Przegląd ukierunkowany, bez roszczenia pierwszeństwa. [Wood i Porter (2019)](https://doi.org/10.1007/s11109-018-9443-y) oceniali przyjęcie faktów; [Nyhan i in. (2020)](https://doi.org/10.1007/s11109-019-09528-x) w dwóch eksperymentach rozdzielili poprawę trafności przekonań i ocenę kandydata. Ocena kandydata nie jest tożsama z normatywną dopuszczalnością czynu; [Cushman (2008)](https://doi.org/10.1016/j.cognition.2008.03.006) różnicuje dopuszczalność, winę i karę; [Becker i Zhang (2024)](https://doi.org/10.1111/bmsp.12345) formalizują korektę błędu pomiaru dla zależnych efektów standaryzowanych w metaanalizie. Wkład P08: odrębne konstrukty wraz z analizą artefaktów standaryzacji w projekcie korekty. GO do analizy metodologicznej, nie GO do pomiarów ludzi.
+
+    - [Kod](analysis/measurement_benchmark.py), [wyniki](results/measurement-benchmark.json), [siatka](results/measurement-grid.csv). NumPy 2.3.5, ziarno bazowe 2026122308. Reprodukcja z katalogu manuskryptu: `python analysis/measurement_benchmark.py --out results/measurement-benchmark.json`. 1200 dokładnych przypadków, niezależna implementacja JS 1200/1200, maks. różnica zero. 230/400 równych latentnych zmian z |D_Y|≥0,10, 92/800 odwróceń znaku przy nierównych efektach.
+    - 8 scenariuszy × 2 liczebności × 250 syntetycznych prób, 3500 estymowalnych × 5000 replik, 500 prób z zerowym SD. Pokrycie 91,2–96,0% przy ponownym szacowaniu SD, w selekcji −0,151 obciążenia przy N=80; 3500/3500 zrealizowanych kontrastów w ostrych granicach (nie PU populacyjny).
+    - W idealnym modelu zwiększenie liczby niezależnych pozycji z 1 do 8 redukuje warunkową liczebność 520→80; przy korelacji błędów 0,5 do 300, przy 1 brak redukcji. To założenia, nie plan N; w pilotażu 20 sprawdzić kowariancję błędów, porównywalność i efekty sufitu.
+    - Cztery sparowane kandydatury bodźców i klucz kierunków w manuskrypcie; niezależna ocena treści i skal pozostają otwarte. T01/T02 PARTIAL, T03/T04 BLOCKED. Brak danych ludzi, H1 zachowana, brak roszczenia o latentną różnicę.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** metodologia pomiaru lub eksperyment. Bramka wejściowa: T05; benchmark 1.1.0 dla twierdzeń metodologicznych; dla H1 empirycznej wymagane definicje, kwalifikacja bodźców i zatwierdzone badanie, bez wymogu N przy odrębnym artykule symulacyjnym. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-PAIN-P08
+
+    Wersja 0.2.0, 2026-12-05. Aktualizacja dokumentacji istniejących propozycji, nie decyzja o zgłoszeniu ani ponowna weryfikacja wydawców.
+
+    ## Kryterium dopasowania
+
+    Rozdzielenie aktualizacji faktów i norm moralnych w warunkach eksperymentalnych. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [European Journal of Social Psychology](https://onlinelibrary.wiley.com/page/journal/10990992/homepage/productinformation.html). Warunek: wyraźny wkład w mechanizmy poznania i zachowania społecznego.
+    2. [Cognition and Emotion](https://www.tandfonline.com/journals/pcem20/about-this-journal). Warunek: jasny mechanizm powiązania emocji z procesami poznawczymi.
+    3. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    **Bramka według stanu artefaktów:** Opracowanie i walidacja materiałów, decyzja GO, zgody i badanie. Aktualny odbiór: [ROADMAP](article.yaml). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    technical_results: 'results/measurement-benchmark.json: 1200 dokładnych konfiguracji, 4000 prób syntetycznych; 17,5 mln replik w 3500 estymowalnych próbach, bez danych ludzi. Cztery kandydatury bodźców wymagają odrębnej kwalifikacji.'
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-PAIN-P08
+
+  ## 1.1.0 (2026-12-23)
+
+  Analiza rzetelności i efektów sufitu w 1200 konfiguracjach, symulacja 4000 prób i 17,5 mln replik bootstrapu, granice braków oraz ilustracyjne planowanie pomiarów wielopozycyjnych. Kandydaci bodźców, bez kwalifikacji empirycznej i bez zmiany H1.
+
+  ## 2026-12-05: uzgodnienie dokumentacji z artefaktami
+
+  Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualizowano [ROADMAP](article.yaml), [kartę badania](article.yaml), `study.yaml`, [README](article.yaml) i [cele czasopism](article.yaml). Rozróżniono wykonane artefakty, częściowo spełnione kryteria i brakujące bramki naukowe. Nie zmieniono hipotez, estymandów, danych, protokołu, źródeł LaTeX ani PDF w tej aktualizacji. Nie nadano zgody na rekrutację lub publikację.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-PAIN-P08). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

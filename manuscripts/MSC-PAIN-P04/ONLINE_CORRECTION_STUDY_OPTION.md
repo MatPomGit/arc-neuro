@@ -1,6 +1,6 @@
 # Historical M04 online correction option — transferred to P08
 
-**Disposition (2026-12-05):** [MSC-PAIN-P08](../MSC-PAIN-P08/study.md) owns the prospective primary correction experiment. The material below is retained as design input, not a second research plan. P04 remains secondary evidence only; P08 adopts the scale-comparability safeguards and its own prospectively frozen estimand.
+**Disposition (2026-12-05):** [MSC-PAIN-P08](../MSC-PAIN-P08/article.yaml) owns the prospective primary correction experiment. The material below is retained as design input, not a second research plan. P04 remains secondary evidence only; P08 adopts the scale-comparability safeguards and its own prospectively frozen estimand.
 
 **2026-10-09 · CONDITIONAL SEPARATE PRIMARY EXPERIMENT.** Canonical M04 remains a **conditional secondary-data paired-effect synthesis** (`protocol.yaml`). A new web experiment is **not** the planned meta-analysis and cannot contribute fabricated published effect sizes. No new participant experiment is presently authorized under repository governance.
 

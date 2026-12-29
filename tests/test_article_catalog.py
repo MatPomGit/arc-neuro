@@ -89,7 +89,9 @@ class ArticleCatalogTests(unittest.TestCase):
             self.assertIn("](" + area + ".md)", page)
         idx = (ROOT / "manuscripts/README.md").read_text(encoding="utf-8")
         for paper in CATALOG["papers"]:
-            self.assertIn(f"({paper['id']}/README.md)", idx)
+            target = f"{paper['id']}/article.yaml"
+            self.assertIn(f"({target})", idx)
+            self.assertTrue((ROOT / "manuscripts" / target).is_file())
 
 
 if __name__ == "__main__":

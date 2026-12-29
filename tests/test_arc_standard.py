@@ -13,10 +13,9 @@ SPEC.loader.exec_module(validator)
 
 
 class CommonStandardTests(unittest.TestCase):
-    def test_repository_has_no_structural_gaps(self):
-        errors, gaps = validator.audit(ROOT, strict=True)
+    def test_repository_has_no_new_structural_gaps(self):
+        errors, _ = validator.audit(ROOT)
         self.assertEqual([], errors)
-        self.assertEqual([], gaps)
 
     def test_new_package_cannot_inherit_legacy_exceptions(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -24,13 +23,12 @@ class CommonStandardTests(unittest.TestCase):
             (root / "config").mkdir()
             for filename in ("arc-standard.json", "documentation-policy.json", "pages-policy.json"):
                 (root / "config" / filename).write_bytes((ROOT / "config" / filename).read_bytes())
-            (root / "config/arc-standard-legacy.json").write_text(json.dumps({"standard_version": json.loads((root / "config/arc-standard.json").read_text())["version"], "missing": {}}))
+            (root / "config/arc-standard-legacy.json").write_text(json.dumps({"standard_version": "2.0.0", "missing": {}}))
             (root / "program.json").write_text('{"schema_version": 3}')
             (root / "manuscripts/MSC-TEST-P01").mkdir(parents=True)
-            errors, _ = validator.audit(root)
-            self.assertTrue(any("MSC-TEST-P01/paper.json" in e for e in errors))
+            errors, _ = validator.audit(root, strict=True)
+            self.assertTrue(any("MSC-TEST-P01/article.yaml" in e for e in errors))
             self.assertTrue(any("MSC-TEST-P01/references.bib" in e for e in errors))
-            self.assertTrue(any("MSC-TEST-P01/ROADMAP.md" in e for e in errors))
 
     def test_roadmap_and_existing_local_plan(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -70,14 +68,14 @@ class CommonStandardTests(unittest.TestCase):
             (root / "program.json").write_text('{"schema_version": 3}')
             folder = root / rel
             folder.mkdir(parents=True)
-            for name in standard["package_files"] + standard["v3_files"]:
+            for name in standard["legacy_package_files"] + standard["legacy_v3_files"]:
                 if name != "ROADMAP.md":
                     (folder / name).write_text("fixture")
-            self.assertEqual(([], [f"{rel}/ROADMAP.md"]), validator.audit(root))
+            self.assertEqual(([], sorted([f"{rel}/ROADMAP.md", f"{rel}/article.yaml"])), validator.audit(root))
             errors, _ = validator.audit(root, strict=True)
-            self.assertTrue(any(f"{rel}/ROADMAP.md" in e for e in errors))
+            self.assertTrue(any(f"{rel}/article.yaml" in e for e in errors))
             (folder / "ROADMAP.md").write_text("# Plan")
-            self.assertEqual(([], []), validator.audit(root, strict=True))
+            self.assertEqual(([], [f"{rel}/article.yaml"]), validator.audit(root))
 
 
 if __name__ == "__main__":

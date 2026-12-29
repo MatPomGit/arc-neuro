@@ -1,0 +1,226 @@
+schema_version: 1
+metadata:
+  id: MSC-PAIN-P07
+  title: Eksperymentalne odróżnianie motywów ponoszenia osobistego kosztu
+  area: social
+  research_state: active
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-PAIN-P07/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-PAIN-P07/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-PAIN-P07 | Eksperymentalne odróżnianie motywów ponoszenia osobistego kosztu
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek. Obszar: social. Rodzaj: IDEA. Stan: PROSPECTIVE / REVISE, wersja 1.0.0 (26.11.2026).
+
+  Katalog zawiera [manuskrypt](main.tex), [kartę badania](article.yaml), [projekt prerejestracji OSF](preregistration.md), [słownik danych](data-dictionary.csv), [przegląd źródeł i czasopism](evidence.md) oraz [syntetyczne wyniki symulacji](analysis/power.csv). Dane empiryczne nie zostały zebrane.
+
+  ## Odtwarzanie symulacji i PDF
+
+  Uruchom z tego katalogu w Pythonie 3.12 i środowisku z TeX Live, TikZ, BibTeX, natbib oraz obsługą języka polskiego.
+
+      python -m pip install -r analysis/requirements.txt
+      OPENBLAS_NUM_THREADS=1 python -m unittest discover -s analysis -v
+      OPENBLAS_NUM_THREADS=1 python analysis/power.py --output analysis/power.csv --repetitions 300
+      python analysis/summarize.py
+      latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+
+  CSV obejmuje 30 kombinacji scenariusza i liczebności. Odtworzenie nie wymaga danych uczestników. Przed uruchomieniem badania potrzebne są potwierdzenie wykonalności, decyzja etyczna oraz zamrożenie protokołu.
+
+  ## Historyczne wyniki kontroli wersji 1.0.0
+
+  Symulacja wykonana w Pythonie 3.12.14, NumPy 2.3.5 i SciPy 1.17.0. Ziarno 20261126, 300 replikacji na kombinację, 9000 łącznie. Scenariusz zerowy dał 1,7–3,3% dodatnich rozstrzygnięć przy nominalnej jednostronnej części błędu 2,5%. Odnotowano jedno nieudane dopasowanie, w scenariuszu zerowym dla N=320. Scenariusz heterogeniczny generuje losowe nachylenie kosztu, którego roboczy model z losowym wyrazem wolnym nie zawiera. Powstałe oszacowanie mocy dotyczy zachowania procedury przy tej niezgodności. Mechanizm rezygnacji jest losowy i obejmuje całą sesję, a braki informacyjne obejmuje plan analizy wrażliwości dla badania właściwego.
+
+  Sprawdzono cztery testy regresyjne symulacji, dwa testy spójności katalogu ARC oraz kompilację LaTeX z BibTeX. Przejrzano sześć stron PDF, w tym dwa rysunki TikZ, tabelę mocy i bibliografię. Lokalna kompilacja użyła stylu natbib abbrvnat. Ostateczne formatowanie należy dostosować do wybranego czasopisma.
+
+  ## Shared research resources
+
+  [Kanoniczny rejestr zasobów](../../docs/arc-pain/resource-register.csv) określa rolę, źródło i proweniencję każdego odnośnika. Powiązania dokumentują kontekst lub odtwarzalność, nie nowe wyniki empiryczne. Zob. [granice wkładów programu](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).
+
+  - [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
+  - [Historical survey design options](../../docs/arc-pain/legacy/docs/ONLINE_SURVEY_EXTENSION_MATRIX.md) (`PAIN-R044`).
+  - [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).
+  - [P02 historical choice-study option](../MSC-PAIN-P02/ONLINE_CHOICE_STUDY_OPTION.md) (`PAIN-R118`).
+  - [P02 draft model-identification protocol](../MSC-PAIN-P02/protocol.yaml) (`PAIN-R119`).
+
+  Wykorzystanie kontekstu naukowego nie zastępuje odrębnego protokołu, danych ani walidacji planowanego badania.
+
+  ## Aktualny stan (2026-12-05)
+
+  Szkic prerejestracji, instrukcje i słownik danych; 9000 syntetycznych replikacji mocy. N=320/640 robocze, pilotaż N=20 niewykonany. Bez rekrutacji, zgód i rejestracji. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](article.yaml) i [karta badania](article.yaml). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](article.yaml). [Zachowany PDF](MSC-PAIN-P07.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-PAIN-P07
+    study_type: empirical
+    research_question: Czy obserwacja osłabia spadek gotowości do pomocy przy wzroście kosztu?
+    hypotheses:
+    - id: H1
+      statement: Interakcja kosztu i widoczności w warunkowym logarytmie szans wyboru pomocy jest dodatnia.
+      status: proposed
+    - id: H2
+      statement: Większa korzyść odbiorcy zwiększa szanse prywatnej pomocy.
+      status: proposed
+    - id: H3
+      statement: Wyższy koszt zmniejsza szanse pomocy.
+      status: proposed
+    design:
+      type: Wewnątrzosobniczy układ 2×2×2, 24 próby; jedna losowana do realizacji. Hipotetyczny pilotaż i wariant z realnymi wypłatami to różne estymandy.
+      unit_of_analysis: Osoba, próby zagnieżdżone
+      population: Polskojęzyczni dorośli (18+), rekrutacja otwarta, po uzyskaniu zgód.
+      sample_size: null
+    outcomes:
+      primary:
+        name: Wybór kosztownej opcji B
+        unit: null
+        definition: Binarna decyzja; główny kontrast interakcji kosztu i widoczności w pełnym modelu.
+      secondary: []
+    analysis:
+      methods:
+      - Logistyczny model mieszany z losowym interceptem osoby, pełne interakcje; dwustronny Wald 0,05 z oczekiwanym znakiem H1; H2/H3 osobna rodzina Holma.
+      - Raport osiem prawdopodobieństw marginalnych, PU i warunkowy iloraz ilorazów szans; analizy braków i alternatywnej struktury efektów.
+      validation: 'Losowanie kolejności i pozycji opcji, neutralna instrukcja i test reguł; koszty realnych wypłat wymagają zgody; symulacja liczebności nie jest wynikiem empirycznym. Preregistration.md: osobny pilotaż hipotetyczny N=20; warunkowy plan główny z realnymi konsekwencjami N=640 (łącznie 660), efekt projektowy 0,25 na skali logarytmu ilorazu ilorazów szans. Przed zamrożeniem sprawdzić moc przy 20% rezygnacji i heterogeniczności dla tego efektu oraz potwierdzić finansowanie i zgody. Ostateczne N pozostaje niezatwierdzone (REVISE). P02 dostarcza odrębnej formalnej analizy identyfikowalności; ten układ nie identyfikuje wszystkich generatorów P02. Stan artefaktów 2026-12-05: Projekt prerejestracji, instrukcje, słownik danych i 30 kombinacji po 300 replikacji (9000) mocy syntetycznej są dostępne. Status REVISE, bez zamrożonego N, pilotażu lub rejestracji. Szczegółowe dowody i kryteria: ROADMAP.md.'
+  description: |
+    # MSC-PAIN-P07 | Karta badania
+
+    Program: arc-neuro. Obszar: social. Rodzaj: IDEA. Etap: PROSPECTIVE, po IDEA_REVIEW. Właściciel naukowy (scientific_owner): Mateusz Pomianek.
+
+    Badanie obejmuje 24 decyzje w schemacie 2×2×2 z niezależną zmianą kosztu osobistego, obserwowalności i korzyści beneficjenta. Wynik główny to decyzja o zaakceptowaniu kosztu. Estymand to interakcja kosztu z obserwowalnością w warunkowych logarytmach szans, uśredniona po korzyści. Wielkość efektu opisuje zachowanie przy wyborze, a odróżnianie motywów dotyczy zgodności wzorców z konkurencyjnymi modelami.
+
+    P02 i P07 mają spójne przypisanie `social` w [katalogu roboczym](../catalog.json) i kartach. Kanoniczne źródło P07 znajduje się w tym katalogu repozytorium. Formalne rejestry portfolio pozostają odrębne.
+
+    ST-07 pozostaje historycznym przypisaniem PROPOSED_BY_SCOPE z kwalifikacją NOT_VERIFIED. Eksperyment może zostać zrealizowany na instytucjonalnej platformie online, po walidacji. Istniejące mapowanie do opcjonalnego app-study-web i potencjalnych zależności lib-events, lib-study i lib-vlm nie wymaga ich użycia w protokole. Brak potwierdzonej integracji.
+
+    Robocza decyzja naukowa: REVISE przed rejestracją. Warunki: pilotaż rozumienia i ujawnienia, budżet realnych konsekwencji, weryfikacja mocy dla wybranego projektowo efektu 0,25, potwierdzenie procedury etycznej, odpowiedniego terminu rekrutacji i granic analogii z pełnym protokołem P02. P07 jest właścicielem prospektywnego eksperymentu koszt × obserwowalność × korzyść. Historyczna [opcja P02](../MSC-PAIN-P02/ONLINE_CHOICE_STUDY_OPTION.md) jest materiałem wejściowym, nie drugim badaniem; P07 nie identyfikuje wszystkich czterech generatorów P02. [Projekt prerejestracji](preregistration.md) określa polskojęzycznych dorosłych 18+, osobny pilotaż N=20 i warunkowy plan N=640 randomizowanych + 20 pilotażowych (660 łącznie); liczebność niezamrożona.
+
+    ## Współdzielone zasoby badawcze
+
+    Do uzasadnienia projektu służą [protokół modeli P02](../MSC-PAIN-P02/protocol.yaml) i [historyczna macierz wariantów online](../../docs/arc-pain/legacy/docs/ONLINE_SURVEY_EXTENSION_MATRIX.md). Symulacje P02 nie stanowią dowodu skuteczności manipulacji ani walidacji psychologicznej P07. Pełna lista i pochodzenie: [zasoby wspólne](article.yaml).
+
+    ## Stan realizacji (2026-12-05)
+
+    Szkic prerejestracji, instrukcje i słownik danych; 30 kombinacji × 300 replikacji (9000) symulacji mocy. Warunkowo wybrano N=640 dla efektu 0,25, pilotaż N=20 niewykonany. Bez rekrutacji, zgód i rejestracji. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](article.yaml). Zatwierdzenie efektu, budżetu, pilotażu i etyki, następnie prerejestracja. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+
+    ## Decyzja projektowa 2026-12-13
+    GO dla przygotowania odrębnego P07; REVISE dla realizacji. Wybrano rzeczywiste konsekwencje i obserwatora bez możliwości rewanżu, a wariant hipotetyczny tylko do pilotażu użyteczności. Porównano 320 (wystarcza dla 0,40), 480 (dolna granica MC 0,769 dla 0,25) i 640 (0,884). Wybrano 640 warunkowo dla 0,25, bez twierdzenia o empirycznym SESOI. Przed zamrożeniem wymagane są sprawdzenie 20% rezygnacji i heterogeniczności przy 0,25, zgody oraz potwierdzony budżet do 6400 zł samych bonusów. Brak zasobów oznacza odroczenie, nie redukcję mocy. Szczegóły w manuskrypcie i prerejestracji.
+  provenance: |-
+    # Stan źródeł i plan uzgodniony z ROADMAP.md, 2026-12-05; null oznacza brak zatwierdzonej wartości.
+    # Shared research resources: README.md#shared-research-resources; ../../docs/arc-pain/resource-register.csv
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-PAIN-P07
+
+    Plan i stan realizacji oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: PROSPECTIVE / REVISE; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](article.yaml).
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zachować schemat 24 decyzji 2×2×2 i główną interakcję koszt × obserwowalność w warunkowych log-szansach uśrednioną po korzyści; sprawdzić odrębność od P02. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex) i [evidence](evidence.md): zdefiniowany estymand 2×2×2; GO dokumentacyjne po porównaniu modeli P02; realizacja REVISE. |
+    | T02 | Zweryfikować pilotaż rozumienia i ujawnienia, budżet realnych konsekwencji, najmniejszy interesujący efekt oraz symulację precyzji. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [power.csv](analysis/power.csv): 30 kombinacji × 300 replikacji (9000), [kod](analysis/power.py), [testy](analysis/test_power.py); pilotaż i budżet otwarte. |
+    | T03 | Utrzymać REVISE przed rejestracją do spełnienia warunków karty badania; rekrutacja wyłącznie po decyzji etycznej i naukowej. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [Projekt prerejestracji](preregistration.md), [słownik danych](data-dictionary.csv); warunkowo N=640, osobny pilotaż N=20; brak zgody, zamrożenia i rejestracji. |
+    | T04 | Raportować interakcję z niepewnością i zgodność wzorców z konkurencyjnymi modelami, bez przypisywania ukrytych motywów osobom. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED | Brak danych uczestników; estymand i analiza prospektywne. |
+    | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI testy i kompilacja PASS; końcowe materiały i decyzja naukowa/etyczna otwarte. |
+
+    ## Odbiór istniejących artefaktów (2026-12-05)
+
+    Stan: **PROSPECTIVE / REVISE; rozwinięty protokół i symulacja mocy**. Gotowy szkic prerejestracji, instrukcje, słownik danych, 9000 syntetycznych replikacji mocy. N=640 wybrano warunkowo dla efektu 0,25; osobny pilotaż N=20 nieprzeprowadzony.
+
+    Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P07), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
+
+    **Następne zadanie:** T02.2: sprawdzić moc dla efektu 0,25 przy 20% rezygnacji i heterogeniczności oraz wykonalność budżetową. GO dokumentacyjne dla odrębnego P07, REVISE dla realizacji.
+
+    ## Podzadania wykonawcze (2026-12-05)
+
+    T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+    | --- | --- | --- | --- | --- | --- |
+    | T01.1 | Projekt i estymand | 24 próby 2×2×2, interakcja koszt × widoczność uśredniona po korzyści | — | PASS | [main.tex](main.tex), [study](article.yaml) |
+    | T01.2 | Ocena nowości i wykonalności | Odrębność od P02 i decyzja GO/REVISE/STOP | T01.1 | PASS | [evidence](evidence.md), [model P02](../MSC-PAIN-P02/sections/03_model.tex), [historyczna opcja P02](../MSC-PAIN-P02/ONLINE_CHOICE_STUDY_OPTION.md): inne manipulacje i estymand; GO dokumentacyjne, bez GO do rekrutacji |
+    | T02.1 | Symulacja mocy | 30 kombinacji × 300 replikacji, wynik 9000 i kod | — | PASS | [CSV](analysis/power.csv), [kod](analysis/power.py), [README](article.yaml) |
+    | T02.2 | Wybór efektu i budżet | Uzasadniony najmniejszy efekt, koszty, wariant finansowy/hipotetyczny i wstępne N | T01.2, T02.1 | PARTIAL | N=640 + 20 warunkowo, efekt 0,25, realne konsekwencje; dodatkowa moc i budżet otwarte ([study](article.yaml), [preregistration](preregistration.md)) |
+    | T02.3 | Zgody na pilotaż i materiały | Właściwa decyzja etyczna, instrukcje i ochrona danych | T02.2 | BLOCKED | Bez kontaktu z uczestnikami przed zgodami |
+    | T02.4 | Pilotaż użyteczności | Osobny N=20; rozumienie i ukończenie co najmniej 16/20, rozliczenie ujawnienia | T02.3 | BLOCKED | [preregistration](preregistration.md); odrębna autoryzacja |
+    | T03.1 | Projekt prerejestracji i słownik | Szkic procedury, hipotez, estymandu i danych | — | PASS | [preregistration](preregistration.md), [słownik](data-dictionary.csv) |
+    | T03.2 | Zamrożenie i rejestracja | Ostateczne N, data, protokół, wymagane zgody i potwierdzona rejestracja | T02.4, T03.1 | BLOCKED | REVISE do zatwierdzenia; rejestracja osobno |
+    | T03.3 | Realizacja badania | Autoryzowana rekrutacja, 24 próby i kontrola jakości | T03.2 | BLOCKED | Dane poza Git; brak autoryzacji |
+    | T04.1 | Analiza danych | H1, niepewność, braki i analizy wrażliwości według zamrożonego planu | T03.3 | BLOCKED | Brak danych; nie mylić z symulacją mocy |
+    | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+    | T05.2 | Odbiór publikacyjny | Zgodność wyników, deklaracji, PDF i decyzja autora | T04.1, T05.1 | BLOCKED | Zgłoszenie osobno |
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; H1, niepewność, braki i wrażliwość według zamrożonego planu; symulacja mocy to nie dane. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: protocol
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-PAIN-P07
+
+    Wersja 0.2.0, 2026-12-05. Aktualizacja dokumentacji istniejących propozycji, nie decyzja o zgłoszeniu ani ponowna weryfikacja wydawców.
+
+    ## Kryterium dopasowania
+
+    Eksperymentalne odróżnienie motywów ponoszenia osobistego kosztu. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci z dedykowanej analizy zakresu
+
+    1. [Journal of Economic Psychology](https://shop.elsevier.com/journals/journal-of-economic-psychology/0167-4870). Warunek: Po ukończonym eksperymencie, wykazanie wkładu w psychologię decyzji.
+    2. [Judgment and Decision Making](https://www.cambridge.org/core/journals/judgment-and-decision-making/information/author-instructions/submitting-your-materials). Warunek: Po badaniu i przygotowaniu materiałów oraz kodu.
+    3. [Experimental Economics](https://www.cambridge.org/core/journals/experimental-economics/information/author-instructions/preparing-your-materials). Warunek: Przy realnych konsekwencjach i uzasadnionym wkładzie eksperymentalnym.
+
+    Źródło: [evidence.md](evidence.md) (26.11.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+
+    ## Dodatkowe propozycje rezerwowe
+
+    1. [European Journal of Social Psychology](https://onlinelibrary.wiley.com/page/journal/10990992/homepage/productinformation.html). Warunek: wyraźny wkład w mechanizmy poznania i zachowania społecznego.
+    2. [Personality and Individual Differences](https://shop.elsevier.com/journals/personality-and-individual-differences/0191-8869). Warunek: wyjaśnienie mechanizmów różnic indywidualnych, a nie wyłącznie korelacja.
+    3. [Cognition and Emotion](https://www.tandfonline.com/journals/pcem20/about-this-journal). Warunek: jasny mechanizm powiązania emocji z procesami poznawczymi.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    **Bramka według stanu artefaktów:** Zgody, pilotaż, zamrożenie protokołu, wykonanie badania. Aktualny odbiór: [ROADMAP](article.yaml). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-PAIN-P07
+
+  ## 2026-12-05: uzgodnienie dokumentacji z artefaktami
+
+  Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualizowano [ROADMAP](article.yaml), [kartę badania](article.yaml), `study.yaml`, [README](article.yaml) i [cele czasopism](article.yaml). Rozróżniono wykonane artefakty, częściowo spełnione kryteria i brakujące bramki naukowe. Nie zmieniono hipotez, estymandów, danych, protokołu, źródeł LaTeX ani PDF w tej aktualizacji. Nie nadano zgody na rekrutację lub publikację.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-PAIN-P07). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-13 — decyzja projektowa
+  Warunkowo N=640 + 20, efekt 0,25; wybrano realne konsekwencje główne, hipotetyczny pilotaż. Zachowano niezamrożony protokół i wymogi mocy, zgód oraz finansowania.

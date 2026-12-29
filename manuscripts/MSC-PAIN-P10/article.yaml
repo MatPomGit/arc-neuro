@@ -1,0 +1,249 @@
+schema_version: 1
+metadata:
+  id: MSC-PAIN-P10
+  title: Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-PAIN-P10/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-PAIN-P10/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-PAIN-P10 — Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_REVIEW`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera wykonany benchmark syntetyczny; prospektywna walidacja instrukcji pozostaje odrębnym etapem. Brak wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Shared research resources
+
+  [Kanoniczny rejestr zasobów](../../docs/arc-pain/resource-register.csv) określa rolę, źródło i proweniencję każdego odnośnika. Powiązania dokumentują kontekst lub odtwarzalność, nie nowe wyniki empiryczne. Zob. [granice wkładów programu](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).
+
+  - [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
+  - [Literature and evidence matrix](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) (`PAIN-R019`).
+  - [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).
+  - [P05 contrast-by-construct evidence matrix](../MSC-PAIN-P05/evidence_matrix.csv) (`PAIN-R123`).
+  - [P05 neuroscience synthesis scope](../MSC-PAIN-P05/article.yaml) (`PAIN-R124`).
+
+  Wykorzystanie kontekstu naukowego nie zastępuje odrębnego protokołu, danych ani walidacji planowanego badania.
+
+  ## Aktualny stan (2026-12-05)
+
+  Szkic eksperymentu porównania instrukcji kodowania; brak gotowego korpusu, rubryki, klucza kontrolnego i ocen koderów. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](article.yaml) i [karta badania](article.yaml). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](article.yaml). [PDF](MSC-PAIN-P10.pdf) zbudowano z aktualnego źródła wersji 1.1.0. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
+
+  ## Analiza syntetyczna 1.1.0
+
+  [Manuskrypt](main.tex) zawiera wykonany benchmark Bayesa i nominalnej alfy Krippendorffa. 100 konfiguracji, 30 deterministycznych macierzy, pięć testów PASS; niezależny klucz ludzkich ocen, rzeczywisty korpus i zgody nadal nieustalone.
+
+  ```bash
+  python -m unittest discover -s manuscripts/MSC-PAIN-P10/tests/synthetic -v
+  python manuscripts/MSC-PAIN-P10/analysis/audit_benchmark.py > /tmp/paintest.json
+  cmp /tmp/paintest.json manuscripts/MSC-PAIN-P10/results/audit-benchmark.json
+  ```
+
+  [Raport](results/audit-benchmark.json) nie dokumentuje częstości błędów w publikacjach ani skuteczności rubryki dla koderów.
+
+  Analiza przedziałowa: 100 dziedzin ilustracyjnych parametrów, 13 przypadków wsparcia progu, 49 sprzecznych i 38 nierozstrzygniętych; granice sprawdzone przez enumerację ośmiu narożników.
+
+  **Odbiór PDF 1.1.0:** 6 stron A4, Tectonic 0.17.0/Biber 2.17/APA, kontrola wizualna 6/6 stron, 6 kluczy bibliograficznych, bez przepełnień, niezdefiniowanych odwołań lub brakujących glifów; tylko ostrzeżenie o przestarzałej komendzie stylu APA. SHA-256 PDF: `21eecac1cc25b2e975f19d423741a14065de24bebfd3e0ee5cc5637aff912780`. Niezależne przeliczenie punktowych i przedziałowych kryteriów Bayesa oraz wszystkich 30 macierzy potwierdziło raport. Brak odbioru naukowego i zgłoszenia.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-PAIN-P10
+    study_type: methods
+    research_question: Czy szczegółowa rubryka zwiększa zgodność klasyfikacji błędów wnioskowania odwrotnego względem instrukcji ogólnej?
+    hypotheses:
+    - id: H1
+      statement: Zaślepieni koderzy korzystający z rubryki, która oddziela swoistość, częstość bazową i zakres wniosku, uzyskają wyższą alfę Krippendorffa dla klasyfikacji rodzaju błędu niż koderzy używający krótkiej instrukcji ogólnej.
+      status: proposed
+    design:
+      type: 'Prospektywne porównanie instrukcji: identyczny zamrożony zbiór fragmentów dla obu ramion, losowy przydział niezależnych koderów, kolejność losowa. Odrębny wykonany benchmark syntetyczny.'
+      unit_of_analysis: Fragment publikacji z ocenami koderów
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: różnica alf Krippendorffa dla dwóch instrukcji kodowania
+        unit: null
+        definition: różnica alf Krippendorffa dla dwóch instrukcji kodowania; operacjonalizacja według manuskryptu.
+      secondary: []
+    analysis:
+      methods:
+      - 'Wybrano nominalną alfę Krippendorffa dla pięciu kategorii (poprawny, odwrotne wnioskowanie, przyczynowość, generalizacja, inny zakres); wieloflagi i stały priorytet 1–4, brak kontekstu to nieocenialność. Losowanie koderów do instrukcji, wspólny zbiór, bootstrap publikacji i koderów, niezależny klucz trafności. Jednostką jest jeden z góry wydzielony fragment zawierający pojedyncze twierdzenie i przypisany kontekst dowodowy; oba ramiona i niezależny panel otrzymują identyczny materiał. Panel ustala flagi i kategorię priorytetową przed ocenami koderów, rozbieżności rozstrzyga według zamrożonej rubryki; przypadki bez rozstrzygalnego klucza nie wchodzą do trafności, pozostają w rejestrze. Klasa 0 jest dopuszczalna tylko przy braku wszystkich flag błędu. Bootstrap skrzyżowany: wspólny dla ramion los publikacji z powtórzeniami (wszystkie ich fragmenty), niezależny los koderów z powtórzeniami wewnątrz każdego ramienia; kopiom publikacji, fragmentów i koderów nadać odrębne identyfikatory,
+        zachować braki i sparowanie fragmentów. Kandydat 2000 replik, raportować PU tylko przy co najmniej 95 procent replik estymowalnych dla danego kontrastu; pokrycie sprawdzić w symulacji przed zamrożeniem. Trafność: różnica proporcji zgodności kategorii priorytetowej z niezależnym kluczem, równe wagi fragmentów i koderów, na wszystkich planowanych ocenach fragmentów z ważnym kluczem; brak oceny traktować jako brak poprawnej klasyfikacji, dostępne oceny dodatkowo. Rekomendacja rubryki wymaga dodatniej dolnej granicy dwustronnego 95-procentowego PU różnicy alf i dolnej jednostronnej 95-procentowej granicy różnicy trafności powyżej minus 0,05 (rubryka minus kontrola). Margines 5 pp jest roboczą decyzją projektową, nie zwalidowanym progiem; uzasadnić niezależnie i zweryfikować łączną moc przed zamrożeniem. Brak spełnienia warunku nie dowodzi pogorszenia, lecz nie uzasadnia rekomendacji.'
+      - Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.
+      validation: 'Zakres: Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem. P05 jest właścicielem krytycznej syntezy neuronaukowej; P10 waliduje procedurę audytu, z niezależnym kluczem trafności i zgodami, jeśli wymagane. Stan artefaktów 2026-12-05: Szkic kontrastu instrukcji; nie ma gotowego korpusu, rubryki, klucza kontrolnego ani ocen koderów. Szczegółowe dowody i kryteria: ROADMAP.md.'
+  description: |
+    # MSC-PAIN-P10 — Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap katalogowy:** `IDEA_REVIEW`.
+
+    Właściciel naukowy (scientific_owner): Mateusz Pomianek.
+
+    ## Projekt badania
+
+    **Przedmiot:** Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji.
+
+    - **Wynik główny:** różnica alf Krippendorffa dla dwóch instrukcji kodowania.
+    - **Zakres i odrębność:** P10 waliduje procedurę audytu, a [P05](../MSC-PAIN-P05/article.yaml) syntetyzuje dowody neuronaukowe. Materiały wykorzystane do rozwoju rubryki nie stanowią niezależnego zbioru walidacyjnego.
+    - **Metodologia:** Losowy przydział instrukcji niezależnym koderom, identyczny korpus, bootstrap skrzyżowany publikacja × koder oraz niezależny klucz trafności. Rekomendacja wymaga poprawy alfy i niepogorszenia trafności w roboczym marginesie 5 pp; szczegóły main.tex i study.yaml. Przed rozpoczęciem potwierdzić prawa do korpusu i wymagane zgody. Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
+    - **Powiązane MSC:** `MSC-PAIN-P05`.
+
+    ## Współdzielone zasoby badawcze
+
+    [Macierz P05](../MSC-PAIN-P05/evidence_matrix.csv) i [zakres syntezy P05](../MSC-PAIN-P05/article.yaml) są materiałami wejściowymi do rozwoju rubryki. Macierz jest szablonem, a zbiór walidacyjny P10 musi być odrębny od materiałów rozwojowych. Pełna lista i pochodzenie: [zasoby wspólne](article.yaml).
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Stan realizacji (2026-12-05)
+
+    Szkic eksperymentu porównania instrukcji kodowania; brak gotowego korpusu, rubryki, klucza kontrolnego i ocen koderów. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](article.yaml). Definicje błędów, korpus, rubryka i niezależny klucz trafności. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+
+    ## Benchmark syntetyczny (2026-12-22)
+
+    Wykonano [analizę skończoną](analysis/audit_benchmark.py) i zapisano [raport](results/audit-benchmark.json). 100 konfiguracji Bayesa; z 75 decyzji reguły czułości 54 nie osiągnęły progu posteriori 0,8, a 5 przypadków spełniało go mimo niższej czułości. Parametry i próg ilustracyjne. 30 macierzy 100 fragmentów × 4 oceny, dwa rozkłady klas i pięć poziomów trudności. Wspólna permutacja kategorii zachowała alfę, trafność wobec klucza spadła do 0. Selektywne usunięcie 20 fragmentów: alfa 0,875→1, poprawność dostępnych ocen 0,95→1, poprawność wszystkich planowanych 0,95→0,80 (równy rozkład klas). Pięć testów PASS, JSON odtwarzalny bajtowo. Nie zmieniono H1, marginesu 5 pp, wymagań dotyczących korpusu ani protokołu empirycznego. Nie badano koderów, nie oszacowano mocy ani nie uzyskano zgód.
+
+    Analiza przedziałowa: 100 dziedzin ilustracyjnych parametrów, 13 przypadków wsparcia progu, 49 sprzecznych i 38 nierozstrzygniętych; granice sprawdzone przez enumerację ośmiu narożników.
+  provenance: |-
+    # Stan źródeł i plan uzgodniony z ROADMAP.md, 2026-12-05; null oznacza brak zatwierdzonej wartości.
+    # Shared research resources: README.md#shared-research-resources; ../../docs/arc-pain/resource-register.csv
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-PAIN-P10
+
+    Plan i stan realizacji oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: IDEA_REVIEW; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](article.yaml).
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Utrzymać IDEA_REVIEW; rozdzielić otwarty benchmark audytu od syntezy P05 i ustalić kryteria błędów. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex), [karta](article.yaml): różnica alf Krippendorffa, odrębność od syntezy P05; GO i kryteria otwarte. |
+    | T02 | Zdefiniować reprodukowalny korpus, prawa do materiałów, rubrykę kodowania i niezależną ocenę zgodności koderów. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED | Brak opracowanego korpusu, rubryki, klucza kontrolnego i praw/zgód. [Szablon P05](../MSC-PAIN-P05/evidence_matrix.csv) służy wyłącznie rozwojowi rubryki, nie walidacji. |
+    | T03 | Po GO wykonać audyt, zachować przypadki niejednoznaczne, porównać oceny z niezależnym kluczem. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED | Brak niezależnego kodowania i walidacji. |
+    | T04 | Udostępnić dozwolone metadane, kod i rejestr błędów; raportować mianowniki, niepewność i granice generalizacji. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED | Brak wyników, udokumentowanych mianowników i dopuszczonych metadanych. |
+    | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI kompilacja szkicu PASS; odbiór naukowy otwarty. |
+
+    ## Odbiór istniejących artefaktów (2026-12-05)
+
+    Stan: **IDEA_REVIEW; szkic walidacji metodologicznej**. Szkic definiuje losowy przydział instrukcji i różnicę alf Krippendorffa. Korpus, rubryka, klucz i oceny koderów nie są dostępne.
+
+    Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P10), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
+
+    **Następne zadanie:** T01.2: Ocena nowości i kryteriów. Kryterium: Zdefiniowane typy błędów, reguły trafności i GO/DEFER/STOP.
+
+    ## Podzadania wykonawcze (2026-12-05)
+
+    T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+    | --- | --- | --- | --- | --- | --- |
+    | T01.1 | Definicja pytania i estymandu | Szkic różnicy alf Krippendorffa i odrębność od P05 | — | PASS | [main.tex](main.tex), [study](article.yaml) |
+    | T01.2 | Ocena nowości i kryteriów | Zdefiniowane typy błędów, reguły trafności i GO/DEFER/STOP | T01.1 | NOT_VERIFIED | Nie dublować syntezy P05 |
+    | T02.1 | Korpus i prawa | Reprodukowalna próba fragmentów, prawa i rozdzielenie development/validation | T01.2 | BLOCKED | Brak korpusu |
+    | T02.2 | Rubryka i klucz | Jawne instrukcje, równoległe formy i niezależny klucz trafności | T02.1 | BLOCKED | Brak rubryki |
+    | T02.3 | Plan i zgody | Losowanie, liczebność, niepewność, wymagane zgody i zamrożony protokół | T02.2 | BLOCKED | Bez kontaktu z koderami przed zgodami |
+    | T03.1 | Niezależne kodowanie | Autoryzowane oceny, przypadki niejednoznaczne, brak przecieku klucza | T02.3 | BLOCKED | Brak ocen |
+    | T03.2 | Analiza zgodności i trafności | Różnica alf, PU z grupowaniem publikacji, porównanie z kluczem | T03.1 | BLOCKED | Bez utożsamiania zgodności z trafnością |
+    | T04.1 | Raport i pakiet reprodukcyjny | Dozwolone metadane, kod, mianowniki i ograniczenia | T03.2 | BLOCKED | Udostępnienie tylko po akceptacji praw i prywatności |
+    | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+    | T05.2 | Odbiór publikacyjny | Zgodność wyników, PDF i decyzja autora | T04.1, T05.1 | BLOCKED | Zgłoszenie osobno |
+
+    Decyzja projektowa 2026-12-13: Wybrano 5 kategorii nominalnych, wieloetykietowe flagi i jawny priorytet dla głównej alfy; niezależni koderzy losowani do instrukcji, wspólny zbiór testowy, bootstrap publikacji i koderów, niezależny klucz trafności. T01 PARTIAL; kwalifikacja praw, rubryki i liczebności przed kodowaniem. E4.0: jednostka fragmentu, niezależny klucz, bootstrap skrzyżowany, próg estymowalności 95 procent i roboczy margines niepogorszenia 5 pp do kwalifikacji przed zamrożeniem (main.tex, study.yaml).
+
+    ## 2026-12-22: benchmark metodologiczny
+
+    Wykonano dodatkowy samodzielny benchmark [Python](analysis/audit_benchmark.py) / [JSON](results/audit-benchmark.json): 100 konfiguracji Bayesa i 30 macierzy syntetycznych oraz kontrola niezdefiniowanej alfy. Udokumentowano matematyczne rozróżnienie czułości/posteriori, zgodności/trafności/dostępności. Pięć testów PASS; identyczny replay JSON. Źródła Poldrack (2006, 2011), Yarkoni i in. (2011) i Krippendorff (1971). T01 PARTIAL, syntetyczny rezultat nie odblokowuje T02/T03; H1, niezależny klucz empiryczny, bootstrap i margines niepogorszenia zachowane w study.yaml. Zmieniono formę głównego artykułu na analizę wykonanych kontrprzykładów, nie raport empiryczny.
+
+    Analiza przedziałowa: 100 dziedzin ilustracyjnych parametrów, 13 przypadków wsparcia progu, 49 sprzecznych i 38 nierozstrzygniętych; granice sprawdzone przez enumerację ośmiu narożników.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** otwarty benchmark metodologiczny. Bramka wejściowa: T05; weryfikacja błędów wnioskowania i zgodności kodowania na modelu; nie utożsamiać z trafnością EEG ani danymi rzeczywistych koderów. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-PAIN-P10
+
+    Wersja 0.2.0, 2026-12-05. Aktualizacja dokumentacji istniejących propozycji, nie decyzja o zgłoszeniu ani ponowna weryfikacja wydawców.
+
+    ## Kryterium dopasowania
+
+    Reprodukowalny audyt błędów wnioskowania odwrotnego w neurokognicji; walidacja kryteriów. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    2. [Psychological Methods](https://www.apa.org/pubs/journals/met/about). Warunek: istotny i generalizowalny wkład metodologiczny, wykraczający poza pojedyncze zastosowanie.
+    3. [Journal of Neuroscience Methods](https://shop.elsevier.com/journals/journal-of-neuroscience-methods/0165-0270). Warunek: innowacyjna metoda neuronaukowa z niezależną walidacją.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    **Bramka według stanu artefaktów:** Korpus z prawami, rubryka, klucz, niezależne kodowanie i analiza. Aktualny odbiór: [ROADMAP](article.yaml). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    technical_results: '100 konfiguracji Bayesa, 75 reguła czułości, 54 nadmiarowe, 5 pominiętych; 100 analiz przedziałowych: 13 wspieranych, 49 sprzecznych i 38 nierozstrzygniętych; 30 deterministycznych macierzy nominalnych plus przypadek jedno-klasowy; 5 testów PASS, JSON identyczny bajtowo.'
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-PAIN-P10
+
+  ## 2026-12-05: uzgodnienie dokumentacji z artefaktami
+
+  Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualizowano [ROADMAP](article.yaml), [kartę badania](article.yaml), `study.yaml`, [README](article.yaml) i [cele czasopism](article.yaml). Rozróżniono wykonane artefakty, częściowo spełnione kryteria i brakujące bramki naukowe. Nie zmieniono hipotez, estymandów, danych, protokołu, źródeł LaTeX ani PDF w tej aktualizacji. Nie nadano zgody na rekrutację lub publikację.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-PAIN-P10). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 1.1.0 — syntetyczne kontrprzykłady audytu
+
+  100 konfiguracji Bayesa, 30 deterministycznych macierzy ocen, kontrola alfy niezdefiniowanej; obliczenia Python, pięć testów i raport JSON. Wykonane wyniki oddzielono od prospektywnego protokołu. Nie zmieniono statusu IDEA_REVIEW ani zgód.
+
+  Analiza przedziałowa: 100 dziedzin ilustracyjnych parametrów, 13 przypadków wsparcia progu, 49 sprzecznych i 38 nierozstrzygniętych; granice sprawdzone przez enumerację ośmiu narożników.

@@ -8,4 +8,4 @@
 - [ ] Verify cited choice-model and fear-of-happiness literature against authoritative sources before any submission-facing claims.
 - [ ] Keep human data collection and questionnaire extensions at NO-GO under current protocol.
 
-Historical addendum; current task acceptance is maintained in [TODO.md](TODO.md) and [ROADMAP.md](ROADMAP.md).
+Historical addendum; current task acceptance is maintained in [TODO.md](article.yaml) and [ROADMAP.md](article.yaml).

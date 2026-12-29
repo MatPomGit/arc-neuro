@@ -1,0 +1,204 @@
+schema_version: 1
+metadata:
+  id: MSC-ATTACH-P01
+  title: Teoria dynamicznej regulacji przywiązania u dorosłych
+  area: social
+  research_state: active
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ATTACH-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ATTACH-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ATTACH-P01 — Teoria dynamicznej regulacji przywiązania u dorosłych
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `ACTIVE`.
+
+  Źródło manuskryptu teoretycznego w `main.tex`, wersja 0.2.3 (28.12.2026). Zaktualizowana synteza dla Journal of Social and Personal Relationships; wcześniejszy preprint pozostaje dostępny pod [arXiv:2610.13312v1](https://arxiv.org/abs/2610.13312v1). H1: [protokół](protocol/protocol.md), [plan analizy](protocol/analysis_plan.md), [rekalibracja](protocol/h1_comparable_lag_recalibration_plan.md). Nie zebrano danych ludzkich; ostateczne N niezamrożone.
+
+  [Manuskrypt lub szkic](main.tex) · [Karta badania](article.yaml) · [Metadane](article.yaml).
+
+  [Historyczna specyfikacja modelu ARC i słownik pomiarowy](model/README.md).
+
+  Historyczny snapshot aktywnego repozytorium źródłowego (kod, dokumenty i szablony zgłoszeniowe): `MatPomGit/msc-attachment-dynamics` (`9e56486`). Pliki zgłoszeniowe: [abstrakt](abstract_submission.tex), [manuskrypt anonimowy](anonymous_manuscript.tex), [strona tytułowa](title_page.tex). Standardowa kompilacja sprawdza również te źródła w izolacji; eksport nadal zapisuje wyłącznie PDF głównego manuskryptu.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ATTACH-P01
+    study_type: theoretical
+    research_question: Czy dynamiczny model regulacji przywiązania ma falsyfikowalne przewidywania o związku stanu pożądanego, postrzeganego i działania?
+    hypotheses: []
+    design:
+      type: Ramy teoretyczne z odrębnymi testami pilota H1 i przyszłym testem moderacji H2.
+      unit_of_analysis: Uczestnik i powtarzane obserwacje
+      population: Dorośli
+      sample_size: null
+    outcomes:
+      primary: null
+      secondary: []
+    analysis:
+      methods:
+      - Dwa współpierwotne testy współczynników H1-P1 i H1-P2 względem zamrożonego SESOI z korektą Holma; nie utożsamiać ich z identyfikacją mechanizmu.
+      - 'Ograniczenie symetrii M2: 90% PU i tolerancja ±1 na skali współczynnika na 10 punktów; M4 opisowo, bez potwierdzającej tolerancji; temporalny holdout RMSE wtórny.'
+      validation: Warunki falsyfikacji i uproszczenia modelu; moderacja H2 wymaga osobnego projektu; źródłowy zamrożony protokół pilota nadrzędny.
+  description: |
+    # MSC-ATTACH-P01 — Teoria dynamicznej regulacji przywiązania u dorosłych
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `ACTIVE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Teoria dynamicznej regulacji przywiązania u dorosłych.
+
+    - **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: |-
+    # Summary of existing sections at ffeace87c2c8129682979bc534402c6920434bbf: 06_falsification.
+    # Hypothesis labels in this summary are local; source hypotheses and freezes remain authoritative.
+    # Null means unresolved or not representable as a single endpoint in this summary.
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ATTACH-P01
+
+    ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności. Nie przyznaje nowych zgód.
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt teorii i źródeł, matryca twierdzeń, porównanie konkurencyjnych modeli regulacji przywiązania. Zachować zamrożoną wersję zgłoszeniową; potwierdzić stan redakcyjny. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PARTIAL |
+    | T02 | Opracować propozycje falsyfikowalnych przewidywań i mapę dowodów; analiza danych wtórnych tylko przy potwierdzonych prawach. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | BLOCKED |
+    | T03 | Przygotować wersjonowany rejestr uwag i odpowiedzi recenzenckich; nie zmieniać zgłoszonej wersji bez decyzji autora. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: domknąć T01 na podstawie [macierzy dowodów 0.1.0](T01-evidence-review.md) (GO dla przygotowania teoretycznego, DEFER dla odbioru T01). Zweryfikować pełne teksty oznaczone A oraz status i rewizję zgłoszenia; zachować manuskrypt zamrożony. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
+
+    ### Etap szczegółowy — [literature] [P0] MSC-ATTACH-P01: M01 source and novelty review
+    - [ ] Check verified submission status, full-text references, competing dynamic/control-system attachment accounts and novelty matrix.
+    - [ ] Audit all central claims against primary sources; record unsupported or overstrong statements without changing the submitted version.
+    - [ ] Prepare a versioned reviewer-response evidence matrix and clearly separate current manuscript from proposed revisions.
+
+    ### Definition of Done
+    Source-by-claim matrix with DOI/metadata provenance, outstanding access blockers and editorial change suggestions; no edit of frozen/submitted version.
+
+    ### [#76](https://github.com/MatPomGit/arc-neuro/issues/76) — [dataset] [P0] Attachment Dynamics: legally reusable longitudinal relationship datasets
+    - [ ] Search candidate longitudinal/ESM relationship datasets and document original constructs, timings, population, licensing and access.
+    - [ ] Assess whether H1 comparable-lag dyadic inference and M04 coupling are identifiable from each dataset.
+    - [ ] Prepare GO/DEFER/NO-GO comparison, extraction plan and authorized-data-only codebook without importing personal records.
+
+    ### Definition of Done
+    Provenance-backed feasibility matrix with sample/interval suitability, access restrictions and explicit no-go when incompatible.
+
+
+    ## Decyzja audytu 2026-12-13
+
+    Decyzja naukowa w granicach wersji zamrożonej: pozostawić ARC jako porównawczą, falsyfikowalną operacjonalizację istniejących teorii sprzężenia zwrotnego, nie nowy udowodniony mechanizm ani identyfikację PID u ludzi. Preferować test współczynników H1-P1 i H1-P2 z ustalonym SESOI i Holm nad selekcją modeli wyłącznie przez RMSE; M0/M1 i nieograniczony M2 pozostają konkurentami, M3 ograniczeniem do podpisanej rozbieżności, M4 wrażliwością asymetrii. Nie wymuszać M3, jeśli ograniczenia niezgodne z danymi. Zachować H2 jako moderację kanału działania, H3 jako warunkowy przyrost informacji o recovery, H4/H5 jako odrębne testy, nie wnioski kliniczne. Priorytet przyszłej rewizji: przyjąć istniejące propozycje R01–R06 z T01-evidence-review.md po odrębnej autoryzacji redakcyjnej; nie edytować zamrożonego LaTeX ani bibliografii. Nie zmieniać 50 000 replikacji porównywalnego lagu ani kryteriów; finalne N po istniejącej rekalibracji. Do planu rekrutacji zaokrąglać liczbę osób do wielokrotności 20 z zachowaniem całych par i oddzielnego bufora retencji; nie zaokrąglać w dół liczby par wymaganej przez symulację. Decyzja GO dla porównawczego wkładu teoretycznego w przygotowaniu; odbiór źródeł i status zgłoszenia nadal wymagają weryfikacji. Nie zastępuje niezależnej recenzji.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Punkt wyjścia:** wcześniejszą wersję zachowano w Git. Autor 28.12.2026 zaakceptował przygotowanie nowej rewizji dla JSPR; szczegóły redakcyjne pozostają poza publicznym repozytorium. Zob. [wybór czasopisma](article.yaml). Nie zmieniać zamrożonych protokołów ani wcześniejszego preprintu.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować dokładną wersję zgłoszoną, identyfikator, czasopismo i status na podstawie dowodu autora/systemu; jeśli nie złożono, ustalić docelowe czasopismo. | T01, PARTIAL (wybór JSPR potwierdzony; dokładny poprzedni plik do weryfikacji) |
+    | PUB2 | Po decyzji autora przygotować rewizję teoretyczną; sprawdzić źródła, wymagania JSPR, limit 9000 słów, PDF i granice twierdzeń. T02–T04 nadal dotyczą przyszłych badań; brak danych ludzkich nie blokuje syntezy teoretycznej. | PUB1, PARTIAL (rewizja 0.2.3 po recenzji przedzgłoszeniowej, odbiór oczekuje) |
+    | PUB3 | Autor zatwierdza i składa dokładną wersję z potwierdzonymi deklaracjami i DOI preprintu; zachować faktyczne potwierdzenie i identyfikator. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+    public_summary: Dynamiczny model regulacji przywiązania. Manuskrypt teoretyczny; zgłoszenie odnotowane w dokumentacji, brak danych ludzkich.
+  strategy: |
+    # Czasopisma docelowe MSC-ATTACH-P01
+
+    Wersja 0.2.3, 2026-12-28. Wybrane czasopismo do przygotowania rewizji, nie zgłoszenie.
+
+    ## Kryterium dopasowania
+
+    Teoria dynamicznej regulacji przywiązania; falsyfikowalne przewidywania dotyczące relacji. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Journal of Social and Personal Relationships](https://journals.sagepub.com/author-instructions/spr). Warunek: istotny wkład w teorię lub badania relacji interpersonalnych.
+    2. [Personality and Individual Differences](https://shop.elsevier.com/journals/personality-and-individual-differences/0191-8869). Warunek: wyjaśnienie mechanizmów różnic indywidualnych, a nie wyłącznie korelacja.
+    3. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+
+    ## Wybrane czasopismo
+
+    **Journal of Social and Personal Relationships (SAGE)**, Theoretical Review (integrative theoretical synthesis). Decyzja autora 28.12.2026. [Wytyczne redakcji](https://journals.sagepub.com/author-instructions/spr) zweryfikowane 28.12.2026: 9000 słów łącznie z wszystkimi elementami, co najmniej 5 słów kluczowych, abstrakt niestrukturyzowany, APA; W instrukcji publicznej LaTeX akceptowany, Word preferowany; formularz zgłoszenia wymaga Word, odrzuca PDF i wymaga tabel/rysunków za bibliografią. Ścieżka tradycyjna bez opłat, OA opcjonalne. Dopasowanie tematyczne nie przesądza o przyjęciu. Tekst stanowi syntezę teoretyczną, nie systematyczny przegląd ani raport nowych danych ludzkich.
+
+    Przykład bezpośrednio powiązanej pracy: Beck, Lemay i Witting (2024), [DOI](https://doi.org/10.1177/02654075241235335), wzajemny cykl rozwoju relacji, 199 par w dzienniczkach. Porównanie w sekcji 02; nowy nacisk na pomiar celu i stanu, restrykcję współczynników i niezależny recovery. Zaktualizowano metadane Pusch ([DOI](https://doi.org/10.1177/01461672221113981), 2023, 49(12), 1709–1722) oraz Xie ([DOI](https://doi.org/10.1111/jpr.12603), 2026, 68(1), 32–51; Xinyu Xie).
+
+    ## Proweniencja i odbiór
+
+    Wersja przed rewizją w [Git](https://github.com/MatPomGit/arc-neuro/tree/6d9a6a606563be8a4e13a15421ce686774fab031/manuscripts/MSC-ATTACH-P01). Nie utożsamiać jej automatycznie z plikiem przesłanym redakcji. Publiczny preprint [arXiv:2610.13312v1](https://arxiv.org/abs/2610.13312v1), DOI 10.48550/arXiv.2610.13312, 9.10.2026; zgodnie z zasadami czasopisma autor podaje DOI w systemie. Nie aktualizowano preprintu ani nie przesyłano manuskryptu.
+
+    Odbiór 0.2.3: rewizja przedzgłoszeniowa po recenzji, bez zmian danych, protokołu i wyników. Szczegóły źródeł i decyzji w [matrycy dowodów](T01-evidence-review.md). Odbiór lokalny: 4/4 źródła LaTeX zbudowane; 34 strony głównego PDF, anonimowy PDF 8793 słowa + strona tytułowa 54 = 8847 (konserwatywne liczenie pdftotext, w tym nagłówki), 51 pozycji, 3 tabele i 1 rysunek; brak przepełnień i nierozwiązanych cytowań. Eksport Word: 40 stron, 11 numerowanych równań natywnych, tabele i rysunek za bibliografią, bez danych autora; 12 pt Times New Roman, podwójna interlinia. CI oczekuje; autor obsługuje zgłoszenie. Odbiór nie oznacza potwierdzenia hipotez.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ATTACH-P01
+
+  ## 0.2.3 — 2026-12-28
+
+  Rewizja przedzgłoszeniowa: uporządkowanie notacji, rozwinięcie dynamiki diadycznej i kontekstu relacyjnego, niepewność pomiaru, reaktywność EMA oraz operacjonalizacja bezpieczeństwa przez ASA. Skrócono szczegóły procedur bez zmiany hipotez, protokołu, liczebności, kryteriów ani wyników. Zwiększono czytelność schematu ARC, z zachowaniem rozróżnienia sekwencji i hipotez.
+
+  ## 0.2.2 — 2026-12-28
+
+  Redakcja języka angielskiego we wszystkich dziewięciu sekcjach: zróżnicowanie długości zdań, składni i przejść, redukcja powtórzeń. Cytowania oraz równania zachowane; brak zmian protokołu, hipotez i wyników.
+
+  ## 0.2.1 — 2026-12-28
+
+  Korekta po niezależnej recenzji E3.1: definicja czasu regeneracji w jednostkach czasu i cenzorowanie, jedna główna miara H3, język asocjacji H1 oraz metadane Pietras, Ruan i Carnelley. Protokół, hipotezy i wyniki bez zmian.
+
+  ## 0.2.0 — 2026-12-28
+
+  Rewizja integracyjna dla JSPR (Review Article). Zwięzła synteza relacji romantycznych z porównaniem mutual cyclical growth, doprecyzowana H1 (M2/M3, SESOI, Holm i kryteria strukturalne), poprawione Pusch i Xie. Szczegóły protokołów pozostają w istniejących plikach; brak zmian danych, hipotez, zgód i wyników symulacji. Wcześniejszy stan: [6d9a6a6](https://github.com/MatPomGit/arc-neuro/tree/6d9a6a606563be8a4e13a15421ce686774fab031/manuscripts/MSC-ATTACH-P01).
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ATTACH-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

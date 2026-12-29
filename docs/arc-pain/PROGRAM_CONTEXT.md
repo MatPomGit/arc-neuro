@@ -15,7 +15,7 @@ Detailed [publisher-backed rationale, backup choices and submission gates](legac
 | M05 | [Neuroscience & Biobehavioral Reviews](https://shop.elsevier.com/journals/neuroscience-and-biobehavioral-reviews/0149-7634) | [Brain and Cognition](https://shop.elsevier.com/journals/brain-and-cognition/0278-2626) |
 | M06 | [Journal of Artificial Societies and Social Simulation](https://www.jasss.org/) | [Journal of Computational Social Science](https://link.springer.com/journal/42001/aims-and-scope) |
 
-The historical machine-readable P01–P06 fields are recorded in [the scoped legacy state](legacy/PROJECT_STATE.yaml). Current per-paper metadata and journal plans: `paper.json`, `study.yaml`, `journal-targets.md` in each paper folder. In particular, M04 depends on feasibility of an actual comparable-effect meta-analysis, M05 may require consolidation into M01 if its neural review is not independent, and M02/M06 need robust computational contributions beyond the present toy benchmarks.
+The historical machine-readable P01–P06 fields are recorded in [the scoped legacy state](legacy/PROJECT_STATE.yaml). Current per-paper metadata and journal plans are in `article.yaml` in each paper folder (metadata, study, publication). In particular, M04 depends on feasibility of an actual comparable-effect meta-analysis, M05 may require consolidation into M01 if its neural review is not independent, and M02/M06 need robust computational contributions beyond the present toy benchmarks.
 
 ## Main literature findings that forced revisions
 

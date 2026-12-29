@@ -1,0 +1,208 @@
+schema_version: 1
+metadata:
+  id: MSC-PAIN-P05
+  title: Neuronaukowe wyjaśnianie krzywdy i granice wnioskowania odwrotnego
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-PAIN-P05/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-PAIN-P05/article.yaml
+  schema_version: 3
+overview: "# MSC-PAIN-P05 | Threat, Morality, and Religious Cognition: Neurobiological Convergence Without Reverse Inference\n\n**Tytuł katalogowy:** Neuronaukowe wyjaśnianie krzywdy i granice wnioskowania odwrotnego\n\n**Właściciel naukowy i autor szkicu:** Mateusz Pomianek.\n\n**Etap katalogowy:** PLAN. **Rodzaj:** MANUSCRIPT.\n\n\n**Publication classification:** **NON-EMPIRICAL — critical neuroscience synthesis**.  \n**Current stage:** Targeted critical synthesis: six contrast records from five substantive sources, three discriminating predictions, and illustrative Bayes calculation. Independent source review and full corrigendum pending; not submitted.  \n**Human participant recruitment:** **NO**.  \n**New human empirical results in this paper:** **NONE**.\n\n## Target journal and submission gate\n\n**Primary (conditional):** [Brain and Cognition](https://www.sciencedirect.com/journal/brain-and-cognition/publish/guide-for-authors).  \n**Alternative:** [Neuroscience & Biobehavioral Reviews](https://shop.elsevier.com/journals/neuroscience-and-biobehavioral-reviews/0149-7634).\
+  \  \n**Article format:** Original high-value critical neuroscience review / methodological synthesis.  \n**Status:** ambitious_conditional_target_not_submitted; no submission has been made.\n\n**Rationale:** Brain and Cognition accepts theoretical work linking brain function and cognition with a substantive integration or novel testable predictions. A brief bounded synthesis alone does not establish suitability. See [current journal assessment](article.yaml).\n\n**Submission gate:** Complete reproducible multi-domain task/contrast-by-construct matrix, correct published corrigenda, audit overlap and Bayes-based reverse inference, specify cross-domain testable dissociations and demonstrate conceptual advance beyond the standard reverse-inference caution. If no such advance is established, merge core content into M01 instead of submitting independently.\n\nHistorical P01–P06 [journal selection and publisher sources](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md). The target\
+  \ does not signify editorial approval or submission readiness.\n\n## Protocol and scientific traceability\n\n- [M05 manuscript-specific draft protocol](protocol.yaml)\n- [Evidence and claim ownership registry](../../docs/arc-pain/legacy/research/claim_ledger.yaml)\n- [Research governance and publication gates](../../docs/arc-pain/legacy/docs/research_quality_readme.md)\n- [Paper submission checklist](../../docs/arc-pain/legacy/docs/publication_release_checklist.md)\n\nThe protocol is not externally preregistered and the article is not submission-ready.\n\n## Unique research question\n\nWhich neuroscience claims survive separating anticipatory fear, moral evaluation, deciding to punish, and religious semantic meaning?\n\n## Revised methods\n\nCritical comparison of published meta-analyses and cognitive models; explicit inference audit, task taxonomy, methodological sensitivity.\n\n## Novelty and boundaries\n\nNo joint validated neural marker of self-deserved suffering and interpersonal\
+  \ enforcement has been established.\n\nSee [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../../docs/arc-pain/PROGRAM.md), [LaTeX entrypoint](main.tex), [TeX sections](sections/), and [shared bibliography](../references.bib).\n\n**Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.\n\n## Shared research resources\n\nThe [canonical resource register](../../docs/arc-pain/resource-register.csv) specifies the role, source and provenance of each linked resource. Links provide context or technical traceability, not new empirical results. See the [programme contribution boundaries](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).\n\n- [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).\n- [Literature\
+  \ and evidence matrix](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) (`PAIN-R019`).\n- [Statistical reporting policy](../../docs/arc-pain/legacy/docs/statistical_reporting_policy.md) (`PAIN-R059`).\n- [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).\n- [Citation verification records](../../docs/arc-pain/legacy/research/citation_verification.csv) (`PAIN-R068`).\n- [Legacy claim ledger](../../docs/arc-pain/legacy/research/claim_ledger.yaml) (`PAIN-R069`).\n- [Legacy evidence registry](../../docs/arc-pain/legacy/research/evidence_registry.yaml) (`PAIN-R075`).\n- [P01 theory and construct distinctions](../MSC-PAIN-P01/article.yaml) (`PAIN-R117`).\n- [P05 contrast-by-construct evidence matrix](evidence_matrix.csv) (`PAIN-R123`).\n- [P10 prospective rubric validation](../MSC-PAIN-P10/article.yaml) (`PAIN-R129`).\n\n## Aktualny stan (2026-12-23)\n\nKrytyczna synteza v1.0.0, macierz sześciu kontrastów. Dla\
+  \ korekty Garrigana zweryfikowano metadane i opis zmiany, nie pełne tabele; brak niezależnego kodowania. P10 waliduje rubrykę, nie zastępuje syntezy P05. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](article.yaml) i [karta badania](article.yaml). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](article.yaml). [Zachowany PDF](MSC-PAIN-P05.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.\n"
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-PAIN-P05
+    study_type: review
+    research_question: Kiedy dane neuronaukowe pozwalają odróżnić mechanizmy zagrożenia, moralności i religijności?
+    hypotheses: []
+    design:
+      type: Krytyczna synteza źródeł neuronaukowych i macierz kontrast × konstrukt.
+      unit_of_analysis: Opublikowany kontrast lub zadanie neuronaukowe
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Macierz dowodów i ograniczeń wnioskowania
+        unit: null
+        definition: Rozróżnienie lokalizacji, predykcji, swoistości konstruktu i dowodów przyczynowych dla mechanizmów P01.
+      secondary: []
+    analysis:
+      methods:
+      - Ocena dopasowania zadania i konstruktu, swoistości, częstości bazowej, danych wielowymiarowych i dowodów przyczynowych.
+      validation: 'P10 odpowiada za walidację rubryki kodowania i różnicę alf Krippendorffa; P05 nie estymuje częstości błędów w korpusie jako głównego wyniku. Brak nowych pomiarów EEG/fMRI. Stan 2026-12-23: sześć rekordów pięciu publikacji; jedna pozycja częściowa (korekta Garrigana bez pełnej treści). Ukierunkowana synteza nie jest systematycznym przeglądem; niezależna weryfikacja i decyzja GO pozostają otwarte. Szczegółowe dowody i kryteria: ROADMAP.md.'
+  description: |
+    # MSC-PAIN-P05 — Neuronaukowe wyjaśnianie krzywdy i granice wnioskowania odwrotnego
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap katalogowy:** `PLAN`.
+
+    Właściciel naukowy (scientific_owner): Mateusz Pomianek.
+
+    ## Projekt badania
+
+    **Przedmiot:** Neuronaukowe wyjaśnianie krzywdy i granice wnioskowania odwrotnego.
+
+    - **Wynik główny:** macierz kontrast × konstrukt, rozdzielająca lokalizację, predykcję, swoistość i dowody przyczynowe dla mechanizmów P01.
+    - **Zakres i odrębność:** krytyczna synteza neuronaukowa zgodnie z [protokołem](protocol.yaml); P10 jest właścicielem formalnej walidacji rubryki audytu. Częstość błędów i różnica zgodności koderów nie są głównym wynikiem P05.
+    - **Metodologia:** Macierz kontrast × konstrukt, ocena swoistości, częstości bazowej, danych wielowymiarowych i dowodów przyczynowych.
+    - **Powiązane MSC:** [P01](../MSC-PAIN-P01/article.yaml), [P10](../MSC-PAIN-P10/article.yaml).
+
+    ## Współdzielone zasoby badawcze
+
+    W ocenie swoistości i twierdzeń o mechanizmach P01 punktem odniesienia są [macierz literatury](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) oraz [weryfikacja cytowań](../../docs/arc-pain/legacy/research/citation_verification.csv). [Macierz kontrast × konstrukt](evidence_matrix.csv) zawiera sześć zakodowanych kontrastów z pięciu źródeł: nie stanowi niezależnego zbioru walidacyjnego P10. Pełna lista i pochodzenie: [zasoby wspólne](article.yaml).
+
+    ## Stanowisko badawcze
+
+    Przegląd źródeł, bez nowych pomiarów EEG/fMRI; historyczne ST-07 nie jest wymaganiem.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Stan realizacji (2026-12-23)
+
+    Manuskrypt 1.0.0: ukierunkowana krytyczna synteza pięciu publikacji i sześć kontrastów. Korektę metaanalizy Garrigana zidentyfikowano, ale nie odczytano pełnej treści; ograniczono wnioski do taksonomii zadań i problemu progowania. Przed osobną publikacją: niezależna weryfikacja ekstrakcji, poszerzenie kwerendy i GO wkładu. P10 waliduje rubrykę, nie zastępuje syntezy P05. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](article.yaml). Uzupełnienie macierzy kontrast × konstrukt, weryfikacja źródeł. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+  provenance: |-
+    # Stan źródeł i plan uzgodniony z ROADMAP.md, 2026-12-05; null oznacza brak zatwierdzonej wartości.
+    # Shared research resources: README.md#shared-research-resources; ../../docs/arc-pain/resource-register.csv
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-PAIN-P05
+
+    Plan i stan realizacji oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: PLAN; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](article.yaml).
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zdefiniować zakres neuronaukowych twierdzeń o krzywdzie oraz warunki uzasadnionego wnioskowania odwrotnego. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Protokół](protocol.yaml), [model](sections/03_model.tex) definiują zakres; GO i odrębność wobec P10 otwarte. |
+    | T02 | Zbudować macierz twierdzenie–dowód–alternatywna interpretacja; uwzględnić swoistość, prawdopodobieństwa bazowe i ograniczenia metod. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [evidence_matrix.csv](evidence_matrix.csv) zawiera sześć rekordów z pięciu publikacji; korekta Garrigana częściowo zweryfikowana; niezależna ekstrakcja i szersza kwerenda otwarte. |
+    | T03 | Porównać konkurencyjne mechanizmy na podstawie źródeł; rozdzielić aktywację korelacyjną od dowodów przyczynowych. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [Szkic](main.tex) i [wyniki](sections/05a_evidence_results.tex) zawierają krytyczne porównanie sześciu kontrastów, bez łączenia efektów ani twierdzeń o nowej próbie; niezależny odbiór T02 pozostaje otwarty. |
+    | T04 | Opracować krytyczną syntezę i reguły ograniczania wniosków; rozdzielić wkład od audytu P10. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Dyskusja](sections/06_discussion.tex) i [program](../../docs/arc-pain/PROGRAM.md) rozdzielają zakres P05/P10 i zawierają trzy rozróżnialne predykcje oraz prospektywny model wyboru; końcowa synteza zależy od T02–T03. |
+    | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI kompilacja PASS; kontrola źródeł, nowość i PDF otwarte. |
+
+    ## Odbiór istniejących artefaktów (2026-12-05)
+
+    Stan: **Szkic krytycznej syntezy; macierz źródeł do wypełnienia**. Krytyczny szkic neuronaukowy i protokół istnieją; macierz dowodowa ma tylko nagłówek. Brak własnych EEG/fMRI i zakończonej syntezy.
+
+    Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P05), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
+
+    **Następne zadanie:** T01.2/T02.2: niezależny przegląd zakresu, pełnej korekty Garrigana i sześciu rekordów; zweryfikować odrębność względem P01/P10 i uzupełnić kwerendę przed decyzją GO.
+
+    ## Podzadania wykonawcze (2026-12-05)
+
+    T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+    | --- | --- | --- | --- | --- | --- |
+    | T01.1 | Zakres krytyki i odrębność | Opis kontrastu, ograniczeń i właściciela P10 | — | PASS | [protokół](protocol.yaml), [study](article.yaml) |
+    | T01.2 | Ocena nowości i GO | Uzasadniona odrębność syntezy względem P01/P10 | T01.1 | NOT_VERIFIED | [TODO](article.yaml) |
+    | T02.1 | Struktura macierzy | Pola zadania, kontrastu, konstruktu i ryzyka istnieją | — | PASS | [szablon](evidence_matrix.csv); sześć rekordów. [Macierz literatury](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) pomaga wskazać źródła, nie zastępuje ekstrakcji |
+    | T02.2 | Ekstrakcja i weryfikacja źródeł | Macierz z rekordami, stronami źródłowymi i alternatywami | T01.2, T02.1 | PARTIAL | Sześć rekordów; pełna korekta, niezależna weryfikacja i rozszerzenie źródeł otwarte |
+    | T03.1 | Szkic krytycznej argumentacji | Wstępny opis konkurencyjnych interpretacji | — | PASS | [model](sections/03_model.tex), [szkic](main.tex) |
+    | T03.2 | Porównanie mechanizmów | Rozliczone kontrasty, swoistość, częstości bazowe i dowody przyczynowe | T02.2, T03.1 | PARTIAL | Wstępna synteza oraz ilustracja bayesowska; brak podstaw do ilościowego wnioskowania o konstrukcie docelowym |
+    | T04.1 | Szkic reguł interpretacji | Dyskusja ograniczeń i rozdzielenie P05/P10 | — | PASS | [dyskusja](sections/06_discussion.tex), [PROGRAM](../../docs/arc-pain/PROGRAM.md) |
+    | T04.2 | Finalna synteza | Źródłowo uzasadniony wkład i ograniczenia, niezależna ocena | T03.2, T04.1 | BLOCKED | Bez własnych pomiarów EEG/fMRI |
+    | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+    | T05.2 | Odbiór końcowy | Weryfikacja źródeł, tekstu, PDF i decyzja autora | T04.2, T05.1 | BLOCKED | Zgłoszenie osobno |
+
+    Decyzja projektowa 2026-12-13: Wybrano syntezę krytyczną na poziomie zadania i kontrastu, nie zestawienie samych regionów ani metaanalizę współaktywacji. Priorytet: niezależnie weryfikowane metaanalizy i testy wielowymiarowej dyskryminacji oraz dowody interwencyjne lub lezji, osobno według modalności. Każde twierdzenie kodować wraz z bezpośredniością, alternatywami, populacją, kontrastem, swoistością i częstością bazową; brak częstości bazowej oznacza brak podstaw do ilościowego wnioskowania odwrotnego. P10 waliduje rubrykę, P05 ocenia konkretne twierdzenia neuronaukowe; nie powielać tych samych wyników. Warunkowe GO dla wypełnienia macierzy, samodzielna publikacja tylko przy konkretnych rozróżnialnych przewidywaniach; w innym razie integracja z P01.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** przegląd lub synteza teoretyczna. Bramka wejściowa: T05; audyt źródeł, wnioskowanie odwrotne i oddzielne ograniczenia; nie dublować benchmarku P10. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: |
+    # M05 neurocognitive inference TODO (reviewed 2026-10-09)
+    Status: targeted critical synthesis; six contrast rows extracted, independent verification and complete corrigendum pending.
+    - [ ] P0: complete independent checking of the six task/contrast records, obtain the full corrigendum and expand source coverage. Acceptance criterion: traceable evidence table.
+    - [ ] P0: audit reverse inference, sample overlap and alternative cognitive mechanisms. Acceptance criterion: inference-strength assessment.
+    - [ ] P1: establish novel cross-domain dissociation or merge into M01. Acceptance criterion: independent novelty go/no-go.
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-PAIN-P05
+
+    Wersja 0.2.0, 2026-12-05. Aktualizacja dokumentacji istniejących propozycji, nie decyzja o zgłoszeniu ani ponowna weryfikacja wydawców.
+
+    ## Kryterium dopasowania
+
+    Neuronaukowe wyjaśnianie krzywdy i ograniczenia wnioskowania odwrotnego; typ artykułu zgodny z rzeczywistą syntezą. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci z dedykowanej analizy zakresu
+
+    1. [Neuroscience & Biobehavioral Reviews](https://shop.elsevier.com/journals/neuroscience-and-biobehavioral-reviews/0149-7634). Warunek: Istotna integracja neurokognitywna, pełna macierz i niezależna nowość.
+    2. [Brain and Cognition](https://shop.elsevier.com/journals/brain-and-cognition/0278-2626). Warunek: Odrębna krytyczna synteza związków mózg–zachowanie.
+
+    Źródło: [historyczny audyt P01–P06](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+
+    ## Dodatkowe propozycje rezerwowe
+
+    1. [Psychological Methods](https://www.apa.org/pubs/journals/met/about). Warunek: istotny i generalizowalny wkład metodologiczny, wykraczający poza pojedyncze zastosowanie.
+    2. [European Journal of Social Psychology](https://onlinelibrary.wiley.com/page/journal/10990992/homepage/productinformation.html). Warunek: wyraźny wkład w mechanizmy poznania i zachowania społecznego.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    **Bramka według stanu artefaktów:** Wypełnienie macierzy dowodowej i niezależny odbiór nowości. Aktualny odbiór: [ROADMAP](article.yaml). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.
+
+    ## Weryfikacja 2026-12-23
+
+    [Brain and Cognition: Guide for authors](https://www.sciencedirect.com/journal/brain-and-cognition/publish/guide-for-authors) i [strona czasopisma](https://www.sciencedirect.com/science/journal/02782626) potwierdzają dopuszczalność teoretycznej pracy integrującej neuronaukę i funkcje poznawcze oraz ścieżkę subskrypcyjną bez opłaty wydawniczej. Abstrakt do 250 słów, 1–7 słów kluczowych, 3–5 highlights do 85 znaków każdy. Trafniejszy warunkowy cel dla rozwijanej krótkiej syntezy niż szeroki przegląd; ostateczny wybór po niezależnej kontroli źródeł, wkładu i aktualnych wymogów. Nie zgłaszano.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-PAIN-P05
+
+  ## 2026-12-23: wersja 1.0.0
+
+  Opracowano ukierunkowaną syntezę pięciu publikacji neuronaukowych, macierz sześciu kontrastów, rachunek Bayesa oraz trzy predykcje rozróżniające konkurencyjne mechanizmy. Ograniczono interpretację zidentyfikowanej korekty Garrigana do dostępnego opisu. Brak nowych danych ludzkich, niezależnej ekstrakcji i decyzji GO publikacji.
+
+  ## 2026-12-05: uzgodnienie dokumentacji z artefaktami
+
+  Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualizowano [ROADMAP](article.yaml), [kartę badania](article.yaml), `study.yaml`, [README](article.yaml) i [cele czasopism](article.yaml). Rozróżniono wykonane artefakty, częściowo spełnione kryteria i brakujące bramki naukowe. Nie zmieniono hipotez, estymandów, danych, protokołu, źródeł LaTeX ani PDF w tej aktualizacji. Nie nadano zgody na rekrutację lub publikację.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-PAIN-P05). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

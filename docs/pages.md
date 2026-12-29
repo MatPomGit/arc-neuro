@@ -18,7 +18,7 @@ Opcjonalne logo programu znajduje się w `site/assets/brand/logo.png` (lub WebP/
 
 ## Manuskrypty PDF
 
-Decyzja właściciela 2026-12-01: wszystkie lokalne publiczne manuskrypty z poprawnym PDF, w tym szkice, z rzeczywistym etapem z paper.json. Eksport kandydatów: `python scripts/compile_manuscripts.py --pdf-dir build/manuscript-pdfs` (nowy katalog). Wyniki mają nazwy `<MSC-ID>.pdf`, nie `main.pdf`. Przed umieszczeniem w `site/pdf/MSC-*.pdf` sprawdzić aktualność, treść, metadane, prawa i brak materiałów wrażliwych lub uwag redakcyjnych. Rejestr public_files i approved_pdf_sha256 musi zawierać dokładne przejrzane pliki; `python scripts/build_public_catalog.py` generuje sekcję PDF. Test źródła i wynikowej witryny weryfikuje sumy. Eksport i kompilacja nie są publikacją ani dowodem empirycznym. Katalog pozostaje odrębny od potwierdzenia publikacji i wyników empirycznych.
+Decyzja właściciela 2026-12-01: wszystkie lokalne publiczne manuskrypty z poprawnym PDF, w tym szkice, z rzeczywistym etapem z ówczesnego paper.json (obecnie article.yaml, publication.record). Eksport kandydatów: `python scripts/compile_manuscripts.py --pdf-dir build/manuscript-pdfs` (nowy katalog). Wyniki mają nazwy `<MSC-ID>.pdf`, nie `main.pdf`. Przed umieszczeniem w `site/pdf/MSC-*.pdf` sprawdzić aktualność, treść, metadane, prawa i brak materiałów wrażliwych lub uwag redakcyjnych. Rejestr public_files i approved_pdf_sha256 musi zawierać dokładne przejrzane pliki; `python scripts/build_public_catalog.py` generuje sekcję PDF. Test źródła i wynikowej witryny weryfikuje sumy. Eksport i kompilacja nie są publikacją ani dowodem empirycznym. Katalog pozostaje odrębny od potwierdzenia publikacji i wyników empirycznych.
 
 ## Układ katalogu artykułów
 

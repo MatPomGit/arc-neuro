@@ -5,6 +5,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from article_metadata import read_paper
 from validate_repository import safe_public_page_url
 from site_branding import approved_logo
 from public_approvals import load_publication_approvals, is_approved_project, strict_json_loads
@@ -77,7 +78,7 @@ def render_pdf_section(root: Path) -> str:
         path = root / "manuscripts" / ident / "paper.json"
         if path.is_symlink() or path.parent.is_symlink():
             raise ValueError("Unsafe metadata path")
-        record = strict_json_loads(path.read_text(encoding="utf-8"))
+        record = read_paper(path.parent)
         if (record.get("id") != ident or record.get("title") != records[ident]["title"]
                 or record.get("owner", {}).get("mode") != "local"
                 or record.get("owner", {}).get("repository") != program.get("repository_full_name")):

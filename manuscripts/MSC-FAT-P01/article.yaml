@@ -1,0 +1,199 @@
+schema_version: 1
+metadata:
+  id: MSC-FAT-P01
+  title: Dynamika zmęczenia poznawczego a efektywność uwagi podtrzymywanej i kontrola wykonawcza u młodych dorosłych
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-FAT-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-FAT-P01/main.tex
+  schema_version: 3
+overview: |
+  # MSC-FAT-P01 — Dynamika zmęczenia poznawczego a efektywność uwagi podtrzymywanej i kontrola wykonawcza u młodych dorosłych
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj:** `IDEA`. **Etap:** `IDEA_REVIEW`. **Program:** ARC Neuro. **Obszar:** cognition.
+
+  [Prospekt LaTeX](main.tex) zawiera cel, hipotezy, metodę, operacjonalizację, plan analiz, ograniczenia i warunki etyczne.
+
+  **Status dowodowy:** badanie nie zostało przeprowadzone; brak danych, wyników, prerejestracji i deklaracji akceptacji etycznej. Wybór narzędzi i plan mocy statystycznej wymagają weryfikacji przed rekrutacją.
+
+  [Szczegółowa strategia publikacyjna](article.yaml), z priorytetami, punktacją i wymaganiami przed zgłoszeniem.
+
+  ## Czasopisma docelowe (stan: 2026-11-22)
+
+  1. **Psychological Research – Psychologische Forschung**, ISSN 0340-0727, eISSN 1430-2772, **70 pkt**. Cel główny przy rzetelnym zadaniu SART, analizie czasu wykonywania zadania i pomiarze powtarzanym.
+  2. **Current Psychology**, ISSN 1046-1310, eISSN 1936-4733, **70 pkt**. Alternatywa dla badania indywidualnych różnic w uwadze i zmęczeniu.
+
+
+  ## Kwalifikacja projektu (2026-12-23)
+
+  Manuskrypt 1.1.0 obejmuje cztery zweryfikowane źródła, formalny kontrast trendu ryzyka, 156 × 2000 replik syntetycznych i granice niekompletnych sesji. [Kod](analysis/sart_design.py), [wyniki](analysis/design_results.csv), [ROADMAP](article.yaml). Plan warunkowy: 140 sesji referencyjnych, 220 przy zbadanym scenariuszu niekorzystnym MCAR. Rezygnacje MNAR mogą uniemożliwić wniosek niezależnie od N. Bez badań ludzi i zamrożenia protokołu.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-FAT-P01
+    study_type: empirical
+    research_question: Czy prawdopodobieństwo błędu hamowania w próbach no-go zmienia się wraz z kolejnymi blokami?
+    hypotheses:
+    - id: H1
+      statement: W kolejnych blokach wzrośnie prawdopodobieństwo błędu komisji w próbach no-go.
+      status: proposed
+    - id: H2
+      statement: Subiektywne zmęczenie wzrośnie pomiędzy początkiem a końcem zadania.
+      status: proposed
+    - id: H3
+      statement: 'Eksploracyjnie: większy wzrost zmęczenia będzie związany z większym pogorszeniem wydajności, z uwzględnieniem odmiennego kierunku możliwego dla czasu reakcji.'
+      status: proposed
+    design:
+      type: Pomiary powtarzane w jednej sesji online; równoważne bloki SART oddzielone krótką oceną aktualnego zmęczenia.
+      unit_of_analysis: Blok prób no-go w obrębie uczestnika.
+      population: Młodzi dorośli w wieku 18–30 lat.
+      sample_size: null
+    outcomes:
+      primary:
+        name: Błąd komisji w próbach no-go
+        unit: 'marginalna różnica prawdopodobieństwa: nachylenie projekcji liniowej po sześciu blokach'
+        definition: Średnia po osobach z S_i=sum(w_j Y_ij/10), czas x_j=(j-1)/5, w_j=(x_j-średnia x)/sum kwadratów odchyleń; różnica blok 6 minus 1 jako wynik uzupełniający. Wybór prospektywny do odbioru, poprzedni GLMM jako wrażliwość.
+      secondary:
+      - name: Samoocena zmęczenia
+        unit: 0–10
+        definition: Sparowana różnica przed i po zadaniu; H2 warunkowo po H1.
+      - name: Pominięcia go, mediana i zmienność RT
+        unit: proporcja, ms, współczynnik względny
+        definition: Eksploracyjne; H3 wrażliwości z uwzględnieniem kontekstu snu, kofeiny i pory dnia.
+    analysis:
+      methods:
+      - 'Prospektywny wybór do odbioru: liniowy kontrast marginalnego ryzyka z uczestnikiem jako jednostką niezależną oraz dwustronny 95% PU t dla kompletnej trajektorii. GLMM z interceptem i, jeżeli identyfikowalny, losowym nachyleniem oraz kategorialny blok jako analiza wrażliwości. Nie dobierać modelu według istotności.'
+      - 'Kwalifikacja syntetyczna 156 konfiguracji × 2000 replik: warunkowe N=60,140,220 dla efektu 0,05; MNAR nie spełnia kryterium w zakresie do 260, nieadekwatność selekcji pełnych sesji. N niezatwierdzone.'
+      - Pilotaż 20 osób, 6 × 100 prób (10 no-go na blok); proponowane 250 ms bodziec i 900 ms maska, stała długość próby, 15 s ocena stanu, osobny trening; kwalifikacja aparatury i tolerancji przed zamrożeniem. Raport braków i granic skończonej próby; nie kodować braków jako sukcesu.
+      validation: Syntetyczna kwalifikacja kontrastu, nie walidacja empiryczna ani moc GLMM; analysis/design_results.csv, analiza kodu w analysis/sart_design.py. Oddzielny pilotaż, właściwe zgody i odbiór protokołu wymagane.
+  description: |
+    # Plan badania MSC-FAT-P01
+
+    Planowane badanie dynamiki zmęczenia poznawczego, efektywności uwagi podtrzymywanej i kontroli wykonawczej u młodych dorosłych. [Prospekt LaTeX](main.tex) zawiera cel, hipotezy, metodę, operacjonalizację, plan analiz i warunki etyczne. Wersja 1.1.0 proponuje marginalny kontrast trendu i zawiera syntetyczną kwalifikację w 156 konfiguracjach po 2000 replik: warunkowe N=140 (referencyjny), 220 (MCAR). Selektywne przerwanie sesji może unieważnić wnioskowanie, nawet przy zwiększaniu N. Aparatura, finalna liczebność oraz protokół wymagają odbioru przed pilotażem i rekrutacją. Nie przeprowadzono badania; brak danych, wyników, prerejestracji i potwierdzenia akceptacji etycznej.
+
+    Źródła i aktualny stan: [README](article.yaml) oraz [metadane](article.yaml). Niniejszy opis nie zastępuje źródłowego protokołu i nie stanowi jego zatwierdzenia.
+  provenance: |-
+    # Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
+    # Source protocol remains authoritative; null is not an approved value.
+dependencies:
+  tools:
+  - ref: SART
+    role: PROPOSED_TASK
+    contract_path: manuscripts/MSC-FAT-P01/main.tex
+    validation_status: NOT_VERIFIED
+    notes: Proposed research instrument or task; qualification and applicable permissions pending.
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-FAT-P01
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zastępuje źródłowego protokołu, nie zmienia statusu naukowego ani zgód. Przed realizacją uzgodnić aktualne Issues i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować prospekt main.tex, operacjonalizację zmęczenia i czasową dynamikę uwagi oraz kontroli wykonawczej. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PARTIAL: kwalifikacja dokumentacyjna, odbiór GO naukowego otwarty |
+    | T02 | Wybrać narzędzia i zaplanować model powtarzanych pomiarów, rozdzielając zmęczenie od praktyki; symulować moc. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | PARTIAL: kontrast i symulacja wykonane, walidacja aparatury/protokołu otwarta |
+    | T03 | Ustalić tolerancję sesji, pilotaż i zgodę etyczną; nie rozpoczynać akwizycji bez GO. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
+    | T04 | Oszacować trajektorie i niepewność oraz wrażliwość na kolejność, braki i kompromis szybkość–dokładność. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
+    | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
+
+    Następne zadanie: niezależny odbiór T01/T02 i uzgodnienie estymandu oraz wiarygodnych profili planowania przed zatwierdzeniem pilotażu i liczebności. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: Pilotaż 20, 6 bloków SART, trend czasu jako główny cel, 5 pp jako scenariusz planowania. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód; T01 do odbioru.
+
+
+    ## Kwalifikacja źródeł i metodologii 2026-12-23
+
+    | Źródło pierwotne | Lokalizator pełnego tekstu / metoda | Uzasadnione zastosowanie i ograniczenie |
+    | --- | --- | --- |
+    | Boksem et al. (2005), [DOI](https://doi.org/10.1016/j.cogbrainres.2005.04.011) | [PDF](https://www.boksem.nl/pdf/boksem2005cbr.pdf), §§2.1–2.3, wyniki i dyskusja | 17 osób, 3 h selekcji wzrokowej i EEG. Uzasadnia rozdzielenie zachowania i samooceny, nie efekt krótszego SART. |
+    | Robertson et al. (1997), [DOI](https://doi.org/10.1016/S0028-3932(97)00015-8) | [PDF](https://scienceofbehaviorchange.org/wp-content/uploads/2017/10/robertson_etal_1997-1.pdf), Experiment 1, Discussion, Fig. 2 | Rzadkie no-go; powiązanie błędów z wcześniejszym RT. Wariant online nie jest identyczną kwalifikacją. |
+    | Seli et al. (2013), [DOI](https://doi.org/10.3758/s13428-012-0266-1) | [PDF wydawcy](https://link.springer.com/content/pdf/10.3758%2Fs13428-012-0266-1.pdf), Method/Results | Manipulacja opóźnieniem odpowiedzi wpływa na komisje; nie przypisywać samych błędów wyłącznie uwadze. |
+    | Anwyl-Irvine et al. (2021), [DOI](https://doi.org/10.3758/s13428-020-01501-5) | [Pełny tekst wydawcy](https://link.springer.com/article/10.3758/s13428-020-01501-5), Methods/visual duration accuracy, response logging | Niezależny pomiar czasu w rozmaitych konfiguracjach; nie stanowi walidacji planowanego narzędzia. |
+
+    **Decyzja prospektywna:** zaproponowano prosty liniowy kontrast ryzyka jako główny estymand, GLMM jako wrażliwość. Zachowano H1–H3 i zakres populacji, bez zamrożenia lub awansu stanu. [Kod](analysis/sart_design.py), [wyniki](analysis/design_results.csv) i [testy](analysis/test_sart_design.py): 156 × 2000 replik, 6 testów, ziarno 20261223, Python 3.12.16/NumPy 2.3.5/SciPy 1.17.0. Wariant warunkowy 140 sesji (referencyjny), ochronny 220 (MCAR); przy MNAR brak rozwiązania przez wzrost N w testowanej siatce. Pilot pozostaje 20 osób, nie obejmuje danych używanych do dobierania efektu. Jest to kwalifikacja estymatora, nie dowód wykonania eksperymentu, diagnozy ani mocy GLMM. Wymagane: niezależna weryfikacja kodu i źródeł, odbiór estymandu, aparatury i walidacja procedury przed rekrutacją.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; trajektorie zmęczenia i wrażliwość na kolejność, braki i kompromis szybkość–dokładność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Analiza czasopism: MSC-FAT-P01
+
+    **Stan:** 2026-11-22. **Wersja:** 1.0.0. **Status:** selekcja wstępna, nie zgłoszono manuskryptu.
+
+    **Manuskrypt:** Dynamika zmęczenia poznawczego a efektywność uwagi podtrzymywanej i kontrola wykonawcza u młodych dorosłych.
+
+    | Priorytet | Czasopismo | ISSN / eISSN | Punkty wykazu 2024 | Ocena |
+    | --- | --- | --- | ---: | --- |
+    | 1, główny | Psychological Research – Psychologische Forschung | 0340-0727 / 1430-2772 | 70 | Wysoka zgodność z podstawowymi badaniami uwagi i kontroli wykonawczej; model hybrydowy |
+    | 2, równorzędny merytorycznie | Attention, Perception, & Psychophysics | 1943-3921 / 1943-393X | 70 | Bardzo wysoka zgodność przy mocnym paradygmacie SART, analizie wariancji RT i time-on-task |
+    | 3, ambitny | Journal of Experimental Psychology: Human Perception and Performance | 0096-1523 / 1939-1277 | 100 | Wymaga istotnego wkładu do wiedzy o procesach uwagowych, a nie jedynie opisowej korelacji ze zmęczeniem |
+    | 4, rezerwowy | Current Psychology | 1046-1310 / 1936-4733 | 70 | Wariant bardziej ogólnopsychologiczny |
+
+    ## Rekomendacja
+    **Psychological Research** pozostaje wyborem głównym. **Attention, Perception, & Psychophysics** jest bardzo dobrze dopasowane, jeśli wyniki będą dotyczyć szczegółowych mechanizmów uwagi, nie jedynie deklarowanego zmęczenia. Wariant **Journal of Experimental Psychology: Human Perception and Performance** (100 pkt) warto rozważyć dopiero przy solidnej replikacji lub wyraźnej nowości mechanistycznej.
+
+    ## Elementy wymagające dopracowania
+    - Zdecydować jednoznacznie: SART czy PVT. Proponowana analiza błędów komisji dotyczy SART, nie PVT.
+    - Oddzielić subiektywne zmęczenie od spadku sprawności, znudzenia i efektu uczenia.
+    - Zarejestrować hipotezy, główny wynik oraz strukturę modelu mieszanego.
+    - Uzasadnić długość bloków, częstość no-go i parametry przerw oraz ocenić wpływ urządzeń w pomiarze online.
+    - Rozważyć dodatkową próbę replikacyjną, jeżeli ambicją jest czasopismo za 100 pkt.
+
+    ## Dostępność i koszty
+    **Psychological Research** działa w modelu hybrydowym, a opłata Open Access zależy od wybranej ścieżki. Pozostałe koszty i ewentualne umowy instytucjonalne wymagają potwierdzenia w dniu zgłoszenia. Punktacja odnosi się do wykazu z 5 stycznia 2024 r.; ocena nie przesądza o wartości w roku przyszłej publikacji.
+
+    ## Źródła i zakres redakcyjny
+    - https://www.gov.pl/web/nauka/komunikat-ministra-nauki-z-dnia-05-stycznia-2024-r-w-sprawie-wykazu-czasopism-naukowych-i-recenzowanych-materialow-z-konferencji-miedzynarodowych
+    - https://link.springer.com/journal/426
+    - https://link.springer.com/journal/13414
+    - https://www.apa.org/journals/xhp
+    - https://www.listaministerialna.pl/dyscyplina/psychologia/
+
+    Wyniki i statusy redakcyjne nie są deklarowane; dokument służy przygotowaniu projektu badania.
+
+    ## Kontrola 2026-12-23
+
+    [Zakres](https://link.springer.com/journal/426/aims-and-scope) potwierdza dopasowanie podstawowych badań uwagi; model hybrydowy. [Instrukcje](https://link.springer.com/journal/426/submission-guidelines): abstrakt 150–250 słów, źródła edytowalne (Word; także LaTeX przy treści matematycznej), styl autor–rok i APA 7. Zachować warunkowy cel tylko po uzyskaniu odpowiedniego wkładu empirycznego i sprawdzeniu aktualnych wymogów przez autora. Zmiany generatywne nie są wyłącznie korektą językową; przed zgłoszeniem rozliczyć rzeczywisty zakres wykorzystania narzędzi zgodnie z polityką wydawcy. Nie zgłaszano.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-FAT-P01
+
+  ## 1.1.0 (2026-12-23)
+
+  Rozwinięto teorię, kontrast marginalny, plan SART, kontrolę pomiaru, braków i interpretacji. Wykonano 312 000 replik syntetycznych w 156 konfiguracjach; zaproponowano warunkowe N=140 lub 220, po odrębnym pilotażu. Bez zmiany zapisu stanu naukowego, zgód i dowodów empirycznych.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-FAT-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

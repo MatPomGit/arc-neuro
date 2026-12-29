@@ -7,6 +7,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from public_approvals import strict_json_loads
+from article_metadata import read_paper
 
 
 def validate(root=ROOT):
@@ -19,20 +20,22 @@ def validate(root=ROOT):
     programme = strict_json_loads((root / "program.json").read_text(encoding="utf-8"))
     for error in Draft202012Validator(program_schema, format_checker=FormatChecker()).iter_errors(programme):
         errors.append(f"program.json:{list(error.absolute_path)}: {error.message}")
-    paths = sorted((root / "manuscripts").glob("MSC-*/paper.json"))
+    paths = sorted({p.parent for pattern in ("MSC-*/paper.json", "MSC-*/article.yaml") for p in (root / "manuscripts").glob(pattern)})
     catalog = strict_json_loads((root / "manuscripts/catalog.json").read_text(encoding="utf-8"))
     expected = {p["id"] for p in catalog["papers"]}
-    if {p.parent.name for p in paths} != expected or len(expected) != len(catalog["papers"]):
+    if {p.name for p in paths} != expected or len(expected) != len(catalog["papers"]):
         errors.append("Metadata coverage differs from catalog")
     for path in paths:
         if path.is_symlink() or path.parent.is_symlink():
             errors.append(f"{path.relative_to(root)}: symlink denied")
             continue
         try:
-            record = strict_json_loads(path.read_text(encoding="utf-8"))
+            record = read_paper(path)
         except (ValueError, OSError) as exc:
             errors.append(f"{path.relative_to(root)}: {type(exc).__name__}")
             continue
+        if record.get("id") != path.name:
+            errors.append(f"{path.relative_to(root)}: identity mismatch")
         for error in validator.iter_errors(record):
             errors.append(f"{path.relative_to(root)}:{list(error.absolute_path)}: {error.message}")
     return errors, len(paths)

@@ -1,0 +1,181 @@
+schema_version: 1
+metadata:
+  id: MSC-STROKE-P02
+  title: Cyfrowe wspomaganie treningu zaniedbywania stronnego po udarze z wykorzystaniem eye trackingu
+  area: cognition
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-STROKE-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-STROKE-P02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-STROKE-P02: Cyfrowe wspomaganie treningu zaniedbywania stronnego po udarze z wykorzystaniem eye trackingu
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (MatPomGit).
+
+  Repozytorium kanoniczne: `MatPomGit/arc-neuro`. Status: `IDEA_HOLD`. Wersja koncepcji 0.1.0, 2026-12-16.
+
+  Czy wskazówki dostosowane do rozkładu spojrzenia poprawiają eksplorację przestrzeni względem wskazówek stałych u osób z zaniedbywaniem stronnym po udarze?
+
+  Rozdzielić zaniedbywanie stronne i ubytek pola widzenia; kwalifikacja kliniczna jest konieczna. Badanie uwagi przestrzennej, odrębne od treningu poznawczo-ruchowego VR w MSC-STROKE-P01.
+
+  [Manuskrypt](main.tex) · [Plan badania](article.yaml) · [Plan realizacji](article.yaml) · [Czasopisma](article.yaml).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-STROKE-P02
+    scientific_owner: Mateusz Pomianek
+    study_type: empirical
+    research_question: Czy wskazówki dostosowane do rozkładu spojrzenia poprawiają eksplorację przestrzeni względem wskazówek stałych u osób z zaniedbywaniem stronnym po udarze?
+    hypotheses:
+    - id: H1
+      statement: Adaptacyjne wskazówki zwiększają odsetek poprawnie odnalezionych celów w zaniedbywanej półprzestrzeni w niezależnej próbie bez wskazówek.
+      status: proposed
+    design:
+      type: Porównanie z wyrównaną liczbą zadań i wskazówek, kontrolą kolejności oraz niezależną próbą bez podpowiedzi. Wstępnie walidować kalibrację, jakość śledzenia i mapowanie pola widzenia.
+      unit_of_analysis: Osoba; próby wyszukiwania zagnieżdżone
+      population: Osoby po udarze z potwierdzonym klinicznie zaniedbywaniem stronnym
+      sample_size: null
+    outcomes:
+      primary:
+        name: Poprawne wykrywanie celów w zaniedbywanej półprzestrzeni bez wskazówek
+        unit: proporcja
+        definition: Liczba poprawnie wykrytych celów podzielona przez liczbę zaplanowanych celów w niezależnej próbie; osobno utrata śledzenia i niewykonanie próby.
+      secondary:
+      - name: Asymetria eksploracji, czas wykrywania i jakość sygnału gaze
+        unit: null
+        definition: Ustalić osobne definicje i sposób raportowania w protokole.
+    analysis:
+      methods:
+      - Analiza sparowanych zmian na poziomie osoby; kontrola asymetrii wyjściowej, jakości sygnału i braków. Decyzję o liczebności podjąć po pilotażu.
+      - 'Prospektywna kalibracja GLMM oraz analiza wrażliwości przy stałym progu: zob. study.md. Liczebność robocza, nie zatwierdzona.'
+      - 'E1.20: analiza wrażliwości z raportu autora; kryteria przedziałowe obliczone ponownie, pełna kwalifikacja wymaga pliku wynikowego. Szczegóły w study.md.'
+      validation: Potwierdzić wartość naukową, wykonalność, uprawnienia, kryteria odbioru i wymagane zgody przed zamrożeniem protokołu.
+  description: |
+    # Prospektywny plan badania: MSC-STROKE-P02
+
+    scientific_owner: Mateusz Pomianek (MatPomGit)
+
+    Status: IDEA_HOLD; protokół niezamrożony, brak wyników.
+
+    ## Pytanie badawcze
+
+    Czy wskazówki dostosowane do rozkładu spojrzenia poprawiają eksplorację przestrzeni względem wskazówek stałych u osób z zaniedbywaniem stronnym po udarze?
+
+    ## Hipoteza robocza H1
+
+    Adaptacyjne wskazówki zwiększają odsetek poprawnie odnalezionych celów w zaniedbywanej półprzestrzeni w niezależnej próbie bez wskazówek.
+
+    ## Projekt i populacja
+
+    Porównanie z wyrównaną liczbą zadań i wskazówek, kontrolą kolejności oraz niezależną próbą bez podpowiedzi. Wstępnie walidować kalibrację, jakość śledzenia i mapowanie pola widzenia.
+
+    Osoby po udarze z potwierdzonym klinicznie zaniedbywaniem stronnym
+
+    Jednostka analizy: Osoba; próby wyszukiwania zagnieżdżone. Kandydat na podstawie symulacji: 120 analizowalnych osób; 160 rekrutowanych przy 15% utraty i zaokrągleniu do 20, oddzielnie pilotaż 20. Nie jest to zatwierdzona liczebność.
+
+    ## Wskaźnik główny
+
+    Poprawne wykrywanie celów w zaniedbywanej półprzestrzeni bez wskazówek (proporcja). Liczba poprawnie wykrytych celów podzielona przez liczbę zaplanowanych celów w niezależnej próbie; osobno utrata śledzenia i niewykonanie próby.
+
+    ## Wskaźniki dodatkowe
+
+    Asymetria eksploracji, czas wykrywania i jakość sygnału gaze.
+
+    ## Analiza i ograniczenia
+
+    Analiza sparowanych zmian na poziomie osoby; kontrola asymetrii wyjściowej, jakości sygnału i braków. Decyzję o liczebności podjąć po pilotażu.
+
+    Rozdzielić zaniedbywanie stronne i ubytek pola widzenia; kwalifikacja kliniczna jest konieczna. Badanie uwagi przestrzennej, odrębne od treningu poznawczo-ruchowego VR w MSC-STROKE-P01.
+
+    Protokół i etyka: Niepotwierdzone; plan nie upoważnia do rekrutacji, pomiarów ani publikacji. Plan maszynowy: [study.yaml](article.yaml).
+
+    ## Kalibracja i analiza wrażliwości (SAP, wersja robocza)
+
+    Logistyczny GLMM z efektami losowymi osoby i bodźca oraz stałymi efektami warunku, okresu i trudności; test warunkowego kontrastu logitowego, osobno standaryzowana marginalna różnica prawdopodobieństw. Spośród 20 prób połowa dotyczy zaniedbywanej półprzestrzeni (pięć na warunek). Kodowanie referencyjne oznacza, że współczynnik warunku jest kontrastem po stronie zaniedbywanej; przewidziano interakcję warunku ze stroną. Generator nie odtwarza osobnego etapu transferu.
+
+    E1.18: N=120, moc 0.8813, empiryczny błąd I rodzaju 0.0527, próg 3.9422398634. 10000 replikacji na etap, trzy niezależne etapy. Liczebność robocza 160 + odrębny pilotaż 20. Dane pochodzą z raportu autora; SHA-256 źródła zgodny. Surowe checkpointy nie zostały niezależnie odtworzone.
+
+    Scenariusze E1.19: efekty 0,2 i 0,3, SD osób 1,1, SD bodźców 0,8, liczba prób 12/40, 15% braków prób MCAR, dodatkowo 10% awarii dla AGN oraz scenariusz łączny niekorzystny. Ocena niezależnych replikacji przy zamrożonym progu E1.18, przed ponowną kalibracją. Źródło wspólne: [kod i raport kalibracji](../../scripts/neurorehab). Protokół nadal niezamrożony.
+
+    ## Wyniki analizy wrażliwości E1.20
+
+    Raport autora z 19.12.2026: 9 scenariuszy, po 10000 replikacji pod H0 i H1. 3/9 spełnia oba kryteria na podstawie częstości i przedziałów Cloppera–Pearsona; brak pełnego JSON oznacza, że liczba nieudanych dopasowań i flagi kwalifikacji pozostają niepotwierdzone.
+
+    | Scenariusz | Błąd I rodzaju | Moc | Kryteria na podstawie CI |
+    | --- | ---: | ---: | --- |
+    | reference | 0.0545 | 0.8770 | PASS |
+    | effect_030 | 0.0594 | 0.6509 | Niespełnione |
+    | effect_020 | 0.0543 | 0.3447 | Niespełnione |
+    | person_sd_110 | 0.0556 | 0.8435 | Niespełnione |
+    | item_sd_080 | 0.0540 | 0.8517 | PASS |
+    | trials_12 | 0.0497 | 0.6770 | Niespełnione |
+    | trials_40 | 0.0568 | 0.9926 | Niespełnione |
+    | loss_015 | 0.0552 | 0.8209 | PASS |
+    | joint_adverse | 0.0489 | 0.3250 | Niespełnione |
+
+    Nie zmieniono roboczego N. Dalsza analiza obejmie 20 i 40 prób, efekty 0,3 i 0,2 oraz ponowną kalibrację na siatce N co 20. Należy odrębnie sprawdzić obciążenie i zmęczenie uczestników. Raport: [wyniki E1.20](../../scripts/neurorehab/sensitivity_e119_console.json).
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # MSC-STROKE-P02: plan realizacji
+
+    Status: IDEA_HOLD. Właściciel naukowy: Mateusz Pomianek. Kanoniczny opis: [study.md](article.yaml). Nie zebrano danych, nie zatwierdzono protokołu ani publikacji.
+
+    | Zadanie | Zależność | Status | Rezultat i kryterium odbioru | Dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | brak | NOT_RUN | Przegląd literatury i wykonalności dla pytania: Czy wskazówki dostosowane do rozkładu spojrzenia poprawiają eksplorację przestrzeni względem wskazówek stałych u osób z zaniedbywaniem stronnym po udarze? Wskazać rzeczywiste źródła, wkład i odrębność oraz uzasadnić GO/NO-GO. | Brak |
+    | T02 | T01 GO | NOT_RUN | Zamrozić warunki porównania, definicję wskaźnika głównego (Poprawne wykrywanie celów w zaniedbywanej półprzestrzeni bez wskazówek), plan analizy, liczebność lub liczbę replikacji, kryteria wyłączeń i bramki etyczne. Uzyskać właściwą decyzję właściciela. | [Wstępna kalibracja GLMM i SAP](article.yaml); [raport wrażliwości](article.yaml); potrzebne pełne metadane, optymalizacja projektu i decyzja właściciela |
+    | T03 | T02 | NOT_RUN | Przygotować minimalne narzędzie pomiarowe i sprawdzić poprawność, dostępność oraz mechanizm przerwania na danych syntetycznych. Odbiór: testy na przypiętej wersji. | Brak |
+    | T04 | T03 | NOT_RUN | Po wymaganych zgodach przeprowadzić pilotaż wykonalności i zaktualizować parametry przed badaniem głównym. Odbiór: kompletna ewidencja i kryteria protokołu. | Brak |
+    | T05 | T04 | NOT_RUN | Po zatwierdzeniu protokołu i rekrutacji zebrać dane, wykonać analizę i zredagować manuskrypt. Odbiór: odtwarzalne wyniki, rzetelne wnioski, przegląd i kompilacja PDF. | Brak |
+
+    Następne zadanie: T01 (audyt wartości naukowej i wykonalności). Nie rozpoczynać pomiarów ani publikacji w ramach tego etapu.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T05; kwalifikacja eye trackingu, bezpieczeństwa i pomiaru zaniedbywania; brak klinicznych roszczeń z samego systemu. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe
+
+    Nie ustalono. W T01 należy zweryfikować zakres, wymagania, koszty oraz typ artykułu. Zgłoszenie wymaga odrębnej decyzji autora i odpowiednich dowodów.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian
+
+  ## 0.1.0 (2026-12-16)
+
+  Utworzono koncepcję, pytanie badawcze, hipotezę, plan badania i metadane. Bez wyników.

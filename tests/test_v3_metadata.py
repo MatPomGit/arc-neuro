@@ -9,6 +9,9 @@ except ImportError:
     Draft202012Validator = None
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0,str(ROOT / "scripts"))
+from article_metadata import read_paper, read_document
 SCHEMA = json.loads((ROOT / "schemas/paper.v3.schema.json").read_text(encoding="utf-8"))
 CATALOG = json.loads((ROOT / "manuscripts/catalog.json").read_text(encoding="utf-8"))["papers"]
 
@@ -17,7 +20,7 @@ class V3MetadataTests(unittest.TestCase):
     def test_exact_record_coverage(self):
         expected = {p["id"] for p in CATALOG}
         self.assertEqual(len(expected), len(CATALOG))
-        actual = {p.parent.name for p in (ROOT / "manuscripts").glob("MSC-*/paper.json")}
+        actual = {p.parent.name for p in (ROOT / "manuscripts").glob("MSC-*/article.yaml")}
         self.assertEqual(actual, expected)
 
     def test_metadata_preserves_identity_and_source(self):
@@ -25,9 +28,9 @@ class V3MetadataTests(unittest.TestCase):
             ident = old["id"]
             with self.subTest(id=ident):
                 folder = ROOT / "manuscripts" / ident
-                path = folder / "paper.json"
+                path = folder / "article.yaml"
                 self.assertFalse(path.is_symlink())
-                record = json.loads(path.read_text(encoding="utf-8"))
+                record = read_paper(folder)
                 self.assertEqual(set(SCHEMA["required"]) - set(record), set())
                 self.assertEqual(set(record) - set(SCHEMA["properties"]), set())
                 for key in ("id", "title", "area"):
@@ -51,7 +54,7 @@ class V3MetadataTests(unittest.TestCase):
     def test_local_listing_flag_is_not_frozen(self):
         validator = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
         sample = next(record for paper in CATALOG
-                      if (record := json.loads((ROOT / paper["readme_path"]).with_name("paper.json").read_text(encoding="utf-8")))["owner"].get("mode") == "local")
+                      if (record := read_paper((ROOT / paper["readme_path"]).parent))["owner"].get("mode") == "local")
         for value in (False, True):
             self.assertTrue(validator.is_valid({**sample, "public_listing": value}))
         self.assertFalse(validator.is_valid({**sample, "public_listing": "true"}))
@@ -59,7 +62,7 @@ class V3MetadataTests(unittest.TestCase):
     @unittest.skipIf(Draft202012Validator is None, "Run in the existing schema CI environment")
     def test_publication_stage_requires_matching_evidence(self):
         validator = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
-        sample = json.loads((ROOT / CATALOG[0]["readme_path"]).with_name("paper.json").read_text(encoding="utf-8"))
+        sample = read_paper((ROOT / CATALOG[0]["readme_path"]).parent)
         sample["public_listing"] = False
         for stage, kind in (("submitted", "submission_receipt"),
                             ("accepted", "editorial_decision"),

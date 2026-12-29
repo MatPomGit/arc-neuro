@@ -1,0 +1,333 @@
+schema_version: 1
+metadata:
+  id: MSC-ADHD-P09
+  title: 'Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna'
+  area: ndd
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ADHD-P09/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ADHD-P09/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ADHD-P09 — Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `DEFER`; wykonano odrębną analizę metodologiczną na danych syntetycznych. Nie wykonano pomiaru sprzętowego ani badania klinicznego.
+
+  [Manuskrypt](main.tex) · [PDF](MSC-ADHD-P09.pdf) · [projekt](article.yaml) · [roadmap](article.yaml) · [cele publikacyjne](article.yaml).
+
+  **Wersja 0.3.0:** cztery deterministyczne kontrprzykłady, 476 konfiguracji maskowania (148 z dostępnością ≥90%), granice identyfikacji i osobne kryterium odbioru całego bloku. Utrata jednego z 25 epizodów mogła ukryć kontrast 1000 ms. 476/476 prawd w obliczonych granicach. 15 testów syntetycznych zaliczonych (11 replay i 4 nowe). Konfiguracje nie są częstościami populacyjnymi.
+
+  Odtworzenie (Python 3.12, standard library), z katalogu repozytorium:
+
+  ```bash
+  python -m unittest discover -s manuscripts/MSC-ADHD-P09/tests/synthetic -v
+  python manuscripts/MSC-ADHD-P09/analysis/selection_bounds.py > /tmp/selection-bounds.json
+  cmp /tmp/selection-bounds.json manuscripts/MSC-ADHD-P09/results/selection-bounds.json
+  ```
+
+  [Skrypt](analysis/selection_bounds.py) · [JSON](results/selection-bounds.json). Historyczny replay i empiryczny plan T02 pozostają odrębne; nie dokonano zamrożenia protokołu, zmiany zgód ani awansu statusu naukowego.
+
+  **Odbiór PDF:** 5 stron A4, Tectonic 0.17.0, BibLaTeX 3.17/Biber 2.17, styl APA; wszystkie 6 cytowań i odwołania rozwiązane. Weryfikacja wizualna 5/5 stron, polskie znaki poprawne, brak przepełnień i brakujących glifów; jedynie ostrzeżenie o przestarzałej komendzie stylu APA. SHA-256 PDF: `68c6c3beee569133786d89ab49e1cb90680e74e9c99aeafdf1e3e146f5d15e10`. Kompilacja: `tectonic --keep-logs --keep-intermediates main.tex` z Biber 2.17 na PATH lub standardowy LaTeX/Biber. LaTeX jest źródłem kanonicznym. Nie deklarowano gotowości do zgłoszenia.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ADHD-P09
+    study_type: methods
+    research_question: Czy rozbieżność równoczesnych pomiarów T_rec tego samego epizodu wzrasta w kontekście mobilnym z rozproszeniami względem kontrolowanego?
+    hypotheses:
+    - id: H1
+      statement: Bezwzględna różnica czasu wznowienia wyznaczanego na dwóch urządzeniach będzie większa podczas sesji mobilnej z rozproszeniami niż w sesji o kontrolowanej pozycji i oświetleniu.
+      status: proposed
+    design:
+      type: 'Powtarzane pomiary: te same dwa tory w obu kontekstach u tych samych uczestników, wspólny epizod i skala czasu, zrównoważona kolejność; szczegóły w study.md.'
+      unit_of_analysis: para obserwowanych ważnych czasów w epizodzie, z grupowaniem według uczestnika
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: różnica między kontekstami w medianie bezwzględnych rozbieżności czasów wznowienia
+        unit: ms
+        definition: D=M_1-M_0, M_c ważona mediana |T_B-T_A|; równa masa uczestników mających ważne obserwowane pary w obu kontekstach, równe wagi par w obrębie uczestnika i kontekstu.
+      secondary:
+      - name: Podpisana rozbieżność i granice zgodności
+        unit: ms
+        definition: 'T_B-T_A: ważona średnia oraz kwantyle 0,025 i 0,975 osobno w kontekstach.'
+      - name: Zgodność w marginesie
+        unit: proporcja
+        definition: P(|T_B-T_A| <= e), roboczo e=500 ms; stabilność D względem m=250 ms, progi niezatwierdzone.
+      - name: Dostępność i rozbieżność statusów
+        unit: proporcja
+        definition: Pełne mianowniki kwalifikowanych epizodów, statusy obu torów i udział ważnych par; osobno cenzorowanie, brak/nieważność i STOP (niezależna flaga także po powrocie).
+      - name: Granice pełnego syntetycznego śladu
+        unit: null
+        definition: Oddzielny skończony estymand D* przy potencjalnie obserwowanych czasach; ważone mediany granic l/u, granice udziału w e; enumeracja maskowania bez wag probabilistycznych.
+    analysis:
+      methods:
+      - Ważone kwantyle jako odwrotność ECDF; różnica D, 5000 replikacji bootstrapu blokowego uczestników, ziarno 20261202, dwustronny 95% CI; brak rozstrzygnięcia H1 i stabilności przy n<2 lub degeneracji rozkładu D; zerowa szerokość odpowiedniego CI blokuje decyzję.
+      - Ważona średnia różnic, empiryczne granice zgodności, wykres Bland–Altman; udział w e jako średnia udziałów uczestników, 95% CI Hoeffdinga z r=sqrt(log(40)/(2*n)) przy n>=2 i niezależnych reprezentatywnych blokach; dolna granica >=0,95 w obu kontekstach.
+      - 'Stabilność ważnych par: niezdegenerowany 90% CI D wewnątrz (-m,m), absolutna zgodność w obu kontekstach oraz bramki dostępności i klasyfikacji; nie jest to dowód wymienności całych systemów.'
+      - Brak imputacji czasów; osobne statusy i pełne mianowniki; analiza wrażliwości zgodnie ze study.md.
+      validation: 'T03: wspólny syntetyczny horyzont 20000 ms, siatka 1000 ms, 3 aktualizacje stabilności, ostatnie potwierdzalne wejście 18000 ms. Perturbacje próbkowania na wspólnej siatce; zmianę definicji badać oddzielnie. Kandydackie e=500 ms, m=250 ms, dostępność dwóch ważnych statusów >=0,90 kwalifikowanych epizodów i rozbieżność obserwowany/cenzorowany <=0,05 par z ważnymi statusami w każdym kontekście (zerowy mianownik nie spełnia bramki). T04: fizyczna kwalifikacja, uzasadnienie progów, N i zgody. Kanoniczne szczegóły: study.md.'
+  description: |
+    # MSC-ADHD-P09: Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna
+
+    **Program:** `arc-neuro` · **obszar:** `psychometrics` · **rodzaj:** `IDEA` · **etap źródłowy:** `DEFER`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna.
+
+    - **Proponowany wynik główny:** różnica median bezwzględnych rozbieżności dwóch pomiarów T_rec między kontekstami (ms), zgodnie z T02 poniżej.
+    - **Zakres i odrębność:** audyt T01 GO dokumentacyjne, z ograniczeniami opisanymi w ROADMAP.md.
+    - **Metodologia:** propozycja T02 poniżej; bez zamrożenia protokołu, potwierdzenia sprzętu i wyników.
+    - **Powiązane MSC:** `MSC-ADHD-P01`, `MSC-ADHD-P04`.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-regulation-mobile`** (`APP-ARC-02`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; repozytorium istnieje; prototyp inżynierski, participant readiness false. Budowa i kwalifikacja urządzeń niepotwierdzone.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: istniejąca biblioteka JVM, eksperymentalne API 0.1.0; zależność zadeklarowana w Gradle aplikacji, wykonanie i zgodność wyników niepotwierdzone.
+    - **`lib-events`**: istniejąca biblioteka Python, eksperymentalne API 0.1.0; możliwa walidacja offline, integracja z aplikacją niepotwierdzona.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Istnienie repozytoriów i zadeklarowane interfejsy nie są dowodem działającej integracji ani gotowości badawczej. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## T02. Specyfikacja pomiaru i plan analizy
+
+    Wersja robocza 0.2.1, 2026-12-02. Właściciel naukowy: Mateusz Pomianek. Dokument jest propozycją metodologiczną, nie zamrożonym protokołem. Dowody i ograniczenia nowości: [ROADMAP.md](article.yaml). Formalny skrót: [study.yaml](article.yaml); opis do manuskryptu: [main.tex](main.tex).
+
+    ### Projekt i operacjonalizacja
+
+    Pytanie H1 pozostaje zgodne z manuskryptem: czy bezwzględna rozbieżność dwóch pomiarów czasu recovery jest większa w kontekście mobilnym z rozproszeniami niż w kontrolowanym? W obu warunkach A i B to te same dwa urządzenia lub tory pomiarowe, mierzące ten sam epizod i tę samą operacyjnie zdefiniowaną wielkość, a nie dwie oddzielne odpowiedzi uczestnika. Kontekst C=0: kontrolowana pozycja i oświetlenie, C=1: warunek mobilny z rozproszeniami; w T04 zdefiniować fizyczne warunki bez utożsamiania mobilności z samym typem sprzętu. Planowane dwa warunki u tych samych uczestników, z równoważoną kolejnością sesji i porównywalną liczbą zaplanowanych okazji, regułą zadania i obciążeniem. Nie interpretować kontrastu jako izolowanego efektu rozproszeń. Populacja, N, urządzenia, wersje i liczba prób do kwalifikacji T04; nie przesądzać ich na podstawie symulacji.
+
+    Zgodnie z [kontraktem P01](../MSC-ADHD-P01/contracts/docs/telemetry_specification.md), T_rec = t_entry - t_monitor, w ms, gdzie t_monitor oznacza początek RECOVERY_MONITORING, t_entry pierwsze wejście w sekwencję spełniającą kryterium stabilnego powrotu, retrospektywnie potwierdzone. Czas potwierdzenia zapisywać oddzielnie. Wspólna definicja cech, referencji właściwej regule zadania, progu i liczby wymaganych aktualizacji; nie mieszać wejścia z potwierdzeniem ani T_rec z T_total. Oba tory stosują tę samą zamrożoną regułę, niekoniecznie te same dane wejściowe. W T03 można wykorzystać wyłącznie syntetyczne parametry P01 (aktualizacja 1000 ms, 20 obserwacji/20000 ms, trzy aktualizacje stabilności); nie są to zatwierdzone parametry badania. W rzeczywistym pomiarze wyrównać okno obserwacji i możliwość potwierdzenia wejścia przed jego końcem; nie dopuścić look-ahead poza wspólnym horyzontem. Dla T03 roboczy wspólny horyzont H=20000 ms od monitorowania, wspólne końce aktualizacji 1000, 2000, ..., 20000 ms, trzy kolejne kwalifikujące aktualizacje (2000 ms między pierwszą i ostatnią); najpóźniejsze potwierdzalne wejście 18000 ms. Nie przedłużać horyzontu w jednym torze. Perturbacje częstotliwości próbkowania rekonstruują wynik na wspólnej siatce. Jeżeli zmienia się kadencja oceny lub czas stabilności, oznaczyć odrębny eksperyment zmiany definicji, nie błąd zegara.
+
+    Identyfikator pary: uczestnik, sesja, epizod, kontekst; przypisanie obu torów jeden do jednego przed analizą, nie przez dopasowanie najbliższego wyniku. Monotoniczne zegary mapowane do wspólnej skali z niezależnych kotwic; kalibracja i walidacja na rozłącznych kotwicach. Nie korygować przesunięć na podstawie analizowanych czasów recovery. Odczyt zegara aplikacji nie dowodzi fizycznej dokładności. T03 bada model offsetu, dryfu, jitteru i luk; T04 kwalifikuje fizyczne tory. EEG i zachowanie nie są automatycznie wymiennymi konstruktami. Niezależna referencja zdarzeń potrzebna do oceny trafności, nie do obliczenia samej zgodności A/B.
+
+    ### Estymand i analiza
+
+    Dla ważnej pary dwóch obserwowanych czasów w epizodzie j uczestnika i i kontekście c: d_ijc = T_B - T_A, a_ijc = |d_ijc|. Znaki zawsze B minus A. Populacja analityczna kontrastu obejmuje uczestników z co najmniej jedną ważną parą obserwowanych czasów w obu kontekstach. W każdym kontekście każdemu takiemu uczestnikowi przypisuje się równą masę, a jego ważnym parom równą część tej masy. Mediana M_c to najmniejsze a, dla którego ważona dystrybuanta osiąga 0,5. Estymand główny: D = M_1 - M_0 (ms), warunkowy względem wspólnej populacji z obserwowanymi ważnymi parami, a nie wszystkich epizodów ani pełnej populacji klinicznej. H1: D > 0. Estymator wprost z ważonych median; nie zastępować różnicą median czasów A i B ani medianą indywidualnych kontrastów.
+
+    Przedział ufności 95% metodą percentylową bootstrapu uczestników (5000 replikacji, ziarno 20261202 jako ustawienie reprodukowalności); losować całe bloki uczestnika z obu kontekstów, wielokrotne wylosowanie liczyć jako osobne bloki. Raportować liczbę osób, par, replikacji nieestymowalnych i ograniczenia przy małej próbie; przy mniej niż dwóch osobach w populacji analitycznej nie raportować CI ani rozstrzygnięcia H1. Jeśli rozkład bootstrapowy D jest stały, raportować degenerację i nie wydawać rozstrzygnięcia H1 ani stabilności; również przy niestałym rozkładzie zerowa szerokość CI95 blokuje H1, a zerowa szerokość CI90 blokuje stabilność; T03 oceni zachowanie w małych i dyskretnych próbach, T04 ustali wymaganą liczebność oraz potwierdzi przydatność CI przed badaniem. H1 uzyskuje wsparcie, gdy dolna granica dwustronnego 95% CI D jest dodatnia; w przeciwnym razie brak rozstrzygającego wsparcia, a nie dowód braku efektu. Analizy dodatkowe opisowe, bez kolejnych testów potwierdzających. Analiza wrażliwości: nieważone pary (inny rozkład docelowy), osobno czas potwierdzenia, wspólny podzbiór o wysokiej jakości określonej przed analizą, straty par i wrażliwość na kolejność sesji.
+
+    W każdym kontekście raportować także średnią podpisaną różnicę d (obciążenie kierunkowe), medianę a, empiryczne kwantyle 2,5% i 97,5% d jako nieparametryczne granice zgodności oraz wykres różnicy względem średniej obu czasów (Bland–Altman). Te same wagi i bootstrap blokowy dla średniej i kwantyli; wszystkie kwantyle definiuje odwrotność ważonej dystrybuanty empirycznej (najmniejsza wartość z dystrybuantą co najmniej p). Kwantyle opisują rozkład par w tej populacji, nie CI średniej. Sprawdzić zależność rozbieżności od wielkości czasu. Korelacja nie jest miarą wymienności. Dodatkowo pokazać wyniki wszystkich dostępnych ważnych par w każdym kontekście, jasno odróżniając tę populację od głównego kontrastu.
+
+    ### Robocza tolerancja i reguły decyzji
+
+    Dla T03 przyjąć kandydacki margines bezwzględny e=500 ms (połowa syntetycznej aktualizacji P01 1000 ms) oraz kandydacki margines zmiany mediany m=250 ms (połowa e). To budżety projektowe do testów, nie wartości kliniczne ani zwalidowane progi. Ustalenie tolerancji dla właściwego badania wymaga uzasadnienia wobec zamrożonej rozdzielczości i skutków błędu dla decyzji pomiarowej, przed akwizycją danych wynikowych; nie przyjmować automatycznie 1000 ms jako fizycznej kadencji P01. W T03 sprawdzić wrażliwość dla e=250/500/1000 ms oraz m=125/250/500 ms.
+
+    Operacyjna zgodność w kontekście: P(a <= e) co najmniej 0,95 w populacji ważnych obserwowanych par. Estymator p_hat to średnia udziałów zgodnych par u n niezależnych uczestników wspólnej populacji (każdy udział w [0,1]); zachowuje równe wagi, a granica e jest włączona. Dla n >= 2 użyć konserwatywnego 95% CI Hoeffdinga: [max(0,p_hat-r), min(1,p_hat+r)], r=sqrt(log(40)/(2*n)). Założenie: niezależne, reprezentatywnie dobrane bloki uczestników z docelowej populacji warunkowej; bez tego brak inferencji. Bootstrap udziału może być tylko opisowy. Dolna granica, nie sam p_hat, musi wynosić co najmniej 0,95 w obu kontekstach; przy wszystkich sukcesach granica nadal jest niższa od 1. Stabilność czasów w ważnych parach: niedegenerujący się 90% CI D w całości wewnątrz (-m,m), absolutna zgodność w obu kontekstach oraz spełnienie roboczych kryteriów dostępności i zgodności klasyfikacji poniżej. Nie jest to dowód wymienności całych systemów; jej rozstrzygnięcie odroczono do kwalifikacji T04. Kryteria te opisują różne aspekty od H1; brak rozstrzygnięcia H1 nie dowodzi stabilności. Przed badaniem zatwierdzić marginesy, kryteria dostępności i liczebność na podstawie kalibracji oraz precyzji; do tego czasu żadnej deklaracji niezmienniczości. To nie jest psychometryczna inwariancja modelu latentnego.
+
+    ### Braki, jakość i mianowniki
+
+    Dla każdej zaplanowanej okazji rejestrować odrębnie: niewykonana, wykonana lecz niekwalifikowana, kwalifikowany epizod, status obu urządzeń (obserwowany ważny czas, prawidłowe cenzorowanie, nieważny/brak, przerwanie bezpieczeństwa). Pełny ważny wspólny horyzont bez potwierdzonego powrotu to cenzorowanie; luka mogąca ukryć wcześniejszy powrót, błędna synchronizacja, duplikat, niezgodna wersja reguły lub utrata telemetrii to brak/nieważność, nie cenzorowanie. STOP przed ustaleniem wyniku nie jest zwykłym brakiem MAR ani automatycznym niepowodzeniem; raportować odrębnie. STOP zapisywać jako niezależną flagę także po ważnym obserwowanym powrocie, którego nie unieważnia sam późniejszy STOP. Nie podstawiać horyzontu za cenzorowany czas.
+
+    W obu kontekstach podać liczbę osób i okazji, kwalifikowanych epizodów, wszystkie kombinacje statusów A/B, odsetek jednostronnego i obustronnego braku, udział par z dwoma ważnymi statusami (obserwowane lub prawidłowo cenzorowane), udział par z dwoma obserwowanymi czasami i liczbę osób wyłączonych z głównego kontrastu. Dodatkowo rozbieżność klasyfikacji powrotu/cenzorowania przy wspólnym horyzoncie wśród par z ważnymi statusami. Nie traktować niewykonanych okazji jako braków urządzenia. Kandydackie bramki opisowe, osobno w każdym kontekście: dostępność dwóch ważnych statusów co najmniej 90% kwalifikowanych epizodów i rozbieżność obserwowany/cenzorowany najwyżej 5% par z dwoma ważnymi statusami. Przy zerowym mianowniku bramka nieocenialna i nie jest spełniona. Nie mylić dostępności z odsetkiem odzyskania. Przed badaniem zatwierdzić progi, reguły niepewności i sposób oceny pełnej wymienności. Gdy brak ważnych par lub wspólnej populacji, D nieestymowalne. Nie imputować czasów ani zakładać MAR w analizie głównej. Selektywne braki ograniczają zakres wniosków; w T03 perturbacje i jawny scenariusz selekcji, w T05 analiza wrażliwości względem rozkładu brakujących par, bez deklaracji identyfikacji pełnego efektu.
+
+    T03 ma testować deterministyczne parowanie i wagi, znany efekt kontekstu i przypadek zerowy, odrębne marginesy, offset/dryf/jitter, zmianę częstotliwości aktualizacji, luki, cenzorowanie i braki jednostronne oraz brak wspólnej populacji. Dodać przypadki wszystkich zgodnych par (CI Hoeffdinga nie może być [1,1]), granicy tolerancji, małego n, zdegenerowanego bootstrapu D, bramki rozbieżności statusów i STOP po powrocie. Wyłącznie syntetyczne dane. T04: fizyczna kwalifikacja obu torów, zamrożenie progów, protokół i wymagane zgody z [#45](https://github.com/MatPomGit/arc-neuro/issues/45). T05: analiza po właściwej bramce. Nie uruchamiać rekrutacji, pomiarów ani publikacji. P04 pozostaje UNAVAILABLE; nie deklarować samodzielności publikacji bez rozstrzygnięcia nakładania zakresów.
+
+    ## T03: syntetyczny replay (0.1.1)
+
+    Kod: [analysis/replay.py](analysis/replay.py), [konfiguracja](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py). Uruchom z katalogu repozytorium (Python >=3.10, biblioteka standardowa):
+
+    ```sh
+    python -m unittest discover -s manuscripts/MSC-ADHD-P09/tests/synthetic -v
+    python manuscripts/MSC-ADHD-P09/analysis/replay.py > /tmp/p09-replay.json
+    ```
+
+    Replay importuje parametry przykładowego kontraktu P01 z jego pliku JSON, sprawdza ich zgodność z T02 i zwraca SHA-256 źródła. Nie implementuje ponownie sterownika gry ani walidatora S02; wejściem jest syntetyczna trajektoria już obliczonego q. Kod referencyjny S02 nie był dostępny pod ścieżką opisaną w manuskrypcie; zgodność z pełnym schematem zdarzeń nie jest potwierdzona. Dwa tory obserwują tę samą trajektorię; scenariusz opóźnienia symuluje błąd pomiaru B, nie zmianę zachowania. Rekonstrukcja stosuje ostatnią próbkę w budżecie wieku na wspólnej siatce, bez look-ahead; fizyczny czas próbki jest syntetycznym oracle, niedostępnym jako taki w rzeczywistym urządzeniu; kotwice kalibracyjne i kontrolne są rozłączne. Budżet wieku próbki 350 ms i pozostałość synchronizacji 100 ms to wyłącznie kandydackie ustawienia symulacji. Model zegara jest afiniczny, nie dowodzi fizycznej dokładności.
+
+    Raport JSON zawiera pełne mianowniki, statusy, kontrast, CI, pary do wykresu zgodności, wrażliwość e oraz m (m wyłącznie warunek CI, nie pełna bramka), flagi zerowej szerokości CI95/CI90 i jawne nierozstrzygnięcie przy degeneracji. Adapter syntetyczny odrzuca czasy poza wspólną siatką, niezgodne potwierdzenia i STOP bez flagi. Zestaw 13 scenariuszy jest techniczny, nie jest dowodem trafności, mocy ani liczebności badania. Parametry i wyniki nie są progami empirycznymi. Dowody wykonania E2 i E4: [T03_REPLAY.md](results/T03_REPLAY.md). Bez danych uczestników.
+
+    ## T04: wykonalność
+
+    [Raport wykonalności i protokół kwalifikacji](results/T04_FEASIBILITY.md). Odczytano aktualne źródła trzech komponentów; potwierdzono deklarację zależności lib-adapt, nie wykonanie na urządzeniu. ST-07, niezależna referencja, fizyczne bramki i zgody pozostają niepotwierdzone. Raport dokumentacyjny nie jest zgodą na pomiar ani nie odblokowuje T05. Obliczenie n>=738 dla konserwatywnej bramki Hoeffdinga przy wszystkich sukcesach jest ograniczeniem wykonalności, nie docelowym N. H1 i plan T02 bez zmian.
+
+    ### Rozszerzenie syntetyczne: pełny ślad a kompletne pary
+
+    [selection_bounds.py](analysis/selection_bounds.py) oraz [wyniki](results/selection-bounds.json): cztery skończone przykłady, analiza ważąca cały hipotetyczny zbiór potencjalnie obserwowanych epizodów i granice monotonicznych kwantyli/udziałów. Sytuacja nie obejmuje prawidłowo cenzorowanych epizodów; nie zastępuje estymandu T02. W osobnej kwalifikacji technicznej binarny sukces całego z góry zdefiniowanego niezależnego bloku może mieć jednostronną dokładną granicę 95% po 59/59 sukcesach. To ilustracja innej jednostki i estymandu, nie zamrożony protokół ani zalecenie doboru ludzi.
+
+    Dalsza enumeracja 0.3.0: wszystkie odrębne konfiguracje \(d=0..25\), \(m=0..5\) i liczba zamaskowanych rozbieżności \(x\) z zakresu dopuszczalnego. 476 przypadków, nie losowa próba z populacji; wszystkie wartości prawdy w granicach. Dla dostępności ≥90%: 148 konfiguracji, 2 ukrycia i 1 zawyżenie mediany, 4 pozorne przekroczenia punktowej zgodności. Nie przyjmować tych proporcji jako rzeczywistej częstości błędów.
+  provenance: '# Skrót projektu T02, wersja 0.2.1; kanoniczny opis: study.md. Null oznacza parametr nieustalony.'
+dependencies:
+  tools:
+  - ref: app-regulation-mobile
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-ADHD-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP: MSC-ADHD-P09. Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna
+
+    ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Zależności: [MSC-ADHD-P05](../MSC-ADHD-P05/article.yaml), [plan programu](../../ROADMAP.md#adhd). Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P09 | Macierz dowodów i GO/NO-GO | brak | GO |
+    | T02 | Zdefiniować niezmienniczość recovery między urządzeniami i kontekstami oraz dopuszczalny błąd. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
+    | T03 | Przygotować wspólny replay i testy perturbacji częstotliwości, jakości oraz synchronizacji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
+    | T04 | Oddzielnie kwalifikować każde urządzenie; po zgodach porównać sparowane warunki. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | GO |
+    | T05 | Ocenić zgodność i granice generalizacji, nie utożsamiać korelacji ze zgodnością. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: T05 po kwalifikacji, zgodach i danych; cykl zakończony. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## T01: audyt wykonalności i odrębności (2026-12-02)
+
+    Właściciel naukowy: Mateusz Pomianek. IDEA / DEFER pozostaje bez zmian. Ryzyko R1 dokumentacyjne. Base main: 13a51a9e9018313f85d8d7fdb938a6e1acff3009; źródła repozytorium odczytano na HEAD PR #112 a18abd5732875c35c0ea308787837175491994f8. Odczyt katalogu, AGENTS.md, dokumentacji programu, study.md, study.yaml i main.tex potwierdzony. W study.md wynik nieokreślony, ale main.tex i study.yaml zawierają roboczy kontrast median bezwzględnych rozbieżności czasu wznowienia między kontekstami; T02 ma usunąć rozbieżność opisów, nie zmieniać H1 bez uzasadnienia.
+
+    ### Macierz dowodów literaturowych
+
+    E3/E4, 02.12.2026: ponowna celowana weryfikacja 10 rekordów i jednego dodatkowego precedensu. Zapytania: identyfikatory PMID/DOI poniżej, autorzy i tytuły, "contextualized cognition". PubMed, strony wydawców i rekordy instytucjonalne; metadane, abstrakty i dostępne fragmenty. Brak pełnego logu wyszukiwania E2; nie przypisuje się mu wstecz weryfikacji E3/E4. Nie jest to przegląd systematyczny.
+
+    | Źródło | Dowód i znaczenie dla P09 |
+    | --- | --- |
+    | [Bland i Altman (1986)](https://pubmed.ncbi.nlm.nih.gov/2868172/), źródło już cytowane | Zgodność to różnice pomiarów, nie korelacja. |
+    | [Bland i Altman (2007)](https://pubmed.ncbi.nlm.nih.gov/17613642/) | Powtarzane pary u tych samych osób wymagają uwzględnienia zależności; nie traktować epizodów jako niezależnych osób. |
+    | [Bridges i in. (2020)](https://doi.org/10.7717/peerj.9414) | Zewnętrzny pomiar dokładności czasu platform eksperymentalnych; sam zegar aplikacji nie wystarcza do fizycznej kalibracji. |
+    | [Anwyl-Irvine i in. (2021)](https://doi.org/10.3758/s13428-020-01501-5) | Dokładność i precyzja różnią się zależnie od konfiguracji platformy, przeglądarki i systemu. |
+    | [Pronk i in. (2020)](https://pubmed.ncbi.nlm.nih.gov/31823223/) | Benchmark czasu na ekranach dotykowych i klawiaturach; błąd zależy od konfiguracji. |
+    | [Nicosia i in. (2023; online 2022)](https://doi.org/10.3758/s13428-022-01925-1) | Bezpośredni precedens techniczny: 26 smartfonów, Android/iOS, łączna latencja 35–140 ms; sama ocena opóźnień BYOD nie stanowi nowości. |
+    | [Passell i in. (2021)](https://pubmed.ncbi.nlm.nih.gov/33954913/) | Wolniejsze czasy na urządzeniach mobilnych w porównaniach obserwacyjnych; nie oddzielają całkowicie urządzenia od doboru osób. |
+    | [Sliwinski i in. (2018; online 2016)](https://pubmed.ncbi.nlm.nih.gov/27084835/) | N=219, powtarzane zadania mobilne; rzetelność między osobami i wewnątrz osób to różne wielkości, nie dowód wymienności dwóch urządzeń. |
+    | [Cognitive EMA (2023)](https://doi.org/10.2196/45028) | Przerwania wiązały się silniej z dokładnością niż z czasem reakcji; związki nie dowodzą przyczynowości. |
+    | [ANAM UltraMobile (2025, wydanie)](https://pubmed.ncbi.nlm.nih.gov/39271299/) | Dokładność czasu reakcji na tabletach: kolejny bliski precedens kwalifikacji urządzeń, nie walidacja recovery. |
+    | [Contextualized cognition (2026; online 2025)](https://doi.org/10.1080/13854046.2025.2534720) | 190 dorosłych, EMA 14 dni; związki kontekstu z wykonaniem, nie zgodność równoczesnych pomiarów recovery. |
+
+    Wniosek: nie wykazano pierwszeństwa. Potencjalnie odrębny wkład to ilościowe oszacowanie, jak kontekst zmienia zgodność dwóch pomiarów tego samego epizodu powrotu do celu, a nie kolejny benchmark opóźnień, korelacja czasów ani dowód kliniczny.
+
+    ### Macierz odrębności i wykonalności
+
+    | Źródło | Ustalenie |
+    | --- | --- |
+    | [P01: BYOD](../MSC-ADHD-P01/contracts/docs/byod_cross_device_benchmark_protocol.md), [telemetria](../MSC-ADHD-P01/contracts/docs/telemetry_specification.md) | P01 już obejmuje benchmark techniczny, deterministyczny replay i kwalifikację kontekstu. P09 korzysta z tych kontraktów, nie duplikuje ich. P01 rozróżnia T_pre, T_rec i T_total, czas wejścia i potwierdzenia, brak, nieważność oraz cenzorowanie. |
+    | [P05](../MSC-ADHD-P05/article.yaml) | T1/T2 PARTIAL, T3 LOCAL_TESTED na wcześniejszej rewizji, brak sprzętowego GO, nierozstrzygnięte okna i synchronizacja. P05 dotyczy estymatora EEG, P09 zgodności między urządzeniami; nie zakładać, że EEG jest referencją prawdy. |
+    | P04 | Wskazany w study.md, odczyt study.md i main.tex na HEAD zwrócił 404; brak wpisu P04 w katalogu i brak wyników wyszukiwania Issues dla MSC-ADHD-P04 w E4. Odrębność UNAVAILABLE, nie zakładać nieistnienia pracy. |
+    | [S02](../MSC-ADHD-S02/main.tex), [P10](../MSC-ADHD-P10/main.tex), [R01](../MSC-ADHD-R01/main.tex) | Schemat i replay, estymacja przy cenzorowaniu oraz przegląd miar są komplementarne. Nie powielać tych wyników jako samodzielnej nowości P09. |
+    | [P07](../MSC-ADHD-P07/article.yaml), [P08](../MSC-ADHD-P08/article.yaml) | Efekt podpowiedzi i odroczony transfer to inne pytania; wspólny materiał nie jest niezależną replikacją. |
+    | [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex) | ST-07 NOT_VERIFIED; aktualny stan komponentów w raporcie T04. Sprzęt, niezależna referencja, dane, N i zamrożony protokół niepotwierdzone. |
+    | [#45](https://github.com/MatPomGit/arc-neuro/issues/45) | Otwarte; brak potwierdzenia etyki, zgód, ochrony danych i bezpieczeństwa. NO-GO dla rekrutacji i akwizycji. |
+
+    ### Decyzja T01
+
+    IDEA / DEFER; NO-GO dla pomiarów i publikacji. Metody: [study.md](article.yaml). Odrębność P01/P04 do rozstrzygnięcia przed publikacją.
+
+    T01: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146295431), [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146334375). F01–F04 PASS dokumentacyjne na HEAD b6f27dea920e0f3730735532c35df7ce63c1de38. P04 UNAVAILABLE. audit-live NOT_RUN; CI HEAD i merge oraz odbiór PR wymagane.
+
+    ## T02 (2026-12-02)
+
+    Projekt T02: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex). H1 bez zmian; ważone mediany, bootstrap, marginesy 500/250 ms i statusy braków. R1 dokumentacyjne, przyszła analiza R2. Brak zatwierdzenia progów, sprzętu, N i zgód. Kontrola statyczna PASS.
+
+    E4 T02: [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146425108). F01–F03: Hoeffding, wspólny horyzont 20000 ms, bramki 90%/5%, flaga STOP, kontrola degeneracji D, wersja 0.2.1.
+
+    E5 T02: [odbiór](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146467386) na HEAD 26aa668a756cce434df5e576bf16d02a61590870. F01–F03 PASS dokumentacyjne; T02 GO. Hoeffding przy wszystkich sukcesach wymaga n>=738 dla dolnej granicy 0,95; wykonalność progu do T04, nie docelowe N. CI #46833431463 w toku; audit-live NOT_RUN.
+
+    ## T03 (2026-12-02)
+
+    [Replay](analysis/replay.py), [config](analysis/replay_config.json), [testy](tests/synthetic/test_replay.py), [dowody E2/E4](results/T03_REPLAY.md). E4: F01–F03, 0.1.1, 11/11 testów, 13 scenariuszy, 2 identyczne raporty, 4/4 bloby. [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146613922): F01–F03 PASS, T03 GO syntetyczne. Bez walidacji fizycznej, R2.
+
+    ## T04 (2026-12-02)
+
+    [Raport wykonalności](results/T04_FEASIBILITY.md) 0.1.1: F01–F02, [E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146675372). G1–G6, A/B/R, 15+5 prób. [E5](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6146708306): T04 GO tylko dla raportu; T05–T06 BLOCKED. #45 OPEN, bez sprzętowego PASS i danych. Zachowano PR #112; wznowienie wg sekcji 5 raportu.
+
+    22.12.2026: dodatkowy benchmark syntetyczny przy T03, bez odblokowania T05/T06 empirycznych. 20 bloków po 25 okazji/kontekst. Selektywne maskowanie 8% opóźnionych par redukuje obserwowany D z 1000 do 0 ms, granice pełnego śladu [0,1000]; rzadki błąd ukrywa 8% niezgodności przy warunkowym udziale 1. Granice [0,92,1]. Osobny binarny odbiór niezależnego bloku: 59/59 sukcesów daje jednostronną dokładną dolną granicę .95049, inny estymand niż Hoeffding i nie N ludzi. 11 wcześniejszych testów PASS, dokładny replay JSON i mała enumeracja PASS. Brak sprzętowego GO, zgód i nowego badania ludzi; T05/T06 nadal BLOCKED.
+
+    22.12.2026: wyczerpująca enumeracja 476 konfiguracji, 476/476 prawd w granicach identyfikacji; 148 konfiguracji z dostępnością ≥90%, 2 ukrycia i 1 zawyżenie mediany oraz 4 pozorne przekroczenia punktowego progu zgodności. Opracowano zwarty tekst metodologiczny zamiast planu przyszłego badania. Nie zmieniono empirycznej bramki T05/T06 ani statusu DEFER.
+
+    22.12.2026: 15/15 testów syntetycznych oraz 8 testów strukturalnych i ARC PASS; odtworzenie raportu identyczne bajtowo. Tectonic 0.17.0/Biber 2.17, 5 stron A4, 5/5 wizualnie zweryfikowanych, 6 odniesień APA, brak overfull/undefined/missing glyphs. Odbiór naukowy i ostateczny wybór kanału publikacji pozostają odrębne; empiryczne T05/T06 BLOCKED.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** analiza metodologiczna / syntetyczna. Bramka wejściowa: T06; dopuścić samodzielny artykuł tylko o selektywnych brakach i granicach, bez wniosków o ludziach; walidacja empiryczna nadal DEFER. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-ADHD-P09
+
+    Wersja 0.3.0, 2026-12-22. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Metodologia pomiaru czasu powrotu do celu, selekcja braków danych, granice częściowej identyfikacji i kwalifikacja techniczna. Nie jest to empiryczna psychometria ADHD. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    2. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+    3. [Journal of Attention Disorders](https://journals.sagepub.com/home/jad). Warunek: wkład dotyczący uwagi lub ADHD, odpowiednia populacja i zwalidowany pomiar.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    ## Ocena aktualnego zakresu
+
+    [Pomiary Automatyka Robotyka](https://publisher.par.pl/index.php/par/about/submissions) dopuszcza polskie artykuły techniczne i analityczne; wymagane są m.in. odpowiednia objętość (0,6–1 arkusza wydawniczego) i dwujęzyczne elementy opisu. Warunek opłaty po stronie autora nie został jednoznacznie ustalony. Obecny zwarty tekst jest krótszy niż wymagane 0,6 arkusza; nie należy go sztucznie wydłużać. Wybór wymaga odrębnej decyzji po ocenie wkładu, objętości i kosztu; nie deklaruje się bezpłatnej publikacji. [Informacje dla autorów](https://www.par.pl/Dla-autorow/Wazne-informacje). Weryfikacja 22.12.2026. Alternatywy powyżej wymagają anglojęzycznego opracowania, silnej oceny metodologicznego wkładu, a JAD także odpowiedniego dowodu empirycznego. Aktualny manuskrypt jest ograniczony do rezultatów syntetycznych.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    technical_results: 4 deterministyczne kontrprzykłady i 476 konfiguracji liczebności. Wszystkie wartości prawdy w granicach; 148 konfiguracji przy dostępności >=90%, 2 ukrycia i 1 zawyżenie kontrastu median, 4 pozornie zgodne udziały punktowe. 11 wcześniejszych testów PASS; JSON replay byte-identical; brak empirycznych danych, DEFER zachowane.
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ADHD-P09
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ADHD-P09). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.3.0 — syntetyczne granice zgodności przy selekcji
+
+  Cztery deterministyczne kontrprzykłady, obliczanie granic mediany i udziału zgodnych par, rozróżnienie kryterium całego niezależnego bloku od uśredniania udziałów uczestników. Wyłącznie dowody metodologiczne, bez pomiarów i zmiany DEFER.
+
+  Rozszerzono enumerację o 476 odrębnych konfiguracji (148 z dostępnością ≥90%), przekształcono szkic w polski artykuł metodologiczny, ujednolicono tytuł i BibTeX; brak zmiany DEFER.
+
+  Wersja 0.3.0: opracowano pełny tekst naukowy z sześcioma odniesieniami APA, zweryfikowano pięciostronicowy PDF i powiązania tytułu w katalogu. 15 testów syntetycznych (11 historycznych, 4 nowe), 8 strukturalnych i ARC PASS. Brak zmiany statusu empirycznego.

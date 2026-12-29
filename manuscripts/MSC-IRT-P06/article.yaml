@@ -1,0 +1,166 @@
+schema_version: 1
+metadata:
+  id: MSC-IRT-P06
+  title: 'When Predictive Transfer Obscures Score Distortion: An IRT Simulation of 2D-to-XR Assessment'
+  area: psychometrics
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-IRT-P06/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-IRT-P06/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-IRT-P06: When Predictive Transfer Obscures Score Distortion: An IRT Simulation of 2D-to-XR Assessment
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek. IDEA_HOLD; [Study](article.yaml), [manuscript](main.tex), [roadmap](article.yaml).
+
+  0.4.0: exploratory known-reference 2PL simulation, not empirical or confirmatory validation. [Benchmark](calibration_benchmark.py), [results](calibration-benchmark.csv). Four banks × six scenarios × four calibration budgets × five estimators; 480 rows. Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0. Reproduce in a separate environment:
+
+  ```bash
+  python -m pip install numpy==2.3.5 scipy==1.17.0
+  OPENBLAS_NUM_THREADS=1 python calibration_benchmark.py > /tmp/irt-p06-replay.csv
+  cmp calibration-benchmark.csv /tmp/irt-p06-replay.csv
+  ```
+
+  Merely improving log loss does not establish a common latent scale. No human study, empirical data, or adaptive experiment.
+
+  0.5.0: independent stress test with eight disjoint banks and a paired 2D reference-disagreement screen. Run in the same environment:
+
+  ```bash
+  OPENBLAS_NUM_THREADS=1 python anchor_replication.py > /tmp/irt-p06-anchor.csv
+  cmp anchor-replication.csv /tmp/irt-p06-anchor.csv
+  ```
+
+  [Independent replication results](anchor-replication.csv). Guard thresholds are illustrative; all 94 designed harmful predictive-gain cases flagged, plus 19 of the other 68. No claim of clinical sensitivity or specificity.
+
+
+  ## Journal and render
+
+  See [journal targets](article.yaml) for conditional APM submission fit.
+
+  Figure QA 22.12.2026: all 72 inline PGFPlots coordinate pairs were compared to the CSV, grayscale vector render compiled with Tectonic 0.17.0, preview inspected at 150 dpi, no clipping or covered points after moving legend above the axes. Standalone vector preview SHA-256 `90563312f79744b486638dc1db39342c4043702fd50923f1e1195ac100fb3293`. It is drawn directly inside the manuscript, not a duplicate committed figure file.
+
+
+  0.5.1: [rendered manuscript PDF](MSC-IRT-P06.pdf), 9 A4 pages, full visual inspection of all nine pages, tables, figure, equations and references; no overfull boxes, undefined citations or references. Tectonic 0.17.0, BibLaTeX 3.17 and Biber 2.17 (verified executable from TeX Live 2021 final archive, SHA512 7a6f433cb88bd3015d70db38fbe077f3c0580a1cd916eec603651cab4ff0f8182058c32a68ebf1385f5fcc59de7f2b4a5af3d5298395dd49dbcb6b5194475c6a); Biber resolved five entries. One deprecation warning in APA style, no missing content. PDF SHA-256 `9d2d345695c1d77e306c641e54c672ec51de24890309d71fc6e1beb282830c4b`. Build with `latexmk -pdf main.tex` in a compatible LaTeX/Biber environment or `tectonic --keep-logs --keep-intermediates main.tex` with Biber 2.17 on PATH. The LaTeX source remains canonical. No change to benchmark evidence or submission status.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-IRT-P06
+    study_type: simulation
+    research_question: When does improved 2D-to-XR predictive calibration conceal latent-score distortion, and can a paired reference-agreement screen flag it?
+    hypotheses:
+    - id: H1
+      statement: At the primary restricted XR calibration condition, partial pooling decreases held-out XR log loss relative to unregularized DIF.
+      status: proposed
+    design:
+      type: Simulation with conditional empirical validation
+      unit_of_analysis: Independent participant
+      population: Synthetic participants
+      sample_size: Pending precision analysis
+    outcomes:
+      primary:
+        name: Held-out XR log loss
+        unit: nats
+        definition: Participant-weighted held-out XR log loss difference (partial pooling minus unregularized DIF) at 100 calibration participants, nominal uniform shifts and clean anchors.
+      secondary:
+      - Latent trait RMSE
+      - DIF recovery error
+      - Predictive calibration
+      - 95% interval coverage
+      - Calibration cost
+      - Paired independent 2D reference screen vs simulated latent-truth harm, conditional on predictive improvement
+    analysis:
+      methods:
+      - Anchored 2PL with interface difficulty shifts; hierarchical partial pooling, shared, separate and unregularized controls.
+      - Independent calibration/tuning/test participants; disjoint context and response prediction targets; paired bank and participant bootstrap.
+      - Sensitivity to anchor contamination, discrimination changes, 2D calibration uncertainty and construct changes; conditional counterbalanced empirical crossover.
+      validation: Independent evaluation seeds and participant splits
+  description: |
+    # Study
+
+    Does partial pooling improve calibration transfer from 2D to XR at limited XR sample size? Primary contrast: held-out participant-weighted XR response log loss, partial pooling minus unregularized DIF, at 100 XR calibration participants with moderate uniform shifts and clean anchors. Individual context and target responses are disjoint. [main.tex](main.tex) specifies the model, comparison ladder, stress conditions, analysis and conditional crossover; [study.yaml](article.yaml) records the estimand. Numerical settings are development candidates. No protocol frozen or empirical study conducted.
+
+    Exploratory subset executed (0.4.0): known reference 2PL, four bank seeds, six scenarios, 50/100/200/400 calibration participants, five estimators, held-out development tuning and distinct test samples. [Script](calibration_benchmark.py), [CSV](calibration-benchmark.csv). Nominal partial-pooling improvement over unregularized 0.0004365 nats per target; anchor contamination improved log loss but worsened scale recovery. No confirmatory analysis or empirical data.
+
+    Independent exploratory replication (0.5.0): [anchor_replication.py](anchor_replication.py), [CSV](anchor-replication.csv). Eight new bank seeds, 100 calibration and 320 test persons per bank/condition, nine scenarios varying anchor fraction/sign and static 2D parameter error; third disjoint reference form. Fixed illustrative thresholds: predictive benefit ≥0.002 nats/item; harm if RMSE increases >0.02 or absolute bias >0.05. Of 162 predictive-gain candidate configurations, 94 truth-harm cases and 19 of the other 68 were flagged by the paired screen. No empirical accuracy or clinical margin is inferred.
+
+    ### Prospective extensions (outside the executed simulation)
+
+    The full design remains unfrozen: estimate 2D item parameters with uncertainty, compare a separate unrestricted XR 2PL, evaluate nonuniform and XR-specific latent dimensions, vary item-selection policies only in a distinct adaptive experiment, and choose confirmatory precision by independent bank-family and participant/cohort resampling. Freeze meaningful effect sizes and noninferiority tolerances before any confirmatory evaluation.
+
+    Conditional empirical crossover: randomized and counterbalanced interface and form order; matched parallel forms, equivalent stimuli and scoring, familiarization and rest, period and sequence terms for practice/carryover; preserve display/input details, tracking faults, task interruptions, prior XR exposure and discomfort. Participant-level calibration/test splits, prospectively justified validity and equivalence margins, adequate precision, reported missingness and withdrawals, defined safe stopping options. No empirical acquisition authorized or needed for the current simulated counterexample. No generalization to other devices without evidence.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap
+
+    | Task | Acceptance | Status |
+    | --- | --- | --- |
+    | E0.1 | Distinguish calibration efficiency from existing group-DIF work (Makransky and Glas 2013, DOI 10.1016/j.measurement.2013.06.020, abstract) and VR assessment (Miskowiak et al. 2022, DOI 10.1016/j.jpsychires.2021.12.002, abstract). | Concept drafted; full-text comparator reproduction pending |
+    | E1 | Freeze bank, anchor plan, calibration budgets, held-out target protocol, precision and scale-distortion tolerances. | Planned |
+    | E2 | Python calibration and leakage tests, shared-model limit and anchor invariance. | Planned |
+    | E3 | Independent paired simulations; calibration and construct-shift tests. | Planned |
+    | E4–E8 | Review results, PDF and journal fit; empirical crossover has separate protocol. | Planned |
+
+    Next: freeze computational protocol. GO for concept development only; no human study authorized.
+
+    22.12.2026 (0.4.0): E2/E3 exploratory subset executed. 4 banks × 6 scenarios × 4 calibration budgets × 5 methods; 480 records, 153600 participant-method evaluations, deterministic replay; analytic gradient, scalar optimum, fixed anchors, target leakage and grid refinement checked. Nominal 100: partial vs unregularized 0.47123 vs 0.47167 nats (small); contaminated anchors partial prediction improved with worse score RMSE 0.5772 vs shared 0.4629. Retain shared and common-shift comparators, latent-score-fidelity guard. Full E1/E3 confirmatory, independent calibration uncertainty, adaptive and construct-shift experiments remain planned; no recruitment. Next: focused replication with additional bank families and prospective score-fidelity tolerance; scientific review of publishable scope.
+
+    22.12.2026 (0.5.0): focused replication completed on eight independent bank seeds, two families, nine contamination/reference scenarios and five models. 360 rows, 115200 person-method evaluations, 504 optimizer attempts, no fallback, byte-identical replay. Paired screen flagged 94/94 designed truth-harm cases and 19/68 other predictive-gain cases; this is descriptive, not general diagnostic accuracy. Fixed illustrative margins not clinical cutoffs. The simulation paper now has a coherent paired-reference contribution; next: E3.0 full review, journal fit and rendered PDF (no need to recruit participants for the stated simulation claims). External validation and adaptive/construct experiments remain optional separate scope.
+
+    22.12.2026 (0.5.1): E3.0 rendering and editorial checks completed. Full 9-page A4 PDF Tectonic 0.17.0/Biber 2.17/APA, all pages inspected, five citations resolved, no overfull; SHA-256 in README. Conditional APM scope and costs verified; no empirical validation or submission. Technical GO after CI of new revision; scientific/editorial assessment of contribution remains separate.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** symulacja psychometryczna. Bramka wejściowa: E4–E8; niezależne banki, kontaminacja kotwic, paired screen i granice warunkowych wniosków; bez konieczności empirycznej walidacji twierdzeń symulacyjnych. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować Applied Psychological Measurement (warunkowy kandydat z istniejącego planu; ponowna weryfikacja): zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | E4–E8, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Journal targets
+
+    [Applied Psychological Measurement — author instructions](https://journals.sagepub.com/author-instructions/APM) (verified 22.12.2026): subscription route has no mandatory submission/publication fee; simulation papers are in scope when they establish practical methodological guidance. LaTeX accepted, APA references, unstructured abstract up to 250 words; avoid excessive tables and discuss the results analytically or graphically. The manuscript's focus is the predictive-versus-score-fidelity comparison and paired reference check, not a new DIF estimator. The figure in the article has 72 partial-pooling points; coordinates are directly the `gain_vs_shared` and `rmse_change` columns, grouped by `truth_harm_gate` in `anchor-replication.csv`. No submission or acceptance; final scientific review and author-controlled declarations remain separate.
+
+    Scientific fit: conditional, not acceptance. Full APA PDF reviewed; manuscript evidence narrowly supports simulated score-fidelity screening, not empirical XR equivalence. Submission and author declarations remain separate.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    technical_results: 'Executed exploratory: 4 banks × 6 scenarios × 4 calibration budgets × 5 estimators; 480 method configurations, 153600 participant-method evaluations; no failed fits in final run; no empirical or frozen confirmatory results. Independent exploratory replication: eight disjoint banks, nine scenarios, five estimators, 360 configurations; 162 predictive gain cases, 94 truth harm, all flagged by paired screen plus 19 of the other 68; no empirical claim.'
+  stage: null
+  stage_present: true
+history: |
+  # Changelog
+
+  0.1.0 (2026-12-17): E0.0 concept.
+
+  0.3.0 (2026-12-22): specified anchored partial pooling, held-out predictive estimand, calibration budgets, DIF stress conditions and conditional crossover.
+
+  0.4.0 (2026-12-22): executed the exploratory 2PL calibration benchmark on four independent banks, added the one-parameter baseline, held-out tuning, six stress conditions, 480 configurations and the dissociation between predictive loss and latent-score recovery under incorrect anchors. No empirical results.
+
+  0.5.0 (2026-12-22): independent exploratory replication (eight new banks, nine scenarios), direction/fraction of anchor contamination, static 2D reference error, disjoint paired reference form and a fixed illustrative score-fidelity screen. 94 of 162 predictive-gain configurations had latent-truth harm; screen flagged 94 plus 19 of the other 68. Renamed manuscript to reflect the actual simulation rather than untested adaptive assessment.
+
+  0.5.1 (2026-12-22): corrected primary contrast typography and clarified prespecified (not preregistered) anchors, added consistent 27 mm margins, removed the draft version/date from the article, generated and inspected the full 9-page APA/Biber PDF. Moved journal target to existing journal-targets.md. No changes to data or findings.

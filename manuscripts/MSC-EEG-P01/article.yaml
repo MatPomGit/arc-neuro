@@ -1,0 +1,319 @@
+schema_version: 1
+metadata:
+  id: MSC-EEG-P01
+  title: 'Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze'
+  area: psychometrics
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-EEG-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-EEG-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-EEG-P01 — Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `PROPOSED`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Pakiet metod 1.0.0
+
+  [Manuskrypt](main.tex), [bibliografia](references.bib) i [wyniki benchmarku](spectral-benchmark.csv) opisują syntetyczną weryfikację implementacji Welcha w [źródle Neurolyze](https://github.com/MatPomGit/app-eeg-neurolyze/tree/fb9191f2710f642f91b2de60adfaba527a239496). Użyto Pythona 3.12, NumPy 2.3.5 i SciPy 1.17.0. Dane syntetyczne generuje [skrypt](spectral_benchmark.py) z ziarnem 27112026.
+
+  Z przypiętego checkoutu Neurolyze udostępnij katalog `src` przez `PYTHONPATH` i uruchom `python -B spectral_benchmark.py` w katalogu manuskryptu. W checkoutcie Neurolyze uruchom `PYTHONPATH=src python -B -m unittest discover -s tests -p 'test_spectral.py' -v` oraz analogiczny przebieg dla `test_eyes_open_closed.py`. Budowanie PDF uruchamia `latexmk -norc -pdf main.tex`. Wynik benchmarku dotyczy numerycznej zgodności na wejściach syntetycznych.
+
+  ## Odtwarzanie benchmarku i testy brzegowe
+
+  W powłoce Bash, z katalogu manuskryptu, przy dostępie do repozytorium Neurolyze:
+
+  ```bash
+  python3.12 -m venv .venv
+  . .venv/bin/activate
+  python -m pip install -r requirements-benchmark.txt
+  python -m pip check
+  git clone https://github.com/MatPomGit/app-eeg-neurolyze.git /tmp/neurolyze-eeg-p01
+  git -C /tmp/neurolyze-eeg-p01 checkout --detach fb9191f2710f642f91b2de60adfaba527a239496
+  test "$(git -C /tmp/neurolyze-eeg-p01 rev-parse HEAD)" = fb9191f2710f642f91b2de60adfaba527a239496
+  export PYTHONPATH=/tmp/neurolyze-eeg-p01/src
+  python -B spectral_benchmark.py > /tmp/eeg-p01-replay.csv
+  cmp spectral-benchmark.csv /tmp/eeg-p01-replay.csv
+  python -B -m unittest discover -s . -p 'test_spectral_edges.py' -v
+  ```
+
+  Porównanie bajtowe dotyczy przypiętego środowiska; różnice między platformami należy oceniać również względem tolerancji numerycznej. Testy brzegowe nie stanowią walidacji klinicznej ani walidacji EEG-BIDS.
+
+  ## Odtworzenie 22.12.2026 (1.2.0)
+
+  Przypięty kod fb9191f2710f642f91b2de60adfaba527a239496, Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0. Historyczne 18 przypadków: `cmp` PASS (identyczny bajtowo CSV). `test_spectral_edges.py`: 4/4 PASS, w tym 36 niezależnych przypadków bezpośredniej DFT + Parseval; maks. błąd PSD 3.375077995e−14 µV²/Hz, mocy pełnopasmowej 8.881784197e−15 µV². Źródłowe `test_spectral.py` 9/9 i `test_eyes_open_closed.py` 3/3 PASS. Wszystkie wejścia syntetyczne. Nie walidowano sprzętu.
+
+  ## Odtworzony syntetyczny eksport EEG-BIDS
+
+  W tym samym środowisku zainstaluj `mne==1.13.2 mne-bids==0.21.0 pybv==0.8.1 bids-validator-deno==3.1.1` w izolowanym venv; przy tym samym `PYTHONPATH` uruchom `python -B -m unittest -v test_bids_workflow`. Wynik 22.12.2026: 4 kanały, 1152 próbek/kanał, 128 Hz, 4 zdarzenia; maks. błąd odczytanych próbek 7.566563482e−7 µV, źródło niezmienione; validator 3.1.1 schema 2.0.1, 0 błędów, 50 ostrzeżeń (metadane zalecane, nie fabrykować danych). Pełny czas okresów czytać z events.tsv, nie punktowych znaczników BrainVision. Źródłowe test_bids.py 4/4 PASS. Test działa na plikach tymczasowych wyłącznie syntetycznych.
+
+  ## Porównanie EDF i kontrola semantyczna (1.3.0)
+
+  Z zachowaniem środowiska MNE/BIDS powyżej pobierz dwa pliki z [PhysioNet EEGMMIDB 1.0.0](https://physionet.org/content/eegmmidb/1.0.0/S001/) (ODC-By 1.0; DOI 10.13026/C28G6P), do katalogu poza repozytorium. Uruchom:
+
+  ```bash
+  python -B real_eeg_benchmark.py /tmp/eeg-data
+  python -B test_bids_semantics.py
+  ```
+
+  [Wyniki porównania](real-eeg-benchmark.json): 2 × 64 kanały, 257 binów na kanał, wszystkie zgodne przy tych samych ustawieniach; maks. różnica PSD 2.7284841053187847e−12 µV²/Hz, alfa 1.8189894035458565e−12 µV². [Kontrola semantyczna](bids-semantics.json): ten sam syntetyczny eksport, siedem osobnych mutacji oraz trzy kontrole negatywne. Kontrola wykryła 7/7 usterek i zaakceptowała 3/3 kontroli; sześć usterek bez błędów walidatora. Kontrola nie jest funkcją wydania Neurolyze. Dane źródłowe poza Git, bez rekrutacji.
+
+  Zakres pomocy generatywnej w bieżącym opracowaniu: przygotowanie i redakcja tekstu, projekt porównania oraz kod procedur porównawczych, ich wykonanie i interpretacja w granicach udokumentowanych wyników. Autor przed ewentualnym zgłoszeniem samodzielnie sprawdza tekst, kod, wnioski i deklaracje wymagane przez redakcję.
+
+  ## English manuscript 1.5.0
+
+  [main.tex](main.tex) is the authoritative English source for the intended Journal of Neuroscience Methods submission, with [highlights](highlights.txt) (four bullets, each below 85 characters). The source is not an accepted or submitted article. The method is source-relative verification; the numerical comparisons demonstrate concordance, not novel spectral estimation. No participant recruitment or device qualification is claimed.
+
+  [Rendered manuscript PDF](MSC-EEG-P01.pdf): Tectonic 0.17.0 and BibTeX (see render receipt below). Rebuild from source with `tectonic main.tex` or standard LaTeX/BibTeX. Technical render accepted; final scholarly review and submission decision separate.
+
+  Reprodukcja 1.5.0: Python 3.12.16; [requirements-benchmark.txt](requirements-benchmark.txt) zawiera dokładne wersje wszystkich zainstalowanych zależności tego przebiegu (Linux x86_64). Pin źródła i SHA-256 EDF są egzekwowane. Odtworzenie obu JSON oddzielnie i porównanie bajtowe PASS; statystyki odchyleń osobno PSD i alfa, brak przekroczeń tolerancji. ENBW 0.752351 Hz. Nie jest to walidacja fizyczna ani estymacja czułości.
+
+  Render 1.5.0: 8 A4 pages; all 8 visually reviewed, no overfull boxes or unresolved citations/references. PDF SHA-256: `0460cd0c0a4e904e96b62a05573fbf243691c7f6d9bc45ee0fb277838db763f1`. The existing canonical PDF is retained to support the repository's manuscript catalog and convenient author review; no duplicate or release/Pages publication. The LaTeX remains authoritative.
+
+  ## Bezpieczeństwo środowiska benchmarku
+
+  [Dependabot #1](https://github.com/MatPomGit/arc-neuro/security/dependabot/1): Pillow 13.0.0, podatność ImageMath dotycząca dzielenia całkowitego i modulo, wpływ na dostępność (CVSS 5.7 według alertu). Na 24.12.2026 w dostarczonym alercie nie wskazano wersji naprawionej. Historyczny lock pozostaje niezmieniony dla reprodukowalności.
+
+  Przegląd statyczny czterech skryptów benchmarku oraz modułu wizualizacji Neurolyze w rewizji `fb9191f2710f642f91b2de60adfaba527a239496` nie wykazał bezpośredniego użycia ImageMath ani wejść TIFF. Nie jest to dowód nieosiągalności przez zależności pośrednie; testów dynamicznych bezpieczeństwa nie wykonano.
+
+  Do czasu poprawki uruchamiać benchmark w izolowanym środowisku bez uprawnień administracyjnych, wyłącznie na opisanych wejściach EEG i danych syntetycznych. Nie przetwarzać niezaufanych obrazów w tym środowisku. Po wydaniu poprawki zweryfikować zgodność zależności i odtworzyć benchmark w nowym środowisku, zachowując historyczny lock jako dowód reprodukcji. Alert pozostaje otwarty; ocena ekspozycji nie oznacza usunięcia podatności ani formalnej akceptacji ryzyka.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-EEG-P01
+    study_type: methods
+    research_question: Does matched spectral computation and source-relative verification detect computational and conversion errors in Neurolyze workflows?
+    hypotheses: []
+    design:
+      type: Syntetyczne sygnały, 3 częstotliwości próbkowania × 2 długości × 3 typy sygnału; testy archiwum EEGZ i eksportu. Dwa publiczne EDF jako techniczne wejścia referencyjne; siedem kontrolowanych mutacji i trzy kontrole negatywne syntetycznego eksportu.
+      unit_of_analysis: Sygnał syntetyczny lub kanał-zapis EDF; wariant syntetycznego eksportu
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Zgodność PSD i mocy alfa
+        unit: null
+        definition: Identyczne siatki i zgodność numeryczna z tolerancją względną i bezwzględną 1e-10.
+      secondary:
+      - name: Source-relative semantic discrepancies
+        unit: null
+        definition: Seven isolated faults; three negative controls; compare specific discrepancies with official BIDS validator.
+    analysis:
+      methods:
+      - 'Welch: symetryczne okno Hanna, usuwanie średniej, 50% nakładanie, jawne granice 8–13 Hz. Dopasowanie wszystkich parametrów do SciPy.'
+      - 'Decyzja o wkładzie: utrzymać artykuł metod oprogramowania jako reprodukowalną walidację, nie jako porównanie diagnostycznej skuteczności narzędzi. Zachować historyczne 18 przypadków oraz tolerancje; niezależnie odtworzyć przypiętą wersję i rozszerzyć odrębny zestaw o długość na granicy segmentu, nieparzyste N, sygnał stały, częstotliwości na granicach alfa oraz wejścia niepoprawne i nierównomierne. Tolerancje zdefiniować w tych samych jednostkach co wynik, przy zerowej referencji używać tolerancji bezwzględnej; osobno test zachowania błędów, nie zaliczać odrzuconych wejść jako zgodności numerycznej. Odtworzenie całego przepływu syntetycznego od archiwum do raportu i niezależny walidator konkretnego eksportu BIDS stanowią oddzielne kryteria. Nie przypisywać artykułowi walidacji fizycznej P02, nie deklarować nowych wyników ani konieczności nowego algorytmu Welch.'
+      validation: Zgodność z referencją numeryczną i kontrola źródła, nie walidacja fizyczna ani kliniczna.
+  description: |
+    # MSC-EEG-P01 — Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze
+
+    **Program:** `arc-neuro` · **obszar:** `eeg-measurement-workflow-reproducibility` · **rodzaj:** `IDEA` · **etap źródłowy:** `PROPOSED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Source-relative semantic verification of EEG workflows: a reproducible benchmark of Neurolyze.
+
+    - **Proponowany wynik główny:** Zgodność PSD i mocy alfa z SciPy w 18 syntetycznych przypadkach o jawnych parametrach.
+    - **Zakres i odrębność:** Weryfikacja oprogramowania. Kwalifikacja urządzenia pozostaje w MSC-EEG-P02.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Wykonane wyniki techniczne opisano w main.tex oraz plikach benchmarków. Nie wykonano badania populacyjnego.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Stanowisko badawcze
+
+    **`ST-01`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-eeg-neurolyze`** (`APP-ARC-03`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; status repozytorium `ALTERNATE_EXISTING_APP`, istniejący odpowiednik `eeg-neurolyze`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sig`**: status `RENAMED_PARTIAL_CORE`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`app-eeg-neurolyze`](https://github.com/MatPomGit/app-eeg-neurolyze); oryginalny identyfikator `software-methods`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    22.12.2026: opisano formalny estymator Welcha i kontrakty numeryczny, archiwalny i BIDS według przypiętego kodu. Historia 18 przypadków pozostaje bez zmian; brak nowego replay, walidacji sprzętu i BIDS.
+
+    22.12.2026 (1.3.0): odtworzono wyniki syntetyczne, porównano 128 widm w dwóch publicznych zapisach PhysioNet oraz wykonano trzy kontrolowane mutacje syntetycznego BIDS. Wyniki w real-eeg-benchmark.json i bids-semantics.json. Brak badania ludzi i fizycznej kwalifikacji Muse Athena.
+
+    22.12.2026 (1.5.0): ponowne porównanie EDF uwzględnia medianę, P95, RMSE i ułamek tolerancji; dodatkowy BIDS sprawdza metadane częstotliwości, jednostki, próbkę zdarzenia i skończoność czasu. 7/7 usterek wykrytych, 3/3 kontroli zaakceptowanych, sześć usterek bez błędów walidatora. Parametry i pełne zależności przypięte. Brak pomiaru fizycznej synchronizacji.
+  provenance: ''
+dependencies:
+  tools:
+  - ref: app-eeg-neurolyze
+    role: PRIMARY
+    contract_path: manuscripts/MSC-EEG-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: ALTERNATE_EXISTING_APP; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EEG-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-sig
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EEG-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_PARTIAL_CORE; proposed dependency only.'
+  - ref: lib-sim
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EEG-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-EEG-P01
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: PROPOSED; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość publikacji metod oprogramowania i istniejące dowody zgodności PSD/mocy alfa ze SciPy w 18 syntetycznych przypadkach. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | GO |
+    | T02 | Przypiąć wersje, parametry i tolerancje testów; rozszerzyć przypadki graniczne bez zmiany pierwotnego benchmarku. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | NOT_VERIFIED |
+    | T03 | Odtworzyć benchmark na niezależnym środowisku, raportować błędy i ograniczenia; nie deklarować kwalifikacji urządzeń, która należy do P02. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: T02 — odbiór protokołu i przypiętych zależności. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: utrzymać walidację oprogramowania i istniejący benchmark 18 przypadków; odrębna rozszerzona kontrola granic i niezależny replay/eksport BIDS. [Manuskrypt](main.tex). T01 do odbioru; nie odtwarzano benchmarku w tej iteracji ani nie kwalifikowano sprzętu.
+
+    22.12.2026: T01 częściowa dokumentacyjna ocena: przypięty kod welch_psd, compare_resting_alpha i historyczny CSV potwierdzają zakres porównania z SciPy, bez deklaracji nowego algorytmu. Zweryfikowany alias app-eeg-neurolyze, ten sam identyfikator repozytorium i commit. Rozwinięto formalizację, granice FFT/nieregularności i trzy osobne kontrakty walidacji. Nieskończony względny wynik dla EO=0 wymaga odrębnej kwalifikacji raportowania. Nie odtworzono deterministycznego benchmarku ani nie zweryfikowano eksportu BIDS; T01 NOT_VERIFIED, T02/T03 bez zmiany.
+
+    22.12.2026: rzeczywisty replay przypiętego źródła fb9191f, Python 3.12.16/NumPy 2.3.5/SciPy 1.17.0: 18/18 identyczny CSV; 4/4 testy brzegowe (36 nowych przypadków DFT i Parsevala), 9/9 widmowe i 3/3 integracja EO/EC. Maks. błąd PSD 3.375077995e−14 µV²/Hz, pełna moc 8.881784197e−15 µV². Zawężenie do artykułu o oprogramowaniu bez grupy badawczej; P02 tylko jako demonstracja lub odrębny istotny wkład. Udokumentowane kryteria obliczeniowe wykonane; pełne T01/T02/T03 wymagają odbioru odrębnego zakresu i wydania. Nie deklarowano walidacji urządzenia.
+    22.12.2026: rzeczywisty pełny przepływ EEGZ → raport → BIDS: 4 × 1152 próbek, 128 Hz, 4 zgodne zdarzenia w events.tsv, maks. błąd odczytu BrainVision 7.566563482e−7 µV, niezmienione archiwum; BIDS Validator 3.1.1 schema 2.0.1: 0 błędów, 50 ostrzeżeń; źródłowe test_bids.py 4/4 i nowy test end-to-end 1/1 PASS. Metadane zalecane i ograniczenia eksportu jawne. Minimalna publikacja programowa ma dowód obliczeniowy, archiwalny i syntetycznego eksportu. Kolejny etap: redakcja publikacyjna, licencja/wydanie, wybór czasopisma; nie wymaga grupy badawczej ani fizycznego EEG dla tych twierdzeń.
+
+    22.12.2026: rzeczywisty benchmark na 2 legalnie dostępnych EDF PhysioNet, 128 par widm (32 896 binów), zgodność MNE przy identycznym wejściu i ustawieniach; maks PSD 2.7284841053187847e−12 µV²/Hz. Kontrola semantyczna na syntetycznym BIDS: 3/3 błędy wykryte względem źródła, 0/3 błędów zgłoszonych przez walidator schematu, niezmieniona kontrola PASS. Wkład dotyczy uzupełniającej kontroli, nie nowej funkcji biblioteki i nie generalizuje czułości. Następne: angielska redakcja artykułu JNM, wersja, odtwarzalność i przegląd naukowy; bez rekrutacji.
+
+    22.12.2026: angielska redakcja metod, wyników, ograniczeń i dostępności kodu/danych według docelowego czasopisma; tytuł spójny z katalogiem, 4 highlights. Kolejny krok: odbiór PDF, weryfikacja naukowa odrębności i wydania źródła, decyzja autora o zgłoszeniu.
+
+    22.12.2026: faktyczny PDF 7 stron A4, Tectonic 0.17.0/BibTeX; render 7/7 obejrzany, bez overfull i nierozwiązanych cytowań. Wstępny odbiór techniczny GO; naukowy i redakcyjny REVISE: ocena pełnego wkładu wobec Delorme i in. (2021), potwierdzenie przez autora oraz przypięcie wydania oprogramowania przed ewentualnym zgłoszeniem. Nie publikowano Pages ani nie składano artykułu.
+
+    22.12.2026 (1.5.0): odpowiedź na recenzję #185. Rozszerzony replay EDF i BIDS: 32 896 binów i 128 mocy alfa w tolerancji, ENBW 0.752351 Hz, siedem wykrytych usterek, trzy zaakceptowane kontrole. Dwa replays każdego podzbioru identyczne bajtowo. Nie jest to estymacja czułości/specyficzności ani kwalifikacja zegara lub Muse. T01/T04 naukowy odbiór i decyzja o zgłoszeniu nadal odrębne.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** metody oprogramowania. Bramka wejściowa: T04; przypięta wersja, odtworzony EDF/BIDS i semantyka, równoważność numeryczna zamiast trafności fizjologicznej; bez obowiązku rekrutacji. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować Journal of Neuroscience Methods (warunkowy kandydat z istniejącego planu; ponowna weryfikacja): zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    ## Odbiór T01 — 24.12.2026
+
+    Podstawa: `a7a6e2f5827d72950f629c5c98f7ea66f1b57eaa`. Kontrola statyczna CSV: 18 unikatowych konfiguracji (3 częstotliwości × 2 długości × 3 sygnały), maks. różnica PSD 3.979039320e−13, sześć zerowych przypadków z zerowym PSD i mocą alfa. Historyczny replay 22.12 opisany powyżej; nie wykonywano nowego replay. CSV nie zawiera osobnej kolumny błędu alfa.
+
+    | Źródło | Zakres | Odrębność |
+    | --- | --- | --- |
+    | Welch (1967) | Estymacja PSD | Weryfikacja implementacji, nie nowy estymator |
+    | Pernet i in. (2019) | EEG-BIDS | Wierność względem archiwum źródłowego |
+    | Appelhoff i in. (2019) | MNE-BIDS | Kontrola eksportu względem źródła |
+    | Delorme i in. (2021), DOI 10.1109/NER49283.2021.9441399 | Jakość i spójność EEG-BIDS | Porównanie próbek i treści zdarzeń ze źródłem; kontrolowane usterki |
+
+    Dowody uzupełniające: [EDF](real-eeg-benchmark.json) — 32896 binów i 128 mocy alfa bez przekroczeń tolerancji; [BIDS](bids-semantics.json) — 7/7 usterek, 3/3 kontroli, 6 usterek bez błędów walidatora. Decyzja T01: GO dla przyrostowego wkładu metodologicznego, bez twierdzenia o absolutnej nowości. Ocena Delorme oparta na dostępnych opisach bibliograficznych i istniejącym manuskrypcie, bez niezależnego pełnotekstowego odbioru. Status PROPOSED, odbiór autora, wydanie źródła, T02–T04 i bramki publikacyjne pozostają odrębne.
+
+
+    ## T02 — niezależny odbiór techniczny BIDS (24.12.2026)
+
+    Rewizja ARC `69b50418cd46c49da46e0fb1e06da40997131f9d`, źródło Neurolyze `fb9191f2710f642f91b2de60adfaba527a239496`. W odrębnym izolowanym środowisku cloud wykonano dokładne zmodyfikowane testy, Python 3.12.16, zależności z requirements-benchmark.txt (pip check PASS):
+
+    - `python -B -m unittest -v test_bids_workflow`: 1/1 PASS, 4 kanały × 1152 próbek, 4 zdarzenia, maks. błąd 7.566563482e−7 µV; validator 3.1.1: 0 błędów i 50 ostrzeżeń;
+    - `python -B test_bids_semantics.py`: exit 0, 7/7 wykrytych usterek i 3/3 zaakceptowanych kontroli. Wynik JSON identyczny bajtowo z zachowanym [bids-semantics.json](bids-semantics.json), SHA-256 `1698cdca214946843c4741c3c95ddca9f1759f07749c9e3f9389c771fb078adf`.
+
+    Dokładne SHA-256 źródeł (potwierdzone niezależnie na blobach z Git): test_bids_workflow.py `855d2d54542fec27712e303187ccdc2d3300f9c7628c149abd0bc369fd982712`; test_bids_semantics.py `5f0de360938a2313261784cb2cababbdf26eff41837302cd705e9bf601fe796f`; requirements-benchmark.txt `f5a8add21329362f2919b56075d4c9b56f2610eac39d168374fc3faf4e299f5b`. Nie wykonywano nowego EDF ani badań fizjologicznych.
+
+    CI [51505657817](https://github.com/MatPomGit/arc-neuro/actions/runs/51505657817): oba zadania zgłosiły `UNAVAILABLE: manuscripts/MSC-EEG-P01 (eeg_athenalyze)`; merge `66abe3faab9722a7f5c1d2ade507ed23c17e992d` zakończony sukcesem, PDF PASS (job 159174730498), HEAD anulowany podczas kompilacji, MkDocs pominięty (job 159174730877). Odrębny rzeczywisty replay nie zastępuje wymaganego CI obu rewizji. Nie rozszerzać globalnego CI o instalację historycznego locku z otwartym alertem bezpieczeństwa bez izolowanej oceny zależności; potrzeba ukierunkowanego, odtwarzalnego testu BIDS w CI pozostaje jawna. T02 NOT_VERIFIED, T03/T04 BLOCKED, PROPOSED bez zmian.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-EEG-P01
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Metoda oprogramowania EEG Neurolyze; reprodukowalne przetwarzanie i walidacja. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Journal of Neuroscience Methods](https://shop.elsevier.com/journals/journal-of-neuroscience-methods/0165-0270). Warunek: innowacyjna metoda neuronaukowa z niezależną walidacją.
+    2. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    3. [IEEE Transactions on Instrumentation and Measurement](https://ieee-ims.org/publication/ieee-tim). Warunek: innowacja metrologiczna, kalibracja i niepewność pomiaru.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    ## Decyzja kierunkowa 2026-12-22
+
+    Preferowany cel metodologiczny: [Journal of Neuroscience Methods](https://www.sciencedirect.com/journal/journal-of-neuroscience-methods), ścieżka subskrypcyjna bez opłaty publikacyjnej według aktualnej oficjalnej strony. Zakres obejmuje narzędzia obliczeniowe i przetwarzanie sygnałów pod warunkiem istotnego wkładu metodologicznego i odpowiedniej walidacji. Sam poprawny eksport i zgodność z referencją numeryczną mogą nie wystarczyć; nie deklaruje się gotowości do złożenia.
+
+    Najkrótszy dalszy etap nie wymaga rekrutacji: porównać obliczenia widma i cechy wyznaczane przez Neurolyze z niezależnym przepływem MNE na tej samej, legalnie dostępnej rejestracji referencyjnej EEG, z identycznymi jednostkami, interpolacją, oknami i pasmami. Ocenić różnice i wykazać, gdzie uproszczona ścieżka zastępuje kosztowniejszą procedurę lub gdzie się z nią nie zgadza. Dane źródłowe poza repozytorium; konfiguracja, licencja, hash i wyniki zagregowane w manuskrypcie. Nie interpretować tego jako walidacji urządzenia Muse Athena. Weryfikacja fizyczna P02 pozostaje odrębna.
+
+    [JOSS](https://joss.readthedocs.io/en/latest/submitting.html) jest bezpłatny, lecz obecnie nie spełniono minimalnej historii publicznego rozwoju. Repozytorium źródłowe [app-eeg-neurolyze](https://github.com/MatPomGit/app-eeg-neurolyze) utworzono 12.10.2026, ma licencję Apache-2.0 i na dzień weryfikacji brak opublikowanego GitHub Release. JOSS wymaga ponad sześciu miesięcy publicznej, aktywnej historii oraz dowodu użycia naukowego; najwcześniej po 12.04.2027 można ponownie sprawdzić warunek czasowy, a spełnienie pozostałych wymaga osobnego dowodu. Wersję źródła należy przypiąć i opisać przed zgłoszeniem. Nie dokonywano wydania, publikacji ani zgłoszenia.
+
+    22.12.2026: zweryfikowano [Guide for Authors](https://www.sciencedirect.com/journal/journal-of-neuroscience-methods/publish/guide-for-authors). Docelowy typ: Research Article albo Short Communication zależnie od oceny zakresu; abstrakt do 250 słów, 1–7 słów kluczowych, 3–5 osobnych highlights po maks. 85 znaków, edytowalne LaTeX i PDF. Spójny angielski main.tex obejmuje wyniki i ograniczenia, bez suplementu; highlights.txt przygotowany. Deklaracje zgłoszeniowe i decyzja o wysłaniu pozostają po stronie autora. Odrębność metody i odpowiednia walidacja nadal wymagają naukowego odbioru.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    technical_results: 'Executed: 18 historic synthetic replay, 36 direct-DFT/Parseval cases, synthetic BIDS validator, 128 matched public EDF spectra, seven source-relative semantic faults and three accepted controls (six faults with zero validator errors). No population inference; no physical acquisition validation.'
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-EEG-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-EEG-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 1.1.0 — 2026-12-22
+
+  Rozwinięto podstawy EEG, formalny estymator, warunki kodu przypiętej wersji oraz kontrakty odtwarzalności. Zaktualizowano odnośniki do faktycznej nazwy źródła. Nie zmieniono benchmarku, wyników, kodu ani bramek.
+
+  ## 1.2.0 — 2026-12-22
+
+  Odtworzono dokładnie 18 historycznych przypadków, dodano dowód z niezależnej bezpośredniej DFT i bilansu Parsevala (36 przypadków, wszystkie zaliczone). Odtworzono 12 testów źródłowych i dopracowano wyniki oraz minimalny zakres publikacji oprogramowania. Nie zmieniono historycznego CSV ani nie przeprowadzono badania ludzi.
+
+  Odtworzono też syntetyczny eksport EEG-BIDS z niezależnym odczytem i oficjalnym walidatorem (0 błędów, 50 ostrzeżeń); zapisano reprodukowalny test end-to-end.
+
+  ## 1.3.0 — 2026-12-22
+
+  Wykonano porównanie na dwóch publicznych EDF oraz kontrolowane trzy mutacje semantyczne syntetycznego eksportu. Zapisano kod, wyniki zagregowane i źródła; bez nowych danych ludzi oraz bez walidacji sprzętu.
+
+  ## 1.4.0 — 2026-12-22
+
+  Prepared a coherent English methods article for Journal of Neuroscience Methods: numerical and semantic verification, editable tables, availability statement, short abstract, keywords and four required highlights. Preserved all executed evidence and its boundaries; synchronized the canonical title. No submission.
+
+  ## 1.5.0 — 2026-12-22
+
+  Uzupełniono jawne parametry PSD, ENBW, statystyki odchyleń i testy metadanych. Powtórzono EDF i 10 wariantów syntetycznego BIDS: 7/7 usterek wykrytych, 3/3 kontroli zaakceptowanych. Sześć usterek nie powodowało błędów walidatora struktury. Zapisano przypięte środowisko. Bez poszerzania twierdzeń o walidację fizjologiczną.

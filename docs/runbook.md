@@ -4,7 +4,7 @@
 
 ## Przed zmianą
 
-Odczytaj Issues, PR, dokładny `main` i HEAD, aktualny WIP, `PROJECT_STATE.yaml`, `manuscripts/catalog.json` i `paper.json` oraz [stan ochrony gałęzi](https://github.com/MatPomGit/arc-neuro/issues/7). Sprawdź, czy planowany wpis jest publiczny i rzeczywiście zatwierdzony.
+Odczytaj Issues, PR, dokładny `main` i HEAD, aktualny WIP, `PROJECT_STATE.yaml`, `manuscripts/catalog.json` i indywidualne `article.yaml` oraz [stan ochrony gałęzi](https://github.com/MatPomGit/arc-neuro/issues/7). Sprawdź, czy planowany wpis jest publiczny i rzeczywiście zatwierdzony.
 
 ## Weryfikacja offline
 

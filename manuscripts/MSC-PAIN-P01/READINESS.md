@@ -52,7 +52,7 @@ Local `make check` passed all 20 unit tests, governance/citation contracts, dete
 
 ## Current technical evidence (2026-12-05)
 
-[CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) passed manuscript tests and isolated LaTeX compilation on the consolidated HEAD and merge. Historical page counts and page-specific inspections above refer to their recorded revisions, not the current committed PDF. Independent novelty, complete source-to-claim verification, final author review and current release PDF inspection remain open. See [ROADMAP](ROADMAP.md) and [PROGRAM](../../docs/arc-pain/PROGRAM.md).
+[CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) passed manuscript tests and isolated LaTeX compilation on the consolidated HEAD and merge. Historical page counts and page-specific inspections above refer to their recorded revisions, not the current committed PDF. Independent novelty, complete source-to-claim verification, final author review and current release PDF inspection remain open. See [ROADMAP](article.yaml) and [PROGRAM](../../docs/arc-pain/PROGRAM.md).
 
 ## Navigation
 

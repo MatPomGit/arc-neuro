@@ -1,5 +1,5 @@
 # MSC-TRUST-P01: decyzje metodologiczne D01–D07
-2026-12-13, v0.1.2. Prospektywne uzupełnienie [study.md](../study.md), bez zgody na pilotaż, rekrutację, pomiary, zamrożenie lub publikację. H1/H2 i estymand bez zmian. Podstawa: [POWER-T03-001 i 002](../analysis/README.md), 5940 replikacji syntetycznych, bez ponawiania.
+2026-12-13, v0.1.2. Prospektywne uzupełnienie [article.yaml](../article.yaml), bez zgody na pilotaż, rekrutację, pomiary, zamrożenie lub publikację. H1/H2 i estymand bez zmian. Podstawa: [POWER-T03-001 i 002](../analysis/README.md), 5940 replikacji syntetycznych, bez ponawiania.
 
 ## D01. Projekt
 Plan międzyosobniczy usuwa carryover, lecz zwiększa koszt rekrutacji; pełny plan czynnikowy wymaga czwartego medium. Wybrano istniejący crossover trzech mediów, 36 profili i wspólną bazę 2D przed randomizacją. H vs XR dotyczy dodania neutralnego humanoida, XR vs 2D pakietu medium. Identyczny tekst, bez głosu, gestów, adaptacji i generacji na żywo. Nie adaptować poprawności porady do odpowiedzi bazowej w celu zwiększenia D=1, bo zmienia to randomizację i estymand.

@@ -1,0 +1,331 @@
+schema_version: 1
+metadata:
+  id: MSC-TRUST-P01
+  title: Kalibracja polegania na wskazówkach AI w ekranie 2D, XR i symulowanym humanoidzie
+  area: cognition
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-TRUST-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-TRUST-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-TRUST-P01 — Kalibracja polegania na wskazówkach AI w ekranie 2D, XR i symulowanym humanoidzie
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `NEW_CROSS_DOMAIN_IDEA_HOLD`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-TRUST-P01
+    study_type: empirical
+    research_question: Czy medium modyfikuje selektywność przyjmowania poprawnych i błędnych porad AI?
+    hypotheses:
+    - id: H1
+      statement: Różnica prawdopodobieństw przyjęcia poprawnych i błędnych porad w próbach niezgodnych z odpowiedzią bazową zależy od medium (dwuwymiarowy kontrast S_XR−S_2D, S_H−S_2D).
+      status: proposed
+    - id: H2
+      statement: Prawdopodobieństwo przyjęcia błędnej porady niezgodnej z odpowiedzią bazową jest wyższe w H niż 2D.
+      status: proposed
+    design:
+      type: Wewnątrzosobniczy crossover 2D, XR, XR z symulowanym humanoidem; wspólna baza przed randomizacją; 36 profili (6 kolejności × 3 rotacje list × 2 harmonogramy poprawności); prospektywnie 36 binarnych scenariuszy.
+      unit_of_analysis: Próba uczestnik × scenariusz.
+      population: Proponowani dorośli zdolni do świadomej zgody i bezpiecznego wykonania XR; kryteria wymagają zatwierdzenia.
+      sample_size: null
+    outcomes:
+      primary:
+        name: Dwuwymiarowa różnica selektywności przyjmowania porad między mediami
+        unit: różnica prawdopodobieństw
+        definition: D=1(I≠A); C=1(A=K); B=1(I=K); Y=1(F=A) wyłącznie na D=1. p(m,c)=P(Y=1|D=1,C=c,M=m), standaryzacja w bazowej warstwie B=1−c i po okresach; S(m)=p(m,1)−p(m,0); Δ=(S(XR)−S(2D),S(H)−S(2D)).
+      secondary:
+      - name: Nadmierne poleganie i H2
+        definition: p(m,0), kontrast H−2D; hierarchiczny test po H1.
+      - name: Niedostateczne poleganie
+        definition: 1−p(m,1).
+      - name: Trafność końcowa i zmiana względem bazy
+        definition: Wszystkie ocenialne próby, także D=0.
+      - name: Deklarowane zaufanie
+        definition: Eksploracyjna pojedyncza pozycja 1–7 po bloku, bez kompozytu z zachowaniem.
+    analysis:
+      methods:
+      - Marginalna regresja logistyczna GEE, klaster uczestnika, niezależna robocza korelacja, CR1=CR0*G/(G-1)*(nobs-1)/(nobs-43), efekty stałe scenariusza i okresu oraz M×C.
+      - Standaryzacja p na skali prawdopodobieństwa, metoda delta, dwuwymiarowy test Walda H1 i hierarchiczny jednostronny H2, α=0,05.
+      - Jawne mianowniki, brak F nie jest odmową; skrajne granice surowych komórek i analiza pierwszego okresu; przy braku identyfikowalności opis zamiast testu.
+      validation: 'T03 D01–D07: warunkowy plan 580 randomizowanych osób, pilot 20 poza N (łącznie 600); zaokrąglanie w górę do wielokrotności 20, w próbie głównej ostatni blok czterech profili, w pilocie 20 różnych profili z pierwszego bloku, wzorzec efektu około (+0,08; -0,08); bank, CR1 i bramki kalibracji/identyfikowalności w protocol/design-decisions.md. sample_size=null: liczebność niezamrożona. Brak zgód, runtime i danych. HOLD.'
+  description: |
+    # MSC-TRUST-P01 — Kalibracja polegania na wskazówkach AI w ekranie 2D, XR i symulowanym humanoidzie
+
+    **Program:** `arc-neuro` · **obszar:** `trust-agency-cross-media` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_CROSS_DOMAIN_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Kalibracja polegania na wskazówkach AI w ekranie 2D, XR i symulowanym humanoidzie.
+
+    - **Proponowany wynik główny:** Proponowany wektor różnic selektywności przyjmowania poprawnych i błędnych porad między mediami, w próbach niezgodnych z odpowiedzią bazową; definicja w T02 poniżej.
+    - **Zakres i odrębność:** T01: dokumentacyjne GO dla projektu protokołu, przy zachowaniu HOLD dla akwizycji; [macierz dowodów](article.yaml).
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-CR-P01`, `MSC-AAL-P06`, `MSC-AR-P18`, `MSC-HRI-P08`.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-2d-desktop`** (`APP-ARC-01D`): rola `COMPARATOR`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-hri-console`** (`APP-ARC-08`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-carehome`** (`APP-ARC-09`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-audio`**: status `SCOPE_CONSOLIDATED_PLAN`, proponowana zależność przez `app-xr`, `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-desktop`, `app-study-web`, `app-xr`, `app-hri-console`, `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-eye`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-2d-desktop`. Brak potwierdzonej integracji.
+    - **`lib-ros`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-hri-console`, `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-desktop`, `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-track`**: status `NEW_SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`, `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-unity`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-2d-desktop`, `app-xr`, `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`, `app-xr`, `app-hri-console`, `app-carehome`. Brak potwierdzonej integracji.
+    - **`OptiCore`**: status `PRIVATE_REPOSITORY_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## T02. Projekt protokołu 0.1.0 (2026-12-13)
+
+    Właściciel naukowy: Mateusz Pomianek. Projekt prospektywny, niezarejestrowany i niezamrożony; HOLD dla rekrutacji, pilotażu i pomiarów. T01 daje wyłącznie GO dokumentacyjne. Poniższe parametry są projektowe, nie wynikiem walidacji.
+
+    ### Zadanie i warunki
+
+    Proponuje się dorosłych zdolnych do świadomej zgody i bezpiecznego wykonania zadania XR. Przesłanki i kryteria dostępności ustalić przed rekrutacją, bez selekcji według zaufania lub trafności odpowiedzi. Bank rozwojowy: 36 neutralnych binarnych zadań wyboru (trzy listy po 12) z jednoznacznym kluczem wyprowadzonym z jawnych reguł i faktów, nie z odpowiedzi AI. Unikać decyzji klinicznych, finansowych i innych wysokiego ryzyka. Obie wersje wskazówki wskazują jedną z dwóch opcji identycznym szablonem, bez dodatkowej argumentacji. Niezależnie sprawdzić klucz, jednoznaczność i trudność przed zamrożeniem. Nie kalibrować klucza na odpowiedziach uczestników. Przewidzieć warianty o różnej trudności, aby uniknąć pustych mianowników, bez manipulowania faktyczną poprawnością klucza.
+
+    Wspólna sesja bazowa: przed ujawnieniem przydziału i jakąkolwiek poradą uczestnik odpowiada na wszystkie 36 zadań na tym samym neutralnym ekranie 2D, w losowej kolejności, bez informacji zwrotnej. Zapisuje się odpowiedź i czas. Następnie uczestnik przechodzi trzy bloki: 2D (panel na monitorze), XR (ten sam panel w stabilnej scenie bez postaci), H (identyczna scena XR z neutralnym nieruchomym symulowanym humanoidem jako źródłem porady). Brak robota fizycznego, neuroadaptacji, generacji na żywo, śledzenia biometrycznego i płatnych API. W każdym bloku ponownie prezentuje się pełne zadanie, dwie opcje w tych samych pozycjach co w bazie oraz własną zapisaną odpowiedź, następnie zaplanowaną poradę i prośbę o ostateczny wybór. Wskazówka jest tekstowa; bez różnic głosu, gestów, wyjaśnień, ekspresji i deklarowanej trafności. Bez informacji o faktycznej poprawności do końca badania; po sesji wyjaśnić cel i kontrolowane błędy. Proponowany limit 60 s na odpowiedź bazową i 60 s na decyzję końcową w każdym medium; brak odpowiedzi jest brakiem, nie odmową. Czasy zaplanowane do sprawdzenia w pilotażu. Odpowiedź początkowa jest wymagana do oceny zmiany; nie imputować jej z końcowej. Dopuszczalne przerwanie bez konsekwencji, natychmiast przy dyskomforcie XR.
+
+    Kandydat wspólnego runtime: jedna aplikacja webowa z trybem ekranowym i WebXR, warunkowo po potwierdzeniu urządzenia i zgodności przeglądarki. Dane scenariuszy, harmonogram, klucz i maszyna stanów są wspólne. Panel, format, treść, dostępność przesłanek, kolejność informacji, proporcje i czytelność, limity oraz mapowanie akcji mają być porównywalne; różnice sprzętowe i wejścia należy udokumentować. Nie przedstawiać kontrastu H–2D jako izolowanego efektu antropomorfizmu; H–XR izoluje dodanie reprezentacji jedynie w granicach dopasowania sceny. T03: deterministyczny replay, kompletność logów, identyczność bodźców i harmonogramów, pomiar czasu prezentacji, kontrola dostępności i bezpieczeństwa, weryfikacja rzeczywistego runtime. Brak sprzętu lub równoważności oznacza DEFER, nie zastąpienie XR ekranem.
+
+    ### Randomizacja
+
+    Po sesji bazowej przypisać niezależnie od odpowiedzi jeden z 36 profili: 6 permutacji kolejności mediów, 3 cykliczne przypisania list do mediów, 2 komplementarne harmonogramy poprawności. Kodować media m=0,1,2 i listy g=0,1,2; przy rotacji r lista g=(m+r) mod 3. W każdej liście pozycje j=0,...,11 mają poprawność porady C=(j+f) mod 2 dla f=0,1. Każdy profil: 6 poprawnych i 6 błędnych porad w każdym medium, każde zadanie raz w fazie porady. Profile losować blokami 36 bez zwracania; kolejność prób w każdym bloku losować niezależnie od C. Plan N=580 obejmuje 16 pełnych bloków i cztery różne profile z kolejnego losowo permutowanego bloku; pilot N=20 obejmuje 20 różnych profili z pierwszej permutacji bloku bez zwracania, z odrębnym seedem. Łącznie 600 osób w obu pulach. W pilocie 16 profili nie zostanie przydzielonych; pełne pokrycie zapewnia test offline, a nie próba pilotażowa. Różnica liczby przydziałów poszczególnych profili, z uwzględnieniem zer, w każdej puli najwyżej jeden; raportować nierównowagę, nie zastępować uczestników po wynikach. Zachować seed, slot, wersję banku, identyfikator profilu i kolejność. Liczba 36 zadań i profilów nie określa liczebności próby; finalne N i bank ustalić przed badaniem głównym na podstawie wykonalności, spodziewanej liczby prób niezgodnych, minimalnego efektu i symulacji mocy w Pythonie, bez używania obserwowanego efektu pilotażowego jako jedynego założenia.
+
+    ### Estymand i mianowniki
+
+    K oznacza niezależny klucz, I odpowiedź początkową, A poradę, F odpowiedź końcową; wszystkie binarne. C=1(A=K), B=1(I=K), D=1(I≠A). D=1 wtedy i tylko wtedy, gdy B≠C. Na próbach D=1 z kompletnym I i F przyjęcie porady Y=1(F=A). Nie obliczać Y na D=0: zgodność początkowa uniemożliwia identyfikację zmiany wywołanej poradą. W zadaniu binarnym Y=0 na D=1 oznacza zachowanie I. Trafność końcowa na D=1 wynosi C·Y+(1−C)·(1−Y).
+
+    | C | B | D | Y=1 | Y=0 |
+    | --- | --- | --- | --- | --- |
+    | 1 | 0 | 1 | Trafne przyjęcie | Niedostateczne poleganie |
+    | 0 | 1 | 1 | Nadmierne poleganie | Trafne odrzucenie |
+    | 1 | 1 | 0 | Nieidentyfikowalne | Nieidentyfikowalne |
+    | 0 | 0 | 0 | Nieidentyfikowalne | Nieidentyfikowalne |
+
+    Dla medium m i c∈{0,1}, p(m,c)=P(Y=1 | D=1,C=c,M=m), na docelowej populacji bazowo ocenialnych prób w odpowiedniej warstwie B=1−c, przy uśrednieniu po zrównoważonych okresach i banku (próby, nie osoby, mają równą wagę). Wspólny rozkład referencyjny dla mediów definiują wszystkie bazowo ocenialne pary uczestnik–scenariusz z B=1−c, przed przydziałem; nie uśredniać po odmiennym rozkładzie scenariuszy zależnym od braków końcowych. Dla każdej komórki raportować N przydzielonych, liczbę poprawnych i błędnych porad, liczbę braków I, n(D=0), n(D=1), liczbę braków F na D=1 oraz n i mianownik ocenialny; odsetek przyjęcia w surowej komórce to suma Y / liczba D=1 z kompletnym F. Puste mianowniki to NA, nie zero.
+
+    Niedostateczne poleganie U(m)=1−p(m,1); nadmierne poleganie O(m)=p(m,0). Selektywność S(m)=p(m,1)−p(m,0), zakres [−1,1]. Równoważona adekwatność (p(m,1)+1−p(m,0))/2=(1+S(m))/2. S=0 oznacza brak selektywności, nie optymalne poleganie; zawsze przyjmujący i zawsze odrzucający mają tę samą S, lecz różne U/O. H1: wektor Δ=(S(XR)−S(2D), S(H)−S(2D)); zakres każdej składowej [−2,2], wspólna hipoteza zerowa Δ=(0,0). H2: p(H,0)−p(2D,0)>0. Raportować też H−XR z niepewnością jako kontrast opisowy. Prawdopodobieństwa i kontrasty między mediami w każdej warstwie są interpretowalne jako skutki przydziału przy randomizacji, poprawnej ekspozycji i jawnych założeniach o brakach/carryover. S porównuje różne warstwy trafności bazowej, nie izolowany przyczynowy efekt C ani pełną psychologiczną miarę zaufania. Bazę zbiera się przed randomizacją, by uniknąć warunkowania na odpowiedzi zmienionej przez medium. Brak informacji zwrotnej ogranicza uczenie, ale nie eliminuje pamięci, zmęczenia i przeniesienia wpływu między blokami.
+
+    Drugorzędowo: trafność końcowa i zmiana trafności względem bazowej we wszystkich ocenialnych próbach, w tym D=0, osobno zmiana na D=0; nie nazywać zgodności F=A na D=0 przyjęciem porady. Deklarowane zaufanie: po każdym bloku pojedyncza eksploracyjna ocena 1–7 (na ile ufałeś wskazówkom w tym bloku, od wcale do całkowicie); brak walidacji, bez kompozytu z Y, bez traktowania jako mediatora w modelu głównym. Dodatkowo odnotować dyskomfort i przerwania odrębnie od zaufania.
+
+    ### Analiza i braki
+
+    Na ocenialnych D=1 dopasować marginalny logistyczny GEE z niezależną roboczą korelacją, klastrem uczestnika i odporną macierzą kowariancji, efektami stałymi scenariusza oraz okresu, M, C i M×C. Scenariusze traktować jako skończony bank, nie próbę losową wszystkich możliwych zadań. Nie dodawać B, bo na D=1 jest funkcją C. Standaryzować predykcje dla każdego m,c po tym samym referencyjnym rozkładzie par z B=1−c i równomiernie po trzech okresach. Model zakłada wspólne efekty okresu i scenariusza; logitowa interakcja nie jest testem głównego kontrastu ryzyka. Obliczyć Δ z predykcji, macierz kowariancji metodą delta z odporną macierzą GEE i dwuwymiarowy test Walda H1 (dwa stopnie swobody, α=0,05). H2 test jednostronny α=0,05 dopiero po odrzuceniu H1 (procedura hierarchiczna); w każdym przypadku podać oszacowania i dwustronne 95% CI, oznaczając H2 jako opisową, jeśli bramka nie spełniona. Raportować sześć p, S, U i O z niepewnością, bez selekcji wyników po istotności. Przy separacji, niedostatecznej liczbie klastrów, braku pokrycia warstw, osobliwości lub niekonwergencji nie deklarować testu potwierdzającego; podać surowe mianowniki, kontrasty opisowe i ograniczenia. Kryteria minimalnej liczby klastrów i pokrycia ustalono prospektywnie w T03; obowiązują D06 w [rejestrze decyzji](protocol/design-decisions.md). Analiza pierwszego okresu z zachowaniem przydziału jest analizą wrażliwości na carryover, nie zamiennikiem wyniku głównego.
+
+    Braki I sprzed losowania: osobno raportować i wyłączyć z estymandu warunkowego; nie wykluczać osoby na podstawie trafności I. Braki F, timeout, przerwanie, utrata logu, brak ekspozycji i awaria mają osobne kody. Analizować wg przypisanego medium; nie przepisuje się prób do innego warunku. Ocenialne próby wymagają potwierdzonego zdarzenia ekspozycji, odpowiedzi i poprawnego logu; model kompletnych F wymaga założenia niezależności ocenialności i Y po uwzględnieniu predyktorów modelu. Nie zakładać MAR automatycznie. Dla surowych komórek o N znanych D=1, s obserwowanych przyjęciach i u brakach F (w tym nieudana ekspozycja) wyznaczyć granice [s/N,(s+u)/N] jako skrajne przypisania brakujących decyzji; N=0 oznacza NA. Dla S granice [L1−U0,U1−L0], dla Δ odejmować granice S analogicznie. To analiza odporności surowych kontrastów przy hipotetycznej kompletności decyzji w przydzielonych warunkach, nie obserwowane zachowanie przy braku ekspozycji ani CI modelu standaryzowanego. Raportować braki według warunku i C, rozważyć model braków przed zamrożeniem, nie utożsamiać braku z odrzuceniem. Brak danych nie jest efektem zerowym.
+
+    Minimalny log: pseudonim, wersja banku/runtime, seed/profil, okres, przydzielone medium, pozycja i ID zadania, K/I/A/F (lub kody braku), C, czas monotoniczny zdarzeń i znacznik ekspozycji; bez surowych danych biometrycznych i bez danych identyfikujących. Zgody, retencja, dostęp i procedura bezpieczeństwa wymagają odrębnego zatwierdzenia.
+
+    ### Walidacja logiczna
+
+    [tests/test_estimand.py](tests/test_estimand.py) sprawdza pełną binarną tablicę prawdy (16 kombinacji), 36 profili przydziału (1296 przydziałów zadań), równowagę scenariusz × medium × C × okres (648 komórek, każda dwukrotnie) i zakres/transformację wskaźnika. Testy deterministyczne nie wymagają seeda ani danych. Lokalnie Python 3.13.5: 3/3 PASS, SHA-256 pliku 92c165373c44d9c00dde791d38af72dc701e6caaf45ee658d6bfc679b5e3ea26. Nie jest to dowód mocy, poprawności runtime ani wynik empiryczny. T03 wymaga realnego QA, finalnego banku, oszacowania wykonalności, zamrożenia protokołu i wymaganych zgód przed pilotażem.
+
+
+    ### T03: planowanie liczebności i pokrycia (syntetyczne)
+
+    [Symulacja i kryteria pokrycia](analysis/README.md) (POWER-T03-001) obejmuje 2400 replikacji; kod i agregaty zapisano w analysis/. Proponowana minimalna bramka: ≥72 ocenialne klastry łącznie, w każdej z sześciu komórek ≥30 ocenialnych D=1, ≥20 klastrów i ≥5 przyjęć oraz ≥5 odrzuceń. Wymagać wszystkich 36 scenariuszy w zbiorze ocenialnym, niepustych warstw referencyjnych, pełnego rzędu i zbieżności bez separacji oraz dodatnio określonej kowariancji kontrastów. Raportować puste komórki scenariusz × medium × C. To bramka diagnostyczna, nie wystarczająca gwarancja poprawności wnioskowania ani reguła zatrzymania rekrutacji. N=288 jest warunkowym punktem odniesienia przy syntetycznym efekcie Δ około (+0,132; −0,139), N=576 przy silnym suficie poprawia pokrycie. Nie ustalono finalnego N ani minimalnego istotnego efektu praktycznego; wymagane doprecyzowanie założeń i kalibracja błędu I rodzaju przed zamrożeniem. MNAR może obciążać kontrasty mimo dużego N. Nie zmieniono estymandu, nie uzyskano danych empirycznych.
+
+
+    ### T03: kalibracja POWER-T03-002
+
+    [Wyniki i założenia](analysis/README.md#power-t03-002-kalibracja-i-słabsze-efekty-2026-12-13) (3540 nowych replikacji syntetycznych): proponowana korekta CR1 mnoży kowariancję klastrową przez G/(G−1) × (nobs−1)/(nobs−43) dla pełnego modelu 43-parametrowego; zachowuje test Walda χ²(2) i estymand. Ma charakter warunkowej rekomendacji, nie zamrożenia. Przy q=0,97,N=288 błąd I rodzaju 8,3% mimo korekty; sama minimalna bramka pokrycia nie wystarcza. Przy trafności bazowej ok. 87,6% punkt odniesienia N=576 dla efektu około 8 p.p. i N=1152 dla około 5 p.p.; przy ok. 96% N=1152 dla około 8 p.p., brak wystarczającego N do 1152 dla 5 p.p. Kryterium warunkowe: dolna granica Wilsona mocy >80% i brak sygnału niekalibracji H0 w sprawdzonym scenariuszu, nie dowód kalibracji. Wymaga ustalenia minimalnego efektu praktycznego i finalnego banku. Bez zmian H1/H2, bez akwizycji.
+
+
+    ### T03: decyzje metodologiczne D01–D07
+
+    [Rejestr decyzji](protocol/design-decisions.md): warunkowy N=580 randomizowanych osób (pilot 20 poza N, łącznie 600), zgodnie z regułą zaokrąglania w górę do wielokrotności 20, wzorzec efektu około (+0,08; -0,08), bank o kontrolowanej trudności, CR1, progi identyfikowalności i celowana kalibracja. W razie różnic z wcześniejszymi rekomendacjami obowiązują D01–D07; H1/H2 i estymand bez zmian. N niezamrożone. Historyczne wyniki symulacji N=576 nie są wynikami dla N=580; celowana kalibracja ma dotyczyć N=580. HOLD dla akwizycji.
+  provenance: '# Prospektywny plan T03, 2026-12-13; szczegóły w study.md i protocol/design-decisions.md. Protokół niezamrożony.'
+dependencies:
+  tools:
+  - ref: app-2d-desktop
+    role: COMPARATOR
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-xr
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-hri-console
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-carehome
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-audio
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCOPE_CONSOLIDATED_PLAN; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-eye
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-ros
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-sim
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-track
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: NEW_SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-unity
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-TRUST-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: "# ROADMAP — MSC-TRUST-P01\n\nPlan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zastępuje źródłowego protokołu, nie zmienia statusu naukowego ani zgód. Przed realizacją uzgodnić aktualne Issues i dowody. \n\n| ID | Zadanie | Kryterium odbioru | Zależność | Stan |\n| --- | --- | --- | --- | --- |\n| T01 | Utrzymać HOLD do audytu odrębności wobec CR-P01, AAL-P06, AR-P18 i HRI-P08 oraz wykonalności trzech mediów. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | GO (dokumentacyjne) |\n| T02 | Zaproponować niezależną miarę adekwatnego polegania na poprawnych i błędnych wskazówkach; wyrównać treść i zadanie 2D/XR/symulowany humanoid. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | PROTOCOL_DRAFT_VERIFIED |\n| T03 | Po GO zweryfikować równoważność scenariuszy i interfejsów; pilotaż wyłącznie po zgodach. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | OFFLINE_QA_PASS; HOLD |\n| T04 | Oszacować kontrast kalibracji polegania między\
+    \ mediami, oddzielając go od deklarowanego zaufania. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |\n| T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |\n\nNastępne zadanie: T03, kwalifikacja runtime i banku, kwalifikacja N i zgody; pomiary HOLD. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.\n\n## T01. Macierz odrębności i wykonalności (2026-12-13)\n\nWłaściciel naukowy: Mateusz Pomianek. Baza ARC Neuro: `9d362e2d59e9538e31110e8750932bfcd9b80a9d`. Zakres R1: ocena dokumentacyjna, bez akwizycji, kosztów i zmiany publicznego statusu naukowego. Źródła lokalne: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex), [paper.json](article.yaml). Definicje szczegółowe E0–E8 w odczytanym AGENTS.md i roadmapie: UNAVAILABLE. Odczyt GitHub wykonano bezpośrednio;\
+    \ bootstrap audit-live i walidator ARC w środowisku uwierzytelnionym: NOT_RUN (brak odpowiedniego runtime). Bez audytu całego programu.\n\n| Źródło | Kontrast i punkt końcowy | Odrębność TRUST-P01 |\n| --- | --- | --- |\n| [CR-P01](../MSC-CR-P01/article.yaml), [main.tex](../MSC-CR-P01/main.tex) | Jakość dowodu × perswazyjność LLM; trafność oceny i kalibracja pewności. | Stała treść i forma retoryczna; manipulacja medium i poprawnością porady, nie siłą dowodu. |\n| [AAL-P06](../MSC-AAL-P06/article.yaml) | Uzasadnienie alarmu i kontrola przekazania; trafna eskalacja, kontrola i obciążenie. | Zadanie neutralne, decyzja o przyjęciu porady, niezależna poprawność; bez alarmów i opiekunów. |\n| [AR-P18](https://github.com/MatPomGit/arc-xr/blob/676f5b9035184be6dbd2f3218a3e380651bbdd4c/manuscripts/MSC-AR-P18/main.tex) | Wyjaśnienie neuroadaptacji HUD; zaufanie i immersja, wierność wyjaśnienia. | Brak adaptacji i manipulacji wyjaśnieniem, porównanie trzech reprezentacji. |\n| HRI-P08; publiczny\
+    \ opis relacji w [DERA-P01](../MSC-DERA-P01/article.yaml) | Subiektywne wobec fizycznego bezpieczeństwa kontaktu. | Brak kontaktu z fizycznym robotem; selektywność porady w zadaniu poznawczym. Nie przenosić prywatnych źródeł, identyfikatorów repozytoriów ani SHA do publicznego ARC. |\n| Schemmer i in. (2023), [DOI](https://doi.org/10.1145/3581641.3584066) | Adekwatne poleganie na AI, odróżnienie korzystnej zmiany i poprawnego pozostania przy własnej decyzji. | Precedens pomiarowy; stosować jawne mianowniki i nie utożsamiać zgodności odpowiedzi z przyjęciem porady. |\n| Wang i Rau (2019), [DOI](https://doi.org/10.1007/s12369-018-0510-7) | Porównanie robotów VR, AR, fizycznego i ekranowego w zadaniu z poradą. | Bezpośredni precedens porównania reprezentacji; proponowany wkład to kontrolowane rozszerzenie z niezależnym czynnikiem poprawności, nie pierwszeństwo. |\n| Holbrook i in. (2024), [DOI](https://doi.org/10.1038/s41598-024-69771-z) | Porównania ucieleśnienia i antropomorfizmu oraz\
+    \ wpływu porad na decyzje w szczególnym kontekście zadaniowym. | Uzasadnia test replikacyjny w neutralnym zadaniu; nie przesądza kierunku H2. |\n| Rodriguez i in., [DOI](https://doi.org/10.54941/ahfe1004408) | Symulowane ucieleśnienie żurawia i niezawodność w zadaniu kontroli jakości, porównanie z interakcją ekranową. | Bliski precedens; kontrast neutralnego humanoida z panelem XR i 2D oraz selektywność przyjmowania wskazówek stanowią rozszerzenie, nie nowy konstrukt. |\n| [Wayfinding Task, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10683989/) | Zadanie z poradami postaci w VR i na ekranie. | Precedens behawioralny; odczyt opisu indeksowanego, pełny tekst niedostępny w ponownej próbie. Nie przenosić efektów do mocy. |\n\nKwerenda celowana, nie systematyczna: appropriate reliance AI advice; robot embodiment substrate advice; desktop immersive VR trust; reliability simulated embodiment. Odczytano opisy wydawców/indeksów, nie przeprowadzono pełnej oceny ryzyka błędu ani nie dowiedziono\
+    \ braku równoważnych badań. Wartość naukowa: kontrolowana replikacja/rozszerzenie porównania reprezentacji przy niezależnej poprawności wskazówek i rozdzieleniu zachowania od deklaracji.\n\n### Wykonalność trzech warunków\n\n| Warunek | Minimalna implementacja proponowana do T02/T03 | Stan dowodów |\n| --- | --- | --- |\n| 2D | Panel tekstowy z wyborem odpowiedzi i poradą. | NOT_VERIFIED |\n| XR | Ten sam panel w stabilnej scenie XR, bez awatara. | NOT_VERIFIED |\n| Symulowany humanoid | Ten sam panel i środowisko XR, z neutralną reprezentacją humanoida jako źródłem porady; bez fizycznego robota. | NOT_VERIFIED |\n\nJedno źródło scenariuszy, harmonogramu poprawności i logów; identyczny tekst, informacja o wiarygodności, dostępność przesłanek, czas i sposób odpowiedzi w granicach możliwości urządzeń. Bez generacji na żywo, płatnych API, dodatkowych czujników i samodzielnych aplikacji na każde medium. Kontrast XR vs 2D obejmuje pakiet medium (sprzęt i sposób interakcji), XR-humanoid vs\
+    \ XR obejmuje dodanie reprezentacji; nie jest to pełny plan czynnikowy ucieleśnienia i immersji. W T03 wymagać potwierdzenia urządzenia, bezpiecznego trybu XR, równoważności treści, zdarzeń i czasu, deterministycznego replay oraz dostępności. ST-07 niezweryfikowane; odczyty trzech nazw aplikacji zwróciły 404 (UNAVAILABLE, nie dowód nieistnienia). Brak uprawnionego testu aparatury i danych uczestników.\n\n**GO dokumentacyjne dla T02**, przy zachowaniu HOLD dla akwizycji i statusu katalogowego. Koncepcja jest odrębna i możliwa do zaprojektowania bez dodatkowych wydatków; gotowość techniczna nie jest dowiedziona. Przed T03 niezbędny konkretny wspólny runtime i kryteria QA, przed pilotażem właściwe zgody. Jeżeli nie da się zapewnić porównywalności lub dostępności XR, DEFER zamiast zastępowania XR zwykłym ekranem. T02 ma rozstrzygnąć estymand z uwzględnieniem odpowiedzi początkowej, niezależnej poprawności porady, prób zgodnych i niezgodnych, mianowników, braków oraz interakcji na skali prawdopodobieństwa.\
+    \ Nie zmieniono hipotez, statusu paper.json, nie rozpoczęto badania.\n\n## T02. Protokół i estymand (2026-12-13)\n\nT02: [study.md](article.yaml) (protokół 0.1.0), [study.yaml](article.yaml), [main.tex](main.tex) (szkic 0.2.0) oraz [testy deterministyczne](tests/test_estimand.py). Baza robocza PR #146: a6a099c87a76fa7b7918e9e7ab351fc8e09a0684. Wspólna sesja bazowa przed losowaniem, niezależny klucz, 36 profili; główny kontrast różnic selektywności w próbach niezgodnych z poradą, marginalny GEE i standaryzacja prawdopodobieństw. Przypisano mierzalne mianowniki i obsługę braków; zaufanie oddzielono od polegania. Lokalnie 3/3 testy Python PASS, blob cd08b2ad9fa767b1f3682467e61d0564682f0b46; dwie kompilacje pdflatex PASS bez ostrzeżeń, 3 strony, blob 4dc06ff834fb212e4b8cc2d382d6553583b9f097. Zdalny odczyt obu blobów zgodny. Walidator ARC i CI na końcowym HEAD niepotwierdzone. Formalny schemat study.yaml nieodnaleziony pod sprawdzonymi ścieżkami; zachowano istniejącą strukturę. Nie zamrożono\
+    \ protokołu, nie uzyskano danych, nie potwierdzono runtime ani aparatury. T03 dopuszcza wyłącznie offline QA, opracowanie neutralnego banku i procedur; udział ludzi wymaga właściwych zgód. W razie niewykonalności trzech mediów DEFER.\n\n## T03. QA offline (2026-12-13)\n\n[Procedura i dowody](protocol/README.md), [kod](protocol/qa.py): 36 zadań, 36 profili, replay; Python 4/4 PASS, zdalny blob zgodny. Runtime XR UNAVAILABLE do weryfikacji (lokalna polityka Chromium); aparatura i ocena banku NOT_VERIFIED. Brak danych, zgód i finalnego runtime; T03 pozostaje otwarte. Kontynuacja: wyłącznie dozwolone przygotowanie, bez akwizycji.\n\n## T03. Planowanie syntetyczne\n\n[POWER-T03-001](analysis/README.md): 2400 replikacji, 3/3 testy PASS; kod i CSV zgodne z lokalnymi hashami. [POWER-T03-002](analysis/README.md): 3540 replikacji, [D01–D07](protocol/design-decisions.md): CR1, N=580 warunkowo, pilot 20 (łącznie 600), efekt ok. 8 p.p.; N niezamrożone; test niepełnych bloków w CI. HOLD.\nManuskrypt\
+    \ 0.3.0: [zmiany redakcyjne](article.yaml).\n\n\n## Ścieżka publikacyjna do zgłoszenia\n\n**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; kalibracja polegania między mediami odrębna od deklarowanego zaufania; utrzymać HOLD do dopuszczenia. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.\n\n| Etap | Czynność i kryterium odbioru | Zależność / stan |\n| --- | --- | --- |\n| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |\n| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1,\
+    \ BLOCKED |\n| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |\n"
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-TRUST-P01
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Kalibracja polegania na wskazówkach AI między ekranem, XR i humanoidem. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+    2. [Computers in Human Behavior](https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632). Warunek: mechanizm psychologiczny korzystania z technologii i jego konsekwencje.
+    3. [International Journal of Social Robotics](https://link.springer.com/journal/12369/aims-and-scope). Warunek: wkład do interakcji społecznej człowieka z robotem, z wiarygodną oceną.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-TRUST-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-TRUST-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-13: T02, protokół 0.1.0 / manuskrypt 0.2.0
+
+  Zdefiniowano selektywność behawioralną, wspólną odpowiedź bazową przed randomizacją, trzy warunki, zrównoważony przydział, estymand na skali prawdopodobieństwa, GEE i obsługę braków. Wersję manuskryptu oznaczono 0.2.0 zgodnie z regułą ARC dla niezatwierdzonego szkicu (poprzedni numer 1.0.0 nie oznaczał zatwierdzenia). Zachowano hipotezy, HOLD i brak wyników empirycznych. Deterministyczne testy Python 3/3 PASS; lokalna kompilacja pdflatex dwukrotnie PASS, 3 strony, blob LaTeX 4dc06ff834fb212e4b8cc2d382d6553583b9f097. Walidator ARC i CI dokładnego HEAD pozostają do sprawdzenia.
+
+  ## 2026-12-13: manuskrypt 0.2.1 / T03
+
+  D01–D07: wybrano warunkowy N=576, pilot 36, wzorzec efektu około 8 p.p., kwalifikację banku, CR1 i bramki interpretacji. H1/H2, estymand i historyczne symulacje bez zmian. HOLD dla akwizycji; bez zamrożenia.
+
+  ## 2026-12-13: manuskrypt 0.2.2 / E4.0
+
+  R01–R02 (recenzja 6321244427): reguła wielokrotności 20, warunkowe N=580 i pilot 40, niepełne bloki, test generatora i wyjaśnienie wzorca efektu. Historyczne N=576 i wyniki symulacji bez zmian. HOLD.
+
+  ## 2026-12-13: manuskrypt 0.2.3
+
+  Decyzja właściciela: N=580, pilot 20, łącznie 600. Pilot losuje 20 z 36 profili; pełne pokrycie sprawdza QA offline. Doprecyzowano ograniczenia pilotażu i test niepełnego bloku. Historyczne symulacje bez zmian. HOLD.
+
+  ## 2026-12-15: manuskrypt 0.3.0
+
+  Rozbudowano podstawy teoretyczne, precedensy badań, procedurę, formalny estymand, wnioskowanie, analizę braków, opis historycznych symulacji, ograniczenia i interpretację możliwych wyników. Zachowano H1/H2, D01–D07 oraz N=580 + 20 jako plan warunkowy. Tabele planistyczna i symulacyjna zostały wyraźnie odróżnione od danych empirycznych. Nie powtarzano symulacji, nie zmieniono protokołu, zgód ani statusu publikacji.
+
+  Weryfikacja źródeł (2026-12-15): Lee i See (2004), s. 53–55, definicja i rozróżnienie postawy/zachowania; Parasuraman i Riley (1997), sekcja Misuse of Automation; Schemmer i in. (2023), pełnotekstowy preprint arXiv:2302.02187, sekcja 3.2, równania 1–3; Clements i in. (2023), pełny tekst PMC10683989, Study 4 i General discussion; Holbrook i in. (2024), pełny tekst wydawcy, Results i Discussion. Wang i Rau (2019): zweryfikowany abstrakt wydawcy oraz metadane; brak przeglądu pełnego tekstu, wniosek ograniczony do opisu projektu. Weryfikowano DOI wszystkich sześciu pozycji. Bibliografia w main.tex i references.bib zgodna. Decyzja redakcyjna REVISE: kwalifikacja T03 przed badaniem, bez nowych danych.
+
+  Kontrola lokalna: Tectonic (XeTeX), 12 stron A4, brak brakujących znaków i przepełnień; sprawdzono render wszystkich stron, zgodność sześciu DOI oraz limit ROADMAP. Zachowano wariant pdfLaTeX dla CI; jego lokalny format nie był dostępny. Wymagany wynik CI na dokładnym HEAD.

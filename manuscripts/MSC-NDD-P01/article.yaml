@@ -1,0 +1,173 @@
+schema_version: 1
+metadata:
+  id: MSC-NDD-P01
+  title: Architektura kontekstowej fuzji multimodalnej dla NDD
+  area: ndd
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-NDD-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-NDD-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-NDD-P01 — Architektura kontekstowej fuzji multimodalnej dla NDD
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `REVISION`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-NDD-P01
+    study_type: methods
+    research_question: Czy pełna fuzja poprawia predykcję niezależnie kodowanego powrotu do zadania w ciągu 30 s względem telemetrii z kontekstem i wspólnymi maskami w nowych osobach?
+    hypotheses:
+    - id: H1
+      statement: Dodatnia różnica osobowo ważonego log-loss telemetrii z kontekstem i pełnej fuzji w niezależnej próbie.
+      status: proposed
+    design:
+      type: Strumienie multimodalne z kontrolą wyrównania czasu i jakości sygnału w różnych kontekstach NDD.
+      unit_of_analysis: epizod w obrębie osoby
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Przyrost predykcji niezależnie kodowanego powrotu do zadania
+        unit: naty / zaplanowany epizod
+        definition: Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany
+      secondary: []
+    analysis:
+      methods:
+      - 'Proponowany plan analityczny: walidacja rozdzielona po osobie i sesji oraz ablacja modalności.'
+      - 'Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany. Predykcja wyłącznie na podstawie informacji dostępnej w chwili zakłócenia; znaczniki synchronizacji i maski jakości rejestrowane. Modele ridge logistic: telemetria bazowa, telemetria z kontekstem, następnie z pojedynczymi modalnościami i pełna fuzja; wspólne maski dostępności i identyczny zbiór testowy. Główny kontrast log-loss telemetrii z kontekstem minus pełna fuzja, z równą wagą osób; przyrost 0,02 nata jako cel projektowy. Odrębnie efekt samego kontekstu, ablacją każda modalność, kontrola availability-only i rzeczywiste pokrycie. Podziały po osobach, dodatkowo test odłożonego kontekstu bez strojenia; nie deklarować generalizacji na nowe konteksty, jeśli nie ma ich niezależnego testu. P05 dotyczy różnic profili, P01 architektury predykcji
+        zdarzenia. Najpierw syntetyczna kwalifikacja, następnie legalny zbiór i niezależna kwalifikacja pomiaru; bez diagnozowania NDD, bez nowej akwizycji. T01 wymaga audytu źródeł i proweniencji.'
+      - 'Formalizacja: cechy dostępne do chwili t0 z czasem pomiaru i dostępu; ridge-logit z maskami, wspólny zbiór, kontrast osobowo ważony; syntetyczne kontrole braku wartości, zależności braków, dryfu i zmiany domeny.'
+      validation: 'Zakres: Architektura kontekstowej fuzji multimodalnej dla NDD. Kandydacki punkt końcowy: Przyrost jakości predykcji zdarzenia po dodaniu kontekstu i kolejnych modalności. Hierarchia proponowana w decyzji projektowej, niezamrożona. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem.'
+  description: |
+    # MSC-NDD-P01 — Architektura kontekstowej fuzji multimodalnej dla NDD
+
+    **Program:** `arc-neuro` · **obszar:** `ndd-contextual-inferential-framework` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `REVISION`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Architektura kontekstowej fuzji multimodalnej dla NDD.
+
+    - **Proponowany wynik główny:** Przyrost predykcji niezależnie kodowanego powrotu do zadania. Prospektywna decyzja i ograniczenia: main.tex oraz study.yaml.
+    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Stanowisko badawcze
+
+    Nie przypisano wiarygodnie konkretnego stanowiska. Status `NEEDS_STATION_REVIEW`; nie wolno wnioskować o dostępności aparatury.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Doprecyzowanie 2026-12-22
+
+    [Manuskrypt](main.tex) określa formalną predykcję przed zakłóceniem, niezależną etykietę 30 s, wspólne maski, modele porównawcze i estymand osobowy log-loss. Kandydacka symulacja obejmuje braki, dryf i transport między kontekstami. Bez zmiany stanu REVISION i T01, bez dostępu do danych lub nowej akwizycji.
+  provenance: '# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-NDD-P01 — Architektura kontekstowej fuzji multimodalnej dla NDD
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Powiązane zadania: Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-NDD-P01 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
+    | T02 | Określić kontekst, modalności, referencyjny wynik i granice nieklinicznej interpretacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+    | T03 | Zbudować minimalny model fuzji z maskami jakości i porównaniami unimodalnymi. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
+    | T04 | Testować syntetyczne awarie, zmiany domeny i brak danych; weryfikacja rzeczywistych danych tylko po zgodach. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
+    | T05 | Ocenić wartość inkrementalną kontekstu i kalibrację bez przecieku między uczestnikami. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: Przyrost predykcji niezależnie kodowanego powrotu do zadania. [Manuskrypt](main.tex), [formalny plan](article.yaml). Odrębność i wykonalność T01 nadal do odbioru; nie zmienia statusu naukowego ani zgód.
+
+    2026-12-22: opracowano formalny kontrast i warunkową architekturę. Precedens brakujących modalności Neverova i in. (2016), DOI 10.1109/TPAMI.2015.2461544, nie potwierdza trafności w NDD. T01 nadal do pełnego odbioru źródeł i proweniencji; bez zmiany statusu.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** metody predykcyjne. Bramka wejściowa: T06; rozdział predykcji od diagnozy, dostępność informacji i grupowane testy bez przecieku. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    ## T01: wcześniejsza praca i zakres migracji (2026-12-27)
+
+    Publiczny preprint Mateusza Pomianka i Anny Łężniak-Serugi, [arXiv:2610.04705v1](https://arxiv.org/abs/2610.04705v1), 03.10.2026, opisuje architekturę koncepcyjną oddzielającą jakość i dostępność modalności, kontekst oraz niepewność. Nie raportuje badania uczestników ani wytrenowanego systemu. Porównać jego zakres z bieżącym, niezależnie kodowanym powrotem do zadania w oknie 30 s; nie przypisywać dawnych wyników temu estymandowi. Przed wykorzystaniem wcześniejszych materiałów sprawdzić odrębność, autorstwo i prawa, zachować historyczne wersje oraz zidentyfikować niezależnie dostępne dowody. T01 pozostaje NOT_VERIFIED; T02–PUB3 bez zmian.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-NDD-P01
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Kontekstowa fuzja multimodalna NDD; niezależna walidacja i właściwy zakres kliniczny. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    2. [Journal of Autism and Developmental Disorders](https://link.springer.com/journal/10803/aims-and-scope). Warunek: bezpośredni wkład dotyczący autyzmu lub pokrewnych zaburzeń rozwojowych; nie uogólniać na całą neuroróżnorodność.
+    3. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-NDD-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-NDD-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.2.0 (2026-12-22)
+
+  Rozwinięto model pomiaru, czas dostępności, definicję wyniku, formalny kontrast, kwalifikację syntetyczną i ograniczenia. Bez nowych wyników i zmian statusu.

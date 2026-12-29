@@ -49,17 +49,20 @@ def audit(root: Path = ROOT) -> dict:
         folder = Path("manuscripts") / ident
         if row.get("manuscript_path") != (folder / "main.tex").as_posix():
             findings.append("inconsistent_tex_path:" + ident)
-        if row.get("readme_path") != (folder / "README.md").as_posix():
+        current = folder / "article.yaml"
+        if not (root / current).exists():
+            current = folder / "README.md"
+        if row.get("readme_path") != current.as_posix():
             findings.append("inconsistent_readme_path:" + ident)
         if (root / folder).is_symlink():
             findings.append("symlink_manuscript_folder:" + ident)
         if (root / folder / "main.tex").is_symlink():
             findings.append("symlink_tex:" + ident)
-        if (root / folder / "README.md").is_symlink():
+        if (root / current).is_symlink():
             findings.append("symlink_readme:" + ident)
         if not (root / folder / "main.tex").is_file():
             findings.append("missing_tex:" + ident)
-        if not (root / folder / "README.md").is_file():
+        if not (root / current).is_file():
             findings.append("missing_readme:" + ident)
 
     # Historical 63-item cohort is pinned independently of newer IDEA entries.

@@ -26,6 +26,7 @@ class ManuscriptIndexTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "manuscripts/MSC-LOCAL").mkdir(parents=True)
+            (root / "manuscripts/MSC-LOCAL/article.yaml").write_text("fixture")
             external = "manuscripts/MSC-EXTERNAL"
             (root / external).mkdir()
             (root / ".gitmodules").write_text(
@@ -40,7 +41,7 @@ class ManuscriptIndexTests(unittest.TestCase):
             self.assertIn("(`SUBMODULE`): **1**", result)
             self.assertIn(f"`{external}` @ `abcdef0`", result)
             self.assertNotIn("MSC-EXTERNAL/README.md", result)
-            self.assertIn("MSC-LOCAL/README.md", result)
+            self.assertIn("MSC-LOCAL/article.yaml", result)
 
 
 if __name__ == "__main__":

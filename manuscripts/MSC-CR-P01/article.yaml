@@ -1,0 +1,299 @@
+schema_version: 1
+metadata:
+  id: MSC-CR-P01
+  title: 'Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu'
+  area: cognition
+  research_state: active
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CR-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CR-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-CR-P01 — Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `ACTIVE`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Projekt badania
+
+  Jedna krótka sesja online, statyczny bank uprzednio zakwalifikowanych tekstów bez płatnego API i aktywnego LLM. Pilotaż 20 osób ocenia wykonalność; liczebność główna wymaga kwalifikacji. Szczegóły: [projekt badania](article.yaml), [roadmapa](article.yaml).
+
+  ## Strategia publikacyjna
+
+  [Szczegółowa analiza czasopism](article.yaml) (stan: 2026-11-22). **Cel główny:** Computers in Human Behavior, 140 pkt wg wykazu 2024; **alternatywa:** International Journal of Human-Computer Studies, 140 pkt; **rezerwa:** Current Psychology, 70 pkt. Wysyłka wymaga wyników eksperymentalnych, prerejestracji i aktualnej kontroli wymogów redakcji.
+
+  Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P01`).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CR-P01
+    study_type: empirical
+    research_question: Czy prefiks tekstu w stylu LLM zmienia kontrast osądu wystarczalności jawnych dowodów liczbowych względem progu 75%?
+    hypotheses:
+    - id: H1
+      statement: Delta różna od zera (dwustronnie).
+      status: proposed
+    design:
+      type: Jedna sesja online; statyczny bank 48 rodzin × 4 warianty, 24 próby/osobę, 6/komórkę; jedna wersja rodziny/osobę; niezależna kwalifikacja A/B/C.
+      unit_of_analysis: próba w obrębie uczestnika
+      population: dorośli
+      sample_size: Odrębny pilotaż 20 (wykonalność); najmniejsza wielokrotność 20 po kwalifikacji mocy, precyzji i odpływu; nie ustalono N głównego.
+    outcomes:
+      primary:
+        name: Interakcja diagnostyczności dowodu i retoryki
+        unit: różnica różnic prawdopodobieństw
+        definition: Kontrast wysokiej i niskiej jakości dowodu w uznaniu wystarczalności, retoryka perswazyjna minus neutralna.
+      secondary:
+      - name: Trafność względem klucza
+        definition: proporcja poprawnych osądów; eksploracyjny kontrast interakcji, PU i mianownik, bez potwierdzającego testu.
+      - name: Akceptacja konkluzji
+        definition: proporcja akceptacji; eksploracyjny kontrast interakcji, PU i mianownik, bez potwierdzającego testu.
+      - name: Deklarowana szansa wystarczalności
+        definition: 0–100 przeskalowane do 0–1; eksploracyjny kontrast interakcji, PU i mianownik, bez potwierdzającego testu.
+      - name: Brier
+        definition: średni kwadrat różnicy szansy i klucza; eksploracyjny kontrast interakcji, PU i mianownik, bez potwierdzającego testu.
+    analysis:
+      methods:
+      - model czynnikowy z interakcją i zaślepionym kodowaniem jakości dowodów
+      - 'Wybrano główny kontrast interakcji jakości dowodu i retoryki: różnica czułości osądu na diagnostyczność przesłanek przy formie perswazyjnej i neutralnej. Wynik binarny to odpowiedź uczestnika: 1 = wystarczający, 0 = niewystarczający; niezależny klucz definiuje prawidłową ocenę, nie wartość odpowiedzi; prawdziwość twierdzenia pozostaje osobną zrównoważoną cechą. Estymand na skali różnic prawdopodobieństw: (p wysokiej jakości minus p niskiej jakości) dla retoryki perswazyjnej minus analogiczny kontrast dla neutralnej. Hipoteza dwustronna, bez założenia kierunku. Trafność względem klucza, akceptacja twierdzenia, pewność i Brier wtórne. Brier: średni kwadrat różnicy między osobno zebraną deklarowaną szansą wystarczalności dowodu (0–100 przeskalowane do 0–1) a binarnym niezależnym kluczem wystarczalności. Brak deklaracji nie zastępuje się odpowiedzią binarną; raportować mianownik. Randomizacja 2 × 2 na próbach, kontrbalansowanie treści, jedna wersja danego twierdzenia na osobę. Niezależni
+        oceniający sprawdzają rozdzielność manipulacji i zrozumiałość. GLMM z interceptami osób i twierdzeń, marginalna standaryzacja; bootstrap uczestników dla wnioskowania warunkowego względem banku. Symulacja docelowego kontrastu, pilotaż 20 osób i końcowe N wielokrotności 20 przed zamrożeniem; brak podstaw do przyjęcia wielkości efektu z badań perswazji.'
+      - Kandydackie progi kwalifikacji treści i równoważności, GLMM z marginalizacją, bootstrap osób 2000, MNAR, symulacja N 80–400 i zagęszczenie co 20; szczegóły w main.tex. Bez wykonania.
+      - Badanie ma formę jednej sesji online z dorosłymi i wykorzystuje wyłącznie statyczny bank 48 rodzin × 4 warianty, przypięty wersją oraz SHA-256 po niezależnej kwalifikacji A/B/C. Nie wymaga aktywnego LLM, płatnego API, EEG ani budowy dedykowanej aplikacji; prosty formularz zapisuje 24 próby na osobę. Dobrowolna rekrutacja nie jest powiązana z ocenianiem studentów. Pilotaż 20 odrębnych osób służy wykonalności, nie szacowaniu efektu. Najmniejszą próbę główną (wielokrotność 20) wybiera się po uzasadnieniu SESOI oraz kwalifikacji mocy, precyzji i pokrycia. Prosty kontrast średnich ryzyk na poziomie uczestnika z równą rotacją i przedziałem klastrowanym po osobie jest kandydatem; GLMM pozostaje odniesieniem i analizą wrażliwości po kwalifikacji. Jeśli pokrycie, obciążenie i zgodność estymandu nie przejdą niezależnej symulacji, pozostaje GLMM, o ile sam spełni bramki; w przeciwnym razie projekt ogranicza się lub odracza.
+      - 'Bank wyłącznie próg 75%, 50–55/80–85%; kwalifikacja C: dolne 95% PU R w obu D ≥0,5; całe PU D w obu R dla perswazyjności i R w obu D dla zrozumiałości w ±0,3. A/B osobno. Pilotaż ≥18/20 kończy, ≥90% zapisanych, trafność 0,50–0,95 i ≥3 osoby z błędem w każdej komórce; rewizja lub DEFER. Bez wyników.'
+      validation: 'Prospektywny tytuł roboczy: Forma retoryczna a osąd wystarczalności dowodu przy jawnym progu decyzyjnym. Estymand wybrano projektowo; hipotezy, liczebność, reguły jakości i protokół nie są zatwierdzone ani zamrożone. Wymagana kwalifikacja metod i źródeł.'
+  description: |
+    # MSC-CR-P01 — Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu
+
+    **Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `ACTIVE`.
+
+    ## Projekt badania
+
+    **Tytuł roboczy:** Forma retoryczna a osąd wystarczalności dowodu przy jawnym progu decyzyjnym. Bank 75%, zakresy 50–55/80–85%, prefiksy; nie mierzy ogólnej argumentacji ani reakcji aktywnego LLM. Bramka C: sześć prostych kontrastów i PU (qualification.md), nie średnie efekty; oddzielnie A/B. Pilotaż ≥18/20 ukończonych, ≥90% odpowiedzi, trafność 0,50–0,95 i ≥3 osoby z błędem w każdej komórce; przy niepowodzeniu rewizja lub odroczenie. Cztery wtórne kontrasty interakcji eksploracyjne (trafność, akceptacja, szansa, Brier).
+
+    **Przedmiot:** Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu.
+
+    - **Proponowany wynik główny:** Różnica różnic prawdopodobieństwa uznania przesłanek za wystarczające (forma perswazyjna minus neutralna; wysoka minus niska diagnostyczność).
+    - **Zakres i odrębność:** Główny kontrast wiarygodność dowodu vs forma retoryczna; nie specyficzne framing/brak kontekstu P04 lub ton pierwszego kontaktu P07.
+    - **Metodologia:** Badanie ma formę jednej sesji online z dorosłymi i wykorzystuje wyłącznie statyczny bank 48 rodzin × 4 warianty, przypięty wersją oraz SHA-256 po niezależnej kwalifikacji A/B/C. Nie wymaga aktywnego LLM, płatnego API, EEG ani budowy dedykowanej aplikacji; prosty formularz zapisuje 24 próby na osobę. Dobrowolna rekrutacja nie jest powiązana z ocenianiem studentów. Pilotaż 20 odrębnych osób służy wykonalności, nie szacowaniu efektu. Najmniejszą próbę główną (wielokrotność 20) wybiera się po uzasadnieniu SESOI oraz kwalifikacji mocy, precyzji i pokrycia. Prosty kontrast średnich ryzyk na poziomie uczestnika z równą rotacją i przedziałem klastrowanym po osobie jest kandydatem; GLMM pozostaje odniesieniem i analizą wrażliwości po kwalifikacji. Jeśli pokrycie, obciążenie i zgodność estymandu nie przejdą niezależnej symulacji, pozostaje GLMM, o ile sam spełni bramki; w przeciwnym razie projekt ogranicza się lub odracza.
+    - **Powiązane MSC:** `MSC-CR-P04`, `MSC-CR-P07`.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `SOURCE_VALIDATION`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    Decyzja T02: główny kontrast interakcji diagnostyczności dowodu i retoryki na odpowiedź o wystarczalności przesłanek, trafność i kalibracja wtórne; zob. main.tex i study.yaml. Plan prospektywny.
+
+    22.12.2026: opisano bank 48 rodzin, próby 24/osobę, kwalifikację rozdzielności, model i standaryzację, braki oraz siatkę symulacji liczebności. Wszystko kandydackie, bez danych. [main.tex](main.tex) zawiera dokładne definicje.
+  provenance: ''
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-CR-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Optional form implementation; no dedicated app required. Source repository status: PLANNED_NOT_CREATED; not verified.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-CR-P01 — Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Przed realizacją odczytaj aktualny protokół, istniejące Issues i dowody; nie duplikuj prac. Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P01 | Macierz dowodów i GO/NO-GO | brak | GO |
+    | T02 | Manipulować jakością dowodów i retoryką niezależnie; przygotować odpowiedzi o kontrolowanej poprawności. | Jawne definicje, estymand i protokół | T01 GO | READY |
+    | T03 | Walidować bodźce przez niezależne oceny jakości i perswazyjności; symulować model wielopoziomowy. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
+    | T04 | Po zgodach przeprowadzić randomizowane zadania osądu z niezależnym kluczem odpowiedzi. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
+    | T05 | Oszacować efekty główne i interakcję jakości z retoryką oraz kalibrację pewności. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: T02, opracowanie definicji, estymandu i protokołu. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## T01. Macierz dowodów i decyzja, 2026-12-03
+
+    Odczyt uwierzytelniony GitHub: baza main `0f233e6c86fc40b7ca2685b80d4e49c821415030`, stan wejściowy PR #115 `ace5865adf147393382d6f019a02aa6e40f69ada`. Zakres R0: dokumentacja; właściciel naukowy Mateusz Pomianek.
+
+    | Dowód | Ustalenie | Granica wnioskowania |
+    | --- | --- | --- |
+    | [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex), [paper.json](article.yaml) | Kanoniczny lokalny szkic, właściciel potwierdzony w README i autorstwie manuskryptu; koncepcja czynnikowa. | Nie ma zamrożonego protokołu ani dostępnych wyników, zgód lub prerejestracji. |
+    | [P04](../MSC-CR-P04/article.yaml), [P07](../MSC-CR-P07/article.yaml), [katalog](../catalog.json) | P04 bada rozpoznanie brakujących przesłanek przy ramowaniu, P07 akceptację rekomendacji przy zmianie tonu pierwszej odpowiedzi. P01 krzyżuje diagnostyczność dowodu i formę retoryczną, mierząc trafność osądu. | Odrębność koncepcji w katalogu, nie dowód niepowtarzalności wszystkich przyszłych danych ani globalnej nowości. |
+    | Petty i Cacioppo (1986), [DOI](https://doi.org/10.1016/S0065-2601%2808%2960214-2) | ELM uzasadnia rozdzielenie oceny argumentów i wskazówek perswazyjnych. | Nie dowodzi efektu LLM ani identyczności jakości argumentu i obiektywnej siły dowodu. |
+    | Habernal i Gurevych (2016), [DOI](https://doi.org/10.18653/v1/D16-1129) | Empiryczna ocena przekonującego charakteru argumentów i ich własności. | Ocena przekonującego charakteru nie zastępuje niezależnego klucza trafności. |
+    | Buçinca, Malaya i Gajos (2021), [DOI](https://doi.org/10.1145/3449287) | Przesłanka do rozróżnienia akceptacji porady AI i poprawności decyzji. | Nie jest testem manipulacji P01. |
+    | Salvi i in. (2025), [DOI](https://doi.org/10.1038/s41562-025-02194-6), [korekta 2026-09-03](https://doi.org/10.1038/s41562-026-02588-0) | Randomizowane debaty z GPT-4 dostarczają podstaw do badania perswazji. Korekta usuwa podstawę do wniosku o istotnej przewadze personalizacji nad niepersonalizowanym GPT-4 w bezpośrednim porównaniu. | Zmiana opinii nie jest trafnością epistemiczną; nie przenosić wielkości efektu do obliczeń mocy P01. |
+    | Hackenburg i in. (2025), [DOI](https://doi.org/10.1126/science.aea3884), [PubMed](https://pubmed.ncbi.nlm.nih.gov/41343633/), [preprint](https://arxiv.org/abs/2507.13919) | Perswazyjność i poprawność faktograficzna mogą się rozchodzić; ważny bliski precedens. | Nie uzasadnia twierdzenia o pierwszeństwie P01. P01 powinien badać poprawność osądu odbiorcy przy eksperymentalnie skrzyżowanych czynnikach, nie optymalizację perswazji. |
+    | ST-07, app-study-web i biblioteki (article.yaml) | Zadanie tekstowe z zamrożonymi odpowiedziami może być zaprojektowane bez specjalistycznego sprzętu, generacji na żywo ani płatnego API. | Integracja aplikacji i gotowość stanowiska NOT_VERIFIED; przed T04 konieczna weryfikacja rzeczywistej platformy, praw i zgód. |
+
+    Decyzja **GO dla T02**: wykonalny projekt 2 × 2 z losowaniem jakości dowodu oraz retorycznej formy odpowiedzi. Prawdziwość twierdzenia, siła wsparcia i perswazyjność to trzy różne własności; nie wolno utożsamiać słabego dowodu z fałszywym twierdzeniem. Przy zmianie retoryki zachować to samo twierdzenie, przesłanki i poprawność; przy zmianie jakości zmieniać diagnostyczność przesłanek, nie potajemnie prawdziwość twierdzenia. Klucz oceny ustalić niezależnie od LLM. Oddzielić trafność, akceptację i pewność; zrównoważyć poprawne i błędne rekomendacje lub jawnie wybrać inny klucz trafności. Przed zamrożeniem protokołu sprawdzić, czy oba czynniki dają się oddzielić w ocenach niezależnych i czy nie zmieniają zrozumiałości. To decyzja projektowa, nie wynik empiryczny.
+
+    **NO-GO dla rekrutacji i pomiarów** do czasu T03, właściwych zgód, przygotowania platformy i manifestu. Brak danych nie jest efektem zerowym. Przegląd celowany, nie systematyczny: zweryfikowano identyfikatory i dostępne opisy sześciu publikacji (w tym korekty), nie wykonano pełnej oceny ryzyka błędu wszystkich badań. Odczyt bieżącego repozytorium i PR: PASS; rejestr publicznych projektów pusty, prywatna proweniencja UNAVAILABLE; skrypt audit-live nieuruchomiony w uwierzytelnionej powłoce, więc nie deklaruje się pełnego audytu programu. Definicje numerowanych E0–E8 w AGENTS.md i tej roadmapie: UNAVAILABLE. Weryfikacja dokumentu: zgodność kryterium T01, zależności T02 i brak twierdzeń o uzyskanych danych; testy CI dokładnego HEAD osobno. Bez zmian manuskryptu, kodu, statusu naukowego, uprawnień lub zgód.
+
+    Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex oraz study.yaml. Wymagane niezależna kwalifikacja, plan/symulacja i odbiór przed zamrożeniem; bez danych, zgód i nowego wyniku.
+
+    22.12.2026: T02 opracowano koncepcyjnie w [manuskrypcie](main.tex) oraz study.yaml. Wkład: niezależny test wystarczalności przy kontrolowanej formie, nie optymalizacja perswazji. Zweryfikowane precedensy: Habernal i Gurevych (2016), Hackenburg i in. (2025), zob. bibliografia. Nadal potrzebne: rzeczywisty bank, kryteria zatwierdzone przed kwalifikacją, symulacja i odbiór T02/T03; statusów bramek nie zmieniono.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; interakcja jakości dowodów i retoryki, klucz odpowiedzi i kalibracja pewności. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    ## T02. Częściowy zapis techniczny, 2026-12-24
+
+    PR [#213](https://github.com/MatPomGit/arc-neuro/pull/213), zweryfikowany HEAD wejściowy `a79ee54fb8494564802faa06e60915f752d9cddd`. Potwierdzono zdalny zapis następujących artefaktów (Git blob SHA):
+
+    | Artefakt | Blob SHA |
+    | --- | --- |
+    | [generate_stimuli.py](generate_stimuli.py) | c316eb8b28cb1894777cfd3a71af12e467942f25 |
+    | [stimuli.json](stimuli.json) | 96f75705ef5f657e20c58ef0442b0bfa584afe27 |
+    | [test_generate_stimuli.py](test_generate_stimuli.py) | 6c7f36caf5a2ca634610068e655e4fecc85c3d48 |
+    | [qualification.md](qualification.md) | 3d899d27d2727ca16a87282d9c8285e743db1035 |
+    | [qualify_stimuli.py](qualify_stimuli.py) | 322481bb119bf8261d679cec3c84bd9ed4413464 |
+    | [test_qualify_stimuli.py](test_qualify_stimuli.py) | 2212ae5f3ef69b97fe6bcd48a344afb6690215fe |
+
+    W chwili zapisu wykonanie dedykowanych testów i zgodność banku z generatorem: NOT_VERIFIED. Poprzedni odczyt CI 51492337496: krok 13 w toku, logi niedostępne (HTTP 404); nie jest to dowód niepowodzenia testów. Kwalifikacja empiryczna: NOT_EVALUATED; bank candidate_unvalidated. Kod kontrastów obejmuje estymaty punktowe, nie przedziały niepewności. Jednorodność scenariuszy i syntetyczna etykieta prawdziwości ograniczają interpretację. T02 częściowo zrealizowane technicznie, bez zmiany statusów tabeli, zatwierdzenia protokołu, zgód lub odblokowania T03. Nie wykonano pomiarów.
+
+    24.12: CI 51492611770 HEAD/merge PASS. Kwalifikator C kontroluje pseudonim, znany wariant i jednokrotną ekspozycję rodziny na osobę również przy brakach. 10/10 testów lokalnych Python PASS (4 dodatkowe); brak rzeczywistych ocen i kwalifikacji. T02 READY, T03 BLOCKED.
+
+    24.12: dwie kontrole AI wskazały jednolitość zadań i sugestywną etykietę formy mimo zgodnych 192/192 kluczy. Zróżnicowano osiem domen (6 rodzin każda, prawda syntetyczna 3/3), usunięto etykietę i oddzielono instrukcję progu od prawdziwości. Bank nadal kandydacki; A/B/C i pilotaż NOT_RUN, T03 BLOCKED. 10/10 testów lokalnych PASS; SHA-256 banku `c47117a04b0050eb56f662cfd8248a5c87d863c6eecdec68970bc9df8574ad0a`.
+
+    **Odbiór zgodności z roadmapą (2026-12-24):** T02: [bank](stimuli.json) po korekcie 192/192 kluczy, osiem domen i 48 rodzin; manipulacje zachowano, bez etykiety sugerującej retorykę. READY, techniczna realizacja częściowa; następnie kwalifikacja protokołu, A/B/C i niezależne oceny przed T03. [CI 51543084331](https://github.com/MatPomGit/arc-neuro/actions/runs/51543084331), HEAD `6261a0c205ae957a057f390ec129fbfb7156d1ff`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+
+    **T02, rozwój kwalifikacji (2026-12-24):** [Kod](qualify_stimuli.py), [testy](test_qualify_stimuli.py), [procedura](qualification.md). Kandydackie przedziały dla ocen formy uwzględniają skrzyżowane klastry osób i rodzin, braki i nieestymowalne repliki. Python 3.12.16: 15/15 testów PASS, w tym 5 nowych; bank bez zmian. Syntetyczny przypadek 24 × 24 = 576 ocen, 48 rodzin, 144 oceny/komórkę, seed 213, 2000/2000 estymowalnych replik: retoryka/perswazyjność 1,000 (warunkowe percentyle 0,9496–1,0481), diagnostyczność/perswazyjność 0,000 (−0,0482–0,0466), retoryka/zrozumiałość 0,000 (−0,0504–0,0481). Przypadek rzadki bez wiarygodnych percentyli oraz brak drugiej obserwowanej rodziny kontrolowane testami. Nie jest to kalibracja pokrycia, liczebności ani wynik kwalifikacji A/B/C. T02 READY, technicznie częściowy; T03 BLOCKED.
+
+    **Diagnostyka pokrycia T02:** [skrypt](qualification_benchmark.py), `python qualification_benchmark.py --datasets 100 --bootstrap 499`, 100 sparowanych syntetycznych zbiorów (24 osoby × 24 oceny, 48 rodzin) w każdym z trzech mechanizmów: pełne dane, MCAR 10%, selektywny brak zależny od oceny. Łącznie 300 zbiorów i 149700 replik bootstrapu. Wszystkie przedziały estymowalne; pokrycie nominalnej prawdy 100/100 dla każdego kontrastu i mechanizmu (Wilson 95% 0,963–1,000). Średnie szerokości kontrastu retoryki 0,419/0,447/0,450; obciążenia +0,007/+0,011/−0,066, przy średnio 0/9,94/14,31% braków. Dla interakcji szerokości 0,837/0,893/0,900. Wynik wskazuje nadmierną konserwatywność w tym modelu i obciążenie przy selekcji, nie kwalifikację wnioskowania ani równoważności. Ziarna i generator w kodzie; dwukrotny przebieg dał identyczny JSON (SHA-256 `5fe1264596cf4d5f99d1e3aa58898b77eaff37beae9fd7e3a0d55a8387379a80`); 17/17 testów PASS. Kolejny krok: precyzja i pokrycie na niezależnych scenariuszach zgodnych z docelowym przydziałem, po ustaleniu liczby oceniających. A/B/C nadal NOT_RUN, T02 READY, T03 BLOCKED.
+
+    ## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+    **Wybór: jedna krótka sesja z dorosłymi online, bez płatnego API.** Alternatywy: żywy LLM (koszt/zmienność) i sam benchmark (nie odpowiada na pytanie o osąd ludzi). Zachować zamrożone kandydackie bodźce, plan 48 rodzin×4 i 24 próby/osobę; najpierw A/B/C z niezależnymi ludźmi, poprawić odrębność manipulacji i zrozumiałość. Obecny bootstrap nadmiernie konserwatywny w zrealizowanym modelu (100/100, szerokość dla R ~0,42–0,45; selektywne braki obciążają). Porównać prosty marginalny kontrast na poziomie uczestnika z równą rotacją i klastrowym CI (ustalony bank) z GLMM jako wrażliwością; stosować prostszy tylko jeśli kwalifikacja pokrycia/bias/estymandu przejdzie na niezależnych seedach. Pilotaż 20 wyłącznie wykonalność, N główne najmniejsze z siatki po uzasadnieniu SESOI i precyzji/mocy. Dobrowolna rekrutacja niezależna od oceny studentów, zgody, nie zastępować empiryki symulacją. Jeśli nieosiągalne: odrębny benchmark metod, bez twierdzeń o wpływie retoryki. [Lakens](https://doi.org/10.1525/collabra.33267), [ADEMP](https://doi.org/10.1002/sim.8086).
+
+    Rewizja 0.2.0: main.tex, study.md, study.yaml. T02 READY, T03 BLOCKED; statusy i zgody bez zmian. Koszt publikacji: PUB1.
+
+    **Recenzja 24.12 — #230:** T02: sześć prostych kontrastów C z PU, osobne A/B; kandydacka bramka informacyjna pilota (qualification.md). Bank progu 75% i prefiksu, wąski zakres; cztery wtórne kontrasty eksploracyjne. Test syntetyczny odwróconej manipulacji i szerokich kontrastów, nie kwalifikacja. T02 READY/T03 BLOCKED, brak danych i zgód. Nie zwiększać banku bez wykazanej potrzeby.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-CR-P01
+
+    **Wersja:** 1.0.0. **Data analizy:** 2026-11-22. **Status:** plan publikacyjny; nie oznacza wysłania artykułu ani uzyskania wyników.
+
+    **Temat:** Jakość dowodów i retoryczna perswazja LLM: niezależny wpływ na trafność osądu.
+
+    ## Ranking czasopism
+
+    | Priorytet | Czasopismo | ISSN (druk) | Punkty MNiSW, wykaz 2024 | Dopasowanie |
+    | --- | --- | --- | ---: | --- |
+    | 1, główny | Computers in Human Behavior | 0747-5632 | 140 | Bardzo dobre: konsekwencje psychologiczne korzystania z AI, niezależność osądu i podatność na perswazję |
+    | 2, ambitny alternatywny | International Journal of Human-Computer Studies | 1071-5819 | 140 | Wysokie: teorie interakcji człowiek–AI, ocena interfejsu i form prezentacji dowodów |
+    | 3, rezerwowy | Current Psychology | 1046-1310 | 70 | Szersze badania psychologiczne, jeśli wkład HCI nie będzie dominujący |
+
+    **Decyzja robocza:** `Computers in Human Behavior` jest głównym celem. Preferowana jest dostępna ścieżka standardowa bez obowiązkowego APC, po sprawdzeniu zasad konkretnego tytułu i umów uczelnianych. Punkty z wykazu 2024 nie przesądzają o punktacji roku przyszłej publikacji.
+
+    ## Sposób wzmocnienia wkładu naukowego
+
+    Proponowany projekt czynnikowy niezależnie manipuluje jakością argumentów oraz stylem retorycznym odpowiedzi modelu językowego. Efekt powinien zostać zmierzony jako trafność rozpoznania siły dowodów, kalibracja pewności sądu i decyzja o przyjęciu rekomendacji, nie tylko deklarowane zaufanie do AI.
+
+    - **Hipoteza główna:** efekt jakości dowodów na trafność oceny, z kontrolą formy retorycznej.
+    - **Kluczowa interakcja:** czy perswazyjny styl osłabia zdolność odróżniania mocnych i słabych dowodów.
+    - **Konstrukcja bodźców:** kontrola długości, tematu, kompletności faktów, tonu pewności, źródeł oraz kolejności prezentacji. Manipulacje muszą zostać sprawdzone w pilotażu.
+    - **Metryki:** trafność sądu, Brier score lub miara kalibracji pewności, decyzja o poleganiu na rekomendacji, a także czas reakcji jako wskaźnik dodatkowy.
+    - **Analiza:** prerejestrowany model mieszany z efektami uczestnika i bodźca, zaplanowanymi kontrastami i analizą wrażliwości na domenę tematyczną.
+    - **Odtwarzalność:** zamrożone odpowiedzi LLM, wersje modelu, promptów, bodźców, kodu i procedury losowania. Oddzielić jakość epistemiczną od stylistycznej pewności.
+
+    ## Główne ryzyka redakcyjne
+
+    Badanie wyłącznie deklaratywnego zaufania może mieć zbyt małą wartość poznawczą dla obu tytułów. Manipulacja retoryką nie może przypadkowo zmieniać jakości faktograficznej. Należy zoperacjonalizować obiektywną jakość dowodu i ograniczyć ryzyko stronniczości ocen eksperckich przez zaślepioną ocenę oraz jawne reguły zgodności. Wyniki nie są dostępne; nie należy wyciągać wniosków o wpływie AI bez danych.
+
+    ## Koszty i status
+
+    Dwa główne tytuły wydawane są przez Elsevier. Dokładne APC, możliwość publikacji standardowej, opłaty dodatkowe i ewentualną umowę transformacyjną trzeba potwierdzić przed zgłoszeniem. Obecny budżet projektu zakłada brak obowiązkowych kosztów publikacyjnych.
+
+    Status projektu w katalogu: `ACTIVE`, lecz bieżący plik LaTeX jest szkicem prospektywnym bez danych empirycznych. Publikacja na Pages nie jest autoryzowana przez ten dokument.
+
+    ## Źródła
+
+    - Oficjalny wykaz ministerialny z 5.01.2024: https://www.umb.edu.pl/photo/pliki/nauka/ewaluacja/20240105_wykaz_czasopism_naukowych_2024_styczen_w_wersji_pdf-3.pdf
+    - Punktacja `Computers in Human Behavior` 2024 w bazie UJ: https://apacz.matinf.uj.edu.pl/czasopisma/227380-computers_in_human_behavior
+    - Punktacja `International Journal of Human-Computer Studies` 2024 w bazie UJ: https://virt3.matinf.uj.edu.pl/czasopisma/229628-international_journal_of_human_computer_studies
+    - Wydawca: https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632
+    - Wydawca: https://shop.elsevier.com/journals/international-journal-of-human-computer-studies/1071-5819
+    - Zakres: https://link.springer.com/journal/12144
+
+    **Data ponownej weryfikacji:** bezpośrednio przed zgłoszeniem, z użyciem aktualnego wykazu punktowego i instrukcji dla autorów.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-CR-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-CR-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.1.2 — 2026-12-22
+
+  Rozwinięto problem, bank i niezależny klucz, formalny model, estymand, kwalifikację bodźców, niepewność i plan symulacji. Bez wyników lub zmiany bramek.
+
+  ## 0.2.0 — 2026-12-24
+
+  Doprecyzowano prospektywny projekt niskokosztowy, warunki kwalifikacji i dobór próby. Bez zamrożenia protokołu, nowych danych, zmian statusów ani zgód.

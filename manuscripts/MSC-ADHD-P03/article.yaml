@@ -1,0 +1,279 @@
+schema_version: 1
+metadata:
+  id: MSC-ADHD-P03
+  title: Wpływ obustronnej stymulacji słuchowej na regulację
+  area: ndd
+  research_state: active
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ADHD-P03/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ADHD-P03/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ADHD-P03
+
+  Alternating Bilateral Auditory Stimulation During Regulation Training in Children With ADHD: A Mechanism-Focused Experimental Framework
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`).
+
+  **Etap:** `ACTIVE`
+
+  **Tytuł w katalogu:** Wpływ obustronnej stymulacji słuchowej na regulację
+
+  **Status:** Prospective manuscript; not a completed study. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
+
+  - [Manuscript](main.tex)
+  - [Study record](article.yaml)
+  - [Bibliography](references.bib)
+  - [Original licensing policy](ORIGINAL_LICENSING.md)
+
+  Build locally with APA 7, latexmk and Biber; disable shell escape.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ADHD-P03
+    study_type: empirical
+    research_question: Czy naprzemienna stymulacja słuchowa skraca recovery względem akustycznie dopasowanej kontroli?
+    hypotheses:
+    - id: H1
+      statement: Ujemna różnica ograniczonego średniego czasu recovery A minus B, z akceptowalną tolerancją.
+      status: proposed
+    design:
+      type: 'Crossover A/B/C: sześć losowo kontrbalansowanych sekwencji, jeden planowany okres na warunek; ograniczony dostęp do listy, trzeci okres przewidywalny; washout i stop.'
+      unit_of_analysis: Uczestnik; zdarzenia zagnieżdżone
+      population: Dzieci po bramce bezpieczeństwa i technicznej
+      sample_size: null
+    outcomes:
+      primary:
+        name: Różnica RMST A minus B
+        unit: s
+        definition: Uczestnikowo ważona różnica ograniczonego czasu recovery A-B w planowanych sekwencjach; wspólny tau; bezpośrednia interpretacja warunkowa względem carryover i selekcji; tau i reguła niezamrożone.
+      secondary: []
+    analysis:
+      methods:
+      - Przy pełnej obserwacji średnia różnic min(T,tau) A-B; przy brakach granice po wszystkich przydzielonych dzieciach i analiza scenariuszowa.
+      - 'Stop po rozpoczęciu okresu i przed recovery (także przed kotwicą): tau jako wynik złożony; brak telemetrii: [t,tau]; nierozpoczęty okres: hipotetyczne [0,tau].'
+      - Konserwatywny zewnętrzny przedział Hoeffdinga dla granic, r=tau*sqrt(2*ln(40)/n), niezależność dzieci warunkowo względem alokacji; bootstrap eksploracyjny; diagnostyka pierwszego okresu; B-C wtórny, A-C i as-delivered opisowe.
+      validation: Dopasowanie akustyczne i pomiary energii na kanał; niezależna kwalifikacja sprzętu, tolerancji, etyki, próg użyteczności.
+  description: |
+    # MSC-ADHD-P03 — Wpływ obustronnej stymulacji słuchowej na regulację
+
+    **Program:** `arc-neuro` · **obszar:** `ndd` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `ACTIVE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Wpływ obustronnej stymulacji słuchowej na regulację.
+
+    - **Proponowany wynik główny:** Różnica ograniczonego średniego czasu recovery między warunkami A i B, ważona na poziomie uczestnika; horyzont i reguła recovery wymagają zamrożenia. Zdarzenia przerwane ze względów bezpieczeństwa i braki telemetrii mają odrębne reguły analizy.
+    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+
+    ## T02. Specyfikacja projektowa (E1, 2026-12-03)
+
+    Projekt, nie zamrożony protokół ani zgoda na ekspozycję. Właściciel naukowy: Mateusz Pomianek. Zgodny z projektowymi sekcjami 02–05 manuskryptu; T02 wymaga odbioru.
+
+    - A: parzysta liczba identycznych, niepokrywających się impulsów mono s(t), naprzemiennie L/R, z losowo zrównoważoną stroną początkową.
+    - B: te same impulsy w tych samych chwilach w obu kanałach jednocześnie, amplituda s(t)/sqrt(2) na kanał. Przy jednakowej liczbie impulsów nominalna suma kwadratów próbek oraz energia skumulowana na kanał są równe A. Szczyt kanałowy różni się o 3,01 dB cyfrowo; nie jest to dowód równej głośności. Nie korygować niezależnie poziomów po obejrzeniu wyników.
+    - C: identyczne instrukcje, słuchawki i planowane okno czasu bez eksperymentalnego dźwięku. W każdym warunku identyczny kontekst pomiarowy i brak adaptacji zależnej od przydziału.
+    - A-B identyfikuje efekt konkretnego wzorca stereo względem B, nie izolowany mechanizm półkulowy. B-C jest kontrastem łącznym dźwięku/rytmu. Różnice lokalizacji, szczytu i saliencji należy zmierzyć oraz raportować; nie deklarować pełnego dopasowania bez T03.
+    - T03: niezależny pomiar kanałów, przesłuchu, fizycznych poziomów średnich i szczytowych, energii, widma i znaczników czasu; wersjonowana konfiguracja. Częstotliwość próbkowania, przebieg, obwiednia, rytm, liczba impulsów, czas ekspozycji, limity poziomu i tolerancje wymagają kwalifikacji przed zamrożeniem; brak wartości zatwierdzonych.
+    - Projekt crossover: sześć permutacji ABC, ACB, BAC, BCA, CAB, CBA, równomierny losowy przydział sekwencji na poziomie dziecka w blokach sześciu; generator z zapisanym seedem, ograniczenie dostępu do listy przydziałów przed rozpoczęciem sekwencji; w trzecim okresie warunek jest przewidywalny z dwóch wcześniejszych. Nie deklarować zaślepienia; kwalifikację oprzeć na jawnych kryteriach i rejestrować oczekiwania przed ujawnieniem. Kwalifikacja epizodu przed ujawnieniem bieżącego warunku. Nie zastępować opuszczonych ekspozycji według wyniku; nie wymuszać następnej ekspozycji. Zapisywać wszystkie przydziały, dostarczenie, odmowę, stop, okres i poprzedni warunek. Przydział sekwencji i selekcja późniejszych epizodów mogą być zależne od wcześniejszej ekspozycji; nie utożsamiać analizy dostępnych epizodów z pełnym efektem strategii.
+    - Washout: wspólny minimalny odstęp po zakończeniu poprzedniego epizodu oraz ponowna kwalifikacja behawioralna i komfortu. Czas i progi do zamrożenia po kwalifikacji; brak gotowości oznacza brak kolejnej ekspozycji, nie automatyczne skrócenie odstępu. Analiza kolejności i pierwszego okresu, bez wyboru korzystnego podzbioru.
+    - Bezpieczeństwo: natychmiastowy stop na życzenie dziecka/opiekuna lub przy bólu, dyskomforcie, przeciążeniu, zawrotach głowy albo awarii bezpieczeństwa. Bez kary, wymogu dokończenia i samoczynnego wznowienia. Ocena komfortu przed i po ekspozycji, rejestr odmów i przerwań. Limity dawki i kryteria akceptowalności zatwierdzić przed badaniem.
+    - Estymand: różnica uczestnikowo ważonego RMST A minus B, od wspólnej kotwicy monitorowania do jednego wspólnego tau dla wszystkich dzieci i warunków. Planowane okno przed monitorowaniem identyczne w A/B/C; rzeczywiste przerwania i T_pre raportować. Przerwanie bezpieczeństwa po rozpoczęciu przydzielonego okresu, również przed kotwicą monitorowania, a przed kwalifikującym recovery oznacza brak kwalifikującego recovery do tau w złożonym punkcie końcowym. Brak recovery przy pełnym monitoringu oznacza prawostronne cenzorowanie na tau; brak telemetrii pozostaje nieznany. Nie mylić tych stanów.
+    - Plan analizy: porównanie przypisanych warunków, nie tylko ukończonych ekspozycji; estymator RMST z równą wagą dziecka, przedział ufności z resamplingiem na poziomie dziecka, uwzględnienie okresu i sekwencji. Brakująca obserwacja: granice dla ograniczonego czasu w [0,tau], z uwzględnieniem ostatniego pewnego czasu bez recovery; przerwane sekwencje i różnicową dostępność raportować osobno. Analiza pierwszego przydzielonego okresu jako diagnostyka carryover; analiza as-delivered opisowa. B-C wtórny; A-C opisowy. Próg praktycznej użyteczności, dopuszczalna częstość stop, tau, reguła recovery oraz liczebność pozostają niezamrożone. Dla pełnych planowanych okresów kontrast obejmuje historię sekwencji; interpretacja jako efekt bezpośredni wymaga braku istotnego carryover i selekcji. Pierwszy okres daje niezależny od wcześniejszej ekspozycji kontrast randomizowany. Dla każdego planowanego okresu Y=min(T,tau): recovery obserwowane [t,t], brak recovery przez tau lub stop przed recovery [tau,tau], utrata obserwacji po ostatnim pewnym czasie t bez recovery [t,tau], okres nierozpoczęty [0,tau] jako hipotetyczny wynik, nie obserwacja; odmowę lub stop po rozpoczęciu okresu klasyfikować według reguły bezpieczeństwa, a awarię techniczną bez znanego wyniku jako brak danych. Granice średniej różnicy A-B: mean(L_A-U_B), mean(U_A-L_B) po wszystkich losowo przydzielonych dzieciach; nie zakładać, że granice identyfikują efekt bezpośredni. Przy pełnej obserwacji estymator to średnia różnic Y_A-Y_B; przy brakach raportować granice i analizę scenariuszową, nie wybierać arbitralnego punktu. Bootstrap uczestników z zachowaniem całej sekwencji, stratyfikacja według sekwencji przy wystarczającej liczebności; percentylowy bootstrap pozostaje eksploracyjny: symulacja T02 wykazała niedostateczne pokrycie dla pełnych danych. Podstawowa konserwatywna bramka niepewności: przedział [mean(L_A-U_B)-r, mean(U_A-L_B)+r] obcięty do [-tau,tau], gdzie r=tau*sqrt(2*ln(40)/n), na podstawie nierówności Hoeffdinga i sumy dwóch jednostronnych błędów po 0,025. Wymaga niezależności dzieci warunkowo względem ustalonej alokacji, wspólnego tau i równych wag; dotyczy średniego celu warunkowego dla zrealizowanego układu sekwencji. Nie gwarantuje identyfikacji efektu bezpośredniego. Małe próby opisowo; szeroki przedział oznacza niekonkluzywność. Pierwszy okres: różnica średnich między przydzielonymi A i B, z analogicznymi granicami. Nie korygować głównego kontrastu o zmienne po przydziale.
+
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-regulation-mobile`** (`APP-ARC-02`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; status repozytorium `EXISTS_NOT_VERIFIED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `EXISTS_NOT_VERIFIED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `EXISTS_NOT_VERIFIED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Istnienie repozytoriów potwierdzono 2026-12-03; integracja, wersje wykonawcze i gotowość badawcza pozostają niezweryfikowane. Wpisy są planem zależności, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+
+    ## Imported manuscript and scientific contracts
+
+    The complete source is [main.tex](main.tex). Prospective manuscript; not a completed study. The following contract snapshots complement the manuscript; their presence does not authorize participant recruitment.
+
+    - [contracts/docs/active_control_specification.md](contracts/docs/active_control_specification.md)
+    - [contracts/docs/ethics_safety_regulatory.md](contracts/docs/ethics_safety_regulatory.md)
+    - [contracts/docs/measurement_and_telemetry.md](contracts/docs/measurement_and_telemetry.md)
+    - [contracts/docs/safety_interaction_rules.md](contracts/docs/safety_interaction_rules.md)
+    - [contracts/docs/statistical_reporting_policy.md](contracts/docs/statistical_reporting_policy.md)
+    - [contracts/docs/telemetry_specification.md](contracts/docs/telemetry_specification.md)
+  provenance: '# Prospektywny projekt T02, 2026-12-03; szczegóły w study.md i sekcjach manuskryptu. Parametry niezamrożone.'
+dependencies:
+  tools:
+  - ref: app-regulation-mobile
+    role: PRIMARY
+    contract_path: manuscripts/MSC-ADHD-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: Repository existence confirmed 2026-12-03; integration and research readiness NOT_VERIFIED.
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: Repository existence confirmed 2026-12-03; integration and research readiness NOT_VERIFIED.
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: Repository existence confirmed 2026-12-03; integration and research readiness NOT_VERIFIED.
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ADHD-P03 — Wpływ obustronnej stymulacji słuchowej na regulację
+
+    ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Zależności: niniejszy plan. Sprawdź bieżący stan i dowody przed wykonaniem; nie powielaj Issues. Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P03 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
+    | T02 | Zdefiniować obustronną stymulację i akustycznie dopasowaną kontrolę; ustalić tolerancję, kolejność i efekt carryover. | Zapisane definicje, estymand i plan analizy | T01 GO | COMPLETED |
+    | T03 | Zweryfikować fizyczne odtwarzanie, poziomy dźwięku i synchronizację zdarzeń niezależnie od efektu psychologicznego. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
+    | T04 | Po zgodach przeprowadzić kontrbalansowany pilotaż z regułami przerwania. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
+    | T05 | Oszacować kontrast recovery i wpływ kolejności; nie interpretować jako skuteczności klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: T03, pomiary fizyczne po autoryzacji. T01/T02 odebrane projektowo. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## Ustalenia wstępne T01/T1 (2026-11-30/12-01)
+
+    Wstępne T01: GO dokumentacyjne, NO-GO ekspozycji; pełna historyczna macierz niedostępna. Audyt poniżej.
+
+    ## Kryteria szczegółowe zachowane w konsolidacji
+
+    - bilateral audio study design: Specify acoustic matching, counterbalancing, tolerability and safety controls. Validate physical playback separately from psychological outcomes.
+
+    Kryteria realizowane w T02–T04.
+
+
+    ## T01. Macierz dowodów E1 (2026-12-03)
+
+    Audyt celowany, nie przegląd systematyczny. Rewizja źródłowa: `c32fa6785acf5377c427fc3b22c6372d684db2e4`. Wyszukiwanie: ADHD/szum, BLS/EMDR/pamięć robocza, WHO/ITU. Odczyt streszczeń i dokumentacji, bez formalnej oceny ryzyka bias.
+
+    | Dowód | Wniosek i granica przenoszenia |
+    | --- | --- |
+    | [PMID 38428577](https://pubmed.ncbi.nlm.nih.gov/38428577/) | Metaanaliza 13 badań, 335 uczestników: niewielki efekt szumu białego/różowego na wykonanie zadań w ADHD lub przy problemach uwagowych; nie testuje naprzemienności ani recovery. |
+    | [PMID 21147478](https://pubmed.ncbi.nlm.nih.gov/21147478/), [PMID 23174428](https://pubmed.ncbi.nlm.nih.gov/23174428/) | Wyniki nie uzasadniają równoważności bodźców słuchowych i ruchów oczu; mechanizm pamięci roboczej pozostaje hipotezą. |
+    | [PMID 25165974](https://pubmed.ncbi.nlm.nih.gov/25165974/), [PMID 32271126](https://pubmed.ncbi.nlm.nih.gov/32271126/) | Badania mechanizmów emocjonalnych i neuronalnych związanych z naprzemiennym dźwiękiem; pośrednie względem dzieci z ADHD, bez dowodu skuteczności klinicznej P03. |
+    | [ITU H.870](https://www.itu.int/rec/T-REC-H.870-202203-I/en), [H.872](https://www.itu.int/epublications/publication/itu-t-h-872-2024-10-safe-listening-for-video-gameplay-and-esports) | Ramy bezpieczeństwa odsłuchu i dozymetrii; nie zastępują kwalifikacji słuchawek, tolerancji indywidualnej i zgody etycznej. |
+    | [Model](sections/02_experimental_model.tex), [analiza](sections/04_analysis.tex), [randomizacja](sections/04a_randomization_sensitivity.tex) | A-B: kontrast naprzemienności; B-C: dźwięk/rytm łącznie. Estymand RMST ważony uczestnikiem; stop bezpieczeństwa jako zdarzenie złożone, brak telemetrii odrębnie. Wymaga zamrożenia definicji, horyzontu i planu analizy. |
+    | [Kontrola](contracts/docs/active_control_specification.md), [telemetria](contracts/docs/telemetry_specification.md), [bezpieczeństwo](contracts/docs/safety_interaction_rules.md) | Kontrakty wspólne nie potwierdzają fizycznej gotowości ani izolacji kontrastu A-B. Kontrola P01 nie jest kontrolą akustyczną P03. |
+
+    ### Odrębność wewnętrzna
+
+    P01: mechanizm zamkniętej pętli i wspólny pomiar recovery; P02: inkrementalna predykcja z mimiki; P05: synchronizacja EEG; P06: przyrost predykcji multimodalnej; P07: dobór strategii zależnie od kontekstu; P08: transfer poza grę. P03 izoluje manipulację akustyczną, nie waliduje predyktora ani transferu. Wspólne zdarzenia i uczestnicy nie stanowią niezależnej replikacji. P04: study.md niedostępny w sprawdzanej rewizji (404); odrębność względem P04 wymaga uzupełnienia. Nowość globalna niepotwierdzona; w celowanym wyszukiwaniu nie zidentyfikowano bezpośredniego badania identycznego kontrastu i populacji, co nie dowodzi jego nieistnienia.
+
+    ### Wykonalność i decyzja
+
+    GO warunkowe dla opracowania protokołu, NO-GO dla ekspozycji uczestników i interpretacji klinicznej. P04 stanowi ograniczenie historycznej proweniencji. Przed ekspozycją: kwalifikacja urządzeń, pomiar energii per kanał i poziomów fizycznych, dopasowanie rytmu i saliencji, kontrola kolejności i washout, reguły stop, pilotaż techniczny i odpowiednie zgody. Różnice nieusuwalne w przestrzennej percepcji dźwięku ograniczają interpretację A-B do konkretnego wzorca, nie do abstrakcyjnego mechanizmu półkulowego. Stan historyczny E1; audit-live UNAVAILABLE.
+
+
+    ## T01. Weryfikacja E2 (2026-12-03)
+
+    Weryfikacja publicznych rekordów PubMed: wszystkie pięć PMID z E1 odpowiada opisanej tematyce. PMID 38428577 dotyczy wykonania zadań, 21147478 porównania obciążenia pamięci roboczej, 23174428 wydobywania wspomnień, 25165974 aktywacji neuronalnej, 32271126 łączności funkcjonalnej. Wnioski ograniczono do streszczeń; żadna z tych prac nie potwierdza skuteczności klinicznej P03. Oficjalne standardy: [H.870 (2022)](https://www.itu.int/rec/T-REC-H.870-202203-I/en), [H.872 (2024)](https://www.itu.int/rec/T-REC-H.872-202410-I/en).
+
+    Dodatkowo [PMID 40731084](https://pubmed.ncbi.nlm.nih.gov/40731084/): porównanie szumu i tonu dotyczy neuronalnego szumu 1/f; uzasadnia kontrolę alternatywnych mechanizmów, nie potwierdza efektu recovery u dzieci. [PMID 16899965](https://pubmed.ncbi.nlm.nih.gov/16899965/): pilotaż porównania typów stymulacji w PTSD, złożona manipulacja słuchowo-kinestetyczna; ograniczona przenoszalność.
+
+    Odrębność rozszerzona na wszystkie pozycje MSC-ADHD obecne w katalogu sprawdzanej rewizji: P09 bada zgodność pomiaru między kontekstami, P10 metody wnioskowania przy cenzorowaniu, R01 przegląd miar recovery, R02 przegląd EEG, S02 schemat zdarzeń i replay. P03 nie przedstawia wspólnych metod jako własnej nowości. P04 nie figuruje w katalogu; cztery ścieżki jego dokumentacji zwróciły 404. P09 zawiera historyczne odwołanie do P04. Nie ustalono przyczyny braku ani odrębności historycznej; nie jest to dowód usunięcia. Porównanie z aktualnym katalogiem kompletne na poziomie zakresów, nie pełna kontrola historycznej proweniencji.
+
+    Decyzja projektowa: warunkowe GO dla T02 po odbiorze T01, pod warunkiem zachowania rozdziału efektu konkretnego wzorca stereo od hipotez neuronalnych. NO-GO dla ekspozycji. W E3 sprawdzono formalny plan, ślady P04 i dostępność zależności. Nie wymagać odtworzenia nieistniejącej pozycji katalogu jako warunku samego projektu. Stan historyczny E2.
+
+    ## T01. E3 (2026-12-03)
+
+    Na HEAD 65ab0d0dcb71bcc221253d432828ba0288549e65 potwierdzono istnienie app-regulation-mobile, lib-adapt i lib-events; integracja i gotowość pozostają NOT_VERIFIED. Skorygowano study.md i paper.json. study.yaml zgodny z A-B, RMST i A/B/C; brak zamrożenia, liczebności i kwalifikacji. Wyszukiwanie commitów P04 bez wyniku; brak w aktualnym katalogu, historia UNAVAILABLE. PMID z E1/E2 zweryfikowane w E4. GO dokumentacyjne, NO-GO ekspozycji. CI poprzedniego HEAD w toku; audit-live UNAVAILABLE. Stan historyczny E3.
+
+    E4: Herkt (2014), n=22 zdrowe kobiety, porównanie A/B/C, fMRI; Rousseau (2020), n=38 zdrowych osób, wygaszanie lęku, fMRI. Brak dowodu klinicznego ADHD. [PMID 39034029](https://pubmed.ncbi.nlm.nih.gov/39034029/) dotyczy poprawy wykonania zadania dla szumu i tonu. GO projektowe.
+
+    E5 (2026-12-03): odbiór dokumentacyjny T01: macierz, odrębność aktualnego katalogu, wykonalność i GO/NO-GO spełnione; P04 historycznie UNAVAILABLE, bez twierdzenia o pełnej nowości. GO dla T02; NO-GO ekspozycji. CI nieodebrane; audit-live UNAVAILABLE. Historycznie T03–T06 zablokowane.
+
+    T02 E5: [symulacja](analysis/t02_bounds_simulation.py), 4500 prób, 499 bootstrap; pokrycie pełnych danych 91,6–93,2%, braki 100%; granice prób 4500/4500. Bootstrap eksploracyjny, konserwatywna bramka Hoeffdinga w planie. Odbiór projektu, nie zamrożenie. T03 GO techniczne; ekspozycja NO-GO.
+
+    T03 E5: [walidacja](analysis/t03_validation.md), zapis E4 10/10 testów cyfrowych, zgodne blob SHA. PARTIAL; brak fizycznego SPL, przesłuchu i synchronizacji. T03 BLOCKED do pomiarów, T04–T06 BLOCKED. CI 47006254051 anulowane. PR #113 scalony; późniejsze CI [47051058422](https://github.com/MatPomGit/arc-neuro/actions/runs/47051058422) na HEAD `9b9e2ff852485f9a65a40c5cad980ba210fd3a31`: kontrole HEAD i merge PASS. Na `main` SHA `0f233e6c86fc40b7ca2685b80d4e49c821415030` potwierdzono zgodność wszystkich trzech blobów T03 z E4; [CI 47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445): 10/10 testów T03 PASS, PDF P03 PASS. Dowód cyfrowy, nie kwalifikacja fizyczna. T03 nadal PARTIAL/BLOCKED; NO-GO ekspozycji.
+
+
+    T03 (2026-12-13): dodano [ewaluator odbioru liczbowego](analysis/t03_acceptance.py) i [regresję](analysis/test_t03_acceptance.py). 7/7 lokalnych testów na danych sztucznych; [reguła i granice](analysis/t03_validation.md). Stan zadania bez zmian: brak fizycznych pomiarów, zatwierdzonych limitów oraz autoryzacji. CI nowego HEAD wymaga weryfikacji.
+
+
+
+    T03 (2026-12-24): zweryfikowano historyczne [CI 49105372998](https://github.com/MatPomGit/arc-neuro/actions/runs/49105372998): HEAD `aacaff8c1eed1b161e090bf53bfd95cac0c36f95` (job 151052669172) i próbny merge `d4a2fdbd624ebc93eb23f9ca7a72f56269c44efc` (job 151052668932) PASS; logi obu potwierdzają 7/7 testów ewaluatora i PDF P03 PASS. Bloby kodu `d3c68c074daa3aa1d47e26e419abe748b5453035` i testów `41ac6d18dc32ec9d85c74cc9a8816a517bc97213` zgodne na obu rewizjach i main `e1334be3677bffa861c36adf25090d824f523a15`. PR #140 scalony 2026-12-13, merge SHA `37b6a623b505f2b84caeb06e572eeb55f3fae542`. Dowód historyczny, nie CI nowego HEAD ani kwalifikacja fizyczna. T03 PARTIAL/BLOCKED, ekspozycja NO-GO. Uzupełniono [agregację zadeklarowanych powtórzeń](analysis/t03_validation.md#agregacja-powtórzeń-i-regresja-2026-12-24) oraz 23/23 testy offline PASS; naruszenie nie znika po uśrednieniu, brak powtórzenia nie oznacza PASS.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T06; kontrast recovery i kolejność; bez interpretacji jako skuteczności klinicznej. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    Kontrola 2026-12-24: [specyfikacja dokumentacji pomiarowej](analysis/t03_validation.md#specyfikacja-odbioru-dokumentacji-pomiarowej-2026-12-24) oraz historyczny CI 51493392346 na dokładnym wcześniejszym HEAD i merge, 23/23 testy i PDF PASS w obu jobach. T03 PARTIAL/BLOCKED, ekspozycja NO-GO; żadnych nowych pomiarów ani limitów.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-ADHD-P03
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Obustronna stymulacja słuchowa i regulacja; izolacja efektu względem warunku kontrolnego. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Journal of Attention Disorders](https://journals.sagepub.com/home/jad). Warunek: wkład dotyczący uwagi lub ADHD, odpowiednia populacja i zwalidowany pomiar.
+    2. [Cognition and Emotion](https://www.tandfonline.com/journals/pcem20/about-this-journal). Warunek: jasny mechanizm powiązania emocji z procesami poznawczymi.
+    3. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ADHD-P03
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ADHD-P03). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.1.1 (2026-12-03)
+
+  Projekt T02: kontrola stereo z nominalnym dopasowaniem energii, sześć sekwencji, granice braków i kontrast pierwszego okresu. Synchronizacja planu i sekcji LaTeX. Bez danych, zamrożenia i zgód.

@@ -1,0 +1,242 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P24
+  title: Długotrwałe używanie agenta jako regulatora emocji a własne strategie samoregulacji
+  area: affect
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P24/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AR-P24/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AR-P24 — Długotrwałe używanie agenta jako regulatora emocji a własne strategie samoregulacji
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_UNREVIEWED`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P24
+    study_type: empirical
+    research_question: Czy odchylenie udziału korzystania z AI od średniej osobniczej wiąże się z repertuarem samodzielnych strategii w kolejnym tygodniu?
+    hypotheses:
+    - id: H1
+      statement: W tygodniach o większym niż indywidualna średnia udziale trudnych sytuacji obsłużonych z pomocą agenta osoba wymieni mniej odrębnych samodzielnie zastosowanych strategii w kolejnym tygodniu, przy tej samej liczbie obserwowanych sytuacji.
+      status: proposed
+    design:
+      type: Zastosowanie strategii jest kodowane w dzienniczku według zamrożonej rubryki. Model panelowy rozdzieli efekty wewnątrz i między osobami, kontrolując wynik poprzedniego tygodnia i intensywność stresorów. Sprawdzi się także odwrotny kierunek czasowy, ponieważ selekcja użycia agenta ogranicza interpretację przyczynową.
+      unit_of_analysis: tydzień zagnieżdżony w uczestniku
+      population: dorośli
+      sample_size: null
+    outcomes:
+      primary:
+        name: liczba różnych samodzielnie zastosowanych strategii w kolejnym tygodniu
+        unit: liczba kategorii / 10 pp korzystania
+        definition: Liczba odrębnych samodzielnych strategii w tygodniu t+1 według rubryki, związek wewnątrzosobniczy z udziałem korzystania w tygodniu t.
+      secondary: []
+    analysis:
+      methods:
+      - Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.
+      - 'Wybrano prospektywny obserwacyjny dzienniczek zdarzeń przez 8 tygodni u dorosłych, bez przypisywania korzystania z agenta. Ekspozycja: udział kwalifikujących się zarejestrowanych trudnych sytuacji w tygodniu z pomocą agenta przed lub w trakcie regulacji, niezależnie od skuteczności. Samodzielna strategia: działanie rozpoczęte bez podpowiedzi agenta w danej sytuacji, z osobną flagą wsparcia człowieka. Kandydacka rubryka: zmiana sytuacji, kierowanie uwagą, reinterpretacja, akceptacja, modulacja reakcji, poszukiwanie wsparcia; wielokodowanie i niezależni koderzy, nie utożsamiać liczby z adekwatnością. Główny estymand: wewnątrzosobniczy związek wzrostu udziału użycia o 10 pp w tygodniu t z oczekiwaną liczbą różnych samodzielnych strategii w t+1, przy porównywalnej liczbie zarejestrowanych okazji i wcześniejszym wyniku. Model liniowy mieszany z centrowaniem ekspozycji względem osoby, średnią osobniczą, liczbą okazji, stresem, tygodniem i interceptem osoby; bootstrap osób, kontrola przewidywań
+        poza zakresem. Model z ograniczonym wynikiem i odwrócone opóźnienie jako wrażliwość. Tygodnie bez zdarzeń nie definiują udziału; brak wpisów nie jest zerem. Pilotaż 20 osób, N główne po ocenie liczby obserwowalnych tygodni i symulacji. Wnioskowanie asocjacyjne, bez zalecania zwiększonego korzystania z AI.'
+      - Formalizacja okazji, sześć kategorii, dzienniczek 8 tygodni i wieczorne potwierdzenia, lagged LMM z rozdzieleniem within/between, bootstrap 2000 osób, plan symulacji oraz wrażliwość na braki; szczegóły main.tex, bez wykonania.
+      validation: 'Zakres: Długotrwałe używanie agenta jako regulatora emocji a własne strategie samoregulacji. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem.'
+  description: |
+    # MSC-AR-P24 — Długotrwałe używanie agenta jako regulatora emocji a własne strategie samoregulacji
+
+    **Program:** `arc-neuro` · **obszar:** `affect` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Długotrwałe używanie agenta jako regulatora emocji a własne strategie samoregulacji.
+
+    - **Proponowany wynik główny:** Liczba odrębnych samodzielnie rozpoczętych kategorii strategii w tygodniu t+1; kontrast wewnątrzosobniczy na 10 pp użycia AI w tygodniu t.
+    - **Zakres i odrębność:** Naturalny repertuar regulacji emocji, odrębny od eksperymentalnej adaptacji trudności P16; źródła i granice w ROADMAP.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-AR-P16`.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: status `SCOPE_CONSOLIDATED_PLAN`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-track`**: status `NEW_SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-unity`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`OptiCore`**: status `PRIVATE_REPOSITORY_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); oryginalny identyfikator `XR-IDEA-18`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    22.12.2026: opisano formalny model, kandydacki dzienniczek, kwalifikację rubryki, obserwowalność okazji i plan symulacji. [Manuskrypt](main.tex); niezamrożone, bez danych.
+  provenance: '# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.'
+dependencies:
+  tools:
+  - ref: app-xr
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-AR-P24/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-audio
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P24/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCOPE_CONSOLIDATED_PLAN; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P24/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-track
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P24/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: NEW_SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-unity
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P24/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P24/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AR-P24/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AR-P24 — Długotrwałe używanie agenta jako regulatora emocji a własne strategie samoregulacji
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Powiązane zadania: Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-AR-P24 | Macierz dowodów i GO/NO-GO | brak | PASS |
+    | T02 | Zdefiniować korzystanie z agenta jako regulatora oraz niezależne strategie samoregulacji. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | PARTIAL |
+    | T03 | Zaprojektować pomiary podłużne, kontrolę wyjściowych różnic i symulację braków. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
+    | T04 | Opracować bezpieczny protokół obserwacyjny lub warunkowy eksperyment bez wymuszania zależności. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
+    | T05 | Oszacować zmiany strategii i alternatywne wyjaśnienia; nie wyciągać wniosków przyczynowych z samej korelacji. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: T02, operacjonalizacja ekspozycji i samodzielnych strategii; GO dotyczy wyłącznie opracowania protokołu. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## T01: macierz dowodów i decyzja (2026-12-03)
+
+    Przegląd celowany, niesystematyczny (zapytania: AI chatbot emotional dependence longitudinal; chatbot emotion regulation strategies; regulatory flexibility; cognitive offloading). Odczyt opisów i abstraktów, nie pełna ekstrakcja wszystkich badań.
+
+    | Źródło | Znaczenie dla P24 | Granica wnioskowania |
+    | --- | --- | --- |
+    | [Risko i Gilbert (2016)](https://doi.org/10.1016/j.tics.2016.07.002) | Odciążanie poznawcze jako analogia teoretyczna | Nie dowodzi odciążania emocjonalnego ani jego szkodliwości |
+    | [Bonanno i Burton (2013)](https://doi.org/10.1177/1745691613504116) | Repertuar strategii jest jednym z komponentów elastyczności regulacji | Liczba strategii nie mierzy adekwatności kontekstowej ani skuteczności |
+    | [Fang i in. (2025), preprint](https://arxiv.org/abs/2503.17473) | Czterotygodniowe badanie kontrolowane, N=981; większe dobrowolne użycie wiązało się z gorszymi wskaźnikami psychospołecznymi | Intensywność użycia nie była randomizowana; wynik nie jest dowodem H1 P24 |
+    | [Badanie stylów odpowiedzi AI (2026), PMID 42774417](https://pubmed.ncbi.nlm.nih.gov/42774417/) | Randomizowane porównanie stylów odpowiedzi, N=380; odrębne pomiary samoskuteczności, jakości strategii i regulacji bez AI | Krótkoterminowy eksperyment, nie dowód zmiany repertuaru w życiu codziennym |
+    | [Dai i in. (2026)](https://doi.org/10.2196/98450) | Metaanaliza opublikowana 2 grudnia 2026: w podzbiorze randomizowanym g=0,22, 95% CI od -0,14 do 0,58; niewielka pewność i rzadkie długie obserwacje | Bardzo niska pewność GRADE; brak podstaw do przyjęcia szkodliwości lub korzyści a priori |
+
+    Proweniencja: [arc-xr, koncepcja 18](https://github.com/MatPomGit/arc-xr/blob/b4ce48ab1761801457fb9e8b343d141bf4a1e754/docs/pomysly.md) potwierdza pytanie o zmianę własnych strategii wskutek długotrwałego używania agenta. To koncepcja, nie zamrożony protokół.
+
+    Odrębność: [MSC-AR-P16](https://github.com/MatPomGit/arc-neuro/blob/0f233e6c86fc40b7ca2685b80d4e49c821415030/manuscripts/MSC-AR-P16/main.tex) bada randomizowane polityki adaptacji trudności oraz wznowienie zadania po wyłączeniu adaptacji. P24 bada naturalną zmienność użycia agenta i repertuar samodzielnie stosowanych strategii w kolejnym tygodniu. Katalog sprawdzono również pod kątem prac o regulacji przywiązania i kalibracji polegania na AI. Odrębność pytań i wyników głównych jest dokumentacyjna; niezależności przyszłych prób nie potwierdzono. Nie deklaruje się bezwzględnej nowości.
+
+    Wykonalność: prospektywny dzienniczek zdarzeń i tygodniowa agregacja, bez budowy aplikacji XR lub zależności od niezweryfikowanej aparatury ST-03. Rejestrować wszystkie kwalifikujące się sytuacje, także bez AI, aby ustalić mianowniki. Ryzyka: selekcja użycia przez nasilenie stresu i wcześniejszą samoregulację, współwystępujące wsparcie ludzi, różna liczba okazji do strategii, nierejestrowane zdarzenia, rezygnacja i zmiany modelu AI. Nie utożsamiać braku wpisu z brakiem strategii. Zależność czasowa i kontrola poprzedniego wyniku nie identyfikują efektu przyczynowego.
+
+    Decyzja T01: GO dla dalszego projektu obserwacyjnego, NO-GO dla rekrutacji, akwizycji i eksperymentalnego wymuszania polegania na AI. T02 powinno zdefiniować ekspozycję w tygodniu t, samodzielność i klasy strategii w tygodniu t+1, regułę kodowania oraz rozróżnienie tygodni bez zdarzeń i braków. Zgody, dane i status naukowy bez zmian. Audit-live NOT_RUN; pełne definicje E0–E8 w AGENTS.md i roadmapie UNAVAILABLE. Kontrola dokumentacyjna obejmuje źródła, zgodność H1 z main.tex i zależności T01/T02; pełne testy repozytorium i CI nowego SHA niepotwierdzone.
+
+    Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex oraz study.yaml. Wymagane niezależna kwalifikacja, plan/symulacja i odbiór przed zamrożeniem; bez danych, zgód i nowego wyniku.
+
+    22.12.2026: rozwinięto definicje, operacjonalizację i plan T02/T03 w main.tex, w tym model ograniczonego repertuaru, braki i zależności czasowe. Wang (2026), DOI 10.3389/fpsyg.2026.1950163: krótkoterminowy eksperyment, nie walidacja H1. Statusy zachowano: kwalifikacja, symulacja i zgody niepotwierdzone.
+
+
+    24.12.2026: [rubryka operacyjna T02](measurement.md) zawiera sześć klas, reguły samodzielności i agregacji oraz dziewięć syntetycznych przypadków referencyjnych. Audyt statyczny potwierdza zgodność z main.tex i study.yaml; przypadki nie stanowią wyników walidacji koderów. T02 PARTIAL: wymagane powiązanie z protokołem, kwalifikacja i testy; CI i kompilacja niepotwierdzone. T03 pozostaje BLOCKED. Bez zamrożenia protokołu, zmiany zgód lub statusu naukowego.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; zmiany strategii i alternatywne wyjaśnienia; brak przyczynowości z samej korelacji. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    ## T02: implementacja bramki agregacji (2026-12-24)
+
+    [Kontrakt](measurement.md), [implementacja](analysis/p24_aggregation.py), [testy](analysis/test_p24_aggregation.py), [raport](analysis/test_report.md). Wydzielono agregację z fixture testowego, dodano walidację kodów, rozdzielono nieobserwowalność wskaźników i zaimplementowano kandydackie reguły kompletności 6/7 oraz wrażliwości 7/7 z main.tex. 21/21 testów PASS, w tym 125 kombinacji możliwych rozstrzygnięć porównanych z pełnym wyliczeniem. Bez danych uczestników, walidacji koderów, zamrożenia i zgód. T02 PARTIAL, T03 BLOCKED; CI bieżącego HEAD i odbiór metodologiczny pozostają wymagane.
+
+    ## T02: kandydat diagnostyki zgodności koderów (2026-12-24)
+
+    [Implementacja](analysis/p24_agreement.py) i [testy syntetyczne](analysis/test_p24_agreement.py). Dla każdej klasy i samodzielności osobno rozliczono tablicę 2×2, odsetek zgodności, kappa Cohena, liczbę par i braków; niekodowalny wpis nie jest zerem. Stałe kodowanie przez dowolnego kodera jest operacyjnie niekwalifikowalne, nawet gdy klasyczna kappa może mieć wartość numeryczną. Bootstrap losuje całe osoby z powtórzeniami (kandydacko 2000 replik, jawne ziarno), zachowuje wszystkie wpisy wylosowanej osoby i raportuje liczbę nieestymowalnych replik. Percentyle warunkowe dla estymowalnych replik nie są bramką akceptacji. Testy obejmują kontrprzykłady z dokładnie znanymi tablicami, niekompletność, brak zmienności i grupowanie osób. Odbiór dokładnego HEAD `2f1098ec18f8ecc23290b2fd95101ba00c1e868d`: Python 3.12.16, 27/27 testów agregacji i zgodności PASS, CI [51499414091](https://github.com/MatPomGit/arc-neuro/actions/runs/51499414091) HEAD/merge PASS. Przy odrębnym syntetycznym przypadku dwóch osób (trzy pary 00, dwie pary 11), punktowa kappa=1; z 2000 replik klastrowych tylko 1024 miały estymowalną kappa, a 976 nie. Przykład uzasadnia obowiązek raportowania liczby replik nieestymowalnych; nie potwierdza jakości kodowania. Wciąż konieczna ocena niezależnych koderów na dopuszczonym pilotażu i ustalenie wymaganej liczby estymowalnych replik; T02 PARTIAL, T03 BLOCKED, bez danych, zamrożenia i zgód.
+
+    24.12: po dwóch niezależnych kontrolach AI rozszerzono przypadki referencyjne C10–C17 o brakujące klasy, rozróżnienie zamiaru i czynności, niejasną funkcję oraz istotne i nieistotne użycie AI. Wszystkie sześć klas ma przykład. To oczekiwania syntetyczne, nie oceny ludzi ani kappa; T02 PARTIAL, T03 BLOCKED.
+
+    **Odbiór zgodności z roadmapą (2026-12-24):** T02: [17 przykładów referencyjnych](measurement.md) pokrywa sześć klas i przypadki niejednoznaczne; korekty zgodne z definicjami ekspozycji i samodzielności. PARTIAL do niezależnego kodowania i oceny zgodności; T03 BLOCKED. [CI 51543213883](https://github.com/MatPomGit/arc-neuro/actions/runs/51543213883), HEAD `3b4eaf1fd882ee5ca5bb77c0e3ad53e56275c9f9`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AR-P24
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Długotrwałe poleganie na agencie i niezależne strategie samoregulacji. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Computers in Human Behavior](https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632). Warunek: mechanizm psychologiczny korzystania z technologii i jego konsekwencje.
+    2. [Cognition and Emotion](https://www.tandfonline.com/journals/pcem20/about-this-journal). Warunek: jasny mechanizm powiązania emocji z procesami poznawczymi.
+    3. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P24
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-AR-P24). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 1.1.0 — 2026-12-22
+
+  Rozwinięto podstawy regulacji i odciążania, dzienniczek, rubrykę, formalizację opóźnionego modelu oraz plan symulacji i braków. Bez wyników lub zmiany bramek.

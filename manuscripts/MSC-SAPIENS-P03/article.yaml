@@ -1,0 +1,205 @@
+schema_version: 1
+metadata:
+  id: MSC-SAPIENS-P03
+  title: Odbiór zachowania humanoida na nagraniu wideo
+  area: social
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-SAPIENS-P03/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-SAPIENS-P03/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-SAPIENS-P03 — Odbiór zachowania humanoida na nagraniu wideo
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_HOLD`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-SAPIENS-P03
+    study_type: empirical
+    research_question: Czy informacja kierunkowa w ruchu przygotowawczym zwiększa trafność rozpoznania celu przed ruchem właściwym?
+    hypotheses:
+    - id: H1
+      statement: Klipy z ruchem przygotowawczym zgodnym z późniejszym celem zwiększą prawdopodobieństwo poprawnego odgadnięcia celu względem klipów bez informacji kierunkowej, gdy nagranie zostanie zatrzymane przed ruchem właściwym.
+      status: proposed
+    design:
+      type: Warianty tego samego ruchu z kontrolą kadru, czasu i prędkości.
+      unit_of_analysis: obserwator × źródłowy ruch
+      population: dorośli obserwatorzy (kandydat)
+      sample_size: pilot 20, główne N wielokrotność 20 po symulacji; kandydacko 24 ruchy × 2 wersje
+    outcomes:
+      primary:
+        name: Marginalna różnica prawdopodobieństwa rozpoznania celu ruchu
+        unit: różnica ryzyk
+        definition: Poprawność w warunku zgodnego przygotowania minus poprawność w warunku bez informacji kierunkowej.
+      secondary:
+      - name: przewidywalność i intencjonalność
+        definition: odrębne oceny porządkowe, nie trafność klucza
+    analysis:
+      methods:
+      - Model logistyczny z krzyżowaniem osoby i klipu; subiektywna przewidywalność i intencjonalność wtórnie.
+      - 'Wybrano sparowany bank klipów z ruchami do dwóch zrównoważonych celów, rzeczywisty cel znany z pełnego niewyświetlanego nagrania. Dwa warunki: przygotowanie zgodne kierunkowo i przygotowanie niedostarczające informacji kierunkowej, z identycznym kadrem i momentem odcięcia przed ruchem właściwym. Nie nazywać tego kontrastem naturalności ani intencjonalności. Obserwator otrzymuje jedną wersję danego ruchu; losowanie warunku i równoważenie celu/strony oraz źródła klipu. Niezależni oceniający sprawdzają brak niezamierzonej wskazówki, równoważność czasową i czytelność; pilotaż 20 osób wyłącznie po zgodach. Główny kontrast marginalnej różnicy poprawności, model logistyczny z efektami obserwatora i źródłowego ruchu, standaryzacja po banku i bootstrap osób dla wnioskowania warunkowego; generalizacja na nowe ruchy wymaga niezależnych klipów i osobnej kalibracji niepewności. Roboczy cel planowania 0,10 różnicy ryzyka; N po symulacji zależności, braków i liczby niezależnych klipów, w wielokrotnościach
+        20. Wtórnie przewidywalność i intencjonalność. Nie utożsamiać oceny nagrania z reakcją podczas interakcji fizycznej P01. HOLD i prawa do klipów bez zmian.'
+      - GLMM z losowym efektem osoby i ruchu, marginalizacja po osobach na ustalonym banku, bootstrap 5000 całych obserwatorów; symulacja alternatywy 0,10 na skali ryzyka i braków. Kwalifikacja par i praw przed pilotem.
+      validation: Zamrożenie estymandu, rubryki, jakości i braków przed danymi.
+  description: |
+    # MSC-SAPIENS-P03 — Odbiór zachowania humanoida na nagraniu wideo
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Odbiór zachowania humanoida na nagraniu wideo.
+
+    - **Proponowany wynik główny:** Marginalna różnica prawdopodobieństwa rozpoznania celu ruchu. Prospektywna decyzja: main.tex i study.yaml.
+    - **Zakres i odrębność:** czytelność kierunkowej wskazówki na klipie, nie sprawczość P02 ani bezpośrednia interakcja P01; literatura Dragan et al. (2013).
+    - **Metodologia:** kandydacko 24 niezależne ruchy × 2 wersje, jedna wersja na obserwatora, równoważenie stron; model logistyczny skrzyżowany i marginalna różnica poprawności w ustalonym banku. Bootstrap obserwatorów, pilot 20 i główne N po symulacji. HOLD do potwierdzenia materiału, praw i T01; bez wyników.
+    - **Powiązane MSC:** `MSC-SAPIENS-P01`.
+
+    ## Stanowisko badawcze
+
+    **`ST-04`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-2d-desktop`** (`APP-ARC-01D`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-desktop`, `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-eye`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-2d-desktop`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-desktop`, `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-2d-desktop`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools:
+  - ref: app-2d-desktop
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-SAPIENS-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-SAPIENS-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-SAPIENS-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-eye
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-SAPIENS-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-SAPIENS-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-SAPIENS-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-SAPIENS-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-SAPIENS-P03
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: IDEA_HOLD; bez zmiany statusu ani zgód. Brak zweryfikowanego dedykowanego Issue w tej iteracji. Przed realizacją uzgodnić aktualne Issues, protokół i dowody.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Utrzymać HOLD; zdefiniować odbiór nagrań humanoida, odrębność od bezpośredniej interakcji P01 i ewentualne prawa do bodźców. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+    | T02 | Przygotować sparowane scenariusze wideo, kontrolę wyglądu i zachowania oraz niezależną walidację bodźców. | Jawny protokół, mierzalne kryteria, reprodukowalna procedura lub kod Python | T01 GO | BLOCKED |
+    | T03 | Po GO i zgodach ocenić reakcje obserwatorów, zależność między bodźcami i uczestnikami oraz ograniczenia generalizacji na realną interakcję. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: Marginalna różnica prawdopodobieństwa rozpoznania celu ruchu. [Manuskrypt](main.tex), [formalny plan](article.yaml). HOLD zachowany do audytu źródeł i kwalifikacji T01; nie zmienia statusu ani zgód.
+
+    2026-12-22: rozwinięto model czytelności, kandydacki bank i kwalifikację, estymand logistyczny, plan symulacji; źródło Dragan et al. (2013). HOLD/NOT_VERIFIED bez zmian, brak praw i potwierdzonych klipów. T02 nadal BLOCKED.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T04; reakcje obserwatorów, zależność między bodźcami i uczestnikami oraz granice generalizacji na realną interakcję. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-SAPIENS-P03
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Odbiór nagrań zachowania humanoida przy kontroli materiału i kolejności. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Social Robotics](https://link.springer.com/journal/12369/aims-and-scope). Warunek: wkład do interakcji społecznej człowieka z robotem, z wiarygodną oceną.
+    2. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+    3. [European Journal of Social Psychology](https://onlinelibrary.wiley.com/page/journal/10990992/homepage/productinformation.html). Warunek: wyraźny wkład w mechanizmy poznania i zachowania społecznego.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-SAPIENS-P03
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-SAPIENS-P03). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 1.1.0 — 2026-12-22
+
+  Rozwinięto teorię, kwalifikację par, model i plan analizy. Zachowano HOLD, bez materiału, danych i wyników.

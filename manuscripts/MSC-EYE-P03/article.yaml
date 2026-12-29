@@ -1,0 +1,221 @@
+schema_version: 1
+metadata:
+  id: MSC-EYE-P03
+  title: Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków
+  area: psychometrics
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-EYE-P03/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-EYE-P03/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-EYE-P03 — Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_DEFINED`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-EYE-P03
+    study_type: methods
+    research_question: Jak zmienia się makro-F1 klasyfikacji regionów gry przy obniżeniu oświetlenia i zmianie urządzenia?
+    hypotheses:
+    - id: H1
+      statement: Przy ustalonych regionach gry i modelu wyuczonym w dobrym oświetleniu makro-F1 spadnie po obniżeniu oświetlenia.
+      status: proposed
+    - id: H2
+      statement: Spadek będzie większy na telefonie niewykorzystywanym w dopasowaniu niż na telefonie rozwojowym.
+      status: proposed
+    design:
+      type: Rozkład prób i przypisanie regionów ustali się względem zsynchronizowanej referencji. Główny kontrast obejmie wszystkie uprzednio kwalifikowane próby, z raportowaniem braku klasyfikacji oraz przedziałami otrzymanymi przez bootstrap po osobach. Trudność rozróżnienia regionów sąsiadujących będzie analizowana oddzielnie.
+      unit_of_analysis: zaplanowane zdarzenia w osobach; bootstrap całej osoby
+      population: odłożeni dorośli użytkownicy
+      sample_size: pilot 20; próba główna wielokrotność 20 po symulacji precyzji
+    outcomes:
+      primary:
+        name: różnica makro-F1 między dwoma poziomami oświetlenia
+        unit: różnica makro-F1
+        definition: F1 makro w słabym minus dobrym oświetleniu na urządzeniu rozwojowym, u odłożonych osób; abstencja FN
+      secondary:
+      - name: interakcja telefonu i światła
+        definition: różnica kontrastów H minus D
+      - name: błędne przełączenia
+        definition: zmiana decyzji przy stałej referencji; osobny mianownik ważnych par
+      - name: dostępność
+        definition: pełne mianowniki zdarzeń, brak referencji i abstencja oddzielnie
+    analysis:
+      methods:
+      - Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.
+      - Wybrano różnicę makro-F1 (słabe minus dobre oświetlenie) na telefonie rozwojowym, ale odłożonych osobach, jako główny kontrast H1. H2 to różnica tych kontrastów między telefonem odłożonym i rozwojowym; dwa egzemplarze nie reprezentują populacji modeli telefonów. ROI i regułę granic zamrozić przed dopasowaniem. Referencję uzyskać niezależnie od ocenianego gaze, z synchronizacją; brak prawdziwej etykiety pozostaje nieocenialnością, natomiast abstencja przy ważnej etykiecie stanowi FN dla tej klasy i nie jest usuwana z mianownika makro-F1. Raportować pełną macierz z kolumną abstencji, pokrycie, przypadki braków i per-klasowe F1. Niezależne osoby w teście, zrównoważona kolejność warunków, bootstrap osób z całymi warunkami; nie estymować CI z klatek. Poziomy oświetlenia mierzyć fizycznie i ustalić podczas kwalifikacji, bez arbitralnych progów lux na podstawie wyników. Odrębność od punktowego błędu P01 i selekcji P02 pozostaje warunkiem T01.
+      - Macierz K × (K+1), stałe klasy i granice, nieokreślone F1 przy pustym mianowniku; bootstrap 5000 osób z czterema kombinacjami, symulacja precyzji i perturbacja referencji.
+      validation: 'Zakres: Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem.'
+  description: |
+    # MSC-EYE-P03 — Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków
+
+    **Program:** `arc-neuro` · **obszar:** `mobile-gaze-metrology` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_DEFINED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Zgodność klasyfikacji regionów spojrzenia w mobilnej grze 2D przy zmianie warunków.
+
+    - **Proponowany wynik główny:** różnica makro-F1 (słabe minus dobre światło) na telefonie rozwojowym u odłożonych osób; kontrast między urządzeniami drugorzędowy.
+    - **Zakres i odrębność:** funkcjonalna klasyfikacja ROI z abstencją, odległość od granicy i błędne przełączenia; odrębne od punktowego błędu P01 i selekcji P02.
+    - **Metodologia:** sparowane 2 × 2, niezależna referencja, deterministyczne scenariusze i reguły granic, bootstrap osób, symulacja precyzji po pilocie 20 osób; jawne braki i pełna macierz z abstencją. Bez wyników.
+    - **Powiązane MSC:** `MSC-EYE-P01`.
+
+    ## Stanowisko badawcze
+
+    **`ST-02`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-2d-mobile`** (`APP-ARC-01M`): rola `PRIMARY`, decyzja `MVP`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-eye-mobile`** (`APP-ARC-04`): rola `SIGNAL_SOURCE`, decyzja `CROSS_PLATFORM`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-eye-desktop`** (`APP-ARC-05`): rola `COMPARATOR`, decyzja `CROSS_PLATFORM`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-mobile`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-mobile`, `app-eye-mobile`, `app-eye-desktop`. Brak potwierdzonej integracji.
+    - **`lib-eye`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-2d-mobile`, `app-eye-mobile`, `app-eye-desktop`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-mobile`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-2d-mobile`, `app-eye-mobile`, `app-eye-desktop`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); oryginalny identyfikator `GAZE-METHOD`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools:
+  - ref: app-2d-mobile
+    role: PRIMARY
+    contract_path: manuscripts/MSC-EYE-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-eye-mobile
+    role: SIGNAL_SOURCE
+    contract_path: manuscripts/MSC-EYE-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-eye-desktop
+    role: COMPARATOR
+    contract_path: manuscripts/MSC-EYE-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-eye
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P03/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-EYE-P03
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: IDEA_DEFINED; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Zdefiniować ROI w mobilnej grze 2D i niezależną referencję zdarzeń; zachować F1/zgodność oraz błędne przełączenia jako wyniki funkcjonalne, odrębne od P01. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+    | T02 | Zbudować deterministyczne scenariusze gry, testy granic ROI i perturbacji warunków pomiaru. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | BLOCKED |
+    | T03 | Po GO i zgodach ocenić klasyfikację na niezależnych sesjach i urządzeniach; raportować macierz pomyłek, F1, pokrycie i niepewność. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i study.yaml; bez zmiany statusu, odbioru T01 i zgód. Wymagana kwalifikacja referencji, planu i sprzętu przed akwizycją.
+
+    2026-12-22: rozwinięto model granic ROI, projekt 2 × 2, formalne F1 i przełączenia oraz plan symulacji liczebności. T01 NOT_VERIFIED do audytu źródeł, odrębności i referencji; T02 wymaga testów geometrii, abstencji i braków; T03 nadal BLOCKED.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** walidacja funkcjonalna. Bramka wejściowa: T04; referencyjne zdarzenia ROI, F1 i błędne przełączenia; rzeczywiste warunki jeśli w zakresie twierdzeń. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    2026-12-24: częściowy dowód T01: [protokół kandydacki ROI i referencji](roi_protocol.md), commit `ef1274d7a69282c7b2d2fa0e88abf6a006556016`, PR #229. Ustalono syntetyczną geometrię pięciu klas, odrębność estymandów P01–P03 i warunkową regułę niepewności referencji. T01 pozostaje NOT_VERIFIED; wymagane rozliczenie źródeł i wykonalności referencji. T02 nadal BLOCKED; brak kwalifikacji sprzętu i zgód.
+
+    2026-12-24: CI 51509463806 HEAD/merge PASS. Uzupełniono macierz o dwa bezpośrednie źródła AOI (Vehlen 2022, Wang 2022) i niezależną współrejestrację Kaduk 2024; zawężono wkład do funkcjonalnego kontrastu gry. Doprecyzowano jednostki i indeksy ROI. T01 NOT_VERIFIED (wykonalność sprzętowa), T02 BLOCKED; bez pomiarów.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-EYE-P03
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Zgodność klasyfikacji regionów spojrzenia; jawne klasy i referencja. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    2. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+    3. [IEEE Transactions on Instrumentation and Measurement](https://ieee-ims.org/publication/ieee-tim). Warunek: innowacja metrologiczna, kalibracja i niepewność pomiaru.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-EYE-P03
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-EYE-P03). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 1.1.0 — 2026-12-22
+
+  Rozwinięto teorię, model ROI, estymandy i projekt z analizą niepewności, uzupełniono bibliografię. Bez wyników, zmiany statusu i zamrożenia protokołu.

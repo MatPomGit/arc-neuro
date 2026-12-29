@@ -4,4 +4,4 @@ Evidence ID: M02-DEV-STANDARDIZED-2026-10-07. This nine-condition study contains
 
 `summary.csv`, `confusion.csv`, `parameters.csv`, `config.json` (immutable run snapshot) and `metadata.json` retain aggregates and exact source/config/output hashes. In the PID reduction arm, ki=kd=0 produces a true effective P generator. Nominal PID recovery is 14/80 while effective P recovery is 20/80; the labels must not be conflated.
 
-The full synthetic ledger is regenerated rather than stored in Git. See [simulator commands](../../README.md). Parameter-interval coverage is not implemented. Existing historical ARC-agent results remain separate.
+The full synthetic ledger is regenerated rather than stored in Git. See [simulator commands](../../article.yaml). Parameter-interval coverage is not implemented. Existing historical ARC-agent results remain separate.

@@ -1,0 +1,230 @@
+schema_version: 1
+metadata:
+  id: MSC-PAIN-P02
+  title: Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu
+  area: social
+  research_state: active
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-PAIN-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-PAIN-P02/article.yaml
+  schema_version: 3
+overview: "# MSC-PAIN-P02 | Fear of Happiness, Anticipatory Anxiety, and Deserved Suffering: Competing Models of Avoidable Self-Cost\n\n**Tytuł katalogowy:** Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu\n\n**Właściciel naukowy i autor szkicu:** Mateusz Pomianek.\n\n**Etap katalogowy:** SYNTHETIC_ONLY. **Rodzaj:** MANUSCRIPT.\n\n\n**Publication classification:** **NON-EMPIRICAL — critical theoretical synthesis and exploratory in-silico modeling**.  \n**Current stage:** Executable exploratory simulations, multiseed recovery and covariate stress audit; full model freeze and independent reproduction pending. Not submitted.  \n**Human participant recruitment:** **NO**.  \n**New human empirical results in this paper:** **NONE**.\n\n## Target journal and submission gate\n\n**Primary:** [Journal of Mathematical Psychology](https://shop.elsevier.com/journals/journal-of-mathematical-psychology/0022-2496).  \n**Alternative:** [Computational Brain & Behavior](https://link.springer.com/journal/42113/aims-and-scope).\
+  \  \n**Article format:** Formal mathematical / computational psychology article.  \n**Status:** target_selected_not_submitted; no submission has been made.\n\n**Rationale:** Explicit focus on formal psychological models, quantitative predictions, and rigorous theoretical/methodological advances. Identifiability and observational equivalence across four choice mechanisms are the real paper, not generic correlations between FoH and anxiety.\n\n**Submission gate:** Reuse the executed finite-grid recovery and stress analyses (temperature, utility-scale nonidentifiability, correlated cue error and out-of-family mixture). Remaining gates: justified normalization, necessary broader sensitivity and uncertainty-interval coverage, clear novelty, complete reporting and reproducibility on the release revision. Never describe programmatic recovery as human validation.\n\nHistorical P01–P06 [journal selection and publisher sources](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md). The\
+  \ target does not signify editorial approval or submission readiness.\n\n## Protocol and scientific traceability\n\n- [M02 manuscript-specific draft protocol](protocol.yaml)\n- [Evidence and claim ownership registry](../../docs/arc-pain/legacy/research/claim_ledger.yaml)\n- [Research governance and publication gates](../../docs/arc-pain/legacy/docs/research_quality_readme.md)\n- [Paper submission checklist](../../docs/arc-pain/legacy/docs/publication_release_checklist.md)\n\nThe protocol is not externally preregistered and the article is not submission-ready.\n\n## Unique research question\n\nCan fear of losing happiness or uncertainty avoidance mimic what appears to be moral self-punishment?\n\n## Revised methods\n\nFocused critical synthesis and reproducible comparison of mathematical choice models on synthetic examples; no new human data.\n\n## Novelty and boundaries\n\nDo not present a simulation as confirmation of a psychological mechanism; examine cultural variance in aversion to\
+  \ happiness.\n\nSee [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../../docs/arc-pain/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).\n\n**Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.\n\n## Reproducible computational prototype\n\n- [Competing choice models and unit tests](../../docs/arc-pain/legacy/simulations/README.md)\n- [Synthetic, non-human benchmark report](../../docs/arc-pain/legacy/docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md)\n- [Deterministic design-rank and observational-equivalence audit (2026-10-10)](../../docs/arc-pain/legacy/docs/M02_AUDIT_NOTE_2026-10-10.md)\n- [Executable audit source](../../docs/arc-pain/legacy/simulations/m02_identifiability_audit.py)\n\
+  \nThis is an executable model-identifiability control, not validation of psychological causation. The [2026-10-19 stress audit](../../docs/arc-pain/legacy/docs/M02_COVARIATE_STRESS_2026-10-19.md) reports six temperature values on a finite grid, 1728 fits, a mixture generator, correlated measurement error and byte-identical historical replay. It does not establish continuous-parameter identification or interval coverage.\n\n## Weryfikacja liczbowa\n\n- [Przegląd FoH, lęku i nietolerancji niepewności](../../docs/arc-pain/legacy/docs/statistics/FOH_ANXIETY_DEEP_DIVE.md)\n- [Dane źródłowe do sześciu manuskryptów](../../docs/arc-pain/legacy/docs/statistics/EVIDENCE_STATISTICS.csv)\n\n**Ostrożność:** FoH ≠ niezasługiwanie na szczęście; korelacje przekrojowe nie ustalają kierunku. Wynik g=.999 pochodzi z preprintu, I²=97.13%, po korekcie efektów małych prób nieistotny. Nastolatkowie w Kock et al. (2023) nie wykazali niezależnej prospektywnej predykcji depresji.\n\n## Shared research resources\n\
+  \nThe [canonical resource register](../../docs/arc-pain/resource-register.csv) specifies the role, source and provenance of each linked resource. Links provide context or technical traceability, not new empirical results. See the [programme contribution boundaries](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).\n\n- [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).\n- [Design-rank and identifiability audit](../../docs/arc-pain/legacy/docs/M02_AUDIT_NOTE_2026-10-10.md) (`PAIN-R029`).\n- [Covariate stress audit](../../docs/arc-pain/legacy/docs/M02_COVARIATE_STRESS_2026-10-19.md) (`PAIN-R030`).\n- [Multiseed recovery report](../../docs/arc-pain/legacy/docs/M02_MULTISEED_RECOVERY_2026-10-12.md) (`PAIN-R031`).\n- [Profiled rival audit](../../docs/arc-pain/legacy/docs/M02_PROFILED_RIVAL_AUDIT_2026-10-11.md) (`PAIN-R032`).\n- [Exploratory synthetic prototype report](../../docs/arc-pain/legacy/docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md)\
+  \ (`PAIN-R049`).\n- [Historical source statistics](../../docs/arc-pain/legacy/docs/statistics/EVIDENCE_STATISTICS.csv) (`PAIN-R060`).\n- [Fear of happiness, anxiety and uncertainty](../../docs/arc-pain/legacy/docs/statistics/FOH_ANXIETY_DEEP_DIVE.md) (`PAIN-R061`).\n- [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).\n- [Legacy claim ledger](../../docs/arc-pain/legacy/research/claim_ledger.yaml) (`PAIN-R069`).\n- [Legacy evidence registry](../../docs/arc-pain/legacy/research/evidence_registry.yaml) (`PAIN-R075`).\n- [Deterministic baseline verification](../../docs/arc-pain/legacy/scripts/verify_synthetic_baselines.py) (`PAIN-R090`).\n- [Synthetic reproducibility package](../../docs/arc-pain/legacy/simulations/README.md) (`PAIN-R091`).\n- [Choice model source](../../docs/arc-pain/legacy/simulations/arc_pain/choice_models.py) (`PAIN-R094`).\n- [Covariate stress generator](../../docs/arc-pain/legacy/simulations/m02_covariate_stress.py)\
+  \ (`PAIN-R095`).\n- [Identifiability audit code](../../docs/arc-pain/legacy/simulations/m02_identifiability_audit.py) (`PAIN-R096`).\n- [Multiseed recovery code](../../docs/arc-pain/legacy/simulations/m02_multiseed_recovery.py) (`PAIN-R097`).\n- [Profiled rival code](../../docs/arc-pain/legacy/simulations/m02_profiled_rival_audit.py) (`PAIN-R098`).\n- [Multiseed recovery ledger (synthetic)](../../docs/arc-pain/legacy/simulations/results/m02_multiseed_ledger.csv) (`PAIN-R100`).\n- [Multiseed recovery summary (synthetic)](../../docs/arc-pain/legacy/simulations/results/m02_multiseed_summary.json) (`PAIN-R101`).\n- [Stress-run provenance manifest](../../docs/arc-pain/legacy/simulations/results/m02_stress/manifest.json) (`PAIN-R108`).\n- [Stress-run summary (synthetic)](../../docs/arc-pain/legacy/simulations/results/m02_stress/summary.json) (`PAIN-R109`).\n- [P01 theory and construct distinctions](../MSC-PAIN-P01/article.yaml) (`PAIN-R117`).\n- [P02 historical choice-study option](ONLINE_CHOICE_STUDY_OPTION.md)\
+  \ (`PAIN-R118`).\n- [P07 prospective choice experiment](../MSC-PAIN-P07/article.yaml) (`PAIN-R126`).\n\n## Aktualny stan (2026-12-05)\n\nZachowano eksploracyjne wyniki modelowania: ledger 2304 wierszy i audyt stresowy 1728 dopasowań. Brak pełnego zamrożenia i ludzkiej walidacji. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](article.yaml) i [karta badania](article.yaml). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](article.yaml). [Zachowany PDF](MSC-PAIN-P02.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.\n"
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-PAIN-P02
+    study_type: simulation
+    research_question: 'W jakich kontrastach można rozróżnić cztery generatory wyboru: niepewność, antycypowaną stratę po szczęściu, moralne zasługiwanie i niemoralną wartość wysiłku?'
+    hypotheses: []
+    design:
+      type: Symulacje syntetycznych wyborów z krzyżowaniem nagrody, kosztu, niepewności, straty i zasługiwania; cztery generatory i model zerowy.
+      unit_of_analysis: Syntetyczny scenariusz i niezależnie inicjalizowana replikacja
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Odzyskiwanie i pomyłki modeli
+        unit: null
+        definition: Macierz odzyskiwania generatorów, log loss w odłożonych scenariuszach, błędy parametrów i niepewność.
+      secondary: []
+    analysis:
+      methods:
+      - Porównanie modeli obliczeniowych, odzyskiwanie parametrów, swobodna temperatura, korelacja i błąd cech, błędna specyfikacja i predykcja poza próbą.
+      validation: 'Protokół P02 jest nieempiryczny; istnieją eksploracyjne prototypy i audyty. P07 odpowiada za odrębny eksperyment koszt × obserwowalność × korzyść; nie jest walidacją wszystkich czterech generatorów. Brak zamrożenia i ludzkich danych. Stan artefaktów 2026-12-05: Istnieją historyczne wyniki: 2304 wiersze ledgeru, 36 grup i 64 seedy oraz 1728 dopasowań stresowych z 32 seedami. Pełne zamrożenie i reprodukcja wydaniowa otwarte. Szczegółowe dowody i kryteria: ROADMAP.md. Wykonano skończoną siatkę sześciu temperatur, analizę nierozpoznawalności skali, generator mieszany, skorelowany błąd cech i predykcję poza próbą; historyczna reprodukcja bajtowa jest udokumentowana. Decyzja projektowa z 2026-12-13 (article.yaml): wybrano normalizację skali użyteczności s=1 przez jednostkę bazową reward-minus-cost; nie estymować osobno swobodnego s i beta. Otwarte: odbiór uzasadnienia normalizacji, konieczna szersza czułość i pokrycie przedziałów oraz odbiór wydania. Nie powtarzać wykonanych
+        warunków jako nowych badań.'
+  description: |
+    # MSC-PAIN-P02 — Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap katalogowy:** `SYNTHETIC_ONLY`.
+
+    Właściciel naukowy (scientific_owner): Mateusz Pomianek.
+
+    ## Projekt badania
+
+    **Przedmiot:** Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu.
+
+    - **Wynik główny:** macierz odzyskiwania i pomyłek modeli, log loss w scenariuszach odłożonych, błąd parametrów oraz przedziały niepewności w niezależnie inicjalizowanych symulacjach.
+    - **Zakres i odrębność:** cztery generatory (niepewność, antycypowana strata, moralne zasługiwanie, niemoralna wartość wysiłku) i model zerowy; odrębność zakresu od P07 uzasadniono w decyzji projektowej z 2026-12-13; niezależny odbiór pozostaje otwarty.
+    - **Metodologia:** zgodnie z [protokołem](protocol.yaml) krzyżować nagrodę, koszt, niepewność, stratę i zasługiwanie. Wykonane audyty obejmują skończoną siatkę temperatur, nierozpoznawalność skali użyteczności, skorelowany błąd cech, generator mieszany, liczbę powtórzeń i predykcję poza próbą. Uzasadnienie normalizacji, szersza identyfikowalność i pokrycie przedziałów pozostają otwarte.
+    - **Kryterium NO-GO:** nierozróżnialność generatorów lub parametrów jest wynikiem formalnym, nie dowodem mechanizmu psychologicznego.
+    - **Dowody:** [TODO](article.yaml) i [ROADMAP](article.yaml) dokumentują historyczny prototyp i audyty eksploracyjne. Odtwarzalność aktualnego SHA, zamrożenie projektu i nowość nadal wymagają odbioru.
+    - **Powiązane MSC:** P07, porównanie zakresów wymagane przed GO.
+
+
+    ## Współdzielone zasoby badawcze
+
+    Punktem wyjścia jest [taksonomia P01](../MSC-PAIN-P01/article.yaml); [ledger odzyskiwania modeli](../../docs/arc-pain/legacy/simulations/results/m02_multiseed_ledger.csv) i [manifest audytu stresowego](../../docs/arc-pain/legacy/simulations/results/m02_stress/manifest.json) dokumentują wyłącznie wyniki syntetyczne. [P07](../MSC-PAIN-P07/article.yaml) korzysta z ograniczeń identyfikowalności P02, lecz odpowiada na odrębne pytanie. Pełna lista i pochodzenie: [zasoby wspólne](article.yaml).
+
+    ## Stanowisko badawcze
+
+    Aktualny protokół obejmuje wyłącznie symulacje Python. Historyczna propozycja ST-07 nie jest wymaganiem tej pracy. Ewentualne badanie ludzi wymaga osobnego protokołu i GO.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Stan realizacji (2026-12-05)
+
+    Zachowane eksploracyjne symulacje czterech generatorów, odzyskiwanie modeli i parametrów, ledger 2304 wierszy oraz 1728 dopasowań stresowych. Brak zamrożenia i ludzkiej walidacji. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](article.yaml). Zamrożenie modelu, weryfikacja ledgerów wydaniowych i wyłącznie brakujące kontrole identyfikowalności. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+  provenance: |-
+    # Stan źródeł i plan uzgodniony z ROADMAP.md, 2026-12-05; null oznacza brak zatwierdzonej wartości.
+    # Shared research resources: README.md#shared-research-resources; ../../docs/arc-pain/resource-register.csv
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-PAIN-P02
+
+    Plan i stan realizacji oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan katalogowy: SYNTHETIC_ONLY; research_state: active; bez zmiany zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](article.yaml).
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zdefiniować lęk przed szczęściem, przyszłością i unikanie kosztu; rozdzielić konstrukty i audytować odrębność od P07. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Protokół](protocol.yaml), [model](sections/03_model.tex), [odrębność P07](../../docs/arc-pain/PROGRAM.md); GO naukowe otwarte. |
+    | T02 | Zweryfikować istniejące syntetyczne scenariusze i implementację; symulować nakładanie konstruktów, zakłócenia oraz niepewność. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [TODO](article.yaml): [odzyskany ledger](../../docs/arc-pain/legacy/simulations/results/m02_multiseed_ledger.csv) 2304 wierszy, 36 grup, 64 seedy; stres 1728 dopasowań, 32 seedy. Historyczne odtworzenia udokumentowane. |
+    | T03 | Raportować identyfikowalność modeli i ograniczenia syntetycznych wyników; nie rozpoczynać badania z udziałem ludzi bez odrębnego GO. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [Audyt identyfikowalności](../../docs/arc-pain/legacy/docs/M02_COVARIATE_STRESS_2026-10-19.md); Wykonano skończoną siatkę sześciu temperatur, analizę nieidentyfikowalności skali, generator mieszany spoza rodziny i skorelowany błąd cech. Otwarte: uzasadnienie normalizacji, szersza identyfikowalność poza siatką, pokrycie przedziałów i niezależny odbiór aktualnego wydania. |
+    | T04 | Opracować jawne kryteria przyszłej walidacji i zaktualizować manuskrypt bez twierdzeń empirycznych. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Projekt modelu](sections/05_research_design.tex), [TODO](article.yaml); zamrożenie kontraktu i końcowy raport otwarte. |
+    | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI testy i kompilacja PASS; pełna reprodukcja historycznych ledgerów i finalne Results/PDF otwarte. |
+
+    ## Odbiór istniejących artefaktów (2026-12-05)
+
+    Stan: **Eksploracyjne wyniki syntetyczne; rozwijany model**. Cztery generatory wyboru i model zerowy, istniejące audyty identyfikowalności, ledger 2304 wierszy (64 seedy) oraz stres 1728 dopasowań (32 seedy). Dowody syntetyczne, bez walidacji u ludzi.
+
+    Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P02), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
+
+    **Następne zadanie:** T01.2: Odrębność od P07 i nowość. Kryterium: Macierz rywali i decyzja GO/DEFER/STOP.
+
+    ## Podzadania wykonawcze (2026-12-05)
+
+    T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+    | --- | --- | --- | --- | --- | --- |
+    | T01.1 | Specyfikacja modeli | Cztery generatory, model zerowy i kontrasty zapisane | — | PASS | [Protokół](protocol.yaml), [model](sections/03_model.tex) |
+    | T01.2 | Odrębność od P07 i nowość | Macierz rywali i decyzja GO/DEFER/STOP | T01.1 | NOT_VERIFIED | [PROGRAM](../../docs/arc-pain/PROGRAM.md), [TODO](article.yaml) |
+    | T02.1 | Historyczna analiza multiseed | 2304 wiersze, 36 grup, 64 ziarna; historyczne odtworzenie bajtowe | — | PASS | [ledger](../../docs/arc-pain/legacy/simulations/results/m02_multiseed_ledger.csv), [TODO](article.yaml) |
+    | T02.2 | Historyczny audyt stresowy | 1728 dopasowań, 32 ziarna, 6 temperatur na siatce, mieszanka i skorelowane błędy | — | PASS | [raport](../../docs/arc-pain/legacy/docs/M02_COVARIATE_STRESS_2026-10-19.md), [manifest](../../docs/arc-pain/legacy/simulations/results/m02_stress/manifest.json) |
+    | T02.3 | Weryfikacja wydaniowa | Wyniki i manifest odtworzone na przypiętej rewizji, odnotowane odchylenia | T01.2, T02.1, T02.2 | BLOCKED | Odtworzyć tylko wymagane artefakty; nie nowy eksperyment |
+    | T03.1 | Nieidentyfikowalność skali i ograniczenia | Udokumentowana równoważność skala–temperatura i nieudane odzyskania | — | PASS | [audyt](../../docs/arc-pain/legacy/docs/M02_COVARIATE_STRESS_2026-10-19.md) |
+    | T03.2 | Normalizacja i decyzja o pozostałych kontrolach | Uzasadniona normalizacja; określone niezbędne warunki/coverage albo formalny NO-GO | T01.2, T03.1 | BLOCKED | Zachować skończoną siatkę; nie wymagać niemożliwej identyfikacji obu skal |
+    | T03.3 | Brakujące analizy i raport | Wykonać wyłącznie warunki uznane za konieczne; niepewność, ograniczenia | T02.3, T04.2 | BLOCKED | [TODO](article.yaml); bez ponawiania zamkniętego audytu |
+    | T04.1 | Projekt metod i kryteriów | Metody, kontrasty, ograniczenia walidacji zapisane w szkicu | — | PASS | [Projekt](sections/05_research_design.tex) |
+    | T04.2 | Zamrożenie kontraktu dalszych analiz | Prospektywny kontrakt wyłącznie dla brakujących warunków lub uzasadniona decyzja o ich niewykonywaniu | T03.2 | BLOCKED | Przed jakimikolwiek nowymi obliczeniami |
+    | T04.3 | Finalny raport | Results zgodne z istniejącymi i ewentualnymi nowymi dowodami | T03.3, T04.1 | BLOCKED | Bez nowych twierdzeń empirycznych |
+    | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+    | T05.2 | Odbiór artykułu | Zgodność wyników, źródeł i PDF z wydaniem; decyzja autora | T04.3, T05.1 | BLOCKED | Bez walidacji ludzkiej ani zgłoszenia |
+
+    Decyzja projektowa 2026-12-13: Wybrano normalizację skali użyteczności s=1 przez jednostkę bazową reward-minus-cost, przy zachowaniu estymowanej temperatury odwrotnej warunkowo względem tej normalizacji. Nie estymować osobno swobodnego s i beta: identyfikowalny jest ich iloczyn. Zachować istniejące cztery rodziny i zerową, jawne remisy, generator mieszany poza rodziną, podział kontekstów oraz niezależne seedy. Następna kontrola: błędy również cech deservingness i effort, pokrycie przedziałów dla identyfikowalnych parametrów i wrażliwość poza skończoną siatką. Odrębność od P07: P02 dotyczy rozróżnialności mechanizmów kosztu własnego, P07 kosztu społecznie obserwowalnego; warunkowe GO dla syntetycznej pracy, bez nowej deklaracji empirycznej.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; raport zgodny z istniejącymi i ewentualnymi nowymi dowodami, bez nowych twierdzeń empirycznych bez danych. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: |
+    # M02 future anxiety TODO (reviewed 2026-10-19)
+    Status: executable synthetic prototype, deterministic identifiability stress audit and repository-integrated multiseed recovery; no human validation, no protocol freeze.
+
+    - [x] P0 subtask: audit exact feature-matrix rank and two observational-equivalence cases under restricted synthetic designs (2026-10-10). See [analysis and assumptions](../../docs/arc-pain/legacy/docs/M02_AUDIT_NOTE_2026-10-10.md) and [reproducible code](../../docs/arc-pain/legacy/simulations/m02_identifiability_audit.py). This is not the complete P0 gate.
+    - [ ] P0: freeze competing models and unknown temperature/noise assumptions. Acceptance criterion: versioned simulation contract; explicitly include utility-scale confounding.
+    - [x] Bounded exploratory multi-seed recovery and stress audit: varied temperature on a finite grid, mixture misspecification, correlated cue error, oracle parameter errors, held-out prediction, probability calibration and failed/tied recoveries; see the 2026-10-19 report below.
+    - [ ] P1: justify utility normalization and assess remaining uncertainty-interval coverage, broader nuisance/design sensitivity and continuous-parameter identification where necessary. Reuse the archived ledgers; no duplicate bounded experiment.
+    - [x] Exploratory optimized-rival expected-KL profiling (2026-10-11), correlated cues and out-of-family mixture (2026-10-19).
+    - [ ] P1: assess whether existing bounded analyses suffice for a defensible, prospectively specified contribution; extend only unresolved conditions.
+    - [ ] P2: position novelty against established choice models and complete Results. Acceptance criterion: independently supported contribution and verified bibliography.
+
+    ## Historical online experiment option (transferred 2026-12-05)
+
+    [Original option](ONLINE_CHOICE_STUDY_OPTION.md) informs [P07](../MSC-PAIN-P07/article.yaml). The P07 roadmap owns its human-choice study; P02 has no recruitment task. Contrasts outside P07 remain deferred.
+
+    ## 2026-10-13 repository integration
+    - [x] Record reported local multiseed audit in [M02 multiseed report](../../docs/arc-pain/legacy/docs/M02_MULTISEED_RECOVERY_2026-10-12.md).
+    - [x] Recover and commit the original Python source, tests, summary and ledger. Local scratch rerun on 2026-10-13: 7/7 tests passed; regenerated JSON and CSV were byte-identical to the recovered artifacts.
+    - [x] Retrieve the committed source and tests from PR head `ae16ecfc0ba45ce75310b7ea01a0b2a12644b49a`; rerun 7/7 tests and verify both hashes plus 2,304 ledger rows, 36 summary groups and 64 seeds (2026-10-15).
+    - [x] Independently rerun from trusted `main` commit `fb636b7bee85585cab11beb315ae9bd29b9c8c28`: 7/7 tests passed; regenerated summary and ledger matched their recorded SHA-256 values (2026-10-16).
+    - [x] Consolidated repository manuscript tests and isolated LaTeX compilation passed in [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); this is not a full independent replay of the archived exploratory runs.
+    - [x] Execute bounded utility-scale nonidentification and correlated covariate-error audit: 1728 fits, 32 seeds, 3 repeat counts, 3 error levels, held-out log loss/Brier/calibration and negative recoveries. [Report](../../docs/arc-pain/legacy/docs/M02_COVARIATE_STRESS_2026-10-19.md). This closes the bounded #17 analysis, not the complete M02 readiness programme.
+
+    Current acceptance: [ROADMAP](article.yaml). Preserve the historical fixed-scale, finite-grid results and the analytic nonidentifiability finding; a release replay is verification, not new scientific evidence.
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-PAIN-P02
+
+    Wersja 0.2.0, 2026-12-05. Aktualizacja dokumentacji istniejących propozycji, nie decyzja o zgłoszeniu ani ponowna weryfikacja wydawców.
+
+    ## Kryterium dopasowania
+
+    Lęk przed szczęściem, przyszłością i unikanie osobistego kosztu; rozdzielność konstruktów. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci z dedykowanej analizy zakresu
+
+    1. [Journal of Mathematical Psychology](https://shop.elsevier.com/journals/journal-of-mathematical-psychology/0022-2496). Warunek: Formalna identyfikowalność modeli, odzyskiwanie i konkurencyjne generatory.
+    2. [Computational Brain & Behavior](https://link.springer.com/journal/42113/aims-and-scope). Warunek: Reprodukowalna analiza obliczeniowa i wkład teoretyczny.
+
+    Źródło: [historyczny audyt P01–P06](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+
+    ## Dodatkowe propozycje rezerwowe
+
+    1. [Cognition and Emotion](https://www.tandfonline.com/journals/pcem20/about-this-journal). Warunek: jasny mechanizm powiązania emocji z procesami poznawczymi.
+    2. [Personality and Individual Differences](https://shop.elsevier.com/journals/personality-and-individual-differences/0191-8869). Warunek: wyjaśnienie mechanizmów różnic indywidualnych, a nie wyłącznie korelacja.
+    3. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    **Bramka według stanu artefaktów:** Pełna reprodukcja i zamrożenie formalnego kontraktu. Aktualny odbiór: [ROADMAP](article.yaml). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-PAIN-P02
+
+  ## 2026-12-05: uzgodnienie dokumentacji z artefaktami
+
+  Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualizowano [ROADMAP](article.yaml), [kartę badania](article.yaml), `study.yaml`, [README](article.yaml) i [cele czasopism](article.yaml). Rozróżniono wykonane artefakty, częściowo spełnione kryteria i brakujące bramki naukowe. Nie zmieniono hipotez, estymandów, danych, protokołu, źródeł LaTeX ani PDF w tej aktualizacji. Nie nadano zgody na rekrutację lub publikację.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-PAIN-P02). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

@@ -1,0 +1,287 @@
+schema_version: 1
+metadata:
+  id: MSC-CR-P09
+  title: Porady AI, odpowiedzialność i relacje rówieśnicze
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CR-P09/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CR-P09/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-CR-P09 — Porady AI, odpowiedzialność i relacje rówieśnicze
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PROSPECTIVE`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 0.3.0 zawiera analizę matematyczną oraz odtwarzalne symulacje kompletności i precyzji. [PDF](MSC-CR-P09.pdf), [kod](analysis/precision_benchmark.py), [wyniki](results/precision-benchmark.json). Brak danych empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Strategia publikacyjna
+
+  [Szczegółowa analiza czasopism](article.yaml) (22.11.2026) wskazuje **Computers in Human Behavior** (140 pkt według wykazu 2024) jako cel główny, **Journal of Computer-Mediated Communication** (200 pkt) jako cel ambitny oraz **Journal of Social and Personal Relationships** (100 pkt) jako alternatywę warunkową. Projekt wymaga eksperymentalnego rozdzielenia źródła rady od przypisania odpowiedzialności i oceny rzeczywistych następstw relacyjnych.
+
+  Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P09`).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CR-P09
+    study_type: empirical
+    research_question: Czy źródło identycznej porady i rama odpowiedzialności wpływają na przypisywanie odpowiedzialności decydentowi oraz wybór reakcji rówieśniczej?
+    hypotheses:
+    - 'H1: interakcja źródła i ramy odpowiedzialności D != 0 (obustronnie).'
+    design:
+      type: randomizowany wewnątrzosobowy 2 × 2, osiem winiet, cztery osoby na zrównoważony blok
+      unit_of_analysis: 'uczestnik × winieta; niezależna jednostka wnioskowania: blok randomizacji'
+      population: 'proponowana: młodzież 12–17 lat, po ocenie etycznej i pilotażu'
+      sample_size: 40 pilotaż; główne N po kwalifikacji precyzji, wielokrotność 20
+    outcomes:
+      primary: 'Y: liczba punktów odpowiedzialności przypisana decydentowi / 10 (0–1)'
+      secondary:
+      - wybór reakcji naprawczej (0/1)
+      - przyjęcie rady (0/1)
+    analysis:
+      methods:
+      - D = (mu11-mu10)-(mu01-mu00); średnia kontrastów winiet i kompletnych bloków
+      - SE blokowe, asymptotyczny 95% CI
+      - 'analiza wrażliwości braków: skrajne przypisania 0/1'
+      - zaufanie wyjściowe wyłącznie w analizie dodatkowej
+      - 'Decyzja projektowa: pilotaż poznawczy 40 osób, po 20 w każdej grupie wieku (pięć pełnych bloków czteroosobowych na grupę). Próba główna: co najmniej 30 kompletnych bloków, docelowa połowa szerokości CI kontrastu 0,10; po uwzględnieniu ryzyka niekompletnych bloków wybrać najmniejszą wystarczającą wielokrotność pięciu bloków (20 uczestników). Kalibracja wariancji blokowej i pokrycia CI przed zamrożeniem; bez uznawania 120 osób za potwierdzone minimum mocy. Zgody pozostają warunkiem.'
+      validation: protocol/t02.md i analysis/t02.py; testy syntetyczne; niezrealizowana ocena ekspercka i pilotaż poznawczy; liczebność główna do ustalenia przed zamrożeniem.
+  description: |
+    # MSC-CR-P09 — Porady AI, odpowiedzialność i relacje rówieśnicze
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PROSPECTIVE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Porady AI, odpowiedzialność i relacje rówieśnicze.
+
+    - **Wynik główny:** udział 10 punktów odpowiedzialności przydzielonych decydentowi (Y = punkty/10); jednostka obserwacji uczestnik × winieta.
+    - **Projekt:** wewnątrzosobowy 2 × 2 (etykieta AI/człowiek × rama decyzji własnej/udziału doradcy), osiem winiet, cztery osoby na zrównoważony blok. Proponowana populacja 12–17 lat.
+    - **Estymand:** interakcja D = (mu11-mu10)-(mu01-mu00); obustronna hipoteza D != 0, równe wagi winiet i bloków, 95% CI na poziomie bloków. Wynik wtórny: wybór reakcji naprawczej; przyjęcie rady i wyjściowe zaufanie odrębnie.
+    - **Zakres i odrębność:** kontekstowa replikacja/rozszerzenie badań nad atrybucją odpowiedzialności; odrębność od P08 udokumentowana w [ROADMAP.md](article.yaml).
+    - **Metodologia:** szczegółowy [protokół T02](protocol/t02.md), bank 32 wariantów, randomizacja i [estymator](analysis/t02.py). Pilotaż zrozumiałości, ocena ekspercka, liczebność próby głównej i zgody niepotwierdzone. Protokół niezamrożony, brak wyników empirycznych.
+
+
+    ## Analiza metodologiczna (0.3.0)
+
+    [Symulacja](analysis/precision_benchmark.py) i [wyniki](results/precision-benchmark.json) potwierdziły matematyczną zależność między rozmieszczeniem braków a kompletnością bloku. Ustalono warunkowe plany rekrutacji i wykazano nieodporność przedziału ufności na selektywną utratę. Wariant wykorzystujący częściowe bloki poprawił precyzję przy losowej utracie wierszy, nie usunął obciążenia przy selektywnej utracie. Nie jest to walidacja empiryczna ani zamrożenie planu. W pilotażu należy oszacować zarówno odsetek brakujących odpowiedzi, jak i retencję pełnych bloków, a przed zamrożeniem zdecydować, czy metoda jest wykonalna przy małej próbie.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: '# Prospective plan; no empirical results or approvals.'
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-CR-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-CR-P09
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Zdefiniować odpowiedzialność, rodzaj porady AI i scenariusze rówieśnicze; ustalić wynik niezależny od deklarowanego zaufania. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | GO |
+    | T02 | Przygotować równoważne winiety, klucz kodowania i pilotaż zrozumiałości; zapewnić ochronę małoletnich. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL |
+    | T03 | Po zgodach oszacować kontrasty odpowiedzialności i decyzji społecznych, kontrolując bodźce i uczestników. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    ## T01. Macierz dowodów (2026-12-13)
+
+    Celowy przegląd źródeł, nie przegląd systematyczny. Zweryfikowano metadane DOI i dostępne streszczenia/opisy wydawców. Nie ekstrapolowano wielkości efektów na młodzież.
+
+    | Źródło | Dowód i ograniczenie | Decyzja dla P09 |
+    | --- | --- | --- |
+    | Krügel, Ostermaier i Uhl (2023), Scientific Reports 13, 4569, [DOI](https://doi.org/10.1038/s41598-023-31341-0) | Eksperymentalny wpływ rad ChatGPT na osąd moralny; deklarowana świadomość wpływu nie odzwierciedla całego efektu. Dylematy moralne nie są relacjami rówieśniczymi. | Oddzielić wybór działania od deklaracji zaufania. |
+    | Flanagan, Georgiou, Scassellati i Kushnir (2024), Cognition 249, 105814, [DOI](https://doi.org/10.1016/j.cognition.2024.105814) | Porównanie dzieci 4–7 lat i dorosłych w zadaniu uczenia się słów od człowieka lub robota; różnice rozwojowe w zaufaniu. Nie dotyczy nastolatków ani odpowiedzialności moralnej. | Nie przenosić efektów między grupami wiekowymi; sprawdzić rozumienie etykiety źródła. |
+    | Leib, Köbis i Soraperra (2025), Computers in Human Behavior 171, 108709, [DOI](https://doi.org/10.1016/j.chb.2025.108709) | Prerejestrowany eksperyment: po egoistycznym zachowaniu przypisana odpowiedzialność różniła się między radą AI i człowieka, natomiast kosztowna kara nie. | Najbliższe badanie; rozdzielić przypisanie odpowiedzialności od wyboru reakcji relacyjnej. |
+    | Salatino, Prével, Caspar i Lo Bue (2025), Scientific Reports 15, 12329, [DOI](https://doi.org/10.1038/s41598-025-95587-6) | W próbie wojskowej wsparcie AI zmieniało decyzje moralne i obniżało deklarowaną odpowiedzialność. Kontekst odległy od szkoły. | Manipulować źródłem i ramą odpowiedzialności niezależnie; nie zakładać kierunku interakcji. |
+    | Crick i Dodge (1994), Psychological Bulletin 115(1), 74–101, [DOI](https://doi.org/10.1037/0033-2909.115.1.74) | Model przetwarzania informacji społecznych u dzieci; odrębne etapy oceny i wyboru reakcji. Nie bada AI. | Stosować sytuacje rówieśnicze i rozdzielić ocenę od wyboru. |
+
+    ### Operacjonalizacja
+
+    Pytanie: czy etykieta źródła identycznej rady (AI vs człowiek) i rama odpowiedzialności (decyzja własna vs podkreślony udział doradcy) wpływają na przypisywanie odpowiedzialności decydentowi oraz wybór reakcji rówieśniczej? Schemat 2 × 2, winiety fikcyjne, randomizacja warunku; rama udziału doradcy nie oznacza przeniesienia prawnej odpowiedzialności. Źródło jest manipulacją etykiety, nie porównaniem jakości rzeczywistych modeli. Treść rady, konsekwencje i opcje odpowiedzi identyczne między czterema wersjami tej samej winiety. Bez generowania porad na żywo.
+
+    Odpowiedzialność oznacza ocenę udziału osoby podejmującej decyzję w jej następstwach. Wynik główny: liczba z 10 punktów odpowiedzialności przypisana decydentowi (pozostałe punkty doradcy), Y = punkty / 10, zakres 0–1. To ocena atrybucji, nie skala zaufania, sprawstwa ani odpowiedzialności prawnej. Jednostka obserwacji: uczestnik × winieta. Wynik wtórny: wybór reakcji wspierającej naprawę relacji spośród z góry zakodowanych opcji; oddzielnie przyjęcie rady, zaufanie przed ekspozycją oraz sprawdzenie manipulacji. Wybór hipotetyczny, nie zaobserwowane zachowanie w realnej relacji.
+
+    Estymand główny: różnica różnic średniej Y między ramami odpowiedzialności dla etykiet AI i człowiek, z równą wagą winiet i warunków; obustronny 95% CI. Kontrasty główne czynników i wynik relacyjny są wtórne. Zaufanie przed ekspozycją wyłącznie w analizie dodatkowej; nie kontrolować zaufania po ekspozycji w estymacji całkowitego efektu. Kierunek interakcji pozostaje otwarty. T02 ustali randomizację, estymator z uwzględnieniem zależności po uczestniku, braki, precyzję i kryteria pilotażu przed danymi.
+
+    Neutralne domeny: podział zadań w grupie, wybór wspólnej aktywności, uzgadnianie kolejności, wyjaśnianie drobnego nieporozumienia. Bez realnych nazwisk, przemocy, wykluczenia, danych identyfikujących lub rzeczywistej interwencji w relacje. Proponowana populacja 12–17 lat, do potwierdzenia po ocenie rozumienia i etyki; żadnych kontaktów z małoletnimi bez wymaganych zgód. Własne scenariusze, bez kopiowania narzędzi innych autorów.
+
+    ### Decyzja
+
+    GO metodologiczne do T02: wartość stanowi kontekstowa replikacja/rozszerzenie eksperymentów nad odpowiedzialnością i radą, w neutralnych relacjach rówieśniczych, z niezależną manipulacją ramy odpowiedzialności i pomiarem wyboru reakcji. Nie twierdzimy, że efekt jest nowy lub występuje u młodzieży. Odrębność od MSC-CR-P08: wynik P09 to atrybucja odpowiedzialności i wybór reakcji, nie jakość promptów ani ich uzasadnień. GO nie jest zgodą na pilotaż z uczestnikami, rekrutację, pomiary, publikację ani zamrożeniem protokołu. Status danych empirycznych: niedostępne. W T02 zsynchronizować study.md, study.yaml, main.tex i bibliografię z przyjętą hierarchią wyników.
+
+    ## T02. Protokół i walidacja techniczna (2026-12-13)
+
+    - [Protokół](protocol/t02.md): 8 winiet, 32 warianty, szablon i kodowanie, zrównoważona randomizacja blokowa, kryteria oceny eksperckiej i pilotażu poznawczego, ochrona małoletnich oraz plan analizy i braków.
+    - [Kod](analysis/t02.py) i [testy](analysis/test_t02.py): Python 3.13.5, standardowa biblioteka, seed 909. Polecenie z katalogu analysis: python -m unittest -v. Wynik 5/5 PASS lokalnie na blobach kodu 8c56d4be441b213001e8b510e35dcc3168d0aea7 i testów cbdbf52cb45d351468035e869b07d1ac2d8f40e7, potwierdzonych odczytem GitHub.
+    - Wyłącznie syntetyczny przykład (3 bloki, 12 fikcyjnych osób, 96 obserwacji): D=0,2000, SE=0,05774, normalny CI 95% [0,08684; 0,31316]; wartość zadana D=0,20. Testy obejmują równowagę, kolejność danych, braki, nieprawidłowe dane i zerową wariancję. To dowód poprawności implementacji, nie wynik badania ani kalibracja pokrycia CI.
+    - Zsynchronizowano study.md, study.yaml, main.tex (0.2.0) i references.bib; odczyt zdalny zgodny z zapisem. Pięć cytowań odpowiada pięciu wpisom DOI. Pełne CI i kompilacja niepotwierdzone.
+    - Stan PARTIAL: brak empirycznej oceny zrozumiałości i oceny eksperckiej; protokół niezamrożony, liczebność główna nieustalona. Dozwolone dalsze prace bez uczestników: walidacja techniczna banku, analiza wrażliwości na braki oraz planowanie precyzji. Nie podnosić statusu badań na podstawie syntetycznych testów.
+
+    ### T02: dodatkowe dowody (2026-12-13)
+
+    Kod [t02_checks.py](analysis/t02_checks.py), [testy](analysis/test_t02_checks.py): Python 3.13.5, 6/6 PASS (python -m unittest -v test_t02_checks, katalog analysis), bez ponawiania poprzednich 5 testów. Bloby zgodne z lokalnymi: dc0fcea19f8e28b8c799d9129f13868074a0d4ee i 663b36fc4b02c44e81f2967b9c7124fe41ba8330. Walidacja 32/32 wariantów na odczytanym fragmencie banku: unikalność, kompletność, niezmienność treści i opcji poza S/R. To nie ocena semantyczna.
+
+    Granice braków (syntetyczne, seed 909): 96/96 odpowiedzi [0,20; 0,20]; 3/96 braków [0,1375; 0,2625]; cały dodatkowy brakujący blok 32/128 [-0,35; 0,65]. Granice ostre dla zrealizowanego kontrastu, nie CI. Test pełnego przeszukania 8 przypisań skrajnych PASS; ledger obejmuje całkowicie nieobserwowane bloki.
+
+    Plan precyzji: półprzedział 0,10, minimum 30 pełnych bloków; hipotetyczne 20% utraty bloków. SD 0,10/0,20/0,30/0,50/1,00/2,00: odpowiednio 30/30/35/97/385/1537 pełnych bloków, 152/152/176/488/1928/7688 osób alokowanych. Założenia, nie wyniki; próba główna nadal nieustalona.
+
+    Bibliografia: 5 DOI potwierdzone w źródłach wydawców/instytucji; uzupełniono Salatino i in., 12329 oraz tytuł Leib i in. Kompilacja 0.2.1: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex, PASS (3 strony, bez ostrzeżeń o nierozwiązanych cytowaniach). Dodano csquotes i angielskie mapowanie APA z powodu braku polish-apa.lbx. Bloby main.tex 61d7b8cb01ac030ffe5f074792a844325447008a i references.bib 6533abbee5c78ea6fa71167fb83eb96ce4fbbb7e zgodne z lokalnymi. Nie zastępuje pełnego CI.
+
+    T02 pozostaje PARTIAL: ocena ekspercka, pilotaż, zgody i zamrożenie protokołu niepotwierdzone. T03 wymaga odrębnej autoryzacji.
+
+    Decyzja projektowa 2026-12-13: Decyzja projektowa: pilotaż poznawczy 40 osób, po 20 w każdej grupie wieku (pięć pełnych bloków czteroosobowych na grupę). Próba główna: co najmniej 30 kompletnych bloków, docelowa połowa szerokości CI kontrastu 0,10; po uwzględnieniu ryzyka niekompletnych bloków wybrać najmniejszą wystarczającą wielokrotność pięciu bloków (20 uczestników). Kalibracja wariancji blokowej i pokrycia CI przed zamrożeniem; bez uznawania 120 osób za potwierdzone minimum mocy. Zgody pozostają warunkiem. Bez wykonania nowej symulacji, zamrożenia protokołu ani zmiany statusu.
+
+
+    ### T02: kalibracja precyzji i retencji (0.3.0)
+
+    - [Kod](analysis/precision_benchmark.py) i [wyniki](results/precision-benchmark.json): 12 konfiguracji × 2000 niezależnych syntetycznych prób × 5 sparowanych mechanizmów braków. NumPy 2.3.5; uruchomienie z katalogu manuskryptu: `python analysis/precision_benchmark.py --out results/precision-benchmark.json`.
+    - 5% braków niezależnych wierszy: p kompletności 0,193711; 5% utraty osób: 0,814506; 5% utraty bloków: 0,95. Warunkowa liczebność dla 30 bloków i 90% szans retencji: odpowiednio 760, 180, 140 osób. Nie są to rekomendowane liczebności.
+    - Pokrycie normalnego CI: bez braków 93,45–95,15%, selektywna utrata bloków 82,35–87,95%; ostre granice kontrastu zrealizowanego objęły prawdę w 120 000/120 000 powtórzeniach (nie CI populacyjny).
+    - 15 testów jednostkowych PASS i odtworzenie identycznego JSON. Prosty estymator średnich dostępnych odpowiedzi z blokowym SE: przy 5% niezależnych braków pokrycie 93,75–95,0%, przy selekcji 82,2–87,7%; kwalifikacja empiryczna nadal potrzebna. T02 nadal PARTIAL: ocena treści, pilotaż, zgody, kalibracja na rzeczywistych brakach i zamrożenie protokołu pozostają otwarte. Jeśli pełne bloki okażą się niewykonalne, przed zamrożeniem należy zakwalifikować estymator niekompletnych bloków, nie zwiększać automatycznie N.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T04; kontrasty odpowiedzialności i decyzji społecznych; nie utożsamiać symulacji braków z zachowaniem uczniów. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    **Odbiór zgodności z roadmapą (2026-12-24):** T02: [protokół](protocol/t02.md) i [testy](analysis/test_t02_checks.py): 8 winiet, 32 warianty, izolowane ramy i źródła, równoważność pozostałej treści. Usunięto przeciek instrukcji S1, 22/22 testów P09 PASS w obu jobach. PARTIAL; następnie niezależne oceny równoważności, pilotaż zrozumiałości i kwalifikacja precyzji, bez zmiany H1 ani 23 bramek. [CI 51546075664](https://github.com/MatPomGit/arc-neuro/actions/runs/51546075664), HEAD `80fa81378f8cfcaa84252b586aa7129df4579013`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-CR-P09
+
+    **Data opracowania:** 2026-11-22. **Wersja:** 1.0.0. **Status:** projekt `PROSPECTIVE`; nie przeprowadzono badania, nie ma wyników ani zgłoszenia do redakcji.
+
+    **Tytuł:** Porady AI, odpowiedzialność i relacje rówieśnicze.
+
+    ## Ranking czasopism
+
+    | Priorytet | Czasopismo | ISSN | Punkty ministerialne (wykaz 2024) | Dopasowanie i warunki |
+    | --- | --- | --- | ---: | --- |
+    | Główny | Computers in Human Behavior | 0747-5632 | 140 | Psychologiczne konsekwencje porad AI, przyjmowanie rekomendacji, zaufanie i atrybucja odpowiedzialności |
+    | Ambitny, warunkowy | Journal of Computer-Mediated Communication | 1083-6101 | 200 | Wyraźny wkład do teorii komunikacji zapośredniczonej technologicznie, procesów źródła przekazu i relacji społecznych |
+    | Alternatywny, warunkowy | Journal of Social and Personal Relationships | 0265-4075 | 100 | Wymaga rzeczywistego wyniku o jakości relacji interpersonalnych, nie wyłącznie oceny hipotetycznych scenariuszy |
+
+    **Rekomendacja:** `Computers in Human Behavior` (140 pkt) jako cel główny. `Journal of Computer-Mediated Communication` (200 pkt) jest ambitną alternatywą, jeśli wkład z zakresu komunikacji społecznej będzie mocno uzasadniony teoretycznie i eksperymentalnie. `Journal of Social and Personal Relationships` (100 pkt) rozważać tylko po uwzględnieniu trafnych wskaźników relacji rówieśniczych.
+
+    ## Literatura i potrzeba wykazania nowości
+
+    W `Computers in Human Behavior` opublikowano już pracę **AI as a moral crumple zone: The effects of AI-mediated communication on attribution and trust**, pokazującą związek komunikacji wspomaganej AI z przypisywaniem odpowiedzialności w interakcjach między ludźmi (https://www.sciencedirect.com/science/article/pii/S0747563219304029). Opublikowano też pracę **Corrupted by Algorithms? How AI-generated and Human-written Advice Shape (Dis)honesty** o poradach AI i normach społecznych (https://academic.oup.com/ej/article/134/658/766/7269206). Ponadto pojawiają się badania dotyczące zaufania młodzieży do porad społecznych oraz relacyjnych chatbotów (https://www.sciencedirect.com/science/article/pii/S2451958826003714).
+
+    Nowość musi zatem polegać na **niezależnym manipulowaniu źródłem porady i przypisaniem odpowiedzialności** oraz na rozdzieleniu deklarowanej gotowości przyjęcia rady od faktycznego wyboru w sytuacji rówieśniczej. Samo porównanie preferencji „AI versus człowiek” może być zbyt słabe.
+
+    ## Proponowany projekt badania
+
+    1. Przygotować eksperyment czynnikowy **2 × 2**: przypisywane źródło porady (AI versus osoba) × komunikat o podziale odpowiedzialności (decyzja własna versus współodpowiedzialność z doradcą). Podstawowe scenariusze i treść porad zachować identyczne, aby uniknąć pomieszania autorstwa z jakością porady.
+    2. Przedstawić neutralne, realistyczne sytuacje rówieśnicze o kontrolowanych konsekwencjach; zadbać o zróżnicowanie domen i brak treści narażających uczestników na szkodę.
+    3. **Główny estymand:** wpływ interakcji przypisanego źródła i warunku odpowiedzialności na skłonność do przyjęcia porady, z prerejestrowanym kodowaniem decyzji. Rozkład odpowiedzialności stanowi osobny wynik ważny teoretycznie.
+    4. Odróżnić **przyjęcie porady**, **ocenę odpowiedzialności**, **zaufanie do doradcy** oraz **ocenę wpływu na relację rówieśniczą**. Nie należy traktować tych zmiennych jako równoważnych.
+    5. Kontrolować poprawność i adekwatność rady, wcześniejszą znajomość AI, uprzednie zaufanie i konsekwencje hipotetycznej decyzji. Rozważyć warunki z poradą trafną i nietrafną po pilotażu.
+    6. Przeprowadzić niezależny pilotaż przejrzystości manipulacji autorstwem i odpowiedzialnością. Właściwe bodźce powinny być zamrożone przed zebraniem danych.
+    7. Użyć modeli mieszanych z efektami uczestnika i scenariusza, a dla ocen odpowiedzialności dobrać skalę i model odpowiadający jej własnościom. Ustalić jeden wynik pierwotny i ograniczyć wielokrotne porównania.
+    8. Uzasadnić liczebność próby, kryteria jakości, procedury zgody, debriefing w razie celowego maskowania źródła porad oraz ochronę danych. Jeśli uczestnikami będą osoby nieletnie, uzyskać niezbędne zgody i dostosować materiały.
+
+    ## Granice wnioskowania
+
+    - Reakcje na hipotetyczne dylematy nie dowodzą zmian rzeczywistych relacji rówieśniczych; ten wniosek wymagałby pomiaru ekologicznego lub obserwacyjnego.
+    - Manipulacja etykietą źródła mierzy **efekt przypisanego autorstwa**, a nie automatycznie efekt faktycznej generacji porad przez AI.
+    - Atrybucja odpowiedzialności może zależeć od skutku decyzji, stopnia kontroli i relacji między osobami; należy je kontrolować.
+    - Badanie przekrojowe nie pozwala wnioskować o trwałych zmianach norm odpowiedzialności ani rozwoju psychospołecznego.
+
+    ## Koszty i wykaz
+
+    Punktację 140/200/100 potwierdzono w bazie bibliometrycznej UJ dla roku 2024. Wartości nie są gwarancją przyszłej punktacji i wymagają ponownej weryfikacji przed zgłoszeniem.
+
+    `Journal of Computer-Mediated Communication` jest obecnie czasopismem w pełni otwartym. DOAJ wskazuje **brak APC** (https://doaj.org/toc/1083-6101), co czyni je potencjalnie korzystnym finansowo; wymaga ponownego potwierdzenia przed złożeniem artykułu. Dla pozostałych czasopism należy sprawdzić dopuszczalność standardowej ścieżki publikacji bez obowiązkowej opłaty i aktualne zasady instytucjonalne. Nie przypisano nieweryfikowanych kwot ani kwartylów.
+
+    ## Źródła bibliometryczne i redakcyjne
+
+    - [Computers in Human Behavior, baza UJ](https://apacz.matinf.uj.edu.pl/czasopisma/227380-computers_in_human_behavior)
+    - [Journal of Computer-Mediated Communication, baza UJ](https://apacz.matinf.uj.edu.pl/czasopisma/230419-journal_of_computer_mediated_communication)
+    - [Journal of Social and Personal Relationships, baza UJ](https://apacz.matinf.uj.edu.pl/czasopisma/231473-journal_of_social_and_personal_relationships)
+    - [Journal of Computer-Mediated Communication, zakres i model OA](https://academic.oup.com/jcmc/pages/about)
+    - [Journal of Computer-Mediated Communication, rejestr DOAJ](https://doaj.org/toc/1083-6101)
+    - [Computers in Human Behavior, wydawca](https://www.sciencedirect.com/journal/computers-in-human-behavior)
+
+    **Status:** dokument planistyczny, bez wyników, prerejestracji i zgody na publikację w GitHub Pages.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    technical_results: 'results/precision-benchmark.json: 60 konfiguracji, 120000 powtórzeń wariantów, 24000 niezależnych syntetycznych prób; analiza mechanizmów braków, bez danych empirycznych'
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-CR-P09
+
+  ## 0.3.0 (2026-12-22)
+
+  Analiza topologii braków, dokładne planowanie retencji, granice kontrastu i 120 000 syntetycznych powtórzeń wariantów. Rozwinięto metody, wyniki i ograniczenia, bez zmiany protokołu empirycznego.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-CR-P09). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

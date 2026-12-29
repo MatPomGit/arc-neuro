@@ -1,0 +1,234 @@
+schema_version: 1
+metadata:
+  id: MSC-EYE-P04
+  title: Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia
+  area: psychometrics
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-EYE-P04/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-EYE-P04/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-EYE-P04 — Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_DEFINED`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 1.1.0 obejmuje formalizację kryteriów i analizę obliczeniową sześciu polityk. [PDF](MSC-EYE-P04.pdf), [kod](analysis/policy_benchmark.py), [wyniki](results/policy-benchmark.json). Brak danych empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-EYE-P04
+    study_type: empirical
+    research_question: Czy bramka jakości zmniejsza zbędne podpowiedzi i pozwala utrzymać wykonanie zadania, a kiedy oba kryteria nie wystarczają do oceny użyteczności?
+    hypotheses:
+    - id: H1
+      statement: Polityka podpowiedzi warunkowana jakością spojrzenia obniży odsetek niepotrzebnych podpowiedzi na wszystkie okazje decyzyjne względem polityki adaptacyjnej bez bramki jakości.
+      status: proposed
+    - id: H2
+      statement: Odsetek poprawnie zakończonych prób będzie niższy od wyniku trybu statycznego o mniej niż 5 punktów procentowych lub będzie wyższy.
+      status: proposed
+    design:
+      type: Randomizację trzech warunków należy skrzyżować z kolejnością. To, czy podpowiedź była potrzebna, określa stan gry według wcześniej ustalonych kryteriów oceniany bez dostępu do przypisanej polityki. Odsetek pominiętych potrzebnych podpowiedzi pozwoli zinterpretować koszt abstencji.
+      unit_of_analysis: null
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: różnica odsetków zbędnych podpowiedzi na wszystkie okazje decyzyjne
+        unit: null
+        definition: różnica odsetków zbędnych podpowiedzi na wszystkie okazje decyzyjne; operacjonalizacja według manuskryptu.
+      secondary: []
+    analysis:
+      methods:
+      - Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.
+      - 'Wybrano trzy polityki w randomizowanym zrównoważonym schemacie: statyczna, reaktywna bez bramki, ta sama reaktywna z bramką jakości zamrożoną na danych niezależnych od oceny. Okazje definiuje stały wspólny harmonogram czasowy niezależny od polityki; potrzeba podpowiedzi według klucza bez wiedzy o polityce. H1: różnica odsetków zbędnych podpowiedzi na wszystkie zaplanowane okazje, bramka minus reaktywna; brak podpowiedzi nie jest zbędną podpowiedzią, ale pominięcie potrzebnej raportować osobno. H2: różnica ryzyka ukończenia bramka minus statyczna, dolny jednostronny 95-procentowy PU powyżej minus 0,05; margines projektowy, wymaga uzasadnienia aplikacyjnego przed zamrożeniem. Rekomendacja bramki wyłącznie przy wsparciu obu warunków (koniunkcja), nie na podstawie samego ograniczenia liczby podpowiedzi. Równe wagi osób, bootstrap uczestników i analiza wszystkich okazji, z awariami i brakami osobno; symulacja niedokładności gaze przed badaniem. Odrębne zgody i kwalifikacja P02/P03 wymagane.'
+      - 'R04: wspólny stały harmonogram K punktów niezależny od polityki, także po ukończeniu/przerwaniu; znany brak wydania = 0, nieznany zapis = brak; skrajne granice 0/1 i bootstrap osób w stratach kolejności, H1 bramka−reaktywna (górna granica <0), H2 bramka−statyczna (dolna >−0,05). Pominięcie potrzebnych podpowiedzi ma oddzielny mianownik; brak wniosku o NI względem reaktywnej.'
+      validation: 'Zakres: Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem.'
+  description: |
+    # MSC-EYE-P04 — Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia
+
+    **Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_DEFINED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia.
+
+    - **Proponowany wynik główny:** Różnica odsetków zbędnych podpowiedzi wśród wszystkich zaplanowanych punktów kontrolnych (bramka minus reaktywna), równe wagi osób; wynik uzupełniający H2 dotyczy ukończenia względem statycznej.
+    - **Zakres i odrębność:** Analiza polityk decyzji, odrębna od klasyfikacji ROI EYE-P03; AFFECT-P06 (arc-ai) dotyczy regulacji trudności do celu skuteczności okienkowej, nie decyzji o podpowiedzi. Porównanie zakresów i źródłowy commit odnotowano w ROADMAP.md.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-EYE-P03`, `MSC-AFFECT-P06`.
+
+    ## Analiza obliczeniowa 1.1.0
+
+    [Model i kod](analysis/policy_benchmark.py) oraz [wyniki](results/policy-benchmark.json) potwierdzają wynik matematyczny: same H1/H2 są spełnialne przez całkowitą abstencję. W 60 syntetycznych konfiguracjach porównano statyczną, reaktywną, dwa progi bramki (jeden wybrany niezależnie), prostą politykę czasową i referencyjną. Zależność jakości od potrzeby wpływała na pominięcia i ukończenie; kierunek kontrastu względem reaktywnej zmieniał się. Nie zmieniono protokołu empirycznego ani jego statusu. Kwalifikacja P02/P03, ocena wykonalności na jednym urządzeniu oraz kalibracja planu analizy pozostają kolejnymi krokami.
+
+    ## Stanowisko badawcze
+
+    **`ST-02`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-2d-mobile`** (`APP-ARC-01M`): rola `PRIMARY`, decyzja `MVP`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-eye-mobile`** (`APP-ARC-04`): rola `SIGNAL_SOURCE`, decyzja `CROSS_PLATFORM`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-eye-desktop`** (`APP-ARC-05`): rola `COMPARATOR`, decyzja `CROSS_PLATFORM`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-mobile`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-mobile`, `app-eye-mobile`, `app-eye-desktop`. Brak potwierdzonej integracji.
+    - **`lib-eye`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-2d-mobile`, `app-eye-mobile`, `app-eye-desktop`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-2d-mobile`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-2d-mobile`, `app-eye-mobile`, `app-eye-desktop`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); oryginalny identyfikator `GAZE-EXPERIMENT`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    E4.0 R04: wspólny stały harmonogram K punktów niezależny od polityki, także po ukończeniu/przerwaniu; znany brak wydania = 0, nieznany zapis = brak; skrajne granice 0/1 i bootstrap osób w stratach kolejności, H1 bramka−reaktywna (górna granica <0), H2 bramka−statyczna (dolna >−0,05). Pominięcie potrzebnych podpowiedzi ma oddzielny mianownik; brak wniosku o NI względem reaktywnej. Szczegóły: [plan analizy](main.tex).
+  provenance: '# Prospective empirical plan and synthetic evidence; status unchanged.'
+dependencies:
+  tools:
+  - ref: app-2d-mobile
+    role: PRIMARY
+    contract_path: manuscripts/MSC-EYE-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-eye-mobile
+    role: SIGNAL_SOURCE
+    contract_path: manuscripts/MSC-EYE-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-eye-desktop
+    role: COMPARATOR
+    contract_path: manuscripts/MSC-EYE-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-eye
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-EYE-P04
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: IDEA_DEFINED; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Zdefiniować korzyść podpowiedzi i koszt błędnej interwencji; sprawdzić odrębność od EYE-P03 i AFFECT-P06. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | GO (analiza obliczeniowa) |
+    | T02 | Porównać polityki stałą, reaktywną i selektywnie wstrzymującą podpowiedź na identycznych zadaniach; symulować błędy gaze. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | PARTIAL |
+    | T03 | Po GO i zgodach ocenić sprawność zadania, zbędne podpowiedzi i kalibrację decyzji; raportować kompromis ryzyko–pokrycie. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: kwalifikacja metrologiczna P02/P03 i protokół empiryczny; bez rekrutacji przed wymaganymi zgodami. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i study.yaml; bez zmiany statusu, odbioru T01 i zgód. Wymagana kwalifikacja referencji, planu i sprzętu przed akwizycją.
+
+    E4.0 R04: stały mianownik okazji, postępowanie po zakończeniu, przerwaniu i awarii oraz zawężenie wniosku do H1/H2. [Plan](main.tex). Bez nowych danych i kwalifikacji.
+
+
+    ### T01 — źródła i rozdzielenie poziomów analizy
+
+    - [Krafka i in. (2016)](https://openaccess.thecvf.com/content_cvpr_2016/html/Krafka_Eye_Tracking_for_CVPR_2016_paper.html), s. 2182 (wyniki walidacji): metrologia kamery mobilnej i znaczenie kalibracji, bez oceny użyteczności podpowiedzi.
+    - [Horvitz (1999)](https://doi.org/10.1145/302979.303030), sekcja Expected Utility and Thresholds for Agent Action: decyzja zależy od prawdopodobieństwa potrzeby i kosztów działania/zaniechania. Wkład P04 to audyt konkretnych kryteriów H1/H2 i konsekwencji selekcji bramki, nie nowość ogólnej teorii decyzji.
+    - [Lee i See (2004)](https://doi.org/10.1518/hfes.46.1.50_30392): właściwe poleganie na automatyzacji. Nie badano tu zaufania użytkowników.
+    - [Źródłowy projekt gry](https://github.com/MatPomGit/arc-xr/blob/0e225fa6c659ecc2b41ac021df3051619e067070/docs/pomysl_badawczy_mobile_gaze_adaptive.md), §§ 4–6: wybór dotykiem, bez wskazówek w warunku statycznym, ta sama reguła w pozostałych dwóch warunkach, różniących się bramką jakości.
+    - [EYE-P03](../MSC-EYE-P03/article.yaml) dotyczy makro-F1 regionów i abstencji klasyfikatora; P04 dotyczy skutków polityki interfejsu. [AFFECT-P06](https://github.com/MatPomGit/arc-ai/blob/2122655cfc6df93317c8442c7a5e537b40bcd084/manuscripts/MSC-AFFECT-P06/study.yaml) w arc-ai bada regulator trudności z ograniczonym krokiem i martwą strefą względem celu okienkowej skuteczności, nie wydawanie podpowiedzi przy stałej trudności. Wspólne są bramkowanie i parowanie strumieni; różne aktory, straty, hipotezy i scenariusze. Nie powiela się jego wyników ani kodu. GO tylko do analizy obliczeniowej, bez deklaracji kompletności przeglądu, pomiarów i publikacji.
+
+    ### T02 — benchmark 1.1.0
+
+    - [Kod](analysis/policy_benchmark.py), [wyniki](results/policy-benchmark.json); NumPy 2.3.5, niezależne ziarna kwalifikacyjne i testowe. Uruchomienie z katalogu manuskryptu: `python analysis/policy_benchmark.py --out results/policy-benchmark.json`. 4096 prób kwalifikacji, 8192 wspólne próby testowe, 10 scenariuszy × 6 polityk; 491 520 testowych przebiegów polityk.
+    - Dokładna rekurencja pochłaniania: 420/420 porównań pól z symulacją, maksymalne odchylenie 2,503 SE Monte Carlo; odrębna implementacja JavaScript potwierdziła 480/480 zagregowanych wartości dokładnych (maks. różnica 3,33e-16); testy jednostkowe 6/6 PASS, JSON identyczny w drugim przebiegu.
+    - H1/H2 spełnione w 10/10 konfiguracjach przez wybraną bramkę, także przez tryb bez podpowiedzi. Ukończenie względem reaktywnej: w 8/10 mniej, 1/10 bez różnicy, 1/10 więcej. Przy łącznym przesunięciu pokrycie potrzebnych okazji 6,10%, ukończenie −23,74 p.p. względem reaktywnej; w sprzyjającym bramce +14,69 p.p.
+    - T02 PARTIAL: kwalifikacja rzeczywistych pomiarów jakości i interfejsu pozostaje otwarta. Zachować H1/H2, dodatkowo kwalifikować koszt abstencji i użyteczność względem obu komparatorów. Minimalna implementacja i pomiar metrologiczny przed badaniem użytkowników. Brak danych ludzi.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** metody symulacyjne / HCI. Bramka wejściowa: T04; odrębność po kalibracji, porównanie z time-only/reactive/static; nie twierdzić o rzeczywistej skuteczności użytkowej bez danych. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-EYE-P04
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Ostrożna adaptacja 2D na podstawie jakości spojrzenia; koszt błędnych podpowiedzi. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+    2. [Computers in Human Behavior](https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632). Warunek: mechanizm psychologiczny korzystania z technologii i jego konsekwencje.
+    3. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    technical_results: 'results/policy-benchmark.json: 60 konfiguracji, 491520 testowych przebiegów polityk na 8192 wspólnych początkowych losowaniach, 24576 kalibracyjnych; dokładne odniesienie, wyłącznie symulacja; brak pomiarów ludzi.'
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-EYE-P04
+
+  ## 1.1.0 (2026-12-22)
+
+  Weryfikacja koniunkcji H1/H2, niezależna kwalifikacja progu i porównanie sześciu polityk w dziesięciu konfiguracjach z dokładnym odniesieniem procesu pochłaniającego. Uzupełniono manuskrypt, bibliografię i dowody obliczeniowe; bez zmiany hipotez lub statusu badań.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-EYE-P04). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

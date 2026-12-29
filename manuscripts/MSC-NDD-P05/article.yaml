@@ -1,0 +1,261 @@
+schema_version: 1
+metadata:
+  id: MSC-NDD-P05
+  title: Mouse Movement Dynamics as Candidate Digital Behavioral Biomarkers of Neurodevelopmental Disorders
+  area: ndd
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-NDD-P05/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-NDD-P05/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-NDD-P05: Mouse Movement Dynamics as Candidate Digital Behavioral Biomarkers of Neurodevelopmental Disorders
+
+  scientific_owner: Mateusz Pomianek
+
+  **Rodzaj:** `IDEA`. **Etap:** `IDEA_REVIEW`. **Wersja:** 0.2.1, 2026-12-06.
+
+  Projekt dotyczy trafności przyrostowej parametrów trajektorii kursora względem klasycznych testów neuropsychologicznych w różnicowaniu ADHD, ASD i DCD. Plan obejmuje metrologię, pilotaż test–retest, baterię Fitts/Go-No-Go/Flanker/pursuit i zagnieżdżoną walidację modeli przyrostowych. Wskaźniki mają status kandydatów na cyfrowe markery behawioralne; nie stanowią samodzielnego narzędzia diagnostycznego.
+
+  [Manuskrypt](main.tex) | [Projekt badania](article.yaml) | [Plan formalny](article.yaml) | [Roadmapa](article.yaml) | [Czasopisma](article.yaml) | [Historia zmian](article.yaml)
+
+  Nie przeprowadzono badania, nie potwierdzono wykonalności ani zgody etycznej. Repozytorium kanoniczne: `MatPomGit/arc-neuro`. Autor szkicu: Mateusz Pomianek; dodatkowe autorstwo wymaga potwierdzenia wkładu.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-NDD-P05
+    scientific_owner: Mateusz Pomianek
+    study_type: observational
+    research_question: Czy cechy trajektorii kursora zwiększają trafność różnicowania ADHD, ASD i DCD ponad klasyczne testy neuropsychologiczne?
+    hypotheses:
+    - id: H1
+      statement: Delta1 = log_loss(M1) - log_loss(M2) > 0
+      status: proposed
+    - id: H2
+      statement: Delta2 = log_loss(M1m) - log_loss(M2) > 0; secondary
+      status: proposed
+    design:
+      type: cross-sectional clinical comparison after technical and repeated-session pilot
+      unit_of_analysis: participant
+      population: Proposed age 8–12; independently assessed ADHD, ASD and DCD
+      sample_size: null
+      illustrative_planning:
+        adult_pilot:
+        - 20
+        - 30
+        clinical_per_group: 30
+        is_power_calculation: false
+      reference_standard: Independent qualified clinical assessment; blinded to experimental outcomes; primary predictors exclude reference instruments/items/scores; overlap-inclusive sensitivity only
+      primary_profiles: Three single-profile clinical classes
+      secondary_comparison: Four classes including comparison group without target diagnoses; secondary to original three-class MSC contrast
+      comorbidity: Document all overlaps; prespecified separate multilabel or sensitivity analysis if feasible
+    outcomes:
+      primary:
+        name: Delta1
+        unit: natural logarithm (dimensionless)
+        definition: log_loss(M1) - log_loss(M2) on common held-out three-class participants
+        minimum_relevant_increment: null
+      secondary:
+      - Delta2 = log_loss(M1m) - log_loss(M2)
+      - balanced accuracy
+      - class-specific recall and precision
+      - Brier score and calibration
+      - one-versus-rest AUROC/AUPRC
+      - four-class comparison
+      - trial-level mechanistic contrasts
+    analysis:
+      models:
+        M0: common demographic and technical covariates
+        M1: M0 + independent conventional scores, RT, accuracy, Fitts MT, time-weighted pursuit RMSE, conventional IIV
+        M1m: M1 + Fitts path efficiency and speed; pursuit lag and qualified corrections
+        M2: M1m + No-Go occurrence and conditional acceleration, initiation latency, Flanker MAD/AUC and qualified trajectory IIV
+      methods:
+      - Utrzymano Fitts/Go-No-Go/Flanker/pursuit; pilotaże planistyczne 20 dorosłych (2 sesje) i 20 dzieci; niezależne rozpoznanie kliniczne, drugi zaślepiony specjalista dla niejasnych profili, bez wyników eksperymentalnych. Cel przyrostu log-loss 0,02 nata i dodatni dolny CI; N kliniczne po symulacji.
+      - regularized multinomial logistic regression
+      - participant-level resampling of entire pipeline
+      - mixed models for secondary trial-level contrasts
+      validation: Identical nested participant-grouped outer splits; all preprocessing, selection, tuning and calibration within training; independent external validation separate
+      sensitivity:
+      - incorporation bias
+      - comorbidity
+      - age and motor experience
+      - medication, sleep, fatigue and stress
+      - device and preprocessing
+      - missingness
+      sample_size_plan: Simulation after feasibility and reliability; participant-level precision and smallest class
+      feature_manifest: Assign each predictor and associated missingness encoding to exactly one introduction block; freeze before clinical analysis
+    tasks:
+      motor:
+      - Fitts pointing
+      - Continuous Pursuit
+      cognitive:
+      - Go/No-Go
+      - Flanker
+      discrete_start: static, click-defined response; candidate protocol
+      extensions: SST, feedback perturbation, gaze/EEG and passive monitoring excluded from core
+    measurement:
+      effective_rate_hz_target:
+      - 100
+      - 250
+      target_not_acceptance_threshold: true
+      required_events:
+      - activation
+      - stimulus
+      - movement onset
+      - movement end
+      - response
+      no_motion: 'Valid no motion: occurrence indicator, conditional feature undefined; distinct technical fault, other missingness, insufficient support; numerical encoding uses structural availability plus neutral training-derived centered value, not physical zero'
+      candidate_features:
+      - IT
+      - MT
+      - path efficiency
+      - MAD
+      - geometric AUC
+      - movement occurrence
+      - conditional peak acceleration
+      - pursuit RMSE
+      - IIV
+      reliability:
+      - two-way mixed-effects single-measure absolute-agreement ICC with CI
+      - SEM and MDC95 under matched model and assumptions
+      - session effect
+      - valid trial yield
+      quality_thresholds: null
+      iiv:
+        estimator: within-condition sample SD
+        baseline: Go RT or Fitts MT
+        trajectory: conditional No-Go peak acceleration
+        mathematical_minimum: 2
+        qualified_minimum: null
+        qualification: pilot subsampling and reliability before clinical analysis
+      pursuit_rmse: M1 conventional time-weighted RMSE; no duplicate in M1m; valid interval coverage reported
+  description: |
+    # MSC-NDD-P05: projekt badania
+
+    Wersja 0.2.1, 2026-12-06. Właściciel naukowy: Mateusz Pomianek. Status IDEA_REVIEW. [Manuskrypt](main.tex), [formalny plan](article.yaml), [roadmapa](article.yaml).
+
+    ## Zakres i źródło
+
+    Integracja autorskiego raportu „Śledzenie ruchów myszy w NDD”, v1.4.0, 6.12.2026 (35 stron, źródło dostarczone do opracowania; bez publikowania oryginału). Projekt raportowy P04 odpowiada MSC-NDD-P05 w repozytorium, a P01 i P10 dostarczają odpowiednio bramki pomiarowej i schematu trafności przyrostowej. P02/P03/P05 wspierają dobór konstruktów; inne projekty pozostają poza głównym zakresem. Numery raportowe nie są identyfikatorami MSC. Nie tworzy się nowych artykułów.
+
+    | Źródło (rozdział / rysunek / tabela) | Integracja |
+    | --- | --- |
+    | 1–3, rys. 1–3, tab. 2–3 | Ramy funkcjonalne, rozróżnienie kursora i spojrzenia, nieswoistość |
+    | 4–5, tab. 4–6, rys. 4–7 | Definicje cech, warunki start/stop, zadania |
+    | 6, tab. 7, rys. 8–9 | Narracyjna synteza dowodów, odrębne mianowniki i brak uogólnienia klinicznego |
+    | 7–8, tab. 8–9, rys. 10 | Rzetelność, kompozyty, modele proste, walidacja grupowana |
+    | 9, tab. 10, rys. 11–13 | Metrologia, kontrola danych, normalizacja |
+    | 10–11 | Czynniki stanu, prywatność; bez rejestracji pasywnej |
+    | 12, P01/P04/P10, tab. 11 | Pilotaż, badanie dzieci, przyrostowa wartość baterii |
+    | 13, rys. 16–17 | Moduły, schemat zdarzeń i wersjonowanie cech |
+
+    Publikacje Leontyev 2018, Leontyev 2019, Pino 2025 i Thorsson 2024 sprawdzono na stronach wydawców lub w PubMed w zakresie głównych twierdzeń; pozostałe pozycje z raportu wymagają audytu twierdzenie–źródło w T01. W E4 sprawdzono dodatkowo Blank 2019 (zalecenia kliniczne DCD), MacKenzie 1992 (postać Shannona ID), Koo i Li 2016 (dobór ICC), Weir 2005 (SEM i zmiana wykrywalna), Wulff 2026 (korekta przyciętych zrzutów kodu, bez zmiany wniosków) oraz Zantvoort 2025, sekcja wyników (zewnętrzna pętla CV: 0,56 → 0,58; cechy obejmują prędkość ruchu, pauzy i przewijanie; nie walidacja zewnętrzna). Metadane i pełne twierdzenia rozliczać osobno; brak pełnego audytu nowości. Raport ma charakter narracyjny. Nie dowodzi kompletności literatury ani wykonania badań.
+
+    ## Projekt i zakres populacji
+
+    Pilotaż techniczny i dwusesyjny u dorosłych (20–30 orientacyjnie), następnie ocena tolerancji u dzieci i prospektywne badanie przekrojowe dzieci 8–12 lat z niezależnym rozpoznaniem ADHD, ASD lub DCD. Przykład 30 osób na grupę ma charakter organizacyjny; liczebność pozostaje nieustalona do symulacji. Główna analiza obejmuje pojedyncze profile kliniczne (trzy klasy). Grupa porównawcza bez badanych rozpoznań jest planowana dla wtórnej analizy czteroklasowej. Jest to świadome odstępstwo od czterogrupowego układu P04 raportu, zachowujące wcześniejszy główny kontrast trzech profili MSC. Dokumentuje się współwystępowanie, a profile złożone analizuje odrębnie, jeżeli dane na to pozwalają. Bez automatycznego przypisywania rozpoznania z kursora. Referencyjna ocena kliniczna pozostaje niezależna od wyników zadań i cech trajektorii. Przed rekrutacją przypisać narzędzia do ról: referencja, predyktory, trafność konwergentna. W głównym modelu wykluczyć wyniki i pozycje użyte do ustalenia rozpoznania; odrębna analiza uwzględniająca te wyniki jest wyłącznie wrażliwościowa i obciążona potencjalnym incorporation bias.
+
+    ## Bateria i metrologia
+
+    Rdzeń: Fitts, Go/No-Go, Flanker, Continuous Pursuit. Pierwsze i ostatnie zadanie tworzą blok motoryczny, pozostałe blok poznawczy. W próbach dyskretnych proponowany start statyczny oraz zakończenie kliknięciem; oddzielne zdarzenia aktywacji, bodźca, inicjacji, końca i kliknięcia. Próby No-Go bez ruchu mają wskaźnik wystąpienia ruchu i strukturalnie nieokreślone cechy warunkowe. Oddzielić awarię rejestracji, inne braki i zbyt małą liczbę ruchów. Udział ruchów: liczba ważnych prób z ruchem / liczba prób z ocenialnym stanem ruchu. Przy braku ruchów cecha pozostaje nieokreślona w danych; w modelu kodować osobny wskaźnik dostępności oraz neutralną wartość wyznaczoną w treningu, bez interpretacji jako fizyczne zero. Braki techniczne i pozostałe: osobne flagi oraz imputacja wyłącznie w treningu lub wykluczenie według zamrożonej reguły. Warianty startu, SST i perturbacje feedbacku są opcjonalne i poza głównym kontrastem.
+
+    Rejestrować identyfikatory pseudonimowe, czas monotoniczny, x/y, stan zadania, geometrię celu, zdarzenia i metadane sesji. Stała mysz i konfiguracja, kalibracja efektywnej czułości, rozkład interwałów, rozróżnienie częstotliwości raportów, zdarzeń i odświeżania. Docelowe 100–250 Hz to propozycja, nie próg jakości. Testy ścieżek referencyjnych, luk, duplikatów, skoków, utraty fokusu. Normalizacja kształtu oddzielona od kinematyki w czasie rzeczywistym; filtracja i różniczkowanie podlegają analizie wrażliwości. Implementacja analizy w Pythonie, bez przyjęcia niezweryfikowanej dostępności aplikacji, sprzętu lub danych.
+
+    ## Psychometria i analiza
+
+    Dla ograniczonego zestawu cech ocenić ICC z CI, SEM, MDC95, efekt sesji i jakość prób. Kryteria kwalifikacji cech, sposób agregacji i minimalne pokrycie ustalić przed analizą kliniczną. Kandydaci: IT, MT, efektywność drogi, MAD/AUC, wystąpienie ruchu, przyspieszenie warunkowe, RMSE i IIV. RMSE pursuit jest klasyczną miarą zadania w M1; lag i korekty w M1m. IIV: odchylenie standardowe próby w stałym warunku, osobno RT/MT w M1 i warunkowe przyspieszenie No-Go w M2; n≥2 jest warunkiem matematycznym, nie wystarczającą rzetelnością. Minimalną liczbę prób dla cechy ustalić po pilotażowej analizie subsamplingu. Raportować mianowniki. Zryw, złożone indeksy i miary nieliniowe pozostają eksploracyjne. Narzędzia referencyjne i konwergentne zależą od wieku, języka, licencji i kompetencji specjalistycznych; rozdzielić ich role.
+
+    H1: Δ1 = log loss(M1) − log loss(M2) > 0. H2: Δ2 = log loss(M1m) − log loss(M2) > 0 (wtórna). M0 = wspólne współzmienne; M1 = M0 + niezależne wyniki neuropsychologiczne, poprawność, RT, MT Fittsa, czasowo ważony RMSE pursuit i klasyczne IIV; M1m = M1 + efektywność, prędkość, lag i kwalifikowane korekty; M2 = M1m + wystąpienie ruchu No-Go, warunkowe przyspieszenie, IT, MAD/AUC Flankera i kwalifikowane IIV trajektorii. Każdy predyktor i jego kod braków wprowadzany tylko w jednym bloku. Manifest cech zamrozić przed analizą kliniczną. Pierwszy estymator: regularyzowana wieloklasowa regresja logistyczna. Jednostka: uczestnik; te same zewnętrzne podziały i uczestnicy dla wszystkich modeli, strojenie, skalowanie, selekcja, kalibracja oraz imputacja wewnątrz zbioru uczącego. Niepewność: resampling uczestników z powtórzeniem całej procedury i zachowaniem grupowania identycznych ID; wariant warunkowy na stałych predykcjach raportować osobno. Minimalny istotny przyrost, liczba foldów, rodzina kontrastów i plan mocy do zamrożenia po pilotażu. Raportować balanced accuracy, recall/precision, Brier, kalibrację, AUROC/AUPRC z jawną agregacją. Modele mieszane prób i kontrasty grupowe są wtórne. Walidacja zewnętrzna nie jest zewnętrzną pętlą CV.
+
+    ## Etyka, odrębność i bramki
+
+    MSC-NDD-P01 dotyczy fuzji multimodalnej, P02 kontekstu zachowania; P05 testuje przyrostową trafność kursora w konkretnej baterii. Odrębność wymaga T01. Brak danych, zgód, potwierdzonego dostępu klinicznego i prerejestracji. Nie rejestrować w tle, nie publikować surowych trajektorii, nie stosować wyników diagnostycznie. Wymagane zgody i ocena ryzyka ponownej identyfikacji. Wynik GO/NO-GO oraz dowody realizacji są prowadzone wyłącznie w ROADMAP.md.
+  provenance: '# JSON-compatible YAML; proposed specification, not a frozen protocol.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP: MSC-NDD-P05
+
+    Wersja 0.2.1, 2026-12-06. Właściciel: Mateusz Pomianek. Stan IDEA_REVIEW. [Projekt](article.yaml), [plan formalny](article.yaml), [manuskrypt](main.tex). Raport v1.4.0: P01 (metrologia i rzetelność), P04 (różnicowanie NDD), P10 (trafność przyrostowa). Pozostałe moduły nie rozszerzają głównego zakresu.
+
+    | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Zależność | Stan / dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności | Macierz twierdzenie–źródło–populacja–wynik–ograniczenie; weryfikacja DOI i braków, porównanie NDD P01/P02; dostęp kliniczny, narzędzia, ryzyko, decyzja GO/NO-GO | brak | PARTIAL: raport v1.4.0 zintegrowany, uzupełniono sprawdzone źródła DCD i metodologii oraz wynik Zantvoort; audyt twierdzeń i GO nieukończone |
+    | T02 | Operacjonalizacja baterii i estymandów | Kontrakty Fitts, Go/No-Go, Flanker, pursuit; geometria, zdarzenia, licencje, słownik i rozłączne bloki cech, role narzędzi, braki strukturalne/techniczne/inne, niezależne kryterium, plan M0/M1/M1m/M2 | T01 GO | BLOCKED |
+    | T03 | Metrologia, prototyp i testy syntetyczne | Schemat zdarzeń, test znanej drogi i czasu, gain, efektywne interwały, luki/fokus, niezależne sprawdzenie MAD/AUC/L i RMSE, filtracja, rozdzielenie normalizacji; test braku przecieku uczestników w Pythonie | T02 | BLOCKED |
+    | T04 | Protokół pilotażu i etyka | Dostęp i licencje, dorośli i dzieci, zgody/assent, zasady prywatności, plan danych, kryteria tolerancji i rekrutacji, akceptacja właściciela | T03 | BLOCKED |
+    | T05 | Pilotaż, rzetelność i zamrożenie analizy | Dwie sesje dorosłych (20–30 orientacyjnie), ocena wykonalności u dzieci, ICC/CI, SEM/MDC, efekt sesji, odsetek ważnych prób, minimum prób dla IIV i cech warunkowych na podstawie subsamplingu, wybór cech bez danych potwierdzających, symulacja liczebności i minimalnego przyrostu, zamrożone podziały i plan niepewności, decyzja GO/NO-GO | T04 i zgody | BLOCKED |
+    | T06 | Badanie kliniczne i walidacja przyrostowa | Niezależne profile ADHD/ASD/DCD, grupy porównawcze i współwystępowanie, przepływ uczestników, Δ1/Δ2 z niepewnością, kalibracja, analizy wrażliwości, kontrola incorporation bias, jawny status walidacji zewnętrznej | T05 GO i zgody | BLOCKED |
+    | T07 | Redakcja i audyt publikacyjny | Raport wyników dodatnich/zerowych/ujemnych, zgodność twierdzeń z dowodami, odtwarzalne artefakty, audyt APA 7, kompilacja i odbiór PDF, decyzja czasopisma i właściciela | T06 | BLOCKED |
+
+    ## Zasady odbioru naukowego
+
+    T01: bez GO nie rozpoczynać prototypu. T05: brak stabilności cech, niedostępność niezależnego kryterium lub niewykonalna rekrutacja skutkują NO-GO albo jawną rewizją; żadna liczebność przykładowa nie jest kalkulacją mocy. Dane pilota nie są niezależną próbą potwierdzającą. T06: brak zewnętrznej walidacji oznacza ograniczenie wniosków, nie dowód klinicznej gotowości. T07: zgłoszenie artykułu i udostępnienie materiału wymagają odrębnej decyzji.
+
+    Następne zadanie: dokończyć T01, w szczególności sprawdzić nowość i dostęp do niezależnego kryterium klinicznego. Dowody źródłowe w [study.md](article.yaml). Brak danych empirycznych i zatwierdzonego protokołu.
+
+    Decyzja projektowa 2026-12-13: Utrzymano 4 zadania, 20 dorosłych w dwusesyjnym pilotażu i osobny warunkowy scenariusz 20 dzieci; niezależna kwalifikacja kliniczna z drugim zaślepionym specjalistą dla niejasnych profili, bez wymuszania etykiet. Cel 0,02 nata przyrostu log-loss i dodatni dolny CI; finalne N po symulacji. T01 PARTIAL, brak zgód i kryterium klinicznego na stanowisku.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** walidacja biomarkerów cyfrowych. Bramka wejściowa: T07; odtwarzalne art. obliczeniowe i niezależna walidacja kliniczna tylko dla twierdzeń klinicznych; bez diagnozy na podstawie samego benchmarku. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T07, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-NDD-P05
+
+    Wersja 0.2.1, 2026-12-06. Kandydaci tematyczni, bez decyzji o zgłoszeniu.
+
+    - [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope): główny kandydat, jeśli wkład będzie dotyczył metodologii pomiaru, trafności i reprodukowalności.
+    - [Journal of Autism and Developmental Disorders](https://link.springer.com/journal/10803/aims-and-scope): warunkowo, jeśli wkład w ASD będzie odpowiednio udokumentowany.
+    - [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope): alternatywa w przypadku dominującego wkładu psychologicznego.
+
+    - [Research in Developmental Disabilities](https://www.sciencedirect.com/journal/research-in-developmental-disabilities): kandydat warunkowy dla porównania klinicznych profili neurorozwojowych; wskazany w raporcie źródłowym.
+
+    Przed wyborem sprawdzić aktualne wymagania, zakres, typ artykułu, opłaty i punktację. Preferować ścieżkę bez opłat. Nie ustalono APC ani punktacji; nie dokonano zgłoszenia. Domyślny styl APA 7 do czasu decyzji redakcyjnej.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    ethics_approval: not_verified
+    preregistration: not_available
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-NDD-P05
+
+  ## 0.2.1 (2026-12-06)
+
+  Poprawki E3: rozłączne bloki modeli (RMSE w M1), dwuczęściowa reprezentacja ruchu No-Go i rozróżnienie braków, IIV, niezależność kryterium klinicznego i predyktorów, pięć dodatkowych źródeł oraz weryfikacja wyniku Zantvoort. Dodano dwa wektorowe schematy koncepcyjne. Protokół pozostaje niezamrożony, T01 PARTIAL; brak wyników i zgód.
+
+  ## 0.2.0 (2026-12-06)
+
+  Zintegrowano autorski raport o śledzeniu ruchów myszy w NDD v1.4.0. Rozbudowano teorię, stan dowodów, metrologię, psychometrię, cztery moduły zadaniowe, modele M0/M1/M1m/M2, plan kliniczny i roadmapę T01–T07. Zachowano pierwotny główny estymand, status IDEA_REVIEW i trzyklasowy kontrast; grupa porównawcza jest wtórna. Nie opublikowano dokumentu źródłowego ani nie zadeklarowano wyników lub zgód.
+
+  ## 0.1.0 (2026-12-06)
+
+  Utworzono pakiet manuskryptu na podstawie pierwotnego tematu z commitu `f2d40a64e57ac096deb7937b11ae3593e7caf0f2`. Zachowano tytuł i pytanie badawcze. Dodano prospektywny manuskrypt LaTeX, bibliografię metodologiczną, metadane v3, plan badania, roadmapę i kandydatów czasopism. Nie potwierdzono wyników, wykonalności, zgód, prerejestracji ani publikacji. Pierwotny temat pozostaje w historii Git.

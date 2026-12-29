@@ -1,0 +1,218 @@
+schema_version: 1
+metadata:
+  id: MSC-EEG-P02
+  title: 'Kandydat: walidacja techniczna urządzeń EEG w EEG Neurolyze'
+  area: psychometrics
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-EEG-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-EEG-P02/article.yaml
+  schema_version: 3
+overview: |+
+  # MSC-EEG-P02 — Kandydat: walidacja techniczna urządzeń EEG w EEG Neurolyze
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `PROPOSED`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Protokół 1.0.0
+
+  [Protokół i mapa dowodów](protocol.md) dokumentują kwalifikację oprogramowania oraz wymagania pomiarów fizycznych. PDF buduje `latexmk -norc -pdf main.tex`.
+
+  ## Diagnostyka modelowa 1.2.0
+
+  `python timing_identifiability.py timing_identifiability.csv` odtwarza 45 niezależnie zdefiniowanych przypadków syntetycznych, nie pomiarów sprzętu. Granice identyfikacji wymagają par czasowych i niezależnej granicy opóźnienia. Szczegóły w main.tex; żadnej zmiany bramek i protokołu fizycznego.
+
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-EEG-P02
+    study_type: methods
+    research_question: Jaka jest kompletność i zgodność technicznej akwizycji EEG dla każdej konfiguracji i ścieżki?
+    hypotheses: []
+    design:
+      type: 'Minimalna demonstracja: jedna konfiguracja p21 z domyślną latencją; 3 pary po 60 s, osobne ścieżki BLE/BrainFlow, naprzemienna kolejność, bez rekrutacji i bez powtarzania do sukcesu.'
+      unit_of_analysis: Rozpoczęta próba techniczna
+      population: Jedna konfiguracja urządzenia; opcjonalny pojedynczy operator (autor), bez wnioskowania populacyjnego.
+      sample_size: null
+    outcomes:
+      primary:
+        name: Odsetek pełnych sesji
+        unit: null
+        definition: Pełna akwizycja, poprawne archiwum i pokrycie osi czasu, mianownik obejmuje wszystkie rozpoczęte próby.
+      secondary: []
+    analysis:
+      methods:
+      - Dokładny przedział dwumianowy; regresja czasu względem referencji, offset, dryf ppm, reszty i przerwy; analiza liczników.
+      - Zachować trzy próby 60 s na ścieżkę i konfigurację jako demonstrację, nie bramkę niezawodności. Jeżeli celem kolejnej fazy jest wykazanie prawdopodobieństwa pełnej sesji powyżej 0,90, wybrać 40 uprzednio zaplanowanych niezależnych prób na kwalifikowaną konfigurację i ścieżkę; przy 40/40 sukcesach dokładna dwustronna dolna granica 95-procentowa wynosi 0,9119 (0,025 do potęgi 1/40). To ilustracyjna bramka przy niezależności i stałym prawdopodobieństwie, nie dowód z wykonanych sesji. Przy zależności między próbami w obrębie dnia lub egzemplarza nie używać bezwarunkowo dwumianowego PU; rozdzielić sesje na dni i jawnie ograniczyć zakres wnioskowania do konfiguracji. Nie wymuszać ponawiania do uzyskania 40 sukcesów. Wzorzec czasu i amplitudy kwalifikować niezależnie, a progi fizyczne ustalić z budżetu błędu konkretnego zastosowania; nie zastępować ich zgodnością backendów.
+      - 40 niezależnych prób tylko opcjonalne dla hipotezy o niezawodności; główna demonstracja 6 prób, liczniki i stan dowodów, bez fizycznych pomiarów w tej iteracji. Jeśli brak niezależnego wkładu P02, włączyć jako sekcję P01.
+      - Warunkowy model identyfikacji tempa zegara przy granicy opóźnienia ustalonej niezależnie; 45 wykonanych przypadków syntetycznych, 135 sprawdzeń istnienia offsetu. Nie zastępuje kryteriów fizycznych i nie promuje etapów.
+      validation: Niezależna referencja wejść, zegara i amplitudy; progi przed odczytem wyników fizycznych.
+  description: |+
+    # MSC-EEG-P02 — Kandydat: walidacja techniczna urządzeń EEG w EEG Neurolyze
+
+    **Program:** `arc-neuro` · **obszar:** `eeg-device-qualification` · **rodzaj:** `IDEA` · **etap źródłowy:** `PROPOSED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Kandydat: walidacja techniczna urządzeń EEG w EEG Neurolyze.
+
+    - **Proponowany wynik główny:** Odsetek pełnych sesji technicznych spośród rozpoczętych prób w obrębie konfiguracji i backendu.
+    - **Zakres i odrębność:** Kwalifikacja pomiarowa urządzenia i metadanych względem niezależnego odniesienia. MSC-EEG-P01 obejmuje poprawność oprogramowania.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Stanowisko badawcze
+
+    **`ST-01`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-eeg-neurolyze`** (`APP-ARC-03`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; status repozytorium `ALTERNATE_EXISTING_APP`, istniejący odpowiednik `eeg-neurolyze`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sig`**: status `RENAMED_PARTIAL_CORE`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`eeg-neurolyze`](https://github.com/MatPomGit/app-eeg-neurolyze); oryginalny identyfikator `device-qualification`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    22.12.2026: wybrano minimalną demonstrację jednej konfiguracji p21, po 3 próby na ścieżkę, jedna osoba wyłącznie gdy wymaga tego kontakt elektrod, bez badania populacji. 40 prób nie jest wymogiem tej publikacji. [protocol.md](protocol.md); nie wykonano akwizycji.
+
+    23.12.2026: wykonano odtwarzalny syntetyczny test ostrej identyfikowalności tempa zegara pod ograniczonym opóźnieniem. Model i wyniki w main.tex, skrypt `timing_identifiability.py`, tabela CSV. 45 przypadków nie są próbami M03, brak wzorca fizycznego i status PROPOSED bez zmian.
+
+  provenance: '# Stan źródła i model diagnostyczny 2026-12-23; status bramek bez zmian.'
+dependencies:
+  tools:
+  - ref: app-eeg-neurolyze
+    role: PRIMARY
+    contract_path: manuscripts/MSC-EEG-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: ALTERNATE_EXISTING_APP; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EEG-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-sig
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EEG-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_PARTIAL_CORE; proposed dependency only.'
+  - ref: lib-sim
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EEG-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-EEG-P02
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: PROPOSED; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Zdefiniować pełną sesję techniczną, mianownik rozpoczętych prób, konfigurację i backend; odróżnić kwalifikację urządzenia od poprawności oprogramowania P01. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | GO (offline) |
+    | T02 | Ustalić niezależne odniesienie dla jednostek, metadanych i czasu; przygotować testy utraty pakietów, reconnect i jakości sesji. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | NOT_VERIFIED |
+    | T03 | Po technicznej autoryzacji wykonać powtarzalne próby dla każdej konfiguracji; raportować odsetki pełnych sesji i przedziały niepewności bez wniosków klinicznych. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: T02, przygotowanie offline; pomiary wymagają odrębnej autoryzacji. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: 3 próby demonstracyjne; opcjonalna faza niezawodności 40 prób na konfigurację i ścieżkę. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód.
+
+    22.12.2026: zawężono pierwszy zakres publikacyjny do studium technicznego jednej konfiguracji p21, 6 prób; brak grupy badawczej, pojedynczy operator wyłącznie gdy wymagany. Nie wymaga się 40 prób, innych presetów ani wzorców metrologicznych do samej demonstracji. Bez fizycznego PASS. Odrębny artykuł tylko przy istotnym wkładzie technicznym, w przeciwnym razie wspólna publikacja P01. Następny rzeczywisty krok: dostęp do Muse S Athena i wykonanie M03 z uzgodnioną konfiguracją. T01/T02/T03 nie odebrane; nie uruchamiano urządzenia.
+
+    22.12.2026: rzeczywisty replay offline przypiętego kodu fb9191f (Python 3.12.16), 7/7 testów źródłowych PASS; bez fizycznego urządzenia. Eksport przypiętej wersji przyjmuje wyłącznie semantykę czasu syntetyczną, fizyczny BIDS pozostaje odrębnie zablokowany.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** walidacja techniczna aparatury. Bramka wejściowa: T04; rzeczywiste próby sprzętu, pełne mianowniki i semantyka czasu; odrębna publikacja tylko przy samodzielnym wkładzie wobec EEG-P01. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    23.12.2026 (opracowanie lokalne 1.2.0): wprowadzono ostry zbiór identyfikacji liniowego dryfu przy niezależnych parach i założonym ograniczeniu zmiennego opóźnienia. `python timing_identifiability.py timing_identifiability.csv`: 45 przypadków, 135 sprawdzeń offsetu, 9 kontroli regresyjnych PASS, dwa raporty identyczne bajtowo. Nie kwalifikuje to sprzętu ani założonego D; T01/T02/T03 bez awansu; wymagane GO i fizyczne M03. Źródła: Pernet 2019, pełny tekst pp. 1–3; Kothe 2025, sekcja 2.2.5 i opis modelu czasu (fragmenty PDF/indeksu, dostęp HTML ograniczony); dokumentacja LSL 1.13, Time Synchronization, część Recording i Manual Synchronization (pełny tekst). Nie zakłada się użycia LSL w Neurolyze.
+
+
+    ## Odbiór T01 (24.12.2026)
+
+    Macierz dowodów: study.yaml definiuje rozpoczętą próbę i konfigurację p21; protocol.md oraz main.tex definiują 3 próby BLE i 3 BrainFlow, wszystkie rozpoczęte w mianowniku. Przypięty runbook M03 i arkusz M03 (linki w protocol.md, commit fb9191f2710f642f91b2de60adfaba527a239496) potwierdzają rozdzielenie backendów, zachowanie nieudanych prób i ochronę danych. Arkusz pozostaje NOT MEASURED. P01 dotyczy poprawności oprogramowania, P02 fizycznej akwizycji; odrębność publikacji warunkowa. GO dla przygotowania T02 offline; DEFER dla pomiarów i decyzji publikacyjnej. Dostępność stanowiska i autoryzacja pomiarów niepotwierdzone. Bez zmiany statusu PROPOSED, bez nowych testów lub danych.
+
+
+    ## T02: niezależny odbiór granic diagnostyki offline (24.12.2026)
+
+    [CI 51506686901](https://github.com/MatPomGit/arc-neuro/actions/runs/51506686901) potwierdziło testy T02 i kompilację PDF przy HEAD `671485de669e1a5865555a1e714f52292ea309fd` (job 159178119917) i merge `377a874d0a013b5cf8da903726ee637ffe04cc21` (job 159178119455). Niezależny przegląd wykazał dwa problemy: brak interwału wewnątrz epoki zwracał zero zamiast nieokreśloności oraz powrót do już zamkniętego identyfikatora epoki nie był odrzucany. Doprecyzowano także `counter_skipped_indices` jako sumę nadmiaru dodatnich kroków, nie liczbę unikatowych braków.
+
+    Python 3.12.16, izolowany zestaw plików z exact HEAD, `python3 -B -m unittest discover -s tests -v`: z czterema dodatkowymi metodami testowymi pierwotny kod zakończył 16 metod z trzema nieudanymi asercjami (dwa przypadki bez interwału oraz ponowne użycie epoki), exit 1. Po naprawie 16/16 metod PASS, exit 0. Bloby `analysis/continuity.py`: przed `541c172c152db87499e2137d10c26f23849bb59d`, po `e881dfa0c207ae9121943604294b9d76076adf3a`; `tests/test_continuity.py` po `9fb354df318a31c37bf96ceae9e0c17a2fb3b7a9`. Rozdzielono brak interwału i rzeczywiste zero oraz zademonstrowano opóźnione pojawienie się indeksu bez wnioskowania o fizycznej utracie. Kod kwalifikacji sesji bez zmian. Syntetyczne testy nie stanowią prób M03 ani walidacji aparatury. T02 NOT_VERIFIED (odbiór częściowy); T03/T04 BLOCKED, PROPOSED bez zmian. Nowe CI wymagane.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-EEG-P02
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Walidacja techniczna urządzeń EEG z niezależną referencją i niepewnością. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [IEEE Transactions on Instrumentation and Measurement](https://ieee-ims.org/publication/ieee-tim). Warunek: innowacja metrologiczna, kalibracja i niepewność pomiaru.
+    2. [Journal of Neuroscience Methods](https://shop.elsevier.com/journals/journal-of-neuroscience-methods/0165-0270). Warunek: innowacyjna metoda neuronaukowa z niezależną walidacją.
+    3. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |+
+  # Historia zmian MSC-EEG-P02
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-EEG-P02). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 1.1.0 — 2026-12-22
+
+  Wybrano minimalny wariant demonstracji jednej konfiguracji, sześć prób, bez rekrutacji. Rozdzielono publikację wąskiego wyniku technicznego od niezawodności populacyjnej i pełnej kwalifikacji metrologicznej. Nie wykonano pomiarów.
+
+  ## 1.2.0 — 2026-12-23
+
+  Wyprowadzono ostry zbiór identyfikacji dryfu przy zadanej granicy zmiennego opóźnienia oraz wykonano 45 analiz syntetycznych. Nie zmieniono protokołu demonstracji, etapów ani zgód; kwalifikacja fizyczna i decyzja o odrębności otwarte.
+
+...

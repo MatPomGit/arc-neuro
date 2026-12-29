@@ -1,0 +1,206 @@
+schema_version: 1
+metadata:
+  id: MSC-PAIN-P06
+  title: Model agentowy karania i współczucia w sieciach społecznych
+  area: social
+  research_state: active
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-PAIN-P06/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-PAIN-P06/article.yaml
+  schema_version: 3
+overview: "# MSC-PAIN-P06 | From Punishment to Care: Agent-Based Dynamics of Suffering Norms, Justice, and Compassion\n\n**Tytuł katalogowy:** Model agentowy karania i współczucia w sieciach społecznych\n\n**Właściciel naukowy i autor szkicu:** Mateusz Pomianek.\n\n**Etap katalogowy:** SYNTHETIC_ONLY. **Rodzaj:** MANUSCRIPT.\n\n\n**Publication classification:** **NON-EMPIRICAL — exploratory computational agent-based modeling**.  \n**Current stage:** Exploratory policy-grid and networked-agent prototype with draft ODD; complete robustness analysis pending. Not submitted.  \n**Human participant recruitment:** **NO**.  \n**New human empirical results in this paper:** **NONE**.\n\n## Target journal and submission gate\n\n**Primary:** [Journal of Artificial Societies and Social Simulation](https://www.jasss.org/).  \n**Alternative:** [Journal of Computational Social Science](https://link.springer.com/journal/42001/aims-and-scope).  \n**Article format:** Computational social simulation / original\
+  \ agent-based modelling research.  \n**Status:** target_selected_not_submitted; no submission has been made.\n\n**Rationale:** JASSS specifically focuses on social processes investigated via simulation. The paper must explain when punitive transfer and compassionate/social-restorative pathways emerge under shared competing-agent environments, not merely illustrate chosen reward functions.\n\n**Submission gate:** Document model using ODD (Overview, Design concepts, Details); supply fully reproducible multi-agent code, substantive baselines, parameter recovery/equivalence, multi-seed uncertainty, alternative interaction networks, ablations and social relevance. Compare against established generalized compensation and avoid treating hard-coded social contagion as a finding.\n\nHistorical P01–P06 [journal selection and publisher sources](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md). The target does not signify editorial approval or submission readiness.\n\n## Protocol and\
+  \ scientific traceability\n\n- [M06 manuscript-specific draft protocol](protocol.yaml)\n- [Evidence and claim ownership registry](../../docs/arc-pain/legacy/research/claim_ledger.yaml)\n- [Research governance and publication gates](../../docs/arc-pain/legacy/docs/research_quality_readme.md)\n- [Paper submission checklist](../../docs/arc-pain/legacy/docs/publication_release_checklist.md)\n\nThe protocol is not externally preregistered and the article is not submission-ready.\n\n## Unique research question\n\nCan one parsimonious agent model reproduce both punishment of offenders and compassionate protection of innocents without assuming that suffering causes aggression?\n\n## Revised methods\n\nTransparent in-silico agent-based model, parameter sweeps, ablations, sensitivity and model comparison; no new dyad recruitment.\n\n## Novelty and boundaries\n\nIn-silico patterns alone do not establish behavioral mechanisms in humans; compassion may sometimes increase offender punishment.\n\nSee\
+  \ [comprehensive critical evidence map](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08.md), [portfolio](../../docs/arc-pain/PROGRAM.md), [LaTeX entrypoint](main.tex), [six separate TeX sections](sections/), and [shared bibliography](../references.bib).\n\n**Approval criterion:** Verify all referenced sources and distinguish established findings from candidate models. A manuscript draft or numerical synthetic experiment must never be described as real-world empirical confirmation.\n\n## Executable preliminary prototype\n\n- [Six rival policy baselines, reproducible code and tests](../../docs/arc-pain/legacy/simulations/README.md)\n- [Synthetic diagnostic results](../../docs/arc-pain/legacy/docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md)\n\n**Scope limitation:** a deterministic-seed synchronous networked-agent toy has now been added, with separate states per synthetic agent and observations of neighbors' previous actions. Interpersonal parameters, agent roles and networks are\
+  \ stipulated, not independently calibrated; this is not evidence about real dyads.\n\n## Shared research resources\n\nThe [canonical resource register](../../docs/arc-pain/resource-register.csv) specifies the role, source and provenance of each linked resource. Links provide context or technical traceability, not new empirical results. See the [programme contribution boundaries](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).\n\n- [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).\n- [Literature and evidence matrix](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) (`PAIN-R019`).\n- [Exploratory synthetic prototype report](../../docs/arc-pain/legacy/docs/SYNTHETIC_PROTOTYPE_REPORT_2026-10-08.md) (`PAIN-R049`).\n- [Reproducibility guidance](../../docs/arc-pain/legacy/docs/reproducibility.md) (`PAIN-R054`).\n- [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).\n\
+  - [Legacy claim ledger](../../docs/arc-pain/legacy/research/claim_ledger.yaml) (`PAIN-R069`).\n- [Legacy evidence registry](../../docs/arc-pain/legacy/research/evidence_registry.yaml) (`PAIN-R075`).\n- [Deterministic baseline verification](../../docs/arc-pain/legacy/scripts/verify_synthetic_baselines.py) (`PAIN-R090`).\n- [Synthetic reproducibility package](../../docs/arc-pain/legacy/simulations/README.md) (`PAIN-R091`).\n- [Agent policy model source](../../docs/arc-pain/legacy/simulations/arc_pain/agent_model.py) (`PAIN-R093`).\n- [Policy-grid results (synthetic)](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv) (`PAIN-R110`).\n- [Synthetic benchmark runner](../../docs/arc-pain/legacy/simulations/run_benchmarks.py) (`PAIN-R111`).\n- [Choice/agent regression tests](../../docs/arc-pain/legacy/simulations/tests/test_models.py) (`PAIN-R116`).\n- [P01 theory and construct distinctions](../MSC-PAIN-P01/article.yaml) (`PAIN-R117`).\n- [P06 agent-model description (ODD)](ODD.md)\
+  \ (`PAIN-R125`).\n- [P09 prospective vignette experiment](../MSC-PAIN-P09/article.yaml) (`PAIN-R128`).\n\n## Aktualny stan (2026-12-05)\n\nPrototyp sześciu polityk, 32 konteksty, sieć 12 agentów i 40 rund oraz roboczy ODD. Pełne ablacje i walidacja pozostają otwarte. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](article.yaml) i [karta badania](article.yaml). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](article.yaml). [Zachowany PDF](MSC-PAIN-P06.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.\n"
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-PAIN-P06
+    study_type: simulation
+    research_question: Które reguły agentowe generują szkodę niewinnych, proporcjonalną sankcję, zadośćuczynienie i pomoc?
+    hypotheses: []
+    design:
+      type: Model agentowy wpływu karania i współczucia z jawnie zdefiniowanymi regułami sieciowymi.
+      unit_of_analysis: Syntetyczna sieć agentów, scenariusz i replikacja
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Mapa różnic polityk
+        unit: null
+        definition: Warunkowe częstości odrębnych decyzji w syntetycznych scenariuszach i sieciach.
+      secondary: []
+    analysis:
+      methods:
+      - 'Prospektywna siatka wrażliwości: sześć istniejących polityk, 32 konteksty, sieć pierścieniowa, pełna i kontrola bez informacji od sąsiadów; populacja 12, 40 rund jako odniesienie, dodatkowo 24 agentów i 80 rund osobno. Temperatura odwrotna 0,5/1,5/3; tempo aktualizacji 0/0,2/0,5; władza 0/0,5/1; współczynniki transferu i mylnej atrybucji skalowane 0/0,5/1/2 względem prototypu. Najpierw zmiana jednego czynnika, następnie interakcje transfer × informacja od sąsiadów i atrybucja × władza; wspólne seedy w blokach, niezależne bloki testowe. Porównać odzyskiwanie polityki na podstawie log-loss warunkowych wyborów na wspólnym zbiorze dopuszczalnych działań; macierz pomyłek i przedziały na poziomie sieci, osobno z brakami i błędami obserwacji. Liczbę seedów dobrać do precyzji Monte Carlo przed uruchomieniem głównym. Parametry są jednostkami modelu, nie estymatami ludzkimi; brak rozróżnienia rywali jest wynikiem.'
+      validation: 'Istnieją prototypy polityk i prosta sieć syntetyczna; pełna analiza odporności i zamrożenie pozostają otwarte. P09 bada decyzje ludzi zależne od intencji, szkody i naprawy, bez utożsamiania ich z walidacją całej dynamiki sieci. Stan artefaktów 2026-12-05: ODD i historyczna siatka sześciu polityk, 32 kontekstów oraz prototyp sieci 12 agentów i 40 rund istnieją; pełne ablacje i wrażliwość otwarte. Szczegółowe dowody i kryteria: ROADMAP.md.'
+  description: |
+    # MSC-PAIN-P06 — Model agentowy karania i współczucia w sieciach społecznych
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap katalogowy:** `SYNTHETIC_ONLY`.
+
+    Właściciel naukowy (scientific_owner): Mateusz Pomianek.
+
+    ## Projekt badania
+
+    **Przedmiot:** Model agentowy karania i współczucia w sieciach społecznych.
+
+    - **Wynik główny:** mapa warunkowych częstości odrębnych polityk: szkody niewinnych, sankcji sprawcy, pomocy i naprawy w sieciach syntetycznych.
+    - **Zakres i odrębność:** [protokół](protocol.yaml), [ODD](ODD.md) i prototypy sieciowe. P09 odpowiada za kontrasty intencji, szkody i naprawy w planowanych winietach; nie jest powtórzeniem wyników sieciowych.
+    - **Metodologia:** Model agentowy opisany w ODD, porównanie sześciu polityk, wspólne seedy, alternatywne sieci i ablacje; dotychczasowe wyniki eksploracyjne.
+    - **Powiązane MSC:** [P09](../MSC-PAIN-P09/article.yaml), [P01](../MSC-PAIN-P01/article.yaml).
+
+    ## Współdzielone zasoby badawcze
+
+    Reguły polityk i ich reprodukcję dokumentują [kod agentów](../../docs/arc-pain/legacy/simulations/arc_pain/agent_model.py) i [siatka wyników syntetycznych](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv). [P09](../MSC-PAIN-P09/article.yaml) wykorzystuje reguły jako punkt odniesienia dla winiet, nie dane empiryczne. Pełna lista i pochodzenie: [zasoby wspólne](article.yaml).
+
+    ## Stanowisko badawcze
+
+    Symulacja Python bez rekrutacji; historyczne ST-07 nie jest wymaganiem.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Stan realizacji (2026-12-05)
+
+    Prototyp sześciu polityk, 32 konteksty, sieć 12 agentów i 40 rund, roboczy ODD. Pełne ablacje i walidacja pozostają otwarte. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](article.yaml). Zamrożenie ODD, wieloseedowe ablacje i analiza wrażliwości. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+  provenance: |-
+    # Stan źródeł i plan uzgodniony z ROADMAP.md, 2026-12-05; null oznacza brak zatwierdzonej wartości.
+    # Shared research resources: README.md#shared-research-resources; ../../docs/arc-pain/resource-register.csv
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-PAIN-P06
+
+    Plan i stan realizacji oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: SYNTHETIC_ONLY; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](article.yaml).
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zdefiniować reguły agentów, topologię sieci i mechanizmy karania oraz współczucia. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [ODD](ODD.md) i [protokół](protocol.yaml): opis reguł i topologii; zakres parametrów i GO otwarte. |
+    | T02 | Zweryfikować model bazowy i implementację; porównać reguły alternatywne i modele zerowe przy wspólnych seedach. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | PARTIAL | [Siatka polityk](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv), [kod i testy](../../docs/arc-pain/legacy/simulations/README.md), [weryfikacja bazowa](../../docs/arc-pain/legacy/scripts/verify_synthetic_baselines.py); sześć polityk, 32 konteksty, sieć pierścieniowa i pełna. |
+    | T03 | Przeprowadzić analizę wrażliwości na parametry, topologię, warunki początkowe i stochastyczność; walidacja syntetyczna. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | PARTIAL | [ODD](ODD.md) dokumentuje ograniczenia; wieloseedowe ablacje, niepewność i identyfikowalność otwarte. |
+    | T04 | Raportować rozkłady wyników, nieidentyfikowalność i ograniczenia; nie przypisywać wynikom statusu zachowań ludzi. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | PARTIAL | [Szkic](main.tex) rozróżnia polityki i ograniczenia prototypu; pełny raport wymaga T03. |
+    | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI testy i kompilacja PASS; reprodukcja pełna, manifest i odbiór naukowy otwarte. |
+
+    ## Odbiór istniejących artefaktów (2026-12-05)
+
+    Stan: **Wykonany prototyp agentowy; walidacja syntetyczna częściowa**. Syntetyczna siatka 32 kontekstów i sześciu polityk, prototyp sieci 12 agentów/40 rund oraz roboczy ODD. Brak pełnego wieloseedowego badania i kalibracji ludzkiej.
+
+    Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P06), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
+
+    **Następne zadanie:** T01.2: Odrębność i decyzja naukowa. Kryterium: Zakres parametrów, rywale, GO/DEFER/STOP.
+
+    ## Podzadania wykonawcze (2026-12-05)
+
+    T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+    | --- | --- | --- | --- | --- | --- |
+    | T01.1 | Opis modelu i topologii | Roboczy ODD i reguły bazowe opisane | — | PASS | [ODD](ODD.md), [protokół](protocol.yaml) |
+    | T01.2 | Odrębność i decyzja naukowa | Zakres parametrów, rywale, GO/DEFER/STOP | T01.1 | NOT_VERIFIED | [TODO](article.yaml); nie powtarzać P09 |
+    | T02.1 | Historyczna siatka polityk | 6 polityk × 32 konteksty, zachowane wyniki syntetyczne | — | PASS | [CSV](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv) |
+    | T02.2 | Implementacja sieci | Kod reguł i opis synchronicznej sieci pierścieniowej/pełnej | — | PASS | [ODD](ODD.md), [kod](../../docs/arc-pain/legacy/simulations/arc_pain/agent_model.py) |
+    | T02.3 | Weryfikacja wydaniowa i kontrakt | Sprawdzone bazowe artefakty, zamrożone brakujące scenariusze i seedy | T01.2, T02.1, T02.2 | BLOCKED | Odtworzenie nie jest nowym wynikiem |
+    | T03.1 | Brakujące ablacje | Wieloseedowe porównanie bez obserwacji, topologii, parametrów i dynamiki | T02.3 | BLOCKED | [ODD](ODD.md); wykorzystać siatkę bazową |
+    | T03.2 | Analiza odporności | Niepewność, alternatywne mechanizmy i granice identyfikacji | T03.1 | BLOCKED | Raport z wynikami i nieudanymi próbami |
+    | T04.1 | Opis ograniczeń prototypu | Szkic polityk, nieempiryczność i ograniczenia dynamiki | — | PASS | [main.tex](main.tex), [ODD](ODD.md) |
+    | T04.2 | Raport końcowy i manifest | Wyniki ablacji, rozkłady, niepewność i manifest odtwarzania | T03.2, T04.1 | BLOCKED | Bez kalibracji ludzkiej |
+    | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+    | T05.2 | Odbiór artykułu | Zgodność dowodów, manuskryptu, PDF i decyzja autora | T04.2, T05.1 | BLOCKED | Zgłoszenie osobno |
+
+    Decyzja T01.2 (2026-12-13): warunkowe GO dla syntetycznej weryfikacji projektu z [ODD](ODD.md), bez deklaracji wyniku i bez kalibracji ludzkiej. Odbiór T01/T02.3 i implementacja kontroli nadal wymagane; P09 pozostaje odrębne.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** symulacja agentowa. Bramka wejściowa: T05; reprodukowalna reguła, topologia, scenariusze i analiza wrażliwości; tylko wyniki modelowe. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: |
+    # M06 social agent dynamics TODO (reviewed 2026-10-09)
+    Status: exploratory networked toy, not calibrated social evidence.
+    - [x] Draft [ODD](ODD.md), [policy grid](../../docs/arc-pain/legacy/simulations/results/m06_policy_grid.csv) and [network prototype](../../docs/arc-pain/legacy/simulations/README.md) exist; seeded regression coverage is documented.
+    - [ ] P0: complete ODD and verify remaining agent-specific state/interaction rules and parameter ranges. Acceptance criterion: reproducible model specification.
+    - [ ] P0: execute missing multiseed network/policy ablations with uncertainty; reuse existing six-policy/32-context grid rather than duplicate it. Acceptance criterion: results beyond stipulated propagation.
+    - [ ] P1: compare compensation theories and decide independent novelty. Acceptance criterion: evidence-supported paper or no-go.
+
+    Current acceptance: [ROADMAP](article.yaml). Historical prototypes and consolidated CI do not establish human calibration or complete robustness.
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-PAIN-P06
+
+    Wersja 0.2.0, 2026-12-05. Aktualizacja dokumentacji istniejących propozycji, nie decyzja o zgłoszeniu ani ponowna weryfikacja wydawców.
+
+    ## Kryterium dopasowania
+
+    Model agentowy karania i współczucia; kalibracja i warunki identyfikowalności. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci z dedykowanej analizy zakresu
+
+    1. [Journal of Artificial Societies and Social Simulation](https://www.jasss.org/). Warunek: Kompletny ODD, porównanie polityk, ablacje i odporność sieci.
+    2. [Journal of Computational Social Science](https://link.springer.com/journal/42001/aims-and-scope). Warunek: Weryfikowalny wkład modelowania dynamiki społecznej.
+
+    Źródło: [historyczny audyt P01–P06](../../docs/arc-pain/legacy/docs/JOURNAL_TARGETS_2026-10-08.md) (08.10.2026). Propozycje tematyczne z 29.11 zachowano jako listę rezerwową, bez równoległej deklaracji pierwszego wyboru.
+
+    ## Dodatkowe propozycje rezerwowe
+
+    1. [European Journal of Social Psychology](https://onlinelibrary.wiley.com/page/journal/10990992/homepage/productinformation.html). Warunek: wyraźny wkład w mechanizmy poznania i zachowania społecznego.
+    2. [Psychological Methods](https://www.apa.org/pubs/journals/met/about). Warunek: istotny i generalizowalny wkład metodologiczny, wykraczający poza pojedyncze zastosowanie.
+    3. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    **Bramka według stanu artefaktów:** Kompletny ODD, ablacje i odporność modeli. Aktualny odbiór: [ROADMAP](article.yaml). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-PAIN-P06
+
+  ## 2026-12-05: uzgodnienie dokumentacji z artefaktami
+
+  Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualizowano [ROADMAP](article.yaml), [kartę badania](article.yaml), `study.yaml`, [README](article.yaml) i [cele czasopism](article.yaml). Rozróżniono wykonane artefakty, częściowo spełnione kryteria i brakujące bramki naukowe. Nie zmieniono hipotez, estymandów, danych, protokołu, źródeł LaTeX ani PDF w tej aktualizacji. Nie nadano zgody na rekrutację lub publikację.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-PAIN-P06). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
