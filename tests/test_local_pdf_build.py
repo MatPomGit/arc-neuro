@@ -55,6 +55,46 @@ class LocalPDFTests(unittest.TestCase):
                 "main.tex", "references.bib", "figure.pdf",
                 p.name + ".pdf", p.name + "-v1.0.0.pdf"})
 
+    def test_local_build_stages_under_build_and_cleans_run_directory(self):
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"existing")
+        roots = set()
+        def build(command, **kwargs):
+            destination = Path(next(a.split("=", 1)[1] for a in command
+                                    if a.startswith("-outdir=")))
+            self.assertTrue(destination.is_relative_to(self.root / "build"))
+            roots.add(destination.relative_to(self.root / "build").parts[0])
+            return self.fake_build(command, **kwargs)
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=build):
+            self.assertEqual(compile_all(self.root, in_place=True), [])
+        self.assertEqual(len(roots), 1)
+        self.assertEqual(list((self.root / "build").iterdir()), [])
+        for p in self.papers:
+            self.assertTrue((p / (p.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
+
+    def test_unsafe_build_directory_rejected_before_compilation(self):
+        (self.root / "build").write_text("not a directory")
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run") as run:
+            self.assertTrue(compile_all(self.root, in_place=True))
+            run.assert_not_called()
+
+    def test_failed_candidate_export_leaves_no_candidate_directory(self):
+        destination = self.root / "build" / "pdf-test"
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"existing")
+        def build(command, **kwargs):
+            if kwargs["cwd"] == self.papers[0]:
+                return self.fake_build(command, **kwargs)
+            return subprocess.CompletedProcess(command, 1, "! Error.")
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=build):
+            self.assertTrue(compile_all(self.root, pdf_dir=destination))
+        self.assertFalse(destination.exists())
+        for p in self.papers:
+            self.assertEqual((p / (p.name + ".pdf")).read_bytes(), b"existing")
+
     def test_failed_build_preserves_existing_pdf(self):
         first, second = self.papers
         old = first / (first.name + ".pdf")
@@ -66,6 +106,7 @@ class LocalPDFTests(unittest.TestCase):
             self.assertTrue(compile_all(self.root, in_place=True))
         self.assertEqual(old.read_bytes(), b"previous")
         self.assertFalse((second / (second.name + ".pdf")).exists())
+        self.assertEqual(list((self.root / "build").iterdir()), [])
 
     def test_one_success_one_failure_preserves_both_old_pdfs(self):
         for p in self.papers:
@@ -165,6 +206,24 @@ class LocalPDFTests(unittest.TestCase):
 
 
 class LauncherTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == "nt", "Actual cmd.exe integration requires Windows")
+    def test_windows_launcher_from_unrelated_directory_and_path_with_spaces(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            root = directory / "repository with spaces"
+            scripts = root / "scripts"
+            scripts.mkdir(parents=True)
+            launcher = root / "build-pdfs.bat"
+            shutil.copyfile(ROOT / "build-pdfs.bat", launcher)
+            (scripts / "compile_manuscripts.py").write_text(
+                "import sys\nfrom pathlib import Path\n"
+                "assert Path.cwd() == Path(__file__).resolve().parents[1]\n"
+                "assert sys.argv[1:] == ['--root', '.', '--in-place']\n"
+                "sys.exit(7)\n", encoding="utf-8")
+            result = subprocess.run(f'cmd.exe /d /s /c ""{launcher}""',
+                                    cwd=directory, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+
     @unittest.skipIf(os.name == "nt",
                      "Launcher integration requires a POSIX shell")
     def test_headless_terminal_failure_and_explicit_terminal(self):
@@ -174,7 +233,7 @@ class LauncherTests(unittest.TestCase):
             notice = directory / "notice"
             scripts = {
                 "x-terminal-emulator": "#!/bin/sh\nexit 42\n",
-                "python3": '#!/bin/sh\nprintf called > "$MARKER"\n',
+                "python3": '#!/bin/sh\nprintf "%s\\n" "$@" > "$MARKER"\n',
                 "notify-send": '#!/bin/sh\nprintf notified > "$NOTICE"\n',
             }
             for name, source in scripts.items():
@@ -192,7 +251,9 @@ class LauncherTests(unittest.TestCase):
             result = subprocess.run([launcher, "--terminal"], env=env,
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertTrue(marker.exists())
+            self.assertEqual(marker.read_text().splitlines(), [
+                "-B", str(ROOT / "scripts/compile_manuscripts.py"),
+                "--root", str(ROOT), "--in-place"])
             marker.unlink()
             env["DISPLAY"] = env["WAYLAND_DISPLAY"] = ""
             result = subprocess.run([launcher], env=env, capture_output=True, text=True)

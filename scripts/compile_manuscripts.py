@@ -74,7 +74,23 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
     latexmk = shutil.which("latexmk")
     if shutil.which("pdflatex") is None or latexmk is None:
         return ["pdflatex or latexmk is unavailable; compilation NOT_RUN"]
-    with tempfile.TemporaryDirectory(prefix="arc-neuro-pdf-") as tmp:
+    # User builds stage every PDF in a private run directory under build/.
+    # The default CI smoke test continues to use the system temporary directory.
+    run_parent = None
+    if in_place:
+        build = root / "build"
+        if build.is_symlink() or (build.exists() and not build.is_dir()):
+            return ["Unsafe local build directory"]
+        try:
+            build.mkdir(exist_ok=True)
+        except OSError as exc:
+            return [f"Cannot create build directory: {exc}"]
+        run_parent = build
+    try:
+        run_directory = tempfile.TemporaryDirectory(prefix="arc-neuro-pdf-", dir=run_parent)
+    except OSError as exc:
+        return [f"Cannot create isolated PDF build directory: {exc}"]
+    with run_directory as tmp:
         catalog = json.loads((root / "manuscripts/catalog.json").read_text(encoding="utf-8"))
         expected = {p["id"] for p in catalog["papers"]}
         files = sorted((root / "manuscripts").glob("MSC-*/main.tex"))
