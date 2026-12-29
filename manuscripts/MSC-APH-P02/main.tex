@@ -1,13 +1,19 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+\fi
 \usepackage[margin=27mm]{geometry}
 \usepackage[polish]{babel}
 \usepackage[hidelinks]{hyperref}
 \title{Adaptacyjny trening nazywania obiektów u osób z afazją anomiczną}
 \author{Mateusz Pomianek}
-\date{Szkic koncepcyjny, wersja 0.3.0, 2026-12-19}
+\date{Szkic koncepcyjny, wersja 0.4.0, 2026-12-29}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -63,6 +69,40 @@ Wynik dotyczy wyłącznie określonego generatora danych, nie stanowi pomiaru kl
 W analizie wrażliwości E1.19 przeprowadzonej przez autora (raport konsolowy z 19.12.2026) zastosowano próg E1.18 bez ponownej kalibracji, po 10000 replikacji pod hipotezą zerową i alternatywną dla każdego scenariusza. Dla $N=60$ w scenariuszu referencyjnym moc wyniosła 0,9037 (dokładny 95\% CI: [0,8977; 0,9094]), a błąd I rodzaju 0,0519 (95\% CI: [0,0476; 0,0564]). Na podstawie przekazanych częstości 4 z 9 scenariuszy spełniło oba kryteria przedziałowe. Liczby nieudanych dopasowań i pełna konfiguracja obliczeń wymagają jeszcze potwierdzenia w pliku wynikowym.
 
 Przy zmianie efektu na 0,3 i 0,2 uzyskano odpowiednio moc 0,6860 i 0,3775. Zmiana liczby prób z 20 do 12 oraz 40 dała odpowiednio 0,7084 i 0,9966. W scenariuszu 15\% brakujących prób MCAR moc wyniosła 0,8533, w łącznym scenariuszu niekorzystnym 0,3639. Przedział błędu I rodzaju przekroczył ustalony zakres w scenariuszach: item\_sd\_080, trials\_12, joint\_adverse.  Zwiększenie liczby prób wymaga oceny wykonalności i efektów zmęczenia. Nie zmieniono roboczego N: dalsza symulacja powinna skalibrować próg oddzielnie dla liczebności i liczby prób, a następnie ocenić moc dla efektu 0,3 oraz 0,2, także w warunkach braków.
+
+\subsection{Optymalizacja liczebności i liczby prób}
+W symulacji E1.21 porównano 14 konfiguracji liczebności i liczby prób dla afazji, stosując po 200 replikacji w pięciu niezależnych strumieniach przesiewowych. Trzy konfiguracje wybrane do dalszej walidacji oceniono na podstawie 10000 replikacji w każdym z dziewięciu strumieni: kalibracja pod hipotezą zerową, dwie niezależne oceny błędu I rodzaju oraz sześć ocen mocy dla efektów $\beta=0{,}20;0{,}30;0{,}40$ przy braku utraty i przy 15\% braków prób MCAR. Próg statystyki ustalono osobno dla każdej konfiguracji na podstawie strumienia kalibracyjnego bez braków. Wyniki dotyczą hipotetycznej wielkości efektu na skali logitowej, a liczba prób $T$ oznacza liczbę ocen łącznie na osobę, niezależnie od ekspozycji treningowych.
+
+\begin{table}[htbp]
+\centering
+\caption{Walidacja konfiguracji symulatora afazji (E1.21).}
+\label{tab:e121-aph}
+\small
+\begin{tabular}{rrcrrrr}
+\hline
+$N$ & $T$ & Braki & $\widehat{\alpha}$ & Moc $\beta=0{,}20$ & $0{,}30$ & $0{,}40$ \\
+\hline
+40 & 40 & 0\%  & 0,0447 & 0,4445 & 0,7784 & 0,9543 \\
+40 & 40 & 15\% & 0,0445 & 0,3817 & 0,7085 & 0,9191 \\
+80 & 20 & 0\%  & 0,0508 & 0,4639 & 0,7944 & 0,9611 \\
+80 & 20 & 15\% & 0,0505 & 0,3941 & 0,7252 & 0,9265 \\
+120 & 40 & 0\%  & 0,0524 & 0,8980 & 0,9983 & 0,9996 \\
+120 & 40 & 15\% & 0,0491 & 0,8446 & 0,9941 & 0,9999 \\
+\hline
+\end{tabular}
+\end{table}
+
+Przy $\beta=0{,}40$ dwa niezdominowane projekty spełniły kryteria kalibracji, mocy i poprawności numerycznej. Dla $N=40$, $T=40$ próg wyniósł 2,8442, a dolna granica dokładnego 95\% przedziału ufności mocy przy 15\% braków 0,9136. Dla $N=80$, $T=20$ wartości te wyniosły odpowiednio 2,7905 i 0,9212. Po uwzględnieniu 15\% utraty uczestników, zaokrąglenia rekrutacji w górę do 20 i oddzielnego pilotażu 20 osób, konfiguracje wymagają odpowiednio 80 i 120 rekrutowanych łącznie oraz 2400 i 2000 planowanych prób głównych. Są to dwa różne kompromisy między kosztem rekrutacji a obciążeniem uczestnika, a nie dowód równoważności. Przy $\beta=0{,}20$ i $0{,}30$ żadna z walidowanych konfiguracji nie spełniała wszystkich kryteriów.
+
+Dla $N=120$, $T=40$ próg wyniósł 2,7557. Przy $\beta=0{,}20$ i 15\% braków moc wyniosła 0,8446 (95\% CI: [0,8373; 0,8516]), jednak 21 nieudanych dopasowań (pięć podczas kalibracji, cztery w strumieniach zerowych i dwanaście w strumieniach alternatywnych) wykluczyło kwalifikację według uprzednio ustalonej reguły. Wyników błędnych estymacji nie usunięto z mianownika. W ocenie błędu I rodzaju traktowano je konserwatywnie jako odrzucenia, a w ocenie mocy jako brak odrzucenia.
+
+\subsection{Audyt powtarzalności numerycznej}
+Audyt E1.22.1 objął bazę SQLite z 23.12.2026 zawierającą 292176 zapisanych replikacji dla afazji i częściowego przesiewu agnozji. Odtworzono wszystkie 25 ukończonych konfiguracji zapisanych w raporcie (14 przesiewowych i trzy walidacyjne dla afazji oraz osiem przesiewowych dla agnozji); dodatkowe 176 replikacji należało do nieukończonego strumienia. Kontrola integralności bazy zakończyła się prawidłowo. Wśród 33 nieudanych dopasowań wszystkie miały wspólną etykietę niedopasowania lub wartości nieskończonej lub nieokreślonej. Etykieta ta nie rozróżniała przyczyny.
+
+Inspekcja implementacji \texttt{statsmodels} 0.14.5 wykazała, że domyślna inicjalizacja odchyleń standardowych rozkładu aproksymacyjnego korzysta z globalnego generatora pseudolosowego; ustalenie ziarna generatora danych nie ustala zatem startu optymalizatora. Przeprowadzono celowaną diagnostykę wszystkich 33 problematycznych replikacji, odtwarzając dane z zapisanych indeksów, przy zerowym wektorze początkowych średnich i odchyleniu standardowym $\exp(-0{,}5)$. W środowisku Linux z Pythonem 3.12.16 oraz zgodnymi wersjami NumPy, SciPy i statsmodels oba algorytmy, BFGS i L-BFGS-B, zakończyły 33 z 33 dopasowań ze statusem sukcesu i skończonymi estymatami. Maksymalna norma maksimum gradientu wyniosła odpowiednio $8{,}85\cdot10^{-6}$ i 0,3651. Oznacza to, że samo kryterium sukcesu optymalizatora może nie być wystarczające do oceny dokładności rozwiązania. Nie rozstrzygnięto przyczyny każdego historycznego błędu ani nie zastąpiono oryginalnych replikacji wynikami celowanego ponowienia.
+
+Dalsza kalibracja powinna korzystać z jawnego, stałego startu BFGS w odrębnym przebiegu, z niezależnym ziarnem i kompletnymi strumieniami zerowymi i alternatywnymi. Nie wolno łączyć wyników obu metod inicjalizacji w jednym oszacowaniu mocy. Do czasu pełnej walidacji i uzgodnienia minimalnego istotnego efektu, retencji, przydziału bodźców oraz obciążenia uczestników zachowano wcześniejszą kandydacką liczebność $N=60$. Nie wyznaczono ostatecznej alokacji 600 osób dla całego portfela, ponieważ raport nie obejmował pełnych wyników agnozji, choroby Alzheimera i udaru. Wszystkie przedstawione rezultaty pochodzą z symulacji danych syntetycznych, a nie pomiarów klinicznych.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

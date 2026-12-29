@@ -188,7 +188,7 @@ archived as a JSON reserialization. It reports 22 screened designs and three
 full APH validations (292,000 planned fit attempts represented by the completed
 report entries). APH has finished its three finalists. AGN has eight of 14
 screen designs; AD and STROKE are absent. The global portfolio is empty.
-The SQLite checkpoint was not independently audited against this report.
+The SQLite checkpoint was subsequently audited in E1.22.1; see below.
 
 All 168 recorded exact binomial confidence intervals were recomputed with
 SciPy (maximum absolute endpoint difference 9.44e-16). All 18 full-validation
@@ -213,3 +213,48 @@ model sources and environment. Investigate recorded error classes before
 changing numerical estimation. A fresh confirmation and actual protocol
 mapping are required before a final choice. The archived dated snapshot
 does not overwrite the live optimizer output or SQLite database.
+
+
+### E1.22.1 checkpoint reconstruction and deterministic VB diagnostic
+
+The author supplied the SQLite snapshot dated 23 December. Its SHA-256 is
+`b1ac622abbdf9aed2a6589fa22f9217cbf6088e1c9a03d1174dfe9cb4cd09c3b`.
+The read-only audit found 292,176 rows under one configuration, passed SQLite
+quick_check, and reconstructed all 25 complete report designs, including
+the APH frontiers. The extra 176 records are the unfinished AGN N=120,
+20-trial screening calibration. There are 33 original errors (21 APH
+validation, 12 APH screening), all with the same generic error string.
+The raw database remains with the author; do not commit it.
+The report and full failure identifiers are in [audit_e122.json](audit_e122.json).
+
+Run the read-only audit with the author snapshot and original JSON:
+```
+python audit_e122.py --db optimize_e121.sqlite --report optimize_e121_partial_20261223.json --out audit_local.json --replay --workers 4
+```
+
+The optimizer's original data streams are deterministic, but statsmodels
+0.14.5 defaults to a random initialization of VB log standard deviations
+using NumPy's global RNG. A data seed alone does not determine that start.
+With fixed initialization (mean zero, SD exp(-0.5)), all 33 failed data
+seeds were re-estimated successfully by BFGS and L-BFGS-B on Linux, using
+Python 3.12.16 and the same NumPy/SciPy/statsmodels versions. Maximum
+absolute gradient was 8.8521e-6 for BFGS and 0.3651 for L-BFGS-B; maximum
+absolute fixed-effect difference between methods was 0.000161. These
+targeted replays are diagnostic, not replacement results or proof of
+why each historical fit failed. Prefer the fixed-start BFGS route for
+a new independently calibrated run.
+
+Opt-in fixed initialization in the optimizer leaves the legacy resume
+path available and uses an explicit configuration key. Never reuse
+legacy estimates for the deterministic method. Use a new seed, database
+and output:
+```
+python glmm_e121_optimize.py --deterministic-vb --seed 20261230 --workers 4 --screen 200 --validate 10000 --budget 600 --db optimize_e122.sqlite --out optimize_e122.json
+```
+Use the same command for subsequent resumes of the new DB. Do not pass
+--resume-e121. Keep the existing legacy database and output unchanged.
+Six orchestration tests pass. Two fresh smoke runs (28 fits each, one
+and two workers) produced identical JSON with zero fit failures.
+These are not full calibration or power evidence. The full four-project
+10,000-replication run is still outstanding; no portfolio allocation or
+clinical protocol decision is made.

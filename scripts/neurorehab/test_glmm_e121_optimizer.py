@@ -131,6 +131,28 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             opt.checkpoint_key(self.db,dict(config,generator="changed"),True)
 
+    def test_deterministic_vb_start_is_fixed_and_restored(self):
+        class FakeGLMM:
+            k_fep, k_vcp, k_vc = 4, 2, 20
+            def fit_vb(self, **kwargs):
+                return kwargs
+        original = FakeGLMM.fit_vb
+        captured = []
+        def replicate(task):
+            captured.append(FakeGLMM().fit_vb(minim_opts={"maxiter":500}))
+            return task[4], .4, 2., None
+        with patch.object(stub,"BinomialBayesMixedGLM",FakeGLMM,create=True), \
+                patch.object(stub,"replicate",replicate):
+            task=(stub.PROJECTS[0],60,20,0.,.4,1,2,0,20261230,True)
+            opt.fit(task)
+            opt.fit(task)
+        self.assertIs(FakeGLMM.fit_vb,original)
+        self.assertEqual(len(captured),2)
+        for kwargs in captured:
+            np.testing.assert_array_equal(kwargs["mean"],np.zeros(26))
+            np.testing.assert_array_equal(kwargs["sd"],np.full(26,np.exp(-.5)))
+            self.assertEqual(kwargs["minim_opts"],{"maxiter":500})
+
     def test_pareto_and_budget(self):
         def row(n,t,passed=True):
             recruit=20*int(np.ceil(n/.85/20))

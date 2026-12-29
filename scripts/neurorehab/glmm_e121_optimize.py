@@ -97,7 +97,7 @@ def checkpoint_key(db, config, resume_legacy):
 
 
 def fit(task):
-    project, n, trials, loss, beta, stage, phase, b, seed = task
+    project, n, trials, loss, beta, stage, phase, b, seed, *mode = task
     # Stage/phase/effect/loss/trial dimensions make streams disjoint.
     # Null streams have beta=0 and are reused across alternatives.
     derived = int(np.random.SeedSequence(
@@ -106,15 +106,29 @@ def fit(task):
     # Each worker runs tasks sequentially. Reuse the archived generator without
     # changing its source or its original scenario table on disk.
     model.SCENARIOS = {"design": (beta, .7, .4, trials, loss, .03)}
-    return model.replicate((project, n, "design", int(beta != 0), b, derived))
+    replicate_task = (project, n, "design", int(beta != 0), b, derived)
+    if not mode or not mode[0]:
+        return model.replicate(replicate_task)
+    # Statsmodels 0.14.5 otherwise draws its starting log-SD from the global RNG.
+    # This opt-in numerical method requires fresh calibration and its own key.
+    original = model.BinomialBayesMixedGLM.fit_vb
+    def fixed_start(self, *args, **kwargs):
+        size = self.k_fep + self.k_vcp + self.k_vc
+        kwargs.update(mean=np.zeros(size), sd=np.full(size, np.exp(-0.5)))
+        return original(self, *args, **kwargs)
+    model.BinomialBayesMixedGLM.fit_vb = fixed_start
+    try:
+        return model.replicate(replicate_task)
+    finally:
+        model.BinomialBayesMixedGLM.fit_vb = original
 
 
-def get_fits(db, pool, config, project, n, trials, loss, beta, stage, phase, B, seed):
+def get_fits(db, pool, config, project, n, trials, loss, beta, stage, phase, B, seed, deterministic=False):
     prefix = (config, project, n, trials, loss, beta, stage, phase)
     where = ("config=? AND project=? AND n=? AND trials=? AND loss=? "
              "AND beta=? AND stage=? AND phase=?")
     done = {r[0] for r in db.execute("SELECT b FROM fits WHERE "+where, prefix)}
-    tasks = ((project,n,trials,loss,beta,stage,phase,b,seed)
+    tasks = ((project,n,trials,loss,beta,stage,phase,b,seed,deterministic)
              for b in range(B) if b not in done)
     batch = []
     try:
@@ -135,9 +149,9 @@ def get_fits(db, pool, config, project, n, trials, loss, beta, stage, phase, B, 
     return rows
 
 
-def assess(db,pool,key,project,n,trials,stage,B,seed):
+def assess(db,pool,key,project,n,trials,stage,B,seed,deterministic=False):
     def run(loss,beta,phase):
-        return get_fits(db,pool,key,project,n,trials,loss,beta,stage,phase,B,seed)
+        return get_fits(db,pool,key,project,n,trials,loss,beta,stage,phase,B,seed,deterministic)
     # Calibration and validation use independent samples.
     calibration = run(0.,0.,0)
     good = [abs(z) for _,z,error in calibration if error is None]
@@ -235,6 +249,8 @@ def main():
     parser.add_argument("--budget",type=int,default=600,help="Recruitment cap including separate pilots")
     parser.add_argument("--resume-e121",action="store_true",
                         help="Use exact compatible checkpoint from pre-recovery E1.21")
+    parser.add_argument("--deterministic-vb",action="store_true",
+                        help="Fixed VB initialization; new calibration, seed and DB required")
     parser.add_argument("--workers",type=int,default=8)
     parser.add_argument("--seed",type=int,default=20261220)
     parser.add_argument("--db",type=Path,default=Path("optimize_e121.sqlite"))
@@ -245,12 +261,16 @@ def main():
         or any(n<4 or n%2 for n in a.grid or [])
         or any(t<4 or t%4 for t in a.trials)):
         parser.error("Require new nonnegative seed, even N >= 4, trials divisible by 4, and B >= 2")
+    if a.deterministic_vb and (a.resume_e121 or a.seed==20261220 or a.db.name=="optimize_e121.sqlite" or a.out.name=="optimize_e121.json"):
+        parser.error("Deterministic VB requires a new seed, separate DB/output and no legacy resume")
     path=Path(__file__).parent
     config={"code":model.digest(__file__),
             "generator":model.digest(path/"glmm_e119_sensitivity.py"),
             "baseline":model.digest(path/"glmm_e118.py"),"seed":a.seed,
             "numpy":np.__version__,"scipy":model.scipy.__version__,
             "statsmodels":model.statsmodels.__version__}
+    if a.deterministic_vb:
+        config["vb_initialization"]="fixed_zero_mean_log_sd_minus_0.5"
     output={"config":config,"screen_B":a.screen,"validate_B":a.validate,"screen_only":a.screen_only,
             "budget":a.budget,"projects":{},"portfolio":{}}
     def save():
@@ -264,6 +284,8 @@ def main():
             PRIMARY KEY(config,project,n,trials,loss,beta,stage,phase,b))""")
         db.commit()
         key=checkpoint_key(db,config,a.resume_e121)
+        if a.deterministic_vb and db.execute("SELECT 1 FROM fits WHERE config<>? LIMIT 1",(key,)).fetchone():
+            raise ValueError("Deterministic VB database contains a different configuration; use a separate DB")
         output["checkpoint_config"]=json.loads(key)
         # Clearly distinguish full planned grid and incomplete output.
         for p in dict.fromkeys(a.projects):
@@ -274,7 +296,7 @@ def main():
                     "frontiers":{},"complete":False}
             output["projects"][p]=result
             for n,t in designs:
-                r=assess(db,pool,key,p,n,t,0,a.screen,a.seed)
+                r=assess(db,pool,key,p,n,t,0,a.screen,a.seed,a.deterministic_vb)
                 result["screen"].append(r)
                 save()
                 print(p,"screen",n,t,[c["power"]["rate"] for c in r["conditions"]],flush=True)
@@ -282,7 +304,7 @@ def main():
             save()
             if not a.screen_only:
                 for n,t in result["shortlist"]:
-                    r=assess(db,pool,key,p,n,t,1,a.validate,a.seed)
+                    r=assess(db,pool,key,p,n,t,1,a.validate,a.seed,a.deterministic_vb)
                     result["validation"].append(r)
                     save()
                     print(p,"validate",n,t,[(c["beta"],c["loss"],c["power"]["rate"],
