@@ -14,6 +14,8 @@ except ImportError as exc:
     raise SystemExit("Install PyYAML: python -m pip install 'PyYAML>=6,<7'") from exc
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parents[2] / "scripts"))
+from article_metadata import load_article, document, DOCUMENT_FIELDS
 EXPECTED = {f"M{i:02}" for i in range(1, 7)}
 PAPERS = {f"P{i:02}" for i in range(1, 11)}
 PROGRAMME = "docs/arc-pain"
@@ -219,17 +221,23 @@ def local_markdown_target(repo: Path, source: Path, destination: str, errors: li
         return None
     relative = unquote(parsed.path)
     target = (source.parent / relative).resolve() if relative else source.resolve()
+    projected = None
+    if (not target.exists() and target.name in DOCUMENT_FIELDS and target.parent.parent == repo.resolve() / "manuscripts"
+            and target.parent.name.startswith("MSC-PAIN-") and (target.parent / "article.yaml").is_file()):
+        projected = document(load_article(target.parent), target.name)
+        if projected is not None:
+            target = target.parent / "article.yaml"
     if (not target.is_relative_to(repo.resolve()) or not target.exists()
             or "all_pain_manuscripts" in Path(relative).parts):
         errors.append(f"{source.relative_to(repo)}: invalid local link {destination}")
         return None
     if target.is_dir() and (target / "README.md").is_file():
         target /= "README.md"
-    if parsed.fragment and target.suffix.lower() == ".md":
+    if parsed.fragment and (projected is not None or target.suffix.lower() == ".md"):
         # ATX headings in the programme use GitHub-style slugs. Keep explicit
         # HTML anchors and duplicate heading suffixes valid as well.
-        headings = re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$",
-                              target.read_text(encoding="utf-8"), flags=re.MULTILINE)
+        content = projected if projected is not None else target.read_text(encoding="utf-8")
+        headings = re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$", content, flags=re.MULTILINE)
         anchors = set()
         for heading in headings:
             slug = re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
@@ -239,7 +247,7 @@ def local_markdown_target(repo: Path, source: Path, destination: str, errors: li
                 number += 1
             anchors.add(candidate)
         anchors.update(re.findall(r'(?:id|name)=["\']([^"\']+)["\']',
-                                  target.read_text(encoding="utf-8")))
+                                  content))
         if unquote(parsed.fragment) not in anchors:
             errors.append(f"{source.relative_to(repo)}: missing Markdown anchor {destination}")
             return None
@@ -248,11 +256,13 @@ def local_markdown_target(repo: Path, source: Path, destination: str, errors: li
 
 def check_readme(repo: Path, paper: str, rows: list[dict[str, str]], errors: list[str]):
     folder = repo / "manuscripts" / f"MSC-PAIN-{paper}"
-    readme = folder / "README.md"
-    if not readme.is_file():
-        errors.append(f"{paper}: missing README")
+    readme = folder / "article.yaml"
+    try:
+        article = load_article(folder)
+        content = document(article, "README.md")
+    except (OSError, ValueError, TypeError) as exc:
+        errors.append(f"{paper}: invalid article metadata: {exc}")
         return
-    content = readme.read_text(encoding="utf-8")
     sections = re.split(r"^## Shared research resources\s*$", content, flags=re.MULTILINE)
     if len(sections) != 2:
         errors.append(f"{paper}: expected exactly one Shared research resources section")
@@ -280,11 +290,10 @@ def check_readme(repo: Path, paper: str, rows: list[dict[str, str]], errors: lis
                for row in rows):
         errors.append(f"{paper}: no paper-specific resource links")
     for name in ("study.md", "ROADMAP.md"):
-        path = folder / name
-        if not path.is_file() or "README.md#shared-research-resources" not in set(markdown_destinations(path.read_text(encoding="utf-8"))):
+        content = document(article, name)
+        if not content or not ({"article.yaml", "README.md#shared-research-resources"} & set(markdown_destinations(content))):
             errors.append(f"{paper}/{name}: missing shared research resources link")
-    study = folder / "study.yaml"
-    if not study.is_file() or "# Shared research resources: README.md#shared-research-resources; ../../docs/arc-pain/resource-register.csv" not in study.read_text(encoding="utf-8"):
+    if "# Shared research resources: README.md#shared-research-resources; ../../docs/arc-pain/resource-register.csv" not in article["study"]["provenance"]:
         errors.append(f"{paper}/study.yaml: missing shared research resources pointer")
 
 
@@ -308,8 +317,17 @@ def audit_programme(repo: Path = ROOT.parents[2]) -> list[str]:
                 target for destination in markdown_destinations(source.read_text(encoding="utf-8"))
                 if (target := local_markdown_target(repo, source, destination, errors)) is not None
             }
+    for paper in sorted(PAPERS):
+        folder = repo / "manuscripts" / f"MSC-PAIN-{paper}"
+        article = load_article(folder)
+        source = folder / "article.yaml"
+        graph[source.relative_to(repo).as_posix()] = {
+            target for name in DOCUMENT_FIELDS if (content := document(article, name))
+            for destination in markdown_destinations(content)
+            if (target := local_markdown_target(repo, source, destination, errors)) is not None
+        }
     reachable = set()
-    pending = [f"{PROGRAMME}/PROGRAM.md", *(f"manuscripts/MSC-PAIN-{paper}/README.md"
+    pending = [f"{PROGRAMME}/PROGRAM.md", *(f"manuscripts/MSC-PAIN-{paper}/article.yaml"
                                              for paper in sorted(PAPERS))]
     while pending:
         source = pending.pop()
