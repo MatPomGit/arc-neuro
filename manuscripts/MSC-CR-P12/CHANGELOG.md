@@ -9,6 +9,8 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 Rozwinięcie interpretacji czułości, kryterium i standaryzacji; przykład analityczny 36 komórek, niezależne całkowanie. Status IDEA_REVIEW, H1–H4 i plan liczebności bez zmian.
 
 
-## 2026-12-29: odbiór T01 koncepcji
+## 2026-12-29: przegląd koncepcji T01
 
 Zweryfikowano odrębność P01/P06, uwzględniono bliski precedens TRACE i sprawdzono klucze banku przez niezależny odczyt przesłanek. Określono minimalną dalszą ścieżkę kwalifikacji bez zmiany protokołu, hipotez, estymandu i statusu naukowego.
+
+Po niezależnej recenzji rozdzielono rekomendację koncepcyjną od decyzji właściciela (T01 BLOCKED do formalnego GO), doprecyzowano wyniki TRACE oraz rozszerzono kontrolę klucza o polecenie, jednostkę i mapowanie odpowiedzi wraz z testem regresji.

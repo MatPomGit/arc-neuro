@@ -4,13 +4,13 @@ Plan prospektywny oparty na [study.md](study.md) i [main.tex](main.tex); nie zas
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Odczytać novelty.md i protocol.md; utrzymać IDEA_REVIEW, zweryfikować odrębność wobec P01/P06 i uzyskać GO. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | COMPLETED |
+| T01 | Odczytać novelty.md i protocol.md; utrzymać IDEA_REVIEW, zweryfikować odrębność wobec P01/P06 i uzyskać GO. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | BLOCKED |
 | T02 | Zachować proponowany estymand: różnica zmian d′ od baseline do dnia 14, uśredniona po dwóch nietrenowanych dziedzinach; zweryfikować plan randomizacji i mocy. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | BLOCKED |
 | T03 | Walidować równoważność bodźców, pomiar d′ i brak przecieku między domenami; pomiary dopiero po zgodach. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
 | T04 | Analizować zgodnie z protocol.md, raportować niepewność, odchylenia i brak transferu, jeśli wystąpi. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
 | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
 
-Następne zadanie: przygotować warianty kwalifikacji T02 na podstawie poniższego odbioru koncepcji. Wykonanie badania pozostaje wstrzymane. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+Następne zadanie: uzyskać i udokumentować decyzję właściciela dla T01. Po GO przygotować warianty kwalifikacji T02. Wykonanie badania pozostaje wstrzymane. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
 Decyzja projektowa 2026-12-13: Decyzja projektowa: 20 wywiadów poznawczych, odrębny pilotaż 80 osób. Efekt planistyczny 0,20 d′; N=640 wyłącznie scenariusz do kwalifikacji, gdyż historyczne obliczenia nie gwarantują mocy 0,80 w całym zakresie. Przed zamrożeniem wybrać najmniejsze N podzielne przez 20 zapewniające moc co najmniej 0,80 w uprzednio określonych wiarygodnych warunkach, przy skalibrowanym błędzie I rodzaju i estymatorze właściwego modelu probitowego; zachować istniejące kryteria diagnostyczne. Pilotaż nie służy do wybierania efektu na podstawie obserwowanej różnicy ramion. Bez wykonania nowej symulacji, zamrożenia protokołu ani zmiany statusu.
 
@@ -49,12 +49,12 @@ Oceniono źródła na rewizji `a1e5c5ddc443b417aa822a456caa1b6acfdf61e6`, porów
 
 | Dowód | Wynik i ograniczenie |
 | --- | --- |
-| [Testy banku i kontrastów](test_simulation.py), [skala SDT](test_sdt_scale.py) | 144/144 kluczy zgodnych z niezależnym odczytem przesłanek, 144/144 symetrycznych par porad, po 8 kluczy A/B w każdej z 9 komórek domeny i formy. Testy deterministyczne, nie ocena uczestników. |
+| [Testy banku i kontrastów](test_simulation.py), [skala SDT](test_sdt_scale.py) | 144/144 kluczy zgodnych z niezależną kontrolą polecenia, przesłanek i mapowania odpowiedzi, 144/144 symetrycznych par porad, po 8 kluczy A/B w każdej z 9 komórek domeny i formy. Testy deterministyczne obejmują też odrzucenie zmienionego polecenia, kolejności odpowiedzi przy niezmienionym kluczu i jednostki miary. Nie zastępują oceny uczestników. |
 | Konstrukcja bodźców | Trzy domeny stosują tę samą regułę kwalifikacji i optymalizacji; rodziny 0/1 i 2/3 różnią się kolejnością prezentacji. Bank służy testom oprogramowania, nie wykazuje zróżnicowania mechanizmów błędu ani równoważności psychometrycznej. |
 | Estymand i obciążenie | Bez zmiany H1–H4 i estymandu. 144 prób pomiarowych i 8 ćwiczeń oznacza 97 280 pozycji w scenariuszu 640 osób (bez pytań wiedzy, oddzielnego pilotażu i wywiadów). To górna liczba planowanych obserwacji, nie kosztorys ani ustalone N. |
 | Moc i infrastruktura | Dotychczasowy test Welcha ma charakter przybliżony; model hierarchiczny i kwalifikacja mocy pozostają otwarte. Lokalna demonstracja nie potwierdza bezpiecznej obsługi badania. |
 
-**GO dla prac koncepcyjnych; badania z udziałem ludzi DEFER.** T01 ukończono w zakresie rozliczenia koncepcji, nie kwalifikacji psychometrycznej lub mocy. Zachowano IDEA_REVIEW, brak danych i brak zamrożenia.
+Rekomendacja recenzji: GO dla dalszych prac koncepcyjnych; badania z udziałem ludzi DEFER. Formalna decyzja właściciela pozostaje niepotwierdzona, dlatego T01 ma stan BLOCKED. Odbiór techniczny dokumentacji nie zamyka tej bramki. Zachowano IDEA_REVIEW, brak danych i brak zamrożenia.
 
 ### Minimalna ścieżka dalszej kwalifikacji
 
