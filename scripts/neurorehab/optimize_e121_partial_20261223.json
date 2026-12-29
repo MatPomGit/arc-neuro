@@ -1,0 +1,2787 @@
+{
+  "config": {
+    "code": "ebdb6de72be392cae514a580fcdf1345671fb53086ef145ee3b201bf105eeb40",
+    "generator": "11049856554f7d8cb14238c24b1eca4bcdd48a23142395eb33f1ca2962e3d478",
+    "baseline": "75608fa31e4dddde623abc09f8acf7230034a0fdd137332cce10f77e9e8ddff2",
+    "seed": 20261220,
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.5"
+  },
+  "screen_B": 200,
+  "validate_B": 10000,
+  "screen_only": false,
+  "budget": 600,
+  "projects": {
+    "MSC-APH-P02": {
+      "designs": [
+        [
+          40,
+          20
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          60,
+          20
+        ],
+        [
+          60,
+          40
+        ],
+        [
+          80,
+          20
+        ],
+        [
+          80,
+          40
+        ],
+        [
+          100,
+          20
+        ],
+        [
+          100,
+          40
+        ],
+        [
+          120,
+          20
+        ],
+        [
+          120,
+          40
+        ],
+        [
+          160,
+          20
+        ],
+        [
+          160,
+          40
+        ],
+        [
+          200,
+          20
+        ],
+        [
+          200,
+          40
+        ]
+      ],
+      "screen": [
+        {
+          "project": "MSC-APH-P02",
+          "n": 40,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 60,
+          "analysable_trials": 800,
+          "scheduled_trials": 1200,
+          "calibration_failures": 0,
+          "threshold": 2.823411132242469,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 11,
+                "rate": 0.055,
+                "ci": [
+                  0.02777225455217507,
+                  0.09627764443388084
+                ],
+                "mean_est": -0.002069690424296208
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 51,
+                "rate": 0.255,
+                "ci": [
+                  0.19614081520045493,
+                  0.3212753966387248
+                ],
+                "mean_est": 0.20104425254101
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 11,
+                "rate": 0.055,
+                "ci": [
+                  0.02777225455217507,
+                  0.09627764443388084
+                ],
+                "mean_est": -0.002069690424296208
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 105,
+                "rate": 0.525,
+                "ci": [
+                  0.453368017470324,
+                  0.5958799665750215
+                ],
+                "mean_est": 0.3121600762885455
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 11,
+                "rate": 0.055,
+                "ci": [
+                  0.02777225455217507,
+                  0.09627764443388084
+                ],
+                "mean_est": -0.002069690424296208
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 150,
+                "rate": 0.75,
+                "ci": [
+                  0.6840371666702043,
+                  0.8083928303774427
+                ],
+                "mean_est": 0.40875092136143293
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 40,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 60,
+          "analysable_trials": 1600,
+          "scheduled_trials": 2400,
+          "calibration_failures": 0,
+          "threshold": 2.7795629355078937,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 13,
+                "rate": 0.065,
+                "ci": [
+                  0.03506070865698193,
+                  0.10858723650381785
+                ],
+                "mean_est": -0.011546659319528165
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 105,
+                "rate": 0.525,
+                "ci": [
+                  0.453368017470324,
+                  0.5958799665750215
+                ],
+                "mean_est": 0.21350669552987683
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 13,
+                "rate": 0.065,
+                "ci": [
+                  0.03506070865698193,
+                  0.10858723650381785
+                ],
+                "mean_est": -0.011546659319528165
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 168,
+                "rate": 0.84,
+                "ci": [
+                  0.7817009846486591,
+                  0.8879125023541984
+                ],
+                "mean_est": 0.29723208287996394
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 13,
+                "rate": 0.065,
+                "ci": [
+                  0.03506070865698193,
+                  0.10858723650381785
+                ],
+                "mean_est": -0.011546659319528165
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 189,
+                "rate": 0.945,
+                "ci": [
+                  0.903722355566119,
+                  0.9722277454478245
+                ],
+                "mean_est": 0.3966229180355822
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 60,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 80,
+          "analysable_trials": 1200,
+          "scheduled_trials": 1600,
+          "calibration_failures": 0,
+          "threshold": 2.734584391094525,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 18,
+                "rate": 0.09,
+                "ci": [
+                  0.05421425445606032,
+                  0.13850820847379622
+                ],
+                "mean_est": -0.014901982102427299
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 74,
+                "rate": 0.37,
+                "ci": [
+                  0.3029698242712371,
+                  0.4409464847848316
+                ],
+                "mean_est": 0.18777729211440444
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 18,
+                "rate": 0.09,
+                "ci": [
+                  0.05421425445606032,
+                  0.13850820847379622
+                ],
+                "mean_est": -0.014901982102427299
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 127,
+                "rate": 0.635,
+                "ci": [
+                  0.5641659702100024,
+                  0.7017665736326816
+                ],
+                "mean_est": 0.2903409238071456
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 18,
+                "rate": 0.09,
+                "ci": [
+                  0.05421425445606032,
+                  0.13850820847379622
+                ],
+                "mean_est": -0.014901982102427299
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 177,
+                "rate": 0.885,
+                "ci": [
+                  0.832453055517745,
+                  0.9256866263077211
+                ],
+                "mean_est": 0.39461206244985375
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 60,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 80,
+          "analysable_trials": 2400,
+          "scheduled_trials": 3200,
+          "calibration_failures": 0,
+          "threshold": 2.629431319588221,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 16,
+                "rate": 0.08,
+                "ci": [
+                  0.046417608399578085,
+                  0.12666485602208166
+                ],
+                "mean_est": 0.005627629326987187
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 141,
+                "rate": 0.705,
+                "ci": [
+                  0.6365768666818833,
+                  0.7672312157768759
+                ],
+                "mean_est": 0.20225558825181295
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 16,
+                "rate": 0.08,
+                "ci": [
+                  0.046417608399578085,
+                  0.12666485602208166
+                ],
+                "mean_est": 0.005627629326987187
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 189,
+                "rate": 0.945,
+                "ci": [
+                  0.903722355566119,
+                  0.9722277454478245
+                ],
+                "mean_est": 0.3043964226612307
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 16,
+                "rate": 0.08,
+                "ci": [
+                  0.046417608399578085,
+                  0.12666485602208166
+                ],
+                "mean_est": 0.005627629326987187
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.3996033347684395
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 80,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 100,
+          "analysable_trials": 1600,
+          "scheduled_trials": 2000,
+          "calibration_failures": 0,
+          "threshold": 2.774550590516405,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 6,
+                "rate": 0.03,
+                "ci": [
+                  0.011087455672203695,
+                  0.06415062670502633
+                ],
+                "mean_est": -0.000174230012123735
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 84,
+                "rate": 0.42,
+                "ci": [
+                  0.35074385779102824,
+                  0.49166382512261975
+                ],
+                "mean_est": 0.19283544433563057
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 6,
+                "rate": 0.03,
+                "ci": [
+                  0.011087455672203695,
+                  0.06415062670502633
+                ],
+                "mean_est": -0.000174230012123735
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 160,
+                "rate": 0.8,
+                "ci": [
+                  0.7377736354103998,
+                  0.8531055117842555
+                ],
+                "mean_est": 0.30360708722852886
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 6,
+                "rate": 0.03,
+                "ci": [
+                  0.011087455672203695,
+                  0.06415062670502633
+                ],
+                "mean_est": -0.000174230012123735
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 192,
+                "rate": 0.96,
+                "ci": [
+                  0.922708031773984,
+                  0.982575191005179
+                ],
+                "mean_est": 0.387802132500655
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 80,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 100,
+          "analysable_trials": 3200,
+          "scheduled_trials": 4000,
+          "calibration_failures": 0,
+          "threshold": 2.720669115384859,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 11,
+                "rate": 0.055,
+                "ci": [
+                  0.02777225455217507,
+                  0.09627764443388084
+                ],
+                "mean_est": 0.00282230049690803
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 155,
+                "rate": 0.775,
+                "ci": [
+                  0.7107603940310228,
+                  0.8308974528705522
+                ],
+                "mean_est": 0.19893994286731653
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 11,
+                "rate": 0.055,
+                "ci": [
+                  0.02777225455217507,
+                  0.09627764443388084
+                ],
+                "mean_est": 0.00282230049690803
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 195,
+                "rate": 0.975,
+                "ci": [
+                  0.9426256488727329,
+                  0.9918338338092901
+                ],
+                "mean_est": 0.307696953126002
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 11,
+                "rate": 0.055,
+                "ci": [
+                  0.02777225455217507,
+                  0.09627764443388084
+                ],
+                "mean_est": 0.00282230049690803
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.4038495781718261
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 100,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 120,
+          "analysable_trials": 2000,
+          "scheduled_trials": 2400,
+          "calibration_failures": 0,
+          "threshold": 3.0971177616239602,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 8,
+                "rate": 0.04,
+                "ci": [
+                  0.01742480899482101,
+                  0.07729196822601594
+                ],
+                "mean_est": -0.007371328419017019
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 98,
+                "rate": 0.49,
+                "ci": [
+                  0.41882251520542924,
+                  0.5614782774378428
+                ],
+                "mean_est": 0.1998679964048471
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 8,
+                "rate": 0.04,
+                "ci": [
+                  0.01742480899482101,
+                  0.07729196822601594
+                ],
+                "mean_est": -0.007371328419017019
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 165,
+                "rate": 0.825,
+                "ci": [
+                  0.7651160293697895,
+                  0.8749755892262986
+                ],
+                "mean_est": 0.30184820886570174
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 8,
+                "rate": 0.04,
+                "ci": [
+                  0.01742480899482101,
+                  0.07729196822601594
+                ],
+                "mean_est": -0.007371328419017019
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 196,
+                "rate": 0.98,
+                "ci": [
+                  0.9495863909101038,
+                  0.9945244341204436
+                ],
+                "mean_est": 0.3956804029258764
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 100,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 120,
+          "analysable_trials": 4000,
+          "scheduled_trials": 4800,
+          "calibration_failures": 0,
+          "threshold": 3.0855301323664084,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 5,
+                "rate": 0.025,
+                "ci": [
+                  0.008166166190710242,
+                  0.05737435112726702
+                ],
+                "mean_est": -0.0038276218458414522
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 150,
+                "rate": 0.75,
+                "ci": [
+                  0.6840371666702043,
+                  0.8083928303774427
+                ],
+                "mean_est": 0.1957061312490383
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 5,
+                "rate": 0.025,
+                "ci": [
+                  0.008166166190710242,
+                  0.05737435112726702
+                ],
+                "mean_est": -0.0038276218458414522
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 197,
+                "rate": 0.985,
+                "ci": [
+                  0.9567917180822902,
+                  0.9968958923784449
+                ],
+                "mean_est": 0.3038213643240439
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 5,
+                "rate": 0.025,
+                "ci": [
+                  0.008166166190710242,
+                  0.05737435112726702
+                ],
+                "mean_est": -0.0038276218458414522
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.40148838109838864
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 120,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 160,
+          "analysable_trials": 2400,
+          "scheduled_trials": 3200,
+          "calibration_failures": 0,
+          "threshold": 2.832836237506524,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 7,
+                "rate": 0.035,
+                "ci": [
+                  0.01418552589838592,
+                  0.07078099835095461
+                ],
+                "mean_est": -0.00888481659514387
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 117,
+                "rate": 0.585,
+                "ci": [
+                  0.5133753143831973,
+                  0.6540663318192201
+                ],
+                "mean_est": 0.1956764618867174
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 7,
+                "rate": 0.035,
+                "ci": [
+                  0.01418552589838592,
+                  0.07078099835095461
+                ],
+                "mean_est": -0.00888481659514387
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 186,
+                "rate": 0.93,
+                "ci": [
+                  0.885340266462878,
+                  0.9612044295704371
+                ],
+                "mean_est": 0.29408830380375905
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 7,
+                "rate": 0.035,
+                "ci": [
+                  0.01418552589838592,
+                  0.07078099835095461
+                ],
+                "mean_est": -0.00888481659514387
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 199,
+                "rate": 0.995,
+                "ci": [
+                  0.9724581015424416,
+                  0.9998734189719902
+                ],
+                "mean_est": 0.40974409629634434
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 120,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 160,
+          "analysable_trials": 4800,
+          "scheduled_trials": 6400,
+          "calibration_failures": 0,
+          "threshold": 2.866884433071053,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 7,
+                "rate": 0.035,
+                "ci": [
+                  0.01418552589838592,
+                  0.07078099835095461
+                ],
+                "mean_est": -0.0046734072028077785
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 176,
+                "rate": 0.88,
+                "ci": [
+                  0.8267276488357894,
+                  0.9215797520033524
+                ],
+                "mean_est": 0.19577198058355733
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 7,
+                "rate": 0.035,
+                "ci": [
+                  0.01418552589838592,
+                  0.07078099835095461
+                ],
+                "mean_est": -0.0046734072028077785
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.2958968480646698
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 7,
+                "rate": 0.035,
+                "ci": [
+                  0.01418552589838592,
+                  0.07078099835095461
+                ],
+                "mean_est": -0.0046734072028077785
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.401393993215362
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 160,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 200,
+          "analysable_trials": 3200,
+          "scheduled_trials": 4000,
+          "calibration_failures": 0,
+          "threshold": 2.8746557782829623,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 8,
+                "rate": 0.04,
+                "ci": [
+                  0.01742480899482101,
+                  0.07729196822601594
+                ],
+                "mean_est": 0.010578925119864593
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 141,
+                "rate": 0.705,
+                "ci": [
+                  0.6365768666818833,
+                  0.7672312157768759
+                ],
+                "mean_est": 0.19846530390847483
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 8,
+                "rate": 0.04,
+                "ci": [
+                  0.01742480899482101,
+                  0.07729196822601594
+                ],
+                "mean_est": 0.010578925119864593
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 194,
+                "rate": 0.97,
+                "ci": [
+                  0.9358493732949736,
+                  0.9889125443277963
+                ],
+                "mean_est": 0.29919053939673856
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 8,
+                "rate": 0.04,
+                "ci": [
+                  0.01742480899482101,
+                  0.07729196822601594
+                ],
+                "mean_est": 0.010578925119864593
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.4001810411199999
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 160,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 200,
+          "analysable_trials": 6400,
+          "scheduled_trials": 8000,
+          "calibration_failures": 0,
+          "threshold": 3.1545153748305155,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 6,
+                "rate": 0.03,
+                "ci": [
+                  0.011087455672203695,
+                  0.06415062670502633
+                ],
+                "mean_est": -0.0010194682007900028
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 183,
+                "rate": 0.915,
+                "ci": [
+                  0.8673948341704474,
+                  0.9497040813697583
+                ],
+                "mean_est": 0.19679798666297907
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 6,
+                "rate": 0.03,
+                "ci": [
+                  0.011087455672203695,
+                  0.06415062670502633
+                ],
+                "mean_est": -0.0010194682007900028
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.3001815801119551
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 6,
+                "rate": 0.03,
+                "ci": [
+                  0.011087455672203695,
+                  0.06415062670502633
+                ],
+                "mean_est": -0.0010194682007900028
+              },
+              "power": {
+                "B": 200,
+                "failures": 1,
+                "rejects_valid": 199,
+                "rate": 0.995,
+                "ci": [
+                  0.9724581015424416,
+                  0.9998734189719902
+                ],
+                "mean_est": 0.4032811578587233
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 200,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 240,
+          "analysable_trials": 4000,
+          "scheduled_trials": 4800,
+          "calibration_failures": 0,
+          "threshold": 2.8434378439521297,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 3,
+                "rate": 0.015,
+                "ci": [
+                  0.0031041076215550857,
+                  0.043208281917709736
+                ],
+                "mean_est": -0.006235674807673921
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 159,
+                "rate": 0.795,
+                "ci": [
+                  0.7323460792147148,
+                  0.8486894280044814
+                ],
+                "mean_est": 0.19620929230977677
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 3,
+                "rate": 0.015,
+                "ci": [
+                  0.0031041076215550857,
+                  0.043208281917709736
+                ],
+                "mean_est": -0.006235674807673921
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 198,
+                "rate": 0.99,
+                "ci": [
+                  0.9643453316027601,
+                  0.9987866509862524
+                ],
+                "mean_est": 0.2941210760081028
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 3,
+                "rate": 0.015,
+                "ci": [
+                  0.0031041076215550857,
+                  0.043208281917709736
+                ],
+                "mean_est": -0.006235674807673921
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.40287482335045754
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 200,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 240,
+          "analysable_trials": 8000,
+          "scheduled_trials": 9600,
+          "calibration_failures": 2,
+          "threshold": 2.698064837601625,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 2,
+                "rejects_valid": 11,
+                "rate": 0.065,
+                "ci": [
+                  0.03506070865698193,
+                  0.10858723650381785
+                ],
+                "mean_est": -0.0037241411683916065
+              },
+              "power": {
+                "B": 200,
+                "failures": 2,
+                "rejects_valid": 197,
+                "rate": 0.985,
+                "ci": [
+                  0.9567917180822902,
+                  0.9968958923784449
+                ],
+                "mean_est": 0.19990069225694318
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 2,
+                "rejects_valid": 11,
+                "rate": 0.065,
+                "ci": [
+                  0.03506070865698193,
+                  0.10858723650381785
+                ],
+                "mean_est": -0.0037241411683916065
+              },
+              "power": {
+                "B": 200,
+                "failures": 3,
+                "rejects_valid": 197,
+                "rate": 0.985,
+                "ci": [
+                  0.9567917180822902,
+                  0.9968958923784449
+                ],
+                "mean_est": 0.3066191101179324
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 2,
+                "rejects_valid": 11,
+                "rate": 0.065,
+                "ci": [
+                  0.03506070865698193,
+                  0.10858723650381785
+                ],
+                "mean_est": -0.0037241411683916065
+              },
+              "power": {
+                "B": 200,
+                "failures": 2,
+                "rejects_valid": 198,
+                "rate": 0.99,
+                "ci": [
+                  0.9643453316027601,
+                  0.9987866509862524
+                ],
+                "mean_est": 0.40007216674811763
+              },
+              "qualified": false
+            }
+          ]
+        }
+      ],
+      "shortlist": [
+        [
+          40,
+          40
+        ],
+        [
+          80,
+          20
+        ],
+        [
+          120,
+          40
+        ]
+      ],
+      "validation": [
+        {
+          "project": "MSC-APH-P02",
+          "n": 40,
+          "trials": 40,
+          "B": 10000,
+          "recruitment": 60,
+          "analysable_trials": 1600,
+          "scheduled_trials": 2400,
+          "calibration_failures": 0,
+          "threshold": 2.844177903002213,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 447,
+                "rate": 0.0447,
+                "ci": [
+                  0.04073297564393629,
+                  0.04893482913751559
+                ],
+                "mean_est": -0.0009685194549394966
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 4445,
+                "rate": 0.4445,
+                "ci": [
+                  0.43472809450746264,
+                  0.45430424594259416
+                ],
+                "mean_est": 0.19994260747165377
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 447,
+                "rate": 0.0447,
+                "ci": [
+                  0.04073297564393629,
+                  0.04893482913751559
+                ],
+                "mean_est": -0.0009685194549394966
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 7784,
+                "rate": 0.7784,
+                "ci": [
+                  0.7701293548093953,
+                  0.7865082042052073
+                ],
+                "mean_est": 0.2998782249649178
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 447,
+                "rate": 0.0447,
+                "ci": [
+                  0.04073297564393629,
+                  0.04893482913751559
+                ],
+                "mean_est": -0.0009685194549394966
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 9543,
+                "rate": 0.9543,
+                "ci": [
+                  0.9500226021087258,
+                  0.9583102258127358
+                ],
+                "mean_est": 0.3997275231115573
+              },
+              "qualified": true
+            },
+            {
+              "loss": 0.15,
+              "beta": 0.2,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 445,
+                "rate": 0.0445,
+                "ci": [
+                  0.04054168203386784,
+                  0.04872624949454777
+                ],
+                "mean_est": -0.0003030625283535968
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 3817,
+                "rate": 0.3817,
+                "ci": [
+                  0.37216402781087793,
+                  0.39130491748152546
+                ],
+                "mean_est": 0.19937013540848936
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0.15,
+              "beta": 0.3,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 445,
+                "rate": 0.0445,
+                "ci": [
+                  0.04054168203386784,
+                  0.04872624949454777
+                ],
+                "mean_est": -0.0003030625283535968
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 7085,
+                "rate": 0.7085,
+                "ci": [
+                  0.6994830651500126,
+                  0.7173953632954815
+                ],
+                "mean_est": 0.29949575530262257
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0.15,
+              "beta": 0.4,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 445,
+                "rate": 0.0445,
+                "ci": [
+                  0.04054168203386784,
+                  0.04872624949454777
+                ],
+                "mean_est": -0.0003030625283535968
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 9191,
+                "rate": 0.9191,
+                "ci": [
+                  0.9135826024174175,
+                  0.9243718356839673
+                ],
+                "mean_est": 0.40143707456869604
+              },
+              "qualified": true
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 80,
+          "trials": 20,
+          "B": 10000,
+          "recruitment": 100,
+          "analysable_trials": 1600,
+          "scheduled_trials": 2000,
+          "calibration_failures": 0,
+          "threshold": 2.7905431057246535,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 508,
+                "rate": 0.0508,
+                "ci": [
+                  0.04657748487790489,
+                  0.05528648435585006
+                ],
+                "mean_est": 0.000058684562193705634
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 4639,
+                "rate": 0.4639,
+                "ci": [
+                  0.4540874676687957,
+                  0.473733567684902
+                ],
+                "mean_est": 0.200523919527231
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 508,
+                "rate": 0.0508,
+                "ci": [
+                  0.04657748487790489,
+                  0.05528648435585006
+                ],
+                "mean_est": 0.000058684562193705634
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 7944,
+                "rate": 0.7944,
+                "ci": [
+                  0.7863438066290865,
+                  0.8022843785294209
+                ],
+                "mean_est": 0.30047041454629536
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 508,
+                "rate": 0.0508,
+                "ci": [
+                  0.04657748487790489,
+                  0.05528648435585006
+                ],
+                "mean_est": 0.000058684562193705634
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 9611,
+                "rate": 0.9611,
+                "ci": [
+                  0.9571235984786628,
+                  0.9648048892675584
+                ],
+                "mean_est": 0.4018542368598059
+              },
+              "qualified": true
+            },
+            {
+              "loss": 0.15,
+              "beta": 0.2,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 505,
+                "rate": 0.0505,
+                "ci": [
+                  0.04628962129584787,
+                  0.05497453533875435
+                ],
+                "mean_est": 0.00004973478461469654
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 3941,
+                "rate": 0.3941,
+                "ci": [
+                  0.3845045107516237,
+                  0.403757205336052
+                ],
+                "mean_est": 0.19794681578295567
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0.15,
+              "beta": 0.3,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 505,
+                "rate": 0.0505,
+                "ci": [
+                  0.04628962129584787,
+                  0.05497453533875435
+                ],
+                "mean_est": 0.00004973478461469654
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 7252,
+                "rate": 0.7252,
+                "ci": [
+                  0.7163357231018859,
+                  0.7339329505812479
+                ],
+                "mean_est": 0.30151768273029256
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0.15,
+              "beta": 0.4,
+              "alpha": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 505,
+                "rate": 0.0505,
+                "ci": [
+                  0.04628962129584787,
+                  0.05497453533875435
+                ],
+                "mean_est": 0.00004973478461469654
+              },
+              "power": {
+                "B": 10000,
+                "failures": 0,
+                "rejects_valid": 9265,
+                "rate": 0.9265,
+                "ci": [
+                  0.9212100971554469,
+                  0.9315398688920451
+                ],
+                "mean_est": 0.40093443506757037
+              },
+              "qualified": true
+            }
+          ]
+        },
+        {
+          "project": "MSC-APH-P02",
+          "n": 120,
+          "trials": 40,
+          "B": 10000,
+          "recruitment": 160,
+          "analysable_trials": 4800,
+          "scheduled_trials": 6400,
+          "calibration_failures": 5,
+          "threshold": 2.7556909707475263,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 10000,
+                "failures": 2,
+                "rejects_valid": 522,
+                "rate": 0.0524,
+                "ci": [
+                  0.04811345257466619,
+                  0.05694951908260849
+                ],
+                "mean_est": -0.000049463115183485495
+              },
+              "power": {
+                "B": 10000,
+                "failures": 2,
+                "rejects_valid": 8980,
+                "rate": 0.898,
+                "ci": [
+                  0.8919018096231908,
+                  0.9038652718244512
+                ],
+                "mean_est": 0.20059936170573395
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 10000,
+                "failures": 2,
+                "rejects_valid": 522,
+                "rate": 0.0524,
+                "ci": [
+                  0.04811345257466619,
+                  0.05694951908260849
+                ],
+                "mean_est": -0.000049463115183485495
+              },
+              "power": {
+                "B": 10000,
+                "failures": 3,
+                "rejects_valid": 9983,
+                "rate": 0.9983,
+                "ci": [
+                  0.9972795260861149,
+                  0.9990093852669568
+                ],
+                "mean_est": 0.30026288486435165
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 10000,
+                "failures": 2,
+                "rejects_valid": 522,
+                "rate": 0.0524,
+                "ci": [
+                  0.04811345257466619,
+                  0.05694951908260849
+                ],
+                "mean_est": -0.000049463115183485495
+              },
+              "power": {
+                "B": 10000,
+                "failures": 3,
+                "rejects_valid": 9996,
+                "rate": 0.9996,
+                "ci": [
+                  0.9989761607134344,
+                  0.9998910030519794
+                ],
+                "mean_est": 0.3999235989606188
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0.15,
+              "beta": 0.2,
+              "alpha": {
+                "B": 10000,
+                "failures": 2,
+                "rejects_valid": 489,
+                "rate": 0.0491,
+                "ci": [
+                  0.04494681925724446,
+                  0.05351821347433203
+                ],
+                "mean_est": -0.0009531387136924229
+              },
+              "power": {
+                "B": 10000,
+                "failures": 2,
+                "rejects_valid": 8446,
+                "rate": 0.8446,
+                "ci": [
+                  0.8373491383263978,
+                  0.8516495580339049
+                ],
+                "mean_est": 0.1996521543909258
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0.15,
+              "beta": 0.3,
+              "alpha": {
+                "B": 10000,
+                "failures": 2,
+                "rejects_valid": 489,
+                "rate": 0.0491,
+                "ci": [
+                  0.04494681925724446,
+                  0.05351821347433203
+                ],
+                "mean_est": -0.0009531387136924229
+              },
+              "power": {
+                "B": 10000,
+                "failures": 1,
+                "rejects_valid": 9941,
+                "rate": 0.9941,
+                "ci": [
+                  0.9923959446047147,
+                  0.9955057020621338
+                ],
+                "mean_est": 0.3005164615842574
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0.15,
+              "beta": 0.4,
+              "alpha": {
+                "B": 10000,
+                "failures": 2,
+                "rejects_valid": 489,
+                "rate": 0.0491,
+                "ci": [
+                  0.04494681925724446,
+                  0.05351821347433203
+                ],
+                "mean_est": -0.0009531387136924229
+              },
+              "power": {
+                "B": 10000,
+                "failures": 1,
+                "rejects_valid": 9999,
+                "rate": 0.9999,
+                "ci": [
+                  0.999442963002013,
+                  0.9999974682224367
+                ],
+                "mean_est": 0.399938660447342
+              },
+              "qualified": false
+            }
+          ]
+        }
+      ],
+      "frontiers": {
+        "0.2": [],
+        "0.3": [],
+        "0.4": [
+          {
+            "n": 40,
+            "trials": 40,
+            "recruitment": 60,
+            "pilot": 20,
+            "scheduled_trials": 2400,
+            "worst_power_lower": 0.9135826024174175
+          },
+          {
+            "n": 80,
+            "trials": 20,
+            "recruitment": 100,
+            "pilot": 20,
+            "scheduled_trials": 2000,
+            "worst_power_lower": 0.9212100971554469
+          }
+        ]
+      },
+      "complete": true
+    },
+    "MSC-AGN-P01": {
+      "designs": [
+        [
+          40,
+          20
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          60,
+          20
+        ],
+        [
+          60,
+          40
+        ],
+        [
+          80,
+          20
+        ],
+        [
+          80,
+          40
+        ],
+        [
+          100,
+          20
+        ],
+        [
+          100,
+          40
+        ],
+        [
+          120,
+          20
+        ],
+        [
+          120,
+          40
+        ],
+        [
+          160,
+          20
+        ],
+        [
+          160,
+          40
+        ],
+        [
+          200,
+          20
+        ],
+        [
+          200,
+          40
+        ]
+      ],
+      "screen": [
+        {
+          "project": "MSC-AGN-P01",
+          "n": 40,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 60,
+          "analysable_trials": 800,
+          "scheduled_trials": 1200,
+          "calibration_failures": 0,
+          "threshold": 3.5696533756672335,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 6,
+                "rate": 0.03,
+                "ci": [
+                  0.011087455672203695,
+                  0.06415062670502633
+                ],
+                "mean_est": 0.02907498096691218
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 27,
+                "rate": 0.135,
+                "ci": [
+                  0.09088710175486887,
+                  0.19030917268339848
+                ],
+                "mean_est": 0.212782050952815
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 6,
+                "rate": 0.03,
+                "ci": [
+                  0.011087455672203695,
+                  0.06415062670502633
+                ],
+                "mean_est": 0.02907498096691218
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 56,
+                "rate": 0.28,
+                "ci": [
+                  0.21896115567003246,
+                  0.34768873720460824
+                ],
+                "mean_est": 0.2883291087160175
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 6,
+                "rate": 0.03,
+                "ci": [
+                  0.011087455672203695,
+                  0.06415062670502633
+                ],
+                "mean_est": 0.02907498096691218
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 106,
+                "rate": 0.53,
+                "ci": [
+                  0.45833050041147483,
+                  0.6007670588028863
+                ],
+                "mean_est": 0.39422089117569553
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-AGN-P01",
+          "n": 40,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 60,
+          "analysable_trials": 1600,
+          "scheduled_trials": 2400,
+          "calibration_failures": 0,
+          "threshold": 2.474891041997425,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 15,
+                "rate": 0.075,
+                "ci": [
+                  0.042582803737036705,
+                  0.1206842253996612
+                ],
+                "mean_est": -0.009015165691640955
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 96,
+                "rate": 0.48,
+                "ci": [
+                  0.40901399963800616,
+                  0.551587601339426
+                ],
+                "mean_est": 0.18703348813676215
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 15,
+                "rate": 0.075,
+                "ci": [
+                  0.042582803737036705,
+                  0.1206842253996612
+                ],
+                "mean_est": -0.009015165691640955
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 165,
+                "rate": 0.825,
+                "ci": [
+                  0.7651160293697895,
+                  0.8749755892262986
+                ],
+                "mean_est": 0.29209007224553996
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 15,
+                "rate": 0.075,
+                "ci": [
+                  0.042582803737036705,
+                  0.1206842253996612
+                ],
+                "mean_est": -0.009015165691640955
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 194,
+                "rate": 0.97,
+                "ci": [
+                  0.9358493732949736,
+                  0.9889125443277963
+                ],
+                "mean_est": 0.3794333805274016
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-AGN-P01",
+          "n": 60,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 80,
+          "analysable_trials": 1200,
+          "scheduled_trials": 1600,
+          "calibration_failures": 0,
+          "threshold": 2.607600001061598,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 18,
+                "rate": 0.09,
+                "ci": [
+                  0.05421425445606032,
+                  0.13850820847379622
+                ],
+                "mean_est": 0.01004840905170171
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 79,
+                "rate": 0.395,
+                "ci": [
+                  0.3267649918048944,
+                  0.4663964280265184
+                ],
+                "mean_est": 0.19855485848900606
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 18,
+                "rate": 0.09,
+                "ci": [
+                  0.05421425445606032,
+                  0.13850820847379622
+                ],
+                "mean_est": 0.01004840905170171
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 137,
+                "rate": 0.685,
+                "ci": [
+                  0.6157223022745729,
+                  0.7486946743454816
+                ],
+                "mean_est": 0.29317972029236183
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 18,
+                "rate": 0.09,
+                "ci": [
+                  0.05421425445606032,
+                  0.13850820847379622
+                ],
+                "mean_est": 0.01004840905170171
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 180,
+                "rate": 0.9,
+                "ci": [
+                  0.8497872121322442,
+                  0.937840633745934
+                ],
+                "mean_est": 0.38049653362783853
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-AGN-P01",
+          "n": 60,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 80,
+          "analysable_trials": 2400,
+          "scheduled_trials": 3200,
+          "calibration_failures": 0,
+          "threshold": 3.1439291331585584,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 1,
+                "rate": 0.005,
+                "ci": [
+                  0.0001265810280094039,
+                  0.027541898457558396
+                ],
+                "mean_est": -0.00548920793264857
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 102,
+                "rate": 0.51,
+                "ci": [
+                  0.43852172256215727,
+                  0.5811774847945708
+                ],
+                "mean_est": 0.19209367809510794
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 1,
+                "rate": 0.005,
+                "ci": [
+                  0.0001265810280094039,
+                  0.027541898457558396
+                ],
+                "mean_est": -0.00548920793264857
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 167,
+                "rate": 0.835,
+                "ci": [
+                  0.7761565322881794,
+                  0.8836168800418922
+                ],
+                "mean_est": 0.2840277602740733
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 1,
+                "rate": 0.005,
+                "ci": [
+                  0.0001265810280094039,
+                  0.027541898457558396
+                ],
+                "mean_est": -0.00548920793264857
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 198,
+                "rate": 0.99,
+                "ci": [
+                  0.9643453316027601,
+                  0.9987866509862524
+                ],
+                "mean_est": 0.379872568313493
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-AGN-P01",
+          "n": 80,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 100,
+          "analysable_trials": 1600,
+          "scheduled_trials": 2000,
+          "calibration_failures": 0,
+          "threshold": 2.957334577157948,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 9,
+                "rate": 0.045,
+                "ci": [
+                  0.020780422227004356,
+                  0.08370268807585411
+                ],
+                "mean_est": 0.006584378217321908
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 92,
+                "rate": 0.46,
+                "ci": [
+                  0.3894794300294833,
+                  0.5317238980080559
+                ],
+                "mean_est": 0.19923567088371294
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 9,
+                "rate": 0.045,
+                "ci": [
+                  0.020780422227004356,
+                  0.08370268807585411
+                ],
+                "mean_est": 0.006584378217321908
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 146,
+                "rate": 0.73,
+                "ci": [
+                  0.6628474093124982,
+                  0.7901966625338556
+                ],
+                "mean_est": 0.28910533554141454
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 9,
+                "rate": 0.045,
+                "ci": [
+                  0.020780422227004356,
+                  0.08370268807585411
+                ],
+                "mean_est": 0.006584378217321908
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 190,
+                "rate": 0.95,
+                "ci": [
+                  0.9099724622984412,
+                  0.9757658345278917
+                ],
+                "mean_est": 0.37867306024244873
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-AGN-P01",
+          "n": 80,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 100,
+          "analysable_trials": 3200,
+          "scheduled_trials": 4000,
+          "calibration_failures": 0,
+          "threshold": 2.780718986780583,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 8,
+                "rate": 0.04,
+                "ci": [
+                  0.01742480899482101,
+                  0.07729196822601594
+                ],
+                "mean_est": 0.0018626191924077217
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 159,
+                "rate": 0.795,
+                "ci": [
+                  0.7323460792147148,
+                  0.8486894280044814
+                ],
+                "mean_est": 0.20598176989524933
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 8,
+                "rate": 0.04,
+                "ci": [
+                  0.01742480899482101,
+                  0.07729196822601594
+                ],
+                "mean_est": 0.0018626191924077217
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 191,
+                "rate": 0.955,
+                "ci": [
+                  0.9162973119241459,
+                  0.9792195777729956
+                ],
+                "mean_est": 0.2904468035314085
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 8,
+                "rate": 0.04,
+                "ci": [
+                  0.01742480899482101,
+                  0.07729196822601594
+                ],
+                "mean_est": 0.0018626191924077217
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.38774241290536465
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-AGN-P01",
+          "n": 100,
+          "trials": 20,
+          "B": 200,
+          "recruitment": 120,
+          "analysable_trials": 2000,
+          "scheduled_trials": 2400,
+          "calibration_failures": 0,
+          "threshold": 3.014590724550053,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 7,
+                "rate": 0.035,
+                "ci": [
+                  0.01418552589838592,
+                  0.07078099835095461
+                ],
+                "mean_est": -0.003441121196377751
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 103,
+                "rate": 0.515,
+                "ci": [
+                  0.443463635749187,
+                  0.5860851703849727
+                ],
+                "mean_est": 0.20348246042559395
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 7,
+                "rate": 0.035,
+                "ci": [
+                  0.01418552589838592,
+                  0.07078099835095461
+                ],
+                "mean_est": -0.003441121196377751
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 166,
+                "rate": 0.83,
+                "ci": [
+                  0.7706283996061012,
+                  0.8793043767639864
+                ],
+                "mean_est": 0.2893988949633871
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 7,
+                "rate": 0.035,
+                "ci": [
+                  0.01418552589838592,
+                  0.07078099835095461
+                ],
+                "mean_est": -0.003441121196377751
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 196,
+                "rate": 0.98,
+                "ci": [
+                  0.9495863909101038,
+                  0.9945244341204436
+                ],
+                "mean_est": 0.38597892074069834
+              },
+              "qualified": false
+            }
+          ]
+        },
+        {
+          "project": "MSC-AGN-P01",
+          "n": 100,
+          "trials": 40,
+          "B": 200,
+          "recruitment": 120,
+          "analysable_trials": 4000,
+          "scheduled_trials": 4800,
+          "calibration_failures": 0,
+          "threshold": 2.827479799803876,
+          "conditions": [
+            {
+              "loss": 0,
+              "beta": 0.2,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 9,
+                "rate": 0.045,
+                "ci": [
+                  0.020780422227004356,
+                  0.08370268807585411
+                ],
+                "mean_est": -0.0037900019227279707
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 167,
+                "rate": 0.835,
+                "ci": [
+                  0.7761565322881794,
+                  0.8836168800418922
+                ],
+                "mean_est": 0.19340623750985914
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.3,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 9,
+                "rate": 0.045,
+                "ci": [
+                  0.020780422227004356,
+                  0.08370268807585411
+                ],
+                "mean_est": -0.0037900019227279707
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 197,
+                "rate": 0.985,
+                "ci": [
+                  0.9567917180822902,
+                  0.9968958923784449
+                ],
+                "mean_est": 0.2939676718536744
+              },
+              "qualified": false
+            },
+            {
+              "loss": 0,
+              "beta": 0.4,
+              "alpha": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 9,
+                "rate": 0.045,
+                "ci": [
+                  0.020780422227004356,
+                  0.08370268807585411
+                ],
+                "mean_est": -0.0037900019227279707
+              },
+              "power": {
+                "B": 200,
+                "failures": 0,
+                "rejects_valid": 200,
+                "rate": 1,
+                "ci": [
+                  0.9817246596448512,
+                  1
+                ],
+                "mean_est": 0.38310386124980567
+              },
+              "qualified": false
+            }
+          ]
+        }
+      ],
+      "shortlist": [],
+      "validation": [],
+      "frontiers": {},
+      "complete": false
+    }
+  },
+  "portfolio": {},
+  "checkpoint_config": {
+    "baseline": "75608fa31e4dddde623abc09f8acf7230034a0fdd137332cce10f77e9e8ddff2",
+    "code": "30a911f4b405cd05288590c2273cdf36b64b5bd1de263ee93a35cec411a9485c",
+    "generator": "11049856554f7d8cb14238c24b1eca4bcdd48a23142395eb33f1ca2962e3d478",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "seed": 20261220,
+    "statsmodels": "0.14.5"
+  }
+}
