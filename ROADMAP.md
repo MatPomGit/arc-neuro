@@ -10,7 +10,7 @@ Wydawanie pakietów `app-*`/`lib-*` nie jest warunkiem utworzenia tego programu;
 
 ## ADHD
 
-Plany i dowody poszczególnych manuskryptów w ich ROADMAP.md. Wspólna etyka i ochrona danych: [#45](https://github.com/MatPomGit/arc-neuro/issues/45). Poniższe wymagania programu nie tworzą osobnej kolejki.
+Plany i dowody poszczególnych manuskryptów w ich article.yaml (roadmap, evidence). Wspólna etyka i ochrona danych: [#45](https://github.com/MatPomGit/arc-neuro/issues/45). Poniższe wymagania programu nie tworzą osobnej kolejki.
 
 - methods and evidence review manuscripts: Prepare S02, R01 and R02 for publication with schema conformance, reproducibility, independent screening and evidence limitations; no submission without approval.
 - manuscript submission readiness: Audit manuscript evidence, methods, references, reporting and target journal requirements; do not claim empirical outcomes without verified data.

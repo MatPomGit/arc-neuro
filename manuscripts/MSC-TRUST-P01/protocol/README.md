@@ -1,6 +1,6 @@
 # T03: bank rozwojowy i procedura QA 0.1.0
 
-2026-12-13. Właściciel naukowy: Mateusz Pomianek. Wyłącznie offline QA, bez uczestników. Kanoniczny bank i generator: [qa.py](qa.py). Nie jest to finalny bank, aplikacja eksperymentalna ani walidacja aparatury. Protokół nadrzędny: [study.md](../study.md).
+2026-12-13. Właściciel naukowy: Mateusz Pomianek. Wyłącznie offline QA, bez uczestników. Kanoniczny bank i generator: [qa.py](qa.py). Nie jest to finalny bank, aplikacja eksperymentalna ani walidacja aparatury. Protokół nadrzędny: [article.yaml](../article.yaml).
 
 ## Bank i wspólny format
 

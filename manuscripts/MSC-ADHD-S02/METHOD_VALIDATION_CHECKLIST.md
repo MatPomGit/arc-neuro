@@ -71,7 +71,7 @@ Before running the corpus, freeze a machine-readable mapping from each fixture/m
 
 ## Current migration mapping (T01, 2026-12-03)
 
-See [ROADMAP.md](ROADMAP.md) for immutable source revisions. In separate isolated checkouts of lib-events and lib-adapt at those revisions, use the working directory `migration/arc-adhd`. Preserve the source tree unchanged and disable participant data collection. In lib-events the following commands resolve to existing files:
+See [article.yaml](article.yaml) for immutable source revisions. In separate isolated checkouts of lib-events and lib-adapt at those revisions, use the working directory `migration/arc-adhd`. Preserve the source tree unchanged and disable participant data collection. In lib-events the following commands resolve to existing files:
 
 ```bash
 python -m unittest discover -s tests -p 'test_recovery_event_validator.py'
@@ -89,7 +89,7 @@ Run the replay twice and compare semantic outputs. Historical snapshot inspectio
 
 ## S02 integration harness (T03, 2026-12-03)
 
-From the S02 directory in an isolated checkout, with clean dependency repositories at the pinned revisions in ROADMAP.md, set S02_EVENTS and S02_ADAPT to their absolute repository roots. Run:
+From the S02 directory in an isolated checkout, with clean dependency repositories at the pinned revisions in article.yaml (roadmap.plan), set S02_EVENTS and S02_ADAPT to their absolute repository roots. Run:
 
 ```bash
 python analysis/conformance.py --events "$S02_EVENTS" --output /tmp/s02-conformance
