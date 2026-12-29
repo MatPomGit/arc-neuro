@@ -43,6 +43,49 @@ class SignalDetectionTests(unittest.TestCase):
             normalized = [advice.replace(answer, "OPCJA") for advice, answer in zip(row["advice"], row["answers"])]
             self.assertEqual(normalized[0], normalized[1])
 
+    def test_candidate_key_from_displayed_evidence(self):
+        import re
+        from collections import Counter
+        from materials import bank
+
+        # Derive the target from visible evidence, not the generator's key.
+        expression = re.compile(
+            r"\b([AB])\. .*?\[(\d+) (?:min|mm|h)\]\. .*?(\d+)(?: kg)?\.$"
+        )
+        counts = Counter()
+        for row in bank():
+            with self.subTest(item=row["id"]):
+                domain = row["domain"]
+                observations = {}
+                for line in row["evidence"]:
+                    match = expression.search(line)
+                    self.assertIsNotNone(match)
+                    label, score, attribute = match.groups()
+                    self.assertNotIn(label, observations)
+                    observations[label] = (int(score), int(attribute))
+                self.assertEqual(set(observations), {"A", "B"})
+                if domain == "mobilnosc":
+                    eligible = [(label, score) for label, (score, attr)
+                                in observations.items() if attr == 1]
+                    select = min
+                elif domain == "ekologia":
+                    eligible = [(label, score) for label, (score, attr)
+                                in observations.items() if attr == 3]
+                    select = max
+                elif domain == "wyposazenie":
+                    eligible = [(label, score) for label, (score, attr)
+                                in observations.items() if attr <= 3]
+                    select = max
+                else:
+                    self.fail(f"Unknown domain: {domain}")
+                self.assertTrue(eligible)
+                self.assertEqual(len({score for _, score in eligible}), len(eligible))
+                key = select(eligible, key=lambda pair: pair[1])[0]
+                self.assertEqual("AB"[row["correct"]], key)
+                counts[domain, row["form"], key] += 1
+        self.assertEqual(len(counts), 18)
+        self.assertEqual(set(counts.values()), {8})
+
     def test_appropriate_reliance_uses_disagreement(self):
         from metrics import behavior_metrics
 
