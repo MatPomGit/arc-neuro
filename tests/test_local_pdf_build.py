@@ -108,7 +108,7 @@ class LocalPDFTests(unittest.TestCase):
         self.assertFalse((second / (second.name + ".pdf")).exists())
         self.assertEqual(list((self.root / "build").iterdir()), [])
 
-    def test_one_success_one_failure_preserves_both_old_pdfs(self):
+    def test_one_success_one_failure_updates_only_success(self):
         for p in self.papers:
             (p / (p.name + ".pdf")).write_bytes(b"previous")
         def build(command, **kwargs):
@@ -118,6 +118,37 @@ class LocalPDFTests(unittest.TestCase):
         with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
              patch("compile_manuscripts.subprocess.run", side_effect=build):
             self.assertTrue(compile_all(self.root, in_place=True))
+        first, second = self.papers
+        self.assertTrue((first / (first.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
+        self.assertEqual((second / (second.name + ".pdf")).read_bytes(), b"previous")
+
+    def test_partial_staging_copy_never_replaces_previous_pdf(self):
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"previous")
+        first, second = self.papers
+        copyfile = shutil.copyfile
+        def copy(src, dst):
+            if Path(dst).parent.name == "export" and Path(dst).name == first.name + ".pdf":
+                Path(dst).write_bytes(b"partial")
+                raise OSError("copy failed")
+            return copyfile(src, dst)
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=self.fake_build), \
+             patch("compile_manuscripts.shutil.copyfile", side_effect=copy):
+            self.assertTrue(compile_all(self.root, in_place=True))
+        self.assertEqual((first / (first.name + ".pdf")).read_bytes(), b"previous")
+        self.assertTrue((second / (second.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
+
+    def test_catalog_mismatch_and_malformed_catalog_preserve_all(self):
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"previous")
+        catalog = self.root / "manuscripts/catalog.json"
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run") as run:
+            for content in ('{"papers":[{"id":"MSC-TEST-P01"}]}', '{"papers":[{}]}', 'bad-json'):
+                catalog.write_text(content)
+                self.assertTrue(compile_all(self.root, in_place=True))
+                run.assert_not_called()
         for p in self.papers:
             self.assertEqual((p / (p.name + ".pdf")).read_bytes(), b"previous")
 
@@ -133,16 +164,20 @@ class LocalPDFTests(unittest.TestCase):
             self.assertTrue(compile_all(self.root, in_place=True))
         self.assertFalse(any((p / (p.name + ".pdf")).exists() for p in self.papers))
 
-    def test_output_symlink_rejected_before_compilation(self):
+    def test_output_symlink_rejected_without_blocking_healthy_file(self):
         p = self.papers[0]
         target = self.root / "external.pdf"
         target.write_bytes(b"untouched")
         (p / (p.name + ".pdf")).symlink_to(target)
         with patch("compile_manuscripts.shutil.which", return_value="/fake/pdflatex"), \
-             patch("compile_manuscripts.subprocess.run") as run:
+             patch("compile_manuscripts.subprocess.run", side_effect=self.fake_build) as run:
             self.assertTrue(compile_all(self.root, in_place=True))
-            run.assert_not_called()
+            run.assert_called_once()
+            self.assertEqual(run.call_args.kwargs["cwd"], self.papers[1])
         self.assertEqual(target.read_bytes(), b"untouched")
+        self.assertTrue((p / (p.name + ".pdf")).is_symlink())
+        second = self.papers[1]
+        self.assertTrue((second / (second.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
 
     def test_latexmk_windows_crash_falls_back_to_direct_build(self):
         def build(command, **kwargs):
@@ -180,7 +215,7 @@ class LocalPDFTests(unittest.TestCase):
         self.assertEqual(set(p.name for p in first.glob("*.pdf")),
                          {first.name + ".pdf", "figure.pdf"})
 
-    def test_submission_failure_preserves_main_pdfs(self):
+    def test_submission_failure_reports_error_and_updates_successful_main_pdfs(self):
         first = self.papers[0]
         (first / "title_page.tex").write_text(r"\documentclass{article}")
         for p in self.papers:
@@ -194,7 +229,7 @@ class LocalPDFTests(unittest.TestCase):
             self.assertTrue(any("title_page.tex" in err for err in
                                 compile_all(self.root, in_place=True)))
         for p in self.papers:
-            self.assertEqual((p / (p.name + ".pdf")).read_bytes(), b"previous")
+            self.assertTrue((p / (p.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
 
     def test_launcher_is_executable_and_has_valid_shell_syntax(self):
         if os.name == "nt":
@@ -305,8 +340,9 @@ class RealTeXExportTests(unittest.TestCase):
                 r"\ref{missing}\end{document}")
             errors = compile_all(root, in_place=True)
             self.assertTrue(any(cited.name in error for error in errors), errors)
+            self.assertEqual((cited / (cited.name + ".pdf")).read_bytes(), after[cited])
+            self.assertTrue((plain / (plain.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
             for p in (plain, cited):
-                self.assertEqual((p / (p.name + ".pdf")).read_bytes(), after[p])
                 self.assertEqual(set(before[p]), {f.name for f in p.iterdir()})
 
 

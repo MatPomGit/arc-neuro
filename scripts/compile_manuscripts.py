@@ -91,26 +91,35 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
     except OSError as exc:
         return [f"Cannot create isolated PDF build directory: {exc}"]
     with run_directory as tmp:
-        catalog = json.loads((root / "manuscripts/catalog.json").read_text(encoding="utf-8"))
-        expected = {p["id"] for p in catalog["papers"]}
+        try:
+            catalog = json.loads((root / "manuscripts/catalog.json").read_text(encoding="utf-8"))
+            records = catalog["papers"]
+            if not isinstance(records, list) or not all(
+                isinstance(p, dict) and isinstance(p.get("id"), str) for p in records
+            ):
+                raise ValueError("Invalid paper records")
+            expected = {p["id"] for p in records}
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            return [f"Invalid manuscript catalog: {exc}"]
         files = sorted((root / "manuscripts").glob("MSC-*/main.tex"))
         actual = {src.parent.name for src in files}
-        if actual != expected or len(expected) != len(catalog["papers"]):
+        if actual != expected or len(expected) != len(records):
             errors.append(f"Catalog mismatch: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}")
-        if in_place:
-            for src in files:
-                output = src.parent / (src.parent.name + '.pdf')
-                if output.is_symlink() or (output.exists() and not output.is_file()):
-                    errors.append(f'{output.relative_to(root)}: unsafe output path')
-            if errors:
+            if in_place:
                 return errors
         staging = Path(tmp) / "export"
         staging.mkdir()
+        staged_ids = set()
         # Check optional submission wrappers without adding them to the manuscript catalog or exports.
         submission_sources = [src.parent / name for src in files for name in SUBMISSION_SOURCES
                               if (src.parent / name).exists() or (src.parent / name).is_symlink()]
         for src in [*files, *submission_sources]:
             rel = src.relative_to(root).as_posix()
+            if in_place and src.name == "main.tex":
+                output = src.parent / (src.parent.name + ".pdf")
+                if output.is_symlink() or (output.exists() and not output.is_file()):
+                    errors.append(f"{output.relative_to(root)}: unsafe output path")
+                    continue
             dest = Path(tmp) / src.parent.name
             if src.name != "main.tex":
                 dest = dest / src.stem
@@ -164,21 +173,26 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 else:
                     if src.name == "main.tex" and (pdf_dir is not None or in_place):
                         shutil.copyfile(pdf, staging / (src.parent.name + ".pdf"))
+                        staged_ids.add(src.parent.name)
                     print(f"PASS PDF: {rel}")
             except (subprocess.TimeoutExpired, OSError) as exc:
                 errors.append(f"{rel}: {type(exc).__name__}")
         if not errors and pdf_dir is not None:
             shutil.copytree(staging, pdf_dir)
-        if not errors and in_place:
+        if in_place:
             for src in files:
                 output = src.parent / (src.parent.name + '.pdf')
+                candidate_source = staging / output.name
+                if src.parent.name not in staged_ids:
+                    continue
                 try:
-                    if src.parent.is_symlink() or output.is_symlink():
+                    if (src.parent.is_symlink() or output.is_symlink()
+                            or (output.exists() and not output.is_file())):
                         raise OSError('Unsafe output path')
                     # Stage on the destination filesystem for an atomic replacement.
                     with tempfile.TemporaryDirectory(prefix='.arc-pdf-', dir=src.parent) as local:
                         candidate = Path(local) / output.name
-                        shutil.copyfile(staging / output.name, candidate)
+                        shutil.copyfile(candidate_source, candidate)
                         candidate.replace(output)
                     print(f'SAVED PDF: {output.relative_to(root)}')
                 except OSError as exc:

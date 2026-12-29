@@ -19,7 +19,7 @@ Na Windows uruchom `build-pdfs.bat` dwuklikiem lub w terminalu:
 .\build-pdfs.bat
 ```
 
-Launcher kompiluje wszystkie manuskrypty w osobnym katalogu roboczym pod `build/`. Po poprawnej kompilacji całego zbioru zapisuje każdy PDF obok jego źródła jako `<MSC-ID>.pdf`, zastępując poprzedni plik atomowo. Nie zmienia wersjonowanych PDF-ów z dodatkowym sufiksem. Równoważne polecenie bez launchera:
+Launcher kompiluje wszystkie manuskrypty w osobnym katalogu roboczym pod `build/`. Każdy poprawnie skompilowany główny PDF zapisuje obok jego źródła jako `<MSC-ID>.pdf`, atomowo zastępując poprzedni plik. Błędy innych manuskryptów lub plików zgłoszeniowych nie blokują tej podmiany. Nie zmienia wersjonowanych PDF-ów z dodatkowym sufiksem. Równoważne polecenie bez launchera:
 
 ```powershell
 python scripts\compile_manuscripts.py --in-place
@@ -35,6 +35,6 @@ Wymagania: Python 3.10 lub nowszy, `pdflatex`, `latexmk` i dla manuskryptów z b
 
 Kompilowane są wszystkie katalogowe pliki `manuscripts/MSC-*/main.tex`. `latexmk` rozwiązuje odwołania i cytowania; przy awarii MiKTeX/Windows, komunikacie `Corrupted regexp opcode` lub kodzie 4294967295 skrypt przełącza się na bezpośrednią sekwencję `pdflatex -> biber -> pdflatex`. Niezdefiniowane odwołania i cytowania blokują eksport.
 
-Domyślne uruchomienie pozostawia PDF-y w katalogu tymczasowym i nie tworzy docelowych plików. Przy `--pdf-dir` eksportem jest nowy bezpośredni katalog pod `build/` z plikami `<MSC-ID>.pdf`. Przy `--in-place` kompilacja korzysta z nowego izolowanego katalogu `build/arc-neuro-pdf-*`. Po pomyślnej kompilacji całego zbioru każdy plik docelowy jest zastępowany atomowo. Błąd kompilacji pozostawia poprzednie PDF-y bez zmian; błąd zapisu może pozostawić część plików zastąpionych. Katalog roboczy i pliki pomocnicze są usuwane. Lokalny eksport nie publikuje dokumentów w Pages ani nie zmienia ich statusu naukowego.
+Domyślne uruchomienie pozostawia PDF-y w katalogu tymczasowym i nie tworzy docelowych plików. Przy `--pdf-dir` eksportem jest nowy bezpośredni katalog pod `build/` z plikami `<MSC-ID>.pdf`. Przy `--in-place` kompilacja korzysta z nowego izolowanego katalogu `build/arc-neuro-pdf-*`. Każdy poprawnie skompilowany główny plik docelowy jest zastępowany atomowo. Błąd kompilacji lub zapisu pozostawia poprzedni PDF danego manuskryptu bez zmian, a pozostałe poprawne PDF-y są aktualizowane. Niespójny katalog publikacji blokuje podmianę wszystkich plików. Każdy błąd skutkuje niezerowym kodem zakończenia. Katalog roboczy i pliki pomocnicze są usuwane. Lokalny eksport nie publikuje dokumentów w Pages ani nie zmienia ich statusu naukowego.
 
 Na systemach z powłoką POSIX użyj launchera `./build-pdfs.sh`; on również wywołuje tryb `--in-place`.
