@@ -1,0 +1,297 @@
+schema_version: 1
+metadata:
+  id: MSC-AAL-P06
+  title: Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AAL-P06/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AAL-P06/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AAL-P06 — Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `NEW_UNVERIFIED_IDEA`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Strategia publikacyjna
+
+  [Szczegółowa analiza czasopism](article.yaml) (22.11.2026): **International Journal of Human-Computer Studies** (140 pkt w wykazie 2024) jako cel główny, **Applied Ergonomics** (140 pkt) jako alternatywa oraz **International Journal of Medical Informatics** (140 pkt) jako opcja wymagająca walidacji w środowisku opieki. Projekt wymaga rozdzielenia decyzji o eskalacji, obciążenia opiekuna i autonomii osoby objętej opieką.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AAL-P06
+    study_type: empirical
+    research_question: Czy jawne uzasadnienie alarmu zwiększa trafność eskalacji, a możliwość potwierdzenia przekazania alarmu zwiększa poczucie kontroli użytkownika?
+    hypotheses:
+    - id: H1
+      statement: W próbach z alarmem wymagającym interwencji jawne uzasadnienie zwiększy prawdopodobieństwo trafnej eskalacji w porównaniu z ogólnym komunikatem o tym samym priorytecie.
+      status: proposed
+    - id: H2
+      statement: W scenariuszach niewymagających natychmiastowej reakcji możliwość samodzielnego potwierdzenia przekazania alarmu zwiększy ocenę kontroli użytkownika względem przekazania automatycznego.
+      status: proposed
+    design:
+      type: 'H1: wewnątrzuczestnikowe losowanie wersji komunikatu, komplementarne listy i losowa kolejność; priorytet i opisany koszt przerwania różnicowane niezależnie w banku rozwojowym. H2: odrębna randomizacja międzygrupowa, niepilne scenariusze i symulowane przekazanie po 60 s.'
+      unit_of_analysis: Próba alarmowa z efektami uczestnika i scenariusza.
+      population: 'H1: pełnoletni opiekunowie nieformalni osób starszych mieszkających w domu, proponowane minimum trzy miesiące regularnej opieki. H2: osoby 65+ mieszkające poza placówką całodobową, zdolne do świadomej zgody i wykonania zadania po instruktażu.'
+      sample_size: null
+    outcomes:
+      primary:
+        name: Trafna eskalacja
+        unit: różnica prawdopodobieństw
+        definition: Różnica prawdopodobieństw trafnej eskalacji alarmów wymagających interwencji dla uzasadnienia jawnego wobec ogólnego.
+      secondary:
+      - name: Deklarowane obciążenie opiekuna
+        unit: 0–100
+        definition: 'Proponowany Raw NASA-TLX: nieważona średnia sześciu kompletnych ocen po całym mieszanym bloku H1; chwilowe obciążenie opisowe, nie kontrast wersji. Wybrano do oceny niezależny przekład RTLX 0.1.0 z oryginału NASA; nie jest zwalidowaną wersją polską.'
+      - name: Zbędne eskalacje
+        unit: odsetek
+        definition: Odsetek eskalacji w ocenialnych próbach S=0 osobno według A; pełne przydzielone mianowniki i braki raportowane; brak decyzji nie jest Y=0.
+      - name: Ocena kontroli użytkownika
+        unit: 1–5
+        definition: 'Proponowana autorska SPKP-3: średnia trzech kompletnych ocen po bloku H2, postrzegana kontrola przekazania. Niezwalidowana; test wiedzy o regule odrębny.'
+    analysis:
+      methods:
+      - Wybrano projektowo równoważony estymator komórkowy RD dla finalnego banku, klastrowy CI t w stratach list; GLMM jako analiza wrażliwości. H1 jedyny pierwszorzędowy; H2 test wtórny po dodatnim istotnym H1 i kwalifikacji SPKP-3.
+      - Raport pełnych mianowników, granic skrajnych i przesunięć logitu MNAR; przed zamrożeniem walidacja reguł i niepewności. Warunkowo H1 N=160 (RD 0,10), H2 N=320 (0,4 punktu); dwa niezależne pilotaże po 20, razem 520. Finalne N pozostaje niezatwierdzone.
+      validation: 'Niezależny panel przed badaniem: minimum pięć kompletnych ocen, co najmniej 80% zgodności tak/nie z niejednoznacznością w mianowniku; ocena treści, równoważności i niepilności. Publiczny bank rozwojowy nie jest finalnym materiałem. Szczegóły: protocol/scenarios.md. Wymagane zgody; ocen nie przeprowadzono. Pomiar: protocol/measurement.md; prawa i polski formularz RTLX do sprawdzenia, autorskie pozycje SPKP-3 i Z1 do oceny treści i wywiadów poznawczych. Z1 (1–5) wyłącznie eksploracyjny, osobno H1/H2; TIAS/S-TIAS odroczone.'
+  description: |
+    # MSC-AAL-P06 — Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL
+
+    **Program:** `arc-neuro` · **obszar:** `autonomy-social-hci` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_UNVERIFIED_IDEA`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL.
+
+    - **Proponowany wynik główny:** Różnica prawdopodobieństw trafnej eskalacji alarmów wymagających interwencji dla jawnego uzasadnienia wobec ogólnego komunikatu o tym samym priorytecie (H1). Jednostką analizy jest próba alarmowa. Formalny opis znajduje się w [study.yaml](article.yaml).
+    - **Proponowane wyniki drugorzędowe:** deklarowane obciążenie opiekuna po bloku alarmów, odsetek zbędnych eskalacji oraz ocena kontroli użytkownika (H2). Wybrano narzędzia projektowo; wymagają oceny treści i pilotażu, a szczegółowe reguły pozostają niezamrożone.
+    - **Zakres i odrębność:** T1: dokumentacyjne GO, z ograniczeniami opisanymi w roadmapie.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-AAL-P02`, `MSC-AAL-P03`.
+
+    ## Stanowisko badawcze
+
+    **`ST-06`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-carehome`** (`APP-ARC-09`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`, `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`, `app-carehome`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+
+    ## T2: projekt procedury (E1, 2026-12-03)
+
+    Projekt prospektywny do odbioru metodologicznego, bez zamrożenia protokołu. H1 i H2 pozostają odrębnymi kontrastami.
+
+    ### Populacje i warunki
+
+    H1: pełnoletni opiekunowie nieformalni osób starszych mieszkających w domu, z doświadczeniem regularnej opieki; proponowane minimum trzy miesiące. H2: osoby w wieku co najmniej 65 lat mieszkające poza placówką całodobową, zdolne do świadomej zgody i wykonania zadania po dostępnościowym instruktażu. Nie wymagać wcześniejszego używania AAL. Rekrutacja, kryteria szczegółowe i liczebność pozostają do zatwierdzenia. Nie zastępować populacji studentami bez zmiany zakresu wnioskowania.
+
+    H1: losowanie wersji komunikatu wewnątrz uczestnika, z równoważeniem scenariuszy między uczestnikami; ten sam scenariusz prezentowany danej osobie tylko raz. Priorytet, koszt przerwania i referencyjna potrzeba interwencji są osobnymi cechami. Planować zrównoważone kombinacje, o ile panel potwierdzi ich realizm; nie wymuszać klinicznie niewiarygodnych kombinacji. Jawne uzasadnienie łączy obserwacje z powodem alarmu, komunikat ogólny zachowuje te same obserwacje, priorytet i brak dodatkowej rekomendacji. Dopasować długość, czytelność, układ i czas ekspozycji. Decyzja: przekazać alarm opiekunowi dyżurnemu do sprawdzenia sytuacji lub nie przekazywać na tym etapie. Żadna akcja nie wywołuje realnego powiadomienia.
+
+    H2: osobny blok niepilnych scenariuszy; losowy przydział uczestnika do automatycznego przekazania albo możliwości potwierdzenia/odmowy. Proponowany limit 60 s w symulacji; w grupie potwierdzenia brak odpowiedzi oznacza brak przekazania i zapis odrębnego zdarzenia, nie odmowę; w grupie automatycznej przekazanie następuje niezależnie od reakcji. W obu grupach ewentualne przekazanie następuje dokładnie po 60 s. Symulowana procedura awaryjna dla sygnału pilnego identyczna w obu warunkach, poza kontrastem H2; nie testować faktycznego opóźniania pomocy. W obu warunkach identyczne dane, odbiorca, wygląd i informacja o skutkach. Kontrola dotyczy przekazania informacji, nie ogólnej autonomii.
+
+    ### Klucz i trafność treściowa
+
+    Przygotować bank fikcyjnych scenariuszy H1 z metadanymi: ID, obserwacje, priorytet, koszt przerwania, wersje komunikatu, referencyjna potrzeba interwencji; H2 dodatkowo odbiorca, zakres ujawnienia i zdarzenia potwierdzenia. Proponowany niezależny panel 5–7 osób z doświadczeniem geriatrycznym, opiekuńczym i AAL/HCI; bez dostępu do przypisania wersji eksperymentalnych. Panel ocenia pełne fakty scenariusza, nie sam komunikat. Każdy ekspert niezależnie klasyfikuje potrzebę przekazania (tak/nie/niejednoznaczne) i ocenia realizm, istotność oraz jasność w skali 1–4. Proponowane kryterium: co najmniej 80% zgodności co do klucza, bez rozstrzygania niejednoznaczności na podstawie zachowania uczestników; dla każdej cechy co najmniej 80% ocen 3–4. Nieprzyjęte scenariusze poprawić i ponownie ocenić lub odrzucić przed badaniem. Raportować liczniki, mianowniki, rozbieżności oraz wersję banku. Oddzielna ocena równoważności wersji i zrozumiałości przez osoby nieznające klucza. Kryteria są propozycją operacyjną, nie wynikiem walidacji.
+
+    Odbiór T2: bank scenariuszy, niezależny klucz, udokumentowana ocena treściowa i uzasadnienie doboru populacji. Nie przeprowadzono ocen eksperckich ani pilotażu. T3 pozostaje właścicielem doboru narzędzi, T4 estymandu i analizy liczebności, T5 zgód i akwizycji. Nie rekrutować panelu ani uczestników bez ustalenia wymaganych zgód.
+
+    ## T2: korekta E4 (2026-12-03)
+
+    [Bank rozwojowy i reguły oceny](protocol/scenarios.md) są kanonicznym źródłem szczegółów. Obie wersje H1 powtarzają te same przesłanki; różnią się jawnością powiązania z podstawą alarmu. Koszt przerwania dotyczy identycznego zadania z różnym kosztem wznowienia. Efekt interpretować jako kontrast komunikatów, nie izolowany efekt rozumowania przyczynowego. Bank 16 H1 i 8 H2 jest wyłącznie rozwojowy; przygotowanie i niezależna ocena nowego kontrolowanego banku przed rekrutacją są obowiązkowe. Kryterium klucza: co najmniej 80% wszystkich kompletnych ocen w jednej kategorii tak/nie, minimum pięć ocen; niejednoznaczność w mianowniku. Brak danych panelu nie pozwala zamknąć T2. Pilotaż oceni efekt sufitowy, zrozumienie, koszt i równoważność; brak wyników nie stanowi dowodu jakości. Hipotezy bez zmian.
+
+    ## T3: projekt pomiaru (E4, 2026-12-03)
+
+    [Specyfikacja pomiarowa](protocol/measurement.md) jest źródłem punktacji. H1: Raw NASA-TLX (0–100), nieważona średnia sześciu kompletnych ocen po całym mieszanym bloku; miara opisowa chwilowego obciążenia, nie kontrast wersji alarmu ani przewlekłe obciążenie opiekuna. Wybrano do oceny niezależny przekład 0.1.0 oparty na oryginale NASA (użycie i tłumaczenie dozwolone); prawa i właściwości przekładu opublikowanego w 2010 r. pozostają niezweryfikowane. Wybór nie potwierdza równoważności językowej. H2: proponowana autorska SPKP-3 (średnia trzech kompletnych ocen 1–5 po bloku), dotycząca postrzeganego wpływu, swobody wyboru i sprawczości w przekazaniu informacji. Z1: pojedyncza pozycja deklarowanego zaufania 1–5, wyłącznie eksploracyjna i odrębna dla obu populacji; TIAS/S-TIAS odroczone. Test znajomości reguły przekazania jest osobny i nie wchodzi do SPKP-3. Trafność decyzji H1 nie jest miarą zaufania ani adekwatnego polegania na rekomendacji AI. Wymagane potwierdzenie praw, ocena treści, wywiady poznawcze i pilotaż po odpowiednich zgodach; brak wyników. Hipotezy i estymand główny bez zmian.
+
+    ## T4: decyzja projektowa 2026-12-13
+    H1: równoważony estymator komórkowy RD i klastrowy CI t po uczestniku w stratach list, GLMM jako wrażliwość. Mianowniki S=0/S=1 według przydziału i ocenialności, raport wszystkich prób, braki odrębnie. Efekt projektowy 10 p.p., warunkowo N=160; 5 p.p. nie osiąga mocy w badanej siatce, 15 p.p. jest optymistyczne. H2: utrzymano hierarchię, efekt projektowy 0,4 na SPKP-3, warunkowo N=320; moc marginalna nie jest mocą łączną. Dwa odrębne pilotaże po 20 uczestników, łącznie 520 planistycznie; specjalistyczny panel nie stanowi próby głównej. Zgody, finalny bank, walidacja SPKP-3/RTLX, ponowna kontrola mocy i wnioskowania przy MNAR przed zamrożeniem. Szczegóły: [analiza](protocol/analysis.md).
+
+    ## Uzupełnienie interpretacji H1 (2026-12-23)
+
+    Zachowano jedyny pierwszorzędowy kontrast H1 i istniejące statusy. W ramach analizy wrażliwości proponuje się zestawienie różnicy ryzyka trafnych i zbędnych eskalacji z hipotetycznymi wagami konsekwencji, bez wnioskowania o skuteczności klinicznej ani tworzenia nowej reguły alarmowej. Model i granice braków opisano w main.tex oraz protocol/analysis.md. Wykonano 48 deterministycznych ilustracji w protocol/decision_loss.py; wyniki w decision_loss_results.csv. Nie są danymi uczestników ani próbką populacji.
+  provenance: '# Prospective summary; protocol not frozen. Detailed materials: protocol/scenarios.md and protocol/measurement.md.'
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-AAL-P06/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-carehome
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-AAL-P06/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AAL-P06/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AAL-P06/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-sim
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AAL-P06/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AAL-P06/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AAL-P06/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: "# Roadmap MSC-AAL-P06\n\nStan: IDEA / NEW_UNVERIFIED_IDEA. Plan nie zamraża protokołu ani nie autoryzuje akwizycji. Właściciel naukowy: Mateusz Pomianek.\n\n- [x] T1: Potwierdzić nowość i odrębność wobec MSC-AAL-P02/P03; przegląd literatury i decyzja GO.\n- [ ] T2: Populacje, bank, niezależny klucz i trafność treściowa. [Procedura](protocol/scenarios.md); panel.py, testy; panel otwarty.\n- [ ] T3: Wybrać i uzasadnić narzędzia obciążenia i kontroli (polska wersja, licencja, trafność); odróżnić deklarowane zaufanie od polegania na alarmie. [Plan](protocol/measurement.md): RTLX 0.1.0 wybrany; oceny otwarte.\n- [ ] T4: Zamrozić estymand H1, mianownik zbędnych eskalacji, plan modeli i braków; symulacja liczebności w Pythonie. [Plan](protocol/analysis.md): wybrano RD komórkowy, GLMM wrażliwość; H1 160, H2 320 + osobne pilotaże po 20 warunkowo. Zamrożenie po T2/T3 i weryfikacji mocy/braków.\n- [ ] T5: Uzyskać wymagane zgody; pilotaż scenariuszy; dopiero po GO badanie główne i raport APA.\n\
+    \nBramka końcowa: udokumentowane dowody, testy na dokładnym SHA, ocena metodologiczna i decyzja właściciela. Statusy naukowe nie zmieniają się automatycznie.\n\n## Historia T1 (2026-11-30/12-01)\n\nWstępna ocena P02/P03 i H1/H2 dała warunkowe GO dla koncepcji. Nie zachowano wtedy pełnej macierzy dowodów. \n\n## T1: nowość i wykonalność (2026-12-02)\n\nStan T1: GO dokumentacyjne (02.12.2026), F01–F04 odebrane zakresowo. R1. Baza: 13a51a9e9018313f85d8d7fdb938a6e1acff3009. [Recenzja E3](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6142111181).\n\n### Kwerenda\n\nCelowany przegląd internetowy, 2026-12-02, nie systematyczny. Wstępne terminy: AAL, smart home, remote activity monitoring, caregiver alerts, false alarms, escalation, autonomy, privacy, user confirmation, explainable AI, appropriate reliance. W E4 dodatkowo wyszukano:\n\n- `(\"ambient assisted living\" OR \"smart home\") caregiver alert escalation explanation decision user confirmation experiment`\n- `caregiver\
+    \ alarm decision signal detection contextual explanation false alarm home monitoring`\n\nOdczytano strony wydawców i PMC. Włączano prace dotyczące alarmów, decyzji, kontroli i obciążenia. Brak pełnego rejestru pierwotnych zapytań i wyników, deduplikacji, niezależnej selekcji i systematycznej kwerendy bazowej. Ponowny dostęp do tekstu Nahid i in. ograniczony przez CAPTCHA; dodatkowa praca z 2026 dostępna tylko we fragmencie wyniku wydawcy (błąd otwarcia). Nie wykazano nieistnienia równoważnego eksperymentu.\n\n### Macierz dowodów (13 pozycji)\n\n| Źródło | Zakres i wynik | Granica wnioskowania |\n| --- | --- | --- |\n| Berridge i Wetle (2020). https://doi.org/10.1093/geront/gnz068 | Wywiady z osobami starszymi i ich dziećmi; różnice preferencji monitorowania i prywatności. | Rozdzielić perspektywy; bez kontrastu H2. |\n| Zmora i in. (2021). https://doi.org/10.3928/00989134-20201208-03 | Analiza mieszana reakcji opiekunów osób z demencją na powiadomienia RAM; znaczenie kontekstu. | Nie\
+    \ izoluje uzasadnienia przy stałym priorytecie. Errata PMID 33497444; bez zapożyczania liczb. |\n| Gaugler i in. (2021). https://doi.org/10.1186/s12877-021-02634-8 | Randomizowana ocena całego systemu RAM i wyników opiekunów. | Obciążenie długotrwałe nie jest obciążeniem po bloku alarmów. |\n| Schemmer i in. (2023). https://doi.org/10.1145/3581641.3584066 | Koncepcja i operacjonalizacja adekwatnego polegania na AI. | Sama częstość trafnych eskalacji nie mierzy adekwatnego polegania. |\n| Fok i Weld (2024). https://doi.org/10.1002/aaai.12182 | Synteza niejednorodnych skutków wyjaśnień AI. | Nie zakładać korzyści ani bezpieczeństwa. |\n| Fritz, R. L., Nguyen-Truong, C. K. Y., Phipps, J., Hinderlie, E. E., Rodriguez, Y. L., Nguyen, T. H., Barling, G., Mishuk, A., Schoonover, H., Zuber, C., & Rantz, M. (2026). A Community-in-the-Loop Approach to Smart Home Monitoring for Aging in Place: Mixed Methods Evaluation of a Co-Designed Prototype. JMIR Aging, 9, e88290. https://doi.org/10.2196/88290\
+    \ | Ewaluacja prototypu u starszych mieszkańców; etapowe przekazywanie powiadomień. | Eskalacja znana; nie zidentyfikowano izolowanego kontrastu H1/H2. |\n| Detels, L., Zhai, M., Cai, Z., & Trenz, M. (2026). Renegotiating autonomy and safety: disentangling tensions emerging for older adults living with smart monitoring systems. npj Health Systems, 3, 96. https://doi.org/10.1038/s44401-026-00154-4 | Badanie jakościowe napięć autonomia/bezpieczeństwo; propozycja powiadamiania najpierw użytkownika. | H2 może stanowić test ilościowy, nie nowy pomysł. |\n| Ong i Coiera (2011). https://pmc.ncbi.nlm.nih.gov/articles/PMC3243147/ | Porównanie klinicznych powiadomień ustnych i pisemnych, przestrzeganie procedur przy transporcie pacjentów; SDT. | Inna populacja, zadanie i manipulacja. |\n| Mitseva i in. (2012). https://doi.org/10.1155/2012/401705 | Badanie kontrolowane systemu gerontechnologicznego; akceptacja i satysfakcja opiekunów nieformalnych osób z zaburzeniami poznawczymi; eskalacja po braku\
+    \ reakcji. | Ocena pakietu funkcji, nie izolowane uzasadnienie ani kontrola potwierdzenia. |\n| Fernandes, Miles i Lucena (2020). https://doi.org/10.2196/15407 | Symulacja ICU; algorytm szacuje prawdopodobieństwo fałszywego alarmu i oznacza komunikat. | Walidacja algorytmu, nie eksperyment zachowania opiekuna domowego. |\n| Nahid, Ahad i Inoue (2025). https://doi.org/10.3390/s25216560 | Kontekstowe alarmowanie LLM/reguły w placówkach opieki. | Precedens techniczny; szczegóły wyników niezweryfikowane ponownie. |\n| Muñoz, Serrano, Villa, Valdés i Botía (2012). https://doi.org/10.3390/s120506282 | AAL: tekstowe uzasadnienie, wykresy czujników i symulacja 3D wspierają ocenę alarmu. Demonstracja dwóch rzeczywistych przypadków; eksperymenty efektywności wskazano jako przyszłe. | Najbliższy precedens H1. Potencjalnie nowy jest kontrolowany kontrast treści przy stałym priorytecie i niezależnym kluczu, nie samo wyjaśnianie. |\n| System initiative visibility and explanatory support depth shape\
+    \ older adults’ trust and decision acceptance in smart homes (2026). https://doi.org/10.1038/s41598-026-73748-5 | Według wyniku wydawcy: eksperyment 2 × 3, 96 osób starszych, widoczność inicjatywy i głębokość wyjaśnień; zaufanie i postrzegana kontrola. | Bliski H2; pełny tekst UNAVAILABLE. Akceptacja decyzji nie jest trafnością eskalacji opiekuna. Zweryfikować przed zamrożeniem protokołu. |\n\n### Odrębność programu\n\n- [P02: main.tex](https://github.com/MatPomGit/arc-neuro/blob/13a51a9e9018313f85d8d7fdb938a6e1acff3009/manuscripts/MSC-AAL-P02/main.tex): adaptacja interfejsu i wysiłek poznawczy użytkownika. P06 bada decyzję eskalacyjną opiekuna i odrębnie kontrolę użytkownika.\n- P03 (arc-ai): [study.md](https://github.com/MatPomGit/arc-ai/blob/88c8f113544ca1639339d8d6396938e9265704e0/manuscripts/MSC-AAL-P03/study.md), [study.yaml](https://github.com/MatPomGit/arc-ai/blob/88c8f113544ca1639339d8d6396938e9265704e0/manuscripts/MSC-AAL-P03/study.yaml): benchmark ADL; YAML proponuje czułość\
+    \ zdarzeniową przy zadanym poziomie fałszywych alarmów, choć study.md nie ustala miary. P06 ocenia człowieka, nie detektor. Odczytano te trzy odnośniki na przypiętych SHA.\n- P06 ([study.yaml](article.yaml), [main.tex](main.tex)): H1 różnica prawdopodobieństw trafnej eskalacji przy tym samym priorytecie, H2 osobny blok potwierdzania przekazania niepilnego alarmu. Bez wnioskowania o skuteczności klinicznej, związku H1/H2 lub walidacji detektora.\n\n### Kryteria GO i warunki metodologiczne\n\nF01: większy odsetek trafnych eskalacji może wynikać z liberalniejszego kryterium odpowiedzi, nie większej zdolności rozróżniania sytuacji. Zachować estymand H1; interpretować wraz z odsetkiem zbędnych eskalacji w ocenialnych próbach bez potrzeby interwencji. Analiza SDT (np. d′ i kryterium c) do rozważenia w T4, nie nowa hipoteza. Klucz referencyjny panelu nie może być ujawniony uczestnikowi. W T2 kontrolować priorytet, koszt przerwania, długość, ilość i trafność informacji; odróżnić efekt treści\
+    \ od formy.\n\nF03: H2 dotyczy postrzeganej kontroli nad przekazaniem, nie autonomii ogólnej, obciążenia opiekuna ani bezpieczeństwa. Pozostałe cechy interfejsu równoważne; wyłącznie niepilne scenariusze. Reguła braku odpowiedzi, limit czasu i awaryjna eskalacja do ustalenia w T2, bez realnych powiadomień. Zaufanie deklarowane oddzielić od decyzji.\n\nGO dla dokumentacyjnego T2. Potencjalny wkład: kontrolowany kontrast uzasadnienia przy stałym priorytecie i niezależnym kluczu oraz osobny test kontroli przekazywania. F02: nie deklarować pierwszeństwa wyjaśniania, eskalacji ani autonomii. Po ujawnieniu równoważnego eksperymentu zawęzić wkład do replikacji lub ponownie ocenić GO. NO-GO dla akwizycji i wdrożeń do właściwych zgód. Bez zmiany hipotez, statusu naukowego, protokołu i zakresu T1–T5.\n\n### Dowody techniczne\n\nF04: zachowano historię, przypięte źródła, zapytania E4 i ograniczenia dostępu. Zmiana tylko ROADMAP.md, PR #112. Audit-live i checkout UNAVAILABLE w poprzedniej iteracji\
+    \ (DNS); lokalnych testów na nowym HEAD nie wykonywano. Odbiór zbiorczy E5 i pełny CI HEAD/merge pozostają wymagane. Nie prowadzono badań, nie zatwierdzono ST-06 ani zgód.\n\n\n## Ścieżka publikacyjna do zgłoszenia\n\n**Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T1–T5 i końcowy odbiór; autonomia, zaufanie i obciążenie opiekuna przy eskalacji; nie utożsamiać testu systemu z efektem użytkowym. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.\n\n| Etap | Czynność i kryterium odbioru | Zależność / stan |\n| --- | --- | --- |\n| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T1–T5 i końcowy odbiór, BLOCKED |\n| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom,\
+    \ PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |\n| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |\n\n### Uzupełnienie 2026-12-23 (bez zmiany statusów)\nT4: przygotowano model interpretacyjny i 48 ilustracyjnych kombinacji dwóch częstości eskalacji, z testami odtwarzalności. Model nie kwalifikuje próby ani nie zastępuje walidacji banku, skali, zgód lub odbioru naukowego.\n"
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-AAL-P06
+
+    **Wersja:** 1.0.0. **Data weryfikacji:** 2026-11-22. **Status:** `NEW_UNVERIFIED_IDEA`; nie zebrano danych i nie zgłoszono pracy.
+
+    **Tytuł:** Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL.
+
+    ## Ranking czasopism
+
+    | Priorytet | Czasopismo | ISSN druk | eISSN | Punkty MNiSW, wykaz 2024 | Dopasowanie |
+    | --- | --- | --- | --- | ---: | --- |
+    | Główny | International Journal of Human-Computer Studies | 1071-5819 | 1095-9300 | 140 | Projektowanie uzasadnień alertów i decyzje opiekuna, zaufanie i użyteczność interfejsu |
+    | Alternatywny | Applied Ergonomics | 0003-6870 | 1872-9126 | 140 | Koszt przerwania, alarm fatigue, obciążenie pracy i błędy decyzji |
+    | Medyczny, warunkowy | International Journal of Medical Informatics | 1386-5056 | 1872-8243 | 140 | Informatyka opieki, bezpieczeństwo i wdrożenie AAL; konieczna kliniczna walidacja zastosowania |
+
+    **Decyzja:** pierwszym celem jest *International Journal of Human-Computer Studies* (140 pkt). Przy silnym osadzeniu w ergonomii pracy opiekunów preferować *Applied Ergonomics* (140 pkt). *International Journal of Medical Informatics* (140 pkt) nie jest odpowiednie dla wyłącznie hipotetycznego eksperymentu bez powiązania z rzeczywistym procesem opieki i wynikami klinicznymi.
+
+    ## Dotychczasowe badania i luka poznawcza
+
+    W badaniach *Co-Designing Ambient Assisted Living (AAL) Environments: Unravelling the Situated Context of Informal Dementia Care* analizowano potrzebę dostosowania alertów do informacji kontekstowej i potrzeb opiekunów. *Dementia Caregivers' Experiences and Reactions to Remote Activity Monitoring System Alerts* oceniał częstotliwość alertów, ich użyteczność i związek z doświadczeniem obciążenia opiekunów. Istnieją również opracowania etyczne dotyczące ograniczania swobody osób z otępieniem i konsekwencji fałszywych alarmów.
+
+    Nowością projektu może być **eksperymentalne oddzielenie priorytetu alarmu, przejrzystości uzasadnienia eskalacji i kosztu przerwania opiekuna**, przy jednoczesnym badaniu konfliktu między bezpieczeństwem a autonomią użytkownika AAL. Nie wystarczy wykazać, że więcej alertów oznacza większe deklarowane obciążenie.
+
+    ## Proponowany protokół
+
+    1. Zdefiniować, kto jest użytkownikiem AAL i kto podejmuje decyzję o eskalacji: osoba objęta opieką, opiekun nieformalny, specjalista lub system. „Autonomia użytkownika” i „obciążenie opiekuna” należą do różnych podmiotów i wymagają odrębnych miar.
+    2. Przedstawić realistyczne, ale bezpieczne scenariusze alarmowe. Manipulować poziomem priorytetu (wysoki/niski), czytelnością uzasadnienia (przejrzyste/ogólne) oraz kosztem przerwania (wysoki/niski), rozważając pełny układ czynnikowy **2 × 2 × 2**, jeśli wielkość próby na to pozwoli.
+    3. Przerejestrować jeden **wynik pierwotny**, np. adekwatność decyzji eskalacyjnej względem wcześniej przygotowanego klucza eksperckiego. Liczbę alarmów fałszywych i pominiętych oceniać oddzielnie.
+    4. Odrębnie mierzyć reakcję na alarm, czas decyzji, zaufanie do systemu, koszt poznawczy przerwania, obciążenie opiekuna oraz preferencje dotyczące autonomii i zgody osoby objętej opieką.
+    5. Dopasować rozkład prawdziwych i fałszywych alarmów do scenariuszy, tak aby nie utożsamiać wysokiego priorytetu z pewnością poprawności alertu. Podać uczestnikom prawdopodobieństwo/wiarygodność wyłącznie wtedy, gdy jest częścią manipulacji.
+    6. W pilotażu sprawdzić, czy uczestnicy odróżniają priorytet, uzasadnienie i obciążenie zadaniowe, a jednocześnie rozumieją konsekwencje eskalacji.
+    7. Zrównoważyć kolejność bodźców; przeanalizować uczenie się, zmęczenie i efekt kolejnych alarmów. Rozważyć krótką symulację wykonywania zadania podstawowego, przerwanego alarmem, zamiast samych deklaracji.
+    8. Dopasować model mieszany do decyzji (np. logistyczny) oraz efekty uczestnika i scenariusza. Określić kontrasty, plan mocy i wielokrotność porównań. Nie traktować wielu alarmów jednej osoby jako niezależnych obserwacji.
+    9. Włączyć perspektywę osób objętych opieką przy projektowaniu scenariuszy i polityk eskalacji. Przy późniejszej walidacji w opiece monitorować niepożądane skutki oraz prawa uczestników.
+    10. Zabezpieczyć dane, uzyskać niezbędne zgody etyczne oraz zamrozić scenariusze i kod przed zbieraniem wyników. Nie wprowadzać testów z ryzykiem niewykrycia prawdziwego zagrożenia w realnym środowisku.
+
+    ## Ryzyka interpretacyjne
+
+    - Deklarowana gotowość do eskalacji w fikcyjnym scenariuszu nie jest dowodem zachowania w rzeczywistym alarmie.
+    - Zmniejszenie liczby alertów nie gwarantuje wzrostu bezpieczeństwa; może zwiększyć liczbę pominiętych zdarzeń.
+    - Zaufanie opiekuna i autonomia użytkownika mogą być sprzeczne; poprawę jednego wskaźnika trzeba oceniać względem drugiego.
+    - Wyniki dla ogólnej populacji nie uzasadniają wniosków dotyczących opiekunów osób z otępieniem.
+    - Efekty manipulacji na hipotetycznych zadaniach nie uprawniają do deklarowania skuteczności klinicznej.
+
+    ## Opłaty i status punktacji
+
+    Punktacja 140 dla wszystkich trzech czasopism jest odczytem wykazu 2024, nie prognozą. Przed zgłoszeniem ponownie sprawdzić aktualny wykaz, bieżące wymagania wydawców oraz możliwość ścieżki bez obowiązkowego APC. Nie przypisano kwot opłat ani kwartylów JCR bez niezależnego potwierdzenia.
+
+    ## Źródła
+
+    - [International Journal of Human-Computer Studies, 140 pkt – UJ](https://virt3.matinf.uj.edu.pl/czasopisma/229628-international_journal_of_human_computer_studies)
+    - [Applied Ergonomics, 140 pkt – UJ](https://apacz.matinf.uj.edu.pl/czasopisma/225889-applied_ergonomics)
+    - [International Journal of Medical Informatics, 140 pkt – UJ](https://virt3.matinf.uj.edu.pl/czasopisma/229668-international_journal_of_medical_informatics)
+    - [International Journal of Medical Informatics – zakres wydawcy](https://shop.elsevier.com/journals/international-journal-of-medical-informatics/1386-5056)
+    - [Co-Designing Ambient Assisted Living (AAL) Environments](https://pmc.ncbi.nlm.nih.gov/articles/PMC4486744/)
+    - [Dementia Caregivers' Experiences and Reactions to Remote Activity Monitoring System Alerts](https://pmc.ncbi.nlm.nih.gov/articles/PMC7891871/)
+    - [Etyczne implikacje ograniczania swobody osób z otępieniem i fałszywych alertów](https://pmc.ncbi.nlm.nih.gov/articles/PMC10943503/)
+
+    **Dokument ma charakter planistyczny:** nie stanowi akceptacji etycznej, wyniku badania, zgłoszenia do redakcji ani zgody na publikację GitHub Pages.
+
+    ### Weryfikacja instrukcji 2026-12-23
+    Oficjalny [IJHCS Guide for authors](https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors): abstrakt do 250 słów; 1–7 słów kluczowych, 3–5 highlights po maks. 85 znaków; edytowalne źródła LaTeX oraz PDF przy zgłoszeniu LaTeX. Szkic polski nie jest pakietem zgłoszeniowym. PUB1 pozostaje otwarte.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AAL-P06
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-AAL-P06). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-11-30: korekta spójności planu badania
+
+  Ujednolicono opis wyniku głównego oraz proponowanych wyników drugorzędowych w `study.md` i `study.yaml` z `main.tex`. Nie zmieniono hipotez, estymandu głównego, statusu koncepcji ani dowodów empirycznych. Narzędzia pomiarowe i szczegółowe reguły pozostają do zatwierdzenia. Reprodukcja niespójności: pusta lista `outcomes.secondary` i nieaktualny opis wyniku głównego na SHA `68bfe472a48d84f1d6edd3c643874b611257c20e`.
+
+  ## 0.1.1 (2026-12-03): projekt T2
+
+  Doprecyzowano populacje, schemat losowania, bank rozwojowy, kontrolę przesłanek i kosztu przerwania, stały czas przekazania H2 i kryteria panelu. Wersja 0.x oznacza szkic zgodnie ze standardem ARC; wcześniejszy nagłówek 1.0.0 nie stanowił zatwierdzenia protokołu. Recenzja E3: PR #113, 6160693019. Bez zmiany hipotez, estymandu, statusu naukowego, zgód lub wyników.
+
+  ## 0.1.2 (2026-12-03): projekt pomiaru T3
+
+  Warunkowo wybrano RTLX, autorską SPKP-3 i eksploracyjną Z1. Doprecyzowano punktację, kryteria oceny treści i odrębność testu znajomości reguły. TIAS/S-TIAS odroczono. Recenzja E3: PR #113, 6160793743. Polska wersja RTLX i prawa do przekładu pozostają do sprawdzenia; nie przeprowadzono walidacji. Hipotezy, estymand główny i status naukowy bez zmian.
+
+  ## 0.1.3 (2026-12-03): korekta LaTeX
+
+  Usunięto literalne sekwencje nowego wiersza i poprawiono zapis procentu w kryterium panelu. Bez zmian merytorycznych.
+
+  ## 0.1.4 (2026-12-13): decyzja T4
+  Wybrano równoważony RD i GLMM jako wrażliwość, cele 10 p.p. i 0,4 punktu, warunkowo 160 i 320 randomizowanych oraz dwa pilotaże po 20; zachowano hierarchię i otwarte wymagania walidacyjne.
+
+  ## 0.1.5 (2026-12-23): interpretacja skutków eskalacji
+  Rozbudowano teorię detekcji sygnałów, model ważonej straty i granice przy brakach. 48 ilustracji obliczono dokładnie, bez danych empirycznych. Statusy T1–T5, H1/H2, plan liczebności i hierarchia bez zmian.

@@ -1,0 +1,201 @@
+schema_version: 1
+metadata:
+  id: MSC-EYE-P02
+  title: Selektor jakości gaze przy zmianie telefonu i warunków
+  area: psychometrics
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-EYE-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-EYE-P02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-EYE-P02 — Selektor jakości gaze przy zmianie telefonu i warunków
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_HOLD`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-EYE-P02
+    study_type: methods
+    research_question: Czy cechy jakości obrazu i geometrii poprawiają selekcję klatek na niewidzianym telefonie ponad pewność bazową?
+    hypotheses:
+    - id: H1
+      statement: Przy porównywalnym pokryciu wynoszącym 70 procent selektor oparty na jakości obrazu i geometrii twarzy osiągnie niższy odsetek błędnych zaakceptowanych pomiarów niż selektor oparty wyłącznie na pewności modelu bazowego.
+      status: proposed
+    design:
+      type: Trafność oznacza błąd kątowy nie większy niż 3 stopnie względem referencji, a pokrycie oznacza udział zachowanych klatek. Operacyjny próg ustali walidacja rozwojowa, a analiza krzywej ryzyko–pokrycie wykorzysta osobny telefon i nowych użytkowników. Wynik Briera opisze kalibrację.
+      unit_of_analysis: osoba; klatki zagnieżdżone, sparowane rankingi
+      population: dorośli użytkownicy, nowe osoby i odłożony telefon
+      sample_size: pilot 20; test N wielokrotnością 20 po symulacji precyzji
+    outcomes:
+      primary:
+        name: różnica ryzyka błędu wśród zachowanych klatek przy wspólnym pokryciu
+        unit: różnica proporcji
+        definition: osobnicze ryzyko B minus Q przy ceil(0.70*M) wspólnych klatkach; średnia osób M>0; błąd >3 stopnie względem referencji
+      secondary:
+      - name: Brier i kalibracja
+        definition: wspólna pula przed selekcją
+      - name: próg operacyjny
+        definition: ryzyko i rzeczywiste pokrycie wszystkich zaplanowanych momentów
+    analysis:
+      methods:
+      - Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.
+      - 'Przyjęto dwa odrębne cele: porównanie selektorów na krzywej ryzyko–pokrycie w punkcie 0,70 oraz przyszłą regułę wdrożeniową z progiem zamrożonym na danych rozwojowych. W głównej analizie retrospektywny ranking wyników jakości na wspólnych kwalifikowanych klatkach testowych określa 70 procent pokrycia (reguła remisów z góry, bez dostępu do błędu referencyjnego); nie przedstawia się tego jako progu działającego online. Błąd to ponad 3 stopnie względem niezależnego zsynchronizowanego odniesienia. Niedostępne wyniki i brak referencji raportować osobno, również względem wszystkich zaplanowanych klatek. Porównać prostą regułę pewności i regularyzowaną regresję logistyczną przewidującą poprawność z cech obrazu, geometrii oraz pewności bazowej, na tych samych danych. Oddzielić osoby i urządzenie testowe, bootstrap bloków osób, ryzyko i pokrycie per osoba; bez strojenia po teście. Stały próg rozwojowy ocenić na urządzeniu testowym przy rzeczywiście uzyskanym pokryciu. Zachować HOLD do kwalifikacji
+        P01 i praw do danych.'
+      - Bootstrap 5000 całych osób; symulacja precyzji z zależnością czasową, zmianą domeny i brakiem referencji; testy równego rankingu i pustej puli. Zamrozić reguły przed testem.
+      validation: 'Zakres: Selektor jakości gaze przy zmianie telefonu i warunków. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem.'
+  description: |
+    # MSC-EYE-P02 — Selektor jakości gaze przy zmianie telefonu i warunków
+
+    **Program:** `arc-neuro` · **obszar:** `gaze-measurement-validity` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Selektor jakości gaze przy zmianie telefonu i warunków.
+
+    - **Proponowany wynik główny:** średnia międzyosobnicza różnica ryzyka B minus Q przy 70% pokryciu wspólnej puli na odłożonym telefonie; błąd >3° względem zsynchronizowanej referencji.
+    - **Zakres i odrębność:** selekcja klatek bez zmiany estymatora; P01 ocenia lokalizację, P03 regiony. Porównanie z Geifman i El-Yaniv (2019), Zheng et al. (2026) nie oznacza nowości samej selekcji.
+    - **Metodologia:** B ranking pewności; Q ridge-logit z jakością obrazu i geometrią. Oddzielne osoby i urządzenie, 20 osób w kandydackim pilocie; próba główna wielokrotnością 20 po symulacji precyzji, bootstrap całych osób, Brier i zamrożony próg osobno. Raportować braki i niepewność referencji. Bez danych i kwalifikacji P01.
+    - **Powiązane MSC:** `MSC-EYE-P01`.
+
+    ## Stanowisko badawcze
+
+    **`ST-02`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-eye-mobile`** (`APP-ARC-04`): rola `PRIMARY`, decyzja `MVP`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eye-mobile`. Brak potwierdzonej integracji.
+    - **`lib-eye`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-eye-mobile`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-eye-mobile`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`arc-mobile-eyetracking`](https://github.com/MatPomGit/arc-mobile-eyetracking); oryginalny identyfikator `F-GAZE-01`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools:
+  - ref: app-eye-mobile
+    role: PRIMARY
+    contract_path: manuscripts/MSC-EYE-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-eye
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-EYE-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-EYE-P02
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: IDEA_HOLD; bez zmiany statusu ani zgód. Przed realizacją uzgodnić aktualne Issues, protokół i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Utrzymać HOLD do audytu odrębności od P01; zdefiniować jakość gaze, akceptowalny błąd i pokrycie. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+    | T02 | Porównać selektor z prostymi regułami jakości przy zmianie telefonu i warunków; kalibracja wyłącznie na danych treningowych. | Jawny protokół, mierzalne kryteria, reprodukowalny kod Python i testy | T01 GO | BLOCKED |
+    | T03 | Po GO i kwalifikacji urządzeń raportować ryzyko–pokrycie, generalizację na niewidziane telefony i niepewność. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: doprecyzowano estymand i walidację w main.tex i study.yaml; bez zmiany statusu, odbioru T01 i zgód. Wymagana kwalifikacja referencji, planu i sprzętu przed akwizycją.
+
+    2026-12-22: rozwinięto model metrologiczny, formalny kontrast selekcji, odrębność P01/P03 i plan symulacji. T01 pozostaje NOT_VERIFIED do audytu źródeł i kwalifikacji P01; T02 wymaga testów rankingu, braków, kalibracji i progu na rozłącznych zbiorach. Bez pomiarów.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** walidacja selekcji jakości. Bramka wejściowa: T04; pomiar referencyjny, kalibracja i utrzymanie pokrycia; HOLD do odrębności i dostępności P01. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    ## T01: ocena wkładu i wykonalności (2026-12-24)
+
+    | Źródło | Zakres | Odrębność P02 |
+    | --- | --- | --- |
+    | Krafka et al. (2016), CVPR | Mobilna estymacja | Selekcja jakości przy stałym estymatorze |
+    | Zhang et al. (2015), CVPR | Generalizacja gaze | Ryzyko warunkowe na odłożonym telefonie |
+    | Guo et al. (2017), ICML | Kalibracja pewności | Zgodność kątowa z referencją |
+    | [Geifman i El-Yaniv (2019)](https://proceedings.mlr.press/v97/geifman19a.html) | Wspólne uczenie predykcji i odrzucania | Porównanie selektorów bez zmiany estymatora |
+    | Zheng et al. (2026), CVPR | Niepewność gaze | Prosty selektor logistyczny, bez etykiet docelowego telefonu |
+
+    Źródła bibliograficzne zgodne z main.tex; bez twierdzenia o bezwzględnej nowości. Decyzja DEFER: wkład porównawczy uzasadniony, lecz P01 E00 NO-GO. README app-mobile-eyetracking przy f05a66e2120ea7274b6baeae8bfd722e3a17b984 deklaruje brak estymatora, cech twarzy i eksportu badawczego. Warunki wznowienia: kwalifikacja P01, dostępność referencji, cech i praw do danych. T01 nie uzyskuje GO; T02–T04 pozostają zablokowane. Bez pomiarów, zmiany IDEA_HOLD ani zgód.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-EYE-P02
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Selektor jakości gaze na różnych telefonach i przy zmianie warunków. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    2. [IEEE Transactions on Instrumentation and Measurement](https://ieee-ims.org/publication/ieee-tim). Warunek: innowacja metrologiczna, kalibracja i niepewność pomiaru.
+    3. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-EYE-P02
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-EYE-P02). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 1.1.0 — 2026-12-22
+
+  Rozwinięto teorię selektywnego przewidywania, model metrologiczny, estymand osobniczy, projekt i plan niepewności; aktualizacja bibliografii. Bez zmiany HOLD ani wyników.

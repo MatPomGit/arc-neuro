@@ -1,0 +1,299 @@
+schema_version: 1
+metadata:
+  id: MSC-CR-P10
+  title: Etap edukacji a odroczony transfer samodzielnego osądu u uczniów korzystających z AI
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CR-P10/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CR-P10/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-CR-P10 — Etap edukacji a odroczony transfer samodzielnego osądu u uczniów korzystających z AI
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PROSPECTIVE`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Strategia publikacyjna
+
+  [Szczegółowa analiza czasopism](article.yaml) (22.11.2026). **Cel główny:** British Journal of Educational Technology (140 pkt według wykazu z 2024 r.). **Ambitny cel:** Learning and Instruction (200 pkt). **Alternatywa:** Journal of Computer Assisted Learning (140 pkt). Najważniejsze wymagania to porównywalność skal pomiędzy etapami kształcenia, odroczony pomiar transferu bez AI i rzetelna analiza hierarchiczna.
+
+  Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P10`).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CR-P10
+    study_type: empirical
+    research_question: Czy etap edukacji modyfikuje wpływ przydziału do uczenia z AI na samodzielny osąd bez AI po 14 dniach?
+    hypotheses:
+    - 'H0: różnica efektów ITT między etapami = 0'
+    - 'H1: różnica efektów ITT między etapami != 0 (dwustronnie)'
+    design:
+      type: Podłużne zadania osądu bez AI zagnieżdżone w klasach różnych etapów kształcenia.
+      unit_of_analysis: uczeń, zagnieżdżony w klasie i szkole
+      population: klasy VII–VIII szkoły podstawowej i I–II szkoły ponadpodstawowej
+      sample_size: null
+    outcomes:
+      primary:
+        name: Jakość odroczonego transferu samodzielnego osądu
+        unit: wspólne SD T0
+        definition: Projektowo suma 12 winiet 0–2 (0–24), po 14 dniach bez AI; wspólna skala warunkowa wobec walidacji pomiaru.
+      secondary: []
+    analysis:
+      methods:
+      - ANCOVA wielopoziomowa warunek × etap, Y0 × etap i sekwencja; losowy intercept i efekt warunku klasy
+      - kontrast marginalny ITT ważony po uczniach
+      - imputacja wielopoziomowa MAR dla niepełnego T0/T2, 50 imputacji, zachowanie interakcji i ograniczonego zakresu sumy; analiza pełnych przypadków i pattern-mixture
+      validation: 'T02: prospektywny protokół TOST ±0,20 SD, niezmienniczość ordinalna i warunkowe planowanie mocy (protocol/T02.md). T03: projekt procedury i etyki, QA syntetyczne, warunkowa identyfikacja i prototyp ULS/IPW do pilotażu (protocol/audit_t03.md); nie zastępuje analizy głównej. Projektowo wybrano 0,25 SD, warunkowo 2600 + 1240 osób (3840 łącznie); referencyjnie 48 i 34 niezależne szkoły. WLSMV warunkowo po kwalifikacji implementacji Python; ULS tylko QA. GO do wstępnej oceny eksperckiej, DEFER realizacji. Brak zgód, zatwierdzonego N, zamrożenia i empirycznej walidacji.'
+  description: |
+    # MSC-CR-P10 — Etap edukacji a odroczony transfer samodzielnego osądu u uczniów korzystających z AI
+
+    **Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PROSPECTIVE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Etap edukacji a odroczony transfer samodzielnego osądu u uczniów korzystających z AI.
+
+    - **Proponowany wynik główny:** Modyfikacja efektu transferu przez etap/typ edukacji przy wspólnej skali wynikowej
+    - **Zakres i odrębność:** Hipoteza moderacji i odrębność P02 określone w ROADMAP.md T01; sam wiek nie wystarcza do wnioskowania przyczynowego.
+    - **Metodologia:** [Protokół T02](protocol/T02.md) określa projektowe kryteria pomiaru, plan analizy i scenariusze mocy; finalny N, empiryczna walidacja i zgody pozostają niepotwierdzone. [Procedura T03](protocol/T03.md) i [projekt etyczny](protocol/ethics_t03.md) są przygotowane do wstępnej oceny, nie zatwierdzone. [Końcowy audyt projektowy](protocol/audit_t03.md): GO dla oceny eksperckiej, DEFER realizacji, T03 PARTIAL. Prototypy ordinalne dotyczą diagnostyki pilotażu, nie głównego kontrastu ITT. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-CR-P02`.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Decyzja projektowa 2026-12-13
+    Wybrano efekt interakcji 0,25 SD (planistyczny, bez empirycznej kalibracji), zachowując randomizację ucznia w klasie i sumę 12 pozycji T2. Referencyjny plan warunkowy: 2600 randomizowanych w badaniu głównym i 1240 w niezależnej próbie psychometrycznej, łącznie 3840; wynika z zaokrąglenia 2592 i 1224, nie z nowej symulacji. Wymaga potwierdzenia co najmniej referencyjnych 48 i 34 odrębnych szkół oraz ponownej analizy mocy po ustaleniu zasobów. WLSMV wybrano warunkowo do diagnostyki ordinalnej, wyłącznie po kwalifikacji Python; ULS pozostaje QA. ANCOVA i wielopoziomowa imputacja MAR pozostają główne, z kontrolą zakresu sumy oraz braków T0/T2; przy braku kwalifikacji lub wspólnej skali DEFER. Nie zmieniono statusu T03 ani zgód. Szczegóły: [T02](protocol/T02.md), [wykonalność](protocol/feasibility_t03.md), [audyt](protocol/audit_t03.md).
+  provenance: '# Prospektywny plan T03; niezamrożony, bez danych i zatwierdzonej liczebności.'
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-CR-P10/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P10/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P10/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P10/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-CR-P10
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zastępuje źródłowego protokołu, nie zmienia statusu naukowego ani zgód. Przed realizacją uzgodnić aktualne Issues i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Zdefiniować moderację efektu odroczonego transferu przez etap edukacji; wykazać odrębność wobec P02. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO projektowe) |
+    | T02 | Sprawdzić niezmienniczość wspólnej skali, równoważność zadań i moc dla interakcji. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | PASS (protokół i moc planistyczna; walidacja empiryczna oczekuje) |
+    | T03 | Opracować podłużny protokół z pomiarem wyjściowym, odroczonym i odrębnymi zgodami dla małoletnich. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | PARTIAL (audyt projektu zakończony; DEFER realizacji) |
+    | T04 | Oszacować interakcję etap edukacji × warunek, z niepewnością i analizą odpływu uczestników. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
+    | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
+
+    Następne działanie: T03, potwierdzenie zasobów przez właściciela (2600 + 1240 warunkowo, efekt 0,25 SD), kwalifikacja WLSMV w Pythonie i niezależna ocena ekspercka zgodnie z [audytem](protocol/audit_t03.md). Nie zlecać dalszych obliczeń bez nowych przesłanek. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## T01. Macierz dowodów i decyzja (2026-12-13)
+
+    Podstawa: main `37b6a623b505f2b84caeb06e572eeb55f3fae542`; odczyt study.md, study.yaml, main.tex, references.bib, paper.json P10 oraz study.md, ROADMAP.md i main.tex P02. Wyszukanie Issues MSC-CR-P10 nie zwróciło pozycji. Przegląd ukierunkowany, nie systematyczny; nie stanowi dowodu bezwzględnej nowości.
+
+    | Źródło (zweryfikowane metadane i treść indeksowana) | Znaczenie | Granica wnioskowania |
+    | --- | --- | --- |
+    | [Barnett i Ceci (2002)](https://doi.org/10.1037/0033-2909.128.4.612) | Rozdzielenie transferu według treści, kontekstu i czasu. | Nie bada AI ani moderacji edukacyjnej. |
+    | [Bastani i in. (2025)](https://doi.org/10.1073/pnas.2422633122) | Eksperyment szkolny z tutorami AI uzasadnia osobny pomiar bez narzędzia. | Matematyka i konkretny sposób wsparcia; nie rozstrzyga transferu osądu między etapami. |
+    | [Kuhn (1999)](https://doi.org/10.3102/0013189X028002016) | Rozwojowy model krytycznego myślenia uzasadnia hipotezę zróżnicowania osądu. | Nie wyznacza kierunku ani wielkości interakcji z AI. |
+    | [Long i Magerko (2020)](https://doi.org/10.1145/3313831.3376727) | Kompetencje AI literacy mogą wyjaśniać heterogeniczność. | Ramy kompetencji, nie dowód efektu przyczynowego. |
+    | [Putnick i Bornstein (2016)](https://doi.org/10.1016/j.dr.2016.06.004) | Niezmienniczość pomiaru jest warunkiem interpretacji porównań grupowych i podłużnych. | Nie potwierdza trafności projektowanej skali. |
+    | [Kestin i in. (2025)](https://doi.org/10.1038/s41598-025-97652-6) | Eksperyment akademicki z tutorem AI pokazuje znaczenie konstrukcji interwencji. | Inna populacja, domena i komparator; porównanie z Bastani nie identyfikuje moderacji przez etap edukacji. |
+    | P02: study.md, ROADMAP.md, main.tex | P02 bada odroczony efekt ekspozycji u dorosłych. | P02 nie identyfikuje interakcji szkolnego etapu edukacji z warunkiem. |
+
+    **Projektowy estymand i hipoteza.** Dwie uprzednio ustalone grupy: klasy VII–VIII szkoły podstawowej i klasy I–II szkoły ponadpodstawowej. W obrębie klas losowy przydział 1:1 do uczenia z tym samym ustandaryzowanym wsparciem AI lub bez AI, z porównywalną treścią i czasem. Y to wynik na wspólnej skali jakości osądu w nowych zadaniach bez AI po 14 dniach od ekspozycji; pomiar wyjściowy bez AI. Estymand ITT: Δ = (E[Y(1)-Y(0)|etap ponadpodstawowy]) - (E[Y(1)-Y(0)|etap podstawowy]); w każdej grupie średnia po uczniach, nie po klasach. H0: Δ = 0; H1: Δ ≠ 0, dwustronnie. Brak dostatecznych podstaw do hipotezy kierunkowej. Randomizacja identyfikuje różnicę efektów przydziału w badanych grupach, nie przyczynowy wpływ zmiany etapu edukacji. Wiek, typ szkoły i kompetencje wyjściowe mogą współwystępować z etapem; nie interpretować interakcji jako mechanizmu rozwojowego. Zanieczyszczenie między warunkami należy ograniczyć organizacyjnie i monitorować. Szczegóły skali, równoważności, mocy i liczebności pozostają T02.
+
+    **Odrębność:** P02 estymuje efekt ekspozycji u dorosłych, P10 różnicę efektów między dwiema szkolnymi grupami w jednym porównywalnym eksperymencie. Wkład P10 wymaga identyfikowalnej interakcji i odpowiedniej precyzji, a nie samej zmiany populacji lub porównania istotności w podgrupach. Nie łączyć automatycznie danych z P02.
+
+    **Decyzja GO dla T02:** kryterium T01 spełnione w zakresie projektowania. Jeżeli nie da się wykazać porównywalności skali lub zapewnić wystarczającej mocy interakcji, DEFER dla wnioskowania porównawczego (bez zastępowania interakcji prostymi efektami). Brak danych, zgód, potwierdzonego doboru szkół, zamrożonego protokołu i gotowości aparatury. NO-GO dla rekrutacji, pomiarów i publikacji bez odrębnych zgód; status PROSPECTIVE pozostaje. Definicje numeryczne E0–E8 w odczytanych dokumentach UNAVAILABLE; stosuje się kolejność T01–T05.
+
+    ## T02. Dowody (2026-12-13)
+
+    [Protokół](protocol/T02.md), [kod](analysis/power_t02.py), [wyniki planistyczne](results/power_t02.csv). Zrealizowano jawne kryterium odbioru: protokół, estymand, plan analizy oraz 9 deterministycznych scenariuszy mocy. Lokalny test skryptu i identyczność dwóch przebiegów PASS. Dla interakcji 0,25 SD: 1392–3840 uczniów, referencyjnie 2160. Nie jest to dowód niezmienniczości, równoważności ani wykonalności rekrutacji. Brak danych, zgód i finalnego N; status PROSPECTIVE. T03 wyłącznie w zakresie projektowania i QA bez uczestników. Przed badaniem konieczne zatwierdzenie i empiryczna walidacja pomiaru.
+
+    ## T03. Dowody projektowe i końcowy audyt (2026-12-13)
+
+    | Zakres | Metoda i dowód | Wynik projektowy |
+    | --- | --- | --- |
+    | Bank, alokacja i etyka | [procedura](protocol/T03.md), [bank](protocol/vignettes_t03.psv), [etyka](protocol/ethics_t03.md), [kod](analysis/qa_t03.py), [QA](results/qa_t03.txt) | 24 winiety; historyczne QA 650 fikcyjnych osób, 50 klas PASS |
+    | T1 | [lekcja](protocol/T1_lesson.md), [wierność](protocol/T1_fidelity.md), [kod](analysis/qa_t1.py), [QA](results/qa_t1.txt) | 30 min, cztery bloki, 8 min okna AI; 5 testów PASS, brak rzeczywistego AI |
+    | Wykonalność | [plan](protocol/feasibility_t03.md), [kod](analysis/feasibility_t03.py), [wynik](results/feasibility_t03.txt) | 48 szkół głównych, 3456 zaproszeń; 34 szkoły pilotażowe, 1020 par referencyjnie |
+    | Identyfikacja | [model](protocol/identification_t03.md), [kod](analysis/identification_t03.py), [wynik](results/identification_t03.txt) | Rząd 292/302, 232/234, 230/230; maski 640 osób PASS |
+    | ULS | [metoda](protocol/estimate_t03.md), [kod](analysis/estimate_t03.py), [wynik](results/estimate_t03.txt) | 230 parametrów, RMSE 0,041121; demonstracja DIF, nie walidacja |
+    | MAR | [metoda](protocol/mar_t03.md), [kod](analysis/mar_t03.py), [wynik](results/mar_t03.txt) | IPW całego T2 i linearyzacja szkolna; 3/3 CI z prawdą nie kalibruje pokrycia |
+
+    [Audyt końcowy projektu](protocol/audit_t03.md): GO do wstępnej oceny eksperckiej i przygotowania wniosku etycznego; DEFER realizacji i ukończenia T03. Projekt i zapisane QA zachowane, bez powtarzania obliczeń. Brak potwierdzenia zasobów, oceny ekspertów, kwalifikacji metod i środowiska, zgód, pilotażu i danych. Publiczny bank jest wyłącznie projektowy. ULS/IPW nie zastępują głównego kontrastu ITT i imputacji T02. Zachować PR #143, nie scalać ani przechodzić do T04. Wznowienie po nowych dowodach. Status PROSPECTIVE.
+
+    22.12.2026: uzupełniono manuskrypt 0.1.6 o metodologię zgodną z T02/T03, bez zmian planu, powtarzania obliczeń lub realizacji. T03 PARTIAL/DEFER bez zmian; zasoby, kwalifikacja WLSMV i ocena ekspercka nadal wymagane.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; interakcja etap edukacji × warunek, analiza odpływu i transfer. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-CR-P10
+
+    **Data weryfikacji:** 2026-11-22. **Wersja:** 1.0.0. **Status:** plan publikacyjny projektu `PROSPECTIVE`, bez wyników i bez zgłoszenia.
+
+    **Tytuł:** Etap edukacji a odroczony transfer samodzielnego osądu u uczniów korzystających z AI.
+
+    ## Wybór czasopism
+
+    | Priorytet | Czasopismo | ISSN | eISSN | Punkty MNiSW z wykazu 2024 | Dopasowanie |
+    | --- | --- | --- | --- | ---: | --- |
+    | Główny | British Journal of Educational Technology | 0007-1013 | 1467-8535 | 140 | Badanie podłużne kompetencji związanych z technologią edukacyjną i transferu samodzielnego myślenia |
+    | Ambitny, warunkowy | Learning and Instruction | 0959-4752 | do potwierdzenia | 200 | Mechanizmy uczenia, rozwoju i transferu w różnych środowiskach dydaktycznych; konieczny silny wkład teoretyczny |
+    | Alternatywny | Journal of Computer Assisted Learning | 0266-4909 | 1365-2729 | 140 | Badania wspomaganego komputerowo uczenia się, zadań edukacyjnych i efektów odroczonych |
+
+    **Rekomendacja:** *British Journal of Educational Technology* (140 pkt) jako cel główny, ponieważ profil redakcji wyraźnie obejmuje badania podłużne pokazujące wpływ technologii edukacyjnych na naukę. *Learning and Instruction* (200 pkt) pozostaje celem ambitnym; wymaga modelu teoretycznego procesów uczenia się i rzetelnych dowodów transferu. *Journal of Computer Assisted Learning* (140 pkt) stanowi alternatywę.
+
+    ## Naukowy rdzeń projektu
+
+    Obecny szkic `main.tex` zakłada analizę odroczonego transferu samodzielnego osądu bez AI, porównywanego między etapami edukacji, z uwzględnieniem struktury klasowej. Należy odróżnić **etap edukacji** od **indywidualnego rozwoju**: pojedynczy pomiar różnych roczników nie pozwala odtworzyć procesu rozwojowego.
+
+    **Pierwszorzędowy estymand do prerejestracji:** różnica zmiany jakości samodzielnego osądu bez AI w odroczonym pomiarze między grupami edukacyjnymi, po kontroli wyniku wyjściowego. Jeśli badanie ma oceniać *efekt korzystania z AI*, niezbędne jest również kontrolowane zróżnicowanie ekspozycji na AI i interakcja warunku z etapem edukacji; sam etap edukacji tego efektu nie identyfikuje.
+
+    ## Wymagania metodologiczne
+
+    1. Zdefiniować etapy kształcenia, przedziały wieku, kryteria doboru szkół i klas oraz doświadczenie z AI. Z góry ustalić, czy badana jest moderacja interwencji edukacyjnej, czy naturalne różnice grupowe.
+    2. Opracować równoważne dla wieku zadania oceny dowodów i samodzielnego uzasadniania, wykonywane **bez AI**. Zapewnić wspólną skalę pomiarową i sprawdzić inwariancję lub wykonać rzetelne linkowanie testów.
+    3. Zaplanować pomiar wyjściowy, bezpośredni i odroczony. Zachować porównywalność zadań, unikając ponownego użycia identycznych pozycji.
+    4. Odróżnić transfer bliski od dalekiego, wiedzę przedmiotową od kompetencji krytycznego osądu oraz wynik behawioralny od deklarowanej samodzielności.
+    5. W analizie uwzględnić powtarzane pomiary ucznia oraz hierarchię klasy i szkoły; jeżeli liczba jednostek wyższego poziomu będzie mała, dobrać adekwatne metody wariancji i ostrożnie interpretować różnice między klasami.
+    6. Z góry określić wynik główny, model mieszany z odpowiednimi interakcjami, minimalny istotny efekt, liczebność próby i wpływ klastrowania na precyzję oszacowań.
+    7. Zaplanować analizy utraty z obserwacji i braków danych, ponieważ rezygnacja może różnić się między etapami edukacji i zniekształcać oszacowania.
+    8. Przy udziale uczniów niepełnoletnich uzyskać wymagane zgody opiekunów oraz zgodę/akceptację uczestników, zabezpieczyć dane i ograniczyć zapisy interakcji z AI do minimum.
+    9. Zamrozić materiały edukacyjne, wersje modeli, zestawy bodźców i klucze oceny. Zarejestrować protokół przed rekrutacją.
+
+    ## Ryzyko i ograniczenia
+
+    Słabszy wynik w młodszej grupie może oznaczać różnice trudności językowej lub doświadczenia, a nie gorszy transfer. Brak grupy kontrolnej nie pozwoli wiarygodnie przypisać zmian interwencji AI. Jednocześnie badanie naturalnego korzystania z AI może cierpieć na selekcję uczestników i zróżnicowane warunki dostępu. Interpretacja rozwojowa wymaga osobnych pomiarów longitudinalnych lub ostrożnego ograniczenia wniosków do różnic międzygrupowych.
+
+    ## Koszty i punktacja
+
+    Punkty 140/200/140 odpowiadają wykazowi z 5 stycznia 2024 r. i nie stanowią gwarancji punktacji w roku przyszłej publikacji. Przy braku budżetu APC preferowana jest ścieżka publikacji bez obowiązkowych opłat, jeżeli czasopismo ją dopuszcza. Należy osobno potwierdzić aktualną politykę OA, koszty dodatkowe i ewentualne umowy transformacyjne przed zgłoszeniem. Nie przypisano niezweryfikowanych kwot APC ani kwartylów JCR.
+
+    ## Źródła
+
+    - [BJET: punktacja UJ 2024](https://virt3.matinf.uj.edu.pl/czasopisma/226592-british_journal_of_educational_technology)
+    - [Learning and Instruction: punktacja UJ 2024](https://virt3.matinf.uj.edu.pl/czasopisma/231987-learning_and_instruction)
+    - [Journal of Computer Assisted Learning: wykaz ministerialny (ISSN 0266-4909)](https://kisd.ifj.edu.pl/wp-content/uploads/2023/06/Lista-ministerialna-czasopism-naukowych-i-recenzowanych-materialow_Ministerial-list-of-scientific-journals-and-peer-reviewed-materials.pdf)
+    - [BJET: aktualny zakres i instrukcja dla autorów](https://onlinelibrary.wiley.com/page/journal/14678535/homepage/ForAuthors.html)
+    - [Learning and Instruction: profil EARLI](https://www.earli.org/learning-and-instruction)
+    - [Journal of Computer Assisted Learning: wydawca](https://onlinelibrary.wiley.com/journal/13652729)
+    - [Ministerstwo: wykazy czasopism](https://www.gov.pl/web/nauka/wykaz-czasopism-naukowych)
+
+    **Status dowodowy:** brak danych, wyników, prerejestracji i decyzji redakcji; brak zgody na publikację materiału na GitHub Pages.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-CR-P10
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-CR-P10). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.1.2 (2026-12-13)
+
+  T02: prospektywny protokół pomiaru, analiza mocy interakcji i synchronizacja szkicu oraz planu. Brak wyników empirycznych, zgód i zmiany statusu publikacji.
+
+  ## 0.1.3 (2026-12-13)
+
+  T03 (PARTIAL): projekt 24 winiet, procedura podłużna, alokacja, dokumentacja etyczna i QA na fikcyjnych identyfikatorach. Bez zgód i walidacji empirycznej.
+
+  ### 2026-12-13: uzupełnienie projektowe T03/T1
+
+  Wspólna lekcja, instrukcje ramion, kontrola wierności, awarii i kontaminacji oraz pięć nowych testów syntetycznych. Nie zmieniono estymandu ani statusu naukowego.
+
+  ### 2026-12-13: uzupełnienie projektowe T03/wykonalność
+
+  Deterministyczny model naboru z hierarchią szkół, plan niezależnego pilotażu i kryteria GO/DEFER. Bez zmiany statusu naukowego, zatwierdzonego N lub zgód.
+
+  ### 2026-12-13: uzupełnienie projektowe T03/identyfikacja
+
+  Audyt rzędu jakobianu modelu ordinalnego, test masek braków strukturalnych i korekta specyfikacji pomiaru. Bez zmiany estymandu, liczebności, zgód i statusu naukowego.
+
+  ### 2026-12-13: uzupełnienie projektowe T03/estymator
+
+  Ordinalny estymator punktowy ULS, odzyskiwanie parametrów i wrażliwość na naruszenie kotwicy w dwóch scenariuszach syntetycznych, kontrola masek. Bez zmiany liczebności, estymandu, statusu naukowego i zgód.
+
+  ### 2026-12-13: uzupełnienie projektowe T03/MAR
+
+  IPW dla całego brakującego T2 i linearyzowana niepewność szkolna, trzy syntetyczne replikacje i kontrola pełnego refitu. Bez zmiany estymandu, statusu naukowego lub zgód.
+
+  ## 0.1.4 (2026-12-13)
+
+  Końcowy audyt projektu T03: rozdzielenie estymandów, statusu prototypów i zakresu zgód pilotażu/badania głównego. GO do wstępnej oceny eksperckiej, DEFER realizacji; zachować PR. Bez nowych obliczeń, zgód, zatwierdzonego N lub danych.
+
+  ## 0.1.5 (2026-12-13)
+  Wybrano projektowo efekt 0,25 SD, cele 2600 głównych i 1240 pilotażowych, WLSMV warunkowo po kwalifikacji Python oraz utrzymanie ANCOVA i wielopoziomowej imputacji. Zachowano DEFER realizacji, brak zatwierdzonego N i zgód; bez nowych wyników.
+
+  ## 0.1.6 — 2026-12-22
+
+  Przeniesiono zasadnicze elementy istniejących T02/T03 do manuskryptu: bank, alokację, interwencję, równoważność, równanie ANCOVA, braki i obliczenia mocy. Rozwinięto podstawy literaturowe. Nie zmieniono protokołu, wyników, kodu ani DEFER.

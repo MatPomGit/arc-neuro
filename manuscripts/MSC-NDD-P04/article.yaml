@@ -1,0 +1,175 @@
+schema_version: 1
+metadata:
+  id: MSC-NDD-P04
+  title: Triangulacja ocen rodziców i nauczycieli
+  area: ndd
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-NDD-P04/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-NDD-P04/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-NDD-P04 — Triangulacja ocen rodziców i nauczycieli
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_HOLD`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-NDD-P04
+    study_type: methods
+    research_question: Czy oba raporty poprawiają predykcję niezależnego, równoważonego kryterium w nowych dzieciach względem zamrożonego najlepszego modelu jednoźródłowego?
+    hypotheses:
+    - id: H1
+      statement: Model wykorzystujący oba raporty poprawi predykcję niezależnej obserwacji zachowania względem lepszego z modeli jednoźródłowych w walidacji na nowych dzieciach.
+      status: proposed
+    - id: H2
+      statement: Przyrost będzie większy dla kryterium obserwowanego równolegle w domu i w szkole niż dla kryterium ograniczonego do jednego środowiska.
+      status: proposed
+    design:
+      type: Ocenę dorosłych należy zebrać w tym samym tygodniu, a niezależną obserwację wykonać bez dostępu do raportów. Główna miara to błąd bezwzględny prognozy ujednoliconego wyniku obserwacji. Niekompletne pary i współzależność dzieci w klasach wymagają analizy wrażliwości.
+      unit_of_analysis: dziecko w placówce
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: MAE najlepszego zamrożonego modelu jednoźródłowego minus MAE modelu dwuzródłowego
+        unit: jednostki wspólnej skali obserwacji
+        definition: 'Wybrano wspólne kryterium: średnia dwóch równoważonych wyników niezależnej obserwacji w domu i szkole, uzyskanych bez dostępu do raportów, w tym samym tygodniu. Jeśli nie ma porównywalnej skali i obu kontekstów, nie testować H1 na zastępczym wyniku'
+      secondary:
+      - MAE według kontekstu i przyrost według H2
+      - Pokrycie modelu przy niepełnych raportach
+      - Precyzja i pokrycie kontrastu w symulacji
+    analysis:
+      methods:
+      - Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.
+      - 'Wybrano wspólne kryterium: średnia dwóch równoważonych wyników niezależnej obserwacji w domu i szkole, uzyskanych bez dostępu do raportów, w tym samym tygodniu. Jeśli nie ma porównywalnej skali i obu kontekstów, nie testować H1 na zastępczym wyniku. Modele ridge regression: te same bazowe współzmienne, rodzic, nauczyciel, oboje. Najlepszy jednoźródłowy wybrać wyłącznie na danych rozwojowych w grupowych podziałach placówek, zamrozić przed testem. Główny kontrast sparowany MAE zamrożonego najlepszego modelu minus MAE modelu obu raportów na tych samych nowych dzieciach; równoważne wagi, bootstrap placówek (lub jednostek wyższego poziomu przy współdzielonych informatorach). Dodatni dolny 95-procentowy PU wspiera H1; przyrost 0,10 SD kryterium (skala wyznaczona w rozwoju) jako roboczy cel planowania, nie próg kliniczny. Wtórnie H2 w poszczególnych środowiskach i brakujące raporty, z osobną oceną pokrycia; nie porównywać różnych populacji testowych. T01/HOLD bez zmiany. Przed akwizycją
+        kwalifikacja narzędzi, inwariancji, praw i niezależnego kryterium; odrębność od P03, które bada niezgodność, nie predykcję.'
+      - 'Prospektywna formalizacja: model dwóch kontekstów, trzy regresje grzbietowe, sparowany MAE z grupowaniem, niezależny dobór najlepszego modelu, wtórne kryteria środowiskowe i testy syntetyczne komplementarności/braków.'
+      validation: 'Zakres: Triangulacja ocen rodziców i nauczycieli. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem.'
+  description: |
+    # MSC-NDD-P04 — Triangulacja ocen rodziców i nauczycieli
+
+    **Program:** `arc-neuro` · **obszar:** `ndd` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Triangulacja ocen rodziców i nauczycieli.
+
+    - **Proponowany wynik główny:** MAE najlepszego zamrożonego modelu jednoźródłowego minus MAE modelu dwuzródłowego. Prospektywna decyzja i ograniczenia: main.tex oraz study.yaml.
+    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-NDD-P02`.
+
+    ## Stanowisko badawcze
+
+    Nie przypisano wiarygodnie konkretnego stanowiska. Status `NEEDS_STATION_REVIEW`; nie wolno wnioskować o dostępności aparatury.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Doprecyzowanie koncepcyjne (2026-12-22)
+
+    [Manuskrypt](main.tex) zawiera model pomiarowy komplementarnych źródeł, formalne kryterium i sparowany kontrast MAE, podziały grupowe, kwalifikację modelu oraz analizę niepełnych raportów. T01/HOLD pozostają do odbioru; nie ustalono danych ani zgód.
+  provenance: '# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-NDD-P04 — Triangulacja ocen rodziców i nauczycieli
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Powiązane zadania: Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-NDD-P04 | Macierz dowodów i GO/NO-GO | brak | NOT_VERIFIED |
+    | T02 | Zdefiniować wspólne i odmienne konstrukty ocen rodzica i nauczyciela oraz kryterium zewnętrzne. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | BLOCKED |
+    | T03 | Przygotować model wieloinformatorowy i symulacje niezmienniczości oraz braków. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | BLOCKED |
+    | T04 | Opracować protokół sparowanych ocen z ochroną danych dzieci i niezależnym kryterium. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | BLOCKED |
+    | T05 | Oszacować trafność przyrostową triangulacji względem pojedynczego informatora. | Wyniki, niepewność i ograniczenia | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: MAE najlepszego zamrożonego modelu jednoźródłowego minus MAE modelu dwuzródłowego. [Manuskrypt](main.tex), [formalny plan](article.yaml). Odrębność i wykonalność T01 nadal do odbioru; nie zmienia statusu naukowego ani zgód.
+
+    2026-12-22: uzupełniono model, kryterium, estymand i plan kwalifikacji. Kraemer i in. (2003), DOI 10.1176/appi.ajp.160.9.1566, potwierdzają precedens integracji kontekstów; kandydacki wkład dotyczy benchmarku sparowanej predykcji przy niezależnym dwukontekstowym kryterium i ograniczeniach transportu. T01/HOLD bez zmiany.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** metodologia pomiaru. Bramka wejściowa: T06; niezależne kryterium, rozdzielone osoby i szkoły, porównanie z pojedynczym źródłem; zachować HOLD. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-NDD-P04
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Triangulacja ocen rodziców i nauczycieli, trafność oraz zgodność między informatorami. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    2. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+    3. [Journal of Autism and Developmental Disorders](https://link.springer.com/journal/10803/aims-and-scope). Warunek: bezpośredni wkład dotyczący autyzmu lub pokrewnych zaburzeń rozwojowych; nie uogólniać na całą neuroróżnorodność.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-NDD-P04
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-NDD-P04). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 1.1.0 (2026-12-22)
+
+  Rozwinięto podstawy triangulacji, model pomiaru, estymand, walidację, scenariusze syntetyczne i obsługę braków. Bez zmian statusu, danych i zgód.

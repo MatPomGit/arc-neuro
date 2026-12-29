@@ -49,8 +49,8 @@ class DocumentationPolicyTests(unittest.TestCase):
                                 for e in validator.check_documentation(root)))
 
     def test_named_research_manuscripts_preserved(self):
-        self.assertTrue((ROOT / "manuscripts/MSC-ADHD-P01/README.md").is_file())
-        self.assertTrue((ROOT / "manuscripts/MSC-SAPIENS-P03/README.md").is_file())
+        self.assertTrue((ROOT / "manuscripts/MSC-ADHD-P01/article.yaml").is_file())
+        self.assertTrue((ROOT / "manuscripts/MSC-SAPIENS-P03/article.yaml").is_file())
         self.assertEqual([], validator.check_documentation(ROOT))
 
     def test_manuscripts_are_not_capped(self):

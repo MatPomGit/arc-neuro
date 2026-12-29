@@ -1,0 +1,308 @@
+schema_version: 1
+metadata:
+  id: MSC-CR-P12
+  title: Transfer odporności poznawczej między dziedzinami
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CR-P12/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CR-P12/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-CR-P12 — Transfer odporności poznawczej między dziedzinami
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_REVIEW`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Strategia publikacyjna
+
+  [Szczegółowa strategia publikacyjna](article.yaml), opracowana 22.11.2026, wskazuje **Computers in Human Behavior** (140 pkt z wykazu 2024) jako cel główny, **British Journal of Educational Technology** (140 pkt) jako alternatywę edukacyjną oraz **Learning and Instruction** (200 pkt) jako ambitny cel warunkowy. Przed zgłoszeniem konieczne są: rygorystyczna ocena transferu między niećwiczonymi dziedzinami, odroczony pomiar, rozróżnienie selektywnej odporności od globalnej nieufności i ponowna kontrola punktacji.
+
+  ## Pakiet prospektywny 1.0.0
+
+  [Protokół, słownik danych i plan OSF](protocol.md), [porównanie serii i literatury](novelty.md), [generator banku kandydackiego](materials.py), [lokalna demonstracja](demo.html) oraz [symulacja](simulation.py) z [wynikami syntetycznymi](power-synthetic.csv).
+
+  W katalogu manuskryptu uruchom `latexmk -norc -pdf main.tex`. Bank odtworzysz przez `python materials.py > items.json`. Zależności symulacji określa `requirements.txt`. Polecenia `python -B -m unittest discover` i `python -B simulation.py > power-synthetic.csv` odtwarzają testy oraz scenariusze planistyczne. Kontrola czułości i kryterium dotyczy reakcji na porady, a analiza mocy stosuje przybliżenie na poziomie osób.
+
+  [Model hierarchiczny](analysis_model.py) generuje ślad posterior z tabeli prób przygotowanej zgodnie z protokołem. Do dopasowania utwórz oddzielne środowisko i zainstaluj `pip install -r requirements-model.txt`. Polecenie `python -B analysis_model.py proby.csv model.nc` uruchamia estymację. Wersja ArviZ zachowuje zgodność formatu InferenceData z PyMC. Test regresyjny obejmuje znaki i wagi kontrastu, a kalibracja całego dopasowania stanowi bramkę przed rekrutacją.
+
+  W 48 scenariuszach po 1200 replikacji (ziarno 27112026) dla latentnego efektu 0,20 i N=640 odsetek dodatnich rozstrzygnięć wyniósł 88,8% przy 15% MCAR i mniejszej zmienności pozycji oraz 76,2% przy 30% MCAR i większej zmienności. Przy efekcie 0,35 i N=480 odpowiadające wartości wyniosły 100,0% i 98,6%. Wyniki nie uzasadniają zamrożenia liczebności przed pilotażem i kalibracją modelu głównego.
+
+  ## Wersja 1.1.0
+
+  Analiza skali probitowej: `python analysis_sdt_scale.py` odtwarza 36 komórek hipotetycznych; `python -B -m unittest test_sdt_scale.py` sprawdza tożsamość całkowaniem numerycznym i kontrprzykład dla H3. Nie jest to kwalifikacja mocy ani walidacja empiryczna.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CR-P12
+    study_type: empirical
+    research_question: Czy trening weryfikacji porad AI poprawia rozróżnianie poprawnych i błędnych porad w niećwiczonych dziedzinach po 14 dniach?
+    hypotheses:
+    - id: H1
+      statement: Dodatnia różnica zmian czułości w transferze dalekim po 14 dniach.
+      status: proposed
+    - id: H2
+      statement: Dodatni efekt transferu bliskiego bezpośrednio po treningu i większa zmiana bliska niż daleka w tej samej sesji.
+      status: proposed
+    - id: H3
+      statement: Wzrost trafnych odrzuceń przy utrzymaniu akceptacji poprawnych porad w granicy 5 punktów procentowych względem kontroli po korekcie bazowej.
+      status: proposed
+    - id: H4
+      statement: Większa czułość przy większej wyjściowej wiedzy dziedzinowej.
+      status: proposed
+    design:
+      type: Dwuramienny eksperyment online, randomizacja 1:1 po pomiarze bazowym; trening weryfikacji przesłanek vs aktywna kontrola; równoległe testy bez feedbacku bezpośrednio i po 14 dniach, bliskie i dwie domeny dalekie.
+      unit_of_analysis: Uczestnik i scenariusz jako efekty losowe; próby zagnieżdżone.
+      population: Dorośli polskojęzyczni
+      sample_size: 640 (scenariusz), wywiady 20, pilotaż 80; finalne N po kalibracji
+    outcomes:
+      primary:
+        name: 'ITT: równo ważona średnia dla dwóch domen dalekich z różnic zmian d′ pomiędzy bazą i 14. dniem w ramionach randomizacji.'
+        unit: d′ (skala probitowa)
+        definition: 'ITT: równo ważona średnia dla dwóch domen dalekich z różnic zmian d′ pomiędzy bazą i 14. dniem w ramionach randomizacji.'
+      secondary: []
+    analysis:
+      methods:
+      - Model probitowy z pełnymi interakcjami ramienia, fali, domeny i poprawności oraz efektami losowymi uczestnika i scenariusza dla kryterium i czułości.
+      - Dodatni efekt wymaga przedziału wykluczającego zero; osobno kryterium odrzucania, akceptacja poprawnej porady i kalibracja Brier/nachylenie/przesunięcie. Moderacja treningu eksploracyjna.
+      - 'Decyzja projektowa: 20 wywiadów poznawczych, odrębny pilotaż 80 osób. Efekt planistyczny 0,20 d′; N=640 wyłącznie scenariusz do kwalifikacji, gdyż historyczne obliczenia nie gwarantują mocy 0,80 w całym zakresie. Przed zamrożeniem wybrać najmniejsze N podzielne przez 20 zapewniające moc co najmniej 0,80 w uprzednio określonych wiarygodnych warunkach, przy skalibrowanym błędzie I rodzaju i estymatorze właściwego modelu probitowego; zachować istniejące kryteria diagnostyczne. Pilotaż nie służy do wybierania efektu na podstawie obserwowanej różnicy ramion.'
+      validation: Niezależna ocena klucza, pilotaż, zamrożenie form i planu analiz; brak danych empirycznych treningu. Symulacja tylko do planowania.
+  description: |
+    # MSC-CR-P12 — Transfer odporności poznawczej między dziedzinami
+
+    **Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_REVIEW`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Transfer odporności poznawczej między dziedzinami.
+
+    - **Proponowany wynik główny:** Różnica zmian czułości d′ od pomiaru bazowego do dnia 14, uśredniona po dwóch dziedzinach bez treningu, wśród losowanych uczestników.
+    - **Zakres i odrębność:** Odrębność od P01 i P06 opisuje [porównanie serii i literatury](novelty.md).
+    - **Metodologia:** Projekt randomizacji, kryteria walidacji, plan statystyczny oraz analiza wrażliwości są opisane w [protokole 1.0.0](protocol.md).
+    - **Powiązane MSC:** `MSC-CR-P01`.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: |-
+    # Structured prospective study-plan summary from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
+    # Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-CR-P12/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P12/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P12/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P12/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-CR-P12
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zastępuje źródłowego protokołu, nie zmienia statusu naukowego ani zgód. Przed realizacją uzgodnić aktualne Issues i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Odczytać novelty.md i protocol.md; utrzymać IDEA_REVIEW, zweryfikować odrębność wobec P01/P06 i uzyskać GO. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | COMPLETED |
+    | T02 | Zachować proponowany estymand: różnica zmian d′ od baseline do dnia 14, uśredniona po dwóch nietrenowanych dziedzinach; zweryfikować plan randomizacji i mocy. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | NOT_VERIFIED |
+    | T03 | Walidować równoważność bodźców, pomiar d′ i brak przecieku między domenami; pomiary dopiero po zgodach. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
+    | T04 | Analizować zgodnie z protocol.md, raportować niepewność, odchylenia i brak transferu, jeśli wystąpi. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
+    | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
+
+    Następne zadanie: przygotować warianty kwalifikacji T02 zgodnie z GO właściciela dla dalszych prac koncepcyjnych. Wykonanie badania pozostaje wstrzymane. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: Decyzja projektowa: 20 wywiadów poznawczych, odrębny pilotaż 80 osób. Efekt planistyczny 0,20 d′; N=640 wyłącznie scenariusz do kwalifikacji, gdyż historyczne obliczenia nie gwarantują mocy 0,80 w całym zakresie. Przed zamrożeniem wybrać najmniejsze N podzielne przez 20 zapewniające moc co najmniej 0,80 w uprzednio określonych wiarygodnych warunkach, przy skalibrowanym błędzie I rodzaju i estymatorze właściwego modelu probitowego; zachować istniejące kryteria diagnostyczne. Pilotaż nie służy do wybierania efektu na podstawie obserwowanej różnicy ramion. Bez wykonania nowej symulacji, zamrożenia protokołu ani zmiany statusu.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; równoważność bodźców, d′, niepewność i brak transferu, jeśli wystąpi. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    ## Uzupełnienie koncepcyjne 23.12.2026
+
+    [Analiza skali](analysis_sdt_scale.py) i [testy](test_sdt_scale.py): 36 komórek ilustracyjnych, rozdzielenie kontrastu warunkowego od marginalnego, kontrprzykład H3. Benjamin, Diaz i Wee (2009), [tekst pełny, teoria i eksperyment pamięciowy](https://pmc.ncbi.nlm.nih.gov/articles/PMC2862236/), DOI 10.1037/a0014351. Nie zamyka T01 ani kwalifikacji modelu; T02–T05 pozostają BLOCKED, brak danych i decyzji GO.
+
+    ## T01 — ocena wykonalności 24.12.2026
+
+    | Kryterium | Dowód i ocena |
+    | --- | --- |
+    | Odrębność P01 | [Karta P01](../MSC-CR-P01/article.yaml): interakcja diagnostyczności i retoryki; P12 randomizuje trening i mierzy odroczoną zmianę czułości. |
+    | Odrębność P06 | [Karta P06](../MSC-CR-P06/article.yaml): bezpośrednia trafność bez AI; P12 bada odroczone rozróżnianie porad w dwóch nietrenowanych domenach. |
+    | Obciążenie | [Protokół](protocol.md): 3 fale × 3 domeny × 16 prób = 144 próby/osobę; przy scenariuszu N=640 maksymalnie 92 160 prób pomiarowych i 5 120 ćwiczeń. Osobno 20 wywiadów i pilotaż 80 osób. |
+    | Moc | Historyczny test Welcha nie kwalifikuje hierarchicznego estymatora probitowego; N=640 pozostaje scenariuszem. |
+    | Infrastruktura | Prototyp lokalny nie potwierdza serwerowej randomizacji, powrotu ani bezpiecznego zapisu. |
+    | Wkład | Odroczony transfer z rozdzieleniem czułości i kryterium; bez roszczenia do pierwszeństwa. |
+
+    Rekomendacja: warunkowe GO dla przygotowania koncepcji, DEFER dla rozpoczęcia badania. Formalne GO właściciela dla T01 niepotwierdzone; zachować IDEA_REVIEW, T01 częściowo udokumentowane, T02–T05 BLOCKED. Bez nowych danych, zgód, kwalifikacji mocy ani zamrożenia. Porównanie dokumentacyjne, nie pełny audit-live ani niezależna recenzja literatury.
+
+
+    ## T01: odbiór koncepcji 29.12.2026
+
+    Oceniono źródła na rewizji `a1e5c5ddc443b417aa822a456caa1b6acfdf61e6`, porównano karty P01 i P06 oraz ponownie sprawdzono bank kandydacki. Uzupełnienie [przeglądu](novelty.md#aktualizacja-29122026) obejmuje także bliski precedens z grudnia 2026 r. Wkład P12 pozostaje odrębny: indywidualnie randomizowany trening, pomiar z poradami w dwóch domenach bez treningu po 14 dniach i rozdzielenie czułości od kryterium. Nie oznacza to pierwszeństwa ani szerokiego transferu umiejętności.
+
+    | Dowód | Wynik i ograniczenie |
+    | --- | --- |
+    | [Testy banku i kontrastów](test_simulation.py), [skala SDT](test_sdt_scale.py) | 144/144 kluczy zgodnych z niezależną kontrolą polecenia, przesłanek i mapowania odpowiedzi, 144/144 symetrycznych par porad, po 8 kluczy A/B w każdej z 9 komórek domeny i formy. Testy deterministyczne obejmują też odrzucenie zmienionego polecenia, kolejności odpowiedzi przy niezmienionym kluczu i jednostki miary. Nie zastępują oceny uczestników. |
+    | Konstrukcja bodźców | Trzy domeny stosują tę samą regułę kwalifikacji i optymalizacji; rodziny 0/1 i 2/3 różnią się kolejnością prezentacji. Bank służy testom oprogramowania, nie wykazuje zróżnicowania mechanizmów błędu ani równoważności psychometrycznej. |
+    | Estymand i obciążenie | Bez zmiany H1–H4 i estymandu. 144 prób pomiarowych i 8 ćwiczeń oznacza 97 280 pozycji w scenariuszu 640 osób (bez pytań wiedzy, oddzielnego pilotażu i wywiadów). To górna liczba planowanych obserwacji, nie kosztorys ani ustalone N. |
+    | Moc i infrastruktura | Dotychczasowy test Welcha ma charakter przybliżony; model hierarchiczny i kwalifikacja mocy pozostają otwarte. Lokalna demonstracja nie potwierdza bezpiecznej obsługi badania. |
+
+    Decyzja właściciela naukowego Mateusza Pomianka (29.12.2026): GO dla dalszych prac koncepcyjnych i kwalifikacji T02, zgodnie z rekomendacją recenzji. Badania z udziałem ludzi pozostają DEFER. T01 ma stan COMPLETED; T02 jest dopuszczone do kwalifikacji, ale jeszcze niezweryfikowane. Zachowano IDEA_REVIEW, brak danych i brak zamrożenia.
+
+    ### Minimalna ścieżka dalszej kwalifikacji
+
+    1. Bez kosztów i rekrutacji: rozszerzyć przyszły bank kandydacki o rzeczywiście odmienne rodziny błędów, np. inną jednostkę porównania, brak przesłanki, sprzeczne ograniczenia, ocenę alternatywy. Pary porad i klucze muszą pozostać sprawdzalne. Nie mieszać banku treningowego z testowym.
+    2. Przed rozwojem nowego systemu: na istniejącym prototypie z fikcyjnymi rekordami sprawdzić rotację form, bilans trafnych i błędnych porad, spójność identyfikatorów oraz odtwarzanie kontrastów. Dopiero po pozytywnej kwalifikacji koncepcji ocenić zatwierdzoną platformę instytucjonalną; bez płatnego LLM, nowej aplikacji czy dodatkowej aparatury.
+    3. Porównać w T02 projekt obecny z oszczędniejszym wariantem ograniczenia liczby prób w komórce i zachowania obu domen oraz pomiaru odroczonego. Wariant krótszy wymaga niezależnej kalibracji rzetelności, równowagi pozycji, mocy i błędu I rodzaju. Redukcja do jednej sesji lub jednej domeny zmieniłaby pytanie H1, dlatego pozostaje odrębnym, niepreferowanym wariantem. Nie zmieniono protokołu.
+    4. Najpierw zakwalifikować estymator na danych syntetycznych przy jawnych założeniach o rozkładach i brakach; w razie braku wykonalnego wariantu odroczyć pełne badanie. Symulacja może uzasadnić decyzję projektową, lecz nie jest dowodem skuteczności treningu.
+
+    T02 obejmuje wyłącznie kwalifikację koncepcji i planu analizy; T03–T05 oraz PUB1–PUB3 pozostają BLOCKED. Nie rekrutować, nie wykonywać pomiarów, nie zamrażać protokołu. Plan koncepcyjny nie zastępuje niezależnej kontroli merytorycznej i wymogów etycznych.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-CR-P12
+
+    **Data opracowania:** 2026-11-22. **Wersja:** 1.0.0. **Status projektu:** `IDEA_REVIEW`. Nie ma wyników empirycznych ani zgłoszenia do redakcji.
+
+    **Tytuł:** Transfer odporności poznawczej między dziedzinami.
+
+    ## Ranking czasopism
+
+    | Priorytet | Czasopismo | ISSN / eISSN | Punkty wykazu 2024 | Warunek dopasowania |
+    | --- | --- | --- | ---: | --- |
+    | Główny | Computers in Human Behavior | 0747-5632 / 1873-7692 | 140 | Trening krytycznej oceny porad AI, podatność na błędne rekomendacje i transfer zachowań |
+    | Alternatywny, edukacyjny | British Journal of Educational Technology | 0007-1013 / 1467-8535 | 140 | Interwencja dydaktyczna rozwijająca rozpoznawanie nieuprawnionych wniosków |
+    | Ambitny, warunkowy | Learning and Instruction | 0959-4752 / nie podano | 200 | Silna teoria transferu uczenia się, rygorystyczne testy odroczonego transferu dalekiego |
+
+    **Wybór główny:** *Computers in Human Behavior* (140 pkt), jeśli zasadniczym problemem badania będzie odporność na błędne porady AI i efekty treningu w nowych sytuacjach. *British Journal of Educational Technology* (140 pkt) będzie adekwatne przy spójnej interwencji edukacyjnej. *Learning and Instruction* (200 pkt) wymaga szczególnego znaczenia teoretycznego w obszarze uczenia się i wiarygodnej walidacji transferu dalekiego.
+
+    ## Ocena nowości na tle literatury
+
+    Na transfer umiejętności krytycznej oceny informacji i trwałość interwencji zwracają uwagę między innymi:
+    - *Strategies to combat misinformation: Enduring effects of a 15-minute online intervention on critical-thinking adolescents*, *Computers in Human Behavior* (2024): https://www.sciencedirect.com/science/article/pii/S0747563224002061
+    - *Design and Transferability of a Digital Training to Improve Generic and Domain-Specific Critical Online Reasoning* (2025): https://doi.org/10.1111/ijtd.12368
+    - *Building resilience against online misinformation: A teacher-led training promoting evaluation strategies among lower secondary students*, *Computers in Human Behavior* (2025): https://doi.org/10.1016/j.chb.2024.108548
+    - *Effectiveness of training actions aimed at improving critical thinking in the face of mis- and disinformation: a systematic review* (2025): https://doi.org/10.1057/s41599-025-06143-6
+
+    Sam fakt poprawy po interwencji nie będzie wystarczająco oryginalny. Nowy wkład należy wykazać przez porównanie **transferu odporności na błędne rekomendacje AI do niećwiczonych dziedzin**, z odroczonym pomiarem, rozdzieleniem trafnego wykrywania błędów i nadmiernego odrzucania poprawnych porad oraz kontrolą podobieństwa zadań.
+
+    ## Wymagania metodologiczne
+
+    1. Zdefiniować operacyjnie „odporność poznawczą” jako **selektywność polegania na radach**: zdolność do odrzucania błędnych i akceptowania poprawnych rekomendacji. Nie utożsamiać ogólnej nieufności z odpornością.
+    2. Przygotować randomizowany trening identyfikowania błędów w jednej dziedzinie oraz aktywną grupę kontrolną o analogicznym czasie i zaangażowaniu.
+    3. Opracować zadania treningowe i testowe z kilku dziedzin; w teście głównym wykorzystać nowe tematy i niepowtarzające się struktury argumentów. Oddzielić transfer bliski od dalekiego.
+    4. Przeprowadzić pomiar początkowy, bezpośredni test po interwencji i prerejestrowany test odroczony. Termin pomiaru odroczonego ustalić przed rekrutacją.
+    5. Manipulować lub równoważyć poprawność porad i siłę dowodów; zapewnić eksperckie klucze poprawności, ślepą ocenę i pilotaż trudności.
+    6. **Pierwszorzędowy estymand:** międzygrupowa różnica w zmianie trafności selektywnego polegania na poradach w **niećwiczonych dziedzinach**, mierzona w odroczonym teście. Przed prerejestracją wybrać konkretny wynik główny i sposób jego obliczenia.
+    7. Analizę oprzeć na hierarchicznym modelu próby z efektami uczestnika, zadania i dziedziny oraz interakcjami warunku treningu, momentu pomiaru i typu dziedziny. Uwzględnić wiedzę bazową, trudność i zróżnicowanie ekspozycji na AI.
+    8. Zastosować analizę brakujących pomiarów, uzasadnienie liczebności próby oraz wrażliwość na możliwe efekty uczenia się samego testu i na nieprzestrzeganie zakazu użycia AI w pomiarach kontrolnych.
+    9. Zamrozić prompty, odpowiedzi, modele, materiały i reguły losowania; nie zależeć od generacji na żywo. Zweryfikować kwestie etyczne i ochronę danych przed rozpoczęciem badań.
+
+    ## Ryzyka interpretacyjne
+
+    - Skuteczność w nowej dziedzinie może wynikać ze wspólnej struktury zadań, a nie z transferu mechanizmu poznawczego. Należy planowo zróżnicować oba wymiary.
+    - Wzrost odsetka odrzuconych rekomendacji może oznaczać globalną nieufność, dlatego w teście muszą występować także dobre porady.
+    - Porównywalność zadań między domenami wymaga walidacji.
+    - Wnioski przyczynowe będą dotyczyły interwencji losowej, nie całego wpływu długotrwałego korzystania z AI.
+    - Nie ma obecnie zebranych danych, więc opis nie przedstawia dowodów skuteczności.
+
+    ## Punktacja i finanse
+
+    Punkty 140/140/200 odpowiadają wykazowi z 5 stycznia 2024 r. i wymagają ponownego sprawdzenia w dniu zgłoszenia. Preferować ścieżkę publikacji bez obowiązkowego APC, gdy wydawca ją dopuszcza. Nie przypisywać niepotwierdzonych kwartylów JCR ani stawek APC. Sprawdzić ewentualne umowy transformacyjne i limity instytucjonalne.
+
+    ## Źródła czasopism i punktacji
+
+    - https://www.listaministerialna.pl/dyscyplina/psychologia/
+    - https://virt3.matinf.uj.edu.pl/czasopisma/226592-british_journal_of_educational_technology
+    - https://virt3.matinf.uj.edu.pl/czasopisma/231987-learning_and_instruction
+    - https://www.sciencedirect.com/journal/computers-in-human-behavior
+    - https://bera-journals.onlinelibrary.wiley.com/journal/14678535
+    - https://www.sciencedirect.com/journal/learning-and-instruction
+
+    Dokument nie stanowi prerejestracji, wyniku badań, akceptacji etycznej ani zezwolenia na publikację w GitHub Pages.
+
+    ## Aktualizacja 27.11.2026
+
+    *Computers in Human Behavior* pozostaje pierwszym wyborem dzięki pytaniu o zachowanie podczas interakcji z rekomendacjami AI. Zgłoszenie empiryczne może nastąpić po pilotażu, prerejestracji i badaniu głównym. Profil wydawcy obejmuje psychologiczne skutki korzystania z komputerów. Przed zgłoszeniem trzeba zweryfikować aktualne pola etyki, dostępności danych, deklaracji finansowania i użycia AI oraz dopasowanie języka i formatu. Punktacja w tabeli pochodzi z przywołanego historycznego wykazu. Ewentualną ścieżkę publikacji bez opłat należy potwierdzić dla ostatecznego rodzaju zgłoszenia u wydawcy. [Profil czasopisma](https://www.sciencedirect.com/journal/computers-in-human-behavior) · [Wytyczne dla autorów](https://www.sciencedirect.com/journal/computers-in-human-behavior/publish/guide-for-authors)
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-CR-P12
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-CR-P12). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-23: 1.1.0
+
+  Rozwinięcie interpretacji czułości, kryterium i standaryzacji; przykład analityczny 36 komórek, niezależne całkowanie. Status IDEA_REVIEW, H1–H4 i plan liczebności bez zmian.
+
+
+  ## 2026-12-29: przegląd koncepcji T01
+
+  Zweryfikowano odrębność P01/P06, uwzględniono bliski precedens TRACE i sprawdzono klucze banku przez niezależny odczyt przesłanek. Określono minimalną dalszą ścieżkę kwalifikacji bez zmiany protokołu, hipotez, estymandu i statusu naukowego.
+
+  Po niezależnej recenzji rozdzielono rekomendację koncepcyjną od decyzji właściciela (T01 BLOCKED do formalnego GO), doprecyzowano wyniki TRACE oraz rozszerzono kontrolę klucza o polecenie, jednostkę i mapowanie odpowiedzi wraz z testem regresji.
+
+  Właściciel naukowy udzielił GO dla kwalifikacji koncepcji T02; odnotowano decyzję w [ROADMAP.md](article.yaml). T01 COMPLETED. Bez zgody na rekrutację, pomiary, zamrożenie protokołu, publikację lub zmianę statusu naukowego.

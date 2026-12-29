@@ -42,7 +42,7 @@ class NeuroMigrationPreflightTests(unittest.TestCase):
             "id": ident, "area": "affect", "record_kind": "IDEA",
             "stage": "IDEA_REVIEW", "title": "Synthetic inventory fixture",
             "manuscript_path": f"manuscripts/{ident}/main.tex",
-            "readme_path": f"manuscripts/{ident}/README.md",
+            "readme_path": f"manuscripts/{ident}/article.yaml",
         })
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

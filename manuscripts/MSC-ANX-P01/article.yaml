@@ -1,0 +1,282 @@
+schema_version: 1
+metadata:
+  id: MSC-ANX-P01
+  title: Nasilenie objawów lękowych a elastyczność poznawcza i strategie podejmowania decyzji w warunkach niepewności
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ANX-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ANX-P01/pilot-protocol.md
+  schema_version: 3
+overview: |+
+  # MSC-ANX-P01 — Nasilenie objawów lękowych a elastyczność poznawcza i strategie podejmowania decyzji w warunkach niepewności
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Program:** ARC Neuro. **Obszar:** poznanie. **Rodzaj:** `IDEA`. **Etap:** `IDEA_REVIEW`. **Wersja prospektu:** 0.4.0 (2026-11-26).
+
+  [Manuskrypt LaTeX](main.tex) jest rozwiniętym projektem naukowym z rozwiniętym wprowadzeniem, 14 pozycjami bibliograficznymi oraz prospektywnym projektem operacyjnym.
+
+  ## Zakres
+  Badanie przekrojowe osób dorosłych, obejmujące nasilenie objawów lękowych mierzone GAD-7, koszt przełączania reguł w zadaniu poznawczym, wybory przy znanym ryzyku i osobno przy niejednoznaczności prawdopodobieństw.
+
+  ## Plan badania
+  - **Estymand główny:** zmiana kosztu przełączania w ms związana z pięciopunktową zmianą GAD-7, warunkowo względem zaplanowanych współzmiennych.
+  - **Analizy drugorzędowe:** preferencje wyborów ryzykownych i niejednoznacznych, kontrola wartości oczekiwanej oraz zmienności wypłat.
+  - **Kontrole:** dokładność odpowiedzi, szybkość bazowa, jakość snu, objawy depresyjne, urządzenie i kolejność zadań.
+  - **Statystyka:** regresja wieloraka, modele na poziomie prób, analiza logitowa wyborów, analiza wrażliwości oraz korekta Holma.
+
+  ## Status i bramki
+  Proponowany pilotaż: 30–50 osób; wstępny cel: 355 kompletnych obserwacji (444 rekrutowane przy 20% utracie), przy założeniu częściowego r=0,15 i ośmiu stopniach swobody współzmiennych. Finalna liczebność wymaga symulacji oraz zamrożenia protokołu.
+
+  Nie przeprowadzono pilotażu, rekrutacji, analiz empirycznych ani oceny etycznej. Przed rozpoczęciem badania należy zatwierdzić protokół, wyznaczyć liczebność próby, zweryfikować narzędzia oraz warunki ochrony danych i przygotować prerejestrację.
+
+  [Mapa podstaw naukowych i bramek](foundations.md) zawiera kontrakt zmiennych, zasady walidacji i plan realizacji. [Referencyjny model syntetyczny](reference/README.md) zawiera generator prób, kontrolę jakości i symulację mocy H1. [Projekt prerejestracji](preregistration.md), [plan analiz](analysis-plan.md), [protokół pilotażu](pilot-protocol.md) i [projekt dokumentacji etycznej](ethics-data.md) są gotowe do uzgodnień. Kod akwizycji eksperymentalnej, dane oraz zamrożona prerejestracja pozostają poza tym publicznym prospektem.
+
+  [Szczegółowa strategia publikacyjna](article.yaml), z priorytetami, punktacją i wymaganiami przed zgłoszeniem.
+
+  ## Czasopisma docelowe (stan: 2026-11-22)
+
+  1. **Cognition and Emotion**, ISSN 0269-9931, eISSN 1464-0600, **100 pkt**. Cel główny; najwyższe dopasowanie do relacji emocje–funkcje wykonawcze. Publikacja na ścieżce tradycyjnej preferowana przy braku budżetu APC.
+  2. **Current Psychology**, ISSN 1046-1310, eISSN 1936-4733, **70 pkt**. Alternatywa o szerokim profilu psychologicznym.
+  3. **Cognitive Therapy and Research**, ISSN 0147-5916, eISSN 1573-2819, **100 pkt**. Alternatywa pod warunkiem wyraźniejszego związku z klinicznymi modelami poznawczymi.
+  4. **Journal of Anxiety Disorders**, ISSN 0887-6185, eISSN 1873-7897, **140 pkt**. Cel ambitny; wymaga mocniejszego uzasadnienia klinicznego i odpowiedniego projektu badania.
+
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ANX-P01
+    study_type: empirical
+    research_question: Czy nasilenie objawów lękowych współwystępuje z kosztami przełączania reguł i strategiami wyboru przy ryzyku i niejednoznaczności?
+    hypotheses:
+    - id: H1
+      statement: Większy wynik GAD-7 wiąże się z większym kosztem przełączania po kontroli szybkości bazowej i uprzednio wybranych współzmiennych.
+      status: proposed
+    - id: H2
+      statement: Warunkowo względem różnicy wartości oczekiwanej i wariancji wyższy GAD-7 wiąże się z rzadszym wyborem opcji o większej wariancji.
+      status: proposed
+    - id: H3
+      statement: Warunkowo względem nominalnego kontrastu wypłat i szerokości przedziału wyższy GAD-7 wiąże się z rzadszym wyborem opcji o nieznanych prawdopodobieństwach.
+      status: proposed
+    - id: H4
+      statement: 'Eksploracyjnie: związki z decyzjami pozostają po uwzględnieniu indywidualnego kosztu przełączania.'
+      status: proposed
+    design:
+      type: 'Badanie przekrojowe online: GAD-7, zadanie przełączania reguł oraz zadania decyzji przy ryzyku i niejednoznaczności.'
+      unit_of_analysis: Uczestnik dla głównego kosztu przełączania; próby zagnieżdżone w uczestniku dla modeli dodatkowych.
+      population: Pełnoletni użytkownicy komputera z klawiaturą.
+      sample_size: Scenariusz 460 rekrutowanych + 40 niezależnego pilotażu; 355 analizowalnych przy r=0,15, k=8, alfa 0,05, moc 0,80. Finalne N po kalibracji.
+    outcomes:
+      primary:
+        name: Koszt przełączania reguł
+        unit: ms na 5 punktów GAD-7
+        definition: Średnia różnica kosztu przełączania związana z pięciopunktową różnicą GAD-7 przy ustalonych współzmiennych.
+      secondary: []
+    analysis:
+      methods:
+      - Regresja wieloraka kosztu przełączania na GAD-7 i ustalone współzmienne; diagnostyka reszt i regresja odporna jako analiza wrażliwości.
+      - Model mieszany prób z interakcją przełączenie–GAD-7; model logistyczny trafności i odrębny model logistyczny wyborów. H2 i H3 z korektą Holma; H4 eksploracyjna.
+      validation: Projekt pilotażu i plan analiz pozostają prospektywne; ustalić jakość techniczną, liczebność, obsługę braków i etykę. Wstępny cel liczebności nie jest zatwierdzonym N.
+  description: |
+    # Plan badania MSC-ANX-P01
+
+    Badanie przekrojowe osób dorosłych. Główny estymand obejmuje zmianę kosztu przełączania reguł w milisekundach przy pięciopunktowej zmianie GAD-7, warunkowo względem zaplanowanych współzmiennych. Analizy drugorzędowe dotyczą wyborów przy znanym ryzyku i niejednoznaczności. [Protokół pilotażu](pilot-protocol.md), [plan analiz](analysis-plan.md), [projekt prerejestracji](preregistration.md) i [dokumentacja etyczna](ethics-data.md) uszczegóławiają projekt. Pilotaż, rekrutacja i ocena etyczna pozostają nieprzeprowadzone według opisu projektu.
+
+    Źródła i aktualny stan: [README](article.yaml) oraz [metadane](article.yaml). Niniejszy opis nie zastępuje źródłowego protokołu i nie stanowi jego zatwierdzenia.
+  provenance: |-
+    # Prospective summary based on the existing main.tex at f8b26c55ce03895c5096719e4cbdaac46523b407.
+    # Source protocol remains authoritative; null is not an approved value.
+dependencies:
+  tools:
+  - ref: GAD-7
+    role: PROPOSED_INSTRUMENT
+    contract_path: manuscripts/MSC-ANX-P01/pilot-protocol.md
+    validation_status: NOT_VERIFIED
+    notes: Proposed research instrument or task; qualification and applicable permissions pending.
+  - ref: numpy
+    role: SYNTHETIC_ANALYSIS
+    contract_path: manuscripts/MSC-ANX-P01/reference/requirements-analysis.txt
+    validation_status: NOT_VERIFIED
+    version: 2.3.5
+    notes: Pinned synthetic analysis dependency; no empirical validation implied.
+  - ref: scipy
+    role: SYNTHETIC_ANALYSIS
+    contract_path: manuscripts/MSC-ANX-P01/reference/requirements-analysis.txt
+    validation_status: NOT_VERIFIED
+    version: 1.17.0
+    notes: Pinned synthetic analysis dependency; no empirical validation implied.
+  - ref: pandas
+    role: SYNTHETIC_ANALYSIS
+    contract_path: manuscripts/MSC-ANX-P01/reference/requirements-analysis.txt
+    validation_status: NOT_VERIFIED
+    version: 2.2.3
+    notes: Pinned synthetic analysis dependency; no empirical validation implied.
+  - ref: statsmodels
+    role: SYNTHETIC_ANALYSIS
+    contract_path: manuscripts/MSC-ANX-P01/reference/requirements-analysis.txt
+    validation_status: NOT_VERIFIED
+    version: 0.14.6
+    notes: Pinned synthetic analysis dependency; no empirical validation implied.
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ANX-P01
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zastępuje źródłowego protokołu, nie zmienia statusu naukowego ani zgód. Przed realizacją uzgodnić aktualne Issues i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Sprawdzić pilot-protocol.md, analysis-plan.md, preregistration.md i ethics-data.md; zachować estymand zmiany kosztu przełączania w ms na 5 punktów GAD-7. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | GO |
+    | T02 | Zweryfikować prawa do narzędzi, jakość zadań i symulację precyzji modelu ze współzmiennymi. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | IN_PROGRESS |
+    | T03 | Uzyskać decyzję etyczną i GO pilotażu przed rekrutacją; zamrozić reguły jakości i prerejestrację. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
+    | T04 | Raportować warunkowy związek GAD-7 z kosztem przełączania; wybory przy ryzyku i niejednoznaczności jako drugorzędowe, bez przyczynowości. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
+    | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
+
+    Następne zadanie: T02, kalibracja precyzji H1 po QA na właściwym pipeline; potwierdzić źródłowe formularze, odbiór implementacji i timing sprzętowy. T01 GO dla przygotowania, nie dla rekrutacji. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## T01 — macierz dowodów i decyzja projektowa (2026-12-03)
+
+    Źródła odczytano z gałęzi roboczej przy HEAD `769e8c9b5f0e6c5b66610873383aadab0c7638e5`. PR [#113](https://github.com/MatPomGit/arc-neuro/pull/113); wyszukiwanie dedykowanego Issue nie zwróciło wyniku.
+
+    | Dowód | Blob SHA | Ocena |
+    | --- | --- | --- |
+    | [study.md](article.yaml) | `a040d1623101277573b217731b7b4922cdb98107` | Zgodny cel i estymand |
+    | [pilot-protocol.md](pilot-protocol.md) | `6e99f22e38033e06a48948f28717844d51329a94` | Projekt procedury i QA; brak przeprowadzonego pilotażu |
+    | [analysis-plan.md](analysis-plan.md) | `5b062e25af555541302a53148ed415004a295919` | Zgodny estymand H1, HC3, oddzielne H2/H3; kalibracja wymaga weryfikacji |
+    | [preregistration.md](preregistration.md) | `2ea46c40dd62f361fb6d648d3121bc3368afd5b0` | Projekt niezamrożony, bez potwierdzenia rejestracji |
+    | [ethics-data.md](ethics-data.md) | `0343edb8fe02d3a50deb47ba07ab1e6836a316cd` | Projekt; prawa do skal i zatwierdzenie instytucjonalne niepotwierdzone |
+    | [main.tex](main.tex) | `85b59ca3d90a2493e10131a9292fc4a68f1d917d` | IDEA_REVIEW, bez danych empirycznych |
+    | [paper.json](article.yaml) | `163435a7bd89ad686108d83a9dce0c519eb1726e` | planned/concept; zależności NOT_VERIFIED |
+
+    Estymand H1: współczynnik beta1 przy GAD-7/5 w modelu OLS kosztu przełączania (mediana poprawnych RT switch minus mediana poprawnych RT repeat, ms), warunkowo względem określonych współzmiennych; HC3 i dwustronny 95% CI. Nie interpretować jako efektu przyczynowego. H2 i H3 pozostają odrębnymi analizami drugorzędowymi z korektą Holma.
+
+    **Decyzja projektowa: GO** dla przygotowania T02 po odbiorze T01; **DEFER** dla pilotażu i rekrutacji. Nie stwierdzono podstaw do STOP na poziomie dokumentacji. T02 obejmuje weryfikację praw do narzędzi, jakości zadań oraz symulację precyzji. T03 wymaga rzeczywistych zgód, walidacji technicznej, decyzji pilotażowej i zamrożenia protokołu we właściwej kolejności. Nie zmieniono statusu naukowego ani uprawnień.
+
+    Ograniczenia: audit-live UNAVAILABLE; testy repozytorium i CI nowego HEAD niezweryfikowane. Macierz jest dowodem przeglądu dokumentacji, nie walidacji empirycznej. Odbiór historyczny T01: [PR #113](https://github.com/MatPomGit/arc-neuro/pull/113) scalony 2026-12-03, [CI #47051058422](https://github.com/MatPomGit/arc-neuro/actions/runs/47051058422) na HEAD `9b9e2ff852485f9a65a40c5cad980ba210fd3a31`: oba zadania head i merge PASS, w tym testy manuskryptów i kompilacja. Kryterium dokumentacyjne T01 spełnione; decyzja GO wyłącznie dla T02.
+
+    ## T02 — rozszerzenie symulacji precyzji H1 (2026-12-03)
+
+    T01: odbiór merytoryczny GO dla przygotowania T02; nie oznacza odbioru technicznego ani zgody na rekrutację.
+
+    W [h1_power.py](reference/h1_power.py) dodano medianę SE i szerokości 95% CI, empiryczne SD estymatora (co najmniej dwa dopasowania), nominalne RMSE oraz odsetek nieudanych dopasowań. Jednostka metryk: ms/5 pkt GAD-7, poza bezwymiarowym odsetkiem. RMSE względem parametru generatora ma charakter diagnostyczny, nie dowodzi kalibracji estymandu po QA. Brak dopasowań oznacza null dla metryk warunkowych. [Testy](reference/test_h1_power.py) rozszerzono o przypadek poprawnych i nieudanych dopasowań; wyniki wykonania jeszcze niezweryfikowane.
+
+    Proponowane scenariusze: N rekrutowane 300/444/600, nominalna beta 0/5/10/15 ms, utrata 20%, ziarno 42. Najpierw krótkie scenariusze rozpoznawcze, następnie 2000 replikacji wybranych scenariuszy przed zamrożeniem; nie deklarować wyników bez wykonania. Zachować istniejący model HC3 i oddzielne H2/H3. Prawa do konkretnych polskich wersji skal, jakość zadań i sprzętowy timing nadal wymagają weryfikacji. Nie uruchomiono badań ani kampanii obliczeniowej.
+
+    ### T02 — weryfikacja uprawnień i podstaw psychometrycznych
+
+    Stan na 2026-12-03: ogólne warunki reprodukcji, tłumaczenia, prezentacji i dystrybucji PHQ-9 i GAD-7 nie wymagają odrębnej zgody, zgodnie z informacją o PHQ Screeners przytoczoną przez [EMDRIA](https://www.emdria.org/resource/patient-health-questionnaire-phq-screeners-pfizer/) oraz [University of Washington AIMS Center](https://aims.uw.edu/audience/primary-care-provider/). Źródło dystrybucji: https://www.phqscreeners.com/. Dowody walidacji polskich wersji: https://doi.org/10.13075/ijomeh.1896.02104 oraz https://doi.org/10.1007/s12144-025-07646-w; dodatkowo PHQ-9: https://pubmed.ncbi.nlm.nih.gov/31559797/. Nie utożsamiać licencji artykułów z warunkami wykorzystania skal. Przed zamrożeniem sprawdzić zgodność konkretnych formularzy, punktacji i wersji językowych z walidacją; PHQ-9 wymaga zatwierdzonej procedury bezpieczeństwa. Nie stanowi to zgody etycznej ani zatwierdzenia materiałów uczestnika.
+
+    ### T02 — korekta dowodów wykonania (2026-12-03)
+
+    Wycofano niepotwierdzone liczby i deklaracje wykonania z commitu e9658373820678eb754defa080d76c4d7e6f4d2e: brak zachowanego wyniku procesu Python i weryfikacji lokalnych blobów. Nie używać tych wartości do decyzji naukowych. Plan pozostaje: audit_design.py --count 32, h1_power.py --recruited N --beta-ms 10 --seed 42 --repetitions 5 dla N=300,444,600, oraz testy H1. Status wykonania tych poleceń: NOT_VERIFIED.
+
+    CI #47045576235 dla HEAD e9658373820678eb754defa080d76c4d7e6f4d2e: sprawdzenie SHA, kontrakt ARC, reguły Unicode/Pages/Issues i ogólne testy offline zakończone sukcesem w zadaniach head i merge; testy manuskryptów w toku w chwili odczytu. Nie jest to dowód wykonania zaplanowanych symulacji. T02 pozostaje IN_PROGRESS; T03 BLOCKED. Wymagany rzeczywisty raport obliczeń z wersjami środowiska i kodem wyjścia.
+
+    ### T02 — rzeczywiste wykonanie przybliżenia Fishera (2026-12-03)
+
+    Odtworzono z API plik reference/power.py z HEAD 96b633c8095e6e8b959d666380f0f21a2ec7481f. Lokalny git hash-object: 942e06ab8fe3cb155634ccc0b9559bb101a14c38, zgodny z blob SHA API. Python 3.13.5 (GCC 14.2.0), wyłącznie biblioteka standardowa, izolowany katalog /tmp/anx-t02, tryb -I -B. Polecenia: python -I -B power.py --recruited N --r .15 --repetitions 5000 --seed 42, dla N=300,444,600; wszystkie trzy procesy exit=0. Założenia: k=8, alfa=0,05, utrata niezależna 20%, obserwowana korelacja częściowa 0,15.
+
+    | N rekrutowane | Średnie N kompletne | Moc modelowa | MC SE | Niedostateczne N |
+    | --- | --- | --- | --- | --- |
+    | 300 | 240,0038 | 0,6182 | 0,006871 | 0/5000 |
+    | 444 | 355,1884 | 0,8060 | 0,005592 | 0/5000 |
+    | 600 | 479,8768 | 0,9074 | 0,004099 | 0/5000 |
+
+    Dodatkowe obliczenie Python: SE Fisher-z = 1/sqrt(n-k-3), przedział planistyczny tanh(atanh(0,15) +/- 1,959964*SE). Dla n=240: SE 0,066082, CI [0,021619;0,273514]; n=355: SE 0,053916, CI [0,045435;0,251314]; n=480: SE 0,046176, CI [0,060563;0,237047]. Są to przybliżenia na skali korelacji częściowej, nie CI współczynnika w ms. Wykonanie kanonicznego power.py potwierdzone; pełny h1_power.py i audit_design.py nadal NOT_VERIFIED. Nie przeliczano arbitralnie r na ms. N=444 jest zgodne z planistycznym celem mocy 0,80 jedynie przy wymienionych założeniach. Nie zamrażać liczebności na tej podstawie; T02 pozostaje IN_PROGRESS.
+
+    ### T02 — potwierdzone wykonanie audytu i HC3 (2026-12-03)
+
+    W istniejącym izolowanym katalogu sprawdzono lokalne git hash-object: design.py 6a5e9a6ca2b7c8ade41b4ca8667a9874f71436b5, audit_design.py 3c00a11afe764d324682923c51cf423c1479f9a8 (zgodne z API dla HEAD 2699bab4af840febd007a2895a3edc6cb25a434f); ponadto h1_power.py 28ac5871bdccab0c5118ea9b5f7c2119bf29fc89, choice_power.py cef6cd43f967a9fdbe51513e63603ffc4ab5f2ef, statistical.py fa91e40a1de00d0d09b2f3978d78aeec28ecbf8c, synthetic.py 5d52e314bb70a5df2c1bed027d8f192b05ed3b4d, mixed_models.py ab8cb41bf58b38c6d77b035baac29e397481b76f, test_h1_power.py b60d34caad847ba75a44190fdc5c4f10c3c17254 (zgodne z wcześniej odczytanymi blobami). Python 3.13.5; NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3, statsmodels 0.14.6.
+
+    Rzeczywisty proces `python -B audit_design.py --count 32`: exit 0, passed 32/32, failures [], ziarna 0–31, wersja bodźców 0.4.2. Switch/repeat: liczba przejść 94/94, powtórzenia bodźca 12/12, kongruencja 46–48/46–48, powtórzenia odpowiedzi 46–48/46–48, bodźce 11–14/10–14, wskazówki 15–31/17–30, klawisze 46–48/45–49, reguły 46–48/38–56. To kontrola tolerancji generatora, nie walidacja psychometryczna.
+
+    Przy OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=MKL_NUM_THREADS=1 wykonano `python -B -m unittest -v test_h1_power.H1PowerTests.test_trial_pipeline_reproducibility test_h1_power.H1PowerTests.test_no_valid_trials_counted`: 2/2 OK, 0,771 s, exit 0. GLMM nie uruchamiano. Następnie `python -B h1_power.py --recruited N --beta-ms 10 --seed 42 --repetitions 5` dla N=300,444,600, każdy exit 0. Rzeczywisty stdout JSON: data_origin=synthetic, attrition=.2, between_sd=35, trial_sd=90, heteroskedasticity=.15, invalid_probability=.03, error_probability=.06, gad_reliability=1, alpha=.05.
+
+    | N | Replikacje | Średnie N kwalifikowane | Średnia beta | Mediana SE | Mediana szerokości CI95 | Empiryczne SD | Nominalne RMSE | Nieudane dopasowania | Odrzucenia H0 | Pokrycie nominalnej beta |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | 300 | 5 | 234,8 | 12,0529 | 4,6697 | 18,4074 | 6,2346 | 5,9423 | 0/5 | 3/5 | 4/5 |
+    | 444 | 5 | 354,0 | 7,9504 | 3,8875 | 15,2941 | 8,4122 | 7,7982 | 0/5 | 2/5 | 3/5 |
+    | 600 | 5 | 478,0 | 12,0676 | 3,4010 | 13,3660 | 2,1459 | 2,8211 | 0/5 | 5/5 | 5/5 |
+
+    Jednostka metryk efektu: ms/5 pkt GAD-7. Ten zapis zastępuje wcześniejszy brak dowodu wykonania audytu i HC3; liczby potwierdzono bezpośrednim wykonaniem w bieżącym etapie. Pięć replikacji nie wystarcza do kalibracji mocy lub pokrycia; nominalna beta nie musi odpowiadać estymandowi po QA. T02 IN_PROGRESS do odbioru E5; konkretne formularze, pełna kalibracja, timing i zgody nadal wymagają rozstrzygnięcia. Bez rekrutacji i bez scalenia.
+
+    ### T02 — dobór formularzy i kryterium błędu pomiarowego (2026-12-03)
+
+    [Protokół v0.1.1](pilot-protocol.md), commit [3a6e9bf519a15751e1e467fe320f533861876e16](https://github.com/MatPomGit/arc-neuro/commit/3a6e9bf519a15751e1e467fe320f533861876e16): wskazano konkretne kopie polskich formularzy, zweryfikowano ich wygląd, punktację i deklarację praw, dodano wektory odbioru oraz warunki przed zamrożeniem. Opracowano dokładną zależność między błędem kosztu przełączania a obciążeniem beta H1; przykład syntetyczny Python/NumPy, trzy asercje PASS, exit 0. Nie jest to walidacja aplikacji ani urządzenia. T02 IN_PROGRESS: pełna kalibracja HC3, hash źródłowych formularzy, ich implementacja, timing i zgody nadal niepotwierdzone. T03 BLOCKED. Bez rekrutacji i bez zmiany IDEA_REVIEW.
+
+    Decyzja 2026-12-13: zachowano r=0,15 i 355 analizowalnych; 460 rekrutowanych po zaokrągleniu 444, pilotaż 40. H1 HC3, H2/H3 odrębna kwalifikacja; nie zamrażać N i PHQ-9 bez spełnienia warunków bezpieczeństwa. [Preregistracja](preregistration.md).
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; warunkowy związek GAD-7 z kosztem przełączania; drugorzędowe wybory bez przyczynowości. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-ANX-P01
+
+    **Stan:** 2026-11-22. **Wersja:** 1.0.0. **Status:** rekomendacje robocze, bez zgłoszenia manuskryptu.
+
+    **Manuskrypt:** Nasilenie objawów lękowych a elastyczność poznawcza i strategie podejmowania decyzji w warunkach niepewności.
+
+    | Priorytet | Czasopismo | ISSN / eISSN | Punkty wykazu 2024 | Warunek dopasowania |
+    | --- | --- | --- | ---: | --- |
+    | 1, główny | Cognition and Emotion | 0269-9931 / 1464-0600 | 100 | Relacja między procesami poznawczymi a emocjami, dobre pomiary behawioralne |
+    | 2, rezerwowy | Current Psychology | 1046-1310 / 1936-4733 | 70 | Szerokie badania psychologiczne |
+    | 3, rezerwowy warunkowy | Cognitive Therapy and Research | 0147-5916 / 1573-2819 | 100 | Wyraźny wkład do poznawczej psychopatologii lęku |
+    | 4, ambitny warunkowy | Journal of Anxiety Disorders | 0887-6185 / 1873-7897 | 140 | Silniejsze uzasadnienie kliniczne, rygor metodologiczny |
+
+    ## Decyzja robocza
+    **Cognition and Emotion** to preferowany adresat. Przy planowanym badaniu internetowym trzeba unikać uzasadniania publikacji samą obecnością GAD-7: wartość pracy ma wynikać z rozdzielenia kontroli poznawczej, ryzyka i niejednoznaczności oraz jakości estymacji. **Current Psychology** stanowi rezerwę. Zmiany tytułu, modelu wyników i zakresu dyskusji trzeba podporządkować temu celowi bez tworzenia nieuprawnionych twierdzeń klinicznych.
+
+    ## Koszt i wykaz
+    W modelu hybrydowym preferować standardową ścieżkę publikacji bez wyboru płatnego Open Access; przed wysyłką potwierdzić aktualne warunki, opłaty dodatkowe i możliwość finansowania OA z umowy instytucjonalnej. Punkty podano według wykazu z 5 stycznia 2024 r.; **nie stanowią gwarancji punktów w roku opublikowania**. Potwierdzić najnowszy wykaz przed zgłoszeniem.
+
+    ## Wymagania przed zgłoszeniem
+    - Pilotaż, doprecyzowanie zadań i prerejestracja głównych estymandów.
+    - Uzasadnienie liczebności i analiza jakości czasów reakcji.
+    - Jasne rozdzielenie ryzyka od niejednoznaczności i korelacji od przyczynowości.
+    - Przegląd artykułów niedawno opublikowanych w wybranym czasopiśmie.
+    - Aktualny dokument instrukcji dla autorów i polityka danych.
+
+    ## Źródła
+    - https://www.gov.pl/web/nauka/komunikat-ministra-nauki-z-dnia-05-stycznia-2024-r-w-sprawie-wykazu-czasopism-naukowych-i-recenzowanych-materialow-z-konferencji-miedzynarodowych
+    - https://www.tandfonline.com/journals/pcem20
+    - https://link.springer.com/journal/12144
+    - https://link.springer.com/journal/10608
+    - https://www.sciencedirect.com/journal/journal-of-anxiety-disorders
+
+    Strategia nie jest zatwierdzeniem publikacji w GitHub Pages ani zmianą statusu empirycznego projektu.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ANX-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ANX-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

@@ -1,0 +1,190 @@
+schema_version: 1
+metadata:
+  id: MSC-ATTACH-P04
+  title: Predykcja czasowa zachowania w relacjach przy selektywnych brakach danych
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ATTACH-P04/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ATTACH-P04/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ATTACH-P04 — Predykcja czasowa zachowania w relacjach przy selektywnych brakach danych
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PLANNED`.
+
+  Benchmark metodologiczny predykcji czasowej ΔB przy selektywnych brakach; porównanie complete-case i wag MAR na niezależnym pełnym odniesieniu syntetycznym. Pierwotne badanie empiryczne odroczono; jego dokumentacja pozostaje dostępna w [human_study](human_study/measurement_plan.md).
+
+  [Manuskrypt lub szkic](main.tex) · [Karta badania](article.yaml) · [Metadane](article.yaml).
+
+  [Historyczny screening zbiorów podłużnych](secondary_data/longitudinal_relationship_dataset_screen.md): ocena wykonalności na podstawie metadanych, bez danych uczestników; wymaga aktualizacji przed użyciem.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ATTACH-P04
+    study_type: simulation
+    research_question: W jakich warunkach selektywne braki zniekształcają osobową różnicę Brier, a ważenie MAR odtwarza pełne odniesienie?
+    hypotheses: []
+    design:
+      type: 'Benchmark MCAR/MAR/MNAR i jitter; niezależne pełne osoby referencyjne bez maskowania. Główny scenariusz: O i m_i znane niezależnie od R, R oznacza wspólną obserwowalność obu kolejnych promptów.'
+      unit_of_analysis: Niezależna osoba syntetyczna
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Błąd estymatora Delta_B względem kompletnego odniesienia
+        unit: różnica Brier
+        definition: Warunkowa względem ustalonej pary prognoz różnica Brier na pełnych oknach z okazją, równa waga wszystkich osób z m_i>0. HT dzieli przez pełny n_+, także osoby bez obserwowanych okien; complete-case ogranicza się do osób obserwowanych.
+      secondary: []
+    analysis:
+      methods:
+      - 'HT z prawdopodobieństwem wspólnej obserwowalności dwóch promptów, estymowanym tylko w treningu; pełne O/m_i niezależne od R; osoba bez obserwacji wnosi zero do HT. Braki O i MNAR osobno: bounds/wrażliwość.'
+      - Coverage względem niezależnego conditional reference; błąd I rodzaju tylko gdy górna granica błędu MC reference <=0, nierozstrzygnięte osobno. Bootstrap całych osób z ustalonymi prognozami i wagami; N100–500 ×100, potwierdzające komórki >=1000.
+      validation: Prospektywna rewizja 2026-12-24; dotychczasowa diagnostyka nie kwalifikuje metody. Projekty empiryczne pozostają DEFER; brak danych ludzkich, nowe badania wymagają odrębnej decyzji.
+  description: |
+    # MSC-ATTACH-P04 — Predykcja czasowa zachowania w relacjach przy selektywnych brakach danych
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
+
+    ## Projekt badania
+
+    Benchmark metodologiczny predykcji czasowej ΔB przy selektywnych brakach; porównanie complete-case i wag MAR na niezależnym pełnym odniesieniu syntetycznym.
+
+    - **Metodologia:** Osobowy holdout 70/30 i niezależne kompletne odniesienie dla ustalonej pary prognoz. HT przy jawnie znanych okazjach (m_i>0, również osoby bez obserwowanych okien) i wspólnej obserwowalności dwóch promptów; wagi wyłącznie z treningu. Complete-case: tylko osoby z obserwowanymi oknami. Błąd I rodzaju warunkowo względem niepozytywnego ΔB odniesienia, nie zerowego współczynnika. Niedostępne okazje i MNAR: wrażliwość.
+    - **Status:** dotychczasowe diagnostyki nie kwalifikują metody. Pełny benchmark prospektywny. Oryginalny projekt empiryczny DEFER, bez zmiany protokołu i zgód.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Dotyczy wyłącznie odroczonego projektu empirycznego, nie benchmarku.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-ATTACH-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Deferred empirical design only; not required for synthetic benchmark. Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ATTACH-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Deferred empirical design only; not required for synthetic benchmark. Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ATTACH-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Deferred empirical design only; not required for synthetic benchmark. Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ATTACH-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Deferred empirical design only; not required for synthetic benchmark. Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: "# ROADMAP — MSC-ATTACH-P04\n\nROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności. Nie przyznaje nowych zgód.\n\nPlan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. \n\n| ID | Zadanie | Kryterium odbioru | Zależność | Stan |\n| --- | --- | --- | --- | --- |\n| T01 | Zdefiniować lag, estymand sprzężenia, zakłócenia, częstotliwość pomiaru i granice identyfikacji. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO wyłącznie dla T02 syntetycznego) |\n| T02 | Benchmark ΔB w selektywnie maskowanych oknach, niezależne pełne odniesienie, identyfikowalność ważenia MAR i wrażliwość MNAR. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (smoke 20/20 na scenariusz oraz 240/240 replik diagnostycznych; kwalifikacja\
+    \ otwarta) |\n| T03 | Ocenić odzyskanie pełnego ΔB, bias, pokrycie i stabilność pod selekcją; raportować ograniczenia inferencji. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |\n| T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |\n\nNastępne zadanie: T02, ekran N=100–500 × 100 z niezależnym pełnym odniesieniem i porównaniem complete-case/HT-MAR, z pełnym mianownikiem osób i wspólną obserwowalnością promptów. Pierwotne ESM DEFER.\n\n## Historyczne kryteria ESM (DEFER, zachowane dla proweniencji)\n\n#76, M04-H1, M03 i dyady wyłącznie dla ESM DEFER, nie aktywnego benchmarku.\n\n### [#76](https://github.com/MatPomGit/arc-neuro/issues/76) — [dataset] [P0] Attachment Dynamics: legally reusable longitudinal relationship datasets\n- [ ] Search candidate longitudinal/ESM relationship datasets and document original constructs, timings, population, licensing and access.\n- [ ] Assess whether H1 comparable-lag\
+    \ dyadic inference and M04 coupling are identifiable from each dataset.\n- [ ] Prepare GO/DEFER/NO-GO comparison, extraction plan and authorized-data-only codebook without importing personal records.\n\n### Definition of Done\nProvenance-backed feasibility matrix with sample/interval suitability, access restrictions and explicit no-go when incompatible.\n\n### Odroczony etap empiryczny — [analyze] [P1] MSC-ATTACH-P04: M04 longitudinal estimands and GO/NO-GO\n- [x] AI: formally specify lag/estimand, confounds, temporal sampling and identification limitations.\n- [ ] AI: test synthetic missingness and sensitivity, and compare available lawful secondary datasets.\n- [ ] Human gate: approve any new prospective diary/ESM protocol only if secondary evidence cannot answer the hypothesis; obtain ethics approval separately.\n\n### Definition of Done\nIndependent M04 analysis/readiness report, precommitted feasibility criteria and human-data NO-GO by default.\n\n## Odbiór T01 i częściowy rezultat\
+    \ T02 (2026-12-03)\n\nT01 REUSED/PASS: [measurement_plan.md](human_study/measurement_plan.md), sekcja T01, blob f7b259fea3d0e4afd133d694f6131abfdb158f7c na HEAD ac66009e2c67aabbb5af22d3fd93615d3911c4df. Istnieje formalny Delta_B, macierz identyfikacji, definicja 1–4 h, rozdzielenie estymandu międzyosobniczego i sprzężenia wewnątrzosobniczego, zasady grupowego holdoutu, okazji, zakłóceń oraz braków. GO wyłącznie dla symulacji i metadanych; DEFER dla potwierdzającego M04, STOP dla inferencji przyczynowej/PID. Nie używać przyszłego lagu jako predyktora. T02 PARTIAL: [aktualizacja screeningu](secondary_data/longitudinal_relationship_dataset_screen.md#aktualizacja-metadanych-2026-12-03-bez-pobierania-rekordów), dwa nowe wydania ESM, w tym jawnie usunięte daty S2. Nie uruchomiono symulacji ani nie pobrano rekordów. #76/#78 pozostają otwarte. Status naukowy PLANNED bez zmian.\n\nDecyzja projektowa 2026-12-13: wybrano warunkowo ESM zamiast niezgodnych danych wtórnych; 14 dni × 4 pomiary, Delta_B\
+    \ 0,01, ridge logistic; scenariusz 300 + 20 pilotażowych, do kwalifikacji. [Plan](human_study/measurement_plan.md). T02 PARTIAL; brak symulacji, M03, etyki i autoryzacji akwizycji.\n\n\n## Ścieżka publikacyjna do zgłoszenia\n\n**Zakres:** benchmark metodologiczny predykcji przy selektywnych brakach. Bramka wejściowa: T04; kwalifikacja symulacyjnego estymandu, dokładność odniesienia i oceny predykcji, nie walidacja aparatury lub ESM. Kryteria empiryczne pozostają DEFER; statusy T/PUB utrzymane.\n\n| Etap | Czynność i kryterium odbioru | Zależność / stan |\n| --- | --- | --- |\n| PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |\n| PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania\
+    \ rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |\n| PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |\n\n## Diagnostyka T02 (2026-12-24)\n\n[Skrypt](analysis/aggregate.py), [wynik i manifest SHA256](analysis/diagnostic.txt). 20 replikacji na scenariusz, N=200, 14 dni × 4 pomiary, MCAR 25%, stały lag 3 h, syntetyczny M03, grupowy holdout i ridge logistic. Średnia Delta_B (SD): efekt 0: -0.0001288981 (0.0005530656); efekt 0.6: 0.0160892115 (0.0051335906). Odrzucenie kierunkowe (dolna granica CI > 0): 1/20 (5%) i 18/20 (90%); dwustronne wykluczenie zera: 2/20 (10%) i 18/20 (90%). Średnia szerokość CI 0.001187902 i 0.021189706 (alternatywa powyżej roboczego progu 0.02). Wszystkie 20 hashy checkpointów zgodne; ponownie obliczono wyłącznie agregację; 2/2 testy kierunkowe\
+    \ PASS. O1/Y1 doprecyzowano jako propozycje do wywiadu kognitywnego, bez walidacji. Diagnostyka techniczna, nie estymacja mocy ani kwalifikacja N. Brak zmiennych lagów, MAR/MNAR, pełnej analizy wrażliwości, rzeczywistego M03 i zgód. T02 PARTIAL, PLANNED; T03 BLOCKED.\n\n**Odbiór zgodności z roadmapą (2026-12-24):** T02: kierunkowe i dwustronne kryteria rozdzielono w [diagnostyce](analysis/diagnostic.txt), odpowiednio 5% i 10% przy zerowym efekcie (20 replik). Próg szerokości 0,02 niespełniony w alternatywie; PARTIAL, następnie analiza wrażliwości, nie zatwierdzenie N; kwalifikacja pomiaru dotyczy ESM DEFER. [CI 51543218822](https://github.com/MatPomGit/arc-neuro/actions/runs/51543218822), HEAD `aaea2d061121f3db97cb75ecbe9f3fa7867ae40c`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.\n\n## Wrażliwość T02 (2026-12-24)\n\n[Skrypt](analysis/sensitivity.py), [wyniki wszystkich replik](analysis/sensitivity.json), [testy](analysis/test_sensitivity.py).\
+    \ Zrealizowano 240/240 replik (6 scenariuszy × 2 efekty × 20), N=200, 14×4, seedy 20262224–20262243 rozłączne z historycznym smoke, sparowane między komórkami. Grupowy podział 70/30 i pięciokrotne CV, ridge logistic; zachowany estymand osobowy Brier. MAR: prawdopodobieństwo braku zależy od cechy bazowej; MNAR: od ukrytego działania przy okazji w poprzednim oknie. Oba mechanizmy mają średnie prawdopodobieństwo braku 25%. Jitter ±1,2 h czasu promptu ogranicza kwalifikację do 1–4 h, rzeczywisty lag nie jest predyktorem. Analiza wyłącznie complete case; bez korekcji MAR/MNAR. DGP efektu niezależny od lagu.\n\n| Scenariusz | ΔB, efekt 0,6 | Średnia szerokość CI | Dodatnie odrzucenia | Okna testowe (średnia) |\n| --- | ---: | ---: | ---: | ---: |\n| MCAR 10% | 0,01566 | 0,01829 | 20/20 | 1265 |\n| MCAR 25% | 0,01701 | 0,02061 | 19/20 | 881 |\n| MCAR 40% | 0,01587 | 0,02325 | 17/20 | 570 |\n| MAR 25% | 0,01576 | 0,02121 | 18/20 | 917 |\n| MNAR 25% | 0,01473 | 0,02019 | 17/20 | 828 |\n| Jitter,\
+    \ MCAR 25% | 0,01672 | 0,02110 | 19/20 | 720 |\n\nPrzy zerowym efekcie dodatnie odrzucenia 0/20 w pięciu scenariuszach i 1/20 w MNAR; górna granica Wilsona odpowiednio 0,161 i 0,236, zatem nie potwierdzono bramki ≤7%. MNAR zmienił częstość działania w oknach testowych (0,409→0,318), jitter pozostawił 81,59% czasowo kwalifikujących się okien przed uwzględnieniem braków i okazji. Jedynie MCAR 10% miał średnią szerokość CI ≤0,02. Nie jest to dowód mocy, pokrycia CI ani odpowiedniej liczebności. Pokrycie i prawdziwa skala efektu Brier wymagają niezależnej populacji referencyjnej. Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0; `python analysis/sensitivity.py`; powtórzenie zachowało wszystkie wyniki, 8/8 lokalnych testów PASS. SHA-256 JSON `bdbaf6d5afe8bf6f212240ef857b500aa8e41e792bd8886a5c688a43d566a592`. T02 PARTIAL, T03–T04 BLOCKED, PLANNED; brak walidacji M03 i danych ludzkich.\n\n## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)\n\n**Wybór: metodologiczny\
+    \ benchmark predykcji czasowej przy selektywnych brakach; pierwotne ESM DEFER.** P04 ocenia przyrost predykcyjny na nowych osobach, nie odzyskanie parametrów dynamiki (P02) ani ogólne modelowanie nieregularnego czasu i braków (P05, DEFER). Porównanie 5 wtórnych zbiorów nie wykazało zgodności M03/O1/Y1 i lag 1–4 h; 240 symulacji wykazało szerokości CI ok. 0,018–0,023 i zmianę rozpowszechnienia Y pod MNAR. Porównać complete-case ΔB na unseen people z MAR weighting (wagi tylko z treningu, sprawdzić positivity), na tych samych kompletnych oknach niezależnej populacji syntetycznej; osobny dwustopniowy model szansy okazji/działania tylko dla odrębnego estymandu wszystkich okien. MNAR: granice/wrażliwość, nie pozorna korekta. Ekran N=100–500×100, ≥1000 replik tylko dla uprzednio wybranych scenariuszy null/praktycznego Δ=0,01/reference/adverse i właściwego pokrycia. Publikować metodę, nie efekt relacji. [ADEMP](https://doi.org/10.1002/sim.8086), [proper scoring](https://doi.org/10.1198/016214506000001437).\n\
+    \nRewizja zakresu wdrożona 2026-12-24 na polecenie właściciela, przed nowymi symulacjami. Pierwotny plan empiryczny DEFER; bramki T/PUB utrzymane. Koszt publikacji sprawdzić w PUB1.\n\n**Rozliczenie recenzji #232 (24.12):** [P04 P2/P3](https://github.com/MatPomGit/arc-neuro/pull/232#issuecomment-8030613134). Główny HT używa pełnego n_+ i znanych m_i/O, także osób bez obserwowanych okien; R to wspólna obserwowalność pary. Coverage i kierunkowy błąd I rodzaju względem conditional reference dla ustalonej pary prognoz; band MC nierozstrzygnięty osobno. Bootstrap osób z ustalonymi wagami. Historyczne ESM DEFER; nowy benchmark NOT_RUN, T02 PARTIAL.\n"
+  todo: null
+  results_plan: |
+    # M04: deferred empirical results plan
+
+    No human results exist. The table below applies only to the deferred empirical protocol. All outcomes require separately frozen design and evidence provenance.
+
+    | Output | Required content |
+    |---|---|
+    | Table 1 | Frozen scale version, schedule, participant/couple flow and disclosed overlap with prior studies |
+    | Table 2 | Feasibility, actual burden, missingness, timing, action opportunities and technical failures |
+    | Table 3 | Primary incremental prediction beyond adjacent traits/context, on untouched people/couples |
+    | Table 4 | Secondary within-person sequences, later-time validation and missingness/context sensitivity |
+    | Table 5 | Optional partner-source agreement or dynamic-parameter uncertainty, only if adopted prospectively |
+    | Figure 1 | Baseline–ESM and development/final split design, with individual/couple boundaries |
+    | Figure 2 | Primary incremental estimates with intervals and explicit prediction metric |
+    | Figure 3 | Secondary observed trajectories/uncertainty, private data never released as identifying traces |
+
+    Omit an unadopted optional module instead of filling it with invented evidence. Negative incremental prediction, non-identifiable dynamics and inadequate feasibility are distinct reportable outcomes. No M03 factor-validation results or M02 generator-recovery matrices are primary M04 outputs.
+
+    ## Current methodological benchmark
+
+    Report generator and seed ledger, paired complete-case/weighted estimates against complete-window reference, bias, coverage against fit-conditional reference, width, directional rejection in reference-nonpositive, reference-positive and reference-indeterminate strata, positivity and failed fits. Report full HT person denominator including zero-observed-window people, separate complete-case denominator and joint prompt inclusion; distinguish known-opportunity simulations from missing opportunity. Compare MNAR bounds without claiming recovery. Prior 240 synthetic replications are diagnostics only.
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+    public_summary: Praca porównuje metody oceny przyrostu predykcyjnego wyniku Brier przy selektywnych brakach obserwacji. Benchmark na syntetycznych sekwencjach oddziela błąd selekcji od jakości prognoz, sprawdzając warunki identyfikowalności względem niezależnego pełnego odniesienia.
+  strategy: |
+    # Czasopisma docelowe MSC-ATTACH-P04
+
+    Wersja 0.2.0, 2026-12-24. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Porównanie estymatorów przyrostu trafności predykcyjnej przy selektywnych brakach, z pełnym odniesieniem syntetycznym i jawnymi ograniczeniami identyfikacji. Źródło: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydat metodologiczny
+
+    [Psychological Methods](https://www.apa.org/pubs/journals/met/about) obejmuje rozwój metod badawczych, pomiaru i analizy ilościowej (zakres sprawdzony 2026-12-24). Warunek: wykazać uogólnialny wkład metodologiczny po pełnym benchmarku; nie deklarować gotowości ani budżetu publikacji. Dawni kandydaci dziedzinowi dotyczą odroczonego badania empirycznego. Aktualny typ pracy, alternatywy, politykę AI, pełne wymogi i koszty potwierdzić w PUB1.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ATTACH-P04
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ATTACH-P04). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-22: rozwinięcie manuskryptu
+
+  Uzupełniono podstawy teoretyczne, abstrakt, operacjonalizację, formalny Delta_B, modele porównawcze, ESM, selekcję okazji i niepewność. Przeniesiono do tekstu metodologię istniejącego planu human_study/measurement_plan.md bez zmiany protokołu, statusu T02, zgód lub dowodów. Zweryfikowano dane bibliograficzne Pusch i in. (wersja zeszytowa 2023).
+
+  ## 2026-12-24: prospektywna zmiana zakresu
+
+  Benchmark metodologiczny predykcji czasowej ΔB przy selektywnych brakach; porównanie complete-case i wag MAR na niezależnym pełnym odniesieniu syntetycznym. Zachowano pierwotne protokoły, dowody diagnostyczne, status naukowy i bramki. Bez nowych wyników lub zgód.
+
+  ## 2026-12-24: korekta po niezależnej recenzji PR #232
+
+  Doprecyzowano estymator HT, wspólną obserwowalność okien, warunkowe odniesienie i mianowniki błędu I rodzaju. Plan prospektywny; bez nowych wyników, zmiany statusów i protokołów empirycznych.

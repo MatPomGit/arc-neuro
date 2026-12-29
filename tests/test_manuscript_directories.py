@@ -4,6 +4,9 @@ import json
 import re
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0,str(ROOT / "scripts"))
+from article_metadata import read_paper, read_document
 AREAS={line["id"] for line in json.loads((ROOT/"config/research-lines.json").read_text(encoding="utf-8"))["lines"]}
 CATALOG=json.loads((ROOT/"manuscripts/catalog.json").read_text(encoding="utf-8"))
 class ManuscriptDirectoryTests(unittest.TestCase):
@@ -20,10 +23,10 @@ class ManuscriptDirectoryTests(unittest.TestCase):
             with self.subTest(id=p["id"]):
                 self.assertRegex(p["id"],r"^MSC-[A-Z0-9]+-[PRS][0-9]{2,}$")
                 folder=ROOT/"manuscripts"/p["id"]
-                self.assertEqual(p["readme_path"],(folder/"README.md").relative_to(ROOT).as_posix())
+                self.assertEqual(p["readme_path"],(folder/"article.yaml").relative_to(ROOT).as_posix())
                 self.assertEqual(p["manuscript_path"],(folder/"main.tex").relative_to(ROOT).as_posix())
                 self.assertTrue((folder/"main.tex").is_file())
-                readme=(folder/"README.md").read_text(encoding="utf-8")
+                readme=read_document(folder, "README.md")
                 self.assertIn(p["id"],readme)
                 self.assertIn(p["title"],readme)
                 self.assertIn(p["stage"],readme)

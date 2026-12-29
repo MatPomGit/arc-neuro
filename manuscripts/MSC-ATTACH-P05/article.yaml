@@ -1,0 +1,205 @@
+schema_version: 1
+metadata:
+  id: MSC-ATTACH-P05
+  title: Informacyjne braki danych i nieregularne interwały pomiaru przywiązania
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ATTACH-P05/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ATTACH-P05/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ATTACH-P05 — Informacyjne braki danych i nieregularne interwały pomiaru przywiązania
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_REVIEW`.
+
+  [Propozycja badawcza](research-proposal.md) oraz [macierz dowodów](audits/2026-10-12_F-ATT-01_evidence_matrix.md). Koncepcja symulacyjna MAR/MNAR, nieregularne interwały, pokrycie przedziałów i identyfikowalność. Brak zatwierdzonego niezależnego protokołu.
+
+  [Manuskrypt lub szkic](main.tex) · [Karta badania](article.yaml) · [Metadane](article.yaml).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ATTACH-P05
+    study_type: simulation
+    research_question: null
+    hypotheses:
+    - id: H1
+      statement: Jeżeli prawdopodobieństwo odpowiedzi maleje wraz z nieobserwowaną intensywnością reakcji i ta zależność wzmacnia się w czasie, analiza dostępnych pomiarów zaniży dodatni trend w porównaniu z prawdą generatora.
+      status: proposed
+    - id: H2
+      statement: Przy brakach MAR i nieregularnych odstępach model z rzeczywistym czasem zmniejszy błąd estymacji trendu względem modelu indeksującego czas numerem pomiaru.
+      status: proposed
+    design:
+      type: Porównanie symulacyjne wykorzysta obciążenie estymatora nachylenia i pokrycie 95-procentowych przedziałów. Analiza MNAR zmienia założoną wielkość różnicy między obserwowanymi i brakującymi wynikami oraz raportuje, kiedy odwraca się znak wniosku.
+      unit_of_analysis: null
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: obciążenie estymatora trendu względem wartości z generatora
+        unit: null
+        definition: obciążenie estymatora trendu względem wartości z generatora; operacjonalizacja według manuskryptu.
+      secondary: []
+    analysis:
+      methods:
+      - DEFER samodzielnej pracy; preferowana integracja kontrprzykładu i wrażliwości procesu obserwacji z P02, bez nowych symulacji i bez zmiany H1. Odrębny projekt tylko przy niezależnym pytaniu i wartości replikacji.
+      validation: 'Zakres: Informacyjne braki danych i nieregularne interwały pomiaru przywiązania. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem.'
+  description: |
+    # MSC-ATTACH-P05 — Informacyjne braki danych i nieregularne interwały pomiaru przywiązania
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_REVIEW`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Informacyjne braki danych i nieregularne interwały pomiaru przywiązania.
+
+    - **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-ATTACH-P02`.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: '# Extracted from main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source wording preserved; null means unspecified in this summary.'
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-ATTACH-P05/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ATTACH-P05/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ATTACH-P05/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ATTACH-P05/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ATTACH-P05
+
+    ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności. Nie przyznaje nowych zgód.
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Utrzymać IDEA_REVIEW, wykazać odrębność od P02 i zdefiniować informacyjne braki oraz nieregularność interwału. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (ocena T01; DEFER dla samodzielnego artykułu) |
+    | T02 | Zbudować symulator MCAR/MAR/MNAR oraz czasu ciągłego; porównać metody na znanej prawdzie. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | BLOCKED |
+    | T03 | Raportować bias, RMSE i pokrycie względem mechanizmu braków; empiryczne zastosowanie wyłącznie po osobnej decyzji. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: T02 pozostaje BLOCKED (brak T01 GO dla samodzielnego artykułu). Wznowienie wyłącznie po nowym dowodzie odrębnej nowości. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+
+    ## T01 — rozstrzygnięcie wykonalności (2026-12-03)
+
+    Zachowano IDEA_REVIEW. Ponownie wykorzystano [macierz F-ATT-01](audits/2026-10-12_F-ATT-01_evidence_matrix.md), w tym przegląd z 2026-12-01 i definicje MCAR/MAR/MNAR. Nie powtarzano przeglądu tych samych abstraktów. Aktualna [roadmapa P02](../MSC-ATTACH-P02/article.yaml) i [metody P02](../MSC-ATTACH-P02/sections/04c_robustness_methods.tex), odczyt na SHA e3755e5ed50a4e0db3beea2121521bc939b64d93, potwierdzają, że odzyskiwanie parametrów regulatorów, równoważność obserwacyjna i nieregularne próbkowanie są już w zakresie P02. P05 może odróżniać się celem dotyczącym procesu obserwacji, ale odrębna nowość naukowa nie jest wykazana.
+
+    | Kryterium | Dowód i rozstrzygnięcie |
+    | --- | --- |
+    | Mechanizm braków | MCAR: odpowiedź niezależna od pełnego wyniku i historii przy ustalonym projekcie; MAR: zależność od obserwowanej historii i harmonogramu; MNAR: dodatkowa zależność od nieobserwowanego wyniku po warunkowaniu. |
+    | Interwały | Oddzielać planowany odstęp d, opóźnienie realizacji pomiaru i odstęp między dostępnymi pomiarami. Samo egzogeniczne zróżnicowanie d nie oznacza MNAR. |
+    | Odrębność od P02 | P02: odzyskiwanie rodzin i parametrów regulatora; potencjalny P05: identyfikacja kontrastu przy selekcji obserwacji. Odrębność pytania nie wystarcza do osobnej publikacji. |
+    | Estymand | Nachylenie trendu z main.tex nie jest współczynnikiem sprzężenia A21 z macierzy F-ATT-01. Żaden nie jest zamrożony; dla odrębnej pracy kandydatem pozostaje zbiór identyfikowany sprzężenia, a nie powtórzenie porównań trendu. |
+    | Nowość | Dotychczasowa macierz wskazuje bliski precedens EMA/DSEM; [Manski (2005)](https://doi.org/10.1016/j.ijar.2004.10.006) potwierdza, że ograniczanie parametrów przy brakach jest istniejącą metodą. Poniższy kontrprzykład jest zastosowaniem tej zasady, nie nowym twierdzeniem. |
+
+    ### Ścisły kontrprzykład znaku kontrastu opóźnionego
+
+    Ilustracyjny model populacyjny, nie dane empiryczne ani wynik Monte Carlo. Niech X będzie w pełni obserwowaną binarną zmienną początkową, d egzogenicznym zarejestrowanym odstępem (1 albo 3 godziny; oba występują), Y binarnym wynikiem po d, R wskaźnikiem jego obserwacji. Dla każdej warstwy (X,d) ustalmy obserwowalne masy a=P(R=1,Y=1|X,d)=1/5 oraz b=P(R=1,Y=0|X,d)=3/10; P(R=0|X,d)=1/2. Wtedy q=P(Y=1|X,d) należy do [a,1-b]=[1/5,7/10]. Każde q z tego przedziału jest osiągalne: P(R=1|Y=1,X,d)=a/q oraz P(R=1|Y=0,X,d)=b/(1-q). Przy braku dodatkowych ograniczeń na warstwy przedział jest ostry.
+
+    Dwa generatory o identycznym rozkładzie (X,d,R,RY), z takim samym rozkładem X,d: generator A ma q(0,d)=3/10 i q(1,d)=6/10, generator B odwrotnie, dla obu d. Kontrast opóźniony q(1,d)-q(0,d) wynosi odpowiednio +3/10 i -3/10 przy identycznym prawie obserwacji. Ostry zbiór kontrastu to [-1/2,1/2] osobno dla każdego d. Nie jest to dowód nieidentyfikowalności A21 w konkretnym OU ani przyczynowości. Nie zakłada się wspólnego procesu ciągłego łączącego oba odstępy; konstrukcja dotyczy niezależnych jednostek z jednym pomiarem kontrolnym. Przy znanej dodatkowej strukturze dynamicznej zbiór może być węższy.
+
+    Walidacja: Python 3, fractions.Fraction, dokładna arytmetyka wymierna; 8/8 praw obserwacji (2 odstępy × 2 wartości X × 2 generatory), 2/2 przeciwne kontrasty, zgodność granic. Brak losowania (seed nie dotyczy). Test algebraiczny lokalny, nie test CI ani odtworzenie P02. Przegląd techniczny: prawdopodobieństwa odpowiedzi w przykładzie są ściśle między 0 i 1, wszystkie trzy masy sumują się do 1. Nie zmieniano main.tex ani planów P02.
+
+    **Decyzja T01: DEFER** dla samodzielnego artykułu; zakończono ocenę, nie potwierdzono odrębnej nowości. Nie uruchamiać T02 bez wykazania nowego wyniku wykraczającego poza klasyczne ograniczenia, P02 i najbliższą literaturę EMA. Ewentualna integracja z P02/H1 jest rekomendacją, nie dokonaną zmianą zakresu. Pełne teksty najbliższych metod z macierzy nadal wymagają weryfikacji, jeśli pojawi się odrębny kandydat na wkład. Bez zgód na badania ludzi, bez nowych wyników empirycznych i bez awansu statusu naukowego.
+
+    Decyzja zakresowa 2026-12-13: preferować włączenie istniejącego kontrprzykładu i analizy procesu obserwacji do P02, nie uruchamiać odrębnych symulacji P05. Odrębny projekt tylko po wykazaniu niezależnego pytania i wartości replikacji (nie wymogu bezwzględnej nowości). DEFER samodzielnej pracy utrzymany; brak przeniesienia materiałów lub zmiany H1.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** metodologia braków danych. Bramka wejściowa: T04; zachować DEFER z aktualnego planu; kwalifikacja generatora i identyfikowalności nie zastępuje walidacji podłużnej. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+    public_summary: Koncepcja symulacyjnego badania informacyjnych braków danych i nieregularnych interwałów.
+  strategy: |
+    # Czasopisma docelowe MSC-ATTACH-P05
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Informacyjne braki danych i nieregularność interwałów; symulacja i analiza wrażliwości. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Psychological Methods](https://www.apa.org/pubs/journals/met/about). Warunek: istotny i generalizowalny wkład metodologiczny, wykraczający poza pojedyncze zastosowanie.
+    2. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    3. [Journal of Social and Personal Relationships](https://journals.sagepub.com/author-instructions/spr). Warunek: istotny wkład w teorię lub badania relacji interpersonalnych.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ATTACH-P05
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ATTACH-P05). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

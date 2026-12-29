@@ -1,0 +1,301 @@
+schema_version: 1
+metadata:
+  id: MSC-ADHD-P01
+  title: 'Gra zamkniętej pętli: wyzwanie, regulacja i powrót do celu u dzieci z ADHD'
+  area: ndd
+  research_state: active
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ADHD-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ADHD-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ADHD-P01
+
+  ARC-ADHD: A Closed-Loop Serious Game Framework for Training Executive Control and Emotion-Regulation Recovery in Children With ADHD
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`).
+
+  **Etap:** `ACTIVE`
+
+  **Tytuł w katalogu:** Gra zamkniętej pętli: wyzwanie, regulacja i powrót do celu u dzieci z ADHD
+
+  **Status:** Prospective manuscript; not a completed study. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
+
+  - [Manuscript](main.tex)
+  - [Study record](article.yaml)
+  - [Bibliography](references.bib)
+  - [Original licensing policy](ORIGINAL_LICENSING.md)
+  - [Supplementary methods](supplement.tex)
+
+  Build locally with APA 7, latexmk and Biber; disable shell escape.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ADHD-P01
+    study_type: empirical
+    research_question: Czy interwencja gry zamkniętej pętli poprawia niezależny wynik kliniczny oraz regulację po perturbacji?
+    hypotheses: []
+    design:
+      type: Etap 0 współprojektowanie i pomiar; etap 1 wykonalność; etap 2 randomizowany pilotaż z aktywną kontrolą; etap 3 odrębna próba potwierdzająca.
+      unit_of_analysis: Uczestnik; zdarzenia w sesjach i dzieciach
+      population: Dzieci z ADHD w wieku 8–12 lat
+      sample_size: 20 dyad Phase 0, 40 dzieci Phase 1; Phase 2/3 po kwalifikacji; niezamrożone
+    outcomes:
+      primary: null
+      secondary: []
+    analysis:
+      methods:
+      - Bazowo skorygowany zewnętrzny wynik kliniczny w randomizowanym pilotażu, bez zamrożonej tu miary.
+      - 'Mechanistyczny kontrast ograniczonego czasu operacyjnego: równy udział dzieci, wspólne sondy; horyzont tylko dla ważnych kompletnych sond bez potwierdzenia. Analiza wrażliwości czasu do potwierdzenia z cenzorowaniem; braki i nieważność osobno.'
+      - Retain B as the default behavioral feature model, delta=0.50 and w=3 as the nominated engineering candidate; the existing six-pair and four-model gates remain authoritative, not a freeze. Timing enrichment requires a demonstrated measurement failure that it resolves. Nominate a 30 s monitoring-anchored horizon, conditional on a dry-run proving eight valid trials and three consecutive computable updates can occur strictly before closure, the common probe budget and safety approval. If timing cannot be supported, revise the horizon prospectively before an independent round, not based on observed recovery. Plan 20 child-caregiver dyads in Phase 0 (two rounds of 10, subject to safety stop), 40 children for Phase 1 feasibility, neither an efficacy sample. Select caregiver-rated EDI Reactivity as the single provisional external endpoint for later trial planning, with independent teacher or blinded behavioral corroboration where feasible; not ERICA, BRIEF2 ERI or broad CBCL dysregulation
+        as interchangeable substitutes. The published EDI evidence supports the candidate (10.1002/aur.1947; 10.1080/15374416.2019.1703710); Polish ADHD-specific measurement and longitudinal responsiveness are not established by those studies. Before endpoint freeze verify rights, exact version, scoring, Polish adaptation, age-specific validity, responsiveness and burden; absent adequate evidence defer definitive trial rather than substitute a score after seeing outcomes. Phase 2/3 N depends on endpoint qualification and precision. No recruitment or freeze.
+      validation: Wspólna sonda pomiarowa o identycznych warunkach w obu ramionach; pilotaż i kwalifikacja BYOD, etyka i bezpieczeństwo. Liczebności etapów orientacyjne.
+  description: |
+    # MSC-ADHD-P01 — Gra zamkniętej pętli: wyzwanie, regulacja i powrót do celu u dzieci z ADHD
+
+    **Program:** `arc-neuro` · **obszar:** `ndd` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `ACTIVE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Gra zamkniętej pętli: wyzwanie, regulacja i powrót do celu u dzieci z ADHD.
+
+    - **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## T02. Projekt konsolidacji pomiaru (E1, 2026-12-03)
+
+    Projekt prospektywny, nie zamrożenie empiryczne. Źródłowe kontrakty pozostają podstawą definicji. Należy uzgodnić ich implementację przed T03.
+
+    1. Kwalifikacja: jawne przełączenie A/B po kalibracji obu reguł; decyzja przed perturbacją, niezależna od późniejszego recovery. Okno gotowości bieżącej reguły jest odrębne od niezmiennej w sesji referencji kalibracyjnej reguły docelowej. Kandydackie minima i budżet czasu zgodnie z [kontraktem kwalifikacji](contracts/docs/challenge_event_operationalization.md); brak kwalifikacji czasowej nie wyklucza modelu B.
+    2. Pomiar: zachować cztery modele i istniejące wagi oraz twarde bramki z [rekordu zamrożenia](contracts/docs/phase0_recovery_feature_freeze_template.md). Wybór bez dostępu do wyników zewnętrznych i kontrastów ramion. Konfiguracja syntetyczna nie jest decyzją kliniczną. Przed zamrożeniem rozstrzygnąć regułę potwierdzenia stabilności na granicy horyzontu i ewentualne remisy kandydatów.
+    3. Estymand mechanistyczny: proponowany kontrast średniego ograniczonego czasu operacyjnego recovery w ustalonym wspólnym horyzoncie, interwencja minus kontrola; krótszy czas oznacza szybszy powrót zachowania do kryterium, nie dowód regulacji emocji. Wspólna sonda po interwencji, identyczna w obu ramionach, z pomiarem bazowym jako współzmienną. Docelowo równe wagi dzieci, następnie równy udział kwalifikowanych ważnych epizodów w obrębie dziecka; dokładna metoda estymacji, obsługa dzieci bez ważnych epizodów i identyfikowalność wymagają sprawdzenia przed zamrożeniem. Raportować liczbę i przyczyny braku sond oraz zdarzeń według ramienia; kontrast warunkowy nie jest automatycznie efektem ITT.
+    4. T_rec liczony od RECOVERY_MONITORING do początku potwierdzonej serii stabilności; T_pre i T_total osobno. Brak potwierdzonego powrotu przy kompletnym ważnym pomiarze do limitu oznacza administracyjne niepotwierdzenie i wkład horyzontu do ograniczonego czasu operacyjnego, nie zaobserwowany czas odzyskania. Prawostronne cenzorowanie dotyczy czasu do faktycznego potwierdzenia w analizie wrażliwości. Utrata telemetrii i zmiana kontekstu pomiarowego to odrębne stany, nie odzyskanie ani administracyjne cenzorowanie. Każde przerwanie bezpieczeństwa raportować niezależnie od ważności pomiaru.
+    5. Kliniczny estymand pilotażu: różnica między randomizowanymi ramionami w wyniku zewnętrznym po interwencji, z korektą bazową i zgodnie z polityką przypisania. EDI Reactivity pozostaje kandydatem; wersja, informant, scoring, polska trafność i responsywność oraz prawa nierozstrzygnięte. Nie zmieniać głównego wyniku badania potwierdzającego na podstawie pilotażu.
+    6. Odbiór T02: uzgodnić definicje z sekcjami 05 i 07a oraz SAP, ustalić reguły analizy wrażliwości i sprawdzić spójność study.yaml. Kalibracja, prawa do narzędzia, etyka (#45) oraz kwalifikacja urządzeń pozostają otwarte. Nie wykonywać rekrutacji ani pomiarów.
+
+    ### T02. Weryfikacja kontraktów i ryzyka identyfikacji (E2, 2026-12-03)
+
+    Porównano konfigurację recovery_feature_candidates.phase0.json, operacjonalizację challenge i recovery (obie części), plan kalibracji, schemat recovery_event 0.6.0 i sekcję 07a manuskryptu. Okna 12/8 i stride 1 oraz wagi są zgodne; plan kalibracji nieprecyzyjnie nazywa referencję pre-challenge. Źródłem normalizacji pozostaje wyłącznie RULE_CALIBRATION reguły docelowej. RMST ważony uczestnikami jest już proponowany w sekcji 07a; E1 go konsoliduje, nie ustanawia nowej hipotezy.
+
+    Przed zamrożeniem wymagane są następujące rozstrzygnięcia projektowe:
+    - Horyzont: zgodnie z kontraktem potwierdzenie następuje ściśle przed granicą c_e; aktualizacja dokładnie na granicy nie kwalifikuje. Nieobliczalna aktualizacja nie potwierdza stabilności; należy przerwać serię, nie pomijać jej w sposób skracający T_rec.
+    - Początek serii jest obserwowalny retrospektywnie dopiero przy jej potwierdzeniu. Brak potwierdzenia do c_e nie oznacza, że latentny początek serii nastąpił po c_e. Dla analizy głównej proponuje się operacyjny czas do początku serii potwierdzonej w stałym horyzoncie: wartość ograniczona do tau=c_e, z wkładem tau wyłącznie dla w pełni obserwowanego ważnego epizodu bez potwierdzenia. Jest to wkład do ograniczonego czasu, nie zaobserwowany czas odzyskania. Nie stosować naiwnej analizy przeżycia latentnego czasu początku z cenzorowaniem na c_e. Analiza wrażliwości: czas do faktycznego potwierdzenia serii (bez wstecznego datowania), z administracyjnym cenzorowaniem przy tym samym horyzoncie. Zsynchronizowano SAP i sekcję 07a; odbiór metodologiczny pozostaje otwarty.
+    - Dla wszystkich modeli raportować computability i coverage z mianownikiem wszystkich core-eligible; dodatkowe porównanie cech czasowych na wspólnym podzbiorze timing-qualified. Brak danych nie zmniejsza mianownika twardej bramki. Dla remisu B+S/B+V proponowana kolejność: najpierw niższy odsetek braków, następnie mniejsza najgorsza niestabilność; pełny remis rozstrzygnąć przed danymi na korzyść B+S (mniej wymaganych poprawnych prób GO). Brak obliczalności konstruktu B nie może zostać naprawiony samą cechą czasową.
+    - Schemat dopuszcza przyczyny cenzorowania związane z przerwaniem; samo dopuszczenie przez JSON Schema nie wystarcza do naukowej klasyfikacji. W podstawowej definicji tylko pełna ważna obserwacja do limitu bez potwierdzenia kwalifikuje się jako administracyjnie niepotwierdzona; w analizie wrażliwości czas do potwierdzenia jest wtedy prawostronnie cenzorowany. Przerwania z nieobserwowalną końcówką oznaczać jako brak/nieważność i raportować osobno, bez imputacji jako niepowodzenie.
+    - Do T03 przekazać przypadki graniczne: potwierdzenie przed/na/po limicie, przerwa w serii, zmiana kontekstu, utrata telemetrii, brak kwalifikacji timing, brak ważnej sondy, nierówna liczba epizodów. Nie uruchomiono symulacji ani kalibracji w E2.
+
+    Powyższe decyzje są propozycją operacyjną przed E3/E4, nie zmianą zamrożonego protokołu. EDI pozostaje niezależnym kandydatem z nierozstrzygniętą polską walidacją i prawami. Nie powtarzano audytu literatury T01.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-regulation-mobile`** (`APP-ARC-02`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+
+    ## Imported manuscript and scientific contracts
+
+    The complete source is [main.tex](main.tex). Prospective manuscript; not a completed study. The following contract snapshots complement the manuscript; their presence does not authorize participant recruitment.
+
+    - [contracts/config/byod_qualification_policy.example.json](contracts/config/byod_qualification_policy.example.json)
+    - [contracts/config/challenge_eligibility.phase0.example.json](contracts/config/challenge_eligibility.phase0.example.json)
+    - [contracts/config/controller_rules.example.json](contracts/config/controller_rules.example.json)
+    - [contracts/config/core_session_state_machine.example.json](contracts/config/core_session_state_machine.example.json)
+    - [contracts/config/core_task.signal_gate.example.json](contracts/config/core_task.signal_gate.example.json)
+    - [contracts/config/interaction_safety.phase0.example.json](contracts/config/interaction_safety.phase0.example.json)
+    - [contracts/config/intervention_manifest.template.yaml](contracts/config/intervention_manifest.template.yaml)
+    - [contracts/config/phase0_recovery.example.json](contracts/config/phase0_recovery.example.json)
+    - [contracts/config/recovery_feature_candidates.phase0.json](contracts/config/recovery_feature_candidates.phase0.json)
+    - [contracts/docs/active_control_specification.md](contracts/docs/active_control_specification.md)
+    - [contracts/docs/byod_cross_device_benchmark_protocol.md](contracts/docs/byod_cross_device_benchmark_protocol.md)
+    - [contracts/docs/challenge_event_operationalization.md](contracts/docs/challenge_event_operationalization.md)
+    - [contracts/docs/core_mvp_specification.md](contracts/docs/core_mvp_specification.md)
+    - [contracts/docs/core_preregistration_template.md](contracts/docs/core_preregistration_template.md)
+    - [contracts/docs/core_statistical_analysis_plan.md](contracts/docs/core_statistical_analysis_plan.md)
+    - [contracts/docs/core_task_specification.md](contracts/docs/core_task_specification.md)
+    - [contracts/docs/data_management_plan.md](contracts/docs/data_management_plan.md)
+    - [contracts/docs/device_profile_specification.md](contracts/docs/device_profile_specification.md)
+    - [contracts/docs/ethics_safety_regulatory.md](contracts/docs/ethics_safety_regulatory.md)
+    - [contracts/docs/outcome_measure_audit.md](contracts/docs/outcome_measure_audit.md)
+    - [contracts/docs/phase0_protocol.md](contracts/docs/phase0_protocol.md)
+    - [contracts/docs/phase0_recovery_feature_freeze_template.md](contracts/docs/phase0_recovery_feature_freeze_template.md)
+    - [contracts/docs/progression_criteria.md](contracts/docs/progression_criteria.md)
+    - [contracts/docs/recovery_feature_operationalization.md](contracts/docs/recovery_feature_operationalization.md)
+    - [contracts/docs/recovery_metric_calibration_plan.md](contracts/docs/recovery_metric_calibration_plan.md)
+    - [contracts/docs/safety_interaction_rules.md](contracts/docs/safety_interaction_rules.md)
+    - [contracts/docs/state_machine_specification.md](contracts/docs/state_machine_specification.md)
+    - [contracts/docs/telemetry_specification.md](contracts/docs/telemetry_specification.md)
+    - [contracts/schemas/recovery_event.schema.json](contracts/schemas/recovery_event.schema.json)
+  provenance: |-
+    # Prospective summary of T02; sections 06, 07 and 07a remain authoritative.
+    # Hypothesis labels in this summary are local; source hypotheses and freezes remain authoritative.
+    # Null means unresolved or not representable as a single endpoint in this summary.
+dependencies:
+  tools:
+  - ref: app-regulation-mobile
+    role: PRIMARY
+    contract_path: manuscripts/MSC-ADHD-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ADHD-P01 — Gra zamkniętej pętli: wyzwanie, regulacja i powrót do celu u dzieci z ADHD
+
+    Kanoniczny rejestr planu i dowodów; Issues dla usterek i zależności.
+
+    Plan prospektywny: [projekt](article.yaml), [manuskrypt](main.tex), [#45](https://github.com/MatPomGit/arc-neuro/issues/45). Sprawdź dowody; bez duplikacji Issues i zmiany zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P01 | Macierz dowodów i GO/NO-GO | brak | GO |
+    | T02 | Zdefiniować kwalifikowane epizody wyzwania, okna referencyjne i recovery; zamrozić miarę i zasady cenzorowania. | Zapisane definicje, estymand i plan analizy | T01 GO | PARTIAL |
+    | T03 | Zbudować deterministyczny replay gry i testy zgodności pomiaru; oddzielić kalibrację od efektu interwencji. | Reprodukowalny kod Python, konfiguracja i testy | T02 | BLOCKED |
+    | T04 | Opracować protokół współprojektowania i wykonalności; po zgodach przeprowadzić pilotaż z randomizacją i komparatorem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
+    | T05 | Oszacować efekt według zamrożonego estymandu; oddzielić wynik pilotażu od ewentualnego badania potwierdzającego. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    T02: [projekt](article.yaml), SAP i manuskrypt 0.1.1; granice braków sond w SAP (`c4d6c4998b7b3bc4d92216a61e4f08144d4a5ab2`), test algebraiczny syntetyczny PASS; kalibracja, odbiór i zamrożenie otwarte.
+
+    T02 (13 XII): [kalibracja, §11.1–11.2](contracts/docs/recovery_metric_calibration_plan.md), [PR #138](https://github.com/MatPomGit/arc-neuro/pull/138): E5-138-01/02, braki końcówki, skrajne bramki siatki; 9 testów syntetycznych PASS. Bez zamrożenia.
+
+    T02 (14 XII): [§16 planu kalibracji](contracts/docs/recovery_metric_calibration_plan.md) — syntetyczne obliczenie obwiedni 30 s, Python PASS; 10 prób nominalnie i 11 po pojedynczej delecji. Sekwencyjne 1800 ms nie spełnia minimum. Rzeczywisty dry-run i bezpieczeństwo nadal wymagane; PARTIAL.
+
+    ## Ustalenia historyczne (2026-11-30/12-01)
+
+    Wstępny audyt NOT_VERIFIED: Signal Gate, dzieci 8–12 lat, kandydat EDI Reactivity, GO koncepcyjne. Pierwotna macierz niedostępna. Polska walidacja, zamrożenie i pomiary niepotwierdzone.
+
+    ## Zachowane kryteria szczegółowe
+
+    - T02: kwalifikacja epizodów, dopasowane referencje, kandydaci miary recovery, nieważne/brakujące/cenzorowane obserwacje, psychometria wyniku zewnętrznego. Zamrożenie po kalibracji i wyjaśnieniu praw.
+    - T04: Phase 0, kalibracja pomiarowa i współprojektowanie z dziećmi; kwalifikacja, reguły przerwania, analiza; przed kontaktem zgody, zachować wyniki negatywne. Wykonalność: rekrutacja, retencja, bezpieczeństwo, GO/AMEND/STOP; badanie po zgodach i odbiorze urządzeń, dowody wykonania.
+    - T04–T05: pilotaż randomizowany, komparator, alokacja, wierność, estymandy, brakujące dane i reprodukowalna analiza po bramkach wykonalności i etyki.
+    - Osobny protokół potwierdzający: główny wynik, uzasadnienie liczebności i analiza na podstawie wykonalności, bez syntetycznych twierdzeń o skuteczności.
+
+    ## T01. Audyt dowodów i wykonalności (2026-12-02)
+
+    Podstawa: arc-neuro `13a51a9e9018313f85d8d7fdb938a6e1acff3009`, arc-xr `9aafd33d065e755e75a92426c9a3ca64c6e22161`. E4 (02 XII): wyszukiwarka WWW, rekordy PubMed i wydawców, abstrakty i fragmenty pełnych tekstów; bez systematycznej selekcji i RoB. Zapytania: Remberk Focus Calm ADHD 1908545 2026; 37698941 frustration response regulation ADHD 63; 10.2196/60937 Lin Chang search February 2025; 10.2196/59124 MOON ADHD 76; 42275637 Neuro World ADHD adaptive difficulty; 42138030 EDI self report age 11; 10.3389/fpsyt.2021.591906 RAGE control anger; 36561637 Groves central executive training ADHD emotion regulation; Emotion Dysregulation Inventory Polish validation Polish translation EDI Mazefsky. Log E2 nieodtworzony.
+
+    | Źródło | Dowód | Ograniczenie dla P01 |
+    | --- | --- | --- |
+    | Kollins i in. (2020), [PMID 33334505](https://pubmed.ncbi.nlm.nih.gov/33334505/) | RCT AKL-T01, wiek 8–12, TOVA. | Adaptacyjna gra ADHD nie jest nowością; uwaga nie jest regulacją emocji. |
+    | Groves i in. (2022), [PMID 36561637](https://pubmed.ncbi.nlm.nih.gov/36561637/) | RCT CET vs ICT, 94 dzieci ADHD 8–13. | Dwa aktywne treningi, bez kontroli pasywnej. |
+    | Ducharme i in. (2021), [DOI](https://doi.org/10.3389/fpsyt.2021.591906) | RAGE-Control z HR, trening gniewu vs sham; efekt ekspresji, nie odczuwanego gniewu. | Nie walidacja T_rec ani wyłącznie ADHD. |
+    | Mightier (2023), [PMID 37204317](https://pubmed.ncbi.nlm.nih.gov/37204317/) | RCT gry z biofeedbackiem HR na obozie. | Inna populacja i kontekst. |
+    | Pilot relaksacji (2024), [PMID 39441503](https://pubmed.ncbi.nlm.nih.gov/39441503/) | 39 osób 7–17 lat z nasilonym gniewem, kontrola bez zatrzymania gry przy wzroście HR. | Bliski precedens pętli regulacji, nie dowód dla ADHD 8–12. |
+    | MOON (2025), [DOI](https://doi.org/10.2196/59124) | RCT N=76; farmakoterapia w obu grupach, kontrola bez gry; główna hipoteza SDQ niepotwierdzona. | Nie zakładać skuteczności ani transferu. |
+    | Lin i Chang (2025), [DOI](https://doi.org/10.2196/60937) | Przegląd gier ADHD; wyszukiwanie I 2024 i II 2025. | Heterogeniczność; brak najnowszych badań. |
+    | STAR RUCKUS (2026), [DOI](https://doi.org/10.1038/s41746-026-02721-3) | RCT 122 dzieci 6–12, adaptacyjny trening wielozadaniowy, sham. | Sama adaptacja trudności nie jest luką. |
+    | Regulacja trudności (2026), [PMID 42275637](https://pubmed.ncbi.nlm.nih.gov/42275637/) | Post hoc Neuro-World, n=35 z ramienia interwencji; adaptacja i związki z objawami. | Związek obserwacyjny, nie efekt samego kontrolera. |
+    | Frustration Response and Regulation (2024), [PMID 37698941](https://pubmed.ncbi.nlm.nih.gov/37698941/) | N=63; 18 dodatnich przesiewów ADHD, nie diagnoz. Efekt recovery FGNG napędza CI+ADHD+. | Recovery ma precedens; nie uogólniać. |
+    | Neural Correlates (2017), [PMID 28500470](https://pubmed.ncbi.nlm.nih.gov/28500470/) | Bloki baseline, frustration, suppression, recovery u dzieci 4–7 z objawami ADHD i bez nich. | Inny wiek, ERP, brak walidacji Signal Gate. |
+    | Mazefsky i in. (2018, 2021), [PMID 29624893](https://pubmed.ncbi.nlm.nih.gov/29624893/), [PMID 31910035](https://pubmed.ncbi.nlm.nih.gov/31910035/) | EDI Reactivity/Dysphoria, IRT i późniejsza próba reprezentatywna. | Polska walidacja i responsywność w ADHD 8–12 niepotwierdzone. |
+    | Remberk i in. (27 XI 2026), [DOI](https://doi.org/10.3389/fpsyt.2026.1908545) | Focus&Calm: adaptacja VR, oddech, wizualny biofeedback, ruch. 23 randomizowanych, 21 ukończyło (7 VR/14 kontrola aktywna). | Brak istotnych różnic między grupami; analiza kończących, 1 rezygnacja VR z zawrotami/bólem głowy; szkody niesystematycznie oceniane. |
+    | Mazefsky i in. (2026), [PMID 42138030](https://pubmed.ncbi.nlm.nih.gov/42138030/) | EDI-SR od 11 lat ([NIMH](https://nda.nih.gov/data_structure_history.html?short_name=emdi01)). | Nie zastępuje EDI informanta dla całego wieku 8–12. |
+
+    Odrębność: [P01 na base SHA](https://github.com/MatPomGit/arc-neuro/tree/13a51a9e9018313f85d8d7fdb938a6e1acff3009/manuscripts/MSC-ADHD-P01) (sections/05_measurement_framework.tex, 07a_estimand_robustness.tex, contracts/docs/phase0_protocol.md, outcome_measure_audit.md): stacjonarny Signal Gate, kwalifikacja przed zmianą reguły, referencja reguły docelowej, strategia, recovery, wspólna próba pomiarowa. [P04 na base SHA](https://github.com/MatPomGit/arc-xr/tree/9aafd33d065e755e75a92426c9a3ca64c6e22161/manuscripts/MSC-ADHD-P04) (ROADMAP.md i contracts/docs/study_protocol.md): kontrasty stacjonarny/ucieleśniony bez AR/AR, osobny transfer kontekstu; starszy kontrakt obejmuje też pilot core. Rozdzielić pytania, estymandy i analizy; wspólna próba nie jest replikacją. Focus&Calm ogranicza nowość obu prac, nie testuje estymandu Signal Gate. P04 nie blokuje dokumentacyjnego T02.
+
+    Kandydacka luka: prospektywna kwalifikacja przełączenia reguły, dopasowana referencja, ograniczony czas recovery, identyczny probe obu ramion i niezależny wynik zewnętrzny. Nie deklarować pierwszeństwa. T_rec oznacza powrót zachowania do kryterium, nie bezpośrednią zmianę emocji; konkurencyjne wyjaśnienia to uczenie reguły, praktyka motoryczna, spontaniczny powrót i oczekiwania. Zachować kontrolę bez przełączenia, jeśli wykonalna, test zakłócenia oraz brak retrospektywnej selekcji według odpowiedzi.
+
+    EDI: brak odnalezionej polskiej walidacji nie dowodzi jej nieistnienia. Joint Commission wskazuje domenę publiczną, lecz formularz EDI zawiera zastrzeżenie praw. U właściciela ustalić wersję, warunki tłumaczenia i scoring, bez domniemania zgody.
+
+    Decyzja: GO dla dokumentacyjnego T02. Istniejące kontrakty porównać, nie powielać; oddzielić zamrożenie planu od empirycznego zamrożenia miary po kalibracji. NO-GO dla rekrutacji, akwizycji, zamrożenia niezwalidowanej miary, deklaracji klinicznych i publikacji. Issue #45 otwarte. ST-07 i zależności programowe niezweryfikowane według study.md. Historycznie checkout/audit-live UNAVAILABLE; E4 ich nie uruchamia, kalibracja NOT_RUN. CI osobno w PR. ACTIVE bez zmian; F01–F04 odebrane zakresowo, T01 GO. E5 całego PR i pełny CI osobno.
+
+
+    ## Decyzja audytu 2026-12-13
+
+    Retain B as the default behavioral feature model, delta=0.50 and w=3 as the nominated engineering candidate; the existing six-pair and four-model gates remain authoritative, not a freeze. Timing enrichment requires a demonstrated measurement failure that it resolves. Nominate a 30 s monitoring-anchored horizon, conditional on a dry-run proving eight valid trials and three consecutive computable updates can occur strictly before closure, the common probe budget and safety approval. If timing cannot be supported, revise the horizon prospectively before an independent round, not based on observed recovery. Plan 20 child-caregiver dyads in Phase 0 (two rounds of 10, subject to safety stop), 40 children for Phase 1 feasibility, neither an efficacy sample. Select caregiver-rated EDI Reactivity as the single provisional external endpoint for later trial planning, with independent teacher or blinded behavioral corroboration where feasible; not ERICA, BRIEF2 ERI or broad CBCL dysregulation as interchangeable substitutes. The published EDI evidence supports the candidate (10.1002/aur.1947; 10.1080/15374416.2019.1703710); Polish ADHD-specific measurement and longitudinal responsiveness are not established by those studies. Before endpoint freeze verify rights, exact version, scoring, Polish adaptation, age-specific validity, responsiveness and burden; absent adequate evidence defer definitive trial rather than substitute a score after seeing outcomes. Phase 2/3 N depends on endpoint qualification and precision. No recruitment or freeze.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T06; zamrożony estymand powrotu do celu; oddzielić pilotaż od badania potwierdzającego. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+
+    T02 (24 XII): [uzupełnienie audytu EDI](contracts/docs/outcome_measure_audit.md), commit `31d58ecdcd40e3cbed41f40cda54394530d878cf`. Zachowano kandydaturę krótkiej skali Reactivity; DOI 10.1002/aur.1947 i PMID 31910035 nie potwierdzają polskiej adaptacji. Prawa do tłumaczenia, dokładny scoring i polska responsywność pozostają nierozstrzygnięte. PARTIAL; bez zamrożenia i nowych badań.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-ADHD-P01
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Kontrola wykonawcza i powrót do regulacji w grze zamkniętej pętli; bez przypisywania efektu klinicznego bez niezależnej próby. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Journal of Attention Disorders](https://journals.sagepub.com/home/jad). Warunek: wkład dotyczący uwagi lub ADHD, odpowiednia populacja i zwalidowany pomiar.
+    2. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+    3. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ADHD-P01
+
+  ## 0.1.1 (2026-12-03)
+
+  T02: doprecyzowano ograniczony operacyjny czas recovery, ważenie uczestników, granicę potwierdzenia i rozdzielenie braków od administracyjnego niepotwierdzenia. Synchronizacja planu analizy i manuskryptu; bez danych, kalibracji lub zamrożenia protokołu.
+
+  ## 0.1.0 (2026-11-30)
+
+  Wprowadzono jawne oznaczenie wersji roboczej i daty w main.tex zgodnie ze standardem ARC. Nie zmieniono treści naukowej, hipotez, planu analizy ani statusu publikacji. Jest to pierwsza jawna wersja w tym pliku; wcześniejszą historię zachowuje Git.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ADHD-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

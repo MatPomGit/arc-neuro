@@ -1,0 +1,283 @@
+schema_version: 1
+metadata:
+  id: MSC-ADHD-S02
+  title: Reprodukowany schemat zdarzeń recovery i deterministyczny replay
+  area: ndd
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ADHD-S02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ADHD-S02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ADHD-S02
+
+  A Reproducible Challenge--Regulation--Recovery Event Schema for Adaptive Serious Games
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`).
+
+  **Etap:** `METHODS_DRAFT`
+
+  **Tytuł w katalogu:** Reprodukowany schemat zdarzeń recovery i deterministyczny replay
+
+  **Status:** Methods manuscript; finite synthetic validation completed for the documented revisions. Independent clean-checkout replay and final evidence-package review remain pending. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
+
+  - [Manuscript](main.tex)
+  - [Study record](article.yaml)
+  - [Bibliography](references.bib)
+  - [Original licensing policy](ORIGINAL_LICENSING.md)
+
+  Build locally with APA 7, latexmk and Biber; disable shell escape.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ADHD-S02
+    study_type: methods
+    research_question: Czy schemat zdarzeń i semantyczny walidator poprawnie odróżniają reprezentacje poprawne i naruszenia inwariantów?
+    hypotheses: []
+    design:
+      type: Referencyjny korpus zgodności, deterministyczne mutacje, osobne testy replay i idempotencji kolejki. Porównanie mapowania dziesięciu przypadków do modelu xAPI/xAPI-SG na poziomie specyfikacji, bez adaptera.
+      unit_of_analysis: Przypadek testowy
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Zgodność korpusu
+        unit: proporcja
+        definition: Akceptacja 3/3 reprezentacji referencyjnych, odrzucenie 7/7 mutacji i 7/7 właściwych diagnostyk jako kryteria, nie wyniki.
+      secondary: []
+    analysis:
+      methods:
+      - Walidacja JSON Schema i semantyki, oddzielny test specyficzności diagnostyk, raport JSON/CSV z każdą porażką.
+      - 'Kontrola niezmienników I01–I08 zgodnie z protokołem T02 w study.md: tożsamość, deduplikacja, porządek, kompletność zakresu, monotoniczność, wersje, replay i braki. Osobne mianowniki dla testów sekwencji.'
+      validation: Archiwizacja SHA, poleceń, środowiska, raportu i testów replay/kolejki. Wyniki syntetyczne i exact SHA w ROADMAP.md; niezależny pełny checkout i końcowy pakiet jeszcze wymagane. Odtwarzanie pełnej sesji wymaga wiarygodnych granic, ciągłości i zgodności czasu; rozróżnić od replay pojedynczej decyzji. Nie przypisywać limitu obserwacji jako rzeczywistego czasu przedwczesnego cenzorowania.
+  description: |
+    # MSC-ADHD-S02 — Reprodukowany schemat zdarzeń recovery i deterministyczny replay
+
+    **Program:** `arc-neuro` · **obszar:** `measurement-methods` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `METHODS_DRAFT`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Reprodukowany schemat zdarzeń recovery i deterministyczny replay.
+
+    - **Proponowany wynik główny:** Zgodność syntetycznego korpusu: akceptacja 3/3 referencji, odrzucenie 7/7 mutacji i 7/7 właściwych diagnostyk. Jednostka: przypadek testowy. Są to kryteria odbioru, nie wyniki.
+    - **Zakres i odrębność:** Artykuł metody informatycznej: kontrakt recovery i walidacja syntetyczna, nie badanie skuteczności ani pomiarów ludzi. Relacja do xAPI i xAPI-SG: mapowanie reprezentacji oraz dodatkowe niezmienniki, nie deklaracja niekompatybilności.
+    - **Metodologia:** ustalone przypadki referencyjne i mutacje, osobne mianowniki dla kolejki, sekwencji i replay; pełna dyskretna dziedzina konfiguracji kontrolera. Wyniki i rewizje w ROADMAP.md i METHOD_VALIDATION_CHECKLIST.md. Brak rekrutacji.
+    - **Powiązane MSC:** MSC-ADHD-P01 (definicja recovery), P09 (zgodność pomiarowa), P10 (cenzorowanie), R01 (przegląd miar); odrębność opisana w ROADMAP.md.
+
+    ## Stanowisko badawcze
+
+    **`ST-00`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-regulation-mobile`** (`APP-ARC-02`): rola `PRIMARY`, decyzja `SOURCE_VALIDATION`; repozytorium istnieje; źródła prototypu potwierdzone, gotowość badawcza niepotwierdzona.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: repozytorium istnieje, zawiera migrowane źródła referencyjne; brak potwierdzonej integracji.
+    - **`lib-events`**: repozytorium istnieje, zawiera migrowane źródła referencyjne; brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+
+    ## Imported manuscript and scientific contracts
+
+    The complete source is [main.tex](main.tex). Methods manuscript; synthetic execution evidence is recorded in ROADMAP.md. Clean independent checkout, package archive and scientific review remain pending. The following contract snapshots complement the manuscript; their presence does not authorize participant recruitment.
+
+    - [contracts/config/controller_rules.example.json](contracts/config/controller_rules.example.json)
+    - [contracts/config/core_session_state_machine.example.json](contracts/config/core_session_state_machine.example.json)
+    - [contracts/docs/challenge_event_operationalization.md](contracts/docs/challenge_event_operationalization.md)
+    - [contracts/docs/data_management_plan.md](contracts/docs/data_management_plan.md)
+    - [contracts/docs/recovery_feature_operationalization.md](contracts/docs/recovery_feature_operationalization.md)
+    - [contracts/docs/state_machine_specification.md](contracts/docs/state_machine_specification.md)
+    - [contracts/docs/telemetry_queue_contract.md](contracts/docs/telemetry_queue_contract.md)
+    - [contracts/docs/telemetry_specification.md](contracts/docs/telemetry_specification.md)
+    - [contracts/schemas/recovery_event.schema.json](contracts/schemas/recovery_event.schema.json)
+    - [contracts/schemas/telemetry_queue_record.schema.json](contracts/schemas/telemetry_queue_record.schema.json)
+
+    Rewizje zależności i ograniczenia audytu T01: [ROADMAP.md](article.yaml). Procedura wykonania: [METHOD_VALIDATION_CHECKLIST.md](METHOD_VALIDATION_CHECKLIST.md). Migrowane skrypty nie stanowią potwierdzonego API bibliotek.
+
+    ## T02. Protokół zgodności zdarzeń i sekwencji
+
+    Wersja robocza 0.1.0, 2026-12-03. Właściciel naukowy: Mateusz Pomianek. Uzupełnienie istniejących kontraktów na potrzeby syntetycznego odbioru S02; nie zamraża protokołu uczestników ani nie zmienia schematów recovery v0.6.0 i kolejki v0.1.
+
+    ### Jednostki i czas
+
+    Rozróżniać podsumowanie recovery (klucz uczestnik, sesja, challenge_event_id), niezmienny event w kopercie kolejki oraz zmienne metadane transportu. Powiązać zdarzenia challenge_started, regulation_action, recovery_assessed i recovery_closed przez identyfikator epizodu. Referencja kwalifikacyjna przed zmianą reguły nie jest referencją recovery z RULE_CALIBRATION. Zachować identyfikator modelu B/B+S/B+V/B+S+V, wersję definicji, kontekst i kwalifikację cech czasowych. Deficyty nieujemne, q = minus ważona suma deficytów; model i wagi zgodne z kontraktem.
+
+    Czas naukowy to całkowite nieujemne milisekundy od początku monotonicznego zegara sesji. Dla obserwowanego powrotu: t_challenge <= t_monitor <= t_entry <= t_confirm <= t_monitor + censor_limit_ms. T_pre = t_monitor - t_challenge; T_rec = t_entry - t_monitor; T_total = T_pre + T_rec. Potwierdzenie wymaga całego wymaganego okna kolejnych aktualizacji; nie używać danych po horyzoncie. Czas potwierdzenia nie zastępuje czasu wejścia. Nie porównywać bezpośrednio zegarów niezależnych sesji. Czas ścienny i czas dostarczenia nie są czasem naukowym.
+
+    ### Niezmienniki sekwencji i kryteria odbioru
+
+    | ID | Reguła | Kryterium |
+    | --- | --- | --- |
+    | I01 | Tożsamość event_id | Jedno ID identyfikuje jedną niezmienną kopertę naukową; różna treść to konflikt, nie wybór ostatniego zapisu. |
+    | I02 | Porządek logiczny | Grupować według sesji; po deduplikacji sortować według sequence_number; różne ID z tym samym numerem w sesji to konflikt. |
+    | I03 | Ciągłość | W zadeklarowanym pełnym zakresie sesji wymagać kolejnych numerów bez luk oraz potwierdzonych granic początku i końca. Zakres ustalać z niezależnego manifestu fixture lub wiarygodnych zdarzeń granicznych; nie wywodzić kompletności jedynie z min/max zaobserwowanych numerów. Nieznane granice oznaczają niepełny dowód. |
+    | I04 | Czas | W porządku logicznym monotonic_ms jest niemalejący; równe czasy są dozwolone. Regresja czasu jest błędem; nie sortować po czasie w celu jej ukrycia. |
+    | I05 | Idempotencja | Identyczna koperta po ponownym dostarczeniu daje jedno zdarzenie; porównywać wszystkie pola event, ignorując wyłącznie otoczkę transportową. |
+    | I06 | Proweniencja | Identyfikatory uczestnika/sesji i zadeklarowana wersja schematu, interwencji oraz konfiguracji muszą odpowiadać manifestowi; nieznana lub niezgodna wersja blokuje replay. |
+    | I07 | Determinizm | Dwa wykonania na tym samym uporządkowanym wejściu, wersji i konfiguracji dają identyczne wyniki semantyczne, zgodne z oczekiwanym wynikiem referencyjnym. |
+    | I08 | Braki | Niekompletna telemetria, konflikt lub luka nie stają się automatycznie cenzorowaniem; zachować przyczynę i nie przyznawać PASS pełnej sesji. |
+
+    Najpierw walidować strukturę i semantykę pojedynczych rekordów, następnie tożsamość, deduplikację, porządek, granice i czas; dopiero potem odtwarzać decyzje. W przypadku konfliktu, nieznanych granic lub luki zachować diagnostykę i zablokować pozytywny wynik pełnego replay. Nie utożsamiać istniejącego referencyjnego replay pojedynczej decyzji z implementacją replay całej sesji. Testy sekwencji I01–I08 są wymaganiami T03–T04, nie potwierdzonymi możliwościami aktualnej biblioteki.
+
+    ### Stany końcowe
+
+    Dopuszczalne trójki (recovery_data_valid, recovery_observed, right_censored): (true,true,false), (true,false,true), (false,false,false). Dla obserwowanego powrotu wymagane kompletna telemetria, ważny kontekst, null invalid_reason i censor_reason oraz spójne czasy. Dla cenzorowania wymagane ważny kontekst, kompletna telemetria, jawny censor_reason oraz null dla czasu wejścia, potwierdzenia, T_rec i T_total. Pełne okno bez potwierdzenia oznaczać event_window_end. Wcześniejsze zakończenie (participant_stop, safety_stop, session_end lub inna przewidziana przyczyna) nie jest pełnym horyzontem; cenzorowanie dopuszczalne tylko przy wiarygodnie znanym rzeczywistym końcu obserwacji i ważnym pomiarze do tej chwili. Jeśli brak tych informacji, nie wyprowadzać liczbowego czasu cenzorowania ani nie zastępować go limitem; klasyfikować jako nieustalony dla analizy czasu. Schemat v0.6.0 sam nie wymaga jawnego pola rzeczywistego czasu cenzorowania; jego udowodnienie wymaga sekwencji i protokołu. Nie zakładać niezależności cenzorowania. Nieważny pomiar: brak obserwacji i cenzorowania, jawny invalid_reason, null czasów wejścia, potwierdzenia, T_rec i T_total; przy niekompletnej telemetrii co najmniej jeden kod braków. Zmiana kontekstu pomiarowego może unieważnić kompletny rekord; transportowy błąd nie jest sam przez się brakiem naukowym. STOP jest niezależnym zdarzeniem bezpieczeństwa; nie unieważnia automatycznie już prawidłowo zamkniętego powrotu.
+
+    ### Odbiór
+
+    Oddzielnie raportować akceptację referencji (3 przypadki), odrzucenie mutacji (7), specyficzność diagnostyk (7), zgodność replay i idempotencję. Dla każdego przypadku identyfikator, oczekiwany i obserwowany wynik, diagnostyka, przypięte źródła i środowisko. Przypadki I01–I08 obejmują identyczny duplikat, konflikt ID, konflikt numeru, zmienioną kolejność dostarczenia, lukę wewnętrzną, brak granicy sesji, równe i cofające się czasy oraz niezgodną wersję. Oczekiwania zapisać przed wykonaniem. Nie rozszerzać pierwotnego mianownika 3/7 o testy sekwencji. Brak wykonania oznacza NOT_RUN. Poprawność reprezentacji nie dowodzi trafności konstruktu, skuteczności klinicznej ani gotowości do akwizycji.
+  provenance: |-
+    # Summary of existing sections at ffeace87c2c8129682979bc534402c6920434bbf: 04_replay_validation.
+    # Hypothesis labels in this summary are local; source hypotheses and freezes remain authoritative.
+    # Null means unresolved or not representable as a single endpoint in this summary.
+dependencies:
+  tools:
+  - ref: app-regulation-mobile
+    role: PRIMARY
+    contract_path: manuscripts/MSC-ADHD-S02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: Public repository exists; source inspection only. See ROADMAP.md for pinned revisions and execution limitations.
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-S02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: Public repository exists; source inspection only. See ROADMAP.md for pinned revisions and execution limitations.
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-S02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: Public repository exists; source inspection only. See ROADMAP.md for pinned revisions and execution limitations.
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ADHD-S02 — Reprodukowany schemat zdarzeń recovery i deterministyczny replay
+
+    ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Zależności: [plan programu](../../ROADMAP.md#adhd) Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-S02 | Macierz dowodów i GO/NO-GO | brak | COMPLETED |
+    | T02 | Zdefiniować schemat zdarzeń recovery, zegar monotoniczny i semantykę braków. | Jawne definicje i kryteria, zapisane w protokole | T01 GO | COMPLETED |
+    | T03 | Zaimplementować deterministyczny replay i walidator schematu z testami regresji. | Reprodukowalna procedura, źródła lub kod Python i testy | T02 | COMPLETED |
+    | T04 | Testować duplikaty, zmianę kolejności, utratę zdarzeń i błędne timestampy. | Raport i dowody, wymagane zgody jeśli dotyczy | T03 | COMPLETED |
+    | T05 | Udokumentować wersjonowanie, odtwarzalność i granicę między testem syntetycznym a walidacją pomiaru. | Wyniki, niepewność i ograniczenia | T04 | IN_PROGRESS |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: T05, powiązanie twierdzeń z wynikami i odbiór pozostałych bramek. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## T01. Macierz dowodów i decyzja (2026-12-03)
+
+    Rewizja audytu źródeł ARC: `cf58f834f1b6df32a973997a5668265eea562bb4`. Odczyt GitHub: PR [#113](https://github.com/MatPomGit/arc-neuro/pull/113), otwarty. Poniższe dowody dotyczą obecności i zgodności źródeł, nie wykonania testów.
+
+    | Obszar | Dowód | Ocena |
+    | --- | --- | --- |
+    | Schemat recovery i kolejki | [lib-events @ 7863355](https://github.com/MatPomGit/lib-events/tree/786335535e7362626505e3dfe3a498d9ffd629ad/migration/arc-adhd); identyczne bloby schematów: `0a7ee0a3c7e8db771d64c2aa188692fbe0f6c751`, `bcd8f39cb0261be8e671ab68da52e77d1305ef5d` | zgodność źródeł |
+    | Walidator, kolejka i przykłady | lib-events, migration/arc-adhd/{scripts,tests,examples} | źródła obecne; NOT_RUN |
+    | Replay | [lib-adapt @ f35f592](https://github.com/MatPomGit/lib-adapt/tree/f35f59264a1ebadb63d6b699d3fe86c5e4476225/migration/arc-adhd); skrypt, przypadki i testy obecne | konfiguracja domyślna nieobecna; użyć przypiętej konfiguracji ARC |
+    | Aplikacja | [app-regulation-mobile @ 4023bec](https://github.com/MatPomGit/app-regulation-mobile/tree/4023becd6dac1ea7c0a5413c25f171266f1c22fb) | źródła istnieją; integracja niepotwierdzona |
+    | Korpus i raport | conformance/manifest.yaml; generator i test specyficzności diagnostyk nieodnalezione w sprawdzonych drzewach | odtworzenie w T03, bez deklaracji wyniku |
+    | Odrębność | P01: proces regulacji; P09: zgodność między urządzeniami; P10: cenzorowanie; R01: przegląd miar; S02: zgodność kontraktu i odtwarzalność decyzji | odrębność wewnątrz katalogu; nowość zewnętrzna niepotwierdzona |
+    | Dostęp i wykonanie | historyczne źródło niedostępne (HTTP 404); audit-live UNAVAILABLE; testy NOT_RUN | ograniczenie jawne |
+
+    Decyzja T01: GO dla dokumentacji i syntetycznych testów offline, bez badań z uczestnikami, walidacji klinicznej i publikacji. Odbiór merytoryczny E5: PASS dla kryterium macierzy dowodów i decyzji GO, na podstawie odczytu dokumentacji w rewizji `da952731ae1362f8a05ca4f73e2d86c8d07584b3`. CI i integracja pozostają odrębnymi bramkami; nie wykonano testów metodologicznych. T02 może rozpocząć się w tym samym PR. Procedura reprodukcji: [METHOD_VALIDATION_CHECKLIST.md](METHOD_VALIDATION_CHECKLIST.md).
+
+    ## T02. Dowód realizacji dokumentacyjnej (2026-12-03)
+
+    [study.md](article.yaml) zawiera definicje czasu, stanów końcowych i niezmienniki I01–I08; [study.yaml](article.yaml) zachowuje kryteria 3/7/7 i odrębne testy sekwencji. Schematy pozostają bez zmian. Rewizja bazowa: `45ee8007c0eb25ea221d4ed72e723992308e223b`. Odbiór E5: PASS dla jawnych definicji i kryteriów w protokole, odczyt rewizji `84233256705ce1059443b2c02a3c28aef74bc3b8`; identyczne bloby obu schematów; zgodność study.md i study.yaml. CI tej rewizji w toku w chwili odczytu, integracja odrębna. Wykonanie testów NOT_RUN; T03–T04 obejmują brakujący harness i testy sekwencji. Bez zmiany stanu naukowego i zgód.
+
+    ## T03. Implementacja integracyjna (2026-12-03)
+
+    [analysis/conformance.py](analysis/conformance.py), [analysis/replay.py](analysis/replay.py), [conformance/expectations.json](conformance/expectations.json) oraz testy lokalne odtwarzają korpus i wywołują przypięte źródła bez kopiowania bibliotek. Rewizja bazowa: `4f1dbdb843556c0e9598d68404a1e12bf234df88`. Oczekiwania diagnostyczne ustalono z inspekcji kodu przed wykonaniem. Kontrola pełnej sekwencji kwalifikuje koperty, nie rekonstruuje całej logiki aplikacji; replay dotyczy referencyjnych decyzji. Testy NOT_RUN, odbiór otwarty. T04 obejmuje perturbacje sekwencji. Bez danych uczestników.
+
+    T03 E4 CI integration: existing arc-contract-tests.yml HEAD/merge matrix uses clean pinned public dependency checkouts in runner temporary storage; compares two independent process outputs and exposes synthetic reports in CI logs, then runs the existing manuscript unittest discovery. No separate workflow or privileged runner. Base `5f43546cf0ea922a121c9c6bc1c6dacc4dadefa8`; execution was pending at implementation; subsequent evidence below.
+
+    ### T03. Odbiór techniczny (2026-12-03)
+
+    PASS dla kryterium T03 na podstawie [CI 47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445), zakończonego sukcesem na ARC `0f233e6c86fc40b7ca2685b80d4e49c821415030` (potwierdzony checkout w logu). Przypięte zależności zgodne z T01. Odczytane JSON/CSV: 3/3 referencje przyjęte, 7/7 mutacji odrzuconych, 7/7 diagnostyk zgodnych z oczekiwaniami; 9/9 decyzji kontrolera zgodnych z referencją. Dwa odrębne procesy generowania korpusu oraz replay: porównania `cmp` wszystkich trzech plików zakończone sukcesem. Trzy lokalne testy S02 (`test_exact_corpus_and_diagnostics`, `test_bounded_session`, `test_reference`) PASS. Weryfikacja na roboczym HEAD `0c3c627e3b024745798e19774cf8d8a042a3f5ba`: identyczne bloby obu skryptów analizy, obu testów, oczekiwań, konfiguracji kontrolera, obu schematów i workflow; wcześniejszy wynik pozostaje dowodem dla niezmienionego zakresu, nie zastępuje CI nowego HEAD. Wyniki syntetyczne, determinizm wewnątrz jednej implementacji; brak walidacji pomiaru, pełnego replay aplikacji i dowodu interoperacyjności. T04 wymaga osobnego sprawdzenia perturbacji sekwencji I01–I08; pełny pakiet publikacyjny i niezależny odbiór pozostałych bramek checklisty nie są rozliczone. Bez zmiany statusu naukowego ani zgód.
+
+
+    ## T04. Dowód syntetycznych perturbacji (2026-12-24)
+
+    [Raport T04](conformance/T04_REPORT.md) rozlicza dziewięć uprzednio określonych przypadków: 3/3 akceptacje i 6/6 odrzuceń z właściwą diagnostyką (oddzielnie od korpusu T03). Odczyt logów CI [51480222106](https://github.com/MatPomGit/arc-neuro/actions/runs/51480222106): HEAD `ffa4c654091620615c925d416583331303d54a33` i merge `60da7e0924ccfd2dc061a1298f0271f11f632015`, Python 3.12.3, oba zadania success; wszystkie 4 metody unittest S02, w tym test perturbacji z dziewięcioma asercjami przypadków, `ok`. Blob testu `8872980b6ecfcd8d2bfea2135705639381605778`. To odbiór syntetycznego kryterium, nie pełne odtworzenie aplikacji. T04 zakończono po niezależnym odczycie powtórnego CI i ocenie raportu, zgodnie z poniższym wpisem. Bez zmian schematów, bibliotek, statusu naukowego ani zgód.
+
+    ## T04 odbiór / T05: wyniki w manuskrypcie
+
+    [CI 51493234356](https://github.com/MatPomGit/arc-neuro/actions/runs/51493234356): logi 159133914726 (HEAD 064d5fa0635636e13a91c4c0c57d2f9b1bbe6239) i 159133915222 (merge 8c6e092bdb4d42d65c0608e31d5d24f7fb3d612a) potwierdzają ponownie 4/4 testy S02, 3/3 referencje, 7/7 odrzuceń i diagnostyk, 9/9 decyzji oraz porównania dwóch procesów. T04 COMPLETED syntetycznie; [sekcja walidacji](sections/04_replay_validation.tex) zawiera wyniki i granice dowodu. T05 IN_PROGRESS: [dowód kolejki 7/7](METHOD_VALIDATION_CHECKLIST.md#t05-synthetic-queue-record-evidence-2026-12-24), niezależny test rekordów z przypiętych blobów, bez transportu sieciowego; dalsze bramki artefaktów i walidacji pozostają otwarte. CI 51503532603: PDF/sekwencje PASS. Lokalny test driftu tabeli 3/3 (41/41 pól, 32 wymagane), [dowód](METHOD_VALIDATION_CHECKLIST.md#t05-descriptive-schema-table-drift-check-2026-12-24); nowy CI wymagany. T06 BLOCKED. Bez zmian statusu naukowego ani zgód.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** reprodukowalna metoda informatyczna. Bramka wejściowa: T06; kanoniczne zdarzenia, deterministyczne replay i kontrakt czasu; nie wnioskować o skuteczności klinicznej. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    ## T05: niezależny komparator reguł i walidacja warstw (2026-12-24)
+
+    [Dowód i ograniczenia](METHOD_VALIDATION_CHECKLIST.md#t05-independent-finite-domain-and-validator-layer-comparison-2026-12-24). Python 3.12.16, exact bloby, wirtualne I/O: 28/28 testów walidatora (w tym NaN/Inf), 6/6 replay, 7/7 kolejki i 3/3 tabeli PASS. Niezależny Draft 2020-12: 3/3 referencje przyjęte, 3/7 mutacji odrzuconych strukturalnie, 4 pozostałe wymagają walidacji semantycznej; 7/7 odrzucono z oczekiwaną diagnostyką. Nowy test [replay](tests/test_replay.py): 2880/2880 decyzji na całej dyskretnej dziedzinie przypiętej konfiguracji; 4/4 metod lokalnych PASS. [Sekcję walidacji](sections/04_replay_validation.tex) uzgodniono z faktycznym kodem i wynikami. Nie zmieniono reguł, schematów ani statusu. T05 IN_PROGRESS; exact CI nowej rewizji, końcowa archiwizacja dowodów, konfrontacja z literaturą i odbiór pakietu nadal wymagane. T06 BLOCKED.
+
+    ## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+    **Wybór: artykuł metody informatycznej z syntetycznym benchmarkiem zgodności.** Zakres: kontrakt recovery, zegara i deterministycznego replay; bez rekrutacji i pełnej integracji gier. Wykorzystać 2880/2880 decyzji oraz walidację strukturalną/semantyczną; nie powtarzać zaliczonych testów. W manuskrypcie wykonano porównanie mapowania 3 referencji i 7 mutacji na poziomie specyfikacji; bez adaptera ani testu LRS. Następnie rzeczywisty clean checkout przypiętego kodu, odtworzenie CLI, wersji i SHA wyników, końcowa tabela twierdzenie→dowód. Porównanie zakresu z publicznym [xAPI](https://standards.ieee.org/ieee/39274-1-1/12268/) oraz [profilem xAPI-SG](https://github.com/e-ucm/xapi-seriousgames/blob/master/xAPI%20Profile.md): pozwala zachować semantykę przez rozszerzenia; semantyka missing/invalid/censored, niezmienniki, replay. Minimalny drugi syntetyczny generator tylko jeżeli brak demonstracji przenośności. Nie deklarować pomiarowej ani klinicznej walidacji lub pełnej interoperacyjności. Najwyższy priorytet redakcji, bez aparatury i rekrutacji; T05/T06 i odbiór naukowy nadal wymagane.
+
+    Statusy i zgody bez zmian; koszt publikacji sprawdzić w PUB1.
+
+    24.12: recenzja #231: kwalifikacja kopert odrzuca dodatkowe start/end po deduplikacji; nowy test obejmuje oba błędy i identyczną dostawę granic. Nie dopisywać tych przypadków do historycznej dziewiątki. Rozdzielono walidator korpusu, kwalifikację sekwencji i replay decyzji; tabela xAPI jest mapowaniem projektu, nie adapterem. T05 IN_PROGRESS, T06 BLOCKED; exact CI i clean package nadal wymagane.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-ADHD-S02
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Reprodukowalna definicja zdarzeń recovery i deterministyczny replay; testy zgodności. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    2. [Journal of Neuroscience Methods](https://shop.elsevier.com/journals/journal-of-neuroscience-methods/0165-0270). Warunek: innowacyjna metoda neuronaukowa z niezależną walidacją.
+    3. [Journal of Attention Disorders](https://journals.sagepub.com/home/jad). Warunek: wkład dotyczący uwagi lub ADHD, odpowiednia populacja i zwalidowany pomiar.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ADHD-S02
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ADHD-S02). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

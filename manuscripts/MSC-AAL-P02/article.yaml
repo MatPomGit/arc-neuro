@@ -1,0 +1,454 @@
+schema_version: 1
+metadata:
+  id: MSC-AAL-P02
+  title: Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AAL-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AAL-P02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AAL-P02 — Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `SOURCE_PLANNED_ARTICLE`.
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Identyfikator `MSC-AAL-P02` jednoznacznie oznacza ten szkic w katalogu programu. Publiczne rejestry portfolio nie zawierają jeszcze wpisu wskazującego repozytorium kanoniczne. Właścicielem naukowym pozostaje Mateusz Pomianek, niezależnie od przyszłego umiejscowienia źródeł projektu.
+
+  ## Strategia publikacyjna
+
+  [Szczegółowa analiza czasopism](article.yaml), stan na 22.11.2026: **International Journal of Human-Computer Studies** (140 pkt według wykazu z 2024 r.) jako cel główny, **Applied Ergonomics** (140 pkt) jako alternatywa oraz **Behaviour & Information Technology** (70 pkt) jako rezerwa. Strategia opisuje wymagania eksperymentu porównującego adaptacyjny i statyczny interfejs Smart Home 2D, kontrolę efektu uczenia i wielowymiarową ocenę obciążenia.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AAL-P02
+    study_type: empirical
+    research_question: Czy kontekstowa adaptacja prezentacji funkcji inteligentnego domu w symulacji 2D zmienia deklarowane wymagania umysłowe względem interfejsu statycznego?
+    hypotheses:
+    - id: H1
+      statement: Poprawna adaptacja przy stabilnym układzie wiąże się z niższymi deklarowanymi wymaganiami umysłowymi niż interfejs statyczny.
+      status: proposed
+    - id: H2
+      statement: Korzyść adaptacji jest większa w scenariuszach złożonych niż prostych (kontrast interakcji).
+      status: proposed
+    - id: H3
+      statement: 'H3a: nietrafna adaptacja zwiększa wymagania umysłowe przy zachowaniu stabilności układu. H3b: zmiana położenia kontrolek zwiększa wymagania umysłowe przy zachowaniu trafności adaptacji.'
+      status: proposed
+    design:
+      type: Schemat wewnątrzosobniczy 2 × 2 (S/A × proste/złożone); jedna sesja, cztery oceniane próby, 8 slotów Williams × rotacja; losowe permutacje pełnych bloków 8 oraz z góry losowany ostatni blok 4 z jedną osobą na sekwencję i dwiema na rotację, trening obu interfejsów na odrębnych zadaniach, reset, przerwy 30 s. A wyróżnia funkcję według jawnej reguły kontekstu bez zmiany geometrii, treści, dostępnych działań lub ścieżki; S neutralny. Każdy scenariusz występuje w S i A u różnych uczestników bez powtórzenia u tej samej osoby. Pilotaż 20 niezależnych osób (80 planowanych prób); stała rekrutacja główna N=60 (240 planowanych prób), bez dalszej optymalizacji N. Zachować dostępne oceny także od niekompletnych uczestników.
+      unit_of_analysis: Oceny po scenariuszu z zależnością obserwacji wewnątrz uczestnika; cztery scenariusze jako ustalony zestaw.
+      population: Proponowana próba dogodnościowa pełnoletnich osób zdolnych do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami.
+      sample_size: 60
+    outcomes:
+      primary:
+        name: Deklarowane wymagania umysłowe
+        unit: punkty skali
+        definition: 'Mental Demand NASA-TLX, 0–100 co 5 pkt; ocena bezpośrednio po każdej rozpoczętej próbie, także nieukończonej, jeżeli uczestnik chce i może odpowiedzieć. Estymand: A minus S, równe wagi poziomów złożoności, scenariuszy w poziomie i uczestników. Brak odpowiedzi nie jest zerem. Przed informacją zwrotną; robocza instrukcja w protocol/T04_qualification.md (NASA i CIOP-PIB 2014); odbiór językowy i kotwic wymagany przed pilotażem. Bez wag, globalnego TLX ani Raw TLX.'
+      secondary:
+      - name: Ukończenie scenariusza
+        unit: status binarny
+        definition: Poprawne ukończenie przypisanego scenariusza według wcześniej określonego warunku zakończenia.
+      - name: Liczba błędów krytycznych
+        unit: liczba na scenariusz
+        definition: Liczba zdarzeń naruszających jawny zakaz bezpieczeństwa scenariusza; ponowne naruszenie liczone osobno.
+      - name: Czas do ukończenia zadania
+        unit: czas
+        definition: Czas do celu obserwowany przy sukcesie; osobny monotoniczny czas ekspozycji od udostępnienia do końca próby. Limit administracyjny to cenzurowanie prawostronne; awaria i rezygnacja to odrębne zdarzenia.
+    analysis:
+      methods:
+      - 'H1: LMM z A, złożonością, A×złożoność, okresem 1–4, sekwencją Williamsa, doświadczeniem (regularna obsługa Smart Home >= raz/tydzień w ostatnim miesiącu) i dwoma kontrastami sumowymi scenariuszy wewnątrz poziomu; losowy intercept i niezależne nachylenie A uczestnika. REML, Satterthwaite lub udokumentowany bootstrap uczestników z zachowaniem bloków. Przy osobliwości/braku zbieżności tylko losowy intercept; dalej przy nieidentyfikowalności jawnie ograniczona analiza D kompletnych uczestników. H1 dwustronne alfa 0,05, 95% CI, próg praktyczny 5 pkt.'
+      - 'H2 drugorzędowa: różnica kontrastów A minus S między poziomami złożoności; nominalne 95% CI bez odrębnej deklaracji potwierdzenia. H3a/b poza eksperymentem.'
+      - MAR dla dostępnych ocen z rozpoczętych prób według przydziału; model porządkowy i wielokrotna imputacja z przesunięciem brakujących ocen A względem S o ±5/±10 pkt (0–100), kontrast D kompletnych uczestników. Ukończenie, błędy i czas łącznie; niepewność na poziomie uczestnika; czas wśród sukcesów warunkowy.
+      validation: 'Decyzje T04: study.md i protocol/T04_calibration.md oraz T04_qualification.md. Pilotaż N=20, limity 60/180 s; kryteria wykonalności i progi kwalifikacji w procedurze. Cel precyzji: połowa 95% CI <=5 pkt w >=90% powtórzeń; N=60 ustalone 2026-12-20, pilotaż 20 niezależnych osób; cel precyzji jest odniesieniem, nie gwarancją ani podstawą zwiększania próby. Bez dalszej optymalizacji N. Przed akwizycją pełny rząd, krzyżowanie, bez dublowania okresu/numeru próby; usunąć doświadczenie przy braku zmienności. Weryfikacja języka, sesji, ST-06, danych i zgód; protokół niezamrożony.'
+  description: |
+    # MSC-AAL-P02 — Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home
+
+    **Program:** `arc-neuro` · **obszar:** `cognition-accessibility-hci` · **rodzaj:** `IDEA` · **etap źródłowy:** `SOURCE_PLANNED_ARTICLE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home.
+
+    - **Wynik główny projektu:** wymiar Mental Demand NASA-TLX (0–100 co 5 pkt, wyższy wynik oznacza większe wymagania), oceniany po każdej rozpoczętej próbie, również nieukończonej, jeżeli uczestnik chce i może odpowiedzieć. Nie jest to miara całego obciążenia poznawczego.
+    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Metodologia:** prospektywny protokół T02/T04 poniżej; bez wyników empirycznych i bez zamrożenia protokołu.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Protokół T02/T04 (decyzje projektowe 2026-12-13; przed zamrożeniem)
+
+    Schemat wewnątrzosobniczy 2 × 2: statyczny S lub adaptacyjny A, zadanie proste lub złożone. S prezentuje wszystkie funkcje neutralnie. A wyróżnia funkcję zgodną z jawną regułą stanu i celu, bez przemieszczania kontrolek, ukrywania funkcji ani skracania ścieżki. Identyczne treści, geometria, działania, stany początkowe i cele S/A. Trafność określa reguła referencyjna niezależnie od sukcesu uczestnika. Jedna decyzja w zadaniu prostym, trzy zależne decyzje w złożonym. H1 jest jedyną hipotezą pierwszorzędową; H2 drugorzędowa, H3a/b poza podstawowym eksperymentem. Bez EEG, okulografii, VLM i fizycznego IoT.
+
+    Każdy uczestnik wykonuje w jednej sesji cztery oceniane próby (jedną na warunek), zrównoważony kwadrat Williamsa × dwie rotacje scenariuszy (8 slotów), bez powtarzania scenariusza u tej samej osoby. Przed akwizycją wygenerować losowe permutacje wszystkich ośmiu slotów w kolejnych blokach; przy ostatnich czterech osobach wylosować jeden slot na sekwencję i dwa na rotację, bez użycia wyników, i zachować ziarno oraz przydział. Trening obu interfejsów na odrębnych zadaniach, neutralna instrukcja, reset przed każdą próbą i 30 s przerwy między próbami. Pełnoletnie osoby zdolne do świadomej zgody i obsługi interfejsu z przewidzianymi dostosowaniami; próba dogodnościowa, bez roszczeń reprezentatywności klinicznej. Pilotaż niezależny od próby głównej. Doświadczenie mierzyć przed przydziałem: regularna obsługa Smart Home co najmniej raz tygodniowo w ostatnim miesiącu (tak/nie).
+
+    Estymand H1: średnia różnica A minus S w punktach Mental Demand, z równą wagą poziomów złożoności, scenariuszy w obrębie poziomu i uczestników. H2: różnica kontrastów A minus S między zadaniami złożonymi i prostymi. Mental Demand NASA-TLX 0–100 co 5 pkt, od małych do dużych wymagań umysłowych; ocena bezpośrednio po każdej rozpoczętej próbie, także przerwanej, przed informacją zwrotną, o ile uczestnik chce i może odpowiedzieć. Robocza polska instrukcja i kotwice są określone w [kwalifikacji T04](protocol/T04_qualification.md#robocza-instrukcja-mental-demand-aktualizacja-2026-12-21-do-zatwierdzenia-przed-pilotażem) na podstawie podręcznika NASA oraz poradnika CIOP-PIB (Zużewicz i in., 2014, s. 38). Przed pomiarami sprawdzić istniejącą polską adaptację i przeprowadzić odbiór dwujęzyczny. Bez deklaracji walidacji językowej bez dowodu, wag, globalnego TLX ani Raw TLX.
+
+    Sukces oznacza osiągnięcie uprzednio określonego stanu docelowego. Błąd krytyczny to naruszenie jawnego zakazu bezpieczeństwa scenariusza; ponowne naruszenie liczy się osobno. Czas ekspozycji mierzy się monotonicznie od udostępnienia interfejsu do zakończenia próby. Czas do celu jest obserwowany tylko przy sukcesie; limit administracyjny oznacza cenzurowanie prawostronne, awaria i rezygnacja są odrębnymi zdarzeniami. Limity pilotażowe 60 s (proste), 180 s (złożone), identyczne S/A. Nieukończenie nie oznacza braku oceny Mental Demand; nie przypisywać brakującej ocenie zera. Awaria, limit, dobrowolne przerwanie i brak odpowiedzi mają odrębne kody. Ocena użyteczności nie wchodzi do protokołu podstawowego.
+
+    ### Plan analizy
+
+    LMM: efekty stałe A, złożoność, A × złożoność, okres (kategoria 1–4), sekwencja Williamsa, doświadczenie i dwa sumowo kodowane kontrasty scenariuszy wewnątrz poziomu złożoności. Cztery scenariusze stanowią ustalony zestaw, bez losowego efektu scenariusza i bez uogólniania na populację scenariuszy. Losowy wyraz wolny i niezależne losowe nachylenie A dla uczestnika. Przy kodowaniu A i złożoności 0/1 H1 = beta_A + beta_AC/2, H2 = beta_AC. Przed akwizycją zweryfikować pełny rząd i krzyżowanie scenariuszy z wariantem; nie dublować okresu i numeru próby; usunąć predyktor doświadczenia wyłącznie przy braku zmienności. Przy osobliwości lub braku zbieżności uprościć do losowego interceptu uczestnika, niezależnie od efektu. Jeśli nadal brak identyfikowalności, raportować to oraz prosty kontrast D na kompletnych uczestnikach jako analizę ograniczoną. REML i przedziały z korektą Satterthwaite'a lub jawnie opisaną alternatywą z bootstrapem uczestników z zachowaniem bloków przydziału. H1: dwustronne alfa 0,05, 95% CI; H2: nominalne 95% CI bez deklaracji odrębnego potwierdzenia. Interpretować CI względem zera i ±5 pkt; brak istotności nie dowodzi równoważności.
+
+    Analizować wszystkie dostępne oceny z przypisanych, rozpoczętych prób; zachować rejestr wszystkich przypisanych prób, także nierozpoczętych. Nie usuwać niepowodzeń. Model główny przy MAR, wrażliwość: model porządkowy z kontrastami po standaryzacji na skali wyniku, wielokrotna imputacja brakujących ocen z przesunięciem A względem S o ±5 i ±10 pkt (obcięcie do 0–100) oraz prosty kontrast D na kompletnych uczestnikach. Raportować przyczyny i częstość braków. Ukończenie i błędy: liczniki, mianowniki i niepewność z uwzględnieniem zależności wewnątrz uczestnika; czas ekspozycji i czas do celu oddzielnie. Czas wśród sukcesów jest opisem warunkowym, nie samodzielnym dowodem korzyści.
+
+    ### Pilotaż i planowanie liczebności
+
+    [Kalibracja T04](protocol/T04_calibration.md) jest kanonicznym źródłem decyzji o precyzji i liczebności; [kwalifikacja T04](protocol/T04_qualification.md) zawiera kryteria pilotażu, regułę aktualizacji limitów, progi techniczne i plan danych. Decyzja 2026-12-20: stałe N=60 rekrutowanych (7 pełnych bloków i zrównoważony blok czterech, 240 planowanych prób), odrębny pilotaż N=20 (80 planowanych prób). 48 kompletnych stanowi wyłącznie historyczny scenariusz 20% utraty osób; zachować niekompletne dane. Robocza różnica praktyczna 5 pkt i historyczny cel połowy 95% CI ≤5 pkt w co najmniej 90% powtórzeń stanowią odniesienie interpretacyjne, bez gwarancji. Bez dalszej optymalizacji N, zastępowania braków lub adaptacyjnego zatrzymywania. Pilotaż ocenia wykonalność i jakość pomiaru, nie wyznacza N. Badania z uczestnikami wymagają odrębnych zgód; protokół niezamrożony.
+
+    ## T03. Reprodukcja techniczna
+
+    Referencyjna maszyna stanów: [protocol/simulator.py](protocol/simulator.py). Cztery syntetyczne scenariusze obejmują po dwa warianty na poziom złożoności; w każdym wariancie S i A dostępne są te same kontrolki i przejścia stanów. Różni się jedynie pole highlight. Funkcja allocation(index) zwraca jedną z ośmiu zrównoważonych kombinacji kolejności i rotacji scenariuszy. Funkcja replay przyjmuje jawne względne czasy w milisekundach, odtwarza stan od początku, rozróżnia sukces, limit czasu, awarię i rezygnację oraz zwraca czas ekspozycji i czas do celu osobno. Zakazane działanie alarm jest rejestrowane jako błąd krytyczny.
+
+    Z katalogu głównego repozytorium uruchomić:
+
+    ```sh
+    python -m unittest discover -s manuscripts/MSC-AAL-P02/tests -v
+    ```
+
+    Testy są również włączone do głównego zestawu przez tests/test_msc_aal_p02.py (python -m unittest discover -s tests -v). Funkcja presentation udostępnia stan kontrolek i wyróżnienie przed pierwszym działaniem; replay zwraca initial_view i final_view. Testy sprawdzają częściowe wykonanie, niechronologiczne zdarzenia oraz równoważność stanów i kontrolek, wyróżnienie kontekstowe, deterministyczność, błędy, reset, niepoprawne dane i kontrbalansowanie. Nie wymagają pakietów zewnętrznych. Wszystkie czasy i zdarzenia są syntetyczne. Prototyp nie ma GUI, nie realizuje pomiaru NASA-TLX i nie steruje urządzeniami; zgodność geometrii graficznej oraz równoważność psychometryczna wymagają dalszej walidacji. Przydział ośmiu slotów jest wzorcem technicznym, nie ustaloną liczebnością próby. Generator allocation_schedule(n, seed) tworzy plan slotów w pełnych i zrównoważonych częściowych blokach; przed akwizycją zachować oddzielne ziarna i wygenerowane plany kohort, zapewnić ukrycie przydziału oraz odebrać implementację sesji. Generator nie jest systemem rekrutacji.
+
+    ## Stanowisko badawcze
+
+    **`ST-06`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-carehome`** (`APP-ARC-09`): rola `PRIMARY`, decyzja `MVP`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## T04: demonstrator techniczny (09.12.2026)
+
+    [Interfejs Python/Tkinter](protocol/interface.py) wykorzystuje `replay` bez modyfikacji symulatora. Okno 640 × 440 i kontrolki mają wspólną geometrię S/A; A wyróżnia aktualną funkcję. Przejście task → rating → done oddziela wykonanie zadania od próbnej oceny 0–100 lub braku odpowiedzi. Reset po zapisie.
+
+    [Moduł akwizycji](protocol/acquisition.py) korzysta z `time.monotonic_ns()` i wstrzykiwanego zegara testowego; względne czasy w całkowitych ms, automatyczny limit sprawdzany co 20 ms i przed każdym działaniem. Domyślne 1000 ms to wyłącznie limit techniczny. Początek zegara po przygotowaniu okna i zapisaniu początkowego checkpointu; fizyczna latencja ekranu, wejścia i zapisu pozostaje do kwalifikacji. Limit oznacza nominalny administracyjny czas końca, nie pomiar chwili fizycznego ukrycia widoku.
+
+    Nowa lokalna baza SQLite (synchronous=FULL, plik tworzony wyłącznie pod nieistniejącą ścieżką) przechowuje checkpoint każdej rozpoczętej próby i każdego działania, zakończenia oraz oceny. Stan GUI jest zatwierdzany po transakcji; błąd zapisu blokuje dalsze działania. Schemat v2: synthetic_technical, rodzaj zegara, faza, wynik replay, limit, kompletność czasu, dolna granica ekspozycji, ocena, brak odpowiedzi i flaga odzyskania. Walidacja sprawdza cały replay, zakres oceny, chronologię, wynik, przyczynę końca i zachowanie zatwierdzonej historii. Zamknięcie okna oznacza przerwanie, o ile wcześniej nie zakończono zadania; brak oceny zapisuje się osobno. Po awarii procesu jawne odzyskanie wyłącznie po jego zakończeniu zamyka nieukończone rekordy bez duplikatów. Nieznany czas końca to null, z zachowaniem ostatniej potwierdzonej dolnej granicy; znane zakończenie przed awarią zachowuje swój status. Rekordy nie zawierają identyfikatorów uczestników. Wyłącznie lokalne dane techniczne, poza repozytorium.
+
+    Uruchomienie z katalogu repozytorium (Tkinter i ekran; nowa ścieżka lokalnej bazy):
+
+    ```sh
+    python manuscripts/MSC-AAL-P02/protocol/interface.py --technical --scenario complex_light --variant A --limit-ms 10000 --db /tmp/aal-p02-technical.sqlite
+    # Odzyskanie wyłącznie po zakończeniu procesu:
+    python manuscripts/MSC-AAL-P02/protocol/interface.py --technical --recover --db /tmp/aal-p02-technical.sqlite
+    xvfb-run -a python -m unittest discover -s manuscripts/MSC-AAL-P02/tests -v
+    ```
+
+    Odbiór lokalny: 22/22 PASS (7 testów symulatora, 6 interfejsu, 9 akwizycji; 3 testy GUI) w izolowanym środowisku Python 3.13.5, SQLite 3.46.1, Tk 8.6, Xvfb. [Testy akwizycji](tests/test_acquisition.py) obejmują rzeczywiste przerwanie procesu, awarię transakcji, odtworzenie i brak duplikatów, zegar testowy, deadline oraz spójność rekordów. Zgodność sześciu blobów z lokalnie uruchomionymi plikami na rewizji [921112b](https://github.com/MatPomGit/arc-neuro/commit/921112b0e71d91b87f1be5ff8e8e653487e4fce1): simulator 013f49c2af5684bdaee4259d94e0c23a00aff7f5; acquisition eaeba0010613e4e0b72d69ba7e0b60fb83f9512f; interface abd544694600de40a0c4fb83a8f3d1ece2ef00f3; test_simulator 1f75c19082280cdee03b3d1ef6e549d0dc455c63; test_acquisition 6a5da872afdeec4af39f7b3043ea9bc3ff6c8590; test_interface fe171a04323009aee1d86379bc28c6355407c826. Bez ekranu testy GUI są jawnie pomijane. Pełne CI osobno; audit-live UNAVAILABLE.
+
+    Przed pilotażem: kwalifikacja stanowiska i latencji, zatwierdzenie planu danych (dostęp, retencja, pseudonimizacja), kalibracja scenariuszy, skali, limitów i parametrów modelu oraz wymagane zgody. Nie wykonano pomiarów uczestników ani testów odporności na fizyczną utratę zasilania. T04 pozostaje BLOCKED dla badań z uczestnikami.
+
+    ### Techniczna sesja syntetyczna (2026-12-14)
+
+    Dodano [session.py](protocol/session.py) wykorzystujący generator przydziału, Trial i Journal, z czterema próbami, przerwą 30 s, oceną co 5 pkt lub brakiem, utrwalonym planem oraz raportem prób nierozpoczętych i odzyskanych. [Dowody i ograniczenia](protocol/T04_qualification.md#7-techniczny-mechanizm-sesji-2026-12-14): 8/8 nowych testów lokalnych PASS, bez GUI sesyjnego, bez rzeczywistych uczestników. Nie zastępuje kwalifikacji stanowiska, zatwierdzenia danych i zgód.
+
+    ### Integracja sesji z panelem technicznym (2026-12-14)
+
+    [Session i Panel](protocol/T04_qualification.md#8-integracja-sesji-z-gui-2026-12-14) współdzielą istniejący interfejs i akwizycję. Cztery próby, minimalne przerwy, ocena co 5 pkt, brak oceny i obsługa zakończenia sesji. 6/6 nowych testów integracyjnych GUI PASS lokalnie pod Xvfb na zegarze testowym. Bez danych uczestników; pozostałe warunki dopuszczenia pilotażu niezmienione.
+  provenance: '# Prospective T02/T04 protocol summary; project decisions 2026-12-13; not frozen or institutionally approved.'
+dependencies:
+  tools:
+  - ref: app-carehome
+    role: PRIMARY
+    contract_path: manuscripts/MSC-AAL-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AAL-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AAL-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-sim
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AAL-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-AAL-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP: MSC-AAL-P02. Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home
+
+    Plan prospektywny: [projekt](article.yaml), [manuskrypt](main.tex). Brak zweryfikowanego dedykowanego Issue.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-AAL-P02 | Macierz dowodów i GO/NO-GO | brak | GO |
+    | T02 | Zdefiniować obciążenie poznawcze oraz kontekstową adaptację Smart Home; ustalić komparator statyczny. | Jawne definicje, estymand i protokół | T01 GO | PASS |
+    | T03 | Zbudować minimalny scenariusz zadaniowy z deterministycznym replay i kontrolą treści interfejsu. | Reprodukowalna procedura lub kod Python i testy | T02 | PASS |
+    | T04 | Pilotaż wykonalności i równoważności zadań, następnie badanie po zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
+    | T05 | Porównać obciążenie, błędy i czas; kontrolować kompromis szybkość–dokładność. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    T04 (decyzje projektowe 13.12.2026, PR #130): [kalibracja](protocol/T04_calibration.md), [GUI, akwizycja i testy 22/22 PASS](article.yaml), 09.12.2026. [Kwalifikacja i plan danych](protocol/T04_qualification.md): procedura gotowa; 4/4 testy kwalifikacji PASS w CI #48247749315 (3 GUI pominięte). ST-06 NOT_VERIFIED. Badania z uczestnikami BLOCKED. T03 PASS techniczne: [kod](protocol/simulator.py), [testy](tests/test_simulator.py). T02 PASS dokumentacyjne: study.md, study.yaml, main.tex 0.1.11; przegląd E5 [SHA](https://github.com/MatPomGit/arc-neuro/commit/ff0a4e3f4a56cfac8167378e6a372c0268ebf0c9). CI osobno. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## Ustalenia historyczne (2026-11-30 i 2026-12-01)
+
+    T01 wcześniej NOT_VERIFIED: pytanie, hipotezy i estymand; GO dokumentacyjne, NO-GO dla badań. Aktualny stan w tabeli.
+
+    ## T01. Macierz dowodów i decyzja (2026-12-02)
+
+    Podstawa audytu: [rewizja bazowa](https://github.com/MatPomGit/arc-neuro/commit/13a51a9e9018313f85d8d7fdb938a6e1acff3009), main.tex, study.md, study.yaml, paper.json, references.bib i katalog. Stan badań pozostaje planned/concept. Kwerenda 02.12.2026: adaptive user interfaces accuracy predictability; smart home interface cognitive workload task complexity; context adaptive smart home interface mental demand; NASA-TLX mental demand. Wykorzystano publiczne rekordy i dostępne opisy; przegląd celowany, nie systematyczny ani pełnotekstowy.
+
+    | Dowód | Znaczenie i ograniczenie |
+    | --- | --- |
+    | [Findlater i McGrenere, 2004](https://doi.org/10.1145/985692.985704), ref02 | Porównanie menu statycznych, adaptacyjnych i dostosowywanych; precedens, nie dowód dla Smart Home. |
+    | [Gajos i in., 2006](https://doi.org/10.1145/1133265.1133306), ref04; [Gajos i in., 2008](https://doi.org/10.1145/1357054.1357252), ref05 | Przestrzeń projektowa, trafność i przewidywalność adaptacji; nie należy przypisywać samej trafności efektu stabilności układu. |
+    | [Findlater i in., 2009](https://www.cs.ubc.ca/labs/imager/tr/2009/findlater_chi_ephemeral/), ref03 | Efekty czasowe adaptacji bez przemieszczania kontrolek; czas nie jest miarą wymagań umysłowych. |
+    | [Zhang i in., 2009](https://doi.org/10.1080/01449290701573978), ref11 | Bezpośredni precedens Smart Home: zależność wykonania i obciążenia od inteligencji interfejsu i rodzaju zadania. Nie zakładać ogólnej przewagi adaptacji. |
+    | [Zhou i in., 2022](https://doi.org/10.3390/ijerph19159105), ref12 | Nawigacja i cechy kontrolek u starszych użytkowników; kontrolować rozmiary, układ i dostępność działań. |
+    | [Tran i in., 2026](https://doi.org/10.1177/10711813261485167), ref09 | Przegląd systemów multimodalnych dla osób starszych; nie dowodzi skuteczności konkretnej manipulacji 2D. |
+    | [NASA-TLX](https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/), ref06 | Mental demand jest odrębnym wymiarem subiektywnego obciążenia zadaniem; nie utożsamiać go z wynikiem całej skali ani z obciążeniem poznawczym jako całością. |
+    | [Cowan](https://pubmed.ncbi.nlm.nih.gov/11515286/), [Risko i Gilbert](https://doi.org/10.1016/j.tics.2016.07.002), [Sweller](https://doi.org/10.1207/s15516709cog1202_4), [Wickens](https://doi.org/10.1518/001872008X288394), ref01/07/08/10 | Uzasadnienie teoretyczne ograniczeń zasobów i odciążania; brak bezpośredniego dowodu dla projektowanego kontrastu. |
+    | [Sadeghi i in., 2026](https://doi.org/10.1016/j.jss.2026.112827) | Wyjaśnienia statyczne i kontekstowe w Smart Home; P02 zmienia prezentację funkcji, nie treść wyjaśnień. |
+    | [Room for Improvement, 2026](https://doi.org/10.1145/3810237) | Reprezentacje panelu sterowania przy różnych poziomach złożoności diagnostyki; P02 bada wyróżnianie funkcji, nie diagnostykę awarii. |
+    | [Wang, 2026](https://econpapers.repec.org/article/iggjmhci0/v_3a17_3ay_3a2026_3ai_3a1_3ap_3a1-17.htm) | Adaptacyjny interfejs oświetlenia biura wobec ręcznego komparatora (36 pracowników; ogólny NASA-TLX). P02 rozdziela trafność, stabilność i złożoność przy równoważnych możliwościach działania. Nie przenosić wielkości efektu na mental demand ani na próbę domową. |
+
+    Odrębność: publiczne karty study.md, odczyt 02.12.2026: [MSC-AAL-P01](https://github.com/MatPomGit/arc-ai/blob/88c8f113544ca1639339d8d6396938e9265704e0/manuscripts/MSC-AAL-P01/study.md) (architektura); [MSC-AAL-P03](https://github.com/MatPomGit/arc-ai/blob/88c8f113544ca1639339d8d6396938e9265704e0/manuscripts/MSC-AAL-P03/study.md) (anomalie ADL); [MSC-AAL-P04](https://github.com/MatPomGit/arc-ai/blob/88c8f113544ca1639339d8d6396938e9265704e0/manuscripts/MSC-AAL-P04/study.md) (interpretacja poleceń); [MSC-AAL-P06](https://github.com/MatPomGit/arc-neuro/blob/13a51a9e9018313f85d8d7fdb938a6e1acff3009/manuscripts/MSC-AAL-P06/study.md) (eskalacja alarmów); [MSC-AAL-P07](https://github.com/MatPomGit/arc-xr/blob/9aafd33d065e755e75a92426c9a3ca64c6e22161/manuscripts/MSC-AAL-P07/study.md) (AR wobec 2D); [MSC-AAL-P08](https://github.com/MatPomGit/arc-neuro/blob/13a51a9e9018313f85d8d7fdb938a6e1acff3009/manuscripts/MSC-AAL-P08/study.md) (pamięć prospektywna); [MSC-EYE-P04](https://github.com/MatPomGit/arc-neuro/blob/13a51a9e9018313f85d8d7fdb938a6e1acff3009/manuscripts/MSC-EYE-P04/study.md) (adaptacja na podstawie spojrzenia). P02 bada wymagania umysłowe w interfejsie 2D. Odrębność robocza dotyczy kart; pełne protokoły i niepubliczna proweniencja pozostają niepotwierdzone. Nie deklarować pierwszeństwa w literaturze.
+
+    Publiczne README poniżej potwierdzają deklarowany zakres, nie działanie ani integrację.
+
+    | Zależność | Stan odczytu i decyzja |
+    | --- | --- |
+    | app-carehome | UNAVAILABLE (404); nie przesądza o istnieniu repozytorium. |
+    | [lib-adapt](https://github.com/MatPomGit/lib-adapt/blob/f35f59264a1ebadb63d6b699d3fe86c5e4476225/README.md) | Kotlin/JVM, monitoring stabilności; dopasowanie niepotwierdzone. |
+    | [lib-events](https://github.com/MatPomGit/lib-events/blob/786335535e7362626505e3dfe3a498d9ffd629ad/README.md) | Python, walidacja zdarzeń; kandydat. |
+    | [lib-sim](https://github.com/MatPomGit/lib-sim/blob/75f96262534efaaac9672c5bdeed96d56ebe9ad0/README.md) | Python, symulacje deterministyczne; model nie dotyczy Smart Home. |
+    | [lib-vlm](https://github.com/MatPomGit/lib-vlm/blob/46054b67bdce8325b705791020bb319d358491c8/README.md) | Architektura; deklarowany brak implementacji; zbędna dla podstawowego wariantu. |
+    | ST-06 | NOT_VERIFIED; stanowisko proponowane. |
+    | Protokół, liczebność, zgody | NOT_VERIFIED; study.yaml nie zawiera zatwierdzonej liczebności ani zamrożonego protokołu. |
+
+    Minimalny wariant: lokalne środowisko 2D, jawne reguły kontekstu, identyczne działania i treści, deterministyczny reset i odtwarzanie przebiegu. Bez płatnych usług, fizycznego IoT, VLM i biometrii. Implementacja niepotwierdzona; należy do T03. Zachować kontrast S/A przy stabilnych kontrolkach i dwóch poziomach złożoności; dodatkowe kontrasty zależą od wykonalności. W T02 ustalić skalę, estymand, wagi scenariuszy, kryteria błędów i przerwanych prób, kalibrację i precyzję. Nie zakładać reprezentatywności dla osób starszych.
+
+    Decyzja T01: **GO dla dokumentacyjnego T02**, **NO-GO dla rekrutacji, pomiarów i twierdzeń o skuteczności**. Przed T04: odbiór protokołu, testy T03, uzasadniona liczebność, ocena etyczna i organizacyjna oraz kwalifikacja stanowiska. Ograniczyć hipotezy, jeśli nie można zachować równoważnych działań lub rozdzielić trafności od zmiany układu. Status naukowy i zgody bez zmian.
+
+    Dowody: odczyt GitHub i źródeł publicznych. Pusty config/public-projects.json nie zastępuje walidacji zależności. Audit-live w uwierzytelnionym checkout: UNAVAILABLE. Nie przypisuje się CURRENT/STALE nieprzypiętym zależnościom. Bez danych uczestników i kodu wykonawczego. CI HEAD i merge wymagane przed integracją.
+
+    Odbiór zakresowy 02.12.2026: macierz, odrębność robocza, ograniczenia i decyzja zgodne z kryteriami T01; wcześniejsze F01–F04 odebrane statycznie. T01 GO dokumentacyjne. Pełny CI i E5 całego PR osobno.
+
+    ## T03. Odbiór techniczny (2026-12-03)
+
+    [CI #47110148554, job 144266442445](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554/job/144266442445), dokładny SHA `0f233e6c86fc40b7ca2685b80d4e49c821415030`, Python 3.12.3: siedem testów symulatora PASS, kompilacja PDF PASS. Log potwierdza zgodność oczekiwanego i rzeczywistego SHA. Odbiór dotyczy deterministycznego modelu referencyjnego, nie GUI, równoważności psychometrycznej ani wyników empirycznych. T04 pozostaje BLOCKED dla badań z uczestnikami; przygotowanie kalibracji bez uczestników jest dopuszczalne. Zgody i status naukowy bez zmian.
+
+    ## T04. Instrumentacja kwalifikacji (2026-12-09)
+
+    Schemat 2 raportu: rozdzielone odcinki programowe, kontrola dokładnego zbioru kluczy i znaczników czasu, testy regresyjne. Progi pozostają robocze, odbiór techniczny wymaga CI nowego HEAD oraz testów GUI. ST-06 NOT_VERIFIED; T04 BLOCKED dla uczestników.
+
+    ## T04. Weryfikacja zachowanych czasów technicznych i CI (2026-12-09)
+
+    Podstawa: [main c6656df](https://github.com/MatPomGit/arc-neuro/commit/c6656df56d66cf6bd517f3889e135d3246dc7211), [zachowany CSV](results/T04_latency_ns.csv). Odczyt z dokładnego SHA; zgodność 4010 bajtów z Git blob `e99db03fffec12aad4185f993e36d6996779851f`, SHA-256 `dc64d136decbcfe9606057de2794f28f929f244836ccf9736a0771e2f65b9d4d`. Obliczenia Python, bez nowych pomiarów: 8 unikalnych komórek, wszystkie 480 zapisanych czasów dodatnie; 30 wartości na komórkę prostą i 90 na złożoną. p95 według nearest rank. Jednostka: ms.
+
+    | Scenariusz | Wariant | n | Mediana | p95 | Maksimum |
+    | --- | --- | ---: | ---: | ---: | ---: |
+    | simple_light | A | 30 | 2,283 | 2,906 | 13,022 |
+    | simple_light | S | 30 | 2,338 | 3,389 | 3,851 |
+    | simple_vent | A | 30 | 2,451 | 3,225 | 3,536 |
+    | simple_vent | S | 30 | 2,309 | 3,316 | 3,789 |
+    | complex_light | A | 90 | 2,287 | 3,069 | 3,750 |
+    | complex_light | S | 90 | 2,253 | 2,816 | 5,070 |
+    | complex_vent | A | 90 | 2,216 | 3,149 | 10,326 |
+    | complex_vent | S | 90 | 2,247 | 3,005 | 3,373 |
+
+    Różnice median A−S (w kolejności scenariuszy tabeli): −0,055; +0,142; +0,034; −0,031 ms. Wszystkie p95 poniżej 50 ms, wszystkie bezwzględne różnice median poniżej 10 ms w zachowanym zbiorze. To porównanie opisowe z roboczymi progami, nie decyzja kwalifikacyjna. CSV zawiera zagregowane listy czasów bez pełnych znaczników schematu 2, identyfikatorów i manifestu środowiska; na tej podstawie nie można potwierdzić dokładnego odcinka pomiarowego, braku utraty rekordów, kwalifikacji ST-06 ani fizycznej latencji. Liczba wartości oznacza pomiary kroków technicznych, nie uczestników ani niezależne obserwacje psychometryczne. Bez testowania hipotez H1/H2.
+
+    Odtworzenie (Python, z katalogu artykułu):
+    ```python
+    import csv, hashlib, math, statistics
+    from pathlib import Path
+    raw = Path("results/T04_latency_ns.csv").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == "dc64d136decbcfe9606057de2794f28f929f244836ccf9736a0771e2f65b9d4d"
+    cells = {}
+    for row in csv.DictReader(raw.decode().splitlines()):
+        key = row["scenario"], row["variant"]
+        assert key not in cells
+        v = sorted(map(int, row["duration_ns_by_block_then_step"].split()))
+        assert len(v) == (30 if key[0].startswith("simple") else 90)
+        assert min(v) > 0
+        cells[key] = (len(v), statistics.median(v)/1e6,
+                      v[math.ceil(.95*len(v))-1]/1e6, max(v)/1e6)
+    assert len(cells) == 8 and sum(v[0] for v in cells.values()) == 480
+    for key, summary in cells.items():
+        print(key, summary)
+    for s in sorted({s for s, _ in cells}):
+        print(s, cells[s, "A"][1] - cells[s, "S"][1])
+    ```
+
+    Nowe dowody CI: [PR HEAD, job 148149561579](https://github.com/MatPomGit/arc-neuro/actions/runs/48259523306/job/148149561579), SHA `77836ce4d08ed9588f27b95c1bd39b0887c750ca`; [main po integracji, job 148150556547](https://github.com/MatPomGit/arc-neuro/actions/runs/48259811652/job/148150556547), SHA `c6656df56d66cf6bd517f3889e135d3246dc7211`. Logi potwierdzają zgodność expected/actual SHA, 7/7 testów qualification PASS, kompilację PDF PASS oraz 3 testy GUI SKIPPED (Tkinter unavailable) w obu rewizjach. PR #123 był już scalony w chwili odczytu. Nie wykonano nowych testów GUI: lokalne środowisko ma Xvfb/Tk, lecz pobranie pełnego checkoutu zakończyło się błędem DNS. T04 nadal BLOCKED dla uczestników, ST-06 NOT_VERIFIED. Następne konieczne dowody: testy GUI na przypiętej rewizji, pełny raport schematu 2 z kwalifikowanego stanowiska i zatwierdzenie warunków pilotażu.
+
+    ## T04. Odbiór techniczny GUI w CI (2026-12-10)
+
+    [PR #125](https://github.com/MatPomGit/arc-neuro/pull/125), [job HEAD](https://github.com/MatPomGit/arc-neuro/actions/runs/48560749283/job/149202106202), SHA `b814dd224f231e9a0852cac7e44a74cb7e3ddab1`; [job rewizji integracyjnej](https://github.com/MatPomGit/arc-neuro/actions/runs/48560749283/job/149202105460), SHA `194c8a2a0a5f3a9f2b608752f87953d8349eeb7d`. W obu testach na izolowanym Ubuntu z Tk/Xvfb: 29/29 PASS, bez pominięć. To odbiór automatycznych testów GUI, a nie kwalifikacja stanowiska ani pomiar fizycznej latencji. ST-06 pozostaje NOT_VERIFIED, a T04 pozostaje BLOCKED dla uczestników do udokumentowania kwalifikacji i zatwierdzenia pilotażu.
+
+    ## T04. Decyzje metodologiczne (2026-12-13)
+
+    [PR #130, decyzja właścicielska zlecona agentowi](https://github.com/MatPomGit/arc-neuro/pull/130#issuecomment-7670071620). Zaktualizowano kanoniczny [protokół](article.yaml), jego podsumowanie study.yaml, [kalibrację](protocol/T04_calibration.md), [kwalifikację](protocol/T04_qualification.md) i main.tex 0.1.13. Projektowo przyjęto pilotaż 16, plan główny 48 kompletnych / 56 rekrutowanych, próg 5 pkt, cel precyzji 90%, LMM z ustalonymi scenariuszami i reguły braków, kryteria pilotażu i progi techniczne. Ostateczne N, język skali, implementacja sesji, manifest ST-06 i wymagane zgody pozostają do weryfikacji. GO dla prac dokumentacyjno-technicznych bez uczestników; NO-GO dla rekrutacji i pomiarów. T04 nieukończone; T05 i T06 zależą od odbioru T04. Status naukowy i protocol_frozen=false bez zmian. CI i kompilacja nowego HEAD wymagają odrębnego odbioru.
+
+    ## Aktualizacja decyzji liczebności (2026-12-13)
+    Projektowo pilotaż 20, rekrutacja główna 60, odniesienie co najmniej 48 kompletnych; ostatni blok 4 z jedną osobą na sekwencję i dwiema na rotację. Zastępuje wcześniejszy plan 16/56, bez zmiany historycznych wyników. Ostateczne N po symulacji docelowego LMM z brakami i częściowym blokiem; zgody i ST-06 nadal wymagane. [Kalibracja](protocol/T04_calibration.md). E4.0: techniczny generator allocation_schedule(n, seed) i testy pełnych/częściowych bloków dla 20/40/60, bez danych osób. Przed pilotażem zatwierdzić i utrwalić oddzielne ziarna oraz harmonogramy kohort, zabezpieczyć ukrycie przydziału i odebrać implementację sesji; CI i kwalifikacja nadal wymagane.
+
+    ## T04. Partia LMM-01 (2026-12-14)
+
+    Generator allocation_schedule i jego testy już istnieją w main. Wykonano pierwszą partię projektowej symulacji REML uwzględniającą częściowy blok oraz braki: [kod](protocol/precision_lmm.py), [wynik](protocol/T04_precision_batch01.json), [interpretacja i ograniczenia](protocol/T04_calibration.md#partia-projektowa-lmm-01-2026-12-14). 58/60 udanych dopasowań, osiągnięcie roboczego celu w 19/20, 18/20 i 19/20 replikacji; parametry hipotetyczne i przybliżony CI Walda. Bez wyboru końcowego N. T04 nieukończone: techniczny odbiór sesji, ST-06, zgody, pilotaż i finalna kalibracja. Nie odblokowuje T05/T06.
+
+    ## T04. Sesja techniczna (2026-12-14)
+
+    [Implementacja](protocol/session.py), [testy](tests/test_session.py), [dowody i reprodukcja](protocol/T04_qualification.md#7-techniczny-mechanizm-sesji-2026-12-14): 8/8 PASS lokalnie, wszystkie sloty Williamsa, cztery planowane próby, zapis przerwań i braków, granica przerwy 30 s oraz odzyskiwanie bez duplikatów. Mechanizm bez GUI i danych uczestników; pozostały GUI sesyjne, trening, ukrycie przydziału, język skali, zatwierdzenie danych, ST-06 i zgody. Pełny CI nowego HEAD wymagany. T04 nieukończone, status naukowy bez zmian. Partii LMM-01 nie powtarzano.
+
+    ## T04. Integracja sesji z GUI (2026-12-14)
+
+    [Panel i Session](protocol/T04_qualification.md#8-integracja-sesji-z-gui-2026-12-14), [testy](tests/test_session_gui.py): 6/6 PASS lokalnie bez pominięć, cztery próby, stała geometria, odblokowanie po 30 s, oceny co 5 pkt/null, zamknięcie w trzech fazach, timeout, awaria transakcji i odzyskanie. Pełny CI nowego HEAD wymagany. Pozostają trening, ukrycie przydziału, język skali, plan danych, ST-06, zgody, pilotaż i finalna kalibracja. T04 nieukończone; LMM-01 bez zmian.
+
+    ## T04. Wrażliwość precyzji GLS-01 (2026-12-20)
+
+    [Kalibracja i odtwarzanie](protocol/T04_calibration.md#t04-analiza-wrażliwości-precyzji-gls-01-2026-12-20), [wyniki](protocol/T04_precision_oracle01.json): 40 000 hipotetycznych układów przydziału i braków; 60 komórek wrażliwości. Przy SD 20 pkt i utracie 20% osób / 5% ocen model o znanej kowariancji wskazuje 100 zamiast 60 rekrutowanych jako najmniejszą rozpatrywaną liczebność spełniającą robocze kryterium. Nie jest to finalny dobór N. Manuskrypt 0.2.0, T04 bez zmiany statusu. Następny krok: odbiór treningu i ukrycia przydziału, weryfikacja języka Mental Demand, kwalifikacja ST-06 i zgody; po niezależnym pilotażu kalibracja docelowego REML z niepewnością parametrów oraz kontrolą pokrycia. Bez nowych danych empirycznych.
+
+
+    ## E1.1–E1.6. Rozbudowa manuskryptu (2026-12-20)
+
+    Wersja 0.3.0: N=60 i niezależny pilotaż 20, bez dalszego doboru N (zastępuje wcześniejsze wskazania zwiększania N). E1.1: formalizacja kontekstu i mechanizmu selekcji; E1.2: model kosztów i warunków brzegowych; E1.3: architektura i maszyna stanów z niezmiennikami; E1.4: algorytm i scenariusze, dwie grafiki wektorowe w main.tex; E1.5: kowariancja LMM, interpretacja kontrastów i braków; E1.6: dyskusja, ograniczenia i bibliografia (15 źródeł). Bez modyfikacji hipotez, protokołu poza ustaleniem N, kodu demonstratora lub dowodów historycznych. Stan IDEA, protocol_frozen=false. Następny etap: E1.7 – kompilacja, kontrola wizualna i recenzja merytoryczna oraz kwalifikacja przed pilotażem; bez kolejnej optymalizacji N.
+
+
+    ## E1.7. Pogłębienie podstaw naukowych i weryfikacja operacjonalizacji (2026-12-20)
+
+    Wersja 0.4.0. Pełne teksty sprawdzone w zakresie konkretnych twierdzeń (nie pełny przegląd systematyczny):
+
+    | Źródło i lokator | Zweryfikowana przesłanka i granica zastosowania |
+    | --- | --- |
+    | [Findlater i in. 2009](https://www.cs.ubc.ca/labs/edapt/papers/findlater2009.pdf), Study 2, Discussion, s. 1662–1663 | Wyróżnienie bez relokacji, preferencje i brak wyraźnej ogólnej przewagi czasowej względem statycznego menu; nie Mental Demand. |
+    | [Gajos i in. 2008](https://www.eecs.harvard.edu/~kgajos/papers/2008/kgajos-chi08-predictability.pdf), Experiment/Results, Table 1 | Trafność i przewidywalność jako różne manipulacje, 50/70%, satysfakcja i czas. Nie potwierdzają H1 w domu. |
+    | [Hollender i in. 2010](https://doi.org/10.1016/j.chb.2010.05.031), s. 1284–1285, rys. 1–2 | Rozróżnienie wymagań wynikających z narzędzia i zadania w dydaktyce; analogia do Smart Home, nie pomiar składowych obciążenia. |
+    | [Horvitz 1999](https://www.erichorvitz.com/chi99horvitz.pdf), Principles for mixed-initiative UI | Znaczenie niepewności intencji i kosztów automatycznej pomocy; inspiracja do osobnego modelu selekcji i korzyści netto. |
+    | [NASA-TLX v1.0](https://www.nasa.gov/wp-content/uploads/2026/03/nasa-tlx-v1-0-searchable-text-and-forms.pdf), dodatek A, s. 13, sekcja 2.3 | Definicja Mental Demand i kotwice; polski projekt instrukcji wymaga odbioru językowego. |
+
+    Rozwinięto formalizację i interpretację kontrastów oraz przygotowano roboczą instrukcję w T04_qualification.md. Poprzednia wersja 0.3.0: [CI #50659736928](https://github.com/MatPomGit/arc-neuro/actions/runs/50659736928), oba zadania HEAD/merge PASS, w tym kompilacja wszystkich szkiców i testy GUI. Nie dowodzi to poprawności wizualnej PDF ani wyników empirycznych. Ponowny CI dla 0.4.0 konieczny. N=60, pilotaż 20, brak optymalizacji N. Decyzja REVISE redakcyjna do odbioru składu, HOLD naukowa dla pomiarów do kwalifikacji, odbioru językowego i zgód. Następny etap E1.8: odbiór treningu/ukrycia przydziału i techniczna kwalifikacja przed pilotażem; bez uczestników do zatwierdzenia bramek.
+
+    ## E1.8. Pomiar Mental Demand, aktualizacja źródeł (2026-12-21)
+
+    Wersja 0.5.0. Przegląd celowany, nie pełna walidacja językowa:
+    - ref19, [Zużewicz i in. (2014)](https://www.ciop.pl/CIOPPortalWAR/file/93221/zuzewicz2.pdf#page=39), strona tytułowa i s. 38 (PDF s. 2 i 39), dostęp do indeksowanego tekstu stron; bez bezpośredniego pobrania PDF. Potwierdza 21 poziomów i zakres wymagań umysłowych. Nie potwierdza parametrów psychometrycznych polskiej adaptacji.
+    - ref20, [Devos i in. (2020)](https://doi.org/10.3390/brainsci10120994), załączony pełny tekst, §2.2.3 i tabela 1. Pomiar bezpośrednio po n-back, 0–100 co 5, ICC 0,71–0,81 dla średniej sześciu wymiarów; brak transferu ICC/MDC na pojedynczy MD.
+    - ref21, Kapica (2025), ISBN 978-83-7373-468-5, załączony podręcznik, §3.2.1.1 i bibliografia. Odsyła do polskiej adaptacji; jej formularza i pełnych publikacji walidacyjnych nie zweryfikowano.
+
+    Zmieniono instrukcję i wyjaśniono punktację w main.tex, study.md, study.yaml i T04_qualification.md. Bez zmiany hipotez, estymandu, N=60, pilotażu 20, GUI ani bramek. Następny krok: pozyskać polski formularz, niezależny odbiór językowy, trening/ukrycie przydziału i kwalifikacja ST-06. T04 BLOCKED; HOLD dla pomiarów, REVISE redakcyjnie do odbioru PDF.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; obciążenie, błędy i czas z kontrolą kompromisu szybkość–dokładność. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-AAL-P02
+
+    **Wersja:** 1.0.0. **Data analizy:** 2026-11-22. **Status:** planowanie artykułu (`SOURCE_PLANNED_ARTICLE`), bez danych empirycznych i bez zgłoszenia do redakcji.
+
+    **Tytuł:** Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home.
+
+    ## Ranking czasopism
+
+    | Priorytet | Czasopismo | ISSN / eISSN | Punkty w wykazie 2024 | Warunek dopasowania |
+    | --- | --- | --- | ---: | --- |
+    | Główny | International Journal of Human-Computer Studies | 1071-5819 / 1095-9300 | 140 | Testy interfejsu adaptacyjnego, poznawcze mechanizmy interakcji, ocena użyteczności i wydajności |
+    | Alternatywny | Applied Ergonomics | 0003-6870 / 1872-9126 | 140 | Obciążenie zadaniowe, błędy i funkcjonowanie użytkownika w reprezentatywnych warunkach ergonomicznych |
+    | Rezerwowy | Behaviour & Information Technology | 0144-929X / 1362-3001 | 70 | Zachowanie użytkownika w kontakcie z adaptacyjnym interfejsem, jakościowe i ilościowe wyniki HCI |
+
+    **Rekomendacja:** *International Journal of Human-Computer Studies* (140 pkt) jako pierwszy wybór. *Applied Ergonomics* (140 pkt) przy badaniu z reprezentatywnymi użytkownikami i mocniejszym wkładem ergonomiczno-poznawczym. *Behaviour & Information Technology* (70 pkt) jako rezerwa. Punkty dotyczą wykazu z 5 stycznia 2024 r.; wymagają sprawdzenia przed przyszłym zgłoszeniem.
+
+    ## Konkurencja naukowa i potencjał nowości
+
+    Badania inteligentnych interfejsów Smart Home uwzględniały już wiek użytkowników, typ zadania i stopień inteligencji interfejsu. W badaniu *Design and evaluation of smart home user interface: effects of age, tasks and intelligence level* wykazano, że większy poziom inteligencji interfejsu może zwiększać odczuwalne obciążenie starszych użytkowników w niektórych zadaniach. Późniejsze badania porównują nawigację, wielkość przycisków i inne właściwości interfejsów Smart Home z zachowaniem i miarami okulograficznymi. Przegląd z 2026 r. analizuje kompromis między bogactwem informacji a obciążeniem poznawczym w systemach multimodalnych dla starszych osób.
+
+    Zatem samo porównanie „interfejs adaptacyjny vs statyczny” ma ograniczoną nowość. Projekt powinien sprawdzać **warunki brzegowe adaptacji**: złożoność zadania, poprawność rozpoznania kontekstu, stabilność struktury ekranów, przyzwyczajenie użytkownika i skutki błędnej adaptacji.
+
+    ## Proponowany protokół
+
+    1. W symulacji Smart Home 2D porównać co najmniej interfejs statyczny i adaptacyjny przy identycznych zadaniach, dostępnych funkcjach oraz liczbie operacji wymaganych do osiągnięcia celu.
+    2. Przed rejestracją badania określić reguły adaptacji, wejścia kontekstowe i sytuacje błędnego rozpoznania kontekstu. Zablokować zmiany reguł w trakcie zbierania danych.
+    3. Rozważyć manipulację złożonością zadania lub poprawnością kontekstu, żeby wykazać mechanizm zmniejszania obciążenia, a nie jedynie efekt kosmetyczny interfejsu.
+    4. **Pierwszorzędowy wynik:** wybrać jeden z góry zdefiniowany wskaźnik (np. liczba błędów krytycznych na zadanie albo mental demand z NASA-TLX). Drugi wskaźnik raportować jako wynik współpierwszorzędowy tylko z planem kontroli wielokrotności; w innym przypadku jako drugorzędowy.
+    5. Raportować także czas ukończenia, liczbę błędów, powodzenie zadania, nawigację i subiektywną użyteczność. Obciążenie poznawcze nie jest tożsame z czasem zadania ani liczbą kliknięć.
+    6. Zrównoważyć kolejność warunków i zestawów zadań; zastosować pilotaż zadań oraz pomiar stopnia znajomości interfejsów Smart Home.
+    7. Użyć modelu mieszanego z efektami uczestnika i zadania; zaplanować interakcję warunku adaptacji ze złożonością zadania oraz analizę efektu uczenia i kolejności.
+    8. Jeżeli celem ma być zastosowanie dla osób starszych lub użytkowników ze szczególnymi potrzebami, uwzględnić odpowiednio dobraną grupę, dostępność i zróżnicowanie poziomu sprawności. Nie uogólniać wyników wyłącznie ze studentów na populację AAL.
+    9. Obliczyć wymaganą wielkość próby na podstawie przyjętego istotnego efektu i struktury pomiarów powtarzanych. Zweryfikować procedurę etyczną i ochronę danych przed rekrutacją.
+    10. Zapewnić archiwizację scenariuszy, zrzutów ekranów lub deklaratywnych konfiguracji interfejsów, reguł adaptacji, wersji symulacji i anonimowych danych po uzyskaniu odpowiednich uprawnień.
+
+    ## Główne zagrożenia interpretacyjne
+
+    - Adaptacja może ograniczać liczbę kroków, ale zwiększać nieprzewidywalność i koszty poznawcze ponownej orientacji.
+    - Poprawność kontekstowa i sprawność techniczna interfejsu muszą być oceniane osobno.
+    - Efekt kolejności i przyzwyczajenia może udawać redukcję obciążenia.
+    - Wynik w symulacji 2D nie dowodzi skuteczności w rzeczywistym mieszkaniu ani poprawy samodzielności w życiu codziennym.
+    - Użytkownicy starsi i osoby z ograniczeniami poznawczymi mogą wymagać odrębnych analiz i oceny dostępności.
+
+    ## Finanse i status
+
+    Priorytetem jest brak obowiązkowych opłat APC. Należy sprawdzić dostępność tradycyjnej ścieżki publikacji i ewentualnych umów instytucjonalnych bezpośrednio przed złożeniem. Nie przypisano kwot APC ani kwartylów JCR bez bieżącego potwierdzenia. Brak danych, analiz, zatwierdzeń etycznych i decyzji redakcji.
+
+    ## Źródła
+
+    - [International Journal of Human-Computer Studies: punktacja 2024, UJ](https://virt3.matinf.uj.edu.pl/czasopisma/229628-international_journal_of_human_computer_studies)
+    - [Applied Ergonomics: punktacja 2024, UJ](https://apacz.matinf.uj.edu.pl/czasopisma/225889-applied_ergonomics)
+    - [Wykaz MNiSW 5.01.2024: Behaviour & Information Technology (70 pkt)](https://www.opole.pl/sites/default/files/field_attachment/2025-07/B.%2020240105_Wykaz_czasopism_naukowych_2024_stycze%C5%84_w_wersji_PDF.pdf)
+    - [Design and evaluation of smart home user interface: effects of age, tasks and intelligence level](https://www.tandfonline.com/doi/full/10.1080/01449290701573978)
+    - [An Empirical Study on the Influence of Smart Home Interface Design on the Interaction Performance of the Elderly](https://pmc.ncbi.nlm.nih.gov/articles/PMC9368622/)
+    - [Balancing Information Richness and Cognitive Load: A Scoping Review of Multimodal AI Systems for Older Adults in Home Environments](https://journals.sagepub.com/doi/full/10.1177/10711813261485167)
+    - [International Journal of Human-Computer Studies: profil wydawcy](https://shop.elsevier.com/journals/international-journal-of-human-computer-studies/1071-5819)
+    - [Applied Ergonomics: profil wydawcy](https://www.sciencedirect.com/journal/applied-ergonomics)
+
+    **Status dowodowy:** strategia planistyczna, bez przeprowadzonego eksperymentu; nie stanowi zgody na publikację plików przez GitHub Pages.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: "# Historia zmian MSC-AAL-P02\n\n## 0.5.0 (2026-12-21)\n\n- Uzupełniono opis Mental Demand na podstawie poradnika CIOP-PIB (2014), rozróżniono punktację pojedynczego wymiaru, klasycznego i Raw NASA-TLX oraz zaktualizowano instrukcję T04. Dodano trzy źródła i ograniczenia transferu wyników psychometrycznych.\n- Zachowano hipotezy, estymand, 21 wartości skali, N=60, niezależny pilotaż 20 i dotychczasowe bramki kwalifikacji. Odbiór istniejącej polskiej adaptacji i GUI pozostaje do wykonania.\n\n## 0.4.0 (2026-12-20)\n\n- E1.7: pogłębiono analizę mechanizmu selekcji przy nierównych priorytetach i nietrafnych wskazówkach, wyprowadzono próg selekcji oraz macierz kontrastów i ich kowariancji.\n- Zweryfikowano pełne teksty Findlater i in., Gajos i in., Hollender i in., Horvitz oraz podręcznik NASA-TLX (lokatory w ROADMAP). Uzupełniono bibliografię do 18 pozycji oraz rozróżnienie między satysfakcją, przewidywalnością, wydajnością i wymaganiami umysłowymi.\n- Opracowano roboczą instrukcję\
+  \ Mental Demand do niezależnego odbioru językowego przed pilotażem. Bez zmiany hipotez, estymandu, N=60, pilotażu 20 ani statusu badania. \n\n## 0.3.0 (2026-12-20)\n\n- E1.1–E1.6: formalny model selekcji, bilans kosztów, maszyna stanów, architektura, algorytm, dwie grafiki TikZ, tabela scenariuszy i interpretacja rozbieżnych wyników.\n- Ustalono N=60 oraz oddzielny pilotaż 20, bez dalszej optymalizacji liczebności. Uzgodniono main.tex, study.md, study.yaml i dokumentację T04. Zabezpieczono historyczne wyniki GLS i przedstawiono przekrój dla N=60.\n- Rozwinięto kowariancję LMM i kontrast uczestnika, interpretację braków, granice identyfikacji i znaczenie praktyczne. Zweryfikowano metadane 15 źródeł, w tym trzy dodatkowe publikacje. Ref09 dostępne na poziomie abstraktu; nie deklaruje się pełnego przeglądu systematycznego.\n- Zachowano H1, H2, H3, Mental Demand, 2 × 2 i status prospektywny. Bez nowych danych empirycznych, kwalifikacji lub zgód.\n\n## 0.2.0 (2026-12-20)\n\n- Rozszerzenie manuskryptu\
+  \ o formalną analizę wrażliwości informacji GLS, pięć liczebności i trzy hipotetyczne poziomy SD; 40 000 losowań projektu.\n- Zachowano protokół, H1/H2, planistyczne 20/60 i status koncepcji; finalne N wymaga pilotażu oraz kalibracji REML.\n\n## 0.1.14 (2026-12-15)\n\n- Częściowa korekta językowa A1–A3 i typograficzna A4: neutralny tytuł, składnia, terminologia, zapis jednostek.\n- Zachowano parametry badania i status projektu prospektywnego. Pozostałe uwagi A1–A6 oraz kompilacja wymagają weryfikacji przed scaleniem.\n\n## 0.1.13 (2026-12-13)\n\nWprowadzono decyzje metodologiczne T04 z PR #130: pilotaż i planistyczna liczebność, precyzja, stałe kontrasty scenariuszy w LMM, obsługa braków, kryteria pilotażu i kwalifikacji. Bez nowych danych, zgód, kwalifikacji ST-06 ani zamrożenia protokołu.\n\n## 0.1.12 (2026-12-13)\n\nWłączono historyczne dowody techniczne i symulację precyzji, bez nowych pomiarów.\n\n## 0.1.11 (2026-12-02)\n\nRozdzielono czas ekspozycji i czas do celu, ustalono hierarchię\
+  \ hipotez i warunki identyfikowalności modelu. Bez zmiany statusu badań.\n\n## 0.1.10 (2026-12-02)\n\nDoprecyzowano projekt protokołu T02: Mental Demand NASA-TLX, kontrast A minus S, schemat 2 × 2, reguły adaptacji, kontrbalansowanie, obsługę nieukończonych prób i plan analiz. Protokół pozostaje niezamrożony; bez danych, zgód i zmiany statusu naukowego.\n\n## 0.1.9 (2026-11-30)\n\nUzupełniono datę wersji, przeniesiono aktywną bibliografię do istniejącego `references.bib`, doprecyzowano warunkowość realizacji schematu 2 × 2 i zsynchronizowano proponowane wyniki drugorzędowe w `study.yaml`. Nie zmieniono hipotez, statusu naukowego ani dostępności danych. Dane bibliograficzne zachowano bez niezależnej weryfikacji DOI.\n\n## 2026-11-29: punkt odniesienia dokumentacji\n\nZałożono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-AAL-P02). Wcześniejsza historia\
+  \ pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.\n"

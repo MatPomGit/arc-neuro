@@ -1,0 +1,164 @@
+schema_version: 1
+metadata:
+  id: MSC-ZAH-P03
+  title: Błędy predykcji społecznej i asymetria niedopasowania wyglądu i zachowania
+  area: social
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ZAH-P03/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ZAH-P03/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ZAH-P03 — Błędy predykcji społecznej i asymetria niedopasowania wyglądu i zachowania
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Status:** `IDEA_HOLD`; prospektywna koncepcja. **Working title:** *Social Expectation Violations and Asymmetric Appearance-Behavior Mismatch*.
+
+  Czy ten sam klip docelowy wywołuje różne oceny po różnym kontekście oczekiwań i czy efekt zależy od kierunku niezgodności wyglądu z ruchem?
+
+  **H1:** Manipulacja oczekiwaniem społecznym zmieni ocenę niesamowitości dla identycznego docelowego zachowania.
+
+  **H2:** Niedopasowanie robotyczny wygląd z ludzkim ruchem nie będzie równoważne ludzkiemu wyglądowi z ruchem mechanicznym.
+
+  **Wynik główny:** Interakcja kontekstu oczekiwań oraz kierunku niedopasowania w ocenie niesamowitości klipu docelowego.
+
+  **Odrębność:** Praca testuje mechanizm predykcyjny, a nie tylko opisuje nieliniową powierzchnię ocen P02.
+
+  [Manuskrypt LaTeX](main.tex), [plan badania](article.yaml), [bibliografia](references.bib). Wspólna platforma: [ST-08](https://github.com/MatPomGit/research-autopilot/blob/main/docs/portfolio/reorganizacja-systemu-badan/shared_research_platforms.md). Nie przedstawiono wyników ani zatwierdzonego protokołu.
+
+  ## Symulacja porządkowa w Pythonie
+
+  `python -m pip install -r requirements.txt`
+
+  `python simulate_power.py --n 80 --clips 24 --reps 100`
+
+  `python run_grid.py --reps 100`
+
+  Model PyMC wykorzystuje skrzyżowane efekty losowe i decyzję na podstawie przedziałów a posteriori. Nie jest to test ilorazu wiarygodności CLMM. Kalibracja częstości odrzuceń pod hipotezą zerową jest wymagana przed przyjęciem procedury konfirmacyjnej. Wyniki nie zostały jeszcze zweryfikowane wykonawczo.
+
+  Pilotaż techniczny: `python run_pilot.py --reps 5`. Dwa scenariusze po pięć replikacji z pełną diagnostyką MCMC; nie służy do ustalenia liczebności ani kalibracji poziomu błędu. Test próbkowania w CI wykorzystuje krótkie łańcuchy wyłącznie do sprawdzenia wykonania kodu.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ZAH-P03
+    status: IDEA_HOLD
+    platform: ST-08
+    question: Czy ten sam klip docelowy wywołuje różne oceny po różnym kontekście oczekiwań i czy efekt zależy od kierunku niezgodności wyglądu z ruchem?
+    hypotheses:
+    - Manipulacja oczekiwaniem społecznym zmieni ocenę niesamowitości dla identycznego docelowego zachowania.
+    - Niedopasowanie robotyczny wygląd z ludzkim ruchem nie będzie równoważne ludzkiemu wyglądowi z ruchem mechanicznym.
+    primary_outcome: Interakcja kontekstu oczekiwań oraz kierunku niedopasowania w ocenie niesamowitości klipu docelowego.
+    protocol_frozen: false
+    empirical_results: not_available
+    prospective_decision: 'Rozstrzygnięcie hierarchii: interakcja zgodności kontekstu i kierunku niedopasowania jest jedynym wynikiem głównym; efekty główne kontekstu i kierunku są wtórne. Niezależna kalibracja przed klipem: binarna prognoza naturalnego lub mechanicznego ruchu, dodatkowo pewność, walencja, pobudzenie i wiarygodność na skalach 1–5. Roboczy cel manipulacji to co najmniej 0,20 różnicy prawdopodobieństwa przewidywanego ruchu w oczekiwanym kierunku, dolna jednoczesna granica 95-procentowa powyżej zera; dla zmiennych zakłócających jednoczesne przedziały 90-procentowe w granicach ±0,25 pkt. Długość i format kontekstów wyrównać konstrukcyjnie. Scenariusz 80 niezależnych obserwatorów do kalibracji, ostateczna liczebność na podstawie symulacji precyzji i liczby odrębnych kontekstów. Nie wykluczać uczestników badania głównego według skuteczności manipulacji ani nie korygować głównego efektu o ocenę po alokacji. W każdej parze kontekstów identyczny klip; kalibracja istniejącego modelu
+      porządkowego i reguły przedziałowej przed zamrożeniem. HOLD, prawa i zgody bez zmian.'
+  description: |
+    # MSC-ZAH-P03 — Asymetryczne niedopasowanie wyglądu i zachowania jako błąd przewidywania społecznego
+
+    **Program:** `arc-neuro` · **obszar:** `social-expectancy-violation` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_RESEARCH_PROGRAM_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Asymetryczne niedopasowanie wyglądu i zachowania jako błąd przewidywania społecznego.
+
+    - **Proponowany wynik główny:** Zmiana niesamowitości wskutek manipulacji oczekiwaniem oraz kierunku niedopasowania
+    - **Zakres i odrębność:** Mechanizm predykcyjny; nie ponowna estymacja mapy P02
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Stanowisko badawcze
+
+    **`ST-08`**. Klasyfikacja `DIRECT_PLAN`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`arc-neuro`](https://github.com/MatPomGit/arc-neuro); oryginalny identyfikator `MSC-ZAH-P03`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ZAH-P03
+
+    ROADMAP.md jest kanonicznym planem i rejestrem dowodów; nie powielać w Issues. Stan HOLD i wszystkie bramki pozostają bez zmian.
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: NEW_RESEARCH_PROGRAM_IDEA_HOLD; bez zmiany statusu ani zgód. Powiązany [plan programu](../../ROADMAP.md#social-uncanny-valley) obejmuje trzy kandydatury, a nie odrębny pełny harmonogram. EEG i ET nie są wymagane. Przed realizacją uzgodnić aktualne Issues, protokół i dowody.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Utrzymać HOLD; zdefiniować manipulację oczekiwaniem przy identycznym bodźcu końcowym i kierunek niedopasowania wyglądu i ruchu. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+    | T02 | Po GO przygotować kontrbalansowane konteksty, zweryfikować oczekiwania i równoważność bodźców; uzyskać prawa oraz etykę. | Jawny protokół, mierzalne kryteria, reprodukowalna procedura lub kod Python | T01 GO | BLOCKED |
+    | T03 | Po prerejestracji ocenić interakcję oczekiwania z kierunkiem niedopasowania, nie powtarzać mapy P02. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    Decyzja projektowa 2026-12-13: Jedyny główny kontrast interakcji, kalibracja prognozy ruchu i równoważności zakłóceń, scenariusz 80. [Kalibracja](calibration.md). HOLD zachowany, bez wykonanej kalibracji, praw i zgód.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T04; interakcja oczekiwania i kierunku niedopasowania, odrębna od mapy P02. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-ZAH-P03
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Błędy predykcji społecznej i asymetria niedopasowania wyglądu do zachowania. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+    2. [European Journal of Social Psychology](https://onlinelibrary.wiley.com/page/journal/10990992/homepage/productinformation.html). Warunek: wyraźny wkład w mechanizmy poznania i zachowania społecznego.
+    3. [Cognition and Emotion](https://www.tandfonline.com/journals/pcem20/about-this-journal). Warunek: jasny mechanizm powiązania emocji z procesami poznawczymi.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study: null
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ZAH-P03
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ZAH-P03). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

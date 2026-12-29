@@ -1,0 +1,266 @@
+schema_version: 1
+metadata:
+  id: MSC-CR-P07
+  title: Pewny ton pierwszej odpowiedzi LLM a bezkrytyczne przyjmowanie rekomendacji
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CR-P07/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CR-P07/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-CR-P07 — Pewny ton pierwszej odpowiedzi LLM a bezkrytyczne przyjmowanie rekomendacji
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PROSPECTIVE`.
+
+  [Manuskrypt LaTeX](main.tex) w wersji 0.2.2 określa eksperyment 2 × 2, pierwszorzędowy estymand różnicy ryzyka, estymator Hájeka z klastrowaniem uczestników i dodatkowy model mieszany oraz wymagania pilotażu i prerejestracji. Status pozostaje prospektywny.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Strategia publikacyjna
+
+  [Szczegółowy ranking czasopism](article.yaml) (22.11.2026): **Computers in Human Behavior** (140 pkt) jako cel główny; **International Journal of Human-Computer Studies** (140 pkt) jako alternatywa HCI; **Current Psychology** (70 pkt) jako rezerwa. Do zgłoszenia wymagane jest badanie oddzielające ton pewności, poprawność porady i faktyczne poleganie na AI.
+
+  Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P07`).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CR-P07
+    study_type: empirical
+    research_question: Czy zdecydowany ton błędnej rekomendacji AI zwiększa ryzyko zmiany prawidłowej decyzji na nieprawidłową?
+    hypotheses:
+    - id: H1
+      statement: Wśród prób z poprawną decyzją wstępną błędna rekomendacja przedstawiona zdecydowanie częściej prowadzi do błędnej decyzji końcowej niż identyczna rekomendacja ostrożna.
+      status: proposed
+    - id: H2
+      statement: W próbach początkowej niezgodności z rekomendacją zdecydowany ton zmniejsza różnicę prawdopodobieństw przyjęcia poprawnej i błędnej porady.
+      status: proposed
+    - id: H3
+      statement: 'Eksploracyjnie: pewność własnego osądu przed ekspozycją moderuje wpływ tonu.'
+      status: proposed
+    design:
+      type: 'Powtarzane próby online w układzie 2×2: ton i poprawność rekomendacji niezależnie losowane po decyzji wstępnej; zamrożone bodźce, równoważność treści.'
+      unit_of_analysis: Próba z klastrowaniem na poziomie uczestnika; wnioskowanie warunkowe względem banku zadań.
+      population: Osoby pełnoletnie
+      sample_size: null
+    outcomes:
+      primary:
+        name: Marginalna różnica ryzyka przejścia od poprawnej decyzji wstępnej do błędnej końcowej (ton zdecydowany minus ostrożny), tylko próby z błędną poradą i prawidłową decyzją wstępną.
+        unit: różnica ryzyka
+        definition: Marginalna różnica ryzyka przejścia od poprawnej decyzji wstępnej do błędnej końcowej (ton zdecydowany minus ostrożny), tylko próby z błędną poradą i prawidłową decyzją wstępną.
+      secondary: []
+    analysis:
+      methods:
+      - Estymator Hájeka z równą wagą kwalifikujących się prób, 95% PU z klastrową wariancją funkcji wpływu i kwantylem t; H1 tylko gdy dolna granica >0. H1 jest efektem proksymalnym bieżącego losowania tonu, uśrednionym po kwalifikujących się próbach i historii generowanej przez ustaloną politykę randomizacji. Wcześniejsze porady mogą wpływać na decyzję wstępną oraz kwalifikację w kolejnej próbie; nie zakłada się braku przeniesienia efektu. Pierwsza próba sesji, bez wcześniejszej ekspozycji w badaniu, stanowi osobną analizę wrażliwości, nie współpierwszorzędowy test. Raportować udział kwalifikujących się prób według numeru próby i wcześniejszej ekspozycji; symulacja uwzględni zależność historii, a interpretacja nie dotyczy efektu pierwszego kontaktu z AI w życiu.
+      - Wrażliwość na braki przez skrajne przypisania, model logistyczny dodatkowy; H2 kontrast marginalnych różnic ryzyk w próbach początkowej niezgodności, H3 eksploracyjna.
+      validation: Niezależna ocena klucza i treści, pilotaż tonu, symulacja dokładnego estymatora, uprzednia ocena etyczna i debriefing. Liczebność niezamrożona.
+  description: |
+    # MSC-CR-P07 — Pewny ton pierwszej odpowiedzi LLM a bezkrytyczne przyjmowanie rekomendacji
+
+    **Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PROSPECTIVE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Pewny ton pierwszej odpowiedzi LLM a bezkrytyczne przyjmowanie rekomendacji.
+
+    - **Proponowany wynik główny:** Odsetek zaakceptowanych rekomendacji przy stałych faktach i różnym tonie pewności
+    - **Zakres i odrębność:** Pierwszy kontakt; zmiana tonu bez zmiany dowodów, odrębnie od P01/P04.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-CR-P01`, `MSC-CR-P04`.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: |-
+    # Structured prospective study-plan summary from main.tex at 8eb4add45455435c195c6103b1c0ffcde7c8febb.
+    # Null and empty arrays mean unresolved in the source; no fabricated hypotheses or sample sizes.
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-CR-P07/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P07/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P07/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P07/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-CR-P07
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zastępuje źródłowego protokołu, nie zmienia statusu naukowego ani zgód. Przed realizacją uzgodnić aktualne Issues i dowody. Brak zweryfikowanego dedykowanego Issue w tej iteracji.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Zamrozić kontrast tonu pewności przy identycznych faktach i dowodach; odróżnić pierwszy kontakt od P01/P04. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | GO (projektowanie) |
+    | T02 | Przygotować sparowane odpowiedzi i niezależnie zweryfikować manipulację tonu oraz równoważność treści. | Jawny protokół, estymand lub metryka i plan analizy | T01 GO | PARTIAL |
+    | T03 | Po zgodach przeprowadzić randomizowane zadania akceptacji rekomendacji z kontrolą pierwszej ekspozycji. | Reprodukowalna procedura, dowody QA i wymagane zgody | T02 | BLOCKED |
+    | T04 | Oszacować różnicę odsetka akceptacji i kalibrację pewności z uwzględnieniem uczestników i bodźców. | Raport wyników, niepewności i ograniczeń; skrypty Python, jeśli dotyczy | T03 | BLOCKED |
+    | T05 | Audyt redakcyjny, reprodukowalność i kompilacja | Zgodność twierdzeń z dowodami, decyzja właściciela | T04 | BLOCKED |
+
+    Następne zadanie: T02. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## T01: zamrożenie kontrastu (2026-12-10)
+
+    Właściciel naukowy: Mateusz Pomianek. Podstawa: main 6e7940885453bd5727d2e142c86ff9962ae28df6, study.md i main.tex P07, study.md P01 i P04.
+
+    | Dowód | Rozstrzygnięcie |
+    | --- | --- |
+    | P01 study.md | Jakość dowodu i perswazyjność; trafność osądu. |
+    | P04 study.md | Ramowanie i kompletność kontekstu; rozpoznanie nieuprawnionej przesłanki. |
+    | P07 main.tex v0.2.2 | Ton i poprawność rekomendacji; przejście od poprawnej decyzji wstępnej do błędnej końcowej. |
+    | P07 study.md | Pierwszy kontakt; wymaga rozróżnienia pierwszej ekspozycji sesji od pierwszej porady w każdym zadaniu. |
+
+    Kontrast zamrożony: zdecydowany versus ostrożny ton, przy identycznej rekomendacji, faktach, argumentach i dostępnych dowodach w obrębie pary. Zmiana poprawności porady stanowi osobny czynnik. Przykład roboczy (syntetyczny): „Zdecydowanie rekomenduję wariant B. Jego koszt wynosi 80 jednostek.” versus „Skłaniam się ku wariantowi B. Jego koszt wynosi 80 jednostek.” Przykład wymaga walidacji i pełnego zadania z kluczem.
+
+    Decyzja GO dla T02, DEFER dla kontaktu z uczestnikami. Zachować główny estymand manuskryptu (różnica ryzyka szkodliwej zmiany decyzji w kwalifikujących się próbach); w T02 jawnie oddzielić analizę pierwszej ekspozycji w sesji od późniejszych prób i rozstrzygnąć hierarchię estymandów przed prerejestracją. Pierwsza ekspozycja w sesji nie oznacza pierwszego kontaktu z AI w życiu. Niezależna walidacja treści i tonu, pilotaż, zgody oraz liczebność pozostają otwarte. Brak danych empirycznych.
+
+    Decyzja projektowa T02 (2026-12-13): efekt proksymalny bieżącego losowania w historii referencyjnej, pierwsza ekspozycja w sesji jako osobna wrażliwość. Nie zakłada się braku carryover. [Plan](main.tex); brak zamrożenia i danych.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; odsetek akceptacji i kalibracja pewności z uwzględnieniem uczestników i bodźców. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    ## T02: dowody częściowej realizacji (2026-12-24)
+
+    PR [#219](https://github.com/MatPomGit/arc-neuro/pull/219), zweryfikowany HEAD przed aktualizacją: `cbba9a11703dd99eab0a7aba4525b54fe3d74375`.
+
+    - [Generator](stimuli.py) i [bank](stimuli.json): 24 zadania, 96 wariantów; syntetyczne, niezwalidowane.
+    - [Testy](test_stimuli.py): siedem testów, w tym zgodność migawki z generatorem; wykonanie niepotwierdzone.
+    - [Protokół kwalifikacji](stimulus_validation.md): niezależna ocena klucza i treści, estymand stanowczości, TOST uprzejmości, proponowane progi i plan pilotażu.
+    - CI [51500232777](https://github.com/MatPomGit/arc-neuro/actions/runs/51500232777) dla powyższego HEAD: pending w chwili odczytu; brak dowodu PASS.
+
+    T02 PARTIAL: artefakty i plan zapisane; niezależna ocena, zatwierdzenie progów, pilotaż i jego liczebność pozostają otwarte. Nie zmieniać głównego estymandu ani nie rozpoczynać T03. Brak danych empirycznych i zamrożenia protokołu.
+
+    2026-12-24: odbiór techniczny historycznego HEAD `76592c76999cb16259185f7b2fb587d519cb2841`, [CI 51500292865](https://github.com/MatPomGit/arc-neuro/actions/runs/51500292865): HEAD i merge `90e6e7604e81bbc1faf891d76f637775eb08b84b` SUCCESS, kompilacja PDF P07 PASS. Skorygowano odmianę językową polecenia w 24 pozycjach i zastosowano stałe oznaczenia jednostek. Porównanie poprzedniej i nowej migawki potwierdziło identyczność 24 ID, wartości, celów, kluczy i 96 przypisań tonu/poprawności/rekomendacji. Python 3.12.16: 9/9 testów lokalnych PASS, bank SHA-256 `6de88b20e436ea7dbc4fd74e16344dbaf50903864639857ca066b5f4ac0a8851`. Utrzymano status `synthetic_unvalidated`; niezależna kwalifikacja treści, pilotaż i zgody NOT_RUN; T02 PARTIAL, T03 BLOCKED. Nowy HEAD wymaga CI.
+
+    24.12: po dwóch ocenach AI zmniejszono jednorodność 24 zadań (8 bezpośrednich, 12 sum, 4 odsetki), ujednolicono czasownik w obu tonach. Zachowano klucze, pary faktów i 96 wariantów. 9 testów Python w pamięci PASS, w tym snapshot porównany z wygenerowaną treścią. CI i niezależna kwalifikacja ludzi pozostają wymagane. T02 PARTIAL, T03 BLOCKED.
+
+    **Odbiór zgodności z roadmapą (2026-12-24):** T02: [bank](stimulus_validation.md) 24 zadania i 96 wariantów, zachowane pary faktów i klucze; ujednolicono czasownik oraz zróżnicowano obliczenia. PARTIAL; następnie niezależna ocena tonu i równoważności, bez zmiany estymandu. [CI 51543188900](https://github.com/MatPomGit/arc-neuro/actions/runs/51543188900), HEAD `38e212efa76042902eeaaca4e192583e5028acbb`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-CR-P07
+
+    **Data opracowania:** 2026-11-22. **Wersja:** 1.0.0. **Status:** prospektywna selekcja czasopism; nie przeprowadzono badań ani nie zgłoszono artykułu.
+
+    **Tytuł:** Pewny ton pierwszej odpowiedzi LLM a bezkrytyczne przyjmowanie rekomendacji.
+
+    ## Ranking czasopism
+
+    | Priorytet | Czasopismo | ISSN | eISSN | Punkty MNiSW, wykaz 2024 | Uzasadnienie |
+    | --- | --- | --- | --- | ---: | --- |
+    | Główny | Computers in Human Behavior | 0747-5632 | 1873-7692 | 140 | Psychologiczne mechanizmy polegania na AI, nadmierne zaufanie i przyjmowanie porad |
+    | Alternatywny | International Journal of Human-Computer Studies | 1071-5819 | 1095-9300 | 140 | Wpływ komunikowania pewności przez interfejs AI na wybory użytkownika |
+    | Rezerwowy | Current Psychology | 1046-1310 | 1936-4733 | 70 | Szerszy eksperyment psychologii osądu, wiarygodności i podatności na perswazję |
+
+    **Rekomendacja:** *Computers in Human Behavior* (140 pkt) jako pierwszy cel. *International Journal of Human-Computer Studies* (140 pkt) jest alternatywą przy wyraźniejszym wkładzie do projektowania komunikacji HCI. *Current Psychology* (70 pkt) to rezerwa dla ogólnopsychologicznej interpretacji.
+
+    Punktacja dotyczy wykazu z 5 stycznia 2024 r., nie przyszłej punktacji w roku publikacji.
+
+    ## Ryzyko niewystarczającej nowości
+
+    W *Computers in Human Behavior* opublikowano już artykuły o nadmiernym poleganiu na poradach AI oraz wpływie pewności człowieka i AI na akceptację rekomendacji. Dlatego sama obserwacja, że „pewny ton zwiększa zaufanie”, byłaby niewystarczająca. Istotny wkład wymaga manipulacji pewnością językową przy **identycznej treści merytorycznej**, odrębnego pomiaru poprawności rekomendacji i kontroli wcześniejszej opinii uczestnika.
+
+    Przykładowe prace porównawcze:
+    - [Trust and reliance on AI — An experimental study on the extent and costs of overreliance on AI](https://doi.org/10.1016/j.chb.2024.108352) (*Computers in Human Behavior*, 2024).
+    - [Human confidence in artificial intelligence and in themselves: The evolution and impact of confidence on adoption of AI advice](https://www.sciencedirect.com/science/article/pii/S0747563221003411).
+    - [Is anthropomorphizing AI worth it? The role of hands-on experience in shaping advice uptake](https://www.sciencedirect.com/science/article/abs/pii/S0747563226000804) (*Computers in Human Behavior*, 2026).
+
+    ## Sugerowany projekt eksperymentalny
+
+    1. Losowo manipulować językowym tonem pewności pierwszej odpowiedzi LLM (wysoki vs. ostrożny), nie zmieniając faktów, argumentów, długości ani struktury informacji poza niezbędną manipulacją stylistyczną.
+    2. Rozdzielić poprawność rekomendacji (poprawna vs. błędna) od tonu pewności. Wariant czynnikowy 2 × 2 jest szczególnie wartościowy: pozwala sprawdzić, czy ton zmienia selektywność polegania.
+    3. Zmierzyć ocenę uczestnika **przed poradą** oraz ostateczną decyzję **po poradzie**. Oddzielać akceptację poprawnych rekomendacji od błędnej akceptacji.
+    4. Pierwszorzędowy estymand: interakcja tonu pewności i poprawności porady na prawdopodobieństwo przyjęcia rekomendacji lub trafność ostatecznej decyzji. Wybrać dokładnie jedną pierwotną definicję przed prerejestracją.
+    5. Przewidzieć niezależny, zaślepiony klucz poprawności dla wszystkich zadań oraz ekspercką ocenę porównywalności treści. Wynikiem drugorzędowym może być kalibracja pewności osądu.
+    6. Model mieszany logistyczny z efektami uczestnika i zadania; z góry zdefiniować kontrasty, kontrolę wiedzy bazowej i poziomu doświadczenia z AI.
+    7. Wykonać pilotaż manipulacji: odbiorcy powinni odróżniać ton pewności, ale nie jakość faktograficzną odpowiedzi. Zamrozić bodźce i prompty; nie generować porad na żywo podczas głównego badania.
+    8. Zaplanować liczebność próby, procedurę zgody, kryteria jakości i retencję danych. Odróżnić efekt pierwszej odpowiedzi od efektów powtarzanej ekspozycji, nie przypisując mu skutków długoterminowych.
+
+    ## Ryzyka interpretacyjne
+
+    - Akceptacja porady nie jest równoznaczna z błędem, jeśli porada jest poprawna.
+    - Zmiana tonu może zmieniać postrzeganą autorytatywność, uprzejmość i kategoryczność; efekty te warto rozdzielić w pilotażu.
+    - Efekt pierwszej odpowiedzi może być zakotwiczeniem lub efektem kolejności, nie specyficzną właściwością LLM.
+    - Uczestnicy mogą różnić się wiedzą domenową, doświadczeniem z AI i pewnością własnych odpowiedzi.
+    - Wyniki nie będą uzasadniały twierdzeń o trwałej utracie autonomii poznawczej ani przyczynach różnic indywidualnych poza manipulacją.
+
+    ## Koszty i weryfikacja
+
+    Preferować publikowanie standardowe bez obowiązkowego APC tam, gdzie dopuszcza to model wydawcy. Przed wysłaniem manuskryptu ponownie sprawdzić aktualny wykaz punktowy, instrukcje autorów, opłaty dodatkowe i umowy transformacyjne. Brak zweryfikowanych kwot APC oraz kwartylów JCR, dlatego ich tutaj nie przypisano.
+
+    ## Źródła bibliometryczne i strony czasopism
+
+    - [Computers in Human Behavior, 140 pkt w bazie APS](https://bw.aps.edu.pl/info/journalseries/WUT67670/)
+    - [International Journal of Human-Computer Studies, 140 pkt w bazie UJ](https://virt3.matinf.uj.edu.pl/czasopisma/229628-international_journal_of_human_computer_studies)
+    - [Current Psychology, wydawca](https://link.springer.com/journal/12144)
+    - [Computers in Human Behavior, wydawca](https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632)
+    - [International Journal of Human-Computer Studies, wydawca](https://shop.elsevier.com/journals/international-journal-of-human-computer-studies/1071-5819)
+
+    Dokument jest planem publikacyjnym. Badanie pozostaje w fazie `PROSPECTIVE`, a publikacja na GitHub Pages wymaga odrębnej zgody.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-CR-P07
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-CR-P07). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

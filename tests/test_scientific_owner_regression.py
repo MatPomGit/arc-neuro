@@ -5,6 +5,9 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0,str(ROOT / "scripts"))
+from article_metadata import read_paper, read_document
 CATALOG = ROOT / "manuscripts/catalog.json"
 OWNER_FIELD = re.compile(
     r"(?im)^(?:\*\*Właściciel naukowy(?: i autor szkicu)?:\*\*|scientific_owner:)"
@@ -27,12 +30,12 @@ def inventory():
         raise AssertionError("Duplicate manuscript ids")
     findings = {}
     for p in records:
-        path = ROOT / "manuscripts" / p["id"] / "README.md"
+        path = ROOT / "manuscripts" / p["id"] / "article.yaml"
         if path.relative_to(ROOT).as_posix() != p["readme_path"]:
             raise AssertionError(f"Invalid README path in catalog: {p['id']}")
         if not path.is_file() or path.is_symlink():
             raise AssertionError(f"Missing or symlinked README: {p['id']}")
-        findings[p["id"]] = owner_fields(path.read_text(encoding="utf-8"))
+        findings[p["id"]] = owner_fields(read_document(path.parent, "README.md"))
     return findings
 
 

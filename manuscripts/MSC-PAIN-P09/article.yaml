@@ -1,0 +1,268 @@
+schema_version: 1
+metadata:
+  id: MSC-PAIN-P09
+  title: Polityki decyzyjne zależne od odpowiedzialności sprawcy
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-PAIN-P09/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-PAIN-P09/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-PAIN-P09 — Polityki decyzyjne zależne od odpowiedzialności sprawcy
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `IDEA_REVIEW`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Shared research resources
+
+  [Kanoniczny rejestr zasobów](../../docs/arc-pain/resource-register.csv) określa rolę, źródło i proweniencję każdego odnośnika. Powiązania dokumentują kontekst lub odtwarzalność, nie nowe wyniki empiryczne. Zob. [granice wkładów programu](../../docs/arc-pain/PROGRAM.md#granice-wkładów-i-przepływ-wiedzy).
+
+  - [Programme and contribution boundaries](../../docs/arc-pain/PROGRAM.md) (`PAIN-R001`).
+  - [Literature and evidence matrix](../../docs/arc-pain/legacy/docs/LITERATURE_REVIEW_2026-10-08_M04_M06_MATRIX.md) (`PAIN-R019`).
+  - [Historical survey design options](../../docs/arc-pain/legacy/docs/ONLINE_SURVEY_EXTENSION_MATRIX.md) (`PAIN-R044`).
+  - [Construct and outcome glossary](../../docs/arc-pain/legacy/docs/terminology_glossary.md) (`PAIN-R063`).
+  - [P03 moral and religious roles](../MSC-PAIN-P03/article.yaml) (`PAIN-R120`).
+  - [P06 agent-model description (ODD)](../MSC-PAIN-P06/ODD.md) (`PAIN-R125`).
+
+  Wykorzystanie kontekstu naukowego nie zastępuje odrębnego protokołu, danych ani walidacji planowanego badania.
+
+  ## Aktualny stan (2026-12-05)
+
+  Szkic winiet intencja × szkoda × naprawa; brak osobnej symulacji P09 oraz gotowych materiałów. Wyniki P06 są odrębne. Szczegółowe dowody i pozostałe kryteria: [ROADMAP](article.yaml) i [karta badania](article.yaml). [Program P01–P10](../../docs/arc-pain/PROGRAM.md). [Czasopisma](article.yaml). [Zachowany PDF](MSC-PAIN-P09.pdf) jest migawką roboczą; jego zgodność z bieżącym LaTeX wymaga osobnego sprawdzenia. Izolowana kompilacja źródeł i testy manuskryptów w [CI PR #117](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) zakończyły się PASS; nie oznacza to ukończenia badania lub gotowości do zgłoszenia.
+
+
+  ## 2026-12-23: kwalifikacja strukturalna T01
+  Wyprowadzono niezmienność warunkowych szans względem braku działania przy samej zmianie menu, równoważność dwóch parametrów naprawy (identyfikowalna tylko ich suma) oraz kontrprzykład H2: różnica 1/35 przy stałej wartości naprawy. Osiem dokładnych komórek w main.tex; nie jest to benchmark T02 ani wynik empiryczny. Modele mieszane wymagają oddzielnej kontroli heterogeniczności. H1/H2, N, IDEA_REVIEW, bramki T01–T05 i decyzja GO pozostają niezmienione.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-PAIN-P09
+    study_type: empirical
+    research_question: Jak intencja sprawcy i możliwość naprawy przy kontrolowanej szkodzie zmieniają wybór sankcji lub naprawy?
+    hypotheses:
+    - id: H1
+      statement: Przy tej samej wielkości szkody działanie zamierzone zwiększy prawdopodobieństwo wyboru sankcji w porównaniu z działaniem nieumyślnym.
+      status: proposed
+    - id: H2
+      statement: Możliwość rzeczywistego zadośćuczynienia zwiększy wybór rozwiązania naprawczego, a efekt będzie większy w wariancie nieumyślnym.
+      status: proposed
+    design:
+      type: Losowy przydział kombinacji intencji, szkody i możliwości naprawy pozwoli oszacować kontrasty w modelu mieszanym. Główny kontrast dotyczy decyzji o sankcji w H1. Współczucie dla obu stron należy mierzyć niezależnie od decyzji.
+      unit_of_analysis: próba / uczestnik
+      population: warunkowo dorośli
+      sample_size: null
+    outcomes:
+      primary:
+        name: różnica prawdopodobieństw wyboru sankcji w H1
+        unit: różnica prawdopodobieństw (punkty procentowe w raporcie)
+        definition: Równoważona marginalna różnica ryzyka sankcji dla intencji zamierzonej minus nieumyślnej, ze średnią po dwóch poziomach szkody i dwóch poziomach dostępności naprawy.
+      secondary:
+      - Interakcja intencja × dostępność naprawy; interpretacja menu opcji
+      - Oddzielne współczucie dla pokrzywdzonego i sprawcy
+      - Log-loss i macierz odzyskania generatorów w osobnej symulacji
+    analysis:
+      methods:
+      - Estymand, sposób modelowania, braki i przedział niepewności wymagają zamrożenia zgodnie z manuskryptem.
+      - Wybrano kontrast marginalnej różnicy ryzyka wyboru sankcji przy intencji zamierzonej i nieumyślnej, ze zrównoważonym ważeniem dwóch poziomów szkody i dwóch poziomów możliwości naprawy. Projekt 2 × 2 × 2, jedna wersja danej winiety na osobę, niezależna walidacja realizmu i manipulacji, osobna kategoria braku działania; wybór jednej reakcji z identycznego zbioru opcji w obrębie porównania intencji. Możliwość naprawy zmienia wykonalność rozwiązania naprawczego, więc H2 dotyczy całej strategii i nie dowodzi zmiany motywacji; osobno analizować dostępność opcji. Binarny GLMM sankcji z marginalną standaryzacją, bootstrap osób; H2 wtórna. Najpierw symulacyjnie porównać politykę zależną od intencji, wyłącznie od szkody, zależną od naprawy i losową na wspólnych scenariuszach; ocena log-loss i macierzy odzyskania na nowych seedach. Pilotaż 20 dorosłych wyłącznie po kwalifikacji i zgodach, główne N według mocy i wielokrotności 20. Nie używać wyników P06 jako danych P09.
+      - 'Prospektywna formalizacja 2026-12-22: warunkowy softmax z identyczną maską opcji, zerowa użyteczność opcji braku działania, przypadki zerowe i równoważność polityk; kandydackie rodziny winiet, marginalna standaryzacja GLMM oraz resampling osób i wrażliwość względem rodzin.'
+      - 'Kwalifikacja T01: względne szanse opcji stale dostępnych względem braku działania, identyfikowalna suma parametrów naprawy, kontrprzykład H2 (1/35 przy stałej wartości naprawy); analiza warunkowa, nie benchmark T02.'
+      validation: 'Zakres: Polityki decyzyjne zależne od odpowiedzialności sprawcy. Plan prospektywny; szczegóły i decyzje źródłowe nadrzędne, etyka i kontrola jakości przed badaniem. Najpierw porównanie polityk w symulacji jako etap wykonalności; własne winiety wyłącznie po GO i zgodach. P06 pozostaje modelem dynamiki sieci, P03 mapą literatury religijności. Stan artefaktów 2026-12-05: Szkic winiet i kontrastu H1; nie ma osobnej implementacji symulacji P09, gotowych winiet ani danych. Szczegółowe dowody i kryteria: ROADMAP.md.'
+  description: |
+    # MSC-PAIN-P09 — Polityki decyzyjne zależne od odpowiedzialności sprawcy
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `IDEA` · **etap katalogowy:** `IDEA_REVIEW`.
+
+    Właściciel naukowy (scientific_owner): Mateusz Pomianek.
+
+    ## Projekt badania
+
+    **Przedmiot:** Polityki decyzyjne zależne od odpowiedzialności sprawcy.
+
+    - **Wynik główny:** różnica prawdopodobieństw wyboru sankcji dla intencji umyślnej i nieumyślnej przy tej samej szkodzie (H1).
+    - **Zakres i odrębność:** [P06](../MSC-PAIN-P06/article.yaml) bada sieci syntetyczne, P09 decyzje ludzi zależne od odpowiedzialności; [P03](../MSC-PAIN-P03/article.yaml) syntetyzuje religijność i delegowanie sankcji.
+    - **Metodologia:** Najpierw symulacyjna ocena rozróżnialności polityk; następnie warunkowy eksperyment intencja × szkoda × naprawa, po GO i zgodach. Sankcję, naprawę i współczucie mierzyć oddzielnie. Status IDEA_REVIEW, bez zatwierdzonego protokołu, zgód i wyników.
+    - **Powiązane MSC:** `MSC-PAIN-P06` (reguły polityk), `MSC-PAIN-P03` (kontekst teoretyczny).
+
+    ## Współdzielone zasoby badawcze
+
+    [Opis ODD P06](../MSC-PAIN-P06/ODD.md) stanowi punkt odniesienia dla porównania polityk. [Karta P03](../MSC-PAIN-P03/article.yaml) dostarcza kontekstu ról moralnych; żaden z tych zasobów nie jest wynikiem symulacji P09 ani danymi uczestników P09. Pełna lista i pochodzenie: [zasoby wspólne](article.yaml).
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, historyczna decyzja dotycząca propozycji narzędzia `RESEARCH_GO` (nie GO badania); status źródłowy repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Stan realizacji (2026-12-05)
+
+    Szkic winiet intencja × szkoda × naprawa; brak osobnej symulacji P09 oraz gotowych materiałów. Wyniki P06 są odrębne. Szczegółowy odbiór i następne zadanie: [ROADMAP.md](article.yaml). Rozróżnialność polityk w symulacji, następnie decyzja o winietach. Zmiany dokumentacyjne nie zatwierdzają protokołu, rekrutacji ani publikacji.
+
+    ## Doprecyzowanie koncepcyjne (2026-12-22)
+
+    [Manuskrypt](main.tex) określa model wyboru wielomianowego z maską opcji, cztery konkurencyjne polityki, warunek nierozróżnialności, zrównoważony projekt winiet i formalną marginalną różnicę ryzyka sankcji. Kandydackie parametry symulacji i liczba rodzin winiet wymagają zamrożenia po kwalifikacji. H1/H2, stan IDEA_REVIEW, zależności T01–T05 i brak zgód/wyników pozostają bez zmian.
+
+
+    ## 2026-12-23: kwalifikacja strukturalna T01
+    Wyprowadzono niezmienność warunkowych szans względem braku działania przy samej zmianie menu, równoważność dwóch parametrów naprawy (identyfikowalna tylko ich suma) oraz kontrprzykład H2: różnica 1/35 przy stałej wartości naprawy. Osiem dokładnych komórek w main.tex; nie jest to benchmark T02 ani wynik empiryczny. Modele mieszane wymagają oddzielnej kontroli heterogeniczności. H1/H2, N, IDEA_REVIEW, bramki T01–T05 i decyzja GO pozostają niezmienione.
+  provenance: |-
+    # Stan źródeł i plan uzgodniony z ROADMAP.md, 2026-12-05; null oznacza brak zatwierdzonej wartości.
+    # Shared research resources: README.md#shared-research-resources; ../../docs/arc-pain/resource-register.csv
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-PAIN-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-PAIN-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-PAIN-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-PAIN-P09/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-PAIN-P09
+
+    Plan i stan realizacji oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: IDEA_REVIEW; bez zmiany statusu ani zgód. Zachowano kryteria i zależności; stan zadań uwzględnia zastane dowody. Nie tworzyć duplikatów prac. Zob. [zasoby wspólne](article.yaml).
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód i pozostałe wymagania |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Utrzymać IDEA_REVIEW, wykazać odrębność od P06; zdefiniować odpowiedzialność sprawcy, koszt i polityki decyzji. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | PARTIAL | [Manuskrypt](main.tex), [karta](article.yaml) i [program](../../docs/arc-pain/PROGRAM.md) określają kontrast sankcji i odrębność P06; GO otwarte. |
+    | T02 | Porównać modele wrażliwe i niewrażliwe na odpowiedzialność w symulacji z kontrolą konsekwencji czynu. | Jawna procedura, definicje i kod Python lub macierz źródeł, zależnie od rodzaju pracy | T01 GO | BLOCKED | Brak osobnej implementacji rozróżnialności polityk P09; [ODD P06](../MSC-PAIN-P06/ODD.md) jest punktem odniesienia dla reguł, nie wynikiem P09. |
+    | T03 | Ocenić identyfikowalność parametrów i warunkowe GO dla empirycznych winiet; udział ludzi wyłącznie po zgodach. | Raport dowodów, testów lub syntezy, wymagane zgody jeśli dotyczy | T02 | BLOCKED | Brak symulacyjnego odbioru, zamrożonych winiet i zgód. |
+    | T04 | Raportować różnice predykcji, niepewność i granice interpretacji moralnych motywów. | Reprodukowalny rezultat, ograniczenia i niepewność | T03 | BLOCKED | Brak wyników symulacji P09 lub danych ludzkich. |
+    | T05 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T04 | PARTIAL | CI kompilacja szkicu PASS; odbiór naukowy otwarty. |
+
+    ## Odbiór istniejących artefaktów (2026-12-05)
+
+    Stan: **IDEA_REVIEW; szkic badania winietowego**. Szkic obejmuje intencję, szkodę i naprawę; brak osobnej symulacji P09 i gotowych winiet. Dane P06 nie są wynikami P09.
+
+    Źródło: [migawka po scaleniu PR #117](https://github.com/MatPomGit/arc-neuro/tree/d43f2e3aef192fab60da59d99630e2cfd22632e6/manuscripts/MSC-PAIN-P09), [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828) PASS na HEAD i merge, w tym testy manuskryptów i izolowana kompilacja LaTeX. Istniejący PDF nie jest automatycznie zgodny z najnowszym źródłem. PARTIAL oznacza istniejący rezultat cząstkowy, nie spełnienie pełnego kryterium ani GO. BLOCKED oznacza brak podstaw do wykonania kolejnego etapu. Żaden status nie upoważnia do rekrutacji lub zgłoszenia.
+
+    **Następne zadanie:** T01.2: Ocena nowości i GO. Kryterium: Rozróżnialne polityki, uzasadniona odrębność i zakres symulacji.
+
+    ## Podzadania wykonawcze (2026-12-05)
+
+    T01–T05 pozostają bramkami nadrzędnymi. Poniżej rozlicza się małe, odrębne rezultaty. PASS oznacza spełnienie wskazanego wąskiego kryterium, także historycznego; nie oznacza zatwierdzenia całego etapu ani aktualnej reprodukcji. NOT_VERIFIED oznacza następny nieodebrany rezultat przy dostępnych zależnościach. BLOCKED oznacza brak zależności lub wymaganej decyzji; po ich spełnieniu należy odczytać status ponownie. Zależności dotyczą dalszej pracy, nie unieważniają wcześniejszych artefaktów. GO/STOP, zgody etyczne, rekrutacja, wydatki, rejestracja i zgłoszenie pozostają odrębnymi decyzjami. Przy NO-GO nie uruchamiać zależnych prac; rozliczyć wariant alternatywny lub STOP w tej roadmapie.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód / ograniczenie |
+    | --- | --- | --- | --- | --- | --- |
+    | T01.1 | Definicja kontrastu | Szkic intencja × szkoda × naprawa; H1 i odrębność P06 | — | PASS | [main.tex](main.tex), [study](article.yaml) |
+    | T01.2 | Ocena nowości i GO | Rozróżnialne polityki, uzasadniona odrębność i zakres symulacji | T01.1 | NOT_VERIFIED | Bez ponownej publikacji P06 |
+    | T02.1 | Model syntetyczny P09 | Prosta implementacja kontrastów i testy; zamrożone warunki porównania | T01.2 | BLOCKED | Brak osobnej implementacji |
+    | T02.2 | Porównanie polityk | Symulacja z kontrolą konsekwencji, niepewność i wyniki negatywne | T02.1 | BLOCKED | Nie traktować P06 jako wyniku P09 |
+    | T03.1 | Ocena identyfikowalności i wykonalności | Raport oraz decyzja o winietach GO/NO-GO | T02.2 | BLOCKED | Brak wyników P09 |
+    | T03.2 | Protokół winiet i zgody | Materiały, N, pilotaż po zgodach, zamrożenie i autoryzacja | T03.1 | BLOCKED | Wyłącznie po GO |
+    | T03.3 | Badanie winietowe | Autoryzowana realizacja i kontrola jakości | T03.2 | BLOCKED | Brak danych uczestników |
+    | T04.1 | Raportowanie predykcji i wyników | Rozróżnienie symulacji i danych ludzkich, sankcja/naprawa/pomoc i PU | T03.3 | BLOCKED | Przy NO-GO udokumentować STOP lub zatwierdzony zakres syntetyczny |
+    | T05.1 | Historyczna kontrola techniczna | Testy manuskryptów i izolowana kompilacja na HEAD/merge PR #117 | — | PASS | [CI #47525515828](https://github.com/MatPomGit/arc-neuro/actions/runs/47525515828); nie odbiór naukowy ani bieżącego PDF |
+    | T05.2 | Odbiór publikacyjny | Zgodność dowodów, PDF i decyzja autora | T04.1, T05.1 | BLOCKED | Zgłoszenie osobno |
+
+    Decyzja projektowa 2026-12-13: Wybrano kontrast marginalnej różnicy ryzyka wyboru sankcji przy intencji zamierzonej i nieumyślnej, ze zrównoważonym ważeniem dwóch poziomów szkody i dwóch poziomów możliwości naprawy. Projekt 2 × 2 × 2, jedna wersja danej winiety na osobę, niezależna walidacja realizmu i manipulacji, osobna kategoria braku działania; wybór jednej reakcji z identycznego zbioru opcji w obrębie porównania intencji. Możliwość naprawy zmienia wykonalność rozwiązania naprawczego, więc H2 dotyczy całej strategii i nie dowodzi zmiany motywacji; osobno analizować dostępność opcji. Binarny GLMM sankcji z marginalną standaryzacją, bootstrap osób; H2 wtórna. Najpierw symulacyjnie porównać politykę zależną od intencji, wyłącznie od szkody, zależną od naprawy i losową na wspólnych scenariuszach; ocena log-loss i macierzy odzyskania na nowych seedach. Pilotaż 20 dorosłych wyłącznie po kwalifikacji i zgodach, główne N według mocy i wielokrotności 20. Nie używać wyników P06 jako danych P09.
+
+    ## 2026-12-22: rozwinięcie podstaw
+
+    Porównanie z Cushman (2008), Carlsmith i in. (2002), Gromet i Darley (2009) wskazuje, że sam efekt intencji nie jest nowym wynikiem. Kandydacki wkład dotyczy rozróżnialności formalnych polityk przy kontrolowanej dostępności opcji. [Manuskrypt](main.tex) określa modele, główny kontrast i warunki identyfikacji. T01.2 pozostaje do odbioru pełnego porównania, T02 nieuruchomione. Nie zmieniono statusów ani bramek.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T05; oddzielenie symulacji od danych ludzkich; sankcja, naprawa, pomoc i PU. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T05, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+
+    ## 2026-12-23: kwalifikacja strukturalna T01
+    Wyprowadzono niezmienność warunkowych szans względem braku działania przy samej zmianie menu, równoważność dwóch parametrów naprawy (identyfikowalna tylko ich suma) oraz kontrprzykład H2: różnica 1/35 przy stałej wartości naprawy. Osiem dokładnych komórek w main.tex; nie jest to benchmark T02 ani wynik empiryczny. Modele mieszane wymagają oddzielnej kontroli heterogeniczności. H1/H2, N, IDEA_REVIEW, bramki T01–T05 i decyzja GO pozostają niezmienione.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-PAIN-P09
+
+    Wersja 0.2.0, 2026-12-05. Aktualizacja dokumentacji istniejących propozycji, nie decyzja o zgłoszeniu ani ponowna weryfikacja wydawców.
+
+    ## Kryterium dopasowania
+
+    Polityki decyzyjne zależne od przypisywanej odpowiedzialności sprawcy. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [European Journal of Social Psychology](https://onlinelibrary.wiley.com/page/journal/10990992/homepage/productinformation.html). Warunek: wyraźny wkład w mechanizmy poznania i zachowania społecznego.
+    2. [Personality and Individual Differences](https://shop.elsevier.com/journals/personality-and-individual-differences/0191-8869). Warunek: wyjaśnienie mechanizmów różnic indywidualnych, a nie wyłącznie korelacja.
+    3. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    **Bramka według stanu artefaktów:** Ocena wykonalności modelu syntetycznego, protokół winiet i właściwe zgody. Aktualny odbiór: [ROADMAP](article.yaml). Nie potwierdzono ponownie aktualnych opłat, punktacji ani wytycznych wydawców; brak zgody na zgłoszenie.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-PAIN-P09
+
+  ## 2026-12-05: uzgodnienie dokumentacji z artefaktami
+
+  Po scaleniu [PR #117](https://github.com/MatPomGit/arc-neuro/pull/117) zaktualizowano [ROADMAP](article.yaml), [kartę badania](article.yaml), `study.yaml`, [README](article.yaml) i [cele czasopism](article.yaml). Rozróżniono wykonane artefakty, częściowo spełnione kryteria i brakujące bramki naukowe. Nie zmieniono hipotez, estymandów, danych, protokołu, źródeł LaTeX ani PDF w tej aktualizacji. Nie nadano zgody na rekrutację lub publikację.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-PAIN-P09). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 1.1.0 (2026-12-22)
+
+  Rozwinięto teorię odpowiedzialności i reakcji moralnych, formalny model polityk, projekt winiet, marginalny estymand, analizę i ograniczenia. Nie wykonano symulacji ani badania ludzkiego.

@@ -1,0 +1,353 @@
+schema_version: 1
+metadata:
+  id: MSC-ADHD-P07
+  title: Indywidualny dobór strategii regulacji i skuteczność w kontekście
+  area: ndd
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ADHD-P07/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ADHD-P07/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ADHD-P07 — Indywidualny dobór strategii regulacji i skuteczność w kontekście
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `DEFER`.
+
+  [Manuskrypt LaTeX](main.tex), szkic 0.6.0, przedstawia prospektywny projekt MRT z kandydatem wyniku sukcesu bez STOP oraz odrębną historyczną analizę syntetyczną heterogeniczności dla wyniku behawioralnego. Kompozyt wymaga nowej kwalifikacji i symulacji. [Wyniki T05](results/T05_REVIEW.md) obejmują 700 replikacji i 280 dodatkowych dopasowań. Niedostateczne pokrycie przedziałów indywidualnych wyklucza traktowanie modelu jako zwalidowanego narzędzia decyzji. Nie ma danych empirycznych, ustalonej liczebności ani zatwierdzonego protokołu.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ADHD-P07
+    study_type: empirical
+    research_question: Czy efekt przydziału zmiany działania względem pauzy na sukces bez STOP bezpieczeństwa w 30 s jest większy w kontekście naprawialnym?
+    hypotheses:
+    - id: H1
+      statement: 'H1: theta(W) > 0 oraz Delta_1(W) > 0, gdzie W oznacza sukces bez STOP bezpieczeństwa do 30 s; theta(W)=Delta_1(W)-Delta_0(W).'
+      status: proposed
+    design:
+      type: 'MRT, randomizacja Bernoulliego na dostępnym epizodzie; proponowane p=0,5, kontekst przed alokacją, wspólne t0 i równe okna 30 s, bez nakładania interwencji. Proponowane wspólne 5 s prezentacji/blokady, 25 s oceny; harmonogram okazji i horyzont T ustalić przed badaniem. Kandydat: dwie sesje po 20 planowanych okazji, zrównoważony kontekst, pięć okazji odpowiedzi po 5 s do 30 s; parametry niezatwierdzone. Kandydat: klasyfikacja symboli, błąd niezgodny z regułą, żeton naprawialny po wspólnym oknie albo nieodwracalny; 5 bloków 2+2 na sesję. DGP T03 nie odwzorowuje tego harmonogramu ani resetu między sesjami.'
+      unit_of_analysis: Dostępny zrandomizowany epizod, zagnieżdżony w uczestniku i sesji; główny cel ważony epizodami.
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: różnica efektów przydziału między kontekstami na skali prawdopodobieństwa sukcesu bez STOP
+        unit: Różnica prawdopodobieństw (raport w punktach procentowych).
+        definition: W=0 przy udokumentowanym STOP w 30 s (także po sukcesie) lub znanym Y=0; W=1 przy Y=1 i potwierdzonym braku STOP do 30 s; inaczej nieobserwowane W. Delta_c(W)=E[sum_t I*1(C=c)*(W(1)-W(0))]/E[sum_t I*1(C=c)] przy referencyjnym MRT; theta(W)=Delta_1(W)-Delta_0(W). I=0 lub niewykonana okazja nie są porażką. Nieznane A to incydent integralności. Awaria wykonania bez STOP i bez znanego W wymaga akceptacji hipotetycznego celu przy sprawnej aparaturze (G1/G5), nie jest automatycznie W=0.
+      secondary:
+      - 'Historyczny wynik Y: trzy kolejne poprawne odpowiedzi do 30 s, 0 dla kompletnego ważnego okna bez sukcesu, MISSING przy utracie obserwacji, TRUNCATED/TRUNCATED_AMBIGUOUS gdy wykonanie lub jego rozstrzygnięcie niemożliwe; raportować odrębnie, nie utożsamiać z W.'
+      - Opis przerwań, dyskomfortu i rezygnacji według kontekstu i przydziału.
+    analysis:
+      methods:
+      - Ilorazowy estymator HT dla W; 95% CI z bootstrapem uczestników; puste straty, brak wsparcia i nieestymowalne repliki jawnie raportowane.
+      - 'Pełna H1: dolne końce obu dwustronnych 95% CI dla theta i Delta_1 > 0; brak potwierdzenia pełnej H1, gdy tylko jeden warunek spełniony.'
+      - 'MAR dla dobrze zdefiniowanego W względem H,C,A: R/q, mianownik wszystkich losowanych, ponowne dopasowanie q w bootstrapie; skrajne uzupełnienia i granice theta [L1-U0,U1-L0], MNAR. Znane W=0 przy STOP pozostaje obserwowane nawet przy nieznanym Y. Awaria wykonania bez STOP i znanego W wymaga osobnego hipotetycznego celu przy sprawnej aparaturze i kwalifikacji G1/G5; bez tego H1 nierozstrzygnięta.'
+      - Hierarchiczny model efektów indywidualnych; odrębne oceny polityk na nowych osobach i późniejszych blokach tych samych osób, bez wycieku przyszłości; wartość chwilowa odrębna od długookresowej.
+      - 'Rewizja projektowa T04 2026-12-14: prospektywny W zastępuje Y jako kandydat głównego wyniku. Historyczne T03/T05 pozostają analizami Y. DGP W zaimplementowano, nie zakwalifikowano. Cel hipotetyczny dotyczy bieżącego okna przy historii referencyjnej generowanej również z awariami. Utajony W steruje dostępnością DGP, nie jest obserwowaną historią. Przy awarii wykonania lub utracie komponentów prosty q(C,A,x) pozostaje diagnostyczny; przy nieznanych Y i STOP bez znanego incydentu status UNRESOLVED. Wymagane kwalifikacja i G1/G5; brak zgód i zamrożenia.'
+      validation: 'T03: prawda referencyjna, błąd, pokrycie CI, moc koniunkcji, scenariusze zerowe i częściowo zerowe, heterogeniczność, selekcja, carryover, MAR/MNAR, dodatniość, ocena polityk; raport MCSE i nieestymowalnych replikacji. Parametry robocze, protokół niezamrożony; populacja i N nieustalone, zgody #45. T04: warunkowa populacja pełnoletnia ADHD, T=40 proponowane; G1–G7 w study.md, brak dowodów zgód i kwalifikacji. Przed badaniem kwalifikacja kompozytu W i hipotetycznego celu przy awarii wykonania. Rekrutacja, pilotaż, akwizycja NO-GO; T05 wyłącznie syntetyczny. G1a/G2a i G3–G6 dla pilotażu, potem G7, G2b/G1b i potwierdzenie G3–G6 dla pełnego badania; wszystkie niepotwierdzone. Przed N symulacja docelowego harmonogramu 2 sesji, resetu/carryover, rezygnacji i dostępności. Pilotaż wyłącznie wykonalnościowy, bez rozstrzygania H1; randomizowane epizody wymagają uprzednio zatwierdzonego postępowania dla W i zdarzeń technicznych.'
+  description: |
+    # MSC-ADHD-P07 — Indywidualny dobór strategii regulacji i skuteczność w kontekście
+
+    **Program:** `arc-neuro` · **obszar:** `ndd` · **rodzaj:** `IDEA` · **etap źródłowy:** `DEFER`.
+
+    ## Projekt badania
+
+    Prospektywny projekt mikrorandomizowany (MRT), właściciel naukowy Mateusz Pomianek. H1 dotyczy większego efektu podpowiedzi zmiany działania na sukces bez STOP w kontekście naprawialnym; zob. rewizja projektowa T04 poniżej. Szczegóły estymandu i analizy: [manuskrypt](main.tex); [formalny plan](article.yaml). Populacja, liczebność i kryterium powrotu wymagają kwalifikacji przed badaniem. Odrębność: [T01](article.yaml).
+
+    | Pole | Definicja proponowana, niezwalidowana |
+    | --- | --- |
+    | I | Dostępność epizodu przed alokacją: kwalifikowany błąd, obie strategie możliwe, brak trwającego okna i przerwania bezpieczeństwa. |
+    | C=1 | Przed alokacją istnieje możliwość zgodna z regułami zadania naprawy skutku błędu. |
+    | C=0 | Skutek błędu nieodwracalny; dalsze działanie do wspólnego celu nadal możliwe. |
+    | A=1 | Podpowiedź wskazująca zmianę następnego działania, nie wymuszenie naprawy. |
+    | A=0 | Podpowiedź krótkiej pauzy; bez instrukcji zmiany działania. |
+    | p | Proponowana niezależna randomizacja Bernoulliego 0,5 w każdym dostępnym epizodzie; zapis faktycznego p. |
+    | t0 | Chwila alokacji, wspólny początek dla obu ramion; taki sam czas prezentacji podpowiedzi i blokady odpowiedzi. |
+    | Y | 1: kwalifikowany powrót w 30 s; 0: ważne kompletne okno bez powrotu; brak pomiaru tylko przy dobrze zdefiniowanym wyniku; TRUNCATED, gdy wykonanie uniemożliwione (T04). |
+
+    Kandydat kryterium powrotu: trzy kolejne poprawne działania zgodne z regułą docelową w identycznym zadaniu oceny. Oba ramiona mają taką samą liczbę i dostępność okazji odpowiedzi; naprawa skutku nie jest warunkiem sukcesu. Proponowany wspólny czas podpowiedzi i blokady: 5 s; pozostałe 25 s na ocenę w obu ramionach. Okazje oceny mają wspólny harmonogram po 5 s i do 30 s włącznie; błąd lub brak odpowiedzi resetuje sekwencję, luka techniczna bez uprzednio udokumentowanego sukcesu wymaga klasyfikacji MISSING albo TRUNCATED według tabeli T04. Szczegóły harmonogramu i progi wymagają kalibracji. Podpowiedzi należy wyrównać co do czasu, obciążenia i informacji o regule; kontrast dotyczy pakietów podpowiedzi, nie izolowanego mechanizmu emocjonalnego. Nie randomizować ponownie przed końcem 30 s i zakończeniem ewentualnej przerwy bezpieczeństwa. Nie usuwać epizodów według wykonania strategii lub wielkości późniejszego zakłócenia.
+
+    Historyczny estymand behawioralny (T02/T03): theta = Delta_1 - Delta_0, różnica efektów przydziału na skali prawdopodobieństwa między C=1 i C=0, w populacji dostępnych epizodów przy historii generowanej przez referencyjny MRT. H1 przewiduje theta > 0 i Delta_1 > 0; główny kontrast theta, Delta_1 wspierający. Pełną H1 wspierają oba dolne końce dwustronnych 95% CI powyżej zera (reguła koniunkcji). Efekt kontekstu nie jest efektem jego manipulacji. Horyzont i harmonogram okazji ustala się przed badaniem; cel to iloraz oczekiwanej sumy efektów i oczekiwanej liczby dostępnych epizodów w stracie. Brak wsparcia oznacza nieestymowalność.
+
+    Rejestrować pseudonim, sesję, kolejność i czas epizodu, historię przed alokacją, dostępność z powodem, C, A, p, faktyczne dostarczenie i wykonanie, wynik, status pomiaru, powód przerwania. Rozdzielić brak wyniku, brak powrotu, bezpieczeństwo oraz odstępstwo od przydziału. Szczegółowa analiza w main.tex; nie traktować predykcji, wyboru własnego ani przyjęcia podpowiedzi jako efektu randomizacji.
+
+    T03 ma ocenić syntetycznie błąd, pokrycie CI, moc reguły H1, scenariusze zerowe (także tylko jeden dodatni składnik H1), selekcję, carryover, MAR/MNAR, heterogeniczność i wartość polityk; raportować MCSE oraz odsetki nieestymowalnych replikacji; nie ustala skuteczności klinicznej ani nie uruchamia badania. Powiązanie: MSC-ADHD-P01 (pomiar recovery niezweryfikowany); wspólna próba nie stanowi replikacji.
+
+    ## T04: protokół warunkowy i raport wykonalności (2026-12-02)
+
+    **Stan:** propozycja dokumentacyjna, nie zatwierdzony protokół. T03 potwierdza reprodukowalność symulatora, nie liczebność, tolerancję zadania ani pomiar. Właściciel naukowy: Mateusz Pomianek. Rekrutacja, kontakt, pilotaż i akwizycja: NO-GO do udokumentowanego spełnienia [wspólnej bramki #45](https://github.com/MatPomGit/arc-neuro/issues/45) oraz poniższych bramek właściwych P07.
+
+    ### Populacja i kwalifikacja
+
+    Kandydat: osoby pełnoletnie z ADHD potwierdzonym zgodnie z przyszłą zatwierdzoną procedurą kwalifikacji (np. udokumentowane rozpoznanie przez uprawnionego specjalistę, bez kopiowania dokumentacji medycznej do repozytorium). Wymagania: dobrowolna świadoma zgoda, rozumienie instrukcji po polsku, możliwość wykonania zadania z odpowiednimi dostosowaniami. Niezdolność do samodzielnej zgody w tym wariancie, bieżący stan uniemożliwiający bezpieczny udział lub brak możliwości wykonania zadania po dostosowaniu oznaczają niekwalifikowanie, bez automatycznych wykluczeń na podstawie współwystępujących diagnoz. Kwalifikację bezpieczeństwa przeprowadzi wyznaczona kompetentna osoba na podstawie zatwierdzonych kryteriów; nie jest to diagnostyka przez aplikację. Nie zmieniać farmakoterapii na potrzeby badania; minimalny niezbędny zakres informacji o leczeniu i innych potencjalnych moderatorach wymaga uzasadnienia i zgody. Nie włączać nieletnich w tym wariancie; ich ewentualny udział wymaga odrębnego projektu, zgód opiekunów i assent stosownie do decyzji instytucjonalnej. Grupa bez ADHD nie jest potrzebna do H1; jej dodanie wymaga osobnego uzasadnienia i zatwierdzenia.
+
+    ### Sesja i rejestr zdarzeń
+
+    Proponuje się dwie sesje po 20 zaplanowanych okazji, T=40, z przerwą między sesjami oraz dowolnymi dodatkowymi przerwami na życzenie. Kandydat: osobne dni, odstęp 1–7 dni, do 45 min na sesję wraz z instruktażem, przerwami i debriefingiem; nie wymuszać realizacji wszystkich okazji. Ostateczne odstępy, obciążenie i liczba prób wymagają kalibracji. Instruktaż i niezależny blok ćwiczeń nie wchodzą do wyniku. Nie wywoływać błędów przez zawstydzanie, oszustwo, karę, presję społeczną ani celowe nasilanie objawów.
+
+    Zadanie ekranowe z jasno określoną wspólną regułą docelową: w planowanej okazji uczestnik wykonuje próbę, a oprogramowanie rozpoznaje kwalifikowany błąd na podstawie uprzednio ustalonej reguły. Kontekst C=1 umożliwia cofnięcie skutku błędu, C=0 nie; w obu przypadkach wspólna próba oceny pozostaje identyczna i osiągalna. Kolejność kontekstów ustalić przed sesją w zrównoważonych blokach (roboczo 10 okazji każdego kontekstu na sesję); nie zakładać równej liczby faktycznych epizodów. Kontekst i I rejestrować przed A. Kandydat zadania: ekranowa klasyfikacja symboli według jawnej reguły (np. kształt, dwie odpowiedzi klawiszowe). W próbie wprowadzającej kwalifikowany błąd to zarejestrowany wybór niezgodny z regułą, nie sam brak odpowiedzi, błąd urządzenia ani upływ czasu. W C=1 błędny żeton można cofnąć i poprawić w etapie przejścia po wspólnej ocenie, w C=0 żeton pozostaje niezmienny; oba konteksty mają identyczny dostęp do pięciu nowych symboli. Korekta żetonu nie jest częścią wyniku, nie zabiera czasu oceny, a etap przejścia ma ten sam budżet czasu. Stan żetonu jest znany przed A i wyświetlany neutralnie, bez kary lub komentarza oceniającego. Obie strategie dotyczą następnej próby, nie możliwości zmiany żetonu. Offline i w zatwierdzonym pilotażu sprawdzić zrozumienie naprawialności, zgodność reguły, liczbę odpowiedzi, czytelność, czas, trudność i równoważność informacji. Nie nazywać zadania zwalidowanym. Kolejność 10+10 planowanych kontekstów ustalić w pięciu blokach po cztery (2+2 w losowej kolejności, ziarno odrębne od A); plan kontekstu nie gwarantuje dostępności ani nie identyfikuje efektu C warunkowo względem I. Kandydacki budżet 45 min: instruktaż i ćwiczenia 8 min, 20 okazji po maksymalnie 60 s (15 s próba wprowadzająca, 30 s okno, 15 s przejście), cztery przerwy po 2 min, debriefing 5 min, rezerwa 4 min. Dodatkowe przerwy mają pierwszeństwo; przy wyczerpaniu czasu pomijać niewykonane okazje, bez przyspieszania lub przedłużania sesji. Jeżeli nie ma błędu, jedna z podpowiedzi jest niewykonalna, trwa okno pomiarowe albo przerwa, zapisać I=0 oraz przyczynę, bez losowania. Każda zaplanowana okazja ma unikalny identyfikator; niewykonane okazje oznaczyć osobno, nie imputować I ani wyniku. Rejestr musi umożliwiać ocenę wpływu rezygnacji na rozkład dostępności.
+
+    Przy I=1 lokalny generator losowy przydziela A z p=0,5, zapisuje przydział i czas atomowo, przed prezentacją. Kandydackie komunikaty do kalibracji: A=0 „Zatrzymaj się na chwilę. Przygotuj się do kolejnej próby.”; A=1 „Zmień sposób następnego działania. Przygotuj się do kolejnej próby.” Wspólna reguła zadania widoczna jednakowo; komunikaty nie zdradzają poprawnej odpowiedzi. Nie wymuszać wykonania strategii. Wspólna blokada odpowiedzi 5 s; po niej identyczny harmonogram oceny (kandydat: pięć 5-sekundowych okazji kończących się w t0+10, 15, 20, 25, 30 s). Ocenić trzy kolejne poprawne odpowiedzi zarejestrowane w terminie. Każda okazja jest lewostronnie domknięta i prawostronnie otwarta, ostatnia obejmuje t0+30 s; liczy się pierwsza dopuszczalna odpowiedź po pokazaniu symbolu, wielokrotne naciśnięcia nie zwiększają licznika. Błędna lub nieudzielona odpowiedź przy działającym pomiarze resetuje licznik; nie zaliczać spóźnionej odpowiedzi do kolejnego symbolu. STOP ma pierwszeństwo przy nierozstrzygalnej kolejności. Po sukcesie zachować pełny rejestr bezpieczeństwa do końca okna; nie przedłużać okna ani nie randomizować wcześniej. Zegary monotoniczne i znaczniki dostarczenia, odpowiedzi i zatrzymania; rozbieżności techniczne oznaczać, nie odtwarzać fikcyjnych czasów. Po sesji neutralny debriefing, kontrola samopoczucia i informacja o kontakcie do zespołu. Nie przekazywać indywidualnej interpretacji klinicznej.
+
+    ### Bezpieczeństwo i zdarzenia po przydziale
+
+    Uczestnik może zatrzymać zadanie bez podania przyczyny i bez negatywnych konsekwencji. Kandydacki przycisk STOP i sygnał słowny muszą zatrzymać prezentację, losowania i odpowiedzi. Na każdą prośbę o przerwę, wyraźny dyskomfort, utratę zdolności rozumienia instrukcji lub nieprawidłowość techniczną reaguje prowadzący: przerwanie bodźców, bezpieczna przerwa, ocena przez kompetentną osobę, odnotowanie minimalnych danych. Nie wznawiać bez dobrowolnej zgody i potwierdzenia bezpieczeństwa; STOP natychmiastowy również przy utracie integralności alokacji, awarii blokady lub niekontrolowanych bodźcach. Zawiesić całe badanie przy poważnym lub nieoczekiwanym zdarzeniu potencjalnie związanym z procedurą, powtarzającym się błędzie STOP, utracie danych lub naruszeniu poufności; kierownik dokumentuje incydent, osoba ds. bezpieczeństwa ocenia ryzyko, administrator/IOD ocenia incydent danych, właściwa instytucja otrzymuje zgłoszenie zgodnie z jej procedurą. Wznowienie badania wymaga udokumentowanej decyzji odpowiedzialnych ról i wymaganych zgód, ponownego testu usuniętej usterki oraz aktualizacji dokumentów; nie wystarcza sam restart aplikacji. Przy poważnych objawach zakończyć sesję i postępować zgodnie z zatwierdzoną procedurą pomocy, w razie nagłego zagrożenia wezwać odpowiednie służby. Nie ustalać diagnozy ani leczenia w badaniu. Kandydacki monitoring: krótka dobrowolna samoocena dyskomfortu przed sesją, między blokami i po sesji (0–10); prośba o stop ma pierwszeństwo, nie stosować progu jako automatycznego pozwolenia na kontynuację. Progi i eskalację zatwierdzi osoba odpowiedzialna za bezpieczeństwo i właściwa instytucja.
+
+    Klasyfikacja po randomizacji: sukces udokumentowany przed zatrzymaniem pozostaje Y=1 dla wyniku behawioralnego, ale zdarzenie bezpieczeństwa jest zawsze raportowane osobno; kompletne ważne okno bez sukcesu to Y=0. Awaria pomiaru bez rozpoznanego sukcesu to brak dobrze zdefiniowanego wyniku tylko wtedy, gdy zadanie i możliwość powrotu faktycznie pozostawały zachowane. Gdy zatrzymanie uniemożliwia dalsze wykonanie zadania, oznaczyć TRUNCATED, a nie zwykły brak MAR lub niepowodzenie głównego wyniku. Nie warunkować analizy na osobach, które tolerowały interwencję. Pierwotnie zaproponowano odrębny kompozyt sukcesu bez przerwania bezpieczeństwa do 30 s: 1 dla udokumentowanego powrotu bez przerwania, 0 dla udokumentowanego STOP niezależnie od Y lub znanego Y=0, brak w pozostałych przypadkach nieustalonych. Jest to inny estymand niż historyczne H1 dla Y; przyszłe H1 dla W określa rewizja T04 poniżej, nadal bez kwalifikacji i zatwierdzenia. Jeżeli ryzyko TRUNCATED nie jest rozwiązane dla głównego estymandu, bramka badania pozostaje NO-GO. Nie stosować do TRUNCATED automatycznej imputacji MAR ani estymacji efektu w wyselekcjonowanych obserwacjach. Raportować przerwania, dyskomfort i rezygnację według C,A z mianownikami i niepewnością, bez twierdzeń o bezpieczeństwie z małej próby.
+
+    ### Klasyfikacja zdarzeń i reguły decyzji
+
+    Rejestrować odrębnie status okazji, status wyniku głównego, przyczynę zdarzenia i status bezpieczeństwa w pełnym oknie. Poniższe przypadki są specyfikacją testów offline, nie wykonanymi testami. STOP oznacza udokumentowane przerwanie bezpieczeństwa, w tym prośbę o stop bez podania przyczyny (konserwatywnie dla kompozytu). Awaria wyłącznie techniczna nie jest automatycznie STOP bezpieczeństwa; prowadzący może ją zaklasyfikować również jako zagrożenie.
+
+    | Przypadek | I / A | Y | Kompozyt |
+    | --- | --- | --- | --- |
+    | Niewykonana okazja przed próbą, np. po wycofaniu | nieobserwowane / brak | nie dotyczy | nie dotyczy |
+    | Próba wykonana, niedostępność przed alokacją | 0 / brak | nie dotyczy | nie dotyczy |
+    | Sukces, pełne okno bez STOP | 1 / zapisane | 1 | 1 |
+    | Pełne ważne okno bez sukcesu | 1 / zapisane | 0 | 0 |
+    | Sukces udokumentowany przed STOP | 1 / zapisane | 1 | 0 |
+    | STOP przed sukcesem, dalsze wykonanie niemożliwe | 1 / zapisane | TRUNCATED | 0 |
+    | Utrata zapisu przy zachowanej możliwości powrotu, sukces nieznany, brak STOP | 1 / zapisane | MISSING | MISSING |
+    | Awaria uniemożliwia dalsze wykonanie przed sukcesem, bez STOP bezpieczeństwa | 1 / zapisane | TRUNCATED | MISSING |
+    | Sukces udokumentowany, bezpieczeństwo do końca okna nieznane | 1 / zapisane | 1 | MISSING |
+    | STOP po luce uniemożliwiającej rozstrzygnięcie wcześniejszego sukcesu | 1 / zapisane | TRUNCATED_AMBIGUOUS | 0 |
+    | Przydział zapisany, podpowiedź niedostarczona | 1 / zapisane | według powyższych reguł | według statusu |
+    | Nie można potwierdzić zapisu przydziału | kwalifikacja znana, A nieznane | nie imputować A; incydent integralności, zawieszenie | nieestymowalne |
+
+    Kompozyt: udokumentowany STOP zawsze daje 0 niezależnie od Y; znane Y=0 również daje 0; Y=1 i potwierdzony brak STOP daje 1, pozostałe przypadki MISSING. TRUNCATED_AMBIGUOUS zachowuje oba znaczniki luki i zatrzymania; nie stosować MAR automatycznie. Nie wydawać rozstrzygnięcia H1 przed kwalifikacją i zatwierdzeniem estymandu W. Granice skrajnych uzupełnień dotyczą tylko brakujących dobrze zdefiniowanych wyników. Niewykonane okazje służą ocenie selekcji i rezygnacji; przed badaniem ustalić strategię dla nieobserwowanej dostępności, bez imputowania losowania.
+
+    ### Zgoda, role i dane
+
+    Przed kontaktem z ludźmi zatwierdzić informację i formularz zgody w zrozumiałym języku: cel, losowy przydział, czynności, czas, ryzyko dyskomfortu, brak obietnicy terapii, dobrowolność, wycofanie, kontakt, zasady wynagrodzenia jeśli dotyczy, wykorzystanie danych i ograniczenia usunięcia po nieodwracalnej anonimizacji. Nie utożsamiać zgody na udział z podstawą przetwarzania danych. Wyznaczyć kierownika badania, prowadzącego, odpowiedzialnego za bezpieczeństwo, administratora danych i uprawnionych analityków; przypisania personalne poza właścicielem naukowym pozostają niezatwierdzone. Kierownik odpowiada za wersje, kwalifikację i zawieszenie; prowadzący za instruktaż, STOP i log; osoba ds. bezpieczeństwa za ocenę ryzyka i zgodę na wznowienie; administrator ustala cele, podstawy i retencję, IOD doradza i monitoruje; analityk dostaje tylko pseudonimizowany zakres, bez klucza. Właściwa komisja/instytucja rozstrzyga wymagane zgody. Ról tych nie uznaje się za obsadzone. Wycofanie z czynności jest natychmiastowe i bezwarunkowe; wycofanie zgody na przetwarzanie (jeśli stanowi podstawę) oraz żądania dostępu, ograniczenia i usunięcia są odrębnymi procedurami administratora, z informacją o ograniczeniach prawnych. Usunięcie klucza nie dowodzi anonimizacji; wymagana ocena identyfikowalności również z danych pośrednich i kopii. Unikać zależności oceniający–student i przymusu; ewentualne korzyści nie zależą od ukończenia wszystkich prób.
+
+    Minimalny zakres: pseudonim, niezbędne dane kwalifikacyjne, sesja, numer i czas względny okazji, C,I,A,p, wersja zadania, wykonanie, wynik i status jakości/bezpieczeństwa. Nie zbierać EEG, wideo, dźwięku ani danych urządzenia niezwiązanych z wynikiem w tym wariancie. Dane kontaktowe, zgody i klucz identyfikacyjny oddzielić od danych analitycznych, z odrębnymi uprawnieniami. Szyfrowanie transmisji i przechowywania, kopie zapasowe, rejestr dostępu i incydentów, zakaz danych jednostkowych w publicznym GitHub, kontrola ryzyka ponownej identyfikacji przed udostępnieniem agregatów. Kandydacka retencja: dane kontaktowe i klucz do końca zatwierdzonego okresu wycofania po ostatniej sesji (roboczo 30 dni), pseudonimizowane dane analityczne 5 lat od zakończenia projektu; zgody według zatwierdzonych obowiązków instytucji. Terminy, sposób usuwania kopii, obsługa praw osób i podstawa prawna wymagają decyzji administratora/IOD; nie obiecywać automatycznego usunięcia danych wbrew obowiązkom prawnym. Pseudonimizacja nie oznacza anonimizacji. Punkty odniesienia: [RODO](https://eur-lex.europa.eu/eli/reg/2016/679/oj), w szczególności art. 5, 6, 9, 32, 89; [Deklaracja Helsińska WMA 2024](https://www.wma.net/policies-post/wma-declaration-of-helsinki/) jako standard odniesienia badań medycznych, bez przesądzania kwalifikacji prawnej tego projektu.
+
+    ### Raport wykonalności i rejestr bramek P07
+
+    | Bramka | Wymagany dowód | Stan |
+    | --- | --- | --- |
+    | G1 naukowa | G1a przed pilotażem: zatwierdzony cel, populacja, operacjonalizacja, zakres i uzasadnienie N pilotażu, plan analizy i ryzyk. G1b przed pełnym badaniem: kalibracja G7, uzasadnione N i T, pełna symulacja mocy/pokrycia, zamrożony plan | NOT_VERIFIED |
+    | G2 pomiar | G2a przed pilotażem: testy offline zdarzeń, równe okazje, zegar, randomizacja, STOP, utrata danych. G2b po G7: walidacja tolerancji, równoważności i jakości pomiaru według zatwierdzonych kryteriów | NOT_VERIFIED |
+    | G3 etyka | Decyzja właściwej komisji/instytucji o wymaganej ścieżce i faktyczne zatwierdzenie, jeśli wymagane; #45; dokumenty uczestnika | NOT_VERIFIED |
+    | G4 prywatność | Zatwierdzone role, podstawy art. 6 i 9, retencja, uprawnienia, ocena potrzeby DPIA i decyzja IOD/administratora | NOT_VERIFIED |
+    | G5 bezpieczeństwo | Wyznaczona osoba, instrukcja STOP i eskalacji, postępowanie przy TRUNCATED, procedura incydentów i zawieszenia | NOT_VERIFIED |
+    | G6 infrastruktura | Kwalifikacja stanowiska ST-07 lub zatwierdzonego zamiennika, wersje oprogramowania i test odtwarzania logów | NOT_VERIFIED |
+    | G7 pilotaż | Odrębna zgoda po G1a, G2a i G3–G6 w zakresie pilotażu, ocena tolerancji, porównywalności okazji, dostępności obu kontekstów, braków i obciążenia; decyzja o poprawkach | NOT_RUN |
+
+    Przed pilotażem dopuszcza się wyłącznie testy offline na syntetycznych zdarzeniach. Kryteria techniczne do przyjęcia: wszystkie kontrolowane przypadki poprawnie sklasyfikowane, brak nakładających się randomizacji, zgodność logów z przydziałem, brak bodźców po STOP, jawne odróżnienie niepełnego pomiaru od TRUNCATED. Pilotaż służy wyłącznie ocenie wykonalności i jakości, bez rozstrzygania H1. Jeśli przewiduje epizody randomizowane, wymaga uprzednio zatwierdzonego postępowania przy TRUNCATED i nie może służyć do potwierdzenia efektu. Sekwencja bez cyklu: offline → G1a/G2a/G3–G6 dla pilotażu → G7 (tylko po odrębnej zgodzie) → G2b/G1b i potwierdzenie G3–G6 dla pełnego badania. Brak dowodu którejkolwiek wymaganej bramki oznacza NO-GO odpowiedniej fazy. Przed pełnym badaniem wymagane są zaakceptowane progi jakości i dostępności oraz ponowna ocena mocy po kalibracji; nie wyznaczać progu na podstawie efektów w danych właściwych. T03 modeluje losowy kontekst zależny od historii i ciągły carryover, nie dwie sesje ze zrównoważonym planem 2+2 i odstępem dni. Przed ustaleniem N dla T04 wymagana symulacja zgodna z planem: odrębne bloki, reset lub częściowe zachowanie stanu po przerwie, rezygnacja i nieodbyte okazje, oba konteksty z różną dostępnością. Porównać scenariusze resetu i utrzymania stanu; nie utożsamiać dotychczasowych wyników T03 z walidacją protokołu. T05 może używać dotychczasowego DGP wyłącznie jako syntetycznego scenariusza, nie jako dowodu mocy. Rejestr decyzji zawiera bramkę, rolę decydenta, datę, wersję protokołu, status i identyfikator dowodu w zatwierdzonym miejscu. Obecnie brak dowodów formalnych zgód; numer decyzji, daty i osoby zatwierdzające pozostają nieustalone. Nie publikować poufnych dokumentów ani identyfikatorów uczestników. Wykonalność dokumentacyjna: GO warunkowe; wykonalność empiryczna: NO-GO. T05 może analizować syntetyczne dane po odbiorze T04, nie ludzi.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-regulation-mobile`** (`APP-ARC-02`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Decyzja o przyszłym estymandzie empirycznym
+    Rewizja projektowa T04 (2026-12-14), zgodnie z decyzją z 13 XII: głównym wynikiem przyszłego MRT jest W, sukces bez STOP bezpieczeństwa do 30 s. Dotychczasowy Y pozostaje wynikiem behawioralnym i punktem odniesienia historycznych symulacji T03/T05; żadna z nich nie jest walidacją W.
+
+    W=0 przy udokumentowanym STOP w oknie (także po sukcesie) lub znanym Y=0; W=1 tylko przy Y=1 i potwierdzonym braku STOP do końca okna; w pozostałych przypadkach W jest nieobserwowany. Przy nierozstrzygalnej kolejności STOP ma pierwszeństwo. Epizody z I=0 i niewykonane okazje nie mają W; nie kodować ich jako porażek. Niedostarczenie podpowiedzi przy znanym A nie wyklucza epizodu. Nieznane A stanowi incydent integralności, nie zwykły brak W.
+
+    Estymand prospektywny: Delta_c(W) = E[sum_t I_it 1(C_it=c) (W_it(1)-W_it(0))] / E[sum_t I_it 1(C_it=c)] przy referencyjnej historii MRT. theta(W) = Delta_1(W) - Delta_0(W). H1: theta(W)>0 oraz Delta_1(W)>0; oba dolne końce dwustronnych 95% CI muszą przekraczać zero. Wynik nie dowodzi klinicznego bezpieczeństwa, a efekt C nie jest efektem przyczynowym manipulacji kontekstem. Zdarzenia STOP i Y raportować odrębnie, z rozróżnieniem Y niezdefiniowanego i brakującego; nie analizować Y wyłącznie wśród tolerujących przydział jako efektu przyczynowego.
+
+    Awaria samego logowania bez STOP może pozostawić W dobrze zdefiniowane, lecz nieobserwowane. Awaria uniemożliwiająca wykonanie zadania bez STOP i bez znanego wyniku to odrębne zdarzenie techniczne: W nie jest automatycznie zerem. Kandydat identyfikacji dla tego przypadku: hipotetyczny wynik przy sprawnej aparaturze, jawne założenie o możliwości ekstrapolacji z epizodów bez awarii; wymaga decyzji G1/G5. Raportować częstość obu typów awarii według C,A. W analizie wrażliwości podać skrajne granice dla nieznanego binarnego W przy jawnie przyjętym hipotetycznym celu; bez akceptacji tego celu nie rozstrzygać H1, jeśli występuje przerwanie techniczne bez znanego W.
+
+    Dla utraty obserwacji dobrze zdefiniowanego W stosować ilorazowy HT z R/q i bootstrapem osób; q modelować względem historii przed przydziałem, C i A, nie warunkować na obserwowanym STOP w celu wyłączenia jego skutków. Znane W=0 przy STOP wchodzi do analizy z R=1 nawet przy braku Y. Wymagać wsparcia obu ramion, raportować nieestymowalność i wrażliwość MNAR. Koniunkcji H1 nie oceniać przed kwalifikacją. Zaimplementowano [DGP W i testy](analysis/README.md) z odrębnymi ryzykami STOP i sukcesu, utratą logu, dostępnością, rezygnacją i harmonogramem dwóch sesji. Cel hipotetyczny w DGP dotyczy wyłącznie bieżącego okna przy historii referencyjnej generowanej również z awariami. Utajony poprzedni W wpływa na dalszą dostępność nawet po awarii, nie jest obserwowaną historią analityczną. Niezależny rejestr incydentów wykonania to założenie techniczne. Przy nieznanych Y i STOP bez znanego incydentu stosuje się status UNRESOLVED, bez automatycznego MAR. Awaria warunkowana brakiem STOP może powodować informatywną obserwowalność W; prosty q(C,A,x) jest wtedy wyłącznie komparatorem diagnostycznym. Kwalifikacja W pozostaje otwarta. G5, G1 i pozostałe zgody pozostają NOT_VERIFIED; brak randomizowanego pilotażu i nowych wyników.
+  provenance: '# Prospektywny plan T02/T04; rewizja projektowa T04 2026-12-14. Parametry i estymand niezatwierdzone.'
+dependencies:
+  tools:
+  - ref: app-regulation-mobile
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-ADHD-P07/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P07/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P07/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ADHD-P07 — Indywidualny dobór strategii regulacji i skuteczność w kontekście
+
+    [Projekt](article.yaml), [manuskrypt](main.tex). Zależności: [#45](https://github.com/MatPomGit/arc-neuro/issues/45), [MSC-ADHD-P01](../MSC-ADHD-P01/article.yaml). Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P07 | Macierz dowodów i GO/NO-GO | brak | GO |
+    | T02 | Zdefiniować strategie regulacji, kontekst i efekt indywidualny; oddzielić wybór strategii od oceny skuteczności. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
+    | T03 | Zbudować symulator polityk stałych i personalizowanych z kontrolą selekcji i carryover. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
+    | T04 | Opracować warunkowy protokół porównań wewnątrzosobniczych, z bramką etyczną i bezpieczeństwem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | GO historyczne; W PARTIAL |
+    | T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | GO |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Rekrutacja, pomiary i publikacja: osobne zgody.
+
+    ## Ustalenia historyczne (2026-11-30/12-01)
+
+    Historyczne GO koncepcyjne; pierwotna macierz niedostępna, wówczas bez weryfikacji operacjonalizacji, symulacji i nowości.
+
+    ## T01. Macierz dowodów i wykonalności (2026-12-02)
+
+    Podstawa: main `13a51a9e9018313f85d8d7fdb938a6e1acff3009`, HEAD E3 `80c9f1877ce468f0d3a3a9da88751332d777cdcc`. E4 (2 XII 2026): abstrakty i fragmenty PubMed, PMC, wydawcy, Uniwersytet w Hajfie. Zapytania: 40757988 ER SKILLS Astenvald multiple baseline ADHD emotion regulation adolescents session strategy; 41561809 ADHD emotion regulation task self report 176; 42999524 ADHD emotion regulation sex differences 341; 10.1155/cad/1976383 flexible emotion regulation choice children; 34111699 microtrial emotion regulation children externalizing. Brak pełnego logu E2, systematycznej selekcji i RoB. ER-SKILLS: fragmenty wydawcy, bez pełnego tekstu.
+
+    | Źródło | Dowód | Ograniczenie dla P07 |
+    | --- | --- | --- |
+    | Bonanno i Burton (2013), [PMID 26173226](https://pubmed.ncbi.nlm.nih.gov/26173226/) | Elastyczność: wrażliwość na kontekst, repertuar, reakcja na informację zwrotną. | Model teoretyczny. |
+    | Sheppes i in. (2011), [PMID 21960251](https://pubmed.ncbi.nlm.nih.gov/21960251/) | Manipulacja intensywnością, wybór dystrakcji lub reinterpretacji. | Preferencja nie identyfikuje efektu przydziału. |
+    | Troy i in. (2013), [PMID 24145331](https://pubmed.ncbi.nlm.nih.gov/24145331/) | N=170, reinterpretacja, kontrolowalność stresora i depresja. | Związki obserwacyjne, inny wynik i strategie. |
+    | Haines i in. (2016), [PMID 27738099](https://pubmed.ncbi.nlm.nih.gov/27738099/) | EMA, 74 zdrowe osoby, 10 pomiarów dziennie przez tydzień; dopasowanie strategii do sytuacji. | Nie randomizowano strategii. |
+    | Adolescents ER context (2022), [PMID 34459061](https://pubmed.ncbi.nlm.nih.gov/34459061/) | EMA, 178 adolescentów; kontekst, wybór i postrzegana skuteczność. | Samoopis i selekcja strategii. |
+    | ADHD adaptive regulation (2012), [PMID 22354493](https://pubmed.ncbi.nlm.nih.gov/22354493/) | Rzadziej deklarowane strategie problemowe w ADHD. | Częstość nie mierzy efektu przydziału. |
+    | Reappraisal TS/ADHD (2020), [PMID 31855740](https://pubmed.ncbi.nlm.nih.gov/31855740/) | Zadanie komputerowe, 160 dzieci 8–12, 26 z ADHD i 19 z TS+ADHD. | Inna strategia, brak testu naprawialności. |
+    | Liu i in. (2025), [PMID 39821692](https://pubmed.ncbi.nlm.nih.gov/39821692/) | 148 dzieci ADHD i 265 kontroli, 9–16 lat; rzadziej deklarowana reinterpretacja i tłumienie, związki z dysregulacją, fMRI w podpróbie. | Przekrojowe, mediacja nie dowodzi przyczynowości. |
+    | Astenvald i in. (online 2025), [PMID 40757988](https://pubmed.ncbi.nlm.nih.gov/40757988/) | ER-SKILLS: 7 dziewcząt 13–17, wielokrotna linia bazowa; sesja 7: elastyczność wyboru. Poprawa także w baseline; brak jednoznacznego replikowanego efektu ogólnej dysregulacji. | Nie MRT; mała próba. |
+    | Przegląd cyfrowej regulacji ADHD (2025), [DOI](https://doi.org/10.2196/56066) | Przegląd narracyjny interwencji dla adolescentów. | Zalecenia rozwojowe, nie dowód P07. |
+    | EMA ADHD, przegląd (2026), [PMID 42126465](https://pubmed.ncbi.nlm.nih.gov/42126465/) | Dynamiczna dysregulacja, zgodność 60–99%. | Nie przenosić zgodności na własny protokół ani utożsamiać EMA z MRT. |
+    | Rauschenberg i in. (2026), [DOI](https://doi.org/10.1038/s41398-026-04475-8), [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13615972/) | MRT AI4U, N=49, średni wiek 20,6; ML vs losowy dobór. Odporność psychiczna B=0,147 (95% CI 0,004–0,290), brak dowodu korzyści dla afektu. | Bliski precedens personalizacji; nie specyficzne ADHD ani wynik zadaniowy. Niekontrolowane zmiany przed i po nie są przyczynowe. |
+    | Klasnja i in. (2015), [PMID 26651463](https://pubmed.ncbi.nlm.nih.gov/26651463/); Boruvka i in. (2018), [PMID 30467446](https://pubmed.ncbi.nlm.nih.gov/30467446/) | MRT, moderacja efektów bliskich; ważona centrowana regresja. | Nie gwarantuje identyfikacji efektu jednostkowego ani wartości polityki. |
+    | Astenvald i in. (2026), [PMID 41561809](https://pubmed.ncbi.nlm.nih.gov/41561809/) | N=176, 10–17 lat; samoopis n=94 (13–17). Rzadsze strategie adaptacyjne w obu pomiarach ADHD. | Użycie nie jest skutecznością. |
+    | Różnice płci (2026), [PMID 42999524](https://pubmed.ncbi.nlm.nih.gov/42999524/) | N=341, 10–12 lat; eksploracyjna interakcja ADHD × płeć dla akceptacji. | Nie efekt randomizowanego doboru. |
+    | Enav i in. (2026), [DOI](https://doi.org/10.1155/cad/1976383) | N=30 walidacja bodźców, N=58 wybór reinterpretacji przy niższej i dystrakcji przy wyższej intensywności (10–12 lat). | Wybór, nie efekt przydziału. |
+    | te Brinke i in. (2021), [PMID 34111699](https://pubmed.ncbi.nlm.nih.gov/34111699/) | N=108, mikrotrial modułów; poprawa deklarowanych strategii, większy spadek problemów eksternalizacyjnych w kontroli; brak efektu kolejności. | Nie chwilowe MRT ani próba ADHD. |
+    | Binary causal excursion effects, [PMC8494142](https://pmc.ncbi.nlm.nih.gov/articles/PMC8494142/) | Metody MRT dla wyniku binarnego. | Skala ilorazowa nie jest skalą różnicy ryzyka; zachować kontrast H1. |
+
+    Odrębność na [HEAD E3](https://github.com/MatPomGit/arc-neuro/tree/80c9f1877ce468f0d3a3a9da88751332d777cdcc/manuscripts): P01 (sections/07a_estimand_robustness.tex, ROADMAP.md) ocenia interwencję Signal Gate i recovery, z osobnym wynikiem zewnętrznym; P07 moderację przydziału i wartość polityki. P02 (article.yaml) ocenia inkrement mimiki, P05 jakość EEG, P06 predykcję (Brier). Predykcja nie dowodzi korzyści decyzji; wspólna próba nie jest replikacją. P01 T01 REVIEW_PENDING; recovery niezweryfikowane. P07: właściciel lokalny, project_id null, populacja i N nieustalone; study.md vs main.tex ujednolicić w T02.
+
+    Kandydacka luka: różnica efektów przydziału podpowiedzi zmiany działania względem pauzy na prawdopodobieństwo powrotu w 30 s między kontekstami naprawialnym i nienaprawialnym. Naprawialność przed alokacją, obie strategie wykonalne i powrót do wspólnego celu możliwy w obu kontekstach. Wspólne t0 i równe okna oceny; pauza nie może mechanicznie skracać czasu powrotu. Odróżnić brak powrotu, brak pomiaru i przerwanie bezpieczeństwa. Pauza nie jest reinterpretacją, recovery nie jest kliniczną regulacją emocji.
+
+    T02 (2 XII): [definicje](article.yaml), [plan formalny](article.yaml), [estymand i analiza](main.tex). MRT, p=0,5 proponowane; wspólne t0, 30 s; różnica ryzyka, bootstrap osób, braki, efekty indywidualne i niezależna ocena polityk. E4: F01–F05, iloraz celu, koniunkcja H1, reset sekwencji, R/q i granice theta, osobne oceny polityki, MCSE. E5: odbiór naukowy T02 GO; T03 odblokowano. W T04 rozstrzygnąć definicję wyniku po przerwaniu bezpieczeństwa.
+
+    E5 T02 GO. CI osobno. NO-GO: ludzie, klinika, pierwszeństwo, publikacja, wdrożenie. #45 otwarte; ST-07 NOT_VERIFIED; app-regulation-mobile opcjonalna, lib-adapt i lib-events planowane; nie blokują projektu analizy offline. T01 GO; IDEA/DEFER bez zmian.
+
+    T03 GO E5: [kod](analysis/simulate.py), [config](analysis/config.json), [test E4](results/REVIEW_SMOKE.md). E5: 16/16, 80 replikacji, 576 pól i SVG identyczne; 22 scenariusze. Pełny NOT_RUN. T04 GO E5: [protokół/G1–G7](article.yaml), F01–F06; zgody brak, NO-GO empiryczne. T05 GO E5: [wyniki](results/T05_REVIEW.md), 25/25, 700+280; 6 replik, 510 pól identycznych. EB nieskalibrowane. T06 E5 [audyt](results/T06_AUDIT.md): F01–F05, PDF 9 str., 25/25 PASS; BLOCKED (decyzja właściciela).
+
+    T04 14 XII: H1 dla W (sukces bez STOP), [protokół](article.yaml), [plan](article.yaml), szkic 0.6.0. [DGP W i testy](analysis/README.md): 15/15 PASS E4 (F01–F05). Y bez zmian. Kwalifikacja W, G1/G5 otwarte; NO-GO empiryczne. T06: decyzja właściciela.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T06; heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-ADHD-P07
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Skuteczność indywidualnego doboru strategii w różnych kontekstach, niezależna ocena. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Journal of Attention Disorders](https://journals.sagepub.com/home/jad). Warunek: wkład dotyczący uwagi lub ADHD, odpowiednia populacja i zwalidowany pomiar.
+    2. [Cognition and Emotion](https://www.tandfonline.com/journals/pcem20/about-this-journal). Warunek: jasny mechanizm powiązania emocji z procesami poznawczymi.
+    3. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ADHD-P07
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ADHD-P07). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-02: T02, szkic 0.2.0
+
+  Zdefiniowano projekt MRT, kontekst, przydział, wynik 30 s, estymand różnicy ryzyka, braki danych, heterogeniczność i ocenę polityki. Oznaczenie 0.x odzwierciedla niezatwierdzony szkic zgodnie ze standardem ARC; historyczne oznaczenie 1.0.0 pozostaje w Git. Parametry robocze, brak zamrożenia i danych empirycznych; IDEA/DEFER bez zmian.
+
+  ## 2026-12-02: T02, szkic 0.2.1
+
+  F01–F05: ilorazowy cel i estymacja, reguła koniunkcji H1, kryterium powrotu, obsługa braków, rozdzielona ocena polityk i wymagania symulacji. Parametry pozostają robocze.
+
+  ## 2026-12-02: T02, szkic 0.2.2
+
+  Odbiór naukowy F01–F05. Poprawiono autorstwo i pełne metadane Cohn i in. (2023), dodano odrębną pracę Qian i in. (2021). Rozróżniono brak pomiaru od wyniku niezdefiniowanego po przerwaniu bezpieczeństwa. GO wyłącznie dla T03 syntetycznego, bez zamrożenia protokołu i bez zgód empirycznych.
+
+  ## 2026-12-02: T04, szkic 0.3.0
+
+  Warunkowy protokół dorosłych z ADHD, robocze dwie sesje po 20 okazji, procedura kwalifikacji, STOP, TRUNCATED, pomocniczy kompozyt, ochrona danych i rejestr G1–G7. Zgody, populacja i N niezatwierdzone, brak realizacji empirycznej. T04 REVIEW_PENDING.
+
+  ## 2026-12-02: T04, szkic 0.3.1
+
+  F01–F06: rozdzielenie bramek przed i po pilotażu, konkret zadania i harmonogram, tabela zdarzeń i kompozyt, wymagania DGP, role, wycofanie i zawieszenie, spójność planu i własności. Parametry robocze, zgody niepotwierdzone, brak realizacji empirycznej.
+
+  ## 2026-12-02: T04, szkic 0.3.2
+
+  Odbiór dokumentacyjny F01–F06; usunięto identyfikator repozytorium z LaTeX (regresja test_manuscript_tex), zachowano własność w paper.json. Uściślono pilotaż i klasyfikację luk. GO dokumentacyjne T04, T05 tylko syntetycznie, zgody NOT_VERIFIED; CI odrębnie.
+
+  ## 2026-12-02: T05, szkic 0.4.0
+
+  Model logistyczny z losowym interceptem i nachyleniem, zrównoważone sesje, rezygnacja, reset, wstępna analiza 15×10 replikacji, 21 testów lokalnych. Wyniki syntetyczne, bez ustalenia N i walidacji klinicznej; REVIEW_PENDING.
+
+  ## 2026-12-02: T05, szkic 0.4.1
+
+  F01–F06: 700 replikacji, 280 dodatkowych dopasowań, przedziały EB i pokrycie, wrażliwość, komparator populacyjny, diagnostyka i eksport. Niewystarczające pokrycie EB; brak walidacji klinicznej i mocy. T05 REVIEW_PENDING.
+
+  ## 2026-12-02: T05, odbiór E5
+
+  GO dla analizy syntetycznej F01–F06. Zgodność blobów, manifestu, wyciągu CSV i ponowne 25/25 testów; sześć dopasowań odtworzono, 510 pól identycznych. Niskie pokrycie EB, brak pełnej analizy mocy i zgód. Wersja manuskryptu 0.4.1 bez zmian. T06 READY do redakcji i audytu, bez autoryzacji publikacji.
+
+  ## 2026-12-02: T06, szkic 0.5.0
+
+  Redakcja, rozdzielenie prospektywnego MRT od T03/T05, pełniejszy opis DGP i modelu, wyniki, dwie tabele i wykres TikZ, dyskusja, osiem DOI. Lokalna kompilacja 8 stron i kontrola wizualna; audyt w results/T06_AUDIT.md. H1 zachowana, brak zgód i walidacji; REVIEW_PENDING, decyzja właściciela wymagana.
+
+  ## 2026-12-02: T06, szkic 0.5.1
+
+  F01–F05: harmonogram odpowiedzi, równanie OPE, parametry DGP i optymalizacji, wyniki wrażliwości i MCSE, proporcjonalna oś SD, terminologia i zapis APA. Lokalna kompilacja 9 stron, bez błędów; dane, kod i H1 bez zmian. REVIEW_PENDING, decyzja właściciela nadal wymagana.
+
+  ## 2026-12-02: T06, odbiór E5
+
+  F01–F05 PASS redakcyjnie; ponowna kompilacja 9 stron, 25/25 testów, 35/35 wartości nowej tabeli zgodnych. T06 BLOCKED do decyzji właściciela naukowego. Wersja 0.5.1 i status IDEA/DEFER bez zmian; CI odrębne, brak autoryzacji publikacji i badania.

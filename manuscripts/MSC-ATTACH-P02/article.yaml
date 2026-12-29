@@ -1,0 +1,284 @@
+schema_version: 1
+metadata:
+  id: MSC-ATTACH-P02
+  title: Identyfikowalność mechanizmów regulacji relacyjnej
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ATTACH-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ATTACH-P02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ATTACH-P02 — Identyfikowalność mechanizmów regulacji relacyjnej
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `METHODS_DRAFT`.
+
+  Pełny manuskrypt obliczeniowy w `main.tex`, z wynikami rozwojowymi symulacji, tabelami i wykresami. [Specyfikacja analizy](COMPUTATIONAL_ANALYSIS_SPEC.md), [bramki inferencji](PRECISION_AND_INFERENCE_GATES.md), [protokół symulacyjny](simulation_protocol.yaml). Wyniki nie stanowią dowodu empirycznego u ludzi.
+
+  [Manuskrypt lub szkic](main.tex) · [Karta badania](article.yaml) · [Metadane](article.yaml).
+
+  Historyczne opracowania metodologiczne: [audyt inferencji](INFERENCE_AUDIT_2026-10-09.md), [kalibracja przedziałów](INTERVAL_CALIBRATION_2026-10-08.md), [przegląd metodologiczny](METHODOLOGICAL_REVIEW.md). Dokumenty nie potwierdzają ponownego wykonania symulacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ATTACH-P02
+    study_type: simulation
+    research_question: Under which observation conditions can a known dynamical generator be recovered from feedback-regulated action trajectories, and when are competing models practically observationally equivalent?
+    hypotheses: []
+    design:
+      type: Simulation across P/PI/PID, context-only and autoregressive generators, with required ARX/state-space, nonlinear saturation and regime-switching extensions. Vary length, observation interval, measurement noise, missingness, feedback strength and clipping. Contiguous 60/20/20 development split; causal history crosses boundaries.
+      unit_of_analysis: Independently generated trajectory (current simulation_protocol.yaml confirmatory design). Independent fit/validation/final seed triads are a separate development calibration and candidate extension; final replication unit awaits protocol revision and freeze.
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Generating-family recovery probability
+        unit: proportion of attempted independent trajectories under current protocol
+        definition: Nominal family recovery with failures counted as unsuccessful; effective-order recovery reported separately. For the independent-role development benchmark, report recovery per attempted seed triad, not per trajectory; no change to the authoritative confirmatory design.
+      secondary: []
+    analysis:
+      methods:
+      - 'Primary: nominal generating-family recovery in the full candidate set. Paired final-test loss difference and practical equivalence are key complementary estimands; nested subset and trajectory near-tie probability are supporting analyses. Confirmatory numerical decisions remain prospective.'
+      - Practical-equivalence tolerance, interval method, multiplicity and tie rules pending prospective freeze. Fit failures and Monte Carlo uncertainty retained; validation-only competitor selection.
+      - One-step conditional prediction given observed history, no future-dependent preprocessing; recursive multistep rollout not implemented.
+      - Intermediate six-cell calibration (10,200 attempted triads) is development evidence only; no interval method qualified. Retain all failed attempts, use conditional paired-loss estimates E[RMSE(known generator) minus RMSE(best non-generator chosen on validation) given valid pair] with explicit denominators; calibration does not estimate nominal recovery. Fixed larger calibration retains six cells, 4600 reference (maximum intermediate-pilot proxy 4535) and 800 x 20 calibration attempts per cell; 999 bootstrap draws and independent seed registry; NOT_RUN.
+      validation: Existing contiguous design structure is partially frozen; any adoption of independent roles for the final benchmark requires explicit prospective protocol reconciliation and freeze. Numerical grid and confirmatory equivalence rules pending. Prior stress test is motivation only; no human mechanism claims. Require configuration hash, source commit, environment and output checksums.
+  description: |
+    # MSC-ATTACH-P02 — Identyfikowalność mechanizmów regulacji relacyjnej
+
+    **Program:** `arc-neuro` · **obszar:** `social` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `METHODS_DRAFT`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Identyfikowalność modeli dynamiki regulacji w syntetycznych trajektoriach.
+
+    - **Proponowany wynik główny:** Odsetek odzyskanych nominalnych rodzin na wszystkich rozpoczętych niezależnych trajektoriach według aktualnego simulation_protocol.yaml. Odrębny rozwojowy benchmark odzyskania może liczyć każdą triadę, niepowodzenie jako brak odzyskania; aktualna kalibracja fit/validation/test mierzy wyłącznie warunkowy kontrast końcowego RMSE znanego generatora minus najlepszego konkurenta wybranego na walidacji przy poprawnej parze. Wybór jednostki dla finalnego rozszerzenia wymaga prospektywnej rewizji i zamrożenia protokołu.
+    - **Zakres i odrębność:** Samodzielna praca symulacyjna o identyfikowalności; nie wnioskuje o mechanizmach psychologicznych ani nie wymaga uczestników.
+    - **Metodologia:** generator i ciągły podział 60/20/20 zgodnie z aktualnym simulation_protocol.yaml; odrębne role fit/validation/test z niezależnymi trajektoriami zastosowano w rozwojowym rozszerzeniu i kalibracji, nie w zamrożonym protokole końcowym. Rozliczenie MCSE, niepowodzeń, near-ties i rozkładów strat; zachowane negatywne wyniki kalibracji 10 200 triad. Zrewidowany budżet rozwojowy 4600/800×20/999 na komórkę (123600 triad), NOT_RUN. Pełny plan i dowody w ROADMAP.md; brak kwalifikacji metody CI i zamrożenia protokołu.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: |-
+    # Summary of simulation_protocol.yaml at 8eb4add45455435c195c6103b1c0ffcde7c8febb; source protocol is authoritative.
+    # Partial freezes remain partial; no new hypothesis IDs or data claims.
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ATTACH-P02
+
+    ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności. Nie przyznaje nowych zgód.
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Zdefiniować konkurencyjne mechanizmy, parametry i warunki identyfikowalności strukturalnej. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO dla T02; zob. macierz) |
+    | T02 | Implementować odzyskiwanie parametrów, misspecification, braki i niezależne holdouty z jawnymi seedami. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL (istniejące symulacje rozwojowe i kod kalibracji) |
+    | T03 | Raportować obciążenie, pokrycie, przypadki nierozróżnialności i wyniki negatywne; bez twierdzeń o walidacji ludzkiej. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: T02, uzgodnić pełny rejestr seedów i przeprowadzić [większą kalibrację](CLOSED_LOOP_CALIBRATION_PROTOCOL.md#larger-development-calibration-quantitative-planning-2026-12-24), nadal NOT_RUN. Wykonano niezależny pilot o pośrednim budżecie; szczegóły i niespełnione cele precyzji poniżej. Nie powtarzać archiwalnych sweepów. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
+
+    ### Etap szczegółowy — [simulate] [P0] MSC-ATTACH-P02: M02 parameter recovery and competing mechanisms
+    - [x] Read M02 protocol and identify parameter aliasing, structural identifiability and nuisance assumptions.
+    - [ ] Implement seeded parameter-recovery benchmarks, model misspecification, missingness, and independent holdout checks.
+    - [ ] Report null/negative findings, uncertainty and conditions where mechanisms cannot be distinguished.
+
+    ### Definition of Done
+    Versioned algorithm/seed/configuration, code and tests, complete simulation ledger, reproducibility note; synthetic ≠ human validation.
+
+    ## T01 — macierz identyfikowalności (2026-12-03)
+
+    Zakres: standaryzowany generator M02, nie mechanizm psychologiczny. Źródła: [protokół](simulation_protocol.yaml), [równania](sections/04b_standardized_methods.tex), [definicje](sections/02c_formal_definitions.tex), [implementacja](analysis/controller_identifiability_suite.py). W tabeli `e` to błąd, `I` to leaky integral, `D` to różnica błędu, `a_prev` to poprzednia akcja; wszystkie modele regresyjne mają dodatkowy wyraz wolny.
+
+    | Rodzina | Parametry generatora i regresory | Warunek rozróżnienia / alias |
+    | --- | --- | --- |
+    | Intercept | brak nachyleń; stała | model zerowych nachyleń; nie jest zmierzonym kontekstem |
+    | AR | rho; a_prev | zmienność opóźnionej akcji; rho=0 redukuje do intercept |
+    | P | kP; e | zmienność e; kP=0 redukuje do intercept |
+    | PI | kP, kI; e, I | niezależność e i I po centrowaniu; kI=0 daje P |
+    | PID | kP, kI, kD; e, I, D | pełny rząd po uwzględnieniu stałej; kD=0 daje PI, kI=kD=0 daje P |
+    | ARX | kP, rho; e, a_prev | niezależność e i a_prev po centrowaniu; rho=0 daje P, kP=0 daje AR |
+    | Nonlinear | amplituda; tanh(e/w), w=0.12 znane | zróżnicowane e poza lokalnie liniowym zakresem; amplituda=0 daje intercept; małe e sprzyja przybliżonemu aliasowi z P |
+    | Switching | k+, k-; max(e,0), min(e,0) | obserwacje po obu stronach zera i pełny rząd; k+=k- daje P |
+
+    Dla idealnego warunkowego modelu liniowego z obserwowaną pełną historią, znaną konstrukcją cech i poprawnym równaniem średniej, równość średnich Xθ=Xθ' implikuje θ=θ' wtedy i tylko wtedy, gdy X ma pełny rząd kolumnowy. Równoważność między rodzinami wynika z ich wspólnych podmodeli: przy takich samych stanach początkowych, parametrach plant, innowacjach i regule obserwacji identyczne akcje w każdym kroku dają przez indukcję identyczne trajektorie stanu i obserwacji. Nie można odzyskać unikatowej nominalnej etykiety w tych przypadkach. Pełny rząd macierzy cech obserwowanych nie jest dowodem globalnej identyfikowalności latentnego układu zamkniętego. Przy clippingu regresja OLS nie odtwarza automatycznie latentnych wzmocnień; szum błędu, MCAR, stride, nieobserwowana historia i korelacja cech zmieniają problem. Parametry plant, rozkłady innowacji, leak, szerokość tanh, granica switching i stan początkowy są ustalonymi warunkami generatora, nie estymowanymi parametrami człowieka.
+
+    **Dowody:** [testy idealnego odzyskiwania i redukcji PID](analysis/test_identifiability_suite.py), [archiwum factorial](results/m02_factorial_development/metadata.json) (40 960 prób, development only), [archiwum robustness](results/m02_robustness_development/metadata.json) (8 960 triad, development only), [audyt inferencji](INFERENCE_AUDIT_2026-10-09.md). Odczytano źródła na SHA `f1c77abb66fc5e58d68aad7434ac130a6d1ffece`. Niezależny ilustracyjny test Python na deterministycznych syntetycznych cechach: 8/8 pełnych rzędów (1,2,2,3,4,3,2,3 w kolejności tabeli) i 3/3 redukcji PID→P, switching→P, ARX→P. Jest to kontrola algebraiczna, nie ponowne wykonanie testów repozytorium ani symulacji rozwojowych. Pełne surowe ledgery nie zostały ponownie odtworzone.
+
+    **Decyzja T01: GO** dla syntetycznego T02 w ustalonym modelu warunkowym, z jawnym raportowaniem nieidentyfikowalnych podmodeli i niepewności. **DEFER** dla globalnej identyfikowalności latentnej, pokrycia przedziałów parametrów bez odpowiedniego modelu obserwacji i finalnego potwierdzenia przed zamrożeniem protokołu. **STOP** dla wniosków o mechanizmach ludzkich na podstawie tych symulacji. T02 ma istniejący kod, testy i archiwa rozwojowe; nie powtarzać sweepów. Brakująca praca: niezależny pilot kalibracji zgodnie z [protokołem](CLOSED_LOOP_CALIBRATION_PROTOCOL.md), rozliczenie pokrycia i niepewności oraz bramek [inferencji](PRECISION_AND_INFERENCE_GATES.md). Bez nowych zgód i bez zmiany statusu naukowego.
+
+    Decyzja 2026-12-13: zgodnie z manuskryptem główny estymand to nominal recovery pełnego zbioru modeli na wszystkich próbach (nieudane = brak odzyskania). Paired loss i równoważność jako uzupełniające, podzbiór P/PI/PID i near-tie jako wspierające. Wilson punktowo; bootstrap sparowanych triad wymaga kalibracji. Tolerancja równoważności zależna od jawnej rozdzielczości predykcji, nie od wyników historycznych. Nie zamrażać siatki ani nie powtarzać archiwalnych sweepów.
+
+
+    ## T02 — dowód techniczny CI (2026-12-24)
+
+    Na rewizji `a7a6e2f5827d72950f629c5c98f7ea66f1b57eaa` potwierdzono 8/8 testów kalibracji w [CI](https://github.com/MatPomGit/arc-neuro/actions/runs/51477962300/job/159083379834). Zachowano oryginalne 12 rekordów [diagnostyki](results/m02_calibration_smoke/diagnostics.json) i [metadane](results/m02_calibration_smoke/metadata.json): 144 triady, 0 niepowodzeń, 48/48 poprawnych przedziałów. Git blob SHA-1 zweryfikowany. SHA-256 pliku diagnostics.json, obliczony z dokładnego blobu podczas późniejszego odbioru: `b2f40d3004a97195937f2e5aa2497268b13b00bf821b9d1404a4e82fa6f789b6`. Nie powtarzano obliczeń. Smoke nie stanowi niezależnej kalibracji pokrycia ani podstawy wyboru metody. T02 PARTIAL; niezależny pilot rozwojowy pozostaje do wykonania zgodnie z protokołem. T03 i T04 BLOCKED; bez zamrożenia protokołu, badań ludzi lub publikacji.
+
+    ## T02 — niezależny pilot rozwojowy (2026-12-24)
+
+    Wykonano przewidziany w protokole pilot na dokładnych źródłach `676bd689cbd34cb4c5ddc45b8c24ff62ba05ff87`. Wykorzystano 3 warunki, 2 generatory, po 200 prób wzorcowych i 20 prób kalibracyjnych po 20 triad, oraz 199 replik bootstrapu. Seed 4000000000, rozłączne bloki po 10 milionów w obrębie bieżącego uruchomienia; zakres nie nachodzi na zachowany smoke. Wyniki: [CSV](results/m02_calibration_pilot/closed_loop_coverage.csv), [metadane](results/m02_calibration_pilot/metadata.json). 8/8 testów jednostkowych kalibracji PASS, Python 3.12.16, NumPy 2.3.5 (pierwszy przebieg, niezgodny z lockiem 2.5.5; odtworzenie opisano niżej).
+
+    | Wskaźnik techniczny | Wynik |
+    | --- | ---: |
+    | Próby triad (wzorzec + kalibracja) | 3600 |
+    | Niepowodzenia wzorcowe | 269/1200 |
+    | Niepowodzenia kalibracyjne | 581/2400 |
+    | Poprawne przedziały (3 metody) | 341/360 |
+    | Warunek combined, liczebność wzorca P / PID | 63/200 / 68/200 |
+
+    Mediana szerokości i niepewność wzorca są raportowane osobno dla każdego warunku i metody. Iloraz błędu standardowego wzorca do mediany połowy szerokości przedziału wynosił 0,103–0,376; wzorzec nie jest znaną prawdą. W warunku combined próby z niepowodzeniem zmniejszają liczebność wzorca i prób kalibracyjnych. Pozorna częstość pokrycia jest warunkowa wobec poprawnych przedziałów oraz tego oszacowania wzorca, nie stanowi formalnej kwalifikacji metody. Nie wybierać metody ani epsilon na podstawie tych wyników.
+
+    Odtworzenie w rzeczywistym checkout exact SHA, z NumPy 2.3.5 oraz jednowątkowym BLAS:
+
+    ```bash
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python manuscripts/MSC-ATTACH-P02/analysis/m02_closed_loop_calibration.py --output build/MSC-ATTACH-P02/m02-calibration-pilot --conditions reference heavy_tail combined --generators p pid --reference-n 200 --trials 20 --sample-n 20 --bootstraps 199 --seed 4000000000 --coverage 0.95
+    ```
+
+    Pilot uruchomiono bezpośrednio przez funkcję `calibrate`; parametry i SHA-256 wejść są zapisane w metadanych. Powtórzenie z NumPy 2.5.5: [CSV](results/m02_calibration_pilot_pinned/closed_loop_coverage.csv), [metadane](results/m02_calibration_pilot_pinned/metadata.json). Te same seedy, nie jest to niezależny dowód. Wszystkie liczebności i decyzje kategoryczne identyczne; 122 pola numeryczne różniły się wyłącznie w granicach maksymalnego błędu bezwzględnego 1,610e-15 (tolerancja porównania 1e-12). 51/51 testów analizy PASS przy NumPy 2.5.5, bez oddzielnego przypięcia matplotlib. Zaprojektować większą kalibrację z odpowiednim kryterium błędu Monte Carlo. Nie zmieniono bramek. T02 PARTIAL; T03, T04 BLOCKED. Bez badań ludzi, zamrożenia protokołu, kwalifikacji próby ani publikacji.
+
+    **Projekt zwiększonej kalibracji:** 6 komórek, wspólny budżet 3200 prób wzorca oraz 800 prób ×20; wyliczenia, założenia i kryteria w [protokole](CLOSED_LOOP_CALIBRATION_PROTOCOL.md#larger-development-calibration-quantitative-planning-2026-12-24). NOT_RUN, T02 PARTIAL. Odbiór techniczny [CI 51493580506](https://github.com/MatPomGit/arc-neuro/actions/runs/51493580506): 51/51 testów i kompilacja PDF PASS na HEAD `f0c56e287809248374be30f87f4e4399bb729218` oraz rewizji merge `ba33c71cfb7d65a259818445674debc5e9eeb22d`, bez zmiany bramek.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** modelowanie i identyfikowalność. Bramka wejściowa: T04; warunki identyfikacji, konkurencyjne modele, rzeczywiste symulacje i ograniczenia. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    **Odbiór zgodności z roadmapą (2026-12-24):** T02: przegląd wcześniejszej kalibracji i planu nie wykazał konieczności korekty; pozostaje PARTIAL. Następnie rozłączny większy przebieg kalibracji z ustalonym budżetem i kryterium precyzji Monte Carlo; nie wykonano go. [CI 51503491009](https://github.com/MatPomGit/arc-neuro/actions/runs/51503491009), HEAD `4d516a94e37544dfd7af31006d1249dad1cddcb6`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+
+    ## T02 — niezależny pilot pośredni z 999 próbami bootstrapu (2026-12-24)
+
+    [Wyniki 18 wierszy](results/m02_calibration_pilot_intermediate/closed_loop_coverage.csv) i [metadane](results/m02_calibration_pilot_intermediate/metadata.json) z kodu `1905a9fa5f181c5e0164e5347dd9f1204ddaeeb9`. Przed wykonaniem ustalono 6 komórek, po 500 prób referencyjnych, 60 × 20 prób kalibracyjnych i 999 replik bootstrapu. NumPy 2.5.5, Python 3.12.16, jeden wątek BLAS; 10 200 triad w 96 s. Zakres seedów [60000000000, 63655029998] rozłączny z odczytanym archiwum i planowaną większą kalibracją; pełny historyczny rejestr pozostaje niepotwierdzony.
+
+    Niepowodzenia: 713/3000 prób wzorca oraz 1654/7200 prób kalibracyjnych, wyłącznie warunek combined. 1063/1080 poprawnych przedziałów; po 54–60 na wiersz. Pozorne pokrycie względem oszacowanego wzorca 45,76–96,30%; combined/PID/percentyle 27/59, Wilson 95% [0,337; 0,583]. Stosunek MCSE wzorca do mediany połowy szerokości 0,060–0,300 (4/18 ≤ 0,10), połowa szerokości Wilsona 0,058–0,123 (0/18 ≤ 0,05). Żadna metoda nie jest zakwalifikowana; niestabilność wzorca ogranicza interpretację, a mała liczba prób nie wystarcza do wnioskowania o nominalnym pokryciu. To niezależny pilot rozwojowy, nie kwalifikuje historycznego planu 3200/800; liniowe przeskalowanie pełnego kosztu na podstawie 96 s daje ok. 18 min, nie gwarantuje czasu wykonania. 8/8 testów kalibracji PASS, 18 wierszy i 72 wpisy epsilon oraz SHA-256 CSV zweryfikowane. T02 PARTIAL, T03/T04 BLOCKED; bez wyboru metody, epsilon, zamrożenia i danych ludzi.
+
+    Reprodukcja z katalogu repozytorium (nowy katalog wyników, lock NumPy):
+
+    ```bash
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python manuscripts/MSC-ATTACH-P02/analysis/m02_closed_loop_calibration.py --output build/MSC-ATTACH-P02/m02-calibration-pilot-intermediate --conditions reference heavy_tail combined --generators p pid --reference-n 500 --trials 60 --sample-n 20 --bootstraps 999 --seed 60000000000 --coverage 0.95
+    ```
+
+    ## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+    **Wybór: samodzielny artykuł o identyfikowalności kontrolerów, wyłącznie symulacja.** Wykorzystać istniejące wyniki i niezależną kalibrację: odzyskanie modeli/parametrów, near-ties, misspecification; nie dodawać rodzin kontrolerów. Pierwszeństwo ma skuteczność na wszystkich rozpoczętych triadach, osobno warunkowe wyniki przy udanym dopasowaniu. Pilot 10 200 triad nie kwalifikuje żadnej metody CI (0/18 celów precyzji); ujemny wynik i mianowniki opisano w abstrakcie oraz sekcji Reporting and Reproducibility; karta badania zgodna z estymandem. Rozliczyć seedy i wykonać zrewidowane 6 komórek 4600/800×20/999 jednorazowo; przy niespełnieniu kryteriów nie wybierać metod na podstawie korzystnego wyniku, ograniczyć twierdzenia do rozkładów strat, granicy rozróżnialności i błędów rekonstrukcji. Ostateczny zakres referencyjny/adverse i niezależne ziarna ustalić przed końcowym przebiegiem; raportować MCSE, Wilson, niepowodzenia. Brak badań ludzi, brak twierdzeń o mechanizmach przywiązania. [ADEMP](https://doi.org/10.1002/sim.8086).
+
+    Statusy i zgody bez zmian; koszt publikacji sprawdzić w PUB1.
+
+    24.12: po recenzji 18/18 wierszy: max proxy referencji 4535 (heavy-tail/PID/percentyle), prób 478. Budżet 4600/800×20/999, 123600 triad; [protokół](CLOSED_LOOP_CALIBRATION_PROTOCOL.md#revised-prospective-budget-using-all-18-intermediate-summaries-2026-12-24), NOT_RUN. Paired delta jest warunkowym kontrastem strat, nie estymatorem odzyskania nominalnego na wszystkich triadach. Bramki niezmienione; pełny ledger nadal konieczny.
+  todo: null
+  results_plan: |
+    # M02: results and figure contract
+
+    Migration status: referenced computational software and archived simulation outputs remain at the historical source revision. Transfer and reproduction in ARC Neuro are not yet verified; commands are not runnable here as written.
+
+
+    Status: prospective reporting specification, 2026-10-07. No new results were generated by preparing this document. Legacy and development results remain in `sections/02_current_evidence.tex`.
+
+    ## Required result records
+
+    One run record per condition × generator × replicate × candidate: `run_id`, `seed_block`, `generator`, `candidate`, `condition_id`, `config_hash`, `source_commit`, `evidence_id`, factor values and units, attempted/evaluable status, failure reason, split observation counts, validation loss, frozen selection, final-test loss, generating parameters, fitted parameters, interval limits where available. Record realized missingness, clipping proportion and elapsed observation intervals. This is an output specification; current code must be checked and extended before claiming it implements every field.
+
+    One condition summary contains attempted/evaluable counts, recovery counts for full/nested sets, failure counts, recovery intervals, paired-loss mean and interval, near-tie count/denominator, and an equivalence conclusion. Do not assign numeric zeros to unavailable outcomes. Use explicit missing/status fields. Retain the seed-level records needed to recompute summaries.
+
+    ## Tables and captions
+
+    | Output | Columns / panels | Caption must state |
+    |---|---|---|
+    | Table 1: design | Generator, factor levels/units, replications, splits, loss scale | Frozen configuration and whether all planned cells ran |
+    | Table 2: execution | Attempted, completed, selection failures, candidate-specific fit failures | Reasons and whether failures overlap |
+    | Table 3: family recovery | Correct/attempted, correct/evaluable, full/nested set, interval | Recovery means validation-selected family equals synthetic generator |
+    | Table 4: prediction/equivalence | Frozen competitor, test losses, paired difference, interval, tolerance, near ties | Positive difference means first model has greater loss; inconclusive is distinct from equivalent |
+    | Table 5: parameters | Generating parameter, bias, dispersion, available coverage, fit status | Family, units, zero-gain/clipping conditions; no coverage without implemented intervals |
+
+    ## Figures and captions
+
+    1. **Observation and split diagram.** Latent generator → action/state → sampling/noise/missingness → observed sequence, with separate fit/validation/test blocks. The caption identifies what the analyst observes and what remains synthetic ground truth.
+    2. **Recovery maps.** Noise × observation interval, panels for generator and trajectory length. Use a common 0–1 probability scale, uncertainty companion panels and attempted counts. Missing cells have a distinct marker, never the color for zero recovery.
+    3. **Confusion matrices.** Rows: true synthetic family; columns: validation-selected candidate plus failed selection. Show counts and row percentages. Label full-set and nested-set matrices separately.
+    4. **Paired-loss forest plot.** Mean paired final-test difference and the frozen interval with ±epsilon band, panels by condition. Show loss units, number of paired replicates, and prospective equivalence rule. Do not derive epsilon from this plot.
+    5. **Parameter-recovery distributions.** True-value line, bias/dispersion and clipping/zero-gain panels. Mark fits where a nominal PID generator is functionally reduced by a zero integral/derivative gain.
+
+    Example trajectories are supplementary and explicitly synthetic; selection criteria must be stated rather than choosing visually favorable runs. All traces in M02 must be synthetic.
+
+    ## Interpretation and completion
+
+    Separate (a) family recovery, (b) predictive accuracy, (c) parameter precision and (d) observational equivalence. Better prediction does not establish a human mechanism. A broad interval is inconclusive, not evidence of equality. Failed estimation is a numerical/design outcome and cannot alone refute a psychological hypothesis.
+
+    Freeze loss, tolerance, interval method/level, comparisons, multiplicity, tie-breaking, degeneracy rules and grid before the confirmatory run. Preserve matched seed blocks for condition contrasts. Replicate counts follow desired Monte Carlo precision and compute feasibility, not favorable outcomes; for a proportion, the planning SE is sqrt[p(1−p)/R], with conservative p=0.5 when unknown. A finalized run manifest and checksum-backed output archive are required before replacing pending result text.
+
+    ## Executed exploratory review extension (2026-10-08)
+
+    The compact archive `software/simulator/results/m02_robustness_development/` owns independent-trajectory selection, AIC/BIC comparisons, observation stress tests, paired percentile-bootstrap summaries, epsilon sensitivity and conditional information/profile diagnostics. Tables are generated by `report_identifiability_robustness.py`; the trajectory ledger is regenerable and checksum-backed. These are development outputs, not replacements for the prospective confirmatory contract above. Conditional profiles do not provide latent-gain interval coverage. The OSF draft discloses all inspected results and remains unregistered/unfrozen.
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+    public_summary: Identyfikowalność modeli regulacji relacyjnej. Wyniki rozwojowe symulacji; brak potwierdzenia empirycznego.
+  strategy: |
+    # Czasopisma docelowe MSC-ATTACH-P02
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Identyfikowalność mechanizmów regulacji relacyjnej; warunki rozróżnienia modeli. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Psychological Methods](https://www.apa.org/pubs/journals/met/about). Warunek: istotny i generalizowalny wkład metodologiczny, wykraczający poza pojedyncze zastosowanie.
+    2. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    3. [Journal of Social and Personal Relationships](https://journals.sagepub.com/author-instructions/spr). Warunek: istotny wkład w teorię lub badania relacji interpersonalnych.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ATTACH-P02
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ATTACH-P02). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

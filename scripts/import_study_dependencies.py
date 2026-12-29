@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from article_metadata import load_article, read_paper, read_document, dumps
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = re.compile(r'^- \*\*`(app-[a-z0-9-]+)`\*\*.*?rola `([A-Z_]+)`.*?status repozytorium `([A-Z_]+)`')
@@ -39,18 +40,21 @@ def proposed_tools(text, source):
 
 def migrate(root, write=False):
     changed, missing, conflicts = [], [], []
-    for path in sorted((root / "manuscripts").glob("MSC-*/paper.json")):
-        record = json.loads(path.read_text(encoding="utf-8"))
-        study = path.parent / "study.md"
-        if not study.is_file():
-            missing.append(path.parent.name)
+    folders = sorted({p.parent for pattern in ("MSC-*/paper.json", "MSC-*/article.yaml")
+                      for p in (root / "manuscripts").glob(pattern)})
+    for folder in folders:
+        canonical = (folder / "article.yaml").exists()
+        path = folder / ("article.yaml" if canonical else "paper.json")
+        record = read_paper(folder)
+        before = json.loads(json.dumps(record))
+        study_text = read_document(folder, "study.md")
+        if study_text is None:
+            missing.append(folder.name)
             continue
-        if study.is_symlink() or path.is_symlink() or path.parent.is_symlink():
-            raise ValueError(f"Symlink denied: {path}")
-        source = study.relative_to(root).as_posix()
+        source = (folder / ("article.yaml" if canonical else "study.md")).relative_to(root).as_posix()
         tools = record["dependencies"]["tools"]
         existing = {entry["ref"] for entry in tools}
-        proposed = proposed_tools(study.read_text(encoding="utf-8"), source)
+        proposed = proposed_tools(study_text, source)
         for entry in proposed:
             if entry["ref"] not in existing:
                 tools.append(entry)
@@ -60,10 +64,16 @@ def migrate(root, write=False):
         elif record["study_plan"] != source:
             conflicts.append(path.parent.name)
         updated = json.dumps(record, ensure_ascii=False, indent=2) + "\n"
-        if json.loads(updated) != json.loads(path.read_text(encoding="utf-8")):
-            changed.append(path.parent.name)
+        if record != before:
+            changed.append(folder.name)
             if write:
-                path.write_text(updated, encoding="utf-8")
+                if canonical:
+                    article = load_article(folder)
+                    article["dependencies"] = record["dependencies"]
+                    article["metadata"]["study_plan"] = record["study_plan"]
+                    path.write_text(dumps(article), encoding="utf-8")
+                else:
+                    path.write_text(updated, encoding="utf-8")
     return {"changed": changed, "missing_study": missing, "existing_plan_review": conflicts}
 
 

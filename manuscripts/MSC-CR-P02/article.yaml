@@ -1,0 +1,308 @@
+schema_version: 1
+metadata:
+  id: MSC-CR-P02
+  title: Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CR-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CR-P02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-CR-P02 — Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PROSPECTIVE`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Projekt badania
+
+  Dwie krótkie wizyty online z odroczonym T2 po tygodniu; jedna lokalna, przypięta instancja LLM, bez płatnego API. Pilotaż 20 osób ocenia wykonalność; liczebność główna wymaga kwalifikacji. Szczegóły: [projekt badania](article.yaml), [roadmapa](article.yaml).
+
+  ## Strategia publikacyjna
+
+  [Szczegółowa analiza czasopism](article.yaml), stan na 2026-11-22. **Cel główny:** Computers in Human Behavior (140 pkt w wykazie 2024). **Alternatywa:** International Journal of Human-Computer Studies (140 pkt). **Cel ambitny, warunkowy:** Learning and Instruction (200 pkt), przy wyraźnym osadzeniu w teorii uczenia się i transferu. Publikacja wymaga przeprowadzenia badania i kontroli aktualnej punktacji oraz kosztów.
+
+  Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P02`).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CR-P02
+    study_type: empirical
+    research_question: Czy uczenie z AI zmienia samodzielną trafność osądu dorosłych po tygodniu w nowych zadaniach bez AI?
+    hypotheses:
+    - id: H1
+      statement: Kontrast T2 po korekcie T0 różni się od zera; hipoteza dwustronna
+      status: proposed
+    - id: H2
+      statement: Kontrast przydziału T2 różni się od T1
+      status: proposed_secondary
+    design:
+      type: Dwie moderowane wizyty online; T0/T1/T2 po 15 min, uczenie 20 min zegarowych, T2 6–8 dni; sekwencyjne bloki 4/6 w sześciu warstwach sekwencji; lokalny model tylko w fazie uczenia AI.
+      unit_of_analysis: uczestnik
+      population: dorośli
+      sample_size: Odrębny pilotaż 20 (wykonalność); najmniejsza wielokrotność 20 po kwalifikacji mocy, precyzji i odpływu; nie ustalono N głównego.
+    outcomes:
+      primary:
+        name: Trafność samodzielnego osądu T2 bez AI
+        unit: proporcja poprawnych odpowiedzi
+        definition: Marginalna różnica potencjalnych wyników T2 w populacji randomizowanej; estymator ANCOVA z T0.
+      secondary:
+      - name: T1 i czas × przydział
+        definition: kontrast bezpośredni i różnica względem T2
+    analysis:
+      methods:
+      - model podłużny z kontrolą wiedzy wyjściowej i utraty pomiarów
+      - 'Wybrano dwuramienny eksperyment równoległy: uczenie z AI versus samodzielna aktywna kontrola z tym samym materiałem, zadaniami i budżetem czasu. Pomiar T0 bez AI przed randomizacją, T1 bez AI bezpośrednio po uczeniu, T2 bez AI po 7 dniach (okno 6–8 dni). Główny estymand to różnica średniej trafności samodzielnego osądu w nowych zadaniach T2 między ramionami według przydziału, estymowana za pomocą ANCOVA z T0; nie jakość pracy podczas ekspozycji. Zadania z niezależnym kluczem, równe ważenie pozycji, oddzielne równoważne formy z kontrbalansowaniem; zaślepione punktowanie. ANCOVA T2 z korektą T0 i czynników randomizacji, odporne PU 95%; T1 i interakcja czasu wtórne. MAR z predyktorami wyjściowymi i T1, analiza MNAR oraz rejestr odpływu. Pilotaż 20 osób poza próbą główną; ocenić rzetelność i równoważność form oraz wariancję i symulować N wielokrotności 20 bez używania efektu pilotażu. Nie utożsamiać bliskiego transferu z ogólną autonomią poznawczą.'
+      - Kandydacko 24 pozycje na formę; randomizacja 1:1 i rotacja form, ANCOVA HC3, imputacja MAR i delta-MNAR; symulacja zerowa i alternatywy ±0,05/0,10, bez efektu z pilota. Osobno symulować brak wizyty i brak pozycji (24-punktowa reguła kompletności); scenariusz niezależny daje prawdopodobieństwo 1-(1-q)^24, nie empiryczną częstość utraty.
+      - Wynik sesji oblicza się wyłącznie dla 24 rozstrzygniętych pozycji; brak techniczny choćby jednej pozycji oznacza brak wyniku sesji. Jawna odpowiedź błędna lub zarejestrowana rezygnacja z odpowiedzi ma wartość zero; odpowiedź nierozstrzygalne ocenia się według klucza. Każda niezarejestrowana odpowiedź oznacza brak wyniku sesji. Braki wyniku sesji podlegają analizie MAR/MNAR. Wtórny kontrast to różnica efektów przydziału T2 i T1, estymowana interakcją czasu i przydziału w modelu liniowym z T0, czynnikami randomizacji i formą oraz odporną wariancją klastrowaną według uczestnika. Estymand główny jest marginalną średnią różnicą potencjalnych wyników T2 w populacji randomizowanej; ANCOVA jest estymatorem, nie definicją estymandu. Przy interakcjach stosuje się standaryzację do wspólnego rozkładu wyjściowego.
+      - 'Dwie wizyty online z dorosłymi: T0, uczenie i T1 w pierwszej sesji; T2 po 7 dniach (6–8). Jedna lokalna instancja LLM o potwierdzonej licencji do planowanego użycia, z przypiętą wersją modelu, SHA-256 wag, wersją środowiska, ustawieniami generacji i identycznym limitem czasu; brak płatnego API, sprzętu specjalistycznego i wymogu budowy dedykowanej aplikacji. Naturalny dialog pozostaje istotnym składnikiem interwencji, nie zastępuje się go statyczną poradą. Wspólny materiał i czas, trzy rotowane formy po 24 rozłączne pozycje, automatyczny zapis i wznowienie nieukończonej sesji bez ujawniania klucza. Przed pilotażem sprawdzić latencję, dostępność, ochronę danych i izolację identyfikatorów; do analizy wystarczą znaczniki czasu, liczba interakcji i status techniczny bez surowych promptów. Pilotaż 20 osób spoza próby głównej sprawdza logistykę i formy, nie efekt. N główne jako najmniejsza wielokrotność 20 spełniająca uprzednio określone cele dla najmniejszego interesującego efektu, precyzji,
+        mocy i odpływu. ANCOVA HC3 z T0, MAR i delta-MNAR pozostają bez zmian. Jeśli projekt informatywnie niewykonalny, ograniczyć do raportu wykonalności lub odroczyć bez wniosku o efekcie transferu.'
+      - Sekwencje form przypisuje się w kolejności zapisów z przygotowanej i ukrytej listy zrównoważonych trójek łacińskich; nie zależą od wyników. Jedyną warstwą randomizacji jest sekwencja (sześć warstw). Niezależna osoba tworzy przed rekrutacją dla każdej sekwencji odrębną kolejkę losowych, permutowanych bloków wielkości 4 lub 6 (każda wielkość z równym prawdopodobieństwem, po połowie przydziałów do ramion). Po zakończeniu indywidualnej procedury T0, także przy niekompletnym wyniku, wydaje następny niewykorzystany przydział; nie ujawnia rozmiaru bloku ani dalszej kolejki moderatorowi. Log zawiera pseudonim, sekwencję, kolejność i czas wydania, bez wyników wpływających na przydział. Niepełny ostatni blok pozostaje bez zmian; raportuje się liczebności i uwzględnia warstwy w ANCOVA. Dotychczasowy allocate_candidate jest wyłącznie offline QA, nie alokacją podczas wizyty.
+      - Dwie indywidualne moderowane wizyty online z użyciem zwykłego połączenia i współdzielonego formularza; kandydacko T0 i T1 po 15 min, uczenie 20 min rzeczywistego czasu zegarowego dla obu ramion, T2 15 min. Instrukcja i przerwy poza budżetem uczenia. Oczekiwanie na odpowiedź LLM wlicza się w czas uczenia, nie przedłuża go; czas niedostępności i liczba wykorzystanych ćwiczeń są rejestrowane, a awarie sprawdzane przed pilotażem. Moderator udostępnia lokalny model tylko w fazie uczenia ramienia AI. Pomiar wykorzystuje niezależny klucz, bez dostępu do AI oraz klucza. Przed każdym pomiarem instrukcja zakazuje dodatkowego AI; po pomiarze krótki samoopis odstępstw, w T2 również dodatkowego uczenia/AI między wizytami. Bez rejestrowania ekranu, treści prywatnych i inwazyjnego nadzoru. Samoopis nie dowodzi obiektywnie przestrzegania instrukcji; odstępstwa pozostają w ITT.
+      - 'Model MAR: wielokrotna imputacja 50 zbiorów przez 20 cykli FCS z predictive mean matching (PMM, 5 najbliższych dawców w tym samym ramieniu). Każdy łańcuch inicjuje braki niezależnym losowaniem obserwowanych proporcji z tego samego ramienia i terminu. W każdym cyklu uzupełnia się kolejno S0, S1 i S2; regresja predykcyjna każdej z nich obejmuje pozostałe dwa wyniki, przydział, pięć wskaźników sekwencji oraz z góry ustalone kompletne zmienne wyjściowe. Współczynniki losuje się z rozkładu posterior liniowej regresji z nieinformacyjnym prior, a dawcę z pięciu najbliższych według odległości predykcji (stałe reguły remisów i zapisane niezależne ziarna). Wartości dawców pochodzą z obserwowanych proporcji, więc zakres i siatka 1/24 zostają zachowane; brak wyniku T0 nie wyklucza randomizowanej osoby. Gdy w ramieniu brakuje pięciu dawców, regresja jest osobliwa lub imputacja niestabilna, wynik oznacza się jako niekwalifikowalny i nie zastępuje post hoc prostszą analizą. W każdym uzupełnieniu
+        dopasowuje się tę samą ANCOVA HC3, a estymaty i wariancje łączy regułami Rubina (95% PU z rozkładu t i korektą stopni swobody Barnarda–Rubina); w analizie MNAR przesuwa się wyłącznie imputowane S2 z ograniczeniem do [0,1], oddzielne delty w ramionach. T1 jest predyktorem imputacji, nie współzmienną ANCOVA.'
+      - 'Kandydacki SESOI 0,10 (około 2–3 pozycji z 24); 0,05 jako analiza wrażliwości, nie efekt pilotażu. Przy co najmniej 1000 niezależnych replikach końcowych: dolna granica Wilsona poprawnych analiz ≥0,95, mocy przy obu znakach SESOI ≥0,80, pokrycia nominalnego 95% PU ≥0,925; górna granica Wilsona błędu I rodzaju ≤0,075. Mediana połowy szerokości PU ≤0,05 w realistycznym MAR (raportować także p90 i nieestymowalność). Nieestymowalne replikacje liczyć w mianownikach sukcesu, pokrycia i mocy, osobno raportować częstość fałszywych odrzuceń i warunkową częstość. MNAR jest analizą odporności, nie gwarancją kontrolowanego błędu przy błędnej identyfikacji.'
+      validation: Prospektywna; źródła, bank, symulacja, liczebność i procedura wymagają odbioru T02/T03 oraz zamrożenia.
+  description: |
+    # MSC-CR-P02 — Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI
+
+    **Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PROSPECTIVE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI.
+
+    - **Proponowany wynik główny:** Różnica trafności w T2 (7 dni, bez AI), estymowana za pomocą ANCOVA z T0; H1 dwustronna, T1 wtórny
+    - **Zakres i odrębność:** Populacja dorosłych, naturalne prompty, podłużne sesje; odrębny od potencjalnej replikacji szkolnej P10.
+    - **Metodologia:** Dwie wizyty online z dorosłymi: T0, uczenie i T1 w pierwszej sesji; T2 po 7 dniach (6–8). Jedna lokalna instancja LLM o potwierdzonej licencji do planowanego użycia, z przypiętą wersją modelu, SHA-256 wag, wersją środowiska, ustawieniami generacji i identycznym limitem czasu; brak płatnego API, sprzętu specjalistycznego i wymogu budowy dedykowanej aplikacji. Naturalny dialog pozostaje istotnym składnikiem interwencji, nie zastępuje się go statyczną poradą. Wspólny materiał i czas, trzy rotowane formy po 24 rozłączne pozycje, automatyczny zapis i wznowienie nieukończonej sesji bez ujawniania klucza. Przed pilotażem sprawdzić latencję, dostępność, ochronę danych i izolację identyfikatorów; do analizy wystarczą znaczniki czasu, liczba interakcji i status techniczny bez surowych promptów. Pilotaż 20 osób spoza próby głównej sprawdza logistykę i formy, nie efekt. N główne jako najmniejsza wielokrotność 20 spełniająca uprzednio określone cele dla najmniejszego interesującego efektu, precyzji, mocy i odpływu. ANCOVA HC3 z T0, MAR i delta-MNAR pozostają bez zmian. Jeśli projekt informatywnie niewykonalny, ograniczyć do raportu wykonalności lub odroczyć bez wniosku o efekcie transferu.
+    - **Powiązane MSC:** `MSC-CR-P10`.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    Decyzja T02: główny kontrast trafności bez AI po 7 dniach (T2), ANCOVA z T0; T1 wtórny. Aktywna kontrola i równoważne formy; zob. main.tex i study.yaml. Plan prospektywny.
+
+    ## Doprecyzowanie T02 (kandydackie)
+
+    Wynik sesji oblicza się wyłącznie dla 24 rozstrzygniętych pozycji; brak techniczny choćby jednej pozycji oznacza brak wyniku sesji. Jawna odpowiedź błędna lub zarejestrowana rezygnacja z odpowiedzi ma wartość zero; odpowiedź nierozstrzygalne ocenia się według klucza. Każda niezarejestrowana odpowiedź oznacza brak wyniku sesji. Braki wyniku sesji podlegają analizie MAR/MNAR. Wtórny kontrast to różnica efektów przydziału T2 i T1, estymowana interakcją czasu i przydziału w modelu liniowym z T0, czynnikami randomizacji i formą oraz odporną wariancją klastrowaną według uczestnika. Estymand główny jest marginalną średnią różnicą potencjalnych wyników T2 w populacji randomizowanej; ANCOVA jest estymatorem, nie definicją estymandu. Przy interakcjach stosuje się standaryzację do wspólnego rozkładu wyjściowego.
+
+    ## Operacjonalizacja po recenzji 24.12 (kandydacka)
+    Sekwencje form przypisuje się w kolejności zapisów z przygotowanej i ukrytej listy zrównoważonych trójek łacińskich; nie zależą od wyników. Jedyną warstwą randomizacji jest sekwencja (sześć warstw). Niezależna osoba tworzy przed rekrutacją dla każdej sekwencji odrębną kolejkę losowych, permutowanych bloków wielkości 4 lub 6 (każda wielkość z równym prawdopodobieństwem, po połowie przydziałów do ramion). Po zakończeniu indywidualnej procedury T0, także przy niekompletnym wyniku, wydaje następny niewykorzystany przydział; nie ujawnia rozmiaru bloku ani dalszej kolejki moderatorowi. Log zawiera pseudonim, sekwencję, kolejność i czas wydania, bez wyników wpływających na przydział. Niepełny ostatni blok pozostaje bez zmian; raportuje się liczebności i uwzględnia warstwy w ANCOVA. Dotychczasowy allocate_candidate jest wyłącznie offline QA, nie alokacją podczas wizyty.
+
+    Dwie indywidualne moderowane wizyty online z użyciem zwykłego połączenia i współdzielonego formularza; kandydacko T0 i T1 po 15 min, uczenie 20 min rzeczywistego czasu zegarowego dla obu ramion, T2 15 min. Instrukcja i przerwy poza budżetem uczenia. Oczekiwanie na odpowiedź LLM wlicza się w czas uczenia, nie przedłuża go; czas niedostępności i liczba wykorzystanych ćwiczeń są rejestrowane, a awarie sprawdzane przed pilotażem. Moderator udostępnia lokalny model tylko w fazie uczenia ramienia AI. Pomiar wykorzystuje niezależny klucz, bez dostępu do AI oraz klucza. Przed każdym pomiarem instrukcja zakazuje dodatkowego AI; po pomiarze krótki samoopis odstępstw, w T2 również dodatkowego uczenia/AI między wizytami. Bez rejestrowania ekranu, treści prywatnych i inwazyjnego nadzoru. Samoopis nie dowodzi obiektywnie przestrzegania instrukcji; odstępstwa pozostają w ITT.
+
+    Model MAR: wielokrotna imputacja 50 zbiorów przez 20 cykli FCS z predictive mean matching (PMM, 5 najbliższych dawców w tym samym ramieniu). Każdy łańcuch inicjuje braki niezależnym losowaniem obserwowanych proporcji z tego samego ramienia i terminu. W każdym cyklu uzupełnia się kolejno S0, S1 i S2; regresja predykcyjna każdej z nich obejmuje pozostałe dwa wyniki, przydział, pięć wskaźników sekwencji oraz z góry ustalone kompletne zmienne wyjściowe. Współczynniki losuje się z rozkładu posterior liniowej regresji z nieinformacyjnym prior, a dawcę z pięciu najbliższych według odległości predykcji (stałe reguły remisów i zapisane niezależne ziarna). Wartości dawców pochodzą z obserwowanych proporcji, więc zakres i siatka 1/24 zostają zachowane; brak wyniku T0 nie wyklucza randomizowanej osoby. Gdy w ramieniu brakuje pięciu dawców, regresja jest osobliwa lub imputacja niestabilna, wynik oznacza się jako niekwalifikowalny i nie zastępuje post hoc prostszą analizą. W każdym uzupełnieniu dopasowuje się tę samą ANCOVA HC3, a estymaty i wariancje łączy regułami Rubina (95% PU z rozkładu t i korektą stopni swobody Barnarda–Rubina); w analizie MNAR przesuwa się wyłącznie imputowane S2 z ograniczeniem do [0,1], oddzielne delty w ramionach. T1 jest predyktorem imputacji, nie współzmienną ANCOVA.
+
+    Kandydacki SESOI 0,10 (około 2–3 pozycji z 24); 0,05 jako analiza wrażliwości, nie efekt pilotażu. Przy co najmniej 1000 niezależnych replikach końcowych: dolna granica Wilsona poprawnych analiz ≥0,95, mocy przy obu znakach SESOI ≥0,80, pokrycia nominalnego 95% PU ≥0,925; górna granica Wilsona błędu I rodzaju ≤0,075. Mediana połowy szerokości PU ≤0,05 w realistycznym MAR (raportować także p90 i nieestymowalność). Nieestymowalne replikacje liczyć w mianownikach sukcesu, pokrycia i mocy, osobno raportować częstość fałszywych odrzuceń i warunkową częstość. MNAR jest analizą odporności, nie gwarancją kontrolowanego błędu przy błędnej identyfikacji.
+  provenance: ''
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-CR-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P02/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-CR-P02 — Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Przed realizacją odczytaj aktualny protokół, istniejące Issues i dowody; nie duplikuj prac. Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P02 | Macierz dowodów i GO/NO-GO | brak | PASS (GO projektowe) |
+    | T02 | Zdefiniować transfer samodzielnego osądu do zadań bez AI i horyzont odroczony. | Jawne definicje, estymand i protokół | T01 GO | READY |
+    | T03 | Opracować równoważne zestawy zadań, komparator ekspozycji i symulację efektów praktyki. | Reprodukowalna procedura lub kod Python i testy | T02 | BLOCKED |
+    | T04 | Przygotować podłużny protokół z pomiarem wyjściowym, retencją i zgodami. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
+    | T05 | Oszacować różnicę zmian i wpływ rezygnacji; rozdzielić wydajność z AI od transferu. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: T02, zdefiniować transfer i estymand; bez rozpoczęcia badania. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+    ## T01. Macierz dowodów i decyzja (2026-12-03)
+
+    Stan źródłowy: main `0f233e6c86fc40b7ca2685b80d4e49c821415030`, gałąź robocza przed zmianą `86e14e2767ad7d439b73ad76453be389ee0d614b`. Odczytano study.md, study.yaml, main.tex, references.bib, AGENTS.md i karty P01, P03, P10. W wyszukaniu Issues dla MSC-CR-P02 nie zwrócono zgłoszeń. Nie jest to dowód braku innych zależności.
+
+    | Dowód | Znaczenie dla P02 | Ograniczenie |
+    | --- | --- | --- |
+    | [Barnett i Ceci (2002)](https://doi.org/10.1037/0033-2909.128.4.612), PMID 12081085 | Transfer trzeba określić względem treści, kontekstu i czasu; zadania testowe muszą różnić się od treningowych. | Ramy teoretyczne, nie dowód efektu AI. |
+    | [Bastani i in. (2025)](https://doi.org/10.1073/pnas.2422633122), PMID 40560616 | Randomizowane badanie matematyki szkolnej rozróżnia wykonanie wspomagane i egzamin bez AI; uzasadnia osobny pomiar bez narzędzia. | Uczniowie i matematyka; nie wolno ekstrapolować efektu na samodzielny osąd dorosłych. |
+    | [Buçinca i in. (2021)](https://doi.org/10.1145/3449287) | Praca nad ograniczaniem nadmiernego polegania na AI podczas decyzji uzasadnia kontrolę trybu ekspozycji. | Trafność decyzji podczas współpracy z AI nie jest miarą odroczonego transferu. |
+    | [Contractor i Reyes (2026), IZA DP 18792](https://docs.iza.org/dp18792.pdf) | Pełny tekst zweryfikowany 24.12: sek. 2–3, tabela 4 (s. 38). RCT uczenia studentów, testy bez AI z przydziałem: +6,7 p.p. (SE 3,2; N=211), po tygodniu +5,1 p.p. (SE 2,3; N=204). P02 mierzy osąd na nowych zadaniach, nie wiedzę o tym samym temacie. | Wstępny working paper; strategie używania AI obserwowane po przydziale. Nie traktować wielkości efektu jako oszacowania P02 ani nie twierdzić, że odroczony pomiar bez AI jest nowy. |
+    | study.md i study.yaml P02 | Dorośli, naturalne prompty, nowe zadania bez AI w dwóch terminach; brak danych i zamrożonego protokołu. | Brak potwierdzonej gotowości rekrutacyjnej, aparaturowej i liczebności. |
+    | study.md P01, P03, P10 | P01: kontrast dowód–retoryka; P03: dyfuzja norm językowych; P10: potencjalna moderacja przez etap edukacji. P02: efekt ekspozycji na późniejszy samodzielny osąd dorosłych. | P10 nie może być uznany za odrębną publikację wyłącznie na podstawie zmiany wieku; odrębna hipoteza moderacji i moc wymagane. P02 nie rozstrzyga tych hipotez. |
+
+    Decyzja: **GO dla dalszego projektowania T02–T03; NO-GO dla rekrutacji, akwizycji i publikacji bez osobnych bramek.** Uzasadnienie: pytanie o transfer w nowych zadaniach bez AI jest operacyjnie rozróżnialne od wydajności z AI i od kontrastu P01; wykonalny jest projekt z losowym przydziałem dorosłych do ekspozycji z AI lub bez AI i powtarzanymi pomiarami bez AI. Nie wymaga to specjalistycznego EEG ani budowy aplikacji; opcjonalne oprogramowanie nie jest warunkiem projektowania. Należy zapewnić porównywalną treść i czas uczenia, niezależne zestawy zadań, zaślepione punktowanie, pomiar wyjściowy, kontrolę praktyki i braków danych. Potwierdzenie praw do bodźców, ochrony danych, zgód, dostępności narzędzi oraz próby należy do T03–T04. Źródła niepubliczne, pełna proweniencja i audit-live: UNAVAILABLE; nie przypisano im żadnego wyniku. Nie stwierdza się absolutnej nowości ani gotowości empirycznej. Przegląd ukierunkowany, nie systematyczny.
+
+    Kryterium T01: macierz i decyzja GO/NO-GO spełnione w zakresie dostępnych źródeł i projektowania; status naukowy PROSPECTIVE bez zmian. T02 odblokowane do opracowania protokołu, nie do rozpoczęcia badania.
+
+    Decyzja projektowa T02 (2026-12-13): estymand i model doprecyzowano w main.tex oraz study.yaml. Wymagane niezależna kwalifikacja, plan/symulacja i odbiór przed zamrożeniem; bez danych, zgód i nowego wyniku.
+
+    2026-12-22: rozwinięto konstrukty, H1 dwustronną, model ANCOVA, kandydackie formy, kontrolę MAR/MNAR i plan symulacji. T02 READY do odbioru po pełnej kwalifikacji; T03 wymaga rzeczywistych materiałów i testów. Bez wyników i zmian zgód.
+
+
+    2026-12-24: T02 — częściowa realizacja potwierdzona w PR #214, commit `0007bfc9fedf2f95a0e6c9b2270c3f407ea34588`. W main.tex, study.md i study.yaml zapisano regułę kompletności 24 pozycji (brak techniczny oznacza brak wyniku sesji), wtórny kontrast czasu i przydziału z wariancją klastrowaną według uczestnika oraz rozróżnienie marginalnego estymandu od estymatora ANCOVA. Potwierdzono zdalny odczyt trzech plików i parsowanie study.yaml jako JSON. Reguła kompletności jest kandydacka i wymaga oceny w T03. Niezależna kwalifikacja, kompilacja i końcowy odbiór pozostają niepotwierdzone. T02 READY, T03 BLOCKED, PROSPECTIVE; bez zamrożenia i badań.
+
+    2026-12-24: ponowna kwalifikacja statyczna T02 na HEAD `192655ec8f037ab7df384169791ee8ffdf60ad61` (PR #214): ujednolicono marginalny estymand i ANCOVA oraz rozróżniono jawną rezygnację (0), odpowiedź ocenianą według klucza i brak niezarejestrowanej odpowiedzi (brak wyniku sesji). Zdalny odczyt main.tex, study.md i study.yaml potwierdzony; JSON poprawny. Kontrola własna, nie niezależny odbiór. Kompilacja niepotwierdzona; CI wymaga sprawdzenia dla końcowego HEAD. T02 READY, T03 BLOCKED, PROSPECTIVE; protokół niezamrożony.
+
+    2026-12-24: odbiór techniczny historycznego HEAD `f4004349190239ce54567af82283b08161452033`, [CI 51493285188](https://github.com/MatPomGit/arc-neuro/actions/runs/51493285188): HEAD i merge `230c6f56b0ee2e6fbc0a9dfcb2f53923ed227de9` SUCCESS, logi obu jobów potwierdziły PASS PDF P02. Uzupełniono pełnotekstowy przegląd Contractor i Reyes (2026) oraz odrębność estymandu. T02 READY, T03 BLOCKED; nowy HEAD wymaga CI; bez zamrożenia i badań.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; różnica zmian i rezygnacja; oddzielić wydajność z AI od transferu. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    2026-12-24: exact CI 51499478646 PASS. Rachunek niezależnych braków 24 pozycji: q=0,5/1/2% daje 11,33/21,43/38,42% braków wyniku sesji. Python potwierdził wartości. Osobno modelować odpływ wizyt i ubytki pozycji; brak oszacowania rzeczywistej utraty lub mocy. T02 READY, T03 BLOCKED.
+
+    ### T02: kandydacka punktacja i kontrbalansowanie (2026-12-24)
+
+    [Implementacja](analysis/session_qa.py), [testy](analysis/test_session_qa.py). Punktacja wymaga 24 pozycji z niezależnym kluczem: odróżnia nieobecną wizytę, brak techniczny, jawną rezygnację (0) i odpowiedź „nierozstrzygalne” (według klucza); nieznane ID/opcje odrzucane. Kontrola identyfikatorów wymaga 3 rozłącznych form po 24 pozycje, nie dowodzi ich równoważności treściowej. Kandydacki plan offline przed T0 rotuje dwie trójki sekwencji łacińskich; po zakończeniu T0 (nie wymaga wyniku kompletnego) losuje pary w uprzednio ustalonych warstwach i sekwencjach, wyrównując pozostałe nieparzyste komórki globalnie. Bez użycia T1/T2; algorytm nie jest usługą ukrytej alokacji podczas rekrutacji.
+
+    Python: 10/10 testów PASS; 480 syntetycznych planów (12 ziaren × N=1–40), 48 przydziałów (12 × N=20/40/60/100), różnice liczebności form w terminach i sekwencji ≤1, ramiona 1:1, nierównowaga komórki warstwa × sekwencja ≤1. Przykład N=20 (ziarna 20261224/20261225): T0 7/6/7, T1 7/7/6, T2 6/7/7 (A/B/C); po 10 na ramię. Odróżnienie kompletności wizyt od pozycji sprawdzone syntetycznie. Kod nie zatwierdza materiału badawczego, warstw, tajności przydziału, mocy ani liczebności. T02 READY; T03 BLOCKED do odbioru protokołu, rzeczywistych materiałów i niezależnej kwalifikacji. Następnie symulacja praktyki, nierównoważności form oraz MAR/MNAR, bez zamrożenia i badań.
+
+    ## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+    **Wybór: dwuramienne badanie online dorosłych, dwie krótkie wizyty.** T0+uczenie+T1 w jednej sesji, T2 po 7 dniach, bez EEG, bez dodatkowego sprzętu; zamrozić jeden lokalny model o potwierdzonej licencji/wersji, nie zastępować dialogu statyczną poradą (inny efekt). Alternatywa: analiza wtórna tylko przy dostępności legalnych danych o nowych zadaniach; samo wykonanie wspomagane nie mierzy transferu. Wspólny materiał i czas, trzy równoważne rotowane formy 24 pozycji, jedna miara główna ANCOVA HC3 z T0, MAR/delta-MNAR. Najpierw autosave i wznowienie sesji; 1% braku pojedynczej pozycji implikuje 21,43% braku wyniku przy niezależności. Pilotaż 20 uczestników sprawdza logistykę i formy, nie skuteczność; N główne wielokrotność 20 po symulacji dla uzasadnionego najmniejszego efektu oraz odpływu. Brak wymuszonej dużej próby; jeśli informatywnie niewykonalne, artykuł wykonalności lub odroczenie, bez twierdzeń o transferze. [Lakens](https://doi.org/10.1525/collabra.33267), [Eldridge i wsp.](https://www.bmj.com/content/355/bmj.i5239).
+
+    Rewizja 0.2.0: main.tex, study.md, study.yaml. T02 READY, T03 BLOCKED; statusy i zgody bez zmian. Koszt publikacji: PUB1.
+
+    **Recenzja 24.12 — #230:** T02: sekwencyjna ukryta kolejka 4/6 w sześciu warstwach sekwencji, wydanie po indywidualnym T0, także niekompletnym; niepełne bloki bez korekt. Offline QA zachowane. Dwa moderowane spotkania (15/20/15 min, 15 min T2), oczekiwanie LLM w budżecie, niezależne klucze i samoopis odstępstw; bez nadzoru. 50 imputacji FCS-PMM/20 cykli, 5 dawców/ramię, ANCOVA HC3 + Rubin/Barnard–Rubin, delta-MNAR. Kandydacki SESOI 0,10; 0,05 wrażliwość; połowa szerokości PU mediana ≤0,05, progi Wilsona zob. main.tex. T02 READY/T03 BLOCKED, brak danych i zgód. W T03 kwalifikować dokładny algorytm sekwencyjny i imputację, nie ekstrapolować testów kohortowych offline.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-CR-P02
+
+    **Data analizy:** 2026-11-22. **Wersja:** 1.0.0. **Status:** selekcja prospektywna; projekt nie został zgłoszony do czasopisma.
+
+    **Manuskrypt:** Podłużny transfer samodzielnego osądu u dorosłych po korzystaniu z AI.
+
+    ## Ranking czasopism
+
+    | Priorytet | Czasopismo | ISSN | Punkty wykazu 2024 | Ocena dopasowania |
+    | --- | --- | --- | ---: | --- |
+    | 1, główny | Computers in Human Behavior | 0747-5632 | 140 | Bardzo wysoka: konsekwencje psychologiczne korzystania z AI, samodzielność poznawcza, wpływ technologii na zachowanie |
+    | 2, alternatywny | International Journal of Human-Computer Studies | 1071-5819 | 140 | Wysoka, szczególnie przy eksperymentalnym porównaniu strategii interakcji z systemem AI |
+    | 3, ambitny i warunkowy | Learning and Instruction | 0959-4752 | 200 | Wysoka dopiero po osadzeniu projektu w procesie uczenia, retencji i transferu między kontekstami edukacyjnymi |
+
+    Punkty są wartościami z wykazu 2024, a nie prognozą wyniku ewaluacji w dacie przyszłej publikacji. Zakresy czasopism i weryfikacja punktacji: oficjalne strony wydawców oraz uczelniane bazy bibliometryczne UJ (linki niżej).
+
+    ## Rekomendacja
+
+    **Computers in Human Behavior** pozostaje celem głównym. **International Journal of Human-Computer Studies** jest sensownym celem alternatywnym, gdy innowacja dotyczy projektu interakcji z LLM (np. aktywne uzasadnianie i weryfikacja vs. bierne przyjmowanie odpowiedzi).
+
+    **Learning and Instruction** (200 pkt) traktować jako cel warunkowy, nie automatyczną alternatywę: potrzebna jest teoria uczenia się, kontrolowana interwencja i niezależny, odroczony transfer w nowych zadaniach. Badanie samego użycia AI u dorosłych bez uzasadnienia dydaktycznego może nie odpowiadać profilowi pisma.
+
+    ## Wymagane wzmocnienie metodologiczne
+
+    1. Zaplanować co najmniej dwa pomiary kompetencji bez AI: pomiar wyjściowy i odroczony (T1/T2); odstęp czasowy ustalić przed badaniem.
+    2. Rozdzielić warunki korzystania z AI podczas nauki, np. aktywna krytyczna weryfikacja, bierne korzystanie z odpowiedzi i brak AI.
+    3. Wynikiem głównym uczynić niezależnie ocenioną trafność sądu i jakość uzasadnień w nowych zadaniach, z zablokowanym dostępem do AI w teście transferu.
+    4. Zrównoważyć domeny, trudność, ekspozycję na informacje i czas nauki. Zapewnić zaślepione kodowanie jakości argumentacji.
+    5. Przerejestrować główny estymand (różnica warunków w odroczonym teście, z korektą poziomu wyjściowego), brakujące obserwacje i utratę uczestników w pomiarze powtarzanym.
+    6. Raportować heterogeniczność efektów, kalibrację pewności i analizy wrażliwości na nieprzestrzeganie warunku braku AI. Kontrolować możliwość korzystania z innych narzędzi w pomiarze online.
+    7. Zachować dokładne wersje modeli, promptów, bodźców oraz procedur analizy; replikacja w osobnej próbie będzie dodatkowym atutem.
+
+    ## Stan literatury i zagrożenie nowości
+
+    Prace opublikowane w 2026 r. badają podłużne korzystanie z generatywnej AI i `cognitive offloading`. Przykładowo artykuł *Cognitive offloading in student–AI collaboration: A longitudinal analysis of prompting strategies* ukazał się w *Computers in Human Behavior Reports* (DOI: 10.1016/j.chbr.2026.101130). Inne badanie rozróżnia `dependent` i `autonomous offloading` (DOI: 10.3389/fpsyg.2026.1878629).
+
+    Przewaga proponowanego projektu musi wynikać z obserwowanego **transferu bez AI**, nie z samego ankietowego pomiaru deklarowanego uzależnienia od narzędzia. Nie traktować samoopisu autonomii jako równoważnego obiektywnej skuteczności poznawczej.
+
+    ## Koszty
+
+    Zakładany budżet APC = 0. Przed złożeniem artykułu potwierdzić dopuszczalność tradycyjnej ścieżki publikowania, opłaty dodatkowe oraz ewentualną umowę transformacyjną. Nie wpisywać niezweryfikowanych kwot APC. Wymagania redakcyjne, aktualny wykaz punktowy i profil pisma sprawdzić ponownie bezpośrednio przed zgłoszeniem.
+
+    ## Źródła
+
+    - [Computers in Human Behavior, Elsevier](https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632)
+    - [International Journal of Human-Computer Studies, Elsevier](https://shop.elsevier.com/journals/international-journal-of-human-computer-studies/1071-5819)
+    - [Learning and Instruction, Elsevier](https://shop.elsevier.com/journals/learning-and-instruction/0959-4752)
+    - [UJ: Computers in Human Behavior, punktacja 2024](https://apacz.matinf.uj.edu.pl/czasopisma/227380-computers_in_human_behavior)
+    - [UJ: International Journal of Human-Computer Studies, punktacja 2024](https://virt3.matinf.uj.edu.pl/czasopisma/229628-international_journal_of_human_computer_studies)
+    - [UJ: Learning and Instruction, punktacja 2024](https://virt3.matinf.uj.edu.pl/czasopisma/231987-learning_and_instruction)
+    - [Praca o longitudinal cognitive offloading, 2026](https://doi.org/10.1016/j.chbr.2026.101130)
+    - [Dependent versus autonomous offloading, 2026](https://doi.org/10.3389/fpsyg.2026.1878629)
+
+    **Status dowodowy:** brak wyników eksperymentalnych, danych oraz decyzji wydawniczej. Publikacja na GitHub Pages pozostaje odrębną procedurą.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-CR-P02
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-CR-P02). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.1.2 — 2026-12-22
+
+  Rozwinięto teorię transferu i samodzielnego osądu, kandydackie zadania, H1/H2, estymand i analizę braków; plan symulacji. Bez danych i wyników.
+
+  ## 0.1.3 (2026-12-24)
+
+  Uzupełniono porównanie z randomizowanym badaniem Contractor i Reyes (2026), odróżniając utrzymanie wiedzy tematycznej od transferu samodzielnego osądu. Protokołu i danych nie zmieniono.
+
+  ## 0.2.0 — 2026-12-24
+
+  Doprecyzowano prospektywny projekt niskokosztowy, warunki kwalifikacji i dobór próby. Bez zamrożenia protokołu, nowych danych, zmian statusów ani zgód.

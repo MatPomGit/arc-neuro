@@ -1,0 +1,359 @@
+schema_version: 1
+metadata:
+  id: MSC-CR-P04
+  title: Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CR-P04/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CR-P04/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-CR-P04 — Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PROSPECTIVE`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Strategia publikacyjna
+
+  [Szczegółowa analiza czasopism](article.yaml), stan na 2026-11-22. **Cel główny:** Computers in Human Behavior (140 pkt), **alternatywa:** International Journal of Human-Computer Studies (140 pkt), **rezerwa:** Current Psychology (70 pkt). Przed wysłaniem wymagane: pilotaż, walidacja manipulacji, prerejestracja, wyniki empiryczne i ponowna weryfikacja punktacji.
+
+  ## Analiza syntetyczna 0.3.0
+
+  [Manuskrypt](main.tex), [kod](analysis/criterion_benchmark.py), [raport](results/criterion-benchmark.json): 252 konfiguracje SDT oraz 32×1500 sztucznych doświadczeń beta-dwumianowych; 4 nowe testy i 13 istniejących testów banku PASS. Brak danych uczestników i walidacji semantycznej; PROSPECTIVE.
+
+  ```bash
+  python -m unittest discover -s manuscripts/MSC-CR-P04/tests/synthetic -v
+  python manuscripts/MSC-CR-P04/analysis/criterion_benchmark.py > /tmp/cr-p04.json
+  cmp /tmp/cr-p04.json manuscripts/MSC-CR-P04/results/criterion-benchmark.json
+  ```
+
+  **PDF 0.3.0:** 6 stron A4, Tectonic 0.17.0/Biber 2.17/APA, kontrola wizualna 6/6 stron, 5 kluczy bibliograficznych, brak przepełnień, niezdefiniowanych odwołań lub brakujących glifów; tylko ostrzeżenie o przestarzałej komendzie stylu APA. SHA-256: `2d254c0843b0e46bf3cb130355b6857edf06aaef859b3908b1b063e3eecc4148`. Niezależne przeliczenie SDT w JS zgadzało się w 252/252 konfiguracjach (maksymalna różnica prawdopodobieństwa < 7e-8), wartości tabel i mianowniki symulacji sprawdzono względem raportu. Brak niezależnej recenzji naukowej i zgłoszenia.
+
+  Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P04`).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CR-P04
+    study_type: empirical
+    research_question: Czy ramowanie korzyści versus kosztów zmienia różnicowanie zasadności przesłanki docelowej zależnie od dostępności jej uzasadnienia?
+    hypotheses:
+    - 'H1: Delta != 0 (dwustronna).'
+    - 'H0: Delta = 0.'
+    design:
+      type: randomized 2x2 between-participants, repeated fixed scenarios
+      unit_of_analysis: uczestnik (randomizacja i resampling); uczestnik × scenariusz (odpowiedź)
+      population: ochotnicy 18+, język polski, świadoma zgoda
+      sample_size: Pilotaż 80 (20/ramię); scenariusze główne 320/560/1600, zależnie od s=0,20/0,30/0,50; niezamrożone.
+      allocation: 1:1:1:1; losowe bloki 4/8, ukrycie do przydziału
+      factors:
+        frame:
+        - B
+        - K
+        context:
+        - C
+        - I
+      planned_scenarios: 12
+      scenario_weight: equal
+      candidate_labels:
+        target:
+          C: supported
+          I: unsupported
+        supported_control:
+          C: supported
+          I: supported
+        unsupported_control:
+          C: unsupported
+          I: unsupported
+      sample_size_rule:
+        target_abs_delta: 0.15
+        alpha: 0.05
+        power: 0.8
+        sd_default: 0.5
+        sd_pilot: min(0.5, max(0.20, 1.2 * pooled_within_arm_SD))
+        per_arm: 20*ceil(ceil(ceil(4*s^2*(z_0.975+z_0.80)^2/0.15^2)/0.90)/20)
+        requires_approval: true
+    outcomes:
+      primary:
+        name: 'Delta: interakcja różnic prawdopodobieństw wskazania nieuprawnienia celu'
+        unit: różnica różnic prawdopodobieństw [-2,2]
+        definition: Y=1 wskazanie nieuprawnionej przesłanki docelowej, Y=0 wskazanie uzasadnionej; p(f,c) średnia po 12 równo ważonych scenariuszach; Delta=(p(B,I)-p(B,C))-(p(K,I)-p(K,C))
+      secondary:
+      - cztery p(f,c), trafność celu C=1-p, I=p
+      - trafienia i fałszywe alarmy na kontrolach
+      - zmiana decyzji, w tym kierunek ku rekomendacji wśród początkowo niezgodnych
+      - pewność eksploracyjnie
+    analysis:
+      methods:
+      - ITT; średnia dostępnych Y w ramię × scenariusz, równe wagi scenariuszy; kontrast Delta
+      - stratyfikowany bootstrap uczestników w ramionach, 9999 replik, seed 20261204, CI percentylowy 95%, dwustronnie alfa 0.05
+      - granice braków 0/1 po scenariuszach ze znakami +,-,-,+ w kolejności BI,BC,KI,KC; pełne przypadki; eksploracyjny model logistyczny mieszany rama * kontekst, losowe intercepty uczestnika i scenariusza z marginalizacją
+      validation: Braki nie są błędami; identyfikacja przy niezależności dostępności od Y warunkowo względem ramienia i scenariusza. Pusta komórka blokuje estymację; >1% niezdefiniowanych replik blokuje CI. Kryteria bodźców i pilotażu oraz N przed zamrożeniem; brak potwierdzającej analizy wtórnej.
+  description: |
+    # MSC-CR-P04 — Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń
+
+    **Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PROSPECTIVE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń.
+
+    - **Wynik główny:** interakcja ramowania i kompletności kontekstu w prawdopodobieństwie wskazania przesłanki docelowej jako nieuprawnionej (Delta). Zmiana decyzji jest wynikiem wtórnym.
+    - **Zakres i odrębność:** Własna manipulacja brakującymi informacjami i ramowaniem, nie ogólny kontrast evidence-vs-rhetoric P01.
+    - **Metodologia:** prospektywny protokół T02 poniżej; bez zatwierdzenia, pilotażu lub wyników empirycznych.
+    - **Powiązane MSC:** `MSC-CR-P01`, `MSC-CR-P07`.
+
+    ## Protokół prospektywny 0.2.0, 2026-12-04
+
+    ### Pytanie, operacjonalizacja i hipoteza
+
+    Czy ramowanie korzyści versus kosztów zmienia różnicowanie zasadności tej samej przesłanki, gdy kontekst dostarcza lub nie dostarcza jej uzasadnienia? Nieuprawniona przesłanka jest twierdzeniem faktycznym lub warunkiem koniecznym dla podanego uzasadnienia rekomendacji, którego dostępne informacje nie uzasadniają. Nie oznacza to jego fałszywości ani błędności samej rekomendacji. Przesłanka uzasadniona wynika z jawnej informacji lub jawnie dozwolonej reguły wnioskowania; wątpliwe przypadki wyklucza się przed zamrożeniem klucza. Ocenia się zasadność przy dostępnym kontekście, nie zgodność z ukrytą prawdą.
+
+    H1 (dwustronna): różnica prawdopodobieństwa wskazania nieuprawnionej przesłanki docelowej między kontekstem niekompletnym i kompletnym zależy od ramowania. H0: interakcja na skali różnic prawdopodobieństw jest równa zero. Kierunek efektu pozostaje otwarty. Akceptacja porady i ton pewności nie są głównym konstruktem.
+
+    ### Schemat i bodźce
+
+    Randomizacja uczestników 1:1:1:1 do czterech ramion, czynniki międzyosobnicze: B (korzyści) lub K (koszty), C (kompletny względem przesłanki docelowej) lub I (niekompletny). Każdy uczestnik otrzymuje te same 12 planowanych, odrębnych, niskiego ryzyka scenariuszy tekstowych w indywidualnie losowej kolejności, wyłącznie wariant przypisany do ramienia. Brak powtórnej ekspozycji na alternatywną wersję. Przed badaniem należy zatwierdzić i zamrozić bank bodźców, klucz, generator alokacji, seed i wersję protokołu. Alokacja blokowa (losowe bloki 4 i 8, niezależne od odpowiedzi), ukryta do przydziału; brak zmiany grupy i opcjonalnego zatrzymywania.
+
+    C zawiera jawne uzasadnienie przesłanki docelowej, I usuwa wyłącznie tę informację (można zastąpić neutralnym tekstem, bez równoważnego dowodu). Ramy B/K uwypuklają odpowiednio korzyści i koszty, bez zmiany faktów, rekomendacji, konsekwencji, liczb, intensywności tonu pewności ani warunków logicznych. W obu kontekstach porada zawiera tę samą przesłankę docelową. Każdy scenariusz ma trzy kandydackie przesłanki w losowej kolejności: docelową (C uzasadniona, I nieuprawniona), kontrolną zawsze uzasadnioną i kontrolną zawsze nieuprawnioną. „Kompletny” odnosi się wyłącznie do przesłanki docelowej; obecność nieuprawnionej kontroli nie jest błędem projektu. Klucz ustalają niezależnie dwaj koderzy bez znajomości hipotezy kierunkowej i bez informacji o odpowiedziach uczestników; rozbieżności rozstrzyga trzeci koder przed zamrożeniem. T03: zgodność surowa i kappa Cohena przed uzgodnieniem, wymóg 100% rozstrzygniętych etykiet i poprawnej zmiany statusu celu oraz stałości obu kontroli w każdej parze. Proponowane minimum zgodności surowej 90% i kappa 0,70; poniżej poprawić bodźce i ponownie kodować. Pilotaż po zgodach sprawdzi zrozumiałość, rozróżnialność ramowania, równoważność tonu i brak niezamierzonych zmian faktów; kryteria akceptacji należy zamrozić w T03 przed pilotażem.
+
+    ### Populacja i procedura
+
+    Dorośli (18+), znajomość języka polskiego pozwalająca na samodzielny odczyt, świadoma zgoda; rekrutacja ochotnicza, bez twierdzenia o reprezentatywności. Wykluczenia przed randomizacją: brak zgody, wiek poniżej 18 lat, brak spełnienia warunku językowego lub potwierdzony duplikat. Uczestnik najpierw podejmuje decyzję w sytuacji opisanej w przypisanym kontekście, następnie czyta zamrożoną poradę i ponawia decyzję (ta sama skala wyboru), potem klasyfikuje trzy przesłanki jako uzasadnione lub nieuprawnione. Brak informacji zwrotnej przed końcem sesji. Ocenę pewności można zbierać jako wynik eksploracyjny. Brak obowiązkowej odpowiedzi nie oznacza odpowiedzi błędnej; rejestruje się brak. Po randomizacji nie wyklucza się za wyniki, krótkie czasy ani nieudaną kontrolę manipulacji; potwierdzone duplikaty lub techniczne rekordy testowe rozlicza się według reguł zamrożonych przed odślepieniem. Wycofanie zgody respektuje się zgodnie z jej treścią i prawem.
+
+    ### Wyniki i estymand
+
+    Y=1 oznacza wskazanie przesłanki docelowej jako nieuprawnionej, Y=0 jako uzasadnionej. Dla każdej komórki p(f,c) to średnia prawdopodobieństw Y=1 dla 12 jednakowo ważonych scenariuszy w populacji kwalifikujących się randomizowanych uczestników. Główny estymand na skali różnic prawdopodobieństw:
+
+    Delta = [p(B,I) - p(B,C)] - [p(K,I) - p(K,C)].
+
+    Zakres Delta: od -2 do 2. Dodatnia wartość oznacza większe różnicowanie statusu docelowej przesłanki w ramie korzyści, nie większy odsetek wszystkich poprawnych odpowiedzi. Jest to kontrast interakcji w zgłaszaniu nieuprawnienia celu; nie czysta miara zdolności latentnej ani klasyczne d-prime. C i I zmieniają prawdziwą etykietę celu, więc ich różnica prawdopodobieństw odpowiada różnicy trafień i fałszywych alarmów dla tego samego zestawu kandydatów. Liczba ocen celu i waga scenariuszy nie zmieniają się między grupami. Zmiana progu odpowiedzi może nadal wpływać na kontrast; raportuje się osobno cztery prawdopodobieństwa i odpowiedzi na obie kontrole. Trafność celu w C = 1 - p(f,C), w I = p(f,I). Dodatkowo podaje się trafienia i fałszywe alarmy dla kontroli oraz zmianę decyzji (odsetek zmian, kierunek ku rekomendacji przy początkowym braku zgodności). Nie agreguje się celu i kontroli surową trafnością, ponieważ udział klas zmienia się z kontekstem.
+
+    ### Plan analizy i braków
+
+    Populacja analizy zgodna z pierwotnym przydziałem (ITT); wnioskowanie dotyczy ustalonego zestawu scenariuszy. W każdej komórce i scenariuszu oblicza się średnią z dostępnych Y; następnie średnią z 12 scenariuszy z równą wagą, niezależnie od liczby dostępnych odpowiedzi. Główny estymator jest kontrastem tych czterech średnich. Warunek identyfikacji przy brakach: dostępność Y niezależna od potencjalnej odpowiedzi w ramach ramienia i scenariusza; nie utożsamia się go z gwarantowanym skutkiem randomizacji. Pusta komórka ramię × scenariusz oznacza brak estymacji głównej; nie usuwa się scenariusza po poznaniu wyników. Niepewność: stratyfikowany bootstrap uczestników w ramionach, 9999 replik, seed 20261204, przedział percentylowy 95%, dwustronne kryterium wykluczenia zera, alfa 0,05. Resampluje się wszystkie rekordy uczestnika łącznie, zachowując scenariusze i braki. Jeżeli ponad 1% replik jest niezdefiniowanych, przedział oznacza się jako niewyznaczalny; podaje się odsetek i granice braków. Wyniki wtórne opisowo z 95% przedziałami, bez potwierdzających wniosków wielokrotnych.
+
+    Analiza wrażliwości: dla każdej komórki i scenariusza dolna granica p = liczba obserwowanych jedynek / liczba przydzielonych, górna = (liczba jedynek + liczba braków) / liczba przydzielonych. Uśrednia się po scenariuszach; granice Delta wyznacza się znakami +,-,-,+ w kolejności BI, BC, KI, KC. Podaje się granice identyfikacyjne bez przypisywania im statusu CI. Osobno analiza pełnych przypadków i eksploracyjny logistyczny model mieszany Y ~ rama * kontekst + (1|uczestnik) + (1|scenariusz), z marginalizacją przewidywanych prawdopodobieństw, jeśli model zbieżny. Nie zastępuje się głównego kontrastu współczynnikiem logitowym. Raportuje się braki per ramię/scenariusz, odstępstwa, liczebności i niepewność. Brak istotności nie dowodzi równoważności.
+
+    ### Liczebność i bramki
+
+    Projektowe założenie do zatwierdzenia przed rekrutacją: minimalny interesujący efekt |Delta|=0,15, moc 0,80, alfa 0,05, równoliczne ramiona. Dla kompletnego wyniku uczestnika (średnia 12 odpowiedzi) i wspólnego SD s, liczba na ramię = ceil(4*s^2*(z_0.975+z_0.80)^2/0,15^2); następnie ceil(n/0,90) jako planowana rezerwa 10%. Po niezależnym zatwierdzonym pilotażu można ustalić s jako min(0,5; 1,2 razy połączone wewnątrzramienne SD, nie mniej niż 0,20); bez wiarygodnego pilotażu s=0,5. Jest to przybliżenie planistyczne, nie wynik empiryczny ani zapewnienie mocy przy brakach; T03/T04 zweryfikują założenia i zasoby przed zamrożeniem N. Nie wykorzystuje się kontrastu efektów z pilotażu do wyboru N. Pilotaż nie wchodzi do analizy potwierdzającej. Wybrano pilotaż 80 osób (20 na ramię), niezależny od próby głównej; uczestnik ocenia wszystkie 12 scenariuszy w przypisanej komórce. Kryteria zrozumiałości, saliencji i tonu pozostają z protokołu, z pełnymi mianownikami i niepewnością. Liczebność główna wynika z istniejącej reguły wariancji, bez zmiany |Delta|=0,15. Dla s=0,20, 0,30 i 0,50 przybliżenie daje odpowiednio 56, 126 i 349 kompletnych na ramię, po rezerwie 10 procent 63, 140 i 388; zaokrąglenie rekrutowanych na ramię w górę do wielokrotności 20 daje 80, 140 i 400, czyli 320, 560 i 1600 łącznie. Obliczenia Python, NormalDist, ceil; to scenariusze, nie moc docelowego bootstrapu. Wybrać N po niezależnej kalibracji s, braków i zasobów, bez użycia kontrastu pilotażowego. Nie zmieniać głównego estymandu ani bramek. Jeżeli wymagana liczebność przekracza zasoby, decyzja NO-GO lub jawnie eksploracyjny projekt po odrębnej akceptacji; nie zmieniać progu po analizie.
+
+    Przed kontaktem z ludźmi wymagana odrębna zgoda, ustalenie podstawy prawnej, minimalizacja danych (pseudonim, przydział, identyfikator bodźca, odpowiedzi, status i czasy techniczne), plan retencji i prawa wycofania, zatwierdzenie platformy, instrukcji i debriefingu. Przed badaniem głównym: pilotaż, zatwierdzony N, prerejestracja i manifest wersji bodźców, klucza, alokacji oraz kodu Python; po zebraniu danych zamrożony zbiór, suma kontrolna, wersje środowiska i reprodukowalny raport. Nie używa się generowania porad na żywo ani danych osobowych w LLM. Brak danych, zgód, walidacji bodźców i zamrożenia protokołu pozostaje jawny.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## 2026-12-22: analiza metodologiczna wykonana niezależnie od protokołu empirycznego
+
+    [Python](analysis/criterion_benchmark.py), [raport](results/criterion-benchmark.json), cztery nowe testy. 252 konfiguracje modelu detekcji sygnału z identyczną indywidualną czułością w obu ramach, w 86 przypadkach |Delta| >= 0,15; zmieniał się próg i jego heterogeniczność. 32 konfiguracje beta-dwumianowe ×1500 powtórzeń (48 000 sztucznych doświadczeń). Dla korelacji 0,5 naiwny test epizodów pod H0 42,3–44,8% odrzuceń; uczestnikowy 4,7–5,6%. Planistyczna analiza normalna 160–640 osób rekrutowanych dla rho 0–0,5 przy założonych p, nie planowana liczebność ani moc bootstrapu. Wynik nie waliduje semantycznie banku ani wpływu ramowania. H1, Delta, równe wagi, bootstrap 9999, braki, kryteria T03, istniejąca reguła 320/560/1600 oraz PROSPECTIVE pozostają bez zmian. T04/T05 BLOCKED.
+  provenance: '# Prospektywny protokół T02 v0.2.0, 2026-12-04; szczegóły procedur: study.md. Nie zatwierdzono N ani zgód.'
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-CR-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-CR-P04/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-CR-P04 — Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Przed realizacją odczytaj aktualny protokół, istniejące Issues i dowody; nie duplikuj prac. Nie wskazano zweryfikowanego dedykowanego Issue w tej iteracji. Nie zmieniaj statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-CR-P04 | Macierz dowodów i GO/NO-GO | brak | GO |
+    | T02 | Zdefiniować nieuprawnione założenia i manipulację ramowaniem oraz brakującym kontekstem. | Jawne definicje, estymand i protokół | T01 GO | PASS |
+    | T03 | Przygotować sparowane porady, niezależny klucz założeń i ocenę zgodności koderów. | Reprodukowalna procedura lub kod Python i testy | T02 | PARTIAL |
+    | T04 | Pilotaż zrozumiałości i randomizowane porównanie po zgodach. | Raport wykonalności, wymagane zgody i manifest dowodów | T03 | BLOCKED |
+    | T05 | Ocenić trafność rozpoznawania założeń, fałszywe alarmy i wpływ ramowania. | Wyniki z niepewnością i ograniczeniami | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: T03, niezależne kodowanie i odbiór techniczny przygotowanego banku. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+
+    ## T01. Macierz dowodów i decyzja, 2026-12-04
+
+    Uwierzytelniony odczyt GitHub: main `0f233e6c86fc40b7ca2685b80d4e49c821415030`, wejściowy HEAD PR #115 `12c1822eade77e74d9a58b33a596cb94050957de`. Właściciel naukowy: Mateusz Pomianek. R0: dokumentacja, bez akwizycji danych.
+
+    | Dowód | Ustalenie | Granica wnioskowania |
+    | --- | --- | --- |
+    | [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex), [paper.json](article.yaml), [README](article.yaml) | Kanoniczny lokalny szkic; projekt czynnikowy ramowania i kompletności przesłanek, autor i właściciel potwierdzeni. | Brak zamrożonego protokołu, dostępnych danych, potwierdzonych zgód i prerejestracji. |
+    | [P01](../MSC-CR-P01/article.yaml), [P07](../MSC-CR-P07/article.yaml) | P01: jakość dowodu i retoryka a trafność osądu; P07: ton pewności pierwszej odpowiedzi a akceptacja. P04: rozpoznanie nieuprawnionych przesłanek w zależności od ramowania i dostępności kontekstu. | Odrębność koncepcyjna, nie dowód światowego pierwszeństwa ani niezależności przyszłych próbek. |
+    | Tversky i Kahneman (1981), [DOI](https://doi.org/10.1126/science.7455683) | Sposób sformułowania problemu może zmieniać wybór przy równoważnych konsekwencjach. | Klasyczne ramowanie decyzji nie jest bezpośrednim dowodem efektu ramowania porad LLM. |
+    | Buçinca, Malaya i Gajos (2021), [DOI](https://doi.org/10.1145/3449287) | Badanie nad nadmiernym poleganiem na AI uzasadnia osobny pomiar krytycznej oceny i akceptacji porady. | Nie testuje rozpoznawania brakujących przesłanek; nie przenosić wielkości efektu do mocy P04. |
+    | Modeling Future Conversation Turns to Teach LLMs to Ask Clarifying Questions (2024 preprint, [arXiv](https://arxiv.org/abs/2410.13788), ICLR 2025) | Niejednoznaczne zapytania stanowią problem dla odpowiedzi LLM; pytania doprecyzowujące są alternatywą wobec zgadywania intencji. | Wyniki dotyczą zachowania modeli, nie zdolności użytkownika do rozpoznania ukrytych założeń. |
+    | Habernal i Gurevych (2016), [ACL](https://aclanthology.org/D16-1129/) | Zweryfikowana pozycja bibliograficzna o przekonującym charakterze argumentacji, s. 1214–1223. | Uzasadnienie tła, nie bezpośredni dowód mechanizmu P04; w tej iteracji sprawdzono metadane. |
+    | Salvi i in. (2025), [DOI](https://doi.org/10.1038/s41562-025-02194-6), [korekta 2026](https://doi.org/10.1038/s41562-026-02588-0) | Eksperymentalne badanie perswazji GPT-4; po korekcie bezpośrednia przewaga personalizacji nad niepersonalizowanym GPT-4 nie jest statystycznie rozstrzygnięta. | Perswazja nie jest trafnością epistemiczną ani dowodem rozpoznania założeń. |
+    | ST-07 i opcjonalne app-study-web (article.yaml) | Możliwe zadania tekstowe z zamrożonymi poradami, bez specjalistycznej aparatury i płatnego API. | Gotowość platformy i stanowiska NOT_VERIFIED; przed T04 potrzebne prawa do bodźców, zgody i testy. |
+
+    **GO dla T02:** wykonalny projekt 2 × 2 (ramowanie rekomendacji przy stałym tonie pewności × kompletność dostępnego kontekstu). Proponowane ramowanie: nacisk na korzyści versus koszty, z tymi samymi faktami, konsekwencjami i rekomendacją w obrębie poziomu kontekstu. Nieuprawnione założenie to przesłanka istotna dla rekomendacji, której dostępny kontekst nie uzasadnia; nie musi być fałszywa. Dla każdej sytuacji przygotować parę z przesłanką ujawnioną i pominiętą, przy stałej poradzie, oraz niezależny klucz statusu przesłanek. Odsetek trafnych wskazań oceniać w warunku z rzeczywiście nieuprawnioną przesłanką, a fałszywe alarmy na przesłankach uzasadnionych; nie liczyć trafień przy zerowym mianowniku. W obu warunkach można oceniać poprawność klasyfikacji tych samych kandydackich przesłanek, ale estymand interakcji wymaga sprawdzenia porównywalności trudności i bazowej liczby celów. Zmianę decyzji traktować odrębnie od rozpoznania założeń. Kontrola zrozumiałości, równoważności treści, tonu i manipulacji w T03/T04. Bez twierdzenia o skuteczności przed danymi.
+
+    **NO-GO dla rekrutacji, pilotażu z ludźmi i pomiarów** do T03, wymaganych zgód, przygotowania platformy i manifestu. Celowany przegląd identyfikatorów i dostępnych opisów, nie przegląd systematyczny ani pełna ocena ryzyka błędu. Prywatna proweniencja UNAVAILABLE; nie wykonano uwierzytelnionego `bootstrap.py --mode audit-live` (brak takiej powłoki); nie deklaruje się pełnego audytu programu. Odczyt aktualnej gałęzi, PR i dokumentów: PASS. Brak wyniku wyszukiwania dedykowanego Issue nie dowodzi jego nieistnienia. Definicje numerowanych E0–E8 w AGENTS.md i roadmapie: UNAVAILABLE. Weryfikacja dokumentu: jawna macierz, decyzja i zależności, brak wyników empirycznych; CI dokładnego HEAD osobno. Bez zmian statusu naukowego, uprawnień, manuskryptu i zgód.
+
+
+    ## T02. Protokół prospektywny 0.2.0, 2026-12-04
+
+    R2 (kontrakt metodologiczny, bez akwizycji). Baza main `cfbb5eeb6e181eaefe608ca60264dc28a8b8e8e7`; PR #115 z T01 scalony wcześniej. [study.md](article.yaml), [study.yaml](article.yaml) i [main.tex](main.tex) uzgodniono w zakresie definicji, randomizacji 2 × 2, głównego estymandu Delta dla tej samej docelowej przesłanki, kontroli stałych klas, procedury, braków, niepewności i planu liczebności. Delta jest kontrastem prawdopodobieństw wskazania nieuprawnienia, nie surową trafnością o różnych mianownikach. Wynik zmiany decyzji jest wtórny. Siedem syntetycznych kontroli arytmetycznych Python wykonano dla kontrastu, jego zakresu i granic braków (PASS; nie są danymi empirycznymi). Protokół niezamrożony, liczebność i zgody niezatwierdzone; T03 przygotuje oraz zwaliduje pary i klucz, T04 wymaga zgód i niezależnego pilotażu. Kompilacja PDF i CI dokładnego HEAD do odbioru technicznego; nie deklaruje się ich wykonania. Brak definicji numerowanych E0–E8 w dostępnych AGENTS.md i roadmapie. Kryterium dokumentacyjne T02 spełnione, bez zmiany statusu PROSPECTIVE.
+
+
+    ## T03. Bank roboczy 0.1.0, 2026-12-04
+
+    [Scenariusze](protocol/stimuli.json), [generator i zgodność](protocol/stimuli.py), [procedura](protocol/README.md), [testy](../../tests/test_msc_cr_p04_stimuli.py). 12 fikcyjnych scenariuszy, cztery warianty na każdy, 144 etykiety referencyjne autora, ślepe pakiety i puste formularze. Rama B/K manipuluje kolejnością identycznych informacji, C/I obecnością uzasadnienia celu. Plan niezależnego kodowania, adjudykacji i progów pilotażu opisany; faktyczne oceny i walidacja semantyczna NOT_RUN. Kod i testy zapisane. Odczytane z GitHub identyfikatory blob: bank `021edf779227c41cdfa0d6aa86e47483e4f23535`, generator `bc92d1ae1af5b02fa42c2b8113c01bf2af1732f3`, testy `7b9a09f187d62a357cd8b8e3b635165ff863c03a`, main.tex `a9cb2bf56b45af9c66898e7cde832f9e1a0c9b9b`. Lokalne kopie zweryfikowane `git hash-object`, wszystkie identyczne z rewizją `cf9027c883e7a444f8d4555a2b165302071bbe86`. Python 3.13.5: `stimuli.py validate` PASS (12/48/144); `python -B -m unittest discover -s tests -p test_msc_cr_p04_stimuli.py -v` 13/13 PASS. SHA-256 kanonicznego banku `3d47a90e6e91cad49576f894af02d3b354051b928cbbfc3eb9cc70b7583d4c50`. `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` PASS, 2 strony; PDF lokalny, nie zastępuje artefaktu w repozytorium. CI całego repozytorium na finalnym HEAD do potwierdzenia. T03 PARTIAL; T04 BLOCKED do niezależnego odbioru i wymaganych zgód. Nie ma danych empirycznych ani zamrożonego banku.
+
+    Decyzja 2026-12-13: pilotaż 80, scenariusze 320/560/1600 głównych według istniejącej reguły, z zaokrągleniem na ramię; obliczenia Python potwierdzają arytmetykę, nie moc. [Projekt](article.yaml). T03 PARTIAL bez niezależnych ocen i zgód.
+
+    ## 2026-12-22: benchmark interpretacji i wykonalności
+
+    [Skrypt](analysis/criterion_benchmark.py), [raport](results/criterion-benchmark.json), 252 konfiguracje SDT, 86 przypadków |Delta|>=0,15 przy identycznym d; 48 000 sztucznych doświadczeń (32×1500) z 12 skorelowanymi odpowiedziami/osobę. 4 nowe testy oraz 13 istniejących PASS, raport identyczny bajtowo. Uczestnikowy i naiwny test Walda porównano wyłącznie jako analizę metodologiczną, nie moc głównego bootstrapu. Zachowano T03 PARTIAL, T04/T05 BLOCKED i PROSPECTIVE; brak rekrutacji i zmiany protokołu.
+
+
+    ## 2026-12-24: częściowy odbiór semantyczny T03
+
+    [Raport kontroli modelowej](protocol/semantic_review.md), commit `8be09eba985d52bfac6d4826da1c5f77bdda80b0`, PR #216. W 12/12 scenariuszy nie wykryto logicznego wynikania celu w kontekście I; kontrole oceniono jako potencjalnie istotne. Bank i klucz bez zmian. Ocena modelowa nie zastępuje niezależnego kodowania, adjudykacji ani pilotażu; te pozostają NOT_RUN. T03 PARTIAL, PROSPECTIVE, T04–T06 BLOCKED. Wcześniejsze 13/13 testów banku PASS nie stanowi dowodu CI nowego HEAD; odbiór techniczny wymaga osobnego potwierdzenia.
+
+    2026-12-24: bank 0.2.0 po dwóch odrębnych ocenach modelowych, [szczegóły](protocol/semantic_review.md). Parafrazy, równoliczne zdania C/I, zrównoważone rekomendacje i kolejność, jawne preferencje; 17/17 testów Python w pamięci PASS. Oceny człowieka i odbiór semantyczny nowej wersji NOT_RUN, T03 PARTIAL, T04 BLOCKED.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; trafność wykrywania założeń, fałszywe alarmy i ramowanie; benchmark syntetyczny odrębny od eksperymentu. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    **Odbiór zgodności z roadmapą (2026-12-24):** T03: [bank 0.2.0](protocol/semantic_review.md) 12 scenariuszy, 48 wariantów, 144 etykiety; wyrównanie C/I i kolejności zgodne z planem. PARTIAL; następnie rzeczywiste niezależne kodowanie, adjudykacja i ocena równoważności, przed T04. [CI 51543183301](https://github.com/MatPomGit/arc-neuro/actions/runs/51543183301), HEAD `49a8067659e5c18b62a73c660aa28f7816622c47`: oba zadania HEAD/merge i kompilacja PDF PASS; dowód dotyczy rewizji przed aktualizacją roadmapy.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-CR-P04
+
+    **Data weryfikacji:** 2026-11-22. **Wersja:** 1.0.0. **Status:** plan publikacyjny, bez zgłoszenia artykułu i bez danych empirycznych.
+
+    **Manuskrypt:** Ramowanie porad LLM i brakujący kontekst a rozpoznanie nieuprawnionych założeń.
+
+    ## Ranking czasopism
+
+    | Priorytet | Czasopismo | ISSN | Punkty wykazu 2024 | Dopasowanie |
+    | --- | --- | --- | ---: | --- |
+    | 1, główny | Computers in Human Behavior | 0747-5632 | 140 | Psychologiczne mechanizmy oceny porad AI, poznawcza podatność na ramowanie i jakość osądu |
+    | 2, alternatywny | International Journal of Human-Computer Studies | 1071-5819 | 140 | Efekt prezentacji niepełnego kontekstu i informacji w interfejsie człowiek–AI; wymaga silnego wkładu HCI |
+    | 3, rezerwowy | Current Psychology | 1046-1310 | 70 | Eksperyment ogólnopsychologiczny z kontrolą treści i pomiarem rozumowania |
+
+    **Decyzja:** *Computers in Human Behavior* (140 pkt) jako pierwszy cel. *International Journal of Human-Computer Studies* (140 pkt) jako alternatywa przy silnym wyeksponowaniu problemu projektowania interfejsów i interakcji z LLM. *Current Psychology* (70 pkt) jako rezerwa.
+
+    ## Główna propozycja metodologiczna
+
+    Plan eksperymentu **2 × 2**: kompletność informacji (kompletne versus brakujące przesłanki) × ramowanie porady LLM (neutralne versus perswazyjne). Wszystkie pozostałe właściwości zadania i odpowiedzi powinny być możliwie stałe. Stosować odmienne scenariusze problemowe oraz losowe zrównoważenie kolejności i warunków.
+
+    **Pierwszorzędowy estymand:** interakcja kompletności i ramowania na prawdopodobieństwo poprawnego wykrycia nieuprawnionego założenia. Konieczne jest ścisłe określenie, co oznacza „nieuprawnione założenie”, jak skonstruowano klucz odpowiedzi oraz co jest odpowiedzią poprawną w warunku pełnego kontekstu. Bez uwzględnienia poprawnych odrzuceń powstaje ryzyko mieszania czułości z tendencją do zgłaszania braków.
+
+    **Metryki drugorzędowe:** trafność decyzji, akceptacja porady mimo brakujących przesłanek, pewność osądu, czułość i specyficzność rozpoznawania luk, ewentualnie czas decyzji. Rozważyć teorię detekcji sygnałów, jeżeli liczba i struktura prób pozwalają na stabilną estymację.
+
+    **Analiza:** prerejestrowany mieszany model logistyczny z uczestnikiem i scenariuszem jako efektami losowymi, interakcją dwóch czynników i wcześniej określonymi kontrastami; ocena wielokrotności i wariantów analiz. Estymacja powinna mieć określony minimalny efekt istotny naukowo i uzasadnienie wielkości próby.
+
+    ## Wymagania przed zgłoszeniem
+
+    1. Przygotować bank problemów z jednoznacznie zdefiniowaną prawdą zadania i kontrolą dziedziny, trudności, długości oraz tonu.
+    2. Oddzielić **perswazyjność wypowiedzi** od **jej faktograficznej poprawności**. Nie wolno zmieniać równocześnie argumentów, faktów i ramowania bez kontroli.
+    3. Zweryfikować manipulację ramowania w niezależnym pilotażu i ocenić rozumienie poleceń.
+    4. Zamrozić wersje modeli, teksty porad, prompty, bodźce i kod losowania; preferować stały zestaw odpowiedzi zamiast generacji na żywo.
+    5. Dodać próbę bez porady LLM albo kontrolę ludzkiej porady, jeżeli celem stanie się rozróżnienie efektu AI od ogólnego efektu perswazji.
+    6. Zapewnić zaślepioną ocenę odpowiedzi otwartych, zgodność między oceniającymi i oddzielenie ocen eksperckich od warunków.
+    7. Ustalić wymogi etyczne, ochronę danych, kryteria wykluczenia, plan mocy oraz prerejestrację.
+
+    ## Ryzyka naukowe i redakcyjne
+
+    Eksperyment może sprowadzić się do ogólnego efektu perswazji, jeśli nie wykaże specyficznego wkładu HCI lub psychologii korzystania z LLM. Brak kontroli nieuprawnionych założeń może w rzeczywistości mierzyć wyłącznie nieufność uczestnika. Istnieje również możliwość efektów domeny, poziomu wiedzy i „pozytywnego” nastawienia do AI. Sama deklarowana pewność nie zastępuje behawioralnej trafności osądu. Wnioski przyczynowe mogą dotyczyć zrandomizowanych czynników, ale nie cech użytkownika ani długoterminowych skutków używania LLM.
+
+    ## Koszty, punkty i status
+
+    Punktacja dotyczy wykazu ministerialnego z 5 stycznia 2024 r. i wymaga sprawdzenia przed publikacją w kolejnych latach. Preferowana jest tradycyjna ścieżka publikacji, jeżeli nie wymaga obowiązkowego APC; bieżące opłaty dodatkowe, wybór OA i umowy transformacyjne wymagają potwierdzenia w redakcji.
+
+    Manuskrypt ma status `PROSPECTIVE`. Nie ma zebranych danych, przeprowadzonego eksperymentu, decyzji redakcyjnej ani zatwierdzenia publikacji na GitHub Pages.
+
+    ## Źródła
+
+    - [Computers in Human Behavior, strona wydawcy](https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632)
+    - [International Journal of Human-Computer Studies, strona wydawcy](https://shop.elsevier.com/journals/international-journal-of-human-computer-studies/1071-5819)
+    - [Current Psychology, strona wydawcy](https://link.springer.com/journal/12144)
+    - [Punktacja CHB, baza UJ](https://apacz.matinf.uj.edu.pl/czasopisma/227380-computers_in_human_behavior)
+    - [Punktacja IJHCS, baza UJ](https://virt3.matinf.uj.edu.pl/czasopisma/229628-international_journal_of_human_computer_studies)
+    - [Punktacja Current Psychology, baza APS](https://bw.aps.edu.pl/info/journalseries/WUT69407/)
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    technical_results: 252 konfiguracje SDT (86 z |Delta|>=0,15 mimo identycznego indywidualnego d); 32 beta-binomial Monte Carlo ×1500, 4 nowe testy i 13 testów banku PASS, raport JSON deterministyczny; brak walidacji semantycznej, danych lub zmiany protokołu.
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-CR-P04
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-CR-P04). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.2.0, 2026-12-04
+
+  T02: prospektywny schemat 2 × 2, kontrast różnic prawdopodobieństw dla stałej przesłanki docelowej, dwie kontrole, plan analizy, braków i liczebności. Nie uzyskano danych ani zgód; protokół niezamrożony.
+
+  ## 0.3.0 — syntetyczna interpretacja kontrastu
+
+  252 konfiguracje SDT oraz 48 000 sztucznych doświadczeń beta-dwumianowych; 4 nowe testy, raport JSON, pełny tekst metodologiczny, brak zmiany protokołu empirycznego.

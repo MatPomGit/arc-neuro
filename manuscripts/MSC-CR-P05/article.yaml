@@ -1,0 +1,182 @@
+schema_version: 1
+metadata:
+  id: MSC-CR-P05
+  title: Wspólne wsparcie i selektywność polegania na poradach AI
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CR-P05/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CR-P05/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-CR-P05 — Wspólne wsparcie i selektywność polegania na poradach AI
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PROSPECTIVE`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  Praca dotyczy benchmarku metodologicznego: wpływu trafności początkowej, wspólnego wsparcia banku i braków na estymację selektywności polegania na poradach AI. Pierwotny prospekt rozwojowy pozostaje odroczony [w historii Git](https://github.com/MatPomGit/arc-neuro/tree/b1f56ee863c8a325df4067081013df4ec035552f/manuscripts/MSC-CR-P05). Nie zebrano danych od uczestników.
+
+  ## Strategia publikacyjna
+
+  [Plan czasopism](article.yaml): dotychczasowy wybór wymaga ponownej weryfikacji dla artykułu metodologicznego. Preferowana ścieżka bez obowiązkowego APC. Nie zgłoszono artykułu.
+
+  Archiwalne repozytorium źródłowe (pakiety CSV/YAML, kwestionariusze, artefakty, kod i wyniki): `MatPomGit/msc-ai-cognitive-resilience` (`2c265a63`, `manuscripts/P05`).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CR-P05
+    study_type: simulation
+    research_question: Jak heterogeniczność trafności bazowej, wspólne wsparcie i braki wpływają na estymację selektywności polegania na poradzie AI?
+    hypotheses:
+    - id: H1
+      statement: W zadaniu binarnym surowy odsetek zmian zależy od trafności bazowej przy c≠e, a przyrost trafności przy c+e>0 także przy identycznym S; identyfikowalność kontrastu standaryzowanego wymaga wspólnego wsparcia.
+      status: proposed
+    design:
+      type: 'Benchmark symulacyjny: trzy syntetyczne grupy, 36 pozycji/24 próby na osobę, wyłącznie dwie opcje, zachowanie odpowiedzi lub przyjęcie porady, brak zmiany na zgodnych próbach; niezależne przypisanie poprawności porad; zmienna trafność, DIF, braki oraz znane c/e.'
+      unit_of_analysis: Niezależna replikacja syntetycznego badania
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Błąd estymacji kontrastu selektywności
+        unit: różnica prawdopodobieństw
+        definition: S_g = średnia po równoważnie ważonym banku różnic P(Z=1|B=0,A=1) i P(Z=1|B=1,A=0); Delta między syntetycznymi grupami.
+      secondary: []
+    analysis:
+      methods:
+      - 'Porównanie surowych zmian i przyrostu trafności (inne estymandy), ryzyk warunkowych zagregowanych oraz standaryzacji wspólnego banku. Brak wsparcia nie jest zerem. Resampling całych niezależnych 3-osobowych bloków z powtórzeniami w grupach, 999 losowań; tylko pełne bloki, co najmniej 95% estymowalnych losowań dla przedziału percentylowego; skrajne granice braków. Prawda warunkowa na ustalonym banku: skonfigurowane ryzyka c/e uśrednione względem efektów osoby.'
+      - Prospektywna siatka N=60,102,162,222,300/grupę (pełne bloki, poprzedni ekran bez zmian); trafność 0,55–0,85, SD 0,4/0,8, brak 0/10%; równe S mimo różnych c/e, różnice 0,10/0,15, heterogeniczność/DIF/MAR/MNAR. Ekran 100 replik, kwalifikacja >=1000 i niezależne ziarna. Raport bias/RMSE z mianownikiem punktów estymowalnych, I/K (wydane przedziały/wszystkie próby), C/K i C/I (pokrycie), R/K i R/I (błąd I przy null), nieestymowalność i MCSE; brak wsparcia bez imputacji, przy I=0 wynik warunkowy nieokreślony.
+      validation: Rewizja prospektywna 2026-12-24. Wstępny ekran 20000 badań mierzył wyłącznie wsparcie; nie generował Z. Dalsza kwalifikacja niewykonana; empiryczny protokół wieku DEFER i zachowany w Git.
+  description: |
+    # MSC-CR-P05 — Wspólne wsparcie i selektywność polegania na poradach AI
+
+    **Program:** `arc-neuro` · **obszar:** `cognition` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PROSPECTIVE`.
+
+    ## Rewizja zakresu, 24.12.2026
+
+    Wprowadzono metodologiczny benchmark syntetyczny zamiast porównania rozwojowego. Pierwotne badanie grup 10–12, 15–17 i 20–30 lat pozostaje DEFER; [pełny wcześniejszy prospekt, protokół i metadane](https://github.com/MatPomGit/arc-neuro/tree/b1f56ee863c8a325df4067081013df4ec035552f/manuscripts/MSC-CR-P05). Nie rozpoczęto rekrutacji ani nie zmieniono zgód.
+
+    **Pytanie:** jak trafność bazowa, niejednakowe wsparcie banku, DIF i braki wpływają na estymację selektywności polegania na poradach AI? Docelowy kontrast to różnica średnich po równoważnie ważonym wspólnym banku warunkowych składników korekty i pogorszenia. Weryfikacja obejmuje oddzielne mianowniki, nieestymowalność, błąd, pokrycie i niepewność Monte Carlo. [Manuskrypt](main.tex), [formalny plan](article.yaml), [stan i kryteria](article.yaml).
+
+    **Materiał:** dotychczasowy ekran wsparcia jest syntetyczny; dalsze scenariusze z generowaniem Z są prospektywne. Nie przypisuje się wyników grupom wieku ani rzeczywistym użytkownikom. Wystarczy lokalny Python; stanowisko ST-07 i aplikacje pozostają opcjonalnymi zależnościami wyłącznie dla odroczonego prospektu. Nie są potrzebne do benchmarku.
+
+    **Decyzja po recenzji:** wyłącznie binarne zadania i wybór między własną odpowiedzią a poradą. H1 dla zmian $c\ne e$, dla przyrostu $c+e>0$. Nowa siatka N=60/102/162/222/300 zapewnia pełne trójki; historyczne 100/160/220 pozostają wyłącznie ekranem opisowym. Wnioskowanie warunkowe na banku używa bootstrapu całych bloków w grupie (999 replik, próg 95% estymowalnych); raportować mianowniki wszystkich prób i oddzielnie wydanych przedziałów, bez imputacji brakującego wsparcia.
+
+    **Warunek realizacji:** zamrozić parametry generatora, porównania, kryteria i odrębne ziarna; przed publikacją potwierdzić wkład wobec istniejących metod i odtwarzalność. Brak danych empirycznych nie jest wynikiem zerowym. Zgłoszenie wymaga odrębnej decyzji autora.
+  provenance: '# Prospektywny plan rewizji 2026-12-24. Szczegóły main.tex i ROADMAP.md.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-CR-P05 — Wspólne wsparcie i selektywność polegania na poradach AI
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Rewizja zakresu 24.12.2026, zgodnie z decyzją o niskokosztowej ścieżce metodologicznej. Zachowano [pierwotny plan empiryczny](https://github.com/MatPomGit/arc-neuro/tree/b1f56ee863c8a325df4067081013df4ec035552f/manuscripts/MSC-CR-P05/ROADMAP.md) jako DEFER i jego dowody historyczne. Nie zmieniono statusu naukowego ani zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt odrębności i wykonalności | Porównanie metod pomiaru, udokumentowany wkład metodologiczny | brak | GO |
+    | T02 | Zdefiniować estymandy i generator syntetyczny | Jawna prawda generatora, parametry, wagi, kryteria wsparcia, ziarna i testy | T01 GO | READY |
+    | T03 | Zaimplementować niezależną kwalifikację estymatorów | Porównanie surowych miar, warunkowych ilorazów i standaryzacji, testy i próby braku wsparcia | T02 | BLOCKED |
+    | T04 | Zamrozić protokół benchmarku | Scenariusze, kryteria niepewności, niezależne ziarna i manifest | T03 | BLOCKED |
+    | T05 | Wykonać benchmark i analizę wrażliwości | Bias, RMSE, pokrycie, błąd I, nieestymowalność i MCSE | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    Następne zadanie: T02, ustalić dokładne parametry c/e i przesunięcia pozycji, niezależne ziarna oraz testy przed generowaniem Z. Po recenzji #217 przyjęto wybór binarny, zmianę U przy c≠e, G przy c+e>0. Nowa siatka N=60/102/162/222/300 daje pełne trójki; odrzucono bootstrap pojedynczych osób oraz komplikację resamplingu niepełnego bloku. T03: bootstrap 999 całych bloków/grupę, próg 95% estymowalnych dla przedziału; prawda warunkowa względem banku (średnie ryzyka marginalne po osobach). T04: zamrozić reguły i rozliczać I/K, C/K, C/I, R/K, R/I (I wydane przedziały, K wszystkie próby, C pokrycie, R odrzucenia przy null); brak wsparcia bez imputacji, bias/RMSE z mianownikiem estymowalnych punktów. REVISE, bez badań z ludźmi.
+
+    ## T01. Dowody i historyczna decyzja
+
+    Pełna [macierz dowodów T01 i poprzednie decyzje T02](https://github.com/MatPomGit/arc-neuro/tree/b1f56ee863c8a325df4067081013df4ec035552f/manuscripts/MSC-CR-P05/ROADMAP.md) pozostają dostępne. W aktualnym zakresie podstawą jest [Schemmer i in. 2023](https://publikationen.bibliothek.kit.edu/en/1000158077): dwa odrębne składniki adekwatnego polegania. Wkład P05 ma dotyczyć identyfikacji kontrastu przy nierównych mianownikach i pokryciu banku. P01/P07 dotyczą jakości dowodu i tonu, P02/P06 transferu lub szkolenia, P08 jakości uzasadnień. Dalsze porównanie metod i źródeł przed zamrożeniem; nie deklarować bezwzględnego pierwszeństwa. Dawne źródła rozwojowe pozostają motywacją, nie dowodem trafności benchmarku. Empiryczny protokół i jego zgody pozostają DEFER. Audit-live UNAVAILABLE; nie wykonano bootstrap.py --mode audit-live.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T06; benchmark syntetyczny i granice identyfikacji, bez wniosków rozwojowych. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+
+    2026-12-24: PR #217, Python 3.12.16: 6/6 testów lokalnych PASS. Diagnostyka odrzuca niespójny przydział tej samej osoby do grup oraz raportuje trafność bazową i mianowniki także dla zgodnych prób i brakującej odpowiedzi końcowej. Testy: bieżące wsparcie jest nadal opisowe, nie kwalifikacją GLMM. T02 READY, T03 BLOCKED, bez danych; CI 51504010219 HEAD+merge PASS.
+
+    Analiza braków: surowe ryzyko w komórce ograniczono przez n/(d+m) i (n+m)/(d+m), gdzie n to przejścia, d obserwowane niezgodności, m brakujące wyniki. Brak wszystkich obserwacji nie daje wsparcia, a przedział [0,1] nie jest estymatą punktową. 9/9 testów Python PASS; 75 konfiguracji, w tym 464 niepuste uzupełnienia. To diagnostyka, nie standaryzacja GLMM ani kwalifikacja liczebności.
+
+    ## T02: ekran wsparcia (2026-12-24)
+
+    [Generator](support_screen.py), [wyniki](support_screen.json), [testy](test_support_screen.py): 20 000 badań syntetycznych (4 scenariusze × 5 N × 1000), seedy z drzewa 20261224. Zrównoważone bloki trzyosobowe: każda pozycja dwukrotnie/blok, 8 zadań i 4 poprawne porady w domenie losowane niezależnie od odpowiedzi. Intercepty skalibrowano marginalnie do założonych trafności; osoba i wspólna pozycja mają efekty losowe. Liczono obecność obserwowanej niezgodności dla każdej z 36 pozycji w każdej z sześciu komórek.
+
+    | Scenariusz | N=60 | 100 | 160 | 220 | 300 |
+    | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+    | Trafność równa 0,70, SD=0,4 | 559 | 947 | 998 | 1000 | 1000 |
+    | Równa, SD=0,8; 10% MCAR | 74 | 501 | 834 | 960 | 983 |
+    | 0,55/0,70/0,85, SD=0,4 | 53 | 536 | 914 | 987 | 998 |
+    | Różna, SD=0,8; 10% MCAR | 1 | 84 | 406 | 646 | 823 |
+
+    Liczby oznaczają replikacje z pełnym wsparciem banku z 1000. W ostatnim scenariuszu przy N=300 dolna granica Wilsona wyniosła 0,798, a kwantyl 5% najmniejszej liczby obserwacji w komórce pozycja×grupa×porada wyniósł 0 mimo ok. 400 obserwacji w najmniej licznej całej komórce. Kwantyl 95% największej szerokości granic surowego S przy brakach wyniósł 0,225. Nie kwalifikowano mocy ani inwariancji; najpierw dostosować trudność banku bez doboru na danych końcowych, nie zwiększać automatycznie N. Ekran nie obejmuje generowania Z, dopasowania GLMM ani minimalnych progów liczebności. Python 3.12.16/NumPy 2.3.5, 14/14 testów PASS (5 nowych, niezależna kwadratura i zgodność z surowym trial_support). SHA-256 JSON `cad58966336a467199f50eed25cb097db7709a77af185c0f0363fd630488b93f`. Powtórzenie identyczne bajtowo. T02 READY, T03 BLOCKED, PROSPECTIVE.
+
+    ## Decyzja metodologiczna i ścieżka niskokosztowa (2026-12-24)
+
+    **Wybór: artykuł metodologiczny o wspólnym wsparciu i selektywności polegania na poradach AI; badanie rozwojowe DEFER.** Pełne porównanie 3 grup wieku wymaga kwalifikacji DIF, 60 osób w pilotażu i osobnych zgód; nawet 300/grupę dało 823/1000 pełnego wsparcia w niekorzystnym scenariuszu, dolna Wilson 0,798, granice braków p95 0,225. Nie zwiększać mechanicznie N, nie zamieniać dzieci na dorosłych pod tym samym pytaniem. Dane wtórne tylko gdy zawierają początkową decyzję, poprawność porady, końcową decyzję, wiek i porównywalny bank. Rewizję rodzaju pracy zapisano 24.12.2026; wykorzystać ekran 20 000 badań, wygenerować Z przy tych samych S i różnych c/e, porównać naiwne uśrednianie zmian z warunkową selektywnością i marginalną standaryzacją wspólnego banku przy heterogeniczności, DIF i brakach. Raportować bias, pokrycie, błąd I, odsetek niewspartych komórek; niezależne seedy. Wyłącznie własności metody i granice identyfikacji, nie rozwój dzieci. Jeśli wkład odrębny niepotwierdzony, HOLD zamiast kolejnej publikacji. [ADEMP](https://doi.org/10.1002/sim.8086).
+
+    Nie zmienia statusów naukowych ani zgód. Rewizja zapisana w main.tex, study.md i study.yaml; dalszy benchmark niewykonany; koszt publikacji sprawdzić w PUB1.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Strategia publikacyjna: MSC-CR-P05
+
+    **Wersja:** 1.1.0. **Data:** 2026-12-24. **Status:** PROSPECTIVE, bez zgłoszenia.
+
+    **Tytuł:** Wspólne wsparcie i selektywność polegania na poradach AI.
+
+    Dotychczasowa [strategia dla badania rozwojowego](https://github.com/MatPomGit/arc-neuro/tree/b1f56ee863c8a325df4067081013df4ec035552f/manuscripts/MSC-CR-P05/journal-targets.md) pozostaje historyczna. Computers in Human Behavior jest kandydatem warunkowym dla wkładu metodologicznego w pomiar zachowań wobec AI. Nie zakłada się dopasowania na podstawie wcześniejszej oceny. Alternatywy edukacyjna i rozwojowa są odroczone wraz z pierwotnym protokołem.
+
+    Na etapie PUB1 porównać oficjalny zakres i instrukcje dla metodologicznych artykułów HCI, psychometrii lub metod behawioralnych. Zweryfikować typ pracy, limity, dostępność drogi bez obowiązkowego APC i oczekiwany poziom dowodów. Nie deklarować punktacji ani opłat bez aktualnego potwierdzenia. Warunek naukowy: zakończony odtwarzalny benchmark, jawne granice identyfikacji i odrębność od istniejących miar polegania. Zgłoszenie pozostaje decyzją autora.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-CR-P05
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-CR-P05). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.1.2 — 2026-12-22
+
+  Rozwinięto podstawy, operacjonalizację banku, porównywalność wieku, formalny model, wsparcie, niepewność i plan symulacji. Bez wyników lub zmiany bramek.
+
+  ## 0.1.3 — 2026-12-24
+
+  Wykonano syntetyczny ekran wspólnego wsparcia i uściślono stan analizy. Szczegóły [ROADMAP.md](article.yaml); bez kwalifikacji GLMM, liczebności, zmiany statusu i zgód.
+
+  ## 0.2.0 — 2026-12-24
+
+  Prospektywna rewizja zakresu na benchmark wspólnego wsparcia i selektywności. Ujednolicono manuskrypt, formalny plan, roadmapę i metadane. Pierwotny prospekt empiryczny DEFER ([migawka Git](https://github.com/MatPomGit/arc-neuro/tree/b1f56ee863c8a325df4067081013df4ec035552f/manuscripts/MSC-CR-P05)). Wyprowadzono przykład analityczny; dalsza symulacja nie została wykonana, status badań i zgód bez zmiany.
+
+  ## 0.2.1 — 2026-12-24
+
+  Rozliczono niezależną recenzję #217: warunek binarnego wyboru, pochodne U/G, pełne bloki i mianowniki bootstrapu. Poprzedni ekran i bramki naukowe bez zmian.

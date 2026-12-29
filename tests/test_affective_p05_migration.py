@@ -1,7 +1,10 @@
 """Migrated MSC-AFFECT-P05 is one real paper folder, with pinned provenance."""
 import json
 import unittest
+import sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "scripts"))
+from article_metadata import read_document
 ROOT=Path(__file__).resolve().parents[1]
 class AffectiveP05MigrationTest(unittest.TestCase):
     def test_one_article_folder_and_provenance(self):
@@ -20,7 +23,7 @@ class AffectiveP05MigrationTest(unittest.TestCase):
         self.assertIn("Motion-Confound-Controlled Hand-Kinematic",plan)
         self.assertNotIn("../../docs/",plan)
         self.assertIn(info["source_commit_sha"],plan)
-        self.assertIn("MSC-AFFECT-P05",(folder/"README.md").read_text(encoding="utf-8"))
+        self.assertIn("MSC-AFFECT-P05",read_document(folder, "README.md"))
     def test_no_duplicate_intake_and_complete_affect_area(self):
         self.assertFalse((ROOT/"research/affective/MSC-AFFECT-P05").exists())
         records=json.loads((ROOT/"manuscripts/catalog.json").read_text(encoding="utf-8"))["papers"]

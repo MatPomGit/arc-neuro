@@ -8,6 +8,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "analysis"))
 from eeg_recovery import recovery
+sys.path.insert(0, str(ROOT.parents[1] / "scripts"))
+from article_metadata import read_study, read_document
 
 
 def candidate_pair(windows, threshold, count):
@@ -38,9 +40,7 @@ class RecoveryDefinitionTests(unittest.TestCase):
         self.assertNotIn(r"\tau \ge 0:", source)
 
     def test_primary_endpoint_consistent_with_protocol_state(self):
-        text = (ROOT / "study.yaml").read_text(encoding="utf-8")
-        record = json.loads("\n".join(line for line in text.splitlines()
-                                      if not line.startswith("#")))
+        record = read_study(ROOT)
         frozen = record["evidence"]["protocol_frozen"]
         primary = record["outcomes"]["primary"]
         self.assertIs(type(frozen), bool)
@@ -89,7 +89,7 @@ class RecoveryDefinitionTests(unittest.TestCase):
                          "invalid_telemetry")
 
     def test_heading(self):
-        heading = (ROOT / "study.md").read_text(encoding="utf-8").splitlines()[0]
+        heading = read_document(ROOT, "study.md").splitlines()[0]
         self.assertNotIn("\u2014", heading)
         self.assertNotIn("\u2013", heading)
 

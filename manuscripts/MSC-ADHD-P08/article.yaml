@@ -1,0 +1,270 @@
+schema_version: 1
+metadata:
+  id: MSC-ADHD-P08
+  title: Podłużny transfer uczenia regulacji poza grę
+  area: ndd
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ADHD-P08/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ADHD-P08/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ADHD-P08 — Podłużny transfer uczenia regulacji poza grę
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `DEFER`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ADHD-P08
+    study_type: empirical
+    research_question: Czy przydział treningu doboru strategii zwiększa prawdopodobieństwo samodzielnego poprawnego wznowienia nowej czynności 14 dni po planowym zakończeniu treningu względem aktywnej gry kontrolnej?
+    hypotheses:
+    - id: H1
+      statement: Dwa tygodnie po planowym zakończeniu treningu marginalne prawdopodobieństwo poprawnego wznowienia nowej czynności bez gry i podpowiedzi będzie większe po przydziale treningu doboru strategii niż po przydziale aktywnej gry kontrolnej.
+      status: proposed
+    design:
+      type: Proponowane dwuramienne równoległe badanie randomizowane 1:1, T0 przed randomizacją, Tpost 0–2 dni i T14 12–16 dni po planowym końcu treningu. Formy A/B/C, po 8 głównych slotów; 6 sekwencji z wagami 1/6; dodatkowy blok 4 prób bez przerwania poza wynikiem głównym. Przerwanie 10 s; zapis do 45 s lub wcześniejszego rozstrzygnięcia wszystkich progów/stopu.
+      unit_of_analysis: uczestnik; zaplanowane próby zagnieżdżone w osobie
+      population: proponowane dzieci z ADHD w wieku 8–12 lat
+      sample_size: null
+    outcomes:
+      primary:
+        name: 'Delta14: marginalna różnica prawdopodobieństw poprawnego wznowienia po 14 dniach'
+        unit: różnica prawdopodobieństw (raportowana w punktach procentowych)
+        definition: 'Y30=1: pierwsze celowe zatwierdzenie poprawnej karty w [0,30] s bez wcześniejszej podpowiedzi. Y30=0: pierwsza błędna akcja lub pełny zapis do 30 s bez akcji. Brak przed rozstrzygnięciem; wcześniejsze ważne 0/1 zachowane, z zastrzeżeniem prawa do danych i ważności zapisu. UNDEFINED odrębne od braku. Delta14=p(1,14)-p(0,14); wspólny rozkład X, warunkowo dwie sekwencje zgodne z formą T0 z wagą 1/2 i 8 slotów z wagą 1/8; marginalnie sześć sekwencji po 1/6.'
+      secondary:
+      - name: Deltapost
+        unit: różnica prawdopodobieństw
+        definition: p(1,post)-p(0,post); transfer bezpośredni, eksploracyjny
+      - name: Deltaret
+        unit: różnica różnic prawdopodobieństw
+        definition: Delta14-Deltapost; trwałość względnego efektu, eksploracyjna
+    analysis:
+      methods:
+      - 'Bernoulli-logit GLMM: ramię, czas, interakcja, bazowy odsetek z 8 slotów po imputacji Y, forma bazowa i bieżąca, slot, czynniki randomizacji; losowy intercept osoby.'
+      - Marginalizacja efektu losowego oraz standaryzacja po osobach, dopuszczalnych sekwencjach i slotach. Bootstrap osób w ramionach/warstwach z nowymi ID, wewnątrz MI, kandydat B=1000/M=20; 95% CI percentylowe, T03 oceni stabilność i pokrycie.
+      - 'Treatment policy dla nieadherencji i zmiany leczenia, jeśli Y istnieje. Braki definiowalnych Y: MAR z historią i predyktorami braków, MNAR logit -1/0/+1 osobno w ramionach, granice 0/1. Nie imputować UNDEFINED ani danych niedozwolonych; pełny kontrast ITT nie jest definiowalny przy zdarzeniach kończących istnienie Y.'
+      - Jeden główny kontrast, dwustronne alfa 0,05; wtórne eksploracyjne. Reguła GLMM/GEE i liczba replikacji do T03, niezależnie od wyniku.
+      - 'Preferowany kandydat do następnej kwalifikacji: marginalny GEE bez dodatkowego losowego efektu w modelu imputacji (GEE no RE w dotychczasowym porównaniu), z MI i bootstrapem całych dzieci w ramionach i warstwach; zachować dokładnie zdefiniowany Delta14 i standaryzację. Uzasadnienie: prostszy model marginalny bez całkowania efektów losowych; wyniki R=24 nie rozstrzygają przewagi, żadna metoda nie spełnia wszystkich bramek. GLMM z MI pozostaje komparatorem, IPW analizą wrażliwości. Następna niezależna kwalifikacja: co najmniej 1000 replikacji finalnych scenariuszy null i MAR (MCSE pokrycia około 0,7 pp przy 95 procent), docelowe M=20/B=1000 i kontrola M=40/B=2000 na osobnym podzbiorze; zachować wcześniejsze kryteria, sprawdzić również MNAR jako wrażliwość, nie jako identyfikowalny MAR. Jeśli prostszy kandydat nie przejdzie, porównać wcześniej wskazany GLMM, nie obniżać progów. Nie zamrażać estymatora, N ani protokołu, nie imputować UNDEFINED.'
+      validation: 'Kanoniczne reguły w study.md. T03: jawny DGP/prawda marginalna, MCAR/MAR/MNAR, praktyka, forma × ramię/czas, efekty osoby i osoba-wizyta, granice 20/30/45 s i awarie; nie jest to walidacja psychometryczna. T04: zgody, kwalifikacja, odrębność P01/P08.'
+  description: |
+    # MSC-ADHD-P08: Podłużny transfer uczenia regulacji poza grę
+
+    Program: arc-neuro. Obszar: ndd. Rodzaj: IDEA. Etap: DEFER. Właściciel naukowy: Mateusz Pomianek. Wersja koncepcji 0.2.2, 2026-12-02. T02 jest projektem metodologicznym, nie zamrożonym protokołem ani zgodą na badanie. Ten plik jest kanoniczną specyfikacją metod; [study.yaml](article.yaml) i [main.tex](main.tex) są jej skrótami; dowody literaturowe: [ROADMAP.md](article.yaml).
+
+    ## Pytanie i zakres
+
+    Czy przydział treningu doboru strategii w porównaniu z aktywną grą kontrolną zwiększa prawdopodobieństwo samodzielnego poprawnego wznowienia nowej czynności 14 dni po planowym zakończeniu treningu? H1: różnica prawdopodobieństw jest dodatnia. Wynik behawioralny nie jest swoistą miarą regulacji emocji i nie jest dowodem poprawy klinicznej. Transfer oznacza generalizację do niewyćwiczonej treści i kontekstu, bez mechaniki gry ani podpowiedzi strategii; odroczenie samo w sobie nie dowodzi generalizacji. Zmiana kontrastu w czasie opisuje trwałość względnego efektu, nie indywidualną retencję mechanizmu.
+
+    P01 obejmuje pomiary transferowe i przyszły wynik kliniczny. P08 dotyczy behawioralnego odroczonego wyniku bez wskazówek; P07 dotyczy chwilowego efektu mikrorandomizacji podpowiedzi. Jeśli P01 obejmie identyczny kontrast i populację, należy włączyć wynik do P01 albo przed uzyskaniem danych uzgodnić odrębny estymand i hierarchię analiz. Współdzieloną próbę raportować jawnie. T02 nie zatwierdza samodzielnej publikacji.
+
+    ## Projekt i porównanie
+
+    Kandydat: dwuramienne równoległe badanie z randomizacją 1:1 na poziomie uczestnika po pomiarze wyjściowym; dzieci 8–12 lat z ADHD, zgodnie z kandydackim zakresem wieku fazy 0 P01, nie z zatwierdzoną populacją P08. Kryteria diagnostyczne, włączenia, wyłączenia, stabilności leczenia i wielkość próby wymagają uzasadnienia przed badaniem; N nieustalone. Dopuszczalne równoważenie przydziału według kategorii wieku i leczenia ustalonego przed randomizacją; szczegóły procedury i ukrycia alokacji w T04. Nie zmieniać leczenia na potrzeby treningu. Ocena niezależna od ramienia (osoba oceniająca nie zna przydziału, jeżeli wykonalne).
+
+    Ramię 1: trening doboru strategii regulacji i powrotu do celu. Ramię 0: wiarygodna aktywna gra bez systematycznej sekwencji regulacji i treningu strategii. Dopasować planowaną liczbę i długość sesji, trudność, kontakt, nagrody, wymagania ruchowe i jakość oprawy, zgodnie z [kontraktem kontroli P01](../MSC-ADHD-P01/contracts/docs/active_control_specification.md). Różnice ekspozycji, adherencji, oczekiwań i kontaminację opisać; nie korygować głównego efektu przydziału o zmienne po randomizacji. Wspólne instrukcje neutralne. Dodatkowe leczenie lub przerwanie treningu nie zmienia przydziału analitycznego.
+
+    ## Niezależne zadanie i harmonogram
+
+    Kandydat na zadanie: neutralny interfejs 2D porządkowania kart według jawnej sekwencji czynności (np. kompletowanie zestawu), bez punktacji, nagród, awatarów ani sygnałów regulacyjnych. Uczestnik poznaje regułę, rozpoczyna sekwencję, następnie wykonuje krótką neutralną czynność przerywającą o z góry ustalonym czasie (kandydat 10 s). Stan sekwencji jest zachowany wewnętrznie. Uczestnik przed przerwaniem zapamiętuje indywidualnie przypisany cel i po przerwaniu widzi neutralny zestaw równorzędnych alternatyw, bez historii, wyróżnionego kroku ani widocznej reguły pozwalającej odtworzyć odpowiedź wyłącznie z ekranu. Pozycje alternatyw są losowane niezależnie od poprawności, a bodźce nie występują w treningu. W T03 sprawdzić, czy odpowiedź wymaga utrzymania celu, a nie odczytania stanu; przed badaniem zweryfikować to empirycznie po zgodach. Po ustaniu przerwania wspólny neutralny sygnał umożliwia wznowienie, lecz nie wskazuje następnego kroku ani strategii. Nie stosować celowego wywoływania silnej frustracji. Instrukcja i sygnały identyczne w obu ramionach.
+
+    Trzy formy A/B/C z odmiennymi bodźcami i zadaniami powierzchniowymi, wspólną strukturą kroków, liczbą alternatyw, złożonością, czasem i regułą oceny. Kandydat: 8 zaplanowanych prób na formę (po jednej próbie testowej na każdy z 8 slotów), osobna neutralna próba instruktażowa, bez punktów i informacji o poprawności prób testowych. Z góry wyznaczyć jeden prawidłowy następny krok dla każdej próby. Sześć permutacji kolejności A/B/C przydzielać niezależnie od ramienia, w miarę możliwości zrównoważone; bez ponownego użycia tych samych bodźców u osoby. Dodatkowy blok diagnostyczny po ośmiu próbach głównych: kandydat czterech nowych prób bez przerwania, z tą samą liczbą alternatyw i regułą odpowiedzi; neutralny sygnał startu po analogicznym etapie przygotowania, bez zadania zakłócającego. Raportować jego wynik osobno i opisowy koszt przerwania; kolejność bloków stała, więc koszt może zawierać efekt kolejności, a nie czysty efekt przyczynowy. Nie włączać do ośmiu slotów ani głównego kontrastu. T03 oceni syntetyczną równoważność form, praktykę i obciążenie; symulacja nie dowodzi równoważności psychometrycznej. Trzy wizyty nie identyfikują osobno czasu i praktyki, zwłaszcza gdy praktyka zależy od ramienia. Walidacja empiryczna przed badaniem po zgodach. Używać tego samego neutralnego stanowiska pomiarowego; zmiany urządzenia dokumentować, nie interpretować jako transfer.
+
+    T0: przed randomizacją. Tpost: 0–2 dni po planowym zakończeniu treningu. T14: 14 dni, okno 12–16 dni od planowego końca (nie od ostatniej faktycznie ukończonej sesji). Okna odnoszą się do harmonogramu ustalonego przed randomizacją; odchylenia zapisać. Pomiar poza oknem nie zastępuje głównego pomiaru, może służyć analizie wrażliwości. Nie ma treningu ani dodatkowych podpowiedzi podczas pomiaru. Termin 14 dni jest pragmatyczną próbą rozdzielenia efektu bezpośredniego i późniejszego, nie zatwierdzonym progiem klinicznym. Pomiar wewnątrz gry pozostaje odrębny.
+
+    ## Reguły oceny
+
+    Czas t=0 to faktyczne odblokowanie interfejsu po przerwaniu, zegar monotoniczny; jedna rejestracja do 45 s, bez komunikatów w 20 lub 30 s. Atomowa czynność to zatwierdzenie wyboru karty (identyfikator slotu, karty, czas commit, numer kolejności); gest bez zatwierdzenia nie jest odpowiedzią. Zdarzenia uporządkować przez czas i jednoznaczny numer sekwencyjny generowany lokalnie; niejednoznaczna kolejność rozstrzygających zdarzeń lub brak ciągłości zapisu do rozstrzygnięcia oznacza brak techniczny. Odrzucić akcje przed odblokowaniem, duplikaty identycznego event ID deduplikować, sprzeczne duplikaty oznaczyć jako wadę. Przy braku wiarygodnego rozstrzygnięcia pierwszeństwo ma bezpieczeństwo.
+
+    Dla każdego progu h=20/30/45 s z tej samej historii: Y_h=1, gdy pierwsza celowa zatwierdzona akcja jest poprawna, jej czas mieści się w [0,h] i wcześniej nie było niedozwolonej wskazówki; Y_h=0, gdy pierwsza akcja w oknie jest błędna albo pełny poprawny zapis do h potwierdza brak akcji. Granica jest włączona. Błędna pierwsza akcja nie może zostać naprawiona późniejszą poprawną. Po rozstrzygnięciu wynik dla danego h jest nieodwracalny, chyba że ujawniono wadę wcześniejszego zapisu lub prawnie nie wolno go zachować. Podpowiedź, awaria, odmowa lub stop przed rozstrzygnięciem powodują brak dla danego h, nie unieważniają wcześniej prawidłowo rozstrzygniętych 0/1; pomoc ma pierwszeństwo i nie wymaga kontynuacji. Przy jednoczesnym stopie i akcji zachować wynik wyłącznie przy wiarygodnym dowodzie wcześniejszego zatwierdzenia; inaczej brak. Rejestracja kończy się po rozstrzygnięciu wszystkich progów albo stopie, nie przedłuża się jej ze względów pomiarowych. Nie przypisywać brakującym czasom wartości h.
+
+    Rozłączne kody w kolejności priorytetu: DATA_NOT_PERMITTED (bez zapisu danych jednostkowych, gdy niedozwolony), UNDEFINED (zdarzenie uniemożliwiające sensowny wynik), VISIT_ABSENT, OUT_OF_WINDOW (poza oknem tylko pomocniczo), SAFETY_STOP, REFUSAL, CUE, TECHNICAL, INCOMPLETE. Priorytet dotyczy nierozstrzygniętych prób, najpierw ustalić prawo do użycia danych i istnienie wyniku, potem ważność zapisów; brak nie jest 0. Zapisać też dopuszczalne przyczyny wtórne. Raportować planowane sloty, ważne rozstrzygnięcia, braki i nieokreślone wyniki oddzielnie. T03: testy granic, błędu i korekty, pomocy przed/po wyniku, konfliktu zdarzeń, częściowej telemetrii, odmowy i braku wizyty; próg główny 30 s nie zależy od przewagi ramienia.
+
+    ## Estymandy i analiza
+
+    A=1 trening, A=0 kontrola; t=post lub 14. Niech S oznacza jedną z sześciu permutacji A/B/C, F(S,t) formę przy danej wizycie, j=1,...,8 slot, X cechy wyjściowe. W populacji randomizowanych definiujemy p(a,t) = E_X[(1/2) sum_{S zgodne z formą T0} (1/8) sum_j E(Y_j(a,t,S) | X)], gdzie X obejmuje formę bazową, Y dotyczy 30 s, a każda z dwóch pozostałych sekwencji ma warunkowo wagę 1/2. Na etapie projektu sześć sekwencji ma wspólny rozkład 1/6; nadwyżki przy niepodzielnym N losuje się. Nie krzyżować wyniku bazowego z formą wykorzystaną na T0 jako przyszłą. W próbie E_X jest średnią po wszystkich osobach z dopuszczalnymi danymi bazowymi po imputacji; kombinacje formy i slotu pozostają zgodne z sekwencją. Efekt przydziału przy randomizacji, spójności, braku interferencji i dodatnim prawdopodobieństwie przydziału/sekwencji. Treatment policy dotyczy nieadherencji i zmiany leczenia, gdy wynik istnieje.
+
+    Nieobecność, techniczne braki i odmowa nie są z definicji zdarzeniem kończącym istnienie wyniku. Dla przejściowej niemożności pomiaru, gdy ocena w przewidzianym oknie byłaby sensowna i bezpieczna, traktować potencjalny wynik jako brak, z jawnym założeniem hipotetycznego uzyskania oceny bez wymuszania udziału. Dla trwałego zdarzenia uniemożliwiającego sensowny wynik (np. zgon) nie definiować Y po zdarzeniu i nie imputować go w MAR/MNAR. Jeżeli wystąpi taki przypadek, pełny behawioralny kontrast ITT nie jest zdefiniowany dla całej populacji: raportować ograniczenie zamiast deklarować jego estymację. Z góry zaplanowany osobny kontrast dostępności sensownego pomiaru oraz opisowy wynik wśród osób z definiowalnym Y (bez interpretacji jako losowo porównywalny efekt) nie zastępują głównego kontrastu. Wycofanie zgody może dodatkowo ograniczyć identyfikację z przyczyn prawnych. Rozróżnienie inspirowane ramą ICH E9(R1) (https://doi.org/10.1136/bmj-2023-076316), bez deklaracji zgodności regulacyjnej.
+
+    Delta14=p(1,14)-p(0,14), raport w punktach procentowych (100 razy różnica); H1: Delta14>0. Eksploracyjne: Deltapost=p(1,post)-p(0,post), Deltaret=Delta14-Deltapost. Nie interpretować różnicy istotności ani Deltaret bliskiego zeru jako dowodu równoważności.
+
+    Proponowany model: Bernoulli-logit z losowym interceptem uczestnika dla prób post i 14, efekty stałe ramienia, czasu, ich interakcji, odsetka poprawnych prób wyjściowych (suma ośmiu Y po imputacji dopuszczalnych braków podzielona przez 8), formy bazowej i bieżącej, slotu oraz z góry określonych czynników randomizacji. Czas kategorialny. Marginalne predykcje dla obu przydziałów z całkowaniem po rozkładzie efektu losowego i uśrednieniem po wspólnym rozkładzie bazowym oraz planowanych slotach i formach. Wyznaczyć Delta14, Deltapost, Deltaret z 95% CI; kandydat: bootstrap osób w warstwach randomizacji i ramionach z pełnym ponownym dopasowaniem i standaryzacją, nowymi ID dla powtórzonych klastrów i zachowaniem całej historii, uwzględniający korelację pomiarów. Dwustronny poziom 0,05 dla jednego głównego kontrastu; pozostałe kontrasty eksploracyjne, bez osobnej deklaracji skuteczności. Przy niestabilności dopasowania rozważyć z góry określony marginalny model GEE z korektą małopróbkową; T03 ma ocenić pokrycie CI, zbieżność i ustalić regułę wyboru niezależnie od wyniku.
+
+    Raportować braki według przyczyny, ramienia, wizyty, wyników wyjściowych i historii. Główny kandydat: wielopoziomowa imputacja MAR na poziomie binarnej próby (także bazowej, przed agregacją), warunkowo względem ramienia, czasu, formy, slotu, cech wyjściowych, obserwowanej historii i dopuszczalnych predyktorów braków. Zmienne po randomizacji mogą być pomocnicze w imputacji z uwzględnieniem ramienia i historii, nie są korektorami efektu przydziału w modelu końcowym. Nie imputować UNDEFINED ani danych niedozwolonych. Dla brakujących Y w MNAR: przesunięcie logitu imputacji -1/0/+1 osobno w ramionach (9 kombinacji), wyłącznie dla definiowalnych i prawnie dopuszczalnych wyników; skrajne 0/1 dla tej samej klasy braków. Analiza wyłącznie obserwowanych prób jako wrażliwościowa, nie alternatywa dla ITT. Raportować ograniczenia identyfikacji i przepływ przy prawnie niedostępnych danych.
+
+    Kandydat procedury MI/CI: bootstrap klastrów w obrębie ramienia i warstwy (z nowymi ID), wewnątrz każdej replikacji ponowna imputacja M=20, dopasowanie i uśrednienie marginalnych kontrastów; percentyle 2,5/97,5 z B=1000 replikacji. Dla pełnej próby analogiczna średnia M estymat. T03: ocenić pokrycie, błąd Monte Carlo i stabilność przy M=40/B=2000; ustalić minimalną liczbę udanych replikacji i regułę przejścia GLMM/GEE przed wynikami, raportować awarie zamiast wybierać korzystny model. Kandydat GEE z klastrem osoby musi zachować identyczną standaryzację i estymand; bez dodatkowego całkowania efektów losowych.
+
+    ## Następne bramki
+
+    T03: symulacje w Pythonie bez danych uczestników, jawny DGP i prawda marginalna z integracji lub dużej niezależnej próby Monte Carlo. Scenariusze zerowe i niezerowe, różne N i efekty, MCAR/MAR/MNAR, zależność prób przez efekt osoby i osoba-wizyta, interakcje forma × ramię/czas, praktyka różna między ramionami, brak całej wizyty i pojedynczej próby, czułość progów. Raportować obciążenie, RMSE, pokrycie, błąd I rodzaju, moc i odsetek awarii. Siatka N/efektu jest syntetyczna, nie klinicznym uzasadnieniem N. N, minimalny istotny efekt i liczba prób do uzasadnienia, nie ustalone na podstawie fikcyjnych danych. T04: zgody, rejestracja, bezpieczeństwo, walidacja aparatury i odrębność P01/P08, zamrożenie protokołu, SAP i przydziału. T05 wymaga rzeczywistych danych po zgodach. [Issue #45](https://github.com/MatPomGit/arc-neuro/issues/45) jest bramką etyczną i bezpieczeństwa. Brak upoważnienia do rekrutacji, kontaktu z uczestnikami, pomiarów ani publikacji.
+
+    ## Stanowisko i zależności
+
+    ST-07: PROPOSED_BY_SCOPE, NOT_VERIFIED. app-regulation-mobile (OPTIONAL, APP-ARC-02), lib-adapt i lib-events: repozytoria istnieją według T01; kwalifikacja budowy i integracji niepotwierdzona. Zadanie transferowe może działać niezależnie od gry. Stan PLANNED_NOT_CREATED w starszych metadanych był historyczny; nie oznacza gotowości. Szczegółowa proweniencja materiałów niepublicznych pozostaje poza publiczną kartą. Nie zebrano danych empirycznych.
+
+    ## Decyzja projektowa 2026-12-13
+    Preferowany kandydat do następnej kwalifikacji: marginalny GEE bez dodatkowego losowego efektu w modelu imputacji (GEE no RE w dotychczasowym porównaniu), z MI i bootstrapem całych dzieci w ramionach i warstwach; zachować dokładnie zdefiniowany Delta14 i standaryzację. Uzasadnienie: prostszy model marginalny bez całkowania efektów losowych; wyniki R=24 nie rozstrzygają przewagi, żadna metoda nie spełnia wszystkich bramek. GLMM z MI pozostaje komparatorem, IPW analizą wrażliwości. Następna niezależna kwalifikacja: co najmniej 1000 replikacji finalnych scenariuszy null i MAR (MCSE pokrycia około 0,7 pp przy 95 procent), docelowe M=20/B=1000 i kontrola M=40/B=2000 na osobnym podzbiorze; zachować wcześniejsze kryteria, sprawdzić również MNAR jako wrażliwość, nie jako identyfikowalny MAR. Jeśli prostszy kandydat nie przejdzie, porównać wcześniej wskazany GLMM, nie obniżać progów. Nie zamrażać estymatora, N ani protokołu, nie imputować UNDEFINED.
+  provenance: '# Projekt prospektywny T02, wersja 0.2.2 (2026-12-02). Kanoniczna specyfikacja: study.md. Nie zamrożono protokołu.'
+dependencies:
+  tools:
+  - ref: app-regulation-mobile
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-ADHD-P08/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: Repozytorium istnieje według T01; kwalifikacja i integracja NOT_VERIFIED; zależność proponowana.
+  - ref: lib-adapt
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P08/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: Repozytorium istnieje według T01; kwalifikacja i integracja NOT_VERIFIED; zależność proponowana.
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-ADHD-P08/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: Repozytorium istnieje według T01; kwalifikacja i integracja NOT_VERIFIED; zależność proponowana.
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-ADHD-P08 — Podłużny transfer uczenia regulacji poza grę
+
+    Kanoniczny rejestr zadań i dowodów; Issues tylko dla blokad, usterek i wspólnych zależności.
+
+    Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Zależności: [#45](https://github.com/MatPomGit/arc-neuro/issues/45), [MSC-ADHD-P01](../MSC-ADHD-P01/article.yaml). Nie powielaj Issues ani nie zmieniaj statusu naukowego i zgód.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt źródeł, odrębności i wykonalności MSC-ADHD-P08 | Macierz dowodów i GO/NO-GO | brak | GO |
+    | T02 | Zdefiniować transfer poza grę, niezależne zadania i odroczone punkty pomiarowe. | Zapisane definicje, estymand i plan analizy | T01 GO | GO |
+    | T03 | Przygotować równoważne zadania i symulację retencji, utraty obserwacji oraz efektów praktyki. | Reprodukowalny kod Python, konfiguracja i testy | T02 | PARTIAL |
+    | T04 | Po wykonalności i zgodach zaplanować podłużne porównanie z kontrolą ekspozycji. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | BLOCKED |
+    | T05 | Oszacować transfer i trwałość z uwzględnieniem braków i powtarzanych pomiarów. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+
+    T03 PARTIAL; badania i publikacja wymagają zgód.
+
+    ## Ustalenia wstępne T01
+
+    Rekonstrukcja PR #107: pomiar po 14 dniach; brak dowodów kwalifikacji i pierwotnego zapisu Git. Nie zalicza T01.
+
+    ## T01. Macierz dowodów i kwalifikacja (2026-12-02)
+
+    Kwerenda celowana, nie systematyczna, 2.12.2026. Log E2 niepełny. E4: wyszukiwarka i PubMed; identyfikatory 36331068, 36561637, 34539455, 25844638, 42199316, 39441503, 41260369; dodatkowo `Schultz 1605744 ADHD serious video games transfer 2005 2021`, `Westwood 2023 computerized cognitive training ADHD meta-analysis PMC10208955`, `Braingame Brian Dovis 2015 89 children placebo nonspecific effects training ADHD`, `The effectiveness of serious games for training of attention and executive functions follow-up 2026`, `RAGE Control anger control training 10 sessions two weeks final visit 34539455`. Bez formalnej oceny ryzyka błędu i niezależnej selekcji. PubMed 36331068: odczyt abstraktu. PubMed 25844638, 42199316, 34539455: niepełne strony; użyto indeksowanych abstraktów i fragmentów HTML PMC/wydawcy. Pozostałe źródła: rekordy i fragmenty, nie pełne teksty.
+
+    | Źródło | Dowód i ograniczenie |
+    | --- | --- |
+    | Barnett i Ceci (2002), [PMID 12081085](https://pubmed.ncbi.nlm.nih.gov/12081085/) | Taksonomia transferu: treść, kontekst i czas. Odroczenie nie dowodzi dalekiego transferu. |
+    | Bonanno i Burton (2013), [DOI](https://doi.org/10.1177/1745691613504116) | Elastyczność regulacji jako mechanizm; rama teoretyczna, nie dowód skuteczności treningu u dzieci z ADHD. |
+    | Westwood i in. (2023), [PMC10208955](https://pmc.ncbi.nlm.nih.gov/articles/PMC10208955/) | Metaanaliza RCT: ograniczone efekty kliniczne, wybrane korzyści odroczone, niewiele badań follow-up. |
+    | [PMID 36561637](https://pubmed.ncbi.nlm.nih.gov/36561637/) (2022) | RCT CET vs ICT, 94 dzieci 8–13 lat, poprawa w obu ramionach; rodzice bezpośrednio i po 2–4 mies., nauczyciele po 1–2 mies. Nie dowodzi przewagi nad nietrenowaniem. |
+    | [PMID 36331068](https://pubmed.ncbi.nlm.nih.gov/36331068/) (2023) | CET 25/ICT 29, wiek 8–12, pre/post. ICT przewyższa CET w trafności przełączania (d=0,63), szybkość tylko w jednym zadaniu; CET bez poprawy swoistego przełączania. Możliwe wspólne próby CET/ICT; nie liczyć jako niezależne replikacje bez sprawdzenia. Ujawniono patent i interes komercyjny. |
+    | [PMID 34539455](https://pubmed.ncbi.nlm.nih.gov/34539455/) (2021) | 40 osób 10–17 lat z problemami złości; ACT + RAGE-Control vs ACT + sham, 10 tygodni ACT, wizyta po 2 tygodniach ([PMC8440816](https://pmc.ncbi.nlm.nih.gov/articles/PMC8440816/)). Nie wyłącznie ADHD, nie samodzielna gra. |
+    | [PMID 39441503](https://pubmed.ncbi.nlm.nih.gov/39441503/) (2024 online) | RCT pilotażowe, 39 osób 7–17 lat ze zwiększoną złością, aktywna gra vs kontrolna. Po 3 miesiącach brak istotnej różnicy ramion mimo utrzymania poprawy w aktywnym. |
+    | MOON (2025), [DOI](https://doi.org/10.2196/59124) | RCT u leczonych farmakologicznie osób z ADHD; głównej hipotezy dotyczącej SDQ po 3 miesiącach nie potwierdzono. |
+    | Schultz i in. (2025), [DOI](https://doi.org/10.3389/fpsyt.2025.1605744) | 37 badań z lat 2005–2021, 22 gry, kwerenda 16.01.2025; największe efekty dalekiego transferu w badaniach o największym ryzyku bias. |
+    | [PMID 41260369](https://pubmed.ncbi.nlm.nih.gov/41260369/) (2026) | Metaanaliza CEFT raportuje efekty bezpośrednie, bliskie, dalekie i utrzymane; odmienne miary i agregacja nie rozstrzygają kontrastu P08. |
+    | [PMID 31760762](https://pubmed.ncbi.nlm.nih.gov/31760762/) i [PMID 18608222](https://pubmed.ncbi.nlm.nih.gov/18608222/) | Pamięć prospektywna w ADHD i skutki przerwań w rozwoju. Poprawne wznowienie nie jest swoistą miarą regulacji emocji. |
+    | Dovis i in. (2015), [PMC4386826](https://pmc.ncbi.nlm.nih.gov/articles/PMC4386826/) | Braingame Brian, RCT placebo, 89 dzieci. Daleki transfer do zachowania i EF wiązano przede wszystkim z nieswoistymi czynnikami interwencji. |
+    | Tommasi i in. (2026), [DOI](https://doi.org/10.3389/frcha.2026.1801077) | Przegląd gier u dzieci o różnych profilach rozwoju; ograniczony daleki transfer, jedno badanie z follow-up. Nie wyłącznie ADHD. |
+
+    ### Odrębność i infrastruktura
+
+    E3: `f3a396c1154ec2c7366be820abf2aab4b1eef1b4`, [recenzja](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6144313903). E2: źródła ARC na rewizji `21211eeb84fb2bdfc8c8f99e8793799f7900d73f` (PR #112), main `13a51a9e9018313f85d8d7fdb938a6e1acff3009`. Katalog, study.md i study.yaml: IDEA/DEFER, brak zamrożenia protokołu. Main.tex proponuje właściwą następną czynność bez podpowiedzi w 30 s, po 14 dniach, z korektą o baseline. Historycznie study.md nie wskazywał miary; uzupełniono w T02.
+
+    - [SAP P01](../MSC-ADHD-P01/contracts/docs/core_statistical_analysis_plan.md) obejmuje niezależny transfer i model podłużny; [audyt miar](../MSC-ADHD-P01/contracts/docs/outcome_measure_audit.md): EDI Reactivity, kandydacki wynik informatorski. P08 proponuje wynik behawioralny po 14 dniach bez gry i wskazówek. Jeśli P01 obejmie ten kontrast, włączyć do P01 albo uzgodnić odrębny estymand i hierarchię analiz przed danymi. Wspólną próbę jawnie raportować.
+    - [AAL-P08](../MSC-AAL-P08/main.tex) bada rodzaj zewnętrznych przypomnień i realizację intencji w symulacji domowej. P08 ADHD bada uczenie strategii i odroczone wykonanie bez wskazówki. [P07](../MSC-ADHD-P07/main.tex): powrót w 30 s, lecz bezpośredni efekt mikrorandomizacji zmiana działania vs pauza zależnie od naprawialności. [P09](../MSC-ADHD-P09/main.tex): zgodność pomiaru czasu między urządzeniami i kontekstami, nie efekt treningu. P04 poza aktualnym katalogiem ARC Neuro (404); odrębność portfela niepotwierdzona.
+    - Publiczne repozytoria app-regulation-mobile, lib-adapt i lib-events istnieją wbrew historycznemu PLANNED_NOT_CREATED. Prototyp Android i biblioteki eksperymentalne; brak dowodów budowy, integracji i kwalifikacji ST-07. Projekt zadania offline w Pythonie możliwy bez danych osobowych.
+    - Issue [#45](https://github.com/MatPomGit/arc-neuro/issues/45) otwarte, bez dowodu zgód. Wymaga formalnej decyzji etycznej/naukowej, zgody opiekuna i assent, ochrony danych oraz procedur bezpieczeństwa. Bez rekrutacji, kontaktu z uczestnikami i akwizycji.
+
+    ### Decyzja T01
+
+    GO dla koncepcyjnego T02 po odbiorze T01, NO-GO dla badań i twierdzeń o pierwszeństwie lub skuteczności klinicznej. T02: koncepcja transferu i analizy; 30 s i 14 dni kandydackie, bez zamrożenia.
+
+    E5 (2.12.2026): F01–F04 odebrane, GO tylko dla T02; odrębność P01/P08 warunkowa. [CI 46803700539](https://github.com/MatPomGit/arc-neuro/actions/runs/46803700539): HEAD `83ce2ac4df28fc9d0f0eb2b1d0b083a7e94cf586`, merge `cff64c7f730624b327dcbfcb396901a636dcd3c3`, oba PASS, SHA potwierdzone w logach. Audit-live UNAVAILABLE (DNS); walidatory lokalne NOT_RUN. R1, revert. IDEA/DEFER bez zmian; brak zgody na badania.
+
+    T02 E2/E4/E5 (2.12.2026): [projekt](article.yaml), [plan](article.yaml), [manuskrypt](main.tex), [F01–F05](https://github.com/MatPomGit/arc-neuro/pull/112#pullrequestreview-6145548795) odebrane koncepcyjnie, 0.2.1. GO dla T03 syntetycznego. [CI 46821854487](https://github.com/MatPomGit/arc-neuro/actions/runs/46821854487) dla `98bdd10a467e1dcda945771c58384c404c8c32ac`: kontrakt, budżety, unit tests i schema PASS; pełny CI IN_PROGRESS. Brak zgód, danych, N i zamrożenia. IDEA/DEFER.
+
+    T03: [kod](analysis/README.md), [wyniki](results/T03.md). IPW historycznie 23/23, 288/288 metod. [CI 46837601743](https://github.com/MatPomGit/arc-neuro/actions/runs/46837601743), f691f88: 26/26 PASS (F03/IPW). Kod odebrany; brak modelu spełniającego progi. F03/F05 PARTIAL, U03 NOT_RUN, T04–T06 BLOCKED.
+
+    E5 U06–U09 (2026-12-03): [CI](https://github.com/MatPomGit/arc-neuro/actions/runs/47110148554), `0f233e6c86fc40b7ca2685b80d4e49c821415030`: 29/29 testów P08, PDF PASS. Diagnostyka, metadane i ochrona zapisu PASS. U03 NOT_RUN; F03/F05 i T03 PARTIAL; T04–T06 BLOCKED. Progi i status naukowy bez zmian.
+
+    Decyzja projektowa 2026-12-13: GEE no RE jako kandydat kolejnej kwalifikacji, bez zamrożenia i bez zmiany wcześniejszych wyników. Szczegóły main.tex i study.yaml. Bez nowej walidacji, zamrożenia i zgód.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** badanie lub walidacja metodologiczna zgodnie z zakresem zaakceptowanych dowodów. Bramka wejściowa: T06; transfer i trwałość z uwzględnieniem braków i powtarzanych pomiarów. Obecne odroczenie/HOLD pozostaje w mocy; kolejne etapy możliwe tylko po dopuszczeniu odpowiedniego zakresu przez właściciela.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T06, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-ADHD-P08
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Podłużny transfer regulacji poza grę, niezależny wynik i kontrola dawki. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Journal of Attention Disorders](https://journals.sagepub.com/home/jad). Warunek: wkład dotyczący uwagi lub ADHD, odpowiednia populacja i zwalidowany pomiar.
+    2. [Current Psychology](https://link.springer.com/journal/12144/aims-and-scope). Warunek: istotny wkład psychologiczny, adekwatne narzędzia i rygorystyczna analiza.
+    3. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ADHD-P08
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ADHD-P08). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-02: 0.2.0 (koncepcja T02)
+
+  Doprecyzowano wynik behawioralny, pomiar odroczony i bezpośredni, plan ITT i obsługę braków. Zmieniono oznaczenie szkicu z historycznego 1.0.0 na serię 0.x zgodnie ze standardem wersjonowania niezatwierdzonych szkiców. Nie zamrożono protokołu, nie ustalono N, nie zebrano danych ani nie zmieniono IDEA/DEFER.
+
+  ## 2026-12-02: 0.2.1 (T02 E4)
+
+  Wprowadzono poprawki F01–F05: niezależny blok diagnostyczny, jednoznaczne reguły Y, formalną standaryzację i obsługę wyników niedefiniowalnych, plan MI/bootstrap oraz wymagania DGP. Ujednolicono opis i bibliografię. Parametry kandydackie; N i zgody nieustalone.
+
+  ## 2026-12-02: 0.2.2 (T03 E4)
+
+  Ujednolicono standaryzację warunkową na formie bazowej, poprawiono klasyfikację i strumienie losowe, wykonano ograniczone testy i pilotaż syntetyczny. Finalny SAP i pełna walidacja pozostają niezatwierdzone.
+
+  ## 2026-12-02: T03 E4, walidator U01–U05
+
+  Skorygowano półszerokość Wilsona, kryteria odbioru i diagnostykę. Dodano ograniczony plan przesiewowy, bez zmiany wersji manuskryptu, estymandu ani danych; obliczenia oczekują.

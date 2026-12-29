@@ -1,0 +1,226 @@
+schema_version: 1
+metadata:
+  id: MSC-DERA-P01
+  title: Struktura czynnikowa i trafność narzędzia DERA-HRI do oceny doświadczenia interakcji z humanoidem
+  area: psychometrics
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-DERA-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-DERA-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-DERA-P01 — Struktura czynnikowa i trafność narzędzia DERA-HRI do oceny doświadczenia interakcji z humanoidem
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (`MatPomGit`). Współautorów należy wskazywać zgodnie z potwierdzonym wkładem; repozytorium kanoniczne jest odrębną informacją.
+
+  **Rodzaj pracy:** `IDEA`. **Etap badań:** `CANDIDATE_VALIDATION_DATA_REQUIRED`.
+
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Jest to szkic badawczy; brak w nim niezweryfikowanych wyników empirycznych.
+
+  Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
+
+  ## Pakiet prospektywny 1.0.0
+
+  [Protokół walidacji](protocol.md) obejmuje pochodzenie instrumentu, wywiady poznawcze, niezależne próby eksploracyjną i konfirmacyjną, analizę inwariancji i plan danych. [Bibliografia](references.bib) dokumentuje podstawy psychometryczne i komparatory HRI.
+
+  Zbudowanie PDF: `latexmk -norc -pdf main.tex`. Syntetyczną symulację ryzyka rzadkich kategorii (zależności w `requirements.txt`, [wyniki](category-risk.csv)) odtwarza `python3 simulation.py > category-risk.csv`.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-DERA-P01
+    study_type: empirical
+    research_question: Czy zamrożony model progowo-czynnikowy DERA-HRI replikuje się w niezależnej próbie?
+    hypotheses: []
+    design:
+      type: Ocena praw do pozycji, eksperci i wywiady poznawcze; EFA po interakcji z humanoidem; niezależna CFA po blokadzie modelu.
+      unit_of_analysis: Uczestnik, pierwsza udokumentowana sesja
+      population: Polskojęzyczni dorośli
+      sample_size: 20 wywiadów; warunkowy scenariusz EFA 800 i CFA 800, do kwalifikacji
+    outcomes:
+      primary:
+        name: Replikacja zamrożonego modelu progowo-czynnikowego
+        unit: null
+        definition: Dopasowanie globalne, lokalne reszty i stabilność ładunków oceniane łącznie.
+      secondary: []
+    analysis:
+      methods:
+      - Korelacje polichoryczne, analiza równoległa i rotacja ukośna; porównanie prerejestrowanych modeli jedno-, pięcio- i czteroczynnikowego.
+      - Omega podskal z bootstrapem osób; rozdzielić latentną i obserwowaną rzetelność; inwariancja warunkowa.
+      - 'Wybrano polichoryczną EFA z analizą równoległą i rotacją ukośną oraz ordinalną CFA z DWLS i korektą średniej/wariancji (WLSMV) jako preferowany estymator po kwalifikacji implementacji Python. Sama opcja DWLS w bibliotece nie dowodzi poprawności korekt, progów ani SE. Porównać z odporną ML jako wrażliwością dla siedmiu kategorii; nie zastępować WLSMV niezakwalifikowanym ULS. Uzasadnienie: Li (2016), DOI 10.3758/s13428-015-0619-7; dla dużego modelu konieczna kalibracja dopasowania, nie mechaniczne uniwersalne progi. Zachować niezależne EFA i CFA, 20 wywiadów, panel ekspercki zgodnie z protokołem. Scenariusz do kwalifikacji: 800 EFA i 800 CFA, nie zatwierdzone N. Dokładne obliczenie dwumianowe w Pythonie/SciPy: przy N=800 i p=0,02 prawdopodobieństwo mniej niż 5 odpowiedzi w jednej kategorii wynosi 0,000365; konserwatywna suma po 45 razy 7 kategoriach to 0,115. Przy p=0,01 ryzyko pojedynczej kategorii 0,09849; nie ratować rzadkich kategorii przez bezwarunkowe zwiększanie próby. Przed
+        EFA niezależna ocena użycia kategorii; ewentualne merytorycznie uzasadnione łączenie sąsiednich kategorii tylko prospektywnie przed zamrożeniem CFA, z nową wersją skali i kalibracją. Symulacja właściwego estymatora, braków i precyzji dla 400/600/800/1000; wybrać najmniejsze z przetestowanych wystarczających N w wielokrotnościach 20. Nie zmieniać kanonicznego instrumentu, praw ani statusu; jeśli kwalifikacja lub zasoby nie wystarczą, odroczyć pełną walidację.'
+      - 'R05: kwalifikacja Python WLSMV na dwóch niezależnych benchmarkach ordinalnych (tolerancje ładunki/progi 0,001; SE 0,005; skorygowana statystyka 0,01 względnie lub bezwzględnie dla wartości <1; zgodne df). Monte Carlo ≥1000 replik/scenariusz, niezależne ziarna weryfikacji; EFA odzyskanie liczby i kongruencja, CFA poprawne rozwiązania, obciążenie ≤0,05, pokrycie 0,925–0,975 i półszerokość CI ≤0,10 według szczegółowych bramek. Najmniejsze przetestowane N spełniające bramki, oddzielnie EFA/CFA; scenariusz 800+800 niezamrożony. Progi i kwalifikacja prospektywne.'
+      validation: Brak strukturalny SEI bez kanałów, dokumentacja przerwań i operatorów, zamrożenie kryteriów i etyka.
+  description: |
+    # MSC-DERA-P01 — Struktura czynnikowa i trafność narzędzia DERA-HRI do oceny doświadczenia interakcji z humanoidem
+
+    **Program:** `arc-neuro` · **obszar:** `dera-hri-psychometrics` · **rodzaj:** `IDEA` · **etap źródłowy:** `CANDIDATE_VALIDATION_DATA_REQUIRED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Struktura czynnikowa i trafność narzędzia DERA-HRI do oceny doświadczenia interakcji z humanoidem.
+
+    - **Proponowany wynik główny:** Replikowalność modelu czynnikowego DERA-HRI na niezależnej próbie oraz przedziały dla rzetelności i trafności
+    - **Zakres i odrębność:** Psychometryczna walidacja skali, odrębna od zależności między subiektywnym i fizycznym bezpieczeństwem w MSC-HRI-P08.
+    - **Metodologia:** [Protokół 1.1.0](protocol.md) opisuje źródło roboczej wersji v3.0-PL, niezależne próby EFA i CFA oraz warunki porównań między scenariuszami. Parametry liczebności wymagają danych pilotażowych.
+    - **Powiązane MSC:** `INS-DERA-I01`, `MSC-HRI-P08`.
+
+    ## Stanowisko badawcze
+
+    **`ST-07`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-study-web`** (`APP-ARC-06`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-hri-console`** (`APP-ARC-08`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: status `SCOPE_CONSOLIDATED_PLAN`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`, `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-ros`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-study`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-study-web`. Brak potwierdzonej integracji.
+    - **`lib-track`**: status `NEW_SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-study-web`, `app-hri-console`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    E4.0 R05: kwalifikacja Python WLSMV na dwóch niezależnych benchmarkach ordinalnych (tolerancje ładunki/progi 0,001; SE 0,005; skorygowana statystyka 0,01 względnie lub bezwzględnie dla wartości <1; zgodne df). Monte Carlo ≥1000 replik/scenariusz, niezależne ziarna weryfikacji; EFA odzyskanie liczby i kongruencja, CFA poprawne rozwiązania, obciążenie ≤0,05, pokrycie 0,925–0,975 i półszerokość CI ≤0,10 według szczegółowych bramek. Najmniejsze przetestowane N spełniające bramki, oddzielnie EFA/CFA; scenariusz 800+800 niezamrożony. Progi i kwalifikacja prospektywne.
+  provenance: '# Summary of existing main.tex at ffeace87c2c8129682979bc534402c6920434bbf. Source and existing technical evidence remain authoritative.'
+dependencies:
+  tools:
+  - ref: app-study-web
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: app-hri-console
+    role: OPTIONAL
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-audio
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCOPE_CONSOLIDATED_PLAN; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-ros
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-sim
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-study
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-track
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: NEW_SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    contract_path: manuscripts/MSC-DERA-P01/article.yaml
+    validation_status: NOT_VERIFIED
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-DERA-P01
+
+    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex). Stan źródłowy: CANDIDATE_VALIDATION_DATA_REQUIRED; bez zmiany statusu ani zgód. Brak zweryfikowanego dedykowanego Issue w tej iteracji. Przed realizacją uzgodnić aktualne Issues, protokół i dowody.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Odczytać protocol.md, zweryfikować prawa i proweniencję roboczej v3.0-PL oraz odrębność od HRI-P08. | Macierz źródeł, odrębność, decyzja GO/DEFER/STOP | brak | NOT_VERIFIED |
+    | T02 | Zaplanować niezależne EFA i CFA, symulację liczebności na podstawie pilotażu, kryteria dopasowania, rzetelność i trafność. | Jawny protokół, mierzalne kryteria, reprodukowalna procedura lub kod Python | T01 GO | BLOCKED |
+    | T03 | Po GO i zgodach zebrać niezależne próby; replikować model czynnikowy, ocenić niepewność rzetelności i trafności oraz warunki porównań scenariuszy. | Raport dowodów, niepewności i ograniczeń; wymagane zgody | T02 | BLOCKED |
+    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+
+    Następne zadanie: zweryfikować T01 na aktualnych dowodach. Statusy oznaczają brak potwierdzenia w tej konsolidacji, nie cofnięcie wcześniejszych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+
+
+    ## Decyzja audytu 2026-12-13
+
+    Wybrano polichoryczną EFA z analizą równoległą i rotacją ukośną oraz ordinalną CFA z DWLS i korektą średniej/wariancji (WLSMV) jako preferowany estymator po kwalifikacji implementacji Python. Sama opcja DWLS w bibliotece nie dowodzi poprawności korekt, progów ani SE. Porównać z odporną ML jako wrażliwością dla siedmiu kategorii; nie zastępować WLSMV niezakwalifikowanym ULS. Uzasadnienie: Li (2016), DOI 10.3758/s13428-015-0619-7; dla dużego modelu konieczna kalibracja dopasowania, nie mechaniczne uniwersalne progi. Zachować niezależne EFA i CFA, 20 wywiadów, panel ekspercki zgodnie z protokołem. Scenariusz do kwalifikacji: 800 EFA i 800 CFA, nie zatwierdzone N. Dokładne obliczenie dwumianowe w Pythonie/SciPy: przy N=800 i p=0,02 prawdopodobieństwo mniej niż 5 odpowiedzi w jednej kategorii wynosi 0,000365; konserwatywna suma po 45 razy 7 kategoriach to 0,115. Przy p=0,01 ryzyko pojedynczej kategorii 0,09849; nie ratować rzadkich kategorii przez bezwarunkowe zwiększanie próby. Przed EFA niezależna ocena użycia kategorii; ewentualne merytorycznie uzasadnione łączenie sąsiednich kategorii tylko prospektywnie przed zamrożeniem CFA, z nową wersją skali i kalibracją. Symulacja właściwego estymatora, braków i precyzji dla 400/600/800/1000; wybrać najmniejsze wystarczające N w wielokrotnościach 20. Nie zmieniać kanonicznego instrumentu, praw ani statusu; jeśli kwalifikacja lub zasoby nie wystarczą, odroczyć pełną walidację.
+
+    E4.0 R05: zdefiniowano mierzalne tolerancje kwalifikacji i odrębne bramki Monte Carlo dla EFA/CFA oraz wybór najmniejszego przetestowanego N. [Protokół](protocol.md). Nie wykonano właściwej kwalifikacji ani symulacji mocy.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** artykuł w granicach dopuszczonego zakresu. Bramka wejściowa: T04; niezależna EFA/CFA, niepewność rzetelności i trafności oraz porównywalność scenariuszy. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | T04, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-DERA-P01
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Struktura czynnikowa i trafność DERA-HRI; pomiar doświadczenia interakcji. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope). Warunek: nowa metoda badawcza, walidacja i reprodukowalność.
+    2. [International Journal of Social Robotics](https://link.springer.com/journal/12369/aims-and-scope). Warunek: wkład do interakcji społecznej człowieka z robotem, z wiarygodną oceną.
+    3. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania i oceny interakcji człowieka z technologią.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, adekwatność typu artykułu, metodologię, dowody, etykę i reprodukowalność. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-DERA-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-DERA-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

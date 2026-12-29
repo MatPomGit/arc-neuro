@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from run_manuscript_ci import discover, manifest_for, requirements, suite_workdirs
+from article_metadata import read_document
 
 
 class ManuscriptCIDiscoveryTests(unittest.TestCase):
@@ -35,7 +36,7 @@ class ManuscriptCIDiscoveryTests(unittest.TestCase):
         self.assertTrue({legacy / "scripts", legacy / "simulations/tests"} <= set(discover(root)))
         for number in range(1, 11):
             readme = root / f"manuscripts/MSC-PAIN-P{number:02}/README.md"
-            self.assertIn("../../docs/arc-pain/PROGRAM.md", readme.read_text(encoding="utf-8"))
+            self.assertIn("../../docs/arc-pain/PROGRAM.md", read_document(readme.parent, "README.md"))
 
     def test_explicit_shared_suite_is_discovered_and_required(self):
         with tempfile.TemporaryDirectory() as tmp:

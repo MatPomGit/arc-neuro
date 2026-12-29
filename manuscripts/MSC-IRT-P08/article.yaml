@@ -1,0 +1,119 @@
+schema_version: 1
+metadata:
+  id: MSC-IRT-P08
+  title: Uncertainty- and Cognitive-State-Aware Sequential Optimization for Adaptive Testing
+  area: psychometrics
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-IRT-P08/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-IRT-P08/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-IRT-P08: Uncertainty- and Cognitive-State-Aware Sequential Optimization for Adaptive Testing
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek. IDEA_HOLD, E0.0. [Study](article.yaml), [roadmap](article.yaml).
+
+  Exploratory benchmark: `OPENBLAS_NUM_THREADS=1 python state_benchmark.py` (Python 3.12, NumPy 2.3.5); [saved CSV](state-benchmark.csv). Full protocol remains prospective.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-IRT-P08
+    study_type: simulation
+    research_question: Does uncertain state-aware selection improve stable-trait RMSE beyond matched resource constraints without individual auxiliary state observations?
+    hypotheses:
+    - id: H1
+      statement: At the intermediate budget and nominal observation setting, state-aware minus no-individual-state ablation RMSE is negative.
+      status: proposed
+    design:
+      type: Simulation with conditional empirical validation
+      unit_of_analysis: Independent participant
+      population: Synthetic participants
+      sample_size: Pending precision analysis
+    outcomes:
+      primary:
+        name: RMSE at matched time and load budgets
+        unit: latent scale
+        definition: 'Difference in RMSE across all initiated synthetic sessions: state-aware minus no-individual-state ablation, at intermediate matched budget and nominal observation setting.'
+      secondary:
+      - Bias
+      - 95% interval coverage and width
+      - Realized time and rests
+      - Completion
+      - Constraint violations
+      - Item exposure and overlap
+    analysis:
+      methods:
+      - Posterior expected trait-variance reduction with joint time/workload chance constraint; explicit pause and stop.
+      - Matched Fisher, information/time, time constraint, engagement-aware, no-state and pause controls; posterior-mean ablation.
+      - Paired participant simulations within independent banks; hierarchical paired bootstrap; development-only tuning and independent evaluation seeds.
+      validation: Independent evaluation seeds and participant splits
+  description: |
+    # Study
+
+    Can uncertain state-aware item selection improve stable-trait RMSE beyond identical resource constraints without state observations? The prospective primary contrast is state-aware minus no-individual-state ablation RMSE at the intermediate budget and nominal observation setting, among every initiated synthetic session. The model, risk constraint, paired design, comparator ladder (including Gorgun and Bulut's practical latent-engagement CAT), stress conditions and endpoints are specified in [main.tex](main.tex); [study.yaml](article.yaml) records the estimand and status. Numerical settings are development candidates. No frozen confirmatory protocol or human data. The exploratory discrete-state benchmark was executed: see [code](state_benchmark.py), [per-bank results](state-benchmark.csv) and Results in main.tex. Estimation-only is the additional matched comparator; full resource-constrained CAT is still untested.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap
+
+    | Task | Acceptance | Status |
+    | --- | --- | --- |
+    | E0.1 | Compare time-aware and practical engagement-aware CAT; conceptual simulation feasible, incremental value of uncertain state control is testable. Literature search 2026-12-22: DOI 10.3102/1076998607302626, 10.3102/1076998617723642, 10.1186/s40536-023-00177-5 (Methods, Studies 1–2); Liu et al. 2026 abstract. | Drafted; empirical feasibility and full-text comparator reproduction pending |
+    | E1 | Freeze bank, transition parameters, budgets, precision target, primary contrast, tolerance margins and seeds. | Planned |
+    | E2 | Python implementation; quadrature, joint feasibility and stop/pause boundary tests. | Planned |
+    | E3 | Paired independent benchmark, all-start denominator and uncertainty/sensitivity results. | Planned |
+    | E4–E8 | Review scientific contribution, limitations, exact PDF and journal scope. | Planned |
+
+    Exploratory E2/E3 subset executed 2026-12-22: fixed-length paired benchmark and negative controls (state-benchmark.csv). Nominal RMSE no signal 0.4400, estimation-only 0.4327, adaptive noisy 0.4388, oracle 0.4210. No advantage established for noisy adaptive selection; preserve estimation-only control. Full time/risk and rest model remains planned.
+
+    Next: assess practical value of time/risk constraints using independent challenge banks and the simpler comparator; freeze before confirmatory simulation. Conceptual GO for development only. No human recruitment or publication decision.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Zakres:** symulacja CAT. Bramka wejściowa: E4–E8; prosty komparator selection/estimation i osobna kwalifikacja ryzyka, czasu oraz przerw. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Zweryfikować docelowe czasopismo i alternatywę odpowiednie dla zatwierdzonego rodzaju pracy: zgodność tematu i typu pracy, aktualne oficjalne instrukcje, język, format, limity, koszty, wymagane pliki. Zapisać źródło i datę w tej roadmapie. | E4–E8, BLOCKED |
+    | PUB2 | Zamknąć odbiór naukowy i redakcję zgłoszeniową: twierdzenia odpowiadają rzeczywistym dowodom, PDF skompilowany i sprawdzony wizualnie, cytowania rozliczone, kod/wyniki odtwarzalne jeśli dotyczy, pliki zgodne z wymaganym formatem wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza dokładną wersję i pakiet, dokonuje zgłoszenia; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję, nie oznaczać jako submitted na podstawie samego przygotowania. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Journal targets
+
+    Pending scope and cost verification.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+    exploratory_simulation: Executed; four banks × 500 paired sessions × three scenarios × four policies; fixed 16 items; state-benchmark.csv. Not confirmatory.
+  stage: null
+  stage_present: true
+history: |
+  # Changelog
+
+  0.1.0 (2026-12-17): E0.0 concept.
+
+  0.3.0 (2026-12-22): specified state and response models, joint resource risk, comparator ladder, estimand, paired design and validation; no results.
+
+  0.4.0 (2026-12-22): executed the exploratory paired fixed-length CAT experiment, added estimation-only control, per-bank results and limitations. No confirmatory or human results.
