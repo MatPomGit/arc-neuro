@@ -31,10 +31,10 @@ Opcjonalny eksport samych kandydatów poza źródłami:
 python scripts\compile_manuscripts.py --pdf-dir build\manuscript-pdfs
 ```
 
-Wymagania: Python 3.10 lub nowszy, `pdflatex`, `latexmk` i dla manuskryptów z bibliografią `biber`. Pakiety TeX muszą zawierać używane klasy i biblioteki. Skrypt nie instaluje zależności.
+Wymagania: Python 3.10 lub nowszy, `pdflatex`, `latexmk`, `pdfinfo` (Poppler) i dla manuskryptów z bibliografią `biber`. Pakiety TeX muszą zawierać używane klasy i biblioteki. Skrypt nie instaluje zależności.
 
 Kompilowane są wszystkie katalogowe pliki `manuscripts/MSC-*/main.tex`. `latexmk` rozwiązuje odwołania i cytowania; przy awarii MiKTeX/Windows, komunikacie `Corrupted regexp opcode` lub kodzie 4294967295 skrypt przełącza się na bezpośrednią sekwencję `pdflatex -> biber -> pdflatex`. Niezdefiniowane odwołania i cytowania blokują eksport.
 
-Domyślne uruchomienie pozostawia PDF-y w katalogu tymczasowym i nie tworzy docelowych plików. Przy `--pdf-dir` eksportem jest nowy bezpośredni katalog pod `build/` z plikami `<MSC-ID>.pdf`. Przy `--in-place` kompilacja korzysta z nowego izolowanego katalogu `build/arc-neuro-pdf-*`. Każdy poprawnie skompilowany główny plik docelowy jest zastępowany atomowo. Błąd kompilacji lub zapisu pozostawia poprzedni PDF danego manuskryptu bez zmian, a pozostałe poprawne PDF-y są aktualizowane. Niespójny katalog publikacji blokuje podmianę wszystkich plików. Każdy błąd skutkuje niezerowym kodem zakończenia. Katalog roboczy i pliki pomocnicze są usuwane. Lokalny eksport nie publikuje dokumentów w Pages ani nie zmienia ich statusu naukowego.
+Domyślne uruchomienie pozostawia PDF-y w katalogu tymczasowym i nie tworzy docelowych plików. Przy `--pdf-dir` eksportem jest nowy bezpośredni katalog pod `build/` z plikami `<MSC-ID>.pdf`. Przy `--in-place` kompilacja korzysta z nowego izolowanego katalogu `build/arc-neuro-pdf-*`. Każdy poprawnie skompilowany główny PDF jest sprawdzany przez `pdfinfo` (czytelność i niezerowa liczba stron), a następnie zastępowany atomowo. Błąd kompilacji lub zapisu pozostawia poprzedni PDF danego manuskryptu bez zmian, a pozostałe poprawne PDF-y są aktualizowane. Niespójny katalog publikacji blokuje podmianę wszystkich plików. Każdy błąd skutkuje niezerowym kodem zakończenia. Katalog roboczy i pliki pomocnicze są usuwane. Lokalny eksport nie publikuje dokumentów w Pages ani nie zmienia ich statusu naukowego.
 
 Na systemach z powłoką POSIX użyj launchera `./build-pdfs.sh`; on również wywołuje tryb `--in-place`.

@@ -19,7 +19,7 @@ git diff --exit-code -- site/projects.md
 ```
 ## Budowa PDF-ów
 
-W Windows można uruchomić `build-pdfs.bat`; na Linux/POSIX `./build-pdfs.sh`. Oba launchery kompilują wszystkie manuskrypty w nowym katalogu roboczym pod `build/`. Atomowo zastępują tylko poprawnie skompilowane `<MSC-ID>.pdf` obok odpowiedniego `main.tex`. Błąd kompilacji lub zapisu pozostawia poprzedni PDF danego manuskryptu; pozostałe PDF-y są aktualizowane. Niespójny katalog blokuje wszystkie podmiany; każdy błąd skutkuje niezerowym kodem zakończenia.
+W Windows można uruchomić `build-pdfs.bat`; na Linux/POSIX `./build-pdfs.sh`. Oba launchery kompilują wszystkie manuskrypty w nowym katalogu roboczym pod `build/`. Po sprawdzeniu przez `pdfinfo` (Poppler) atomowo zastępują tylko poprawnie skompilowane `<MSC-ID>.pdf` obok odpowiedniego `main.tex`. Błąd kompilacji lub zapisu pozostawia poprzedni PDF danego manuskryptu; pozostałe PDF-y są aktualizowane. Niespójny katalog blokuje wszystkie podmiany; każdy błąd skutkuje niezerowym kodem zakończenia.
 
 ```bash
 python scripts/compile_manuscripts.py

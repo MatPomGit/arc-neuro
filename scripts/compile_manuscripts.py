@@ -58,6 +58,17 @@ def run_direct_build(src: Path, dest: Path, bibliography: bool, timeout: int) ->
     return result
 
 
+def valid_pdf(pdfinfo: str, pdf: Path, timeout: int) -> bool:
+    """Reject unreadable or empty local PDF candidates before replacement."""
+    result = subprocess.run(
+        [pdfinfo, str(pdf)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, errors="replace", timeout=timeout, check=False,
+    )
+    return result.returncode == 0 and bool(
+        re.search(r"^Pages:\s+[1-9][0-9]*\s*$", result.stdout, re.MULTILINE)
+    )
+
+
 def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = None, *, in_place: bool = False) -> list[str]:
     root = root.resolve()
     if in_place and pdf_dir is not None:
@@ -77,7 +88,11 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
     # User builds stage every PDF in a private run directory under build/.
     # The default CI smoke test continues to use the system temporary directory.
     run_parent = None
+    pdfinfo = None
     if in_place:
+        pdfinfo = shutil.which("pdfinfo")
+        if pdfinfo is None:
+            return ["pdfinfo is unavailable; local PDF integrity validation NOT_RUN"]
         build = root / "build"
         if build.is_symlink() or (build.exists() and not build.is_dir()):
             return ["Unsafe local build directory"]
@@ -123,11 +138,11 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
             dest = Path(tmp) / src.parent.name
             if src.name != "main.tex":
                 dest = dest / src.stem
-            dest.mkdir(parents=True, exist_ok=True)
             if not src.is_file() or src.is_symlink() or src.parent.is_symlink():
                 errors.append(f"{rel}: symlink denied")
                 continue
             try:
+                dest.mkdir(parents=True, exist_ok=True)
                 source = src.read_text(encoding="utf-8")
                 apa = bool(re.search(r"\\documentclass\s*(?:\[[^\]]*\])?\s*\{apa7\}", source))
                 bibliography = apa or r"\bibliography{" in source or r"\addbibresource{" in source
@@ -170,12 +185,16 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                     ))
                 ):
                     errors.append(f"{rel}: bibliography/reference validation failed")
+                elif in_place and src.name == "main.tex" and not valid_pdf(
+                    pdfinfo, pdf, max(timeout, 180)
+                ):
+                    errors.append(f"{rel}: PDF integrity validation failed")
                 else:
                     if src.name == "main.tex" and (pdf_dir is not None or in_place):
                         shutil.copyfile(pdf, staging / (src.parent.name + ".pdf"))
                         staged_ids.add(src.parent.name)
                     print(f"PASS PDF: {rel}")
-            except (subprocess.TimeoutExpired, OSError) as exc:
+            except (subprocess.TimeoutExpired, OSError, UnicodeError) as exc:
                 errors.append(f"{rel}: {type(exc).__name__}")
         if not errors and pdf_dir is not None:
             shutil.copytree(staging, pdf_dir)

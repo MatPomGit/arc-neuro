@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from compile_manuscripts import compile_all
+from compile_manuscripts import compile_all, valid_pdf
 
 
 class LocalPDFTests(unittest.TestCase):
@@ -19,6 +19,9 @@ class LocalPDFTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        integrity = patch("compile_manuscripts.valid_pdf", return_value=True)
+        integrity.start()
+        self.addCleanup(integrity.stop)
         self.papers = []
         for id_ in ("MSC-TEST-P01", "MSC-TEST-P02"):
             folder = self.root / "manuscripts" / id_
@@ -121,6 +124,59 @@ class LocalPDFTests(unittest.TestCase):
         first, second = self.papers
         self.assertTrue((first / (first.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
         self.assertEqual((second / (second.name + ".pdf")).read_bytes(), b"previous")
+
+    def test_invalid_source_encoding_does_not_block_healthy_pdf(self):
+        first, second = self.papers
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"previous")
+        # A healthy source sorts first, so it must still be installed after the later error.
+        (second / "main.tex").write_bytes(b"\xff")
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=self.fake_build):
+            errors = compile_all(self.root, in_place=True)
+        self.assertTrue(any("UnicodeDecodeError" in error for error in errors))
+        self.assertTrue((first / (first.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
+        self.assertEqual((second / (second.name + ".pdf")).read_bytes(), b"previous")
+
+    def test_source_output_directory_error_does_not_block_healthy_pdf(self):
+        first, second = self.papers
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"previous")
+        mkdir = Path.mkdir
+        def fail_one(path, *args, **kwargs):
+            if path.name == second.name and path.is_relative_to(self.root / "build"):
+                raise PermissionError("test source directory error")
+            return mkdir(path, *args, **kwargs)
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=self.fake_build), \
+             patch.object(Path, "mkdir", fail_one):
+            errors = compile_all(self.root, in_place=True)
+        self.assertTrue(any("PermissionError" in error for error in errors))
+        self.assertTrue((first / (first.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
+        self.assertEqual((second / (second.name + ".pdf")).read_bytes(), b"previous")
+
+    def test_invalid_pdf_does_not_replace_old_or_block_healthy_pdf(self):
+        first, second = self.papers
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"previous")
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=self.fake_build), \
+             patch("compile_manuscripts.valid_pdf", side_effect=[False, True]):
+            errors = compile_all(self.root, in_place=True)
+        self.assertTrue(any("PDF integrity validation failed" in error for error in errors))
+        self.assertEqual((first / (first.name + ".pdf")).read_bytes(), b"previous")
+        self.assertTrue((second / (second.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
+
+    def test_pdfinfo_missing_preserves_previous_pdfs(self):
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"previous")
+        with patch("compile_manuscripts.shutil.which",
+                   side_effect=lambda name: None if name == "pdfinfo" else "/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run") as run:
+            self.assertTrue(compile_all(self.root, in_place=True))
+            run.assert_not_called()
+        for p in self.papers:
+            self.assertEqual((p / (p.name + ".pdf")).read_bytes(), b"previous")
 
     def test_partial_staging_copy_never_replaces_previous_pdf(self):
         for p in self.papers:
@@ -240,6 +296,22 @@ class LocalPDFTests(unittest.TestCase):
 
 
 
+class PDFIntegrityTests(unittest.TestCase):
+    def test_pdfinfo_requires_parse_success_and_nonzero_page_count(self):
+        for code, output, expected in (
+            (0, "Pages: 2\n", True),
+            (0, "Pages: 0\n", False),
+            (0, "Unrecognized output", False),
+            (1, "Pages: 2\n", False),
+        ):
+            with self.subTest(code=code, output=output), patch(
+                "compile_manuscripts.subprocess.run",
+                return_value=subprocess.CompletedProcess([], code, output),
+            ) as run:
+                self.assertEqual(valid_pdf("pdfinfo", Path("test.pdf"), 5), expected)
+                self.assertEqual(run.call_args.args[0], ["pdfinfo", "test.pdf"])
+
+
 class LauncherTests(unittest.TestCase):
     @unittest.skipUnless(os.name == "nt", "Actual cmd.exe integration requires Windows")
     def test_windows_launcher_from_unrelated_directory_and_path_with_spaces(self):
@@ -300,7 +372,7 @@ class LauncherTests(unittest.TestCase):
                      "Real TeX integration runs explicitly after TeX installation")
 class RealTeXExportTests(unittest.TestCase):
     def test_real_bibliography_crossrefs_export_and_failure_cleanup(self):
-        for tool in ("latexmk", "pdflatex", "biber"):
+        for tool in ("latexmk", "pdflatex", "biber", "pdfinfo"):
             self.assertIsNotNone(shutil.which(tool), f"Required TeX tool missing: {tool}")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
