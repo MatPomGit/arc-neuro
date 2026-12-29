@@ -179,3 +179,37 @@ early after a SQLite commit, then resumes at half the workers. Additional
 tests cover native exit code classification, retry limits and incomplete
 reports. These tests run with the standard library only. Windows native
 crash diagnosis and full simulation remain outstanding.
+
+
+## E1.22 interim Pareto evaluation (23 December 2026 snapshot)
+
+The author supplied [the partial E1.21 report](optimize_e121_partial_20261223.json),
+archived as a JSON reserialization. It reports 22 screened designs and three
+full APH validations (292,000 planned fit attempts represented by the completed
+report entries). APH has finished its three finalists. AGN has eight of 14
+screen designs; AD and STROKE are absent. The global portfolio is empty.
+The SQLite checkpoint was not independently audited against this report.
+
+All 168 recorded exact binomial confidence intervals were recomputed with
+SciPy (maximum absolute endpoint difference 9.44e-16). All 18 full-validation
+condition qualification flags agree with the unchanged E1.21 rule.
+
+For beta 0.40, APH has two nondominated validated designs: N=40 with 40
+total trials (60 recruits plus 20 pilot; 2400 scheduled main trials), and
+N=80 with 20 total trials (100 recruits plus 20 pilot; 2000 scheduled main
+trials). Their worst-case lower 95% power bounds are 0.9136 and 0.9212.
+Neither qualifies for beta 0.20 or 0.30. At N=120 with 40 trials, power for
+beta 0.20 is 0.8980 without loss and 0.8446 with 15% MCAR trial loss.
+Nevertheless this design fails the unchanged zero-failure rule: five
+calibration failures, two failures in each independent null stream, and
+12 failures across the six alternative streams. Do not repair these by
+dropping failed replications or silently changing the qualification rule.
+
+This is an interim appraisal of the reported synthetic results, not a
+decision on recruitment, clinical estimand or protocol. The baseline
+candidate and study decisions remain unchanged. Continue the existing
+checkpoint on Andromeda; rerun the full optimizer with its existing seed,
+model sources and environment. Investigate recorded error classes before
+changing numerical estimation. A fresh confirmation and actual protocol
+mapping are required before a final choice. The archived dated snapshot
+does not overwrite the live optimizer output or SQLite database.

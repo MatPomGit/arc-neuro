@@ -107,3 +107,18 @@ T02 pozostaje PARTIAL. Rekomendacje nie zastępują wcześniejszej specyfikacji 
 ### T02: kontrola mapowania generatora na projekt (D4, nadal otwarte)
 
 Inspekcja [glmm_e118.py](../../scripts/neurorehab/glmm_e118.py) w rewizji `792414a53c1890549d39306cc36a8d7ebca42387`: `np.indices((n,20))` wytwarza 20 odpowiedzi retencji łącznie na osobę, z 10 pozycjami w każdym okresie (`item>=10`), a `arm=(person+period)%2` przypisuje warunki według parzystości osoby i okresu. Przy N=60 jest to 1200 obserwacji, po 600 w każdym warunku, a każda pozycja występuje w jednym okresie i w obu warunkach między osobami. Kandydat 20 pozycji na warunek oznaczałby 40 ocen retencji/osobę (2400 dla N=60 przed brakami), niezależnie od 80 planowanych ekspozycji treningowych/osobę. Wzrost liczby ocen nie zastępuje walidacji odpowiedniego modelu, parametrów i rozkładu braków. Generator nie implementuje pełnych decyzji D1–D3, indywidualnej polityki wskazówek, dawki ani pomiaru po opóźnieniu. Dotychczasowy próg E1.18 i wyniki E1.19 odnoszą się do konkretnej konfiguracji symulatora; nie stanowią kwalifikacji proponowanych 40 ocen retencji. Przed decyzją D4 należy rozdzielić liczbę ocen retencji, liczbę odrębnych bodźców i ekspozycje treningowe, zweryfikować skrzyżowanie bodźca z okresem zgodnie z rzeczywistym przydziałem zestawów, a dopiero po uzgodnieniu projektu skalibrować test. Jest to wyłącznie statyczna kontrola kodu i arytmetyki; nie podjęto decyzji D1–D4 ani nowej symulacji.
+
+
+### E1.22: częściowa ocena projektu na podstawie symulacji E1.21
+
+Źródło: [raport autora z 23.12.2026](../../scripts/neurorehab/optimize_e121_partial_20261223.json). Wykonano przesiew 14 konfiguracji i pełną walidację trzech finalistów MSC-APH-P02; każdy finalista obejmuje 10000 replikacji w każdym z dziewięciu strumieni. Przeliczono przedziały ufności i sprawdzono kwalifikację według uprzednio ustalonych kryteriów; nie odtworzono surowych checkpointów.
+
+| N analizowalne | Próby łącznie/osobę | Moc przy β=0,20 (15% MCAR) | Moc przy β=0,30 (15% MCAR) | Moc przy β=0,40 (15% MCAR) | Kwalifikujące efekty |
+|---:|---:|---:|---:|---:|---|
+| 40 | 40 | 0,3817 | 0,7085 | 0,9191 | 0,40 |
+| 80 | 20 | 0,3941 | 0,7252 | 0,9265 | 0,40 |
+| 120 | 40 | 0,8446 | 0,9941 | 0,9999 | żaden |
+
+Dla β=0,40 obie pierwsze konfiguracje spełniają kryteria w scenariuszu bez braków i przy 15% MCAR. Dolne granice 95% CI mocy w scenariuszu z brakami wynoszą odpowiednio 0,9136 i 0,9212. Pierwsza konfiguracja minimalizuje liczbę osób, druga liczbę prób na osobę i planowaną liczbę prób głównych po uwzględnieniu rekrutacji. Rekrutacja wynosi odpowiednio 60 i 100 osób plus oddzielny pilotaż 20; planowanych prób głównych jest odpowiednio 2400 i 2000. Dla N=120 i 40 prób, mimo mocy 0,8446 przy β=0,20 z brakami, odnotowano pięć błędów kalibracji, cztery w dwóch niezależnych strumieniach zerowych i dwanaście w sześciu strumieniach alternatywnych. Kryterium zerowej liczby błędów pozostaje niespełnione. Nie ma kwalifikującego finalisty dla β=0,20 ani β=0,30.
+
+Interpretacja SAP/D4: wyniki dotyczą kontrastu warunkowego na skali logitowej w uproszczonym generatorze, nie marginalnego efektu klinicznego. Liczba prób dotyczy ocen łącznie w dwóch okresach, nie ekspozycji treningowych. Przed decyzją D4 należy ustalić minimalny istotny efekt i zgodność modelu z projektem retencji, ocenić zmęczenie oraz przyczyny niedopasowań. Brakuje pełnych wyników AGN, AD i STROKE, więc nie wyznaczono alokacji portfela N=600. Dotychczasowy kandydat N=60, T02 PARTIAL i IDEA_HOLD pozostają bez zmian. Nie zatwierdzono rekrutacji ani pomiarów.
