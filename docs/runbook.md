@@ -19,7 +19,7 @@ git diff --exit-code -- site/projects.md
 ```
 ## Budowa PDF-ów
 
-W Windows można uruchomić `build-pdfs.bat`; na Linux/POSIX `./build-pdfs.sh`. Oba launchery budują wszystkie manuskrypty i zapisują PDF-y obok źródeł.
+W Windows można uruchomić `build-pdfs.bat`; na Linux/POSIX `./build-pdfs.sh`. Oba launchery kompilują wszystkie manuskrypty w nowym katalogu roboczym pod `build/`. Po sprawdzeniu przez `pdfinfo` (Poppler) atomowo zastępują tylko poprawnie skompilowane `<MSC-ID>.pdf` obok odpowiedniego `main.tex`. Błąd kompilacji lub zapisu pozostawia poprzedni PDF danego manuskryptu; pozostałe PDF-y są aktualizowane. Niespójny katalog blokuje wszystkie podmiany; każdy błąd skutkuje niezerowym kodem zakończenia.
 
 ```bash
 python scripts/compile_manuscripts.py
@@ -27,7 +27,7 @@ python scripts/compile_manuscripts.py --pdf-dir build/manuscript-pdfs
 python scripts/compile_manuscripts.py --in-place
 ```
 
-Pierwsza komenda wykonuje kontrolną kompilację bez trwałego eksportu. `--pdf-dir` tworzy `build/manuscript-pdfs/<MSC-ID>.pdf`; `--in-place` zapisuje `<MSC-ID>/<MSC-ID>.pdf`. Na Windows `latexmk` może zostać zastąpiony bezpośrednim przebiegiem `pdflatex -> biber -> pdflatex`, jeśli wystąpi znana awaria interpretera `latexmk`.
+Pierwsza komenda wykonuje kontrolną kompilację bez trwałego eksportu. `--pdf-dir` tworzy `build/manuscript-pdfs/<MSC-ID>.pdf`; `--in-place` zapisuje `<MSC-ID>/<MSC-ID>.pdf` po kompilacji w izolowanym katalogu pod `build/`. Na Windows `latexmk` może zostać zastąpiony bezpośrednim przebiegiem `pdflatex -> biber -> pdflatex`, jeśli wystąpi znana awaria interpretera `latexmk`.
 
 CI działa na przypiętym SHA PR oraz syntetycznej rewizji scalającej, bez sekretów. Wyniki kontroli źródeł nie potwierdzają skuteczności metod, rzeczywistej recenzji właściciela ani poprawności aktualnego ustawienia ruleset.
 

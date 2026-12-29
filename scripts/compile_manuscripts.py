@@ -58,6 +58,17 @@ def run_direct_build(src: Path, dest: Path, bibliography: bool, timeout: int) ->
     return result
 
 
+def valid_pdf(pdfinfo: str, pdf: Path, timeout: int) -> bool:
+    """Reject unreadable or empty local PDF candidates before replacement."""
+    result = subprocess.run(
+        [pdfinfo, str(pdf)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, errors="replace", timeout=timeout, check=False,
+    )
+    return result.returncode == 0 and bool(
+        re.search(r"^Pages:\s+[1-9][0-9]*\s*$", result.stdout, re.MULTILINE)
+    )
+
+
 def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = None, *, in_place: bool = False) -> list[str]:
     root = root.resolve()
     if in_place and pdf_dir is not None:
@@ -74,35 +85,64 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
     latexmk = shutil.which("latexmk")
     if shutil.which("pdflatex") is None or latexmk is None:
         return ["pdflatex or latexmk is unavailable; compilation NOT_RUN"]
-    with tempfile.TemporaryDirectory(prefix="arc-neuro-pdf-") as tmp:
-        catalog = json.loads((root / "manuscripts/catalog.json").read_text(encoding="utf-8"))
-        expected = {p["id"] for p in catalog["papers"]}
+    # User builds stage every PDF in a private run directory under build/.
+    # The default CI smoke test continues to use the system temporary directory.
+    run_parent = None
+    pdfinfo = None
+    if in_place:
+        pdfinfo = shutil.which("pdfinfo")
+        if pdfinfo is None:
+            return ["pdfinfo is unavailable; local PDF integrity validation NOT_RUN"]
+        build = root / "build"
+        if build.is_symlink() or (build.exists() and not build.is_dir()):
+            return ["Unsafe local build directory"]
+        try:
+            build.mkdir(exist_ok=True)
+        except OSError as exc:
+            return [f"Cannot create build directory: {exc}"]
+        run_parent = build
+    try:
+        run_directory = tempfile.TemporaryDirectory(prefix="arc-neuro-pdf-", dir=run_parent)
+    except OSError as exc:
+        return [f"Cannot create isolated PDF build directory: {exc}"]
+    with run_directory as tmp:
+        try:
+            catalog = json.loads((root / "manuscripts/catalog.json").read_text(encoding="utf-8"))
+            records = catalog["papers"]
+            if not isinstance(records, list) or not all(
+                isinstance(p, dict) and isinstance(p.get("id"), str) for p in records
+            ):
+                raise ValueError("Invalid paper records")
+            expected = {p["id"] for p in records}
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            return [f"Invalid manuscript catalog: {exc}"]
         files = sorted((root / "manuscripts").glob("MSC-*/main.tex"))
         actual = {src.parent.name for src in files}
-        if actual != expected or len(expected) != len(catalog["papers"]):
+        if actual != expected or len(expected) != len(records):
             errors.append(f"Catalog mismatch: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}")
-        if in_place:
-            for src in files:
-                output = src.parent / (src.parent.name + '.pdf')
-                if output.is_symlink() or (output.exists() and not output.is_file()):
-                    errors.append(f'{output.relative_to(root)}: unsafe output path')
-            if errors:
+            if in_place:
                 return errors
         staging = Path(tmp) / "export"
         staging.mkdir()
+        staged_ids = set()
         # Check optional submission wrappers without adding them to the manuscript catalog or exports.
         submission_sources = [src.parent / name for src in files for name in SUBMISSION_SOURCES
                               if (src.parent / name).exists() or (src.parent / name).is_symlink()]
         for src in [*files, *submission_sources]:
             rel = src.relative_to(root).as_posix()
+            if in_place and src.name == "main.tex":
+                output = src.parent / (src.parent.name + ".pdf")
+                if output.is_symlink() or (output.exists() and not output.is_file()):
+                    errors.append(f"{output.relative_to(root)}: unsafe output path")
+                    continue
             dest = Path(tmp) / src.parent.name
             if src.name != "main.tex":
                 dest = dest / src.stem
-            dest.mkdir(parents=True, exist_ok=True)
             if not src.is_file() or src.is_symlink() or src.parent.is_symlink():
                 errors.append(f"{rel}: symlink denied")
                 continue
             try:
+                dest.mkdir(parents=True, exist_ok=True)
                 source = src.read_text(encoding="utf-8")
                 apa = bool(re.search(r"\\documentclass\s*(?:\[[^\]]*\])?\s*\{apa7\}", source))
                 bibliography = apa or r"\bibliography{" in source or r"\addbibresource{" in source
@@ -145,24 +185,33 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                     ))
                 ):
                     errors.append(f"{rel}: bibliography/reference validation failed")
+                elif in_place and src.name == "main.tex" and not valid_pdf(
+                    pdfinfo, pdf, max(timeout, 180)
+                ):
+                    errors.append(f"{rel}: PDF integrity validation failed")
                 else:
                     if src.name == "main.tex" and (pdf_dir is not None or in_place):
                         shutil.copyfile(pdf, staging / (src.parent.name + ".pdf"))
+                        staged_ids.add(src.parent.name)
                     print(f"PASS PDF: {rel}")
-            except (subprocess.TimeoutExpired, OSError) as exc:
+            except (subprocess.TimeoutExpired, OSError, UnicodeError) as exc:
                 errors.append(f"{rel}: {type(exc).__name__}")
         if not errors and pdf_dir is not None:
             shutil.copytree(staging, pdf_dir)
-        if not errors and in_place:
+        if in_place:
             for src in files:
                 output = src.parent / (src.parent.name + '.pdf')
+                candidate_source = staging / output.name
+                if src.parent.name not in staged_ids:
+                    continue
                 try:
-                    if src.parent.is_symlink() or output.is_symlink():
+                    if (src.parent.is_symlink() or output.is_symlink()
+                            or (output.exists() and not output.is_file())):
                         raise OSError('Unsafe output path')
                     # Stage on the destination filesystem for an atomic replacement.
                     with tempfile.TemporaryDirectory(prefix='.arc-pdf-', dir=src.parent) as local:
                         candidate = Path(local) / output.name
-                        shutil.copyfile(staging / output.name, candidate)
+                        shutil.copyfile(candidate_source, candidate)
                         candidate.replace(output)
                     print(f'SAVED PDF: {output.relative_to(root)}')
                 except OSError as exc:

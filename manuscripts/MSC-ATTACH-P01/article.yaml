@@ -21,7 +21,7 @@ overview: |
 
   **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `ACTIVE`.
 
-  Źródło manuskryptu teoretycznego w `main.tex`, wersja 0.2.3 (28.12.2026). Zaktualizowana synteza dla Journal of Social and Personal Relationships; wcześniejszy preprint pozostaje dostępny pod [arXiv:2610.13312v1](https://arxiv.org/abs/2610.13312v1). H1: [protokół](protocol/protocol.md), [plan analizy](protocol/analysis_plan.md), [rekalibracja](protocol/h1_comparable_lag_recalibration_plan.md). Nie zebrano danych ludzkich; ostateczne N niezamrożone.
+  Źródło manuskryptu teoretycznego w `main.tex`, wersja 0.2.3 (28.12.2026). Zaktualizowana synteza została zgłoszona przez autora do Journal of Social and Personal Relationships 28.12.2026 (potwierdzenie systemu redakcyjnego; brak decyzji o przyjęciu); wcześniejszy preprint pozostaje dostępny pod [arXiv:2610.13312v1](https://arxiv.org/abs/2610.13312v1). H1: [protokół](protocol/protocol.md), [plan analizy](protocol/analysis_plan.md), [rekalibracja](protocol/h1_comparable_lag_recalibration_plan.md). Nie zebrano danych ludzkich; ostateczne N niezamrożone.
 
   [Manuskrypt lub szkic](main.tex) · [Karta badania](article.yaml) · [Metadane](article.yaml).
 
@@ -130,28 +130,28 @@ roadmap:
 
     ## Ścieżka publikacyjna do zgłoszenia
 
-    **Punkt wyjścia:** wcześniejszą wersję zachowano w Git. Autor 28.12.2026 zaakceptował przygotowanie nowej rewizji dla JSPR; szczegóły redakcyjne pozostają poza publicznym repozytorium. Zob. [wybór czasopisma](article.yaml). Nie zmieniać zamrożonych protokołów ani wcześniejszego preprintu.
+    **Punkt wyjścia:** wcześniejszą wersję zachowano w Git. Autor zgłosił manuskrypt do JSPR 28.12.2026; potwierdzono zgłoszenie, a szczegóły redakcyjne pozostają poza publicznym repozytorium. Zob. [wybór czasopisma](article.yaml). Nie zmieniać zamrożonych protokołów ani wcześniejszego preprintu.
 
     | Etap | Czynność i kryterium odbioru | Zależność / stan |
     | --- | --- | --- |
-    | PUB1 | Zweryfikować dokładną wersję zgłoszoną, identyfikator, czasopismo i status na podstawie dowodu autora/systemu; jeśli nie złożono, ustalić docelowe czasopismo. | T01, PARTIAL (wybór JSPR potwierdzony; dokładny poprzedni plik do weryfikacji) |
-    | PUB2 | Po decyzji autora przygotować rewizję teoretyczną; sprawdzić źródła, wymagania JSPR, limit 9000 słów, PDF i granice twierdzeń. T02–T04 nadal dotyczą przyszłych badań; brak danych ludzkich nie blokuje syntezy teoretycznej. | PUB1, PARTIAL (rewizja 0.2.3 po recenzji przedzgłoszeniowej, odbiór oczekuje) |
-    | PUB3 | Autor zatwierdza i składa dokładną wersję z potwierdzonymi deklaracjami i DOI preprintu; zachować faktyczne potwierdzenie i identyfikator. | PUB2, BLOCKED |
+    | PUB1 | Zweryfikować dokładną wersję zgłoszoną, identyfikator, czasopismo i status na podstawie dowodu autora/systemu; jeśli nie złożono, ustalić docelowe czasopismo. | T01, PARTIAL (czasopismo i zgłoszenie potwierdzone; dokładny plik przekazany redakcji do weryfikacji) |
+    | PUB2 | Po decyzji autora przygotować rewizję teoretyczną; sprawdzić źródła, wymagania JSPR, limit 9000 słów, PDF i granice twierdzeń. T02–T04 nadal dotyczą przyszłych badań; brak danych ludzkich nie blokuje syntezy teoretycznej. | PUB1, COMPLETED (rewizja 0.2.3 po recenzji i odbiorze technicznym, PR #237) |
+    | PUB3 | Autor zatwierdza i składa dokładną wersję z potwierdzonymi deklaracjami i DOI preprintu; zachować faktyczne potwierdzenie i identyfikator. | PUB2, COMPLETED (zgłoszenie potwierdzone 28.12.2026; dokładna kopia pozostaje do weryfikacji w PUB1) |
   todo: null
   results_plan: null
 publication:
   record:
-    publication_stage: draft
+    publication_stage: submitted
     public_listing: false
     doi: null
     preprint_url: null
     preregistration_url: null
     publication_url: null
-    public_summary: Dynamiczny model regulacji przywiązania. Manuskrypt teoretyczny; zgłoszenie odnotowane w dokumentacji, brak danych ludzkich.
+    public_summary: Dynamiczny model regulacji przywiązania. Manuskrypt teoretyczny; zgłoszony do JSPR 28.12.2026, brak danych ludzkich.
   strategy: |
     # Czasopisma docelowe MSC-ATTACH-P01
 
-    Wersja 0.2.3, 2026-12-28. Wybrane czasopismo do przygotowania rewizji, nie zgłoszenie.
+    Wersja repozytorium 0.2.3, 2026-12-28. Zgłoszenie do JSPR potwierdzono 28.12.2026.
 
     ## Kryterium dopasowania
 
@@ -171,14 +171,17 @@ publication:
 
     ## Proweniencja i odbiór
 
-    Wersja przed rewizją w [Git](https://github.com/MatPomGit/arc-neuro/tree/6d9a6a606563be8a4e13a15421ce686774fab031/manuscripts/MSC-ATTACH-P01). Nie utożsamiać jej automatycznie z plikiem przesłanym redakcji. Publiczny preprint [arXiv:2610.13312v1](https://arxiv.org/abs/2610.13312v1), DOI 10.48550/arXiv.2610.13312, 9.10.2026; zgodnie z zasadami czasopisma autor podaje DOI w systemie. Nie aktualizowano preprintu ani nie przesyłano manuskryptu.
+    Wersja przed rewizją w [Git](https://github.com/MatPomGit/arc-neuro/tree/6d9a6a606563be8a4e13a15421ce686774fab031/manuscripts/MSC-ATTACH-P01). Nie utożsamiać jej automatycznie z plikiem przesłanym redakcji. Publiczny preprint [arXiv:2610.13312v1](https://arxiv.org/abs/2610.13312v1), DOI 10.48550/arXiv.2610.13312, 9.10.2026; zgodnie z zasadami czasopisma autor podaje DOI w systemie. Nie aktualizowano preprintu w ramach rewizji. Autor zgłosił manuskrypt do JSPR 28.12.2026; potwierdzono zgłoszenie wiadomością z systemu redakcyjnego. Nie potwierdzono przyjęcia ani dokładnego hashu pliku przekazanego redakcji.
 
-    Odbiór 0.2.3: rewizja przedzgłoszeniowa po recenzji, bez zmian danych, protokołu i wyników. Szczegóły źródeł i decyzji w [matrycy dowodów](T01-evidence-review.md). Odbiór lokalny: 4/4 źródła LaTeX zbudowane; 34 strony głównego PDF, anonimowy PDF 8793 słowa + strona tytułowa 54 = 8847 (konserwatywne liczenie pdftotext, w tym nagłówki), 51 pozycji, 3 tabele i 1 rysunek; brak przepełnień i nierozwiązanych cytowań. Eksport Word: 40 stron, 11 numerowanych równań natywnych, tabele i rysunek za bibliografią, bez danych autora; 12 pt Times New Roman, podwójna interlinia. CI oczekuje; autor obsługuje zgłoszenie. Odbiór nie oznacza potwierdzenia hipotez.
+    Odbiór 0.2.3: rewizja przedzgłoszeniowa po recenzji, bez zmian danych, protokołu i wyników. Szczegóły źródeł i decyzji w [matrycy dowodów](T01-evidence-review.md). Odbiór lokalny: 4/4 źródła LaTeX zbudowane; 34 strony głównego PDF, anonimowy PDF 8793 słowa + strona tytułowa 54 = 8847 (konserwatywne liczenie pdftotext, w tym nagłówki), 51 pozycji, 3 tabele i 1 rysunek; brak przepełnień i nierozwiązanych cytowań. Eksport Word: 40 stron, 11 numerowanych równań natywnych, tabele i rysunek za bibliografią, bez danych autora; 12 pt Times New Roman, podwójna interlinia. CI dla [PR #237](https://github.com/MatPomGit/arc-neuro/pull/237) przed i po scaleniu zakończono pomyślnie; zgłoszenie autora potwierdzono. Odbiór nie oznacza potwierdzenia hipotez.
 evidence:
   study:
     empirical_results: not_available
     protocol_frozen: false
-  stage: null
+  stage:
+    kind: submission_receipt
+    sha256: 4f0723fedfb8791e594446871005793757de0b3baa28ea2913ac76ecd87c2a23
+    checked_on: '2026-12-29'
   stage_present: true
 history: |
   # Historia zmian MSC-ATTACH-P01
