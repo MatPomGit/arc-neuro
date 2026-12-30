@@ -125,11 +125,28 @@ class LocalPDFTests(unittest.TestCase):
         self.assertTrue((first / (first.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
         self.assertEqual((second / (second.name + ".pdf")).read_bytes(), b"previous")
 
+    def test_interruption_after_first_article_preserves_completed_pdf(self):
+        first, second = self.papers
+        for p in self.papers:
+            (p / (p.name + ".pdf")).write_bytes(b"previous")
+        def build(command, **kwargs):
+            if kwargs["cwd"] == second:
+                self.assertTrue((first / (first.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
+                self.assertEqual((second / (second.name + ".pdf")).read_bytes(), b"previous")
+                raise KeyboardInterrupt
+            return self.fake_build(command, **kwargs)
+        with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
+             patch("compile_manuscripts.subprocess.run", side_effect=build):
+            with self.assertRaises(KeyboardInterrupt):
+                compile_all(self.root, in_place=True)
+        self.assertTrue((first / (first.name + ".pdf")).read_bytes().startswith(b"%PDF-"))
+        self.assertEqual((second / (second.name + ".pdf")).read_bytes(), b"previous")
+
     def test_invalid_source_encoding_does_not_block_healthy_pdf(self):
         first, second = self.papers
         for p in self.papers:
             (p / (p.name + ".pdf")).write_bytes(b"previous")
-        # A healthy source sorts first, so it must still be installed after the later error.
+        # A healthy source sorts first, so it must still be installed before the later error.
         (second / "main.tex").write_bytes(b"\xff")
         with patch("compile_manuscripts.shutil.which", return_value="/fake/tex"), \
              patch("compile_manuscripts.subprocess.run", side_effect=self.fake_build):
@@ -184,7 +201,7 @@ class LocalPDFTests(unittest.TestCase):
         first, second = self.papers
         copyfile = shutil.copyfile
         def copy(src, dst):
-            if Path(dst).parent.name == "export" and Path(dst).name == first.name + ".pdf":
+            if Path(dst).parent.name.startswith(".arc-pdf-") and Path(dst).name == first.name + ".pdf":
                 Path(dst).write_bytes(b"partial")
                 raise OSError("copy failed")
             return copyfile(src, dst)

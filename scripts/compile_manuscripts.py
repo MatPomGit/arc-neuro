@@ -6,6 +6,7 @@ Used by GitHub-hosted CI and manual local builds of trusted sources.
 from __future__ import annotations
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -123,8 +124,8 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
             if in_place:
                 return errors
         staging = Path(tmp) / "export"
-        staging.mkdir()
-        staged_ids = set()
+        if pdf_dir is not None:
+            staging.mkdir()
         # Check optional submission wrappers without adding them to the manuscript catalog or exports.
         submission_sources = [src.parent / name for src in files for name in SUBMISSION_SOURCES
                               if (src.parent / name).exists() or (src.parent / name).is_symlink()]
@@ -190,32 +191,26 @@ def compile_all(root: Path = ROOT, timeout: int = 40, pdf_dir: Path | None = Non
                 ):
                     errors.append(f"{rel}: PDF integrity validation failed")
                 else:
-                    if src.name == "main.tex" and (pdf_dir is not None or in_place):
-                        shutil.copyfile(pdf, staging / (src.parent.name + ".pdf"))
-                        staged_ids.add(src.parent.name)
-                    print(f"PASS PDF: {rel}")
+                    if src.name == "main.tex":
+                        if in_place:
+                            if (src.parent.is_symlink() or output.is_symlink()
+                                    or (output.exists() and not output.is_file())):
+                                raise OSError("Unsafe output path")
+                            # Complete and flush this article before starting the next one.
+                            with tempfile.TemporaryDirectory(prefix=".arc-pdf-", dir=src.parent) as local:
+                                candidate = Path(local) / output.name
+                                shutil.copyfile(pdf, candidate)
+                                with candidate.open("r+b") as handle:
+                                    os.fsync(handle.fileno())
+                                candidate.replace(output)
+                            print(f"SAVED PDF: {output.relative_to(root)}", flush=True)
+                        elif pdf_dir is not None:
+                            shutil.copyfile(pdf, staging / (src.parent.name + ".pdf"))
+                    print(f"PASS PDF: {rel}", flush=True)
             except (subprocess.TimeoutExpired, OSError, UnicodeError) as exc:
                 errors.append(f"{rel}: {type(exc).__name__}")
         if not errors and pdf_dir is not None:
             shutil.copytree(staging, pdf_dir)
-        if in_place:
-            for src in files:
-                output = src.parent / (src.parent.name + '.pdf')
-                candidate_source = staging / output.name
-                if src.parent.name not in staged_ids:
-                    continue
-                try:
-                    if (src.parent.is_symlink() or output.is_symlink()
-                            or (output.exists() and not output.is_file())):
-                        raise OSError('Unsafe output path')
-                    # Stage on the destination filesystem for an atomic replacement.
-                    with tempfile.TemporaryDirectory(prefix='.arc-pdf-', dir=src.parent) as local:
-                        candidate = Path(local) / output.name
-                        shutil.copyfile(candidate_source, candidate)
-                        candidate.replace(output)
-                    print(f'SAVED PDF: {output.relative_to(root)}')
-                except OSError as exc:
-                    errors.append(f'{output.relative_to(root)}: {exc}')
     return errors
 
 def main() -> int:
