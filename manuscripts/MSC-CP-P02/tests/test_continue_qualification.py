@@ -40,6 +40,20 @@ class TestContinuation(unittest.TestCase):
         self.assertEqual(doc['segments'][-1]['additional_after'],len(doc['rows']))
         self.assertIn(doc['segments'][-1]['status'],('BUDGET_STOP','COMPLETE'))
 
+    def test_saved_second_segment_preserves_first(self):
+        prior=json.loads(q.PRIOR_PATH.read_text())['rows']
+        old=json.loads(q.PRIOR_PATH.with_name('performance-continuation-e128.json').read_text())
+        new=json.loads(q.PRIOR_PATH.with_name('performance-continuation-e129.json').read_text())
+        self.assertEqual(old['manifest'],new['manifest'])
+        self.assertEqual(old['segments'],new['segments'][:len(old['segments'])])
+        rows={tuple(row['key']):row for row in new['rows']}
+        self.assertEqual(len(rows),len(new['rows']))
+        self.assertTrue(all(rows.get(tuple(row['key']))==row for row in old['rows']))
+        self.assertEqual(new['segments'][-1]['additional_before'],len(old['rows']))
+        self.assertEqual(new['segments'][-1]['additional_after'],len(new['rows']))
+        self.assertIn(new['segments'][-1]['status'],('BUDGET_STOP','COMPLETE'))
+        self.assertEqual(q.aggregate(prior,new['rows']),new['aggregate'])
+
     def test_incomplete_write_retains_checkpoint(self):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'checkpoint.json'

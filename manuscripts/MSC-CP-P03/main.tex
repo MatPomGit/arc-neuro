@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.10, 31 grudnia 2026}
+\date{Projekt badania, wersja 0.2.11, 31 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -95,6 +95,9 @@ Dla pola nad progiem w jednostkach stanu razy krok, przy ośmiu warstwach z rów
 W 120 nowych komórkach pilotażowych przeprowadzono po 200 par symulacji: 48 komórek modelu liniowego i 72 modelu nieliniowego, z uwzględnieniem dwóch amplitud, czterech opóźnień i trzech poziomów szumu. Osiem warstw otrzymało po 25 par. Nie stwierdzono awarii. Niezależna wektorowa rekurencja odtworzyła trajektorie oraz pole z zerową różnicą numeryczną w badanym środowisku; kontrolowano także rzadki punkt dodatkowy. W 40 przypadkach bez szumu wariancja wewnątrz warstw była zerowa. Nie wyznaczono dla nich liczebności z tej wariancji. W 80 komórkach losowych maksymalna oszacowana wariancja wewnątrzwarstwowa wyniosła 1,581899. Odpowiadała MCSE 0,08894 przy $R=200$ i 0,03977 przy $R=1000$. Wszystkie 80 komórek mieściły się w budżecie dla zaakceptowanego celu 0,05. Przy czterokrotnie większej wariancji w najgorszej komórce potrzebne byłoby 2536 par. Wobec tego $R=1000$ stanowi kandydat oparty na pilotażu, a nie gwarancję precyzji końcowej.
 
 W nowej głównej komórce pilotażowej średnia różnica pola wyniosła 1,338397 jednostki stanu razy krok, MCSE 0,010791; 197 z 200 par miało niezerową różnicę. Nie zaobserwowano trwałych przekroczeń w żadnym ramieniu. Czas pełnej kwalifikacji z kontrolą referencyjną wyniósł 84,73 s na lokalnym stanowisku. Przy liniowym koszcie 1000 par w każdej ze 120 komórek wymagałoby około siedmiu minut; jest to orientacyjny budżet, zależny od środowiska. Wykonano wyłącznie pilotaż na nowych komórkach strumienia rozwojowego, a nie wyniki potwierdzające hipotezę. Nie zamrożono protokołu ani liczebności.
+
+
+W odbiorze E1.2.9 ponownie obliczono wszystkie 120 komórek przez odrębną rekurencję kanałową i niezależną konstrukcję strumieni losowych, bez użycia implementacji generatora i agregatora E1.2.8. Liczniki rzadkich zdarzeń i niezerowych różnic oraz średnie warstw, wariancje i MCSE zgadzały się do tolerancji $10^{-10}$. Największa wariancja wewnątrzwarstwowa (komórka 1065) uzasadnia warunkowe $R=1000$ w każdej z 80 komórek losowych, po 125 niezależnych par na warstwę. Dla głównej komórki 1034 (liniowa, $d=1$, $|r|=\log 4$, amplituda 1, $\sigma=0{,}025$) przewidywane MCSE wynosi 0,004826; najgorsza komórka ma 0,039773. W 40 bezszumowych komórkach proponujemy dokładnie osiem obliczeń, jedno na każdą warstwę, bez losowania i bez estymacji MCSE. Łącznie plan obejmuje 80000 losowych i 320 deterministycznych par. Jest to odbiór techniczny i planowanie precyzji, nie wynik potwierdzający hipotezę. Przed finalnym uruchomieniem wymagamy odrębnego zamrożenia protokołu oraz weryfikacji runnera. Niedozwolone będą adaptacyjne dopełnianie próby oraz usuwanie awarii z mianownika. Nie uruchomiono finalnych seedów; pozostałe komórki mają charakter analizy wrażliwości.
 
 \section{Granice wnioskowania}
 ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
