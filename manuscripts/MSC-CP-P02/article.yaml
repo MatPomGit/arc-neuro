@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.8, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2–E1.2.6 i niezależny odbiór E1.2.7; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.9, 2026-12-31. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2–E1.2.6 i niezależny odbiór E1.2.7 oraz kontynuację E1.2.8; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -126,7 +126,8 @@ roadmap:
 
     Precyzja: przy pięciu równoważonych rodzinach i R_f niezależnych parach każdej rodziny MCSE średniej kontrastów = 100 sqrt(sum(s_f^2)/(25 R_f)) pp. Konserwatywnie przy Var(D) ≤ 1 wymagałoby to R_f=2000 (10000 par) dla celu 1 pp całego kontrastu, a R_f=10000 dla tego celu w każdej rodzinie osobno. Są to scenariusze kosztu, nie zatwierdzone R. Przy aktualnych 172,51 s/317 startów liniowa ekstrapolacja 100000 startów daje ok. 15,1 godzin sumy czasów dopasowań, a 10000 lub 50000 pełnych par odpowiednio ok. 151 lub 756 godzin; bez kosztu przygotowania i bez gwarancji reprezentatywności. Pełny null E1.2.6 kosztował osobno 424,0 s CPU odniesienia i 307,7 s CPU kandydata na jedną parę; mnożenie przez 1000 par daje scenariusz 117,8 i 85,5 godzin CPU, ale nie jest prognozą dla wszystkich rodzin ani czasem ściennym.
 
-    Najbliższe zadanie: doprowadzić do pełnych porównań 10 startów w czterech pozostałych rodzinach (360 nowych porównań w obecnej komórce), następnie sprawdzić nowe repliki rozwojowe, skrajne parametry i generator poza rodziną; zachować istniejące progi oraz raportować koszty wraz z przygotowaniem. Do czasu pozytywnej kwalifikacji kontynuować wyłącznie odrębne kopie checkpointu E1.2.4 z dotychczasowym silnikiem. Przy późniejszej zmianie silnika wymagać nowego manifestu, checkpointu i porównania na niezależnych danych; nie mieszamy hashy. T03 IN_PROGRESS, T04 BLOCKED, główny kontrast NOT_RUN. Nie uruchomiono finalnych seedów, nie zmieniono kryterium ani formalnego estymandu.
+    Najbliższe zadanie: doprowadzić do pełnych porównań 10 startów w czterech pozostałych rodzinach (wówczas 360 brakujących porównań w obecnej komórce), następnie sprawdzić nowe repliki rozwojowe, skrajne parametry i generator poza rodziną; zachować istniejące progi oraz raportować koszty wraz z przygotowaniem. Do czasu pozytywnej kwalifikacji kontynuować wyłącznie odrębne kopie checkpointu E1.2.4 z dotychczasowym silnikiem. Przy późniejszej zmianie silnika wymagać nowego manifestu, checkpointu i porównania na niezależnych danych; nie mieszamy hashy. T03 IN_PROGRESS, T04 BLOCKED, główny kontrast NOT_RUN. Nie uruchomiono finalnych seedów, nie zmieniono kryterium ani formalnego estymandu.
+    E1.2.8: [kontynuacja kwalifikacji WFPT](results/performance-continuation-e128.json), [skrypt](analysis/continue_qualification.py), podstawa d9a96baacc5dcbe81dc608228fea088037f69693. Ograniczony odcinek lokalny Linux, 3 procesy, OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=MKL_NUM_THREADS=1, budżet 330 s; zapis atomowy po każdej zakończonej parze porównań. Uzyskano 128 nowych porównań (116 zbieżnych w obu metodach), łącznie z 140 wcześniejszymi 268/500, rozkład null/threshold/valuation/both/start: 100/100/48/10/10. Wszystkie 268 par identyczne (245 zbieżnych, 23 niezbieżne w obu metodach), różnice BIC i parametrów = 0. Pełne porównania dziesięciu startów ukończono dla null i threshold: zgodne klasyfikacje null/null i threshold/nierozstrzygnięte (joint/choice). W nowym odcinku suma czasu CPU 560,363 → 358,276 s, przygotowanie grupowania 0,419 s osobno (ok. 36,0% mniej po doliczeniu tego przygotowania do kandydata); czas całego odcinka 330,02 s. Projekt i generacja nie są wliczone w czasy poszczególnych dopasowań. To kwalifikacja techniczna na tych samych replikach, nie oszacowanie efektu poznawczego ani przyspieszenia całego pilota. Pozostały 232 pary (valuation 52, both 90, start 90), następnie niezależne repliki rozwojowe, granice i generator poza rodziną. Nie zmieniono produkcyjnego silnika ani historycznych plików. Kontynuować na kopii nowego JSON w build, jeden proces nadrzędny, identyczne wersje i hashe, poleceniem python manuscripts/MSC-CP-P02/analysis/continue_qualification.py --output build/cp-p02-e128.json --budget-seconds 330 --workers 3; przed uruchomieniem ustawić trzy zmienne BLAS/OMP/MKL na 1. REVISE, T03 IN_PROGRESS, T04 BLOCKED, główny kontrast NOT_RUN.
   todo: null
   results_plan: null
 publication:
@@ -190,3 +191,7 @@ history: |-
   ## 0.2.8 — 2026-12-30
 
   E1.2.7: niezależna agregacja istniejącego checkpointu i kwalifikacji wydajności, ocena niepewności i scenariuszy kosztu. T03 IN_PROGRESS, T04 BLOCKED, bez zmiany protokołu, silnika, kryteriów i dowodów.
+
+  ## 0.2.9 — 2026-12-31
+
+  E1.2.8: ograniczona czasowo kontynuacja porównania WFPT, 128 nowych par i pełny przekrój threshold; bez przełączenia silnika, bez finalnych seedów, T03 IN_PROGRESS, T04 BLOCKED.
