@@ -23,7 +23,7 @@ overview: |-
 
   Self-regulation dynamics in ADHD: Identifiability of perturbation magnitude and recovery rate
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.1.1, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.0, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -41,15 +41,15 @@ study:
       statement: W scenariuszach o tej samej latencji progowej pełna trajektoria, przy ustalonej skali obserwacji, umożliwi rozróżnienie amplitudy i tempa lepiej niż sam czas powrotu; silny szum i braki mogą znieść tę przewagę.
       status: proposed
     design:
-      type: 'Monte Carlo: jawna zmiana reguły A↔B, kalibracja obu reguł, zróżnicowane amplitudy, szybkości, szum, częstotliwość prób, długość okna i braki; pary o wyrównanym czasie progowym, model zerowy oraz jeden i dwa wolne parametry.'
+      type: Dwa prototypy o T*=4, 8, 16 s, δ=0,2, A=0,4 lub 0,8, k=log(A/δ)/T*; pomiary do 2T*, Δ=0,25/0,5/1 s; zakłócenia procesu, szum RT, losowe i zależne braki, niezależna kalibracja obu reguł. Rodziny zerowa, pojedynczy parametr, oba i generator poza rodziną.
       unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
       population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
-      sample_size: Do ustalenia po pilotażu i analizie kosztu; liczba replik wg docelowej precyzji Monte Carlo, nie liczebności klinicznej.
+      sample_size: 200 replik pilotażowych na komórkę; finalnie R z wariancji sparowanego kontrastu, min. 1000, maks. 10000, cel MCSE ≤1 pp; liczba nie świadczy o mocy klinicznej.
     outcomes:
       primary:
-        name: Różnica odsetków trafnego rozróżnienia dwóch mechanizmów na niezależnych syntetycznych epizodach; pełna trajektoria minus czas progu
+        name: 'Sparowana różnica trafnej klasyfikacji prototypów: pełne obserwacje minus próg'
         unit: punkty procentowe
-        definition: Różnica odsetków trafnego rozróżnienia dwóch mechanizmów na niezależnych syntetycznych epizodach; pełna trajektoria minus czas progu. Formalny kontrast, tolerancję rozróżnienia, horyzont i reguły nieestymowalności zatwierdzić przed finalnym zbiorem seedów.
+        definition: Różnica prawdopodobieństw prawidłowej klasyfikacji dwóch sparowanych generatorów o jednakowym deterministycznym czasie progowym, pełne dane minus estymowany próg; 100 razy średnia różnic wskaźników poprawności na niezależnych epizodach; remisy i awarie jako brak trafienia.
       secondary:
       - Błąd i pokrycie identyfikowalnych parametrów (jeżeli dotyczy).
       - Trafność predykcji, nieestymowalność, negatywne scenariusze i niepewność Monte Carlo.
@@ -57,7 +57,7 @@ study:
       methods:
       - Dopasowanie modeli stanu metodą maksymalnej wiarygodności lub filtrowania; rozdzielone seedy i scenariusze, macierz pomyłek, błąd odzysku parametrów, pokrycie, log-loss na odłożonych trajektoriach i MCSE. Wykluczyć przeciek z przyszłości.
       - Rozdzielić kalibrację, rozwój i finalne scenariusze oraz seedy. Zapisać model zerowy, konkurenta, przypadek redukcji i generator poza rodziną. Nie usuwać nieudanych dopasowań z mianownika odzysku.
-      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie.'
+      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie. E1.1: jawne komórki podstawowe, seedy i warunki redukcji w main.tex; przed finalnym zbiorem zamrożenie po T03, niezależnej kontroli T04 i kwalifikacji kosztu.'
   description: |-
     ## Pytanie i zakres
 
@@ -91,6 +91,12 @@ study:
     Wykonalność: wysoka (CPU, NumPy/SciPy, model stanu). T02: ustalić czasy obserwacji niezależne od latentnego stanu, kalibrację b_j i m_j, co najmniej dwa odrębne czasy po perturbacji i obserwacje bazowe; dla bezszumowego modelu dodatnie x w dwóch czasach dają k z nachylenia log x. Przy jednym progu identyfikowalność strukturalna jest niemożliwa. Porównać pełne trajektorie z progiem estymowanym wyłącznie z tych samych obserwacji (nie korzystać z latentnej prawdy), dopasować także ogólny spadek dryfu, zmianę czasu niedecyzyjnego, lapses i niemonotoniczne wygaszanie. Ustalić kryteria rozróżnienia i zrównoważone klasy, raportować błędy A/k, pokrycie i MCSE. Powtórzyć test pod niezależną kalibracją i rozkładami braków.
 
     Decyzja naukowa GO wyłącznie do T02, z zastrzeżeniem sprawdzenia pełnych tekstów dla szczegółowych twierdzeń przed zamrożeniem. Bez uznania swoistości ADHD, bez potwierdzenia publikowalności czy wyników.
+
+    ### E1.1 / T02 (2026-12-30)
+
+    Próg wyłącznie z obserwacji. Docelowy kontrast prototypów, dodatkowo estymacja A/k. Kryterium T03: poprawne granice OU, bezszumowa identyfikacja, brak przecieku prawdy latentnej, stabilność kwadratury i replay.
+
+    Pełna operacjonalizacja ADEMP, równania, przestrzeń parametrów, estymand, sposób pomiaru, komórki kontrolne, seedy i plan MCSE: [main.tex](main.tex). Zakresy robocze, nie zamrożony protokół. Kontrole algebraiczne wykonano na wersji bazowej ab13a3f745f3c02c262444704d5d5335a13b6da1 i przygotowanym projekcie E1.1 w Pythonie/NumPy/SciPy; nie przeprowadzono Monte Carlo.
   provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
 dependencies:
   tools: []
@@ -103,13 +109,13 @@ roadmap:
     | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-ADHD-P01, MSC-ADHD-P07, MSC-ADHD-P08, MSC-ADHD-P09, MSC-ADHD-P10 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
-    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | PLANNED; kandydat w main.tex; warunki z audytu E1.0 |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | BLOCKED; brak kodu i wyników |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | PLANNED; brak kodu i wyników, warunki E1.1 w study.description |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: T02; weryfikacja pozostających źródeł przed zamrożeniem. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
+    Następny dopuszczalny krok: T03, implementacja i pilotaż; weryfikacja pozostających źródeł przed zamrożeniem. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
   todo: null
   results_plan: null
 publication:
@@ -136,3 +142,7 @@ history: |-
   ## 0.1.1 — 2026-12-30
 
   Audyt E1.0: GO. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.
+
+  ## 0.2.0 — 2026-12-30
+
+  Projekt E1.1: formalizacja generatorów, estymandu, scenariuszy, kwalifikacja do T03, bez wyników i zamrożenia.

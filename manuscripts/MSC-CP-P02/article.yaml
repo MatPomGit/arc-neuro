@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.1.1, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.0, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -35,21 +35,21 @@ study:
     schema_version: 1
     paper_id: MSC-CP-P02
     study_type: simulation
-    research_question: Czy wspólne modelowanie trafności, czasu decyzji i wyborów przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności?
+    research_question: Czy wspólne modelowanie czasu decyzji i wyborów (trafności tylko w odrębnym zadaniu przełączania) przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności?
     hypotheses:
     - id: H1
       statement: Pełne dane o wyborze i czasie reakcji przy skrzyżowanych warunkach informacyjnych poprawią odzyskiwanie rodzin względem samych wyborów; współliniowość i dowolna skala dyfuzji spowodują nieidentyfikowalność.
       status: proposed
     design:
-      type: 'Syntetyczne zadania dwualternatywne: przełączanie reguły oraz odrębne zadanie wyboru, krzyżujące oczekiwaną wartość, ryzyko, szerokość przedziału prawdopodobieństwa i warunek instrukcji szybkość–dokładność. Rodziny: próg, dryf/wycena, obie, null; pominięty generator z lapses.'
+      type: Pełny zbiór wykonalnych loterii m±s z prawdopodobieństwem górnej wypłaty w przedziale 0,5±w; m ∈ {-1,0,1}, s ∈ {0,5;1}, w ∈ {0;0,15;0,3}. Skrzyżowane porównania, odwrócone strony, instrukcje i cue; 128, 512 lub 2048 prób. Pięć rodzin null, granica, wartościowanie, obie, punkt startowy; osobne zadanie przełączania i generator poza rodziną.
       unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
       population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
-      sample_size: Do ustalenia po pilotażu i analizie kosztu; liczba replik wg docelowej precyzji Monte Carlo, nie liczebności klinicznej.
+      sample_size: 200 replik pilotażowych na komórkę; finalnie R z wariancji sparowanego kontrastu, min. 1000, maks. 10000, cel MCSE ≤1 pp; liczba nie świadczy o mocy klinicznej.
     outcomes:
       primary:
-        name: 'Różnica prawdopodobieństwa odzyskania rodziny generatora: wspólny model wyboru i RT minus model jedynie wyborów'
+        name: 'Sparowana różnica odzysku rodziny: wybór i RT minus wybór'
         unit: punkty procentowe
-        definition: 'Różnica prawdopodobieństwa odzyskania rodziny generatora: wspólny model wyboru i RT minus model jedynie wyborów. Formalny kontrast, tolerancję rozróżnienia, horyzont i reguły nieestymowalności zatwierdzić przed finalnym zbiorem seedów.'
+        definition: 100 razy średnia sparowanej różnicy wskaźników poprawnego odzyskania rodziny generatora (wspólne wybory i RT minus same kategorie wyboru z timeout); remis, awaria i nierozstrzygnięcie jako brak trafienia. Równa waga pięciu rodzin w głównej analizie.
       secondary:
       - Błąd i pokrycie identyfikowalnych parametrów (jeżeli dotyczy).
       - Trafność predykcji, nieestymowalność, negatywne scenariusze i niepewność Monte Carlo.
@@ -57,7 +57,7 @@ study:
       methods:
       - Model dyfuzyjny z ustaloną skalą szumu; symulacja czasu pierwszego przejścia, wspólne dopasowanie wyboru i RT, hierarchia dopiero po odzysku prostych parametrów. Osobne oceny ryzyka i niejednoznaczności, scenariusz poza rodziną, MCSE i pokrycie.
       - Rozdzielić kalibrację, rozwój i finalne scenariusze oraz seedy. Zapisać model zerowy, konkurenta, przypadek redukcji i generator poza rodziną. Nie usuwać nieudanych dopasowań z mianownika odzysku.
-      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie.'
+      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie. E1.1: jawne komórki podstawowe, seedy i warunki redukcji w main.tex; przed finalnym zbiorem zamrożenie po T03, niezależnej kontroli T04 i kwalifikacji kosztu.'
   description: |-
     ## Pytanie i zakres
 
@@ -91,6 +91,12 @@ study:
     Wykonalność: średnia/wysoka, największy koszt to dopasowanie rozkładu czasu pierwszego przejścia. T02: zdefiniować rzeczywiste loterie umożliwiające rozdzielenie wartości, ryzyka, kontrastu niejednoznaczności oraz niepewności całej próby; sprawdzić rangę macierzy projektu i wykonalność kombinacji. Dla symetrycznych granic ±a, jednostkowej dyfuzji i startu 0 prawdopodobieństwo górnej granicy wynosi logistic(2av); wybory same identyfikują iloczyn w pojedynczym warunku. RT dodaje informację, lecz nie gwarantuje identyfikowalności. Włączyć punkt startowy, zmienny czas niedecyzyjny, lapses i błędną specyfikację użyteczności jako konkurentów; sprawdzić dokładność generatora pierwszego przejścia oraz obciążenie dyskretyzacji. Główna ocena na wyborach ekonomicznych (nie mają obiektywnej poprawności); zadanie przełączania jako odrębny komparator, nie wspólny latentny parametr bez dowodu. Liczba prób/seedy z pilotażu i MCSE.
 
     Decyzja naukowa GO do T02, nie do finalnych symulacji. Model odzyskiwania musi przejść próbę konkurenta z uprzedzeniem punktu startowego.
+
+    ### E1.1 / T02 (2026-12-30)
+
+    Konkurent punktu startowego; rzeczywiste loterie, pełny rząd, timeout w obu kanałach. T03: zweryfikować dokładność pierwszego przejścia, dopasowanie i odzysk na 5 rodzinach, bez awarii wykluczonych z mianownika.
+
+    Pełna operacjonalizacja ADEMP, równania, przestrzeń parametrów, estymand, sposób pomiaru, komórki kontrolne, seedy i plan MCSE: [main.tex](main.tex). Zakresy robocze, nie zamrożony protokół. Kontrole algebraiczne wykonano na wersji bazowej ab13a3f745f3c02c262444704d5d5335a13b6da1 i przygotowanym projekcie E1.1 w Pythonie/NumPy/SciPy; nie przeprowadzono Monte Carlo.
   provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
 dependencies:
   tools: []
@@ -103,13 +109,13 @@ roadmap:
     | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-ANX-P01, MSC-PAIN-P02 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
-    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | PLANNED; kandydat w main.tex; warunki z audytu E1.0 |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | BLOCKED; brak kodu i wyników |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | PLANNED; brak kodu i wyników, warunki E1.1 w study.description |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: T02; weryfikacja pozostających źródeł przed zamrożeniem. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
+    Następny dopuszczalny krok: T03, implementacja i pilotaż; weryfikacja pozostających źródeł przed zamrożeniem. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
   todo: null
   results_plan: null
 publication:
@@ -136,3 +142,7 @@ history: |-
   ## 0.1.1 — 2026-12-30
 
   Audyt E1.0: GO. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.
+
+  ## 0.2.0 — 2026-12-30
+
+  Projekt E1.1: formalizacja generatorów, estymandu, scenariuszy, kwalifikacja do T03, bez wyników i zamrożenia.

@@ -23,7 +23,7 @@ overview: |-
 
   Attachment regulation dynamics and vulnerability to dysregulation: A simulation of relational stability
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.1.1, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.0, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -38,26 +38,27 @@ study:
     research_question: W jakich warunkach asymetryczna reakcja na sygnały odrzucenia, opóźniona odpowiedź partnera i sprzężenia zwrotne wywołują utrzymującą się dysregulację relacyjną zamiast przejściowego odchylenia od celu?
     hypotheses:
     - id: H1
-      statement: Przy zbliżonym lokalnym zachowaniu i trafności predykcji modele asymetryczne i opóźnione mogą różnić się odpornością na perturbacje; przewidywalne regiony niestabilności nie muszą odpowiadać różnym stylom przywiązania u ludzi.
+      statement: Przy równym widmie i identycznej skali stanów oraz perturbacji izospektralna asymetria sprzężenia może zwiększyć przejściowe wzmocnienie i częstość utrzymującego się przekroczenia progu. Stabilność asymptotyczna nie oznacza krótkiego powrotu.
       status: proposed
     design:
-      type: 'Analiza deterministyczna stabilności oraz Monte Carlo dwóch współdziałających syntetycznych regulatorów. Pełny układ: liniowy symetryczny, asymetryczny, opóźniony, nieliniowy z nasyceniem; sparowane perturbacje, szum, zmienność partnera, identyczne lokalne wzmocnienia gdy możliwe.'
+      type: 'Analiza deterministyczna i Monte Carlo par izospektralnych ze stałą skalą bliskości: a=0,5, c=0,25, c1=c exp(r), c2=c exp(-r), r=0,±log2,±log4; d=0,1,3,6; warianty nieliniowe i asymetria znakowa osobno. Impulsy ±0,5 i ±1, identyczny szum, H=30.'
       unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
       population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
-      sample_size: Do ustalenia po pilotażu i analizie kosztu; liczba replik wg docelowej precyzji Monte Carlo, nie liczebności klinicznej.
+      sample_size: 200 replik pilotażowych na komórkę; finalnie R z wariancji sparowanego kontrastu, min. 1000, maks. 10000, cel MCSE ≤1 pp; liczba nie świadczy o mocy klinicznej.
     outcomes:
       primary:
-        name: Różnica odsetków trajektorii pozostających poza z góry ustalonym otoczeniem równowagi po wspólnym horyzoncie perturbacji
+        name: Różnica częstości utrzymującego się przekroczenia progu w skończonym oknie dla par o tym samym widmie
         unit: punkty procentowe
-        definition: Różnica odsetków trajektorii pozostających poza z góry ustalonym otoczeniem równowagi po wspólnym horyzoncie perturbacji. Formalny kontrast, tolerancję rozróżnienia, horyzont i reguły nieestymowalności zatwierdzić przed finalnym zbiorem seedów.
+        definition: 100 razy różnica prawdopodobieństwa, że przynajmniej 8 z ostatnich 10 kroków (t=21..30) wykazuje max_i |e_i,t|>δ=0,2, pomiędzy modelem asymetrycznym a symetrycznym o tym samym widmie, na sparowanych perturbacjach. Pierwotne przekroczenie progu w H zachowane jako wynik dodatkowy.
       secondary:
       - Błąd i pokrycie identyfikowalnych parametrów (jeżeli dotyczy).
       - Trafność predykcji, nieestymowalność, negatywne scenariusze i niepewność Monte Carlo.
+      - Pierwotne przekroczenie progu w kroku 30, wzmocnienie przejściowe, czas powrotu i pole poza progiem.
     analysis:
       methods:
       - Wyznaczyć równowagę, macierz Jacobiego i warunek promienia spektralnego w układzie bezszumowym; dla opóźnienia rozszerzyć wektor stanu. Mapy regionów stabilności, czas powrotu, obszar pod trajektorią, analiza wrażliwości i MCSE; niezależne scenariusze i wyniki negatywne.
       - Rozdzielić kalibrację, rozwój i finalne scenariusze oraz seedy. Zapisać model zerowy, konkurenta, przypadek redukcji i generator poza rodziną. Nie usuwać nieudanych dopasowań z mianownika odzysku.
-      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie.'
+      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie. E1.1: jawne komórki podstawowe, seedy i warunki redukcji w main.tex; przed finalnym zbiorem zamrożenie po T03, niezależnej kontroli T04 i kwalifikacji kosztu.'
   description: |-
     ## Pytanie i zakres
 
@@ -91,6 +92,12 @@ study:
     Wykonalność techniczna wysoka (NumPy/SciPy), naukowa warunkowa. Przed T02: porównać jawnie równania, twierdzenia, zakresy parametrów i horyzonty w pełnych tekstach Bielczyk i in. oraz Foryś (lub dostępnych autorskich wersjach), określić redukcję do ich modeli i odtworzyć odpowiedni wynik jako kontrolę. Zaproponować pary z wyrównanym rho macierzy rozszerzonej, ale różnym wzmocnieniem skończonego impulsu, oraz wspólne perturbacje, szum i jednoznaczny znak bliskości. Ustalić kontrast czasu w otoczeniu lub miarę transient gain względem nieopóźnionego, symetrycznego komparatora; jeżeli nic nie wnosi poza literaturą, rozważyć jawnie replikację z rozszerzeniem zamiast deklarowania nowości. Nie mapować parametrów na style przywiązania bez osobnych danych.
 
     Decyzja naukowa REVISE, T01 pozostaje otwarte. Brak pełnego dostępu do najbliższego precedensu to konkretna bramka, nie powód porzucenia artykułu.
+
+    ### E1.1 / T02 (2026-12-30)
+
+    T01: pełny tekst Foryś eq. (3),(4), Theorem 4.1 i Discussion, autorska kopia https://www.researchgate.net/publication/320721606_Some_remarks_on_the_Gottman-Murray_model_of_marital_dissolution_and_time_delays; preprint Bielczyk i in. dostępny w wersji tekstowej https://www.academia.edu/99886452/Dynamical_Models_of_Dyadic_Interactions_with_Delay (dodatek, równania 33–36). Różnice dyskretny/sekwencyjny vs ciągły; wspólne widmo, różna norma i skończona perturbacja. Wniosek GO dla rozszerzenia/replikacji z odmiennym estymandem, bez twierdzenia o bezwzględnej nowości. T03: potwierdzić kontrolę Foryś na jej osobnym schemacie, widma i G_H, nieliniowe przypadki poza izospektralnym kontrastem.
+
+    Pełna operacjonalizacja ADEMP, równania, przestrzeń parametrów, estymand, sposób pomiaru, komórki kontrolne, seedy i plan MCSE: [main.tex](main.tex). Zakresy robocze, nie zamrożony protokół. Kontrole algebraiczne wykonano na wersji bazowej ab13a3f745f3c02c262444704d5d5335a13b6da1 i przygotowanym projekcie E1.1 w Pythonie/NumPy/SciPy; nie przeprowadzono Monte Carlo.
   provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
 dependencies:
   tools: []
@@ -102,14 +109,14 @@ roadmap:
 
     | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
     | --- | --- | --- | --- | --- |
-    | T01 | Audyt literatury, wykonalności i odrębności od MSC-ATTACH-P01, MSC-ATTACH-P02, MSC-ATTACH-P03, MSC-ATTACH-P04, MSC-ATTACH-P05, MSC-ATTACH-P06 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | REVISE; audyt E1.0 w study.description; pełny komparator i kontrast skończonych perturbacji do kwalifikacji |
-    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | BLOCKED; kandydat w main.tex |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | BLOCKED; brak kodu i wyników |
+    | T01 | Audyt literatury, wykonalności i odrębności od MSC-ATTACH-P01, MSC-ATTACH-P02, MSC-ATTACH-P03, MSC-ATTACH-P04, MSC-ATTACH-P05, MSC-ATTACH-P06 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; E1.1, pełnotekstowe fragmenty komparatorów i izospektralny kontrast, study.description |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | PLANNED; brak kodu i wyników, warunki E1.1 w study.description |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: T01, uzupełnienie porównania literatury i doprecyzowanie wkładu. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
+    Następny dopuszczalny krok: T03, implementacja i pilotaż; przed finalnym uruchomieniem odtworzenie kontroli źródłowej i zamrożenie. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
   todo: null
   results_plan: null
 publication:
@@ -136,3 +143,7 @@ history: |-
   ## 0.1.1 — 2026-12-30
 
   Audyt E1.0: REVISE. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.
+
+  ## 0.2.0 — 2026-12-30
+
+  Projekt E1.1: formalizacja generatorów, estymandu, scenariuszy, kwalifikacja do T03, bez wyników i zamrożenia. W P03 doprecyzowano wkład i zachowano poprzedni punkt końcowy jako dodatkowy.

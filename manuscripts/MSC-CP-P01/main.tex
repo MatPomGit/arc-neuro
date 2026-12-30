@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika samoregulacji w ADHD: identyfikowalność amplitudy zakłócenia i tempa powrotu do celu}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.1.1, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.0, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -42,7 +42,7 @@ W scenariuszach o tej samej latencji progowej pełna trajektoria, przy ustalonej
 Po kalibracji reguły docelowej definiujemy bezwymiarowy deficyt $x_t$ względem stanu referencyjnego. Kandydat deterministyczny i rozszerzenie stochastyczne mają postać
 \[
 x_0=A,\qquad x_{t+1}=e^{-k\Delta t_t}x_t+\epsilon_t,\qquad
-\epsilon_t\sim\mathcal N(0,\sigma_x^2\Delta t_t).
+\epsilon_t\sim\mathcal N\left(0,\sigma_x^2\frac{1-e^{-2k\Delta t_t}}{2k}\right).
 \]
 $A\geq0$ jest amplitudą w jednostkach ustalonej skali, $k>0$ ma jednostkę $\mathrm{s}^{-1}$, a $\Delta t_t$ jest odstępem w sekundach. Model obserwacji poprawności $Y_t$ przy rodzaju próby $j$:
 \[
@@ -52,12 +52,25 @@ Parametr $b_j$ pochodzi z niezależnej kalibracji; współczynnik stanu jest ust
 W przypadku bezszumowym $T_\delta=k^{-1}\log(A/\delta)$ dla $A>\delta>0$. Różne pary $(A,k)$ mogą zatem dać identyczne $T_\delta$. Porównamy generator zerowy, rodzinę ze stałym $A$ lub $k$ oraz rodzinę z oboma parametrami. Próg jest wyłącznie syntetycznym punktem odniesienia; nie zmienia definicji recovery w badaniu źródłowym.
 
 \section{Plan eksperymentu symulacyjnego}
-Monte Carlo: jawna zmiana reguły A↔B, kalibracja obu reguł, zróżnicowane amplitudy, szybkości, szum, częstotliwość prób, długość okna i braki; pary o wyrównanym czasie progowym, model zerowy oraz jeden i dwa wolne parametry. Wartości parametrów, zakresy i rozkłady wymagają kwalifikacji. Nie będą traktowane jako estymaty kliniczne.
+Monte Carlo: jawna zmiana reguły A↔B, kalibracja obu reguł, zróżnicowane amplitudy, szybkości, szum, częstotliwość prób, długość okna i braki; pary o wyrównanym czasie progowym, model zerowy oraz jeden i dwa wolne parametry. Kandydackie wartości parametrów podano poniżej; wymagają kwalifikacji pilotażowej. Nie będą traktowane jako estymaty kliniczne.
 
 \subsection{Estymand i analiza}
 Główny wynik: Różnica odsetków trafnego rozróżnienia dwóch mechanizmów na niezależnych syntetycznych epizodach; pełna trajektoria minus czas progu (punkty procentowe). Dopasowanie modeli stanu metodą maksymalnej wiarygodności lub filtrowania; rozdzielone seedy i scenariusze, macierz pomyłek, błąd odzysku parametrów, pokrycie, log-loss na odłożonych trajektoriach i MCSE. Wykluczyć przeciek z przyszłości.
 
 Projekt zostanie opisany według ADEMP \parencite{morris2019}. Parametry i rodziny modeli należy odzyskiwać na niezależnych danych syntetycznych \parencite{wilson2019}. Próby o nieustalonym wyniku, awarie optymalizacji i brak identyfikacji będą raportowane. Docelową precyzję Monte Carlo ustalimy przed zbiorem finalnym. Nie użyjemy seedów rozwojowych do potwierdzenia hipotezy.
+
+\subsection{Projekt identyfikowalności (ADEMP)}
+Dla progu $\delta=0{,}2$ i docelowych czasów $T^\star\in\{4,8,16\}$ s wybieramy parę $A_L=0{,}4$, $A_H=0{,}8$ oraz $k_j=\log(A_j/\delta)/T^\star$. Słabsza i wolniejsza perturbacja oraz silniejsza i szybsza mają tę samą deterministyczną latencję. Dla $t_2>t_1$ oraz dodatnich stanów bez szumu $k=\log(x_{t_1}/x_{t_2})/(t_2-t_1)$, $A=x_{t_1}e^{kt_1}$. Nie można zastosować tych równań bezpośrednio do błędów i czasów reakcji. Dla modelu stanu przyjmujemy dokładną wariancję innowacji procesu Ornsteina--Uhlenbecka $\sigma_x^2(1-e^{-2k\Delta})/(2k)$, w granicy $k=0$ równą $\sigma_x^2\Delta$; stan stochastyczny może przyjąć znak ujemny.
+ 
+Obserwacje obejmują okno $[0,2T^\star]$ z $\Delta=0{,}25$, $0{,}5$ lub $1$ s. Kalibracja niezależna: po 100 prób każdej reguły w stanie bazowym, $b_j$ odpowiada prawdopodobieństwom $0{,}85$ i $0{,}90$, $m_j=\log(0{,}6)$ oraz $\log(0{,}7)$; $\gamma=0{,}3$ jest ustaloną stałą projektową, ponieważ kalibracja przy $x=0$ nie identyfikuje tego współczynnika. Wrażliwość obejmuje odchylenie $\gamma$ o 0,1. Poziomy $\sigma_x\in\{0,0{,}05,0{,}15\}$ i odchylenia błędu log RT $\{0{,}1,0{,}3,0{,}5\}$ są założeniami syntetycznymi. Braki MCAR $0$, $10$ i $30\%$ oraz MNAR z $P(R_t=0\mid x_t)=\operatorname{logit}^{-1}(-2+2x_t)$ stanowią odrębne scenariusze; w analizie MNAR porównujemy poprawną specyfikację mechanizmu z ignorowaniem zależności. Początkowa siatka: wartości środkowe i zmiana jednego czynnika, następnie tylko zamrożone interakcje ekstremalne. Komórka główna: $T^\star=8$ s, $\Delta=0{,}5$ s, $\sigma_x=0{,}05$, błąd log RT 0,3, MCAR 0; pozostałe komórki są analizami wrażliwości. Poza rodziną: dwufazowy wykładniczy powrót, stałe spowolnienie RT i losowe pomyłki.
+ 
+W porównaniu podstawowym każda klasa ma wagę $1/2$. Pełny klasyfikator wykorzystuje iloraz wiarygodności dwóch prototypów z kalibracją niezależną od testu; przy $\sigma_x>0$ całkuje stan metodą kwadratury lub filtra z kontrolą dokładności. Komparator progowy korzysta z tych samych epizodów: w kolejnych 2-sekundowych przedziałach estymuje poprawność $(n_{\rm correct}+0{,}5)/(n_{\rm observed}+1)$, przelicza ją względem skalibrowanego $b_j$ na deficyt i wyznacza pierwszą z dwóch kolejnych dostępnych, sąsiednich kategorii czasowych poniżej $\delta$ (próby jednej docelowej reguły); przy mniej niż dwóch obserwacjach w przedziale jest on niedostępny. Brak przekroczenia i brak danych pozostają oddzielnymi kategoriami; prawdopodobieństwa kategorii na klasę estymuje się na niezależnym zbiorze rozwojowym ze smoothingiem Dirichleta 0,5, bez użycia prawdziwego stanu w teście. To benchmark rozróżnienia ustalonych prototypów, nie estymacja swobodnych mechanizmów klinicznych. Kontrola numeryczna: zwiększamy liczbę węzłów kwadratury z 41 do 81 i 161; różnica log-wiarygodności na obserwację poniżej 0,001 i niezmieniona klasyfikacja w co najmniej 99\% prób kontrolnych. Przy estymacji dodatkowej dopuszczamy $A\in[0,2]$, $k\in[0{,}005,1]$ s$^{-1}$; przypadek $A=0$ traktujemy odrębnie. W analizie dodatkowej oba klasyfikatory korzystają wyłącznie z poprawności, a w odrębnym zadaniu estymuje się $A,k$ przy narzuconej skali i kalibracji.
+ 
+Estymand główny to $100\,E[C_{\rm full}-C_{\rm threshold}]$, gdzie $C$ jest wskaźnikiem poprawnej klasyfikacji tej samej syntetycznej repliki; remisy i awarie nie są trafieniami. Raportujemy osobno przypadki bez obserwacji, mylenie rodzin, straty logarytmiczne, obciążenie i RMSE estymat $A,k$, pokrycie przedziałów oraz MCSE. Kontrola zerowa: $A=0$ pozostawia $k$ nieidentyfikowalne. Scenariusze poza rodziną nie otrzymują wymuszonej etykiety prawdziwej rodziny; oceniamy odrzucenie lub błąd predykcji.
+
+
+\subsection{Plan replikacji i kwalifikacji}
+Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedyncza próba ani krok. W pilotażu 200 replik na komórkę służy wyłącznie do oszacowania kosztu i wariancji sparowanego kontrastu $D$. Docelowa liczba replik to $\min(10000,\max(1000,\lceil s_{D,\mathrm{pilot}}^2/0{,}01^2\rceil))$ (dla $D\in[-1,1]$ daje konserwatywną kontrolę najgorszego przypadku). MCSE końcowe wynosi $100s_D/\sqrt{R}$ punktów procentowych; jeżeli docelowa precyzja 1 pp nie zostanie osiągnięta w budżecie CPU, raportujemy ograniczenie, bez selekcji korzystnych komórek. R ustala się przed finalnym zbiorem seedów. Niezależne korzenie NumPy SeedSequence: kalibracja 1101, rozwój 2202, pilotaż 3303, finalny 4404, z identyfikatorem artykułu i uporządkowanym identyfikatorem komórki/repliki w spawn key; osobne podstrumienie procesu, obserwacji, braków, estymacji i testu. Wspólne zdarzenia w parze oznaczają te same podstrumienie egzogeniczne, nie dodatkowe jednostki. Ustalamy manifest konfiguracji, wersje Python/NumPy/SciPy, SHA, wszystkie próby i awarie. Przy awarii obliczenia nie imputujemy wyniku korzystnego; dla klasyfikacji liczymy brak trafienia, a dla kontrastów ryzyka raportujemy brak oraz granice najgorszego przypadku i nie kwalifikujemy wadliwej komórki. Przed finalnymi obliczeniami wymagamy kwalifikacji generatora i niezależnej kontroli protokołu.
 
 \section{Granice wnioskowania}
 ADHD-P01 zachowuje badanie kliniczne gry i pomiar recovery; P07 dobór strategii, P08 transfer, P09–P10 metody pomiaru i cenzorowanie. Nowy artykuł bada wyłącznie rozróżnialność mechanizmów generujących trajektorię, nie skuteczność interwencji ani wybór miary klinicznej. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.

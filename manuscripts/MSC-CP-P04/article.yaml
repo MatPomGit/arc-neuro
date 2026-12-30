@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of AI-mediated emotional regulation: Relief, learning and substitution of autonomous strategies
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.1.1, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.0, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -41,15 +41,15 @@ study:
       statement: Generatory transferu i zastępowania mogą dawać podobną natychmiastową ulgę, lecz odmienne umiejętności w niezależnej próbie bez wsparcia; sama selekcja może tworzyć podobną obserwacyjną zależność bez efektu pomocy na umiejętność.
       status: proposed
     design:
-      type: 'Agentowa symulacja zdarzeń stresowych i decyzji o wyborze wsparcia; trzy generatory transferu, zastępowania i selekcji bez wpływu na umiejętność; polityki: brak, stała dostępność i warunkowa dostępność. Wspólne losowe stresory i próby bez wsparcia; kontrast decyzji obserwacyjnej i kontrolowanej dostępności.'
+      type: Agentowy model umiejętności, 40 zdarzeń i niezależna próba bez AI, wspólne losowe stresory i uniformy. Polityki dostępności nigdy, zawsze, losowa 0,5 i warunkowa z≥1. Transfer, zastępowanie, utrata okazji do praktyki, mieszanka, czysta selekcja; neutralny względem umiejętności generator; heterogeniczność i odroczony test.
       unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
       population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
-      sample_size: Do ustalenia po pilotażu i analizie kosztu; liczba replik wg docelowej precyzji Monte Carlo, nie liczebności klinicznej.
+      sample_size: 200 replik pilotażowych na komórkę; finalnie R z wariancji sparowanego kontrastu, min. 1000, maks. 10000, cel MCSE ≤1 pp; liczba nie świadczy o mocy klinicznej.
     outcomes:
       primary:
-        name: Różnica prawdopodobieństwa poprawnego samodzielnego poradzenia sobie w syntetycznej próbie bez wsparcia po wspólnej ekspozycji polityk
+        name: Różnica prawdopodobieństwa samodzielnego sukcesu po dostępności AI versus bez dostępności
         unit: punkty procentowe
-        definition: Różnica prawdopodobieństwa poprawnego samodzielnego poradzenia sobie w syntetycznej próbie bez wsparcia po wspólnej ekspozycji polityk. Formalny kontrast, tolerancję rozróżnienia, horyzont i reguły nieestymowalności zatwierdzić przed finalnym zbiorem seedów.
+        definition: 100 razy średnia różnica warunkowych prawdopodobieństw sukcesu w pojedynczej próbie bez wsparcia po 40 zdarzeniach treningowych (polityka zawsze dostępna π1 minus nigdy dostępna π0); sparowane syntetyczne osoby i ten sam egzogeniczny stres próby. Kontrasty osobno w każdej rodzinie generatora.
       secondary:
       - Błąd i pokrycie identyfikowalnych parametrów (jeżeli dotyczy).
       - Trafność predykcji, nieestymowalność, negatywne scenariusze i niepewność Monte Carlo.
@@ -57,7 +57,7 @@ study:
       methods:
       - Sparowane rollouty na wspólnych egzogenicznych zdarzeniach; odrębnie prawdopodobieństwo samodzielnego sukcesu, bieżąca ulga i częstość korzystania. Symulacja heterogeniczności, braków i odroczonych prób; analiza wrażliwości i MCSE. Nie optymalizować klinicznego zalecenia.
       - Rozdzielić kalibrację, rozwój i finalne scenariusze oraz seedy. Zapisać model zerowy, konkurenta, przypadek redukcji i generator poza rodziną. Nie usuwać nieudanych dopasowań z mianownika odzysku.
-      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie.'
+      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie. E1.1: jawne komórki podstawowe, seedy i warunki redukcji w main.tex; przed finalnym zbiorem zamrożenie po T03, niezależnej kontroli T04 i kwalifikacji kosztu.'
   description: |-
     ## Pytanie i zakres
 
@@ -90,6 +90,12 @@ study:
     Wykonalność wysoka (CPU, prosty model stanu, bez API AI). T02: rozdzielić przydział dostępności I od faktycznego użycia a i zdefiniować efekt polityki dostępności (ITT w generatorze), nie kontrast obserwacyjny a. Zrównać natychmiastową ulgę i egzogeniczne stresory przy porównywaniu konkurentów; zachować generator czystej selekcji z aktualizacją s niezależną od do(a). Włączyć wsparcie neutralne dla umiejętności, transfer, zastąpienie/mniejszą praktykę i mieszankę, także nieliniowość sufitu i nieobserwowaną heterogeniczność. Ustalić okres treningu, momenty niezależnych prób bez AI, kontrast polityk oraz identyczny rozkład stresu w próbie. Symulować różnicę w częstotliwości użycia przy tej samej rzeczywistej umiejętności. Nie utożsamiać s z samooceną ani sukcesu z redukcją objawów.
 
     Decyzja naukowa GO do T02. Wysoki priorytet ze względu na dostępny precedens empiryczny i wyraźne pytanie o selekcję, transfer i doraźną pomoc. Brak parametrów klinicznych lub rekomendacji wdrożeniowych.
+
+    ### E1.1 / T02 (2026-12-30)
+
+    Wspólny stres, dostępność vs użycie, strukturalny generator selekcji. T03: replay, granice s, zerowy ITT w czystej selekcji, brak przecieku stanu latentnego, rozdzielenie transferu od utraty praktyki; bez interpretacji klinicznego uzależnienia.
+
+    Pełna operacjonalizacja ADEMP, równania, przestrzeń parametrów, estymand, sposób pomiaru, komórki kontrolne, seedy i plan MCSE: [main.tex](main.tex). Zakresy robocze, nie zamrożony protokół. Kontrole algebraiczne wykonano na wersji bazowej ab13a3f745f3c02c262444704d5d5335a13b6da1 i przygotowanym projekcie E1.1 w Pythonie/NumPy/SciPy; nie przeprowadzono Monte Carlo.
   provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
 dependencies:
   tools: []
@@ -102,13 +108,13 @@ roadmap:
     | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-AR-P16, MSC-AR-P24 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
-    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | PLANNED; kandydat w main.tex; warunki z audytu E1.0 |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | BLOCKED; brak kodu i wyników |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | PLANNED; brak kodu i wyników, warunki E1.1 w study.description |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: T02; weryfikacja pozostających źródeł przed zamrożeniem. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
+    Następny dopuszczalny krok: T03, implementacja i pilotaż; weryfikacja pozostających źródeł przed zamrożeniem. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
   todo: null
   results_plan: null
 publication:
@@ -135,3 +141,7 @@ history: |-
   ## 0.1.1 — 2026-12-30
 
   Audyt E1.0: GO. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.
+
+  ## 0.2.0 — 2026-12-30
+
+  Projekt E1.1: formalizacja generatorów, estymandu, scenariuszy, kwalifikacja do T03, bez wyników i zamrożenia.
