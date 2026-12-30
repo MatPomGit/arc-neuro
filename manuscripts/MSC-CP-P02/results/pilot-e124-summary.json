@@ -1,0 +1,170 @@
+{
+  "rows": [
+    {
+      "key": "null:0",
+      "truth": "null",
+      "channels": {
+        "joint": {
+          "complete": true,
+          "selected": "null",
+          "correct": true,
+          "best_bic": {
+            "null": 664.9754665902603,
+            "threshold": 670.7945817274073,
+            "valuation": 670.8686358493666,
+            "both": 676.6869278216875,
+            "start": 670.46696706992
+          },
+          "starts_completed": 50,
+          "converged": 50
+        },
+        "choice": {
+          "complete": true,
+          "selected": "null",
+          "correct": true,
+          "best_bic": {
+            "null": 506.35646245825967,
+            "threshold": 512.0429512830547,
+            "valuation": 511.4919729835485,
+            "both": 517.1071617352189,
+            "start": 511.509597584389
+          },
+          "starts_completed": 50,
+          "converged": 46
+        }
+      },
+      "paired_complete": true
+    },
+    {
+      "key": "threshold:0",
+      "truth": "threshold",
+      "channels": {
+        "joint": {
+          "complete": true,
+          "selected": "threshold",
+          "correct": true,
+          "best_bic": {
+            "null": 1072.29520725356,
+            "threshold": 992.8114761706863,
+            "valuation": 1077.6764782640764,
+            "both": 998.4663929676548,
+            "start": 1077.624821812213
+          },
+          "starts_completed": 50,
+          "converged": 50
+        },
+        "choice": {
+          "complete": true,
+          "selected": null,
+          "correct": false,
+          "best_bic": {
+            "null": 414.24233943111983,
+            "threshold": 415.6283861282203,
+            "valuation": 420.45206680258457,
+            "both": 421.86260289370466,
+            "start": 420.46402574084857
+          },
+          "starts_completed": 50,
+          "converged": 39
+        }
+      },
+      "paired_complete": true
+    },
+    {
+      "key": "valuation:0",
+      "truth": "valuation",
+      "channels": {
+        "joint": {
+          "complete": true,
+          "selected": "valuation",
+          "correct": true,
+          "best_bic": {
+            "null": 685.1812925478573,
+            "threshold": 690.6238018709396,
+            "valuation": 657.6750643304499,
+            "both": 663.1633549416579,
+            "start": 687.6351657439671
+          },
+          "starts_completed": 50,
+          "converged": 50
+        },
+        "choice": {
+          "complete": true,
+          "selected": null,
+          "correct": false,
+          "best_bic": {
+            "null": 519.4558326778402,
+            "threshold": 525.6859860835633,
+            "valuation": 509.9515584139133,
+            "both": 516.0995788010945,
+            "start": 510.3968122572455
+          },
+          "starts_completed": 50,
+          "converged": 43
+        }
+      },
+      "paired_complete": true
+    },
+    {
+      "key": "both:0",
+      "truth": "both",
+      "channels": {
+        "joint": {
+          "complete": false,
+          "selected": null,
+          "correct": null,
+          "best_bic": {
+            "null": 1166.340958901805,
+            "threshold": 1109.8328120962108,
+            "valuation": null,
+            "both": null,
+            "start": null
+          },
+          "starts_completed": 17,
+          "converged": 11
+        },
+        "choice": {
+          "complete": false,
+          "selected": null,
+          "correct": null,
+          "best_bic": {
+            "null": null,
+            "threshold": null,
+            "valuation": null,
+            "both": null,
+            "start": null
+          },
+          "starts_completed": 0,
+          "converged": 0
+        }
+      },
+      "paired_complete": false
+    }
+  ],
+  "paired_complete": 3,
+  "target": 1000,
+  "starts_completed": 317,
+  "paired_joint_correct": 3,
+  "paired_choice_correct": 1,
+  "status": "SMOKE_ONLY",
+  "primary_contrast": "NOT_RUN",
+  "elapsed_seconds": 172.51221270899993,
+  "elapsed_kind": "completed_fit_seconds",
+  "provenance": {
+    "cell_offset": 200,
+    "checkpoint_schema": 1,
+    "checkpoint_sha256": "6db76db12a5040a05f0e23defd0343fc724cd405d123bea1084af63dab61cc66",
+    "numpy": "2.3.5",
+    "paper": 2,
+    "pilot_sha256": "9431eb298896981efc079b012085338d34820dd4566312d79db82efb8b0acdc9",
+    "python": "3.12.16",
+    "replicas_per_family": 200,
+    "root": 3303,
+    "runner_sha256": "4b9619d1dd4457a155006759f417c98ce9348df6d2c428c49ac59eb9ef2cab11",
+    "scipy": "1.17.0",
+    "source_sha256": "25c045f12b57b01ca00c2bff432ac167841522a72bb7b63b1f627e505d378a7d",
+    "stage": "PARTIAL_T03",
+    "starts": 10,
+    "trials_per_replica": 512
+  }
+}

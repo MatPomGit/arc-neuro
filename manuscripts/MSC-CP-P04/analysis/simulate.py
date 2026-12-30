@@ -75,7 +75,7 @@ def batch_exog(n,length,root,cell,rng):
 
 
 def batch_rollout(family,policy,exog,length=40,omega=1.,alpha=.08,tau=None,kappa=None,
-                  phi=.02,eta_s=1.5,heterogeneity=0.):
+                  phi=.02,eta_s=1.5,heterogeneity=0.,return_observed=False):
     s,z,uniforms,probes,test_u,latent=exog
     s=s.copy()
     tau0,kappa0=FAMILIES[family]
@@ -104,7 +104,12 @@ def batch_rollout(family,policy,exog,length=40,omega=1.,alpha=.08,tau=None,kappa
         use[:,:length//2].mean(axis=1),use[:,length//2:].mean(axis=1),
         success[:,:length//2].mean(axis=1),success[:,length//2:].mean(axis=1),
         probes[:,0],(test_u[:,0]<p).astype(int)])
-    return dict(p=p,delayed=delayed,features=features,state=immediate_state,delayed_state=s)
+    result=dict(p=p,delayed=delayed,features=features,state=immediate_state,delayed_state=s)
+    if return_observed:
+        # Logs of the observed arm only: stress, uptake and realized success.
+        result["events"]=np.stack((z[:,:length],use,success),axis=-1)
+        result["probe"]=np.column_stack((probes[:,0],(test_u[:,0]<p).astype(int)))
+    return result
 
 
 def sensitivity(n,rng,summarize):

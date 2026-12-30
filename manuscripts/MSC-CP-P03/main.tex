@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.4, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.6, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -77,6 +77,10 @@ W pilotażu 200 sparowanych perturbacji nie odnotowano trwałego przekroczenia p
 Rozszerzony pilotaż objął 120 komórek po 200 sparowanych perturbacji. W 43 komórkach wystąpiło co najmniej jedno trwałe przekroczenie. W komórce głównej ponownie obserwowano zero zdarzeń w obu ramionach; jednostronna granica 95\% dla ryzyka każdego ramienia wynosi 1,49\%. Przy $\sigma=0{,}1$ oraz niezmienionych pozostałych parametrach zarejestrowano 13 i 3 zdarzenia. To analiza wrażliwości, nie zastąpienie punktu głównego. W osobnej kontroli równania (4) i wielomianu (7) Foryś wszystkie dziewięć Jacobich miało promień spektralny poniżej jedności (maksimum 0,783).
 
 Kontrola jednostronnych pochodnych w 144 przypadkach dała maksymalną rozbieżność $1{,}15\times10^{-13}$. Macierz porównawcza ograniczająca wartości bezwzględne stanów miała maksymalny promień spektralny 0,947. W głównej komórce wykorzystano dokładne marginalne rozkłady Gaussa, sumę prawdopodobieństw przekroczeń i nierówność Markowa dla liczby przekroczeń. Uśredniona górna granica ryzyka wyniosła 0,02881\% w układzie asymetrycznym oraz $6{,}59\times10^{-8}$\% w symetrycznym. Granice nie są estymatami ryzyka. Zachowano pierwotny punkt końcowy; jego mała informacyjność wymaga decyzji przed zamrożeniem.
+
+W dodatkowym bloku pilotażowym (200 sparowanych perturbacji, niezależna komórka losowania, 25 replik na każdą z ośmiu warstw) oba ramiona ponownie miały zero trwałych przekroczeń. Analityczna górna granica oczekiwanej liczby zdarzeń przy 10000 replik wynosi odpowiednio 2,8811 i $6{,}591\times10^{-6}$. Pole poza progiem wykazało 199 niezerowych różnic na 200 par (średnia 1,341 jednostki stanu razy krok; warstwowy MCSE 0,0107). Pierwszy powrót wykazał 193 niezerowe różnice (średnia 2,59 kroku; MCSE 0,0914). Są to miary o innych jednostkach niż punkty procentowe. Na etapie kwalifikacji proponujemy zachowanie obecnego punktu jako rzadkiego zdarzenia z granicą analityczną oraz rozważenie pola poza progiem jako wyniku pierwszorzędowego ze względu na informacyjność. Zmiana wymaga odrębnej decyzji, nowego kryterium precyzji i kwalifikacji przed zamrożeniem; dotychczasowy estymand pozostaje bez zmian.
+
+W E1.2.4 wykonano 16 nowych komórek po 200 par, obejmujących opóźnienie, poziom szumu, słabszą asymetrię i nieliniowe tłumienie. W głównej komórce pozostało 0/0 trwałych przekroczeń; dla pola poza progiem uzyskano 197 niezerowych różnic, średnią 1,3416 i warstwowy MCSE 0,01023 w jednostkach stanu razy krok. W 12 komórkach z szumem uzyskano od 166 do 200 niezerowych różnic, maksymalny MCSE 0,0535. Ilustracyjny cel MCSE 0,05 dla pola poza progiem wymagałby na podstawie tych wariancji co najwyżej 232 replik po wyrównaniu warstw, a przy zachowaniu dolnego limitu 1000 wszystkie 12 komórek mieściłyby się w budżecie. W czterech komórkach bez szumu wariancja wewnątrz warstw była zerowa i nie kwalifikowano liczebności. Precyzję podano w jednostkach pola, nie punktach procentowych. Cele są scenariuszami planistycznymi, bez zatwierdzenia nowego punktu końcowego, liczebności ani zmiany protokołu.
 
 \section{Granice wnioskowania}
 ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.

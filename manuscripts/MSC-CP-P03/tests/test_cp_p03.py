@@ -28,6 +28,39 @@ class TestCP(unittest.TestCase):
                     self.assertTrue(1000<=size<=10000)
                     self.assertEqual(size%8,0)
 
+    def test_endpoint_qualification(self):
+        import importlib.util
+        path=Path(__file__).resolve().parents[1]/"analysis/endpoint_qualification.py"
+        spec=importlib.util.spec_from_file_location("endpoint_qualification",path)
+        q=importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+        self.assertEqual(q.qualify(16),q.qualify(16))
+        with self.assertRaises(ValueError):
+            q.qualify(17)
+        data=q.qualify(16)
+        self.assertEqual(data["primary_counts"],[0,0])
+        self.assertGreater(data["endpoints"]["excess_area"]["distinct_differences"],1)
+        self.assertLess(data["primary_bounds"]["expected_events_upper"][0],3)
+        self.assertEqual(data["decision"],"REVISE_PRIMARY_INFORMATIVENESS")
+
+    def test_precision_qualification(self):
+        import importlib.util
+        path=Path(__file__).resolve().parents[1]/"analysis/precision_qualification.py"
+        spec=importlib.util.spec_from_file_location("precision_qualification",path)
+        q=importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+        d=np.tile(np.linspace(.1,.8,8),25)
+        self.assertEqual(q.precision(d)["mcse"],0)
+        self.assertIsNone(q.precision(d)["precision_scenarios"]["0.05"]["required"])
+        with self.assertRaises(ValueError):
+            q.precision(np.arange(19))
+        data=q.run(16)
+        self.assertEqual(data,q.run(16))
+        self.assertEqual(len(data["cells"]),16)
+        self.assertEqual(data["primary_endpoint"],"unchanged")
+        for c in data["cells"]:
+            for scenario in c["excess_area"]["precision_scenarios"].values():
+                if scenario["required"] is not None:
+                    self.assertEqual(scenario["required"]%8,0)
+
     def test_dyad(self):
         m=load(3)
         u=np.zeros((30,2)); x=np.array([0.,1.])

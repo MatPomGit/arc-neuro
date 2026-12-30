@@ -1,0 +1,482 @@
+{
+  "stage": "PARTIAL_T03",
+  "primary_contrast": "NOT_RUN",
+  "base_sha": "7a9ab72d3297b2123f4af060eb42e1aa8576d912",
+  "roots": {
+    "development": 2202,
+    "pilot": 3303
+  },
+  "configuration": {
+    "families": [
+      "transfer",
+      "substitution",
+      "lost_practice",
+      "mixture",
+      "selection"
+    ],
+    "episodes": 40,
+    "cells": {
+      "individual": 1200,
+      "cohort": 1300
+    },
+    "mask_stream": 7,
+    "assignment_stream": 8,
+    "arm_size": 20,
+    "individual_policy": "random",
+    "cohort_policies": [
+      "never",
+      "always"
+    ],
+    "missing_event": "whole record stress/use/success hidden; probe pair hidden separately",
+    "mnar": "P(missing)=.1 after success, .5 after failure",
+    "classifier": "nearest centroid with development-only imputation and scaling; fit per scenario",
+    "features": "nine observed aggregate features + event/probe missingness proportions; cohort arm means and differences",
+    "chance": 0.2
+  },
+  "source_sha256": {
+    "event_qualification.py": "87c374b48a4171dd897e12ebb6a0b84d9b6d2e6597dfe347b91c75c9856af2bc",
+    "simulate.py": "b098cb2aa988c5b1815c87cbe14a485537182f6ba6f25eb8b549241f7063bf17",
+    "cp_pilot.py": "9431eb298896981efc079b012085338d34820dd4566312d79db82efb8b0acdc9"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "elapsed_seconds": 2.8872805409999955,
+  "results": {
+    "individual": {
+      "none": {
+        "accuracy": 0.273,
+        "mcse_pp": 1.2456355968745456,
+        "confusion": [
+          [
+            110,
+            24,
+            33,
+            22,
+            11
+          ],
+          [
+            45,
+            101,
+            19,
+            21,
+            14
+          ],
+          [
+            57,
+            80,
+            26,
+            26,
+            11
+          ],
+          [
+            77,
+            48,
+            33,
+            25,
+            17
+          ],
+          [
+            75,
+            62,
+            20,
+            32,
+            11
+          ]
+        ],
+        "recall_by_family": [
+          0.55,
+          0.505,
+          0.13,
+          0.125,
+          0.055
+        ],
+        "development_per_family": 400,
+        "pilot_per_family": 200,
+        "event_missing": 0.0,
+        "probe_missing": 0.0,
+        "unknown_aggregate_fraction": 0.0
+      },
+      "mcar10": {
+        "accuracy": 0.263,
+        "mcse_pp": 1.2334736666958728,
+        "confusion": [
+          [
+            106,
+            27,
+            26,
+            28,
+            13
+          ],
+          [
+            41,
+            99,
+            21,
+            24,
+            15
+          ],
+          [
+            57,
+            78,
+            26,
+            30,
+            9
+          ],
+          [
+            82,
+            50,
+            31,
+            23,
+            14
+          ],
+          [
+            71,
+            66,
+            24,
+            30,
+            9
+          ]
+        ],
+        "recall_by_family": [
+          0.53,
+          0.495,
+          0.13,
+          0.115,
+          0.045
+        ],
+        "development_per_family": 400,
+        "pilot_per_family": 200,
+        "event_missing": 0.1021,
+        "probe_missing": 0.10300000000000001,
+        "unknown_aggregate_fraction": 0.018727272727272724
+      },
+      "mcar30": {
+        "accuracy": 0.26,
+        "mcse_pp": 1.2288819120521077,
+        "confusion": [
+          [
+            107,
+            37,
+            21,
+            18,
+            17
+          ],
+          [
+            52,
+            97,
+            18,
+            14,
+            19
+          ],
+          [
+            52,
+            82,
+            15,
+            29,
+            22
+          ],
+          [
+            85,
+            49,
+            24,
+            24,
+            18
+          ],
+          [
+            77,
+            64,
+            16,
+            26,
+            17
+          ]
+        ],
+        "recall_by_family": [
+          0.535,
+          0.485,
+          0.075,
+          0.12,
+          0.085
+        ],
+        "development_per_family": 400,
+        "pilot_per_family": 200,
+        "event_missing": 0.301775,
+        "probe_missing": 0.286,
+        "unknown_aggregate_fraction": 0.052000000000000005
+      },
+      "mnar": {
+        "accuracy": 0.256,
+        "mcse_pp": 1.2387382135903635,
+        "confusion": [
+          [
+            102,
+            30,
+            27,
+            20,
+            21
+          ],
+          [
+            45,
+            95,
+            29,
+            14,
+            17
+          ],
+          [
+            61,
+            72,
+            25,
+            20,
+            22
+          ],
+          [
+            76,
+            50,
+            30,
+            21,
+            23
+          ],
+          [
+            78,
+            64,
+            25,
+            20,
+            13
+          ]
+        ],
+        "recall_by_family": [
+          0.51,
+          0.475,
+          0.125,
+          0.105,
+          0.065
+        ],
+        "development_per_family": 400,
+        "pilot_per_family": 200,
+        "event_missing": 0.25865,
+        "probe_missing": 0.265,
+        "unknown_aggregate_fraction": 0.04818181818181818
+      }
+    },
+    "cohort": {
+      "none": {
+        "accuracy": 0.655,
+        "mcse_pp": 2.9967931578220797,
+        "confusion": [
+          [
+            33,
+            0,
+            0,
+            5,
+            2
+          ],
+          [
+            0,
+            36,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            31,
+            3,
+            5
+          ],
+          [
+            5,
+            0,
+            4,
+            18,
+            13
+          ],
+          [
+            2,
+            0,
+            9,
+            16,
+            13
+          ]
+        ],
+        "recall_by_family": [
+          0.825,
+          0.9,
+          0.775,
+          0.45,
+          0.325
+        ],
+        "development_per_family": 60,
+        "pilot_per_family": 40,
+        "event_missing": 0.0,
+        "probe_missing": 0.0,
+        "unknown_aggregate_fraction": 0.0
+      },
+      "mcar10": {
+        "accuracy": 0.675,
+        "mcse_pp": 3.0308245471979136,
+        "confusion": [
+          [
+            35,
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            35,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            30,
+            6,
+            3
+          ],
+          [
+            3,
+            0,
+            3,
+            19,
+            15
+          ],
+          [
+            3,
+            0,
+            9,
+            12,
+            16
+          ]
+        ],
+        "recall_by_family": [
+          0.875,
+          0.875,
+          0.75,
+          0.475,
+          0.4
+        ],
+        "development_per_family": 60,
+        "pilot_per_family": 40,
+        "event_missing": 0.09966250000000001,
+        "probe_missing": 0.09325,
+        "unknown_aggregate_fraction": 0.0
+      },
+      "mcar30": {
+        "accuracy": 0.66,
+        "mcse_pp": 3.0445411426405076,
+        "confusion": [
+          [
+            33,
+            0,
+            0,
+            6,
+            1
+          ],
+          [
+            0,
+            36,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            30,
+            7,
+            3
+          ],
+          [
+            2,
+            0,
+            4,
+            18,
+            16
+          ],
+          [
+            2,
+            0,
+            10,
+            13,
+            15
+          ]
+        ],
+        "recall_by_family": [
+          0.825,
+          0.9,
+          0.75,
+          0.45,
+          0.375
+        ],
+        "development_per_family": 60,
+        "pilot_per_family": 40,
+        "event_missing": 0.29963125,
+        "probe_missing": 0.28825,
+        "unknown_aggregate_fraction": 0.0
+      },
+      "mnar": {
+        "accuracy": 0.645,
+        "mcse_pp": 2.883418555135998,
+        "confusion": [
+          [
+            37,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            35,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            30,
+            7,
+            2
+          ],
+          [
+            5,
+            0,
+            2,
+            15,
+            18
+          ],
+          [
+            4,
+            0,
+            6,
+            18,
+            12
+          ]
+        ],
+        "recall_by_family": [
+          0.925,
+          0.875,
+          0.75,
+          0.375,
+          0.3
+        ],
+        "development_per_family": 60,
+        "pilot_per_family": 40,
+        "event_missing": 0.25519687500000005,
+        "probe_missing": 0.2525,
+        "unknown_aggregate_fraction": 0.0
+      }
+    }
+  },
+  "limitations": [
+    "Nominal generator families and fixed parameters only; no latent parameter recovery.",
+    "Same observed logs and mask uniforms across missingness scenarios; unrelated development and pilot roots.",
+    "Cohort and individual units differ; classifier is not a clinical estimator.",
+    "Separate development fit for each mechanism; does not establish robustness to unknown missingness.",
+    "No final seed or protocol freeze; T03 remains IN_PROGRESS and T04 BLOCKED."
+  ]
+}
