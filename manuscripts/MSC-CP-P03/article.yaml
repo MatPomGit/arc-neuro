@@ -23,7 +23,7 @@ overview: |-
 
   Attachment regulation dynamics and vulnerability to dysregulation: A simulation of relational stability
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.11, 2026-12-31. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1–E1.2.8 i niezależny odbiór E1.2.9 (GO wyłącznie do zamrożenia w E1.3); 31.12.2026 zatwierdzono pole ponad progiem jako główną miarę, MCSE ≤0,05; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.3.0, 2026-12-31. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1–E1.2.8 i niezależny odbiór E1.2.9 (GO wyłącznie do zamrożenia w E1.3); 31.12.2026 zatwierdzono pole ponad progiem jako główną miarę, MCSE ≤0,05; E1.3 zamrożono protokół; finalne obliczenia NOT_RUN, brak danych ludzi i finalnych wyników symulacyjnych.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -44,7 +44,7 @@ study:
       type: 'Analiza deterministyczna i Monte Carlo par izospektralnych ze stałą skalą bliskości: a=0,5, c=0,25, c1=c exp(r), c2=c exp(-r), r=0,±log2,±log4; d=0,1,3,6; warianty nieliniowe i asymetria znakowa osobno. Impulsy ±0,5 i ±1, identyczny szum, H=30.'
       unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
       population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
-      sample_size: 200 replik pilotażowych na komórkę; R z wariancji wewnątrz ośmiu warstw sparowanego kontrastu, wielokrotność 8, min. 1000, maks. 10000, cel MCSE ≤0,05 jednostki stanu × krok. R=1000 kandydat warunkowy po kwalifikacji pełnej siatki, nie zamrożony wybór. Liczba nie świadczy o mocy klinicznej.
+      sample_size: 200 replik pilotażowych na komórkę; R z wariancji wewnątrz ośmiu warstw sparowanego kontrastu, wielokrotność 8, min. 1000, maks. 10000, cel MCSE ≤0,05 jednostki stanu × krok. Zamrożony plan E1.3 obejmuje R=1000 w każdej z 80 komórek losowych (125 na warstwę), po jednej parze w każdej z 8 warstw w 40 komórkach bezszumowych; razem 80000 + 320 par. Bez adaptacyjnego dopełniania. Liczba nie świadczy o mocy klinicznej.
     outcomes:
       primary:
         name: Sparowana różnica pola ponad progiem w skończonym oknie dla par o tym samym widmie
@@ -112,11 +112,11 @@ roadmap:
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-ATTACH-P01, MSC-ATTACH-P02, MSC-ATTACH-P03, MSC-ATTACH-P04, MSC-ATTACH-P05, MSC-ATTACH-P06 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; E1.1, pełnotekstowe fragmenty komparatorów i izospektralny kontrast, study.description |
     | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
     | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | COMPLETED (kwalifikacja techniczna); niezależny odbiór E1.2.9 poniżej; historycznie E1.2.2 [kontrole](results/recovery.json): 144 jednostronnych przypadków, max błąd pochodnej kierunkowej 1,15e−13, maksymalny promień macierzy majoranty 0,946878. W głównej komórce analityczna górna granica ryzyka ze zsumowanych marginalnych ogonów Gaussa i nierówności Markowa wynosi 0,02881% asymetrycznie i 6,59e−8% symetrycznie, uśredniona po orientacjach. To górna granica nie estymata; punkt główny pozostaje bez zmian, REVISE informacyjności przed zamrożeniem. |
-    | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | READY wyłącznie do E1.3 (zamrożenie), finalny runner i uruchomienie nadal BLOCKED |
+    | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | READY do finalnego wykonania wyłącznie po zapisaniu i odbiorze zamrożonego SHA E1.3; runner przygotowany, finalne seedy NOT_RUN |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: E1.3, odbiór i zamrożenie planu T04 oraz przygotowanie osobnego runnera finalnego z blokadą SHA protokołu. Nie uruchamiać finalnych seedów przed zamrożeniem. Odtworzenie E1.2.2: checkout d5afec970a9551c1b4c6fb2c887398fe7165282a, python scripts/cp_recovery.py 3 --n 200 --output build/cp-p03-replay.json (utworzyć build; nie nadpisywać dowodu historycznego); kontrole: python -m unittest discover -s manuscripts/MSC-CP-P03/tests -v. Wyniki E1.2.2 zachowane na SHA d5afec970a9551c1b4c6fb2c887398fe7165282a, wcześniejszy pilot na f313b65fb02300d23e8024aca48bad2afe7ad152, kwalifikacja na 13ad81e69a6bad20341597530298cb6357400072. Historyczne candidate_final_n nie są zaleceniami. Po E4.1 kandydat jest wielokrotnością 8 w zakresie 1000–10000, a przy zerowej wariancji pozostaje null; główny punkt końcowy bez zmian.
+    Następny dopuszczalny krok: odbiór i autoryzowane finalne wykonanie T04 na zweryfikowanym, zapisanym SHA E1.3, zgodnie z blokadą runnera. Finalne seedy NOT_RUN; przed uruchomieniem przekazać dokładny zewnętrznie zweryfikowany SHA256 pliku article.yaml. Odtworzenie E1.2.2: checkout d5afec970a9551c1b4c6fb2c887398fe7165282a, python scripts/cp_recovery.py 3 --n 200 --output build/cp-p03-replay.json (utworzyć build; nie nadpisywać dowodu historycznego); kontrole: python -m unittest discover -s manuscripts/MSC-CP-P03/tests -v. Wyniki E1.2.2 zachowane na SHA d5afec970a9551c1b4c6fb2c887398fe7165282a, wcześniejszy pilot na f313b65fb02300d23e8024aca48bad2afe7ad152, kwalifikacja na 13ad81e69a6bad20341597530298cb6357400072. Historyczne candidate_final_n nie są zaleceniami. Po E4.1 kandydat jest wielokrotnością 8 w zakresie 1000–10000, a przy zerowej wariancji pozostaje null; główny punkt końcowy bez zmian.
 
     E1.2.3: [kwalifikacja informacyjności](results/endpoint-qualification-e123.json), 200 nowych sparowanych replik (root 3303, cell 300; 25 na warstwę). Główny wynik 0/0 zdarzeń; analityczne górne granice oczekiwanej liczby zdarzeń przy R=10000: 2,8811 i 0,000006591. W tej komórce pole poza progiem: 199/200 niezerowych różnic, średnia sparowana 1,3405 w jednostkach stanu × krok, warstwowy MCSE 0,01071; pierwszy powrót: 193/200, średnia 2,59 kroku, MCSE 0,09139. Nie porównywać tych miar z progiem 1 pp. REVISE: zachować obecny punkt jako rzadkie zdarzenie z granicą analityczną; rozważyć pole poza progiem jako pierwszorzędowy wynik przejściowy ze względu na informacyjność, nie znak efektu. Wymaga odrębnej decyzji właściciela, zmiany protokołu przed zamrożeniem, kryterium precyzji we właściwych jednostkach i niezależnej kwalifikacji. Nie zmieniono formalnego estymandu ani finalnego R; T03 IN_PROGRESS, T04 BLOCKED. Odtworzenie: python manuscripts/MSC-CP-P03/analysis/endpoint_qualification.py --n 200 --output build/cp-p03-endpoint-e123.json.
 
@@ -141,8 +141,35 @@ roadmap:
 
     Manifest finalny ma używać root 4404, paper 3, cell_id 1000–1119, replica_id 0..999 w komórkach losowych i stream 0, spawn_key (3,cell_id,replica_id,0). Warstwy: i mod 2 orientacja ujemna/dodatnia, (i div 2) mod 2 partner 0/1, (i div 4) mod 2 znak ujemny/dodatni. Finalne seedy celowo niedostępne w dotychczasowym runnerze pilota. W E1.3 zatwierdzić i przypiąć SHA protokołu i runnera w osobnym manifeście przed ich udostępnieniem. Raportować każdy brak i pełny mianownik; jedna awaria techniczna pary unieważnia komórkę, zachować wszystkie wykonane/oczekiwane rekordy, nie usuwać, podmieniać ani imputować. Limit 10000 oznacza limit planowania, a nie możliwość doraźnego zwiększania próby. Po zamrożeniu R brak adaptacyjnego dopełniania, żadnego stop według efektu; gdy końcowe MCSE przekroczy 0,05, oznaczyć nieosiągnięcie precyzji i nie zmieniać kryterium. W razie naruszenia integralności zatrzymać przebieg. T03 zakwalifikowany technicznie, T04 gotowy wyłącznie do zamrożenia, wykonanie finalne nadal zablokowane. Odtworzenie odbioru: python manuscripts/MSC-CP-P03/analysis/acceptance_e129.py --output build/cp-p03-acceptance-replay.json (nowy plik). Przed zamrożeniem sprawdzić ponownie pełną konfigurację, tolerancje i koszty.
 
+    ### E1.3 — zamrożony plan i odbiór runnera (2026-12-31)
+
+    Zamrożono zakres zatwierdzony 31.12.2026 i niezależnie zakwalifikowany w E1.2.9: 120 komórek, główna 1034, dokładne definicje i kolejność w [zaakceptowanym manifeście](results/acceptance-e129.json), 80 × 1000 losowych i 40 × 8 deterministycznych par. Zasada nieosiągnięcia MCSE 0,05, zatrzymania na pierwszej awarii technicznej, pełnego mianownika i braku adaptacyjnego zwiększania próby pozostaje aktywna. Dla deterministycznych kontroli brak losowania i przedziału Monte Carlo. Dla losowego pola wynik zawiera warstwowe MCSE i przybliżony przedział MC; przy zerowej wariancji MCSE i przedział są nieokreślone, kryterium nie jest spełnione. Dla zdarzeń dwumianowych dodatkowo jednoczesne przedziały Cloppera–Pearsona dla dwóch ramion i ośmiu warstw z korektą Bonferroniego oraz konserwatywny przedział różnicy ryzyk; zero zdarzeń nie implikuje zerowego ryzyka.
+
+    [Runner finalny](analysis/final_run.py) wymaga trybu final, dokładnego zewnętrznie zatwierdzonego SHA256 article.yaml, flagi protocol_frozen=true i integralności wszystkich przypiętych źródeł oraz zaakceptowanego manifestu. Dodatkowo każdy przypięty plik i article.yaml muszą być bajtowo zgodne z zatwierdzonym lokalnym Git HEAD; ponowna weryfikacja przed zapisem. Root 4404 dostępny tylko wewnątrz tej ścieżki wejściowej. Wykonanie zapisuje co komórkę trwały plik checkpoint JSONL z metadanymi zamrożenia, a końcowy JSON zawiera wszystkie identyfikatory, pełne pary pięciu miar w kolejności określonej w manifeście wyniku, mianowniki, awarie, statystyki i flagi precyzji. Pliki istniejące nie są nadpisywane. Po awarii zachować checkpoint i wyniki częściowe, wstrzymać dalsze komórki; brak automatycznego wznowienia lub mieszania wyników. Odsłonięcie finalnych seedów nie jest elementem tego etapu.
+
+    Polecenie po odbiorze zamrożonego, zapisanego SHA (nowy plik): python manuscripts/MSC-CP-P03/analysis/final_run.py --mode final --article-sha256 <zewnętrznie-zweryfikowany-SHA256-article.yaml> --output build/cp-p03-final.json. Nie wywołano go w E1.3. Kontrole wykonano wyłącznie na historycznych seedach pilotażowych 3303 i sztucznych usterkach; odtworzono główne pole, wariancję i liczniki wcześniejszego pilota, potwierdzono brak dostępu do seeda w nieautoryzowanej ścieżce. T03 COMPLETED technicznie, T04 READY wyłącznie po odbiorze zapisanej rewizji, brak finalnych wyników.
+
   todo: null
-  results_plan: null
+  results_plan: |-
+    {
+      "freeze": "E1.3",
+      "owner_decision_date": "2026-12-31",
+      "primary_cell": 1034,
+      "final_root": 4404,
+      "target_mcse": 0.05,
+      "stochastic_pairs": 80000,
+      "deterministic_pairs": 320,
+      "sha256": {
+        "analysis/final_run.py": "8d7f5aa2d329ba38761ac7140272524dc6ab461b165a0b9969000ee7e649be11",
+        "analysis/simulate.py": "9af8ab5b4284780ca3c5b92a10da039da7ba959ab762bcbd273e95a6166c7efc",
+        "analysis/precision_qualification.py": "ddae5653f1831495ec96fffddc4d11c02dbc3407ce5095cacec0e066c89be1ce",
+        "analysis/full_qualification.py": "14023b428ef9186585c2f6df878a23e6b23ca734057c19e18b3a3bfec3de7aa0",
+        "analysis/acceptance_e129.py": "0d699456f01c85846b225b5e843c3918ef4b7d4c54127f28262ca05ab4fa9f7c",
+        "../../scripts/cp_pilot.py": "9431eb298896981efc079b012085338d34820dd4566312d79db82efb8b0acdc9",
+        "results/acceptance-e129.json": "67950bb1ffc27b1697d4c6f6f7e5a30340d5c93509411c08443d5e627d7409dd",
+        "results/full-qualification-e128.json": "4c9318102735d2f0802634093478c86f87b525c397f4f88984b9300630e9db17"
+      }
+    }
 publication:
   record:
     publication_stage: concept
@@ -156,7 +183,7 @@ publication:
 evidence:
   study:
     empirical_results: not_available
-    protocol_frozen: false
+    protocol_frozen: true
   stage: null
   stage_present: true
 history: |-
@@ -217,3 +244,7 @@ history: |-
   ## 0.2.11 — 2026-12-31
 
   E1.2.9: niezależny odbiór 120 komórek i proponowany manifest finalny (80000 losowych oraz 320 bezszumowych par); GO wyłącznie do E1.3. Zachowano formalny estymand, wcześniejsze dane i kod oraz status protocol_frozen=false.
+
+  ## 0.3.0 — 2026-12-31
+
+  E1.3: zamrożono protokół, pełny zakres i R zgodny z E1.2.9, przypięto SHA źródeł i zaakceptowanego planu, dodano osobny runner z bramką zapisanego SHA. Finalne seedy NOT_RUN, publikacja i dowody empiryczne bez zmian.

@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.11, 31 grudnia 2026}
+\date{Projekt badania, wersja 0.3.0, 31 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -98,6 +98,9 @@ W nowej głównej komórce pilotażowej średnia różnica pola wyniosła 1,3383
 
 
 W odbiorze E1.2.9 ponownie obliczono wszystkie 120 komórek przez odrębną rekurencję kanałową i niezależną konstrukcję strumieni losowych, bez użycia implementacji generatora i agregatora E1.2.8. Liczniki rzadkich zdarzeń i niezerowych różnic oraz średnie warstw, wariancje i MCSE zgadzały się do tolerancji $10^{-10}$. Największa wariancja wewnątrzwarstwowa (komórka 1065) uzasadnia warunkowe $R=1000$ w każdej z 80 komórek losowych, po 125 niezależnych par na warstwę. Dla głównej komórki 1034 (liniowa, $d=1$, $|r|=\log 4$, amplituda 1, $\sigma=0{,}025$) przewidywane MCSE wynosi 0,004826; najgorsza komórka ma 0,039773. W 40 bezszumowych komórkach proponujemy dokładnie osiem obliczeń, jedno na każdą warstwę, bez losowania i bez estymacji MCSE. Łącznie plan obejmuje 80000 losowych i 320 deterministycznych par. Jest to odbiór techniczny i planowanie precyzji, nie wynik potwierdzający hipotezę. Przed finalnym uruchomieniem wymagamy odrębnego zamrożenia protokołu oraz weryfikacji runnera. Niedozwolone będą adaptacyjne dopełnianie próby oraz usuwanie awarii z mianownika. Nie uruchomiono finalnych seedów; pozostałe komórki mają charakter analizy wrażliwości.
+
+
+W E1.3 zamrożono plan zakwalifikowany w E1.2.9, przyjmując $R=1000$ dla każdej z 80 komórek losowych, po 125 par na warstwę, i dokładnie osiem par bez losowania dla każdej z 40 komórek deterministycznych. Główny kontrast dotyczy komórki 1034; pozostałe są analizą wrażliwości. Nie zwiększamy liczby replik po obserwacji efektu. W finalnym wyniku dla pola raportujemy średnie warstwowe, wariancję różnic i MCSE, a dla ryzyka dodatkowo konserwatywne granice oparte na dokładnych przedziałach dwumianowych obu ramion i ośmiu warstw z korektą Bonferroniego. Nie utożsamiamy zerowej wariancji próbki z osiągniętą precyzją. Zamrożony manifest i źródła przypięto kryptograficznym skrótem; finalny runner wymaga zgodności plików z zapisaną rewizją oraz zewnętrznie potwierdzonym skrótem protokołu. W razie naruszenia integralności pojedyncza para unieważnia komórkę, zachowujemy pełny mianownik i zatrzymujemy dalsze obliczenia. W tym etapie wykonano wyłącznie testy na historycznych seedach pilotażu i sztucznie wprowadzonych awariach. Nie uruchomiono finalnych seedów ani nie uzyskano finalnych wyników.
 
 \section{Granice wnioskowania}
 ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
