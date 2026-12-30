@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.6, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.7, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -81,6 +81,10 @@ Kontrola jednostronnych pochodnych w 144 przypadkach dała maksymalną rozbieżn
 W dodatkowym bloku pilotażowym (200 sparowanych perturbacji, niezależna komórka losowania, 25 replik na każdą z ośmiu warstw) oba ramiona ponownie miały zero trwałych przekroczeń. Analityczna górna granica oczekiwanej liczby zdarzeń przy 10000 replik wynosi odpowiednio 2,8811 i $6{,}591\times10^{-6}$. Pole poza progiem wykazało 199 niezerowych różnic na 200 par (średnia 1,341 jednostki stanu razy krok; warstwowy MCSE 0,0107). Pierwszy powrót wykazał 193 niezerowe różnice (średnia 2,59 kroku; MCSE 0,0914). Są to miary o innych jednostkach niż punkty procentowe. Na etapie kwalifikacji proponujemy zachowanie obecnego punktu jako rzadkiego zdarzenia z granicą analityczną oraz rozważenie pola poza progiem jako wyniku pierwszorzędowego ze względu na informacyjność. Zmiana wymaga odrębnej decyzji, nowego kryterium precyzji i kwalifikacji przed zamrożeniem; dotychczasowy estymand pozostaje bez zmian.
 
 W E1.2.4 wykonano 16 nowych komórek po 200 par, obejmujących opóźnienie, poziom szumu, słabszą asymetrię i nieliniowe tłumienie. W głównej komórce pozostało 0/0 trwałych przekroczeń; dla pola poza progiem uzyskano 197 niezerowych różnic, średnią 1,3416 i warstwowy MCSE 0,01023 w jednostkach stanu razy krok. W 12 komórkach z szumem uzyskano od 166 do 200 niezerowych różnic, maksymalny MCSE 0,0535. Ilustracyjny cel MCSE 0,05 dla pola poza progiem wymagałby na podstawie tych wariancji co najwyżej 232 replik po wyrównaniu warstw, a przy zachowaniu dolnego limitu 1000 wszystkie 12 komórek mieściłyby się w budżecie. W czterech komórkach bez szumu wariancja wewnątrz warstw była zerowa i nie kwalifikowano liczebności. Precyzję podano w jednostkach pola, nie punktach procentowych. Cele są scenariuszami planistycznymi, bez zatwierdzenia nowego punktu końcowego, liczebności ani zmiany protokołu.
+
+W E1.2.5 oceniono 20 macierzy liniowych. Dla macierzy rozszerzonej $M$ wyznaczono minimalną wartość osobliwą $zI-M$ na dwóch zagnieżdżonych rastrach biegunowych, co pozwoliło uzyskać dolne oszacowania promienia pseudospektralnego oraz dyskretnej stałej Kreissa
+$\sup_{|z|>1} (|z|-1)\|(zI-M)^{-1}\|_2$ \cite{embree2001}.
+Dla opóźnienia jednego kroku i asymetrii $\exp(r)=4$ ($c_1/c_2=16$) otrzymano ten sam promień spektralny 0,809017 co dla układu symetrycznego. Maksymalne wzmocnienie w horyzoncie 30 kroków wyniosło jednak 1,5620 dla rozszerzonego stanu, a 1,0625 dla projekcji $CM^tB$ na dwa stany aktualne przy zerowej prehistorii; w układzie symetrycznym odpowiednio 1,12384 i 1. Dolne oszacowanie stałej Kreissa wyniosło 1,04025 wobec 1 w układzie symetrycznym. Granica ta dotyczy pełnego stanu, nie projekcji. Kierunek jednostkowej perturbacji wyznaczony metodą SVD odtworzył przewidzianą normę odpowiedzi z maksymalną różnicą poniżej $3\times10^{-16}$. Dane rastra nie wyznaczają dokładnych ekstremów. Analiza dotyczy liniowego modelu dyskretnego i nie stanowi dowodu klinicznego.
 
 \section{Granice wnioskowania}
 ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
