@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.7, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.8, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -85,6 +85,8 @@ Przetestowano dwa uproszczenia implementacyjne: stabilną sumę znakowaną z wyd
 Dla generatora zerowego powtórzono pełny zestaw dziesięciu startów w każdym z pięciu modeli konkurencyjnych i obu kanałów. W 100 parach (w tym 10 z pierwszego porównania) uzyskano identyczne wyniki, w tym 96 zbieżnych. Oba kanały i obie implementacje sklasyfikowały replikę jako null przy progu BIC równym 2. Czas CPU wyniósł 424,000 s dla odniesienia i 307,707 s dla kandydata (o 27,4\% mniej). Łącznie oba przekroje obejmują 140 różnych par startów. Nie są to niezależne repliki syntetyczne.
 
 Nie przełączono silnika właściwego pilotażu. Dotychczasowy checkpoint zachowano bez zmian, a kandydat wymaga pełnej kontroli dziesięciu startów dla każdej rodziny, przypadków poza rodziną i niezależnej oceny zgodności numerycznej oraz kosztu całego przebiegu. Rankingi z jednego startu nie zastępują protokołowej reguły wielostartowej. Pełny estymand odzysku pozostaje nieobliczony.
+
+W niezależnym odbiorze E1.2.7 potwierdzono integralność dwóch checkpointów i identyczność 140 zapisanych par porównań pojedynczych startów, zbieżnych w obu implementacjach w 129 przypadkach. Pełne porównanie dziesięciu startów obejmowało jednak tylko jeden przypadek z rodziny null. Dla pozostałych czterech rodzin zweryfikowano jedynie pierwszy start, dlatego kwalifikacja silnika pozostaje nieukończona. W aktualnym pilotażu 317 zapisanych startów odpowiada trzem pełnym parom (różnice $D=0,1,1$). Brakuje dwóch rodzin oraz powtórzeń pozwalających oszacować wariancję wewnątrz każdej rodziny. Nie estymowano zatem MCSE ani finalnej liczebności. Przy równych wagach pięciu rodzin i $R_f$ niezależnych replikach każdej rodziny, wariancja średniej wynosi $\sum_{f=1}^5\operatorname{Var}(D_f)/(25R_f)$. Konserwatywne scenariusze kosztu odpowiadają 2000 replikom na rodzinę dla MCSE całego kontrastu 1 pp i 10000 na rodzinę dla tej samej precyzji osobno. Nie są to zatwierdzone liczebności. Na podstawie sumy 172,51 sekund z 317 startów orientacyjny nakład pilota wynosi 15,1 godzin sumy czasów dopasowań, bez kosztu przygotowania; rzeczywisty czas zależy od konfiguracji i rozkładu czasu dopasowań. Nie przełączono silnika, nie łączono checkpointów o różnych hashach i nie uruchomiono finalnych seedów.
 
 \section{Granice wnioskowania}
 ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.

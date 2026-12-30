@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.7, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.8, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -85,6 +85,11 @@ W E1.2.4 wykonano 16 nowych komórek po 200 par, obejmujących opóźnienie, poz
 W E1.2.5 oceniono 20 macierzy liniowych. Dla macierzy rozszerzonej $M$ wyznaczono minimalną wartość osobliwą $zI-M$ na dwóch zagnieżdżonych rastrach biegunowych, co pozwoliło uzyskać dolne oszacowania promienia pseudospektralnego oraz dyskretnej stałej Kreissa
 $\sup_{|z|>1} (|z|-1)\|(zI-M)^{-1}\|_2$ \cite{embree2001}.
 Dla opóźnienia jednego kroku i asymetrii $\exp(r)=4$ ($c_1/c_2=16$) otrzymano ten sam promień spektralny 0,809017 co dla układu symetrycznego. Maksymalne wzmocnienie w horyzoncie 30 kroków wyniosło jednak 1,5620 dla rozszerzonego stanu, a 1,0625 dla projekcji $CM^tB$ na dwa stany aktualne przy zerowej prehistorii; w układzie symetrycznym odpowiednio 1,12384 i 1. Dolne oszacowanie stałej Kreissa wyniosło 1,04025 wobec 1 w układzie symetrycznym. Granica ta dotyczy pełnego stanu, nie projekcji. Kierunek jednostkowej perturbacji wyznaczony metodą SVD odtworzył przewidzianą normę odpowiedzi z maksymalną różnicą poniżej $3\times10^{-16}$. Dane rastra nie wyznaczają dokładnych ekstremów. Analiza dotyczy liniowego modelu dyskretnego i nie stanowi dowodu klinicznego.
+
+\subsection{Niezależna ocena informacyjności i kosztu}
+Niezależna wektorowa rekonstrukcja równań i strumieni losowych odtworzyła wartości pilotaży E1.2.3 i E1.2.4, w tym 16 z 16 komórek z identycznymi licznikami zdarzeń i zgodnością średnich, wariancji oraz MCSE pola do $10^{-14}$. Odrębne obliczenie kowariancji procesu liniowego jako sumy składników z potęg macierzy potwierdziło nominalne ograniczenia ryzyka. Przy braku zdarzeń w 200 replikach jednostronna granica 95\% dla średniego ryzyka każdego ramienia wynosi 1,4867 pp, a przy 10000 replikach z zerem zdarzeń 0,02995 pp. Nie są to jednoczesne granice kontrastu. Warunkowo na analitycznych ograniczeniach nominalnych $p_A^+$ i $p_S^+$, MCSE sparowanego kontrastu ryzyka jest co najwyżej $100\sqrt{(p_A^++p_S^+)/R}$, czyli 0,05368 pp przy $R=1000$. Tak mały błąd Monte Carlo nie zapewnia jednak wystąpienia zdarzeń ani informacyjności kontrastu.
+
+Dla pola nad progiem w jednostkach stanu razy krok, przy ośmiu warstwach z równą alokacją, wariancja średniej sparowanej różnicy wynosi $\bar V/R$, gdzie $\bar V$ jest średnią wariancji wewnątrz warstw. Maksymalna oszacowana wariancja $\bar V=0{,}571663$ w istniejących 16 komórkach daje MCSE 0,02391 przy $R=1000$; przy czterokrotnie większej wariancji byłoby to 0,04782. Zatem 125 par na warstwę jest wykonalną propozycją planistyczną dla odrębnego celu 0,05. Zero wariancji w komórkach bez szumu nie uzasadnia automatycznego doboru liczebności. Ostateczny wybór hierarchii punktów końcowych i kryterium precyzji wymaga odrębnej decyzji oraz kwalifikacji przed zamrożeniem. Nie obliczono wyników finalnych.
 
 \section{Granice wnioskowania}
 ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
