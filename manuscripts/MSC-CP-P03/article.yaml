@@ -1,0 +1,165 @@
+schema_version: 1
+metadata:
+  id: MSC-CP-P03
+  title: 'Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej'
+  area: social
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CP-P03/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CP-P03/article.yaml
+  schema_version: 3
+overview: |-
+  # MSC-CP-P03
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+  Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej
+
+  Attachment regulation dynamics and vulnerability to dysregulation: A simulation of relational stability
+
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.4, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+
+  [Manuskrypt](main.tex) · [Bibliografia](references.bib)
+
+  Powiązane prace: [MSC-ATTACH-P01](../MSC-ATTACH-P01/article.yaml), [MSC-ATTACH-P02](../MSC-ATTACH-P02/article.yaml), [MSC-ATTACH-P03](../MSC-ATTACH-P03/article.yaml), [MSC-ATTACH-P04](../MSC-ATTACH-P04/article.yaml), [MSC-ATTACH-P05](../MSC-ATTACH-P05/article.yaml), [MSC-ATTACH-P06](../MSC-ATTACH-P06/article.yaml).
+
+  ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CP-P03
+    study_type: simulation
+    research_question: W jakich warunkach asymetryczna reakcja na sygnały odrzucenia, opóźniona odpowiedź partnera i sprzężenia zwrotne wywołują utrzymującą się dysregulację relacyjną zamiast przejściowego odchylenia od celu?
+    hypotheses:
+    - id: H1
+      statement: Przy równym widmie i identycznej skali stanów oraz perturbacji izospektralna asymetria sprzężenia może zwiększyć przejściowe wzmocnienie i częstość utrzymującego się przekroczenia progu. Stabilność asymptotyczna nie oznacza krótkiego powrotu.
+      status: proposed
+    design:
+      type: 'Analiza deterministyczna i Monte Carlo par izospektralnych ze stałą skalą bliskości: a=0,5, c=0,25, c1=c exp(r), c2=c exp(-r), r=0,±log2,±log4; d=0,1,3,6; warianty nieliniowe i asymetria znakowa osobno. Impulsy ±0,5 i ±1, identyczny szum, H=30.'
+      unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
+      population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
+      sample_size: 200 replik pilotażowych na komórkę; finalnie R z wariancji sparowanego kontrastu, min. 1000, maks. 10000, cel MCSE ≤1 pp; liczba nie świadczy o mocy klinicznej.
+    outcomes:
+      primary:
+        name: Różnica częstości utrzymującego się przekroczenia progu w skończonym oknie dla par o tym samym widmie
+        unit: punkty procentowe
+        definition: 100 razy różnica prawdopodobieństwa, że przynajmniej 8 z ostatnich 10 kroków (t=21..30) wykazuje max_i |e_i,t|>δ=0,2, pomiędzy modelem asymetrycznym a symetrycznym o tym samym widmie, na sparowanych perturbacjach. Pierwotne przekroczenie progu w H zachowane jako wynik dodatkowy.
+      secondary:
+      - Błąd i pokrycie identyfikowalnych parametrów (jeżeli dotyczy).
+      - Trafność predykcji, nieestymowalność, negatywne scenariusze i niepewność Monte Carlo.
+      - Pierwotne przekroczenie progu w kroku 30, wzmocnienie przejściowe, czas powrotu i pole poza progiem.
+    analysis:
+      methods:
+      - Wyznaczyć równowagę, macierz Jacobiego i warunek promienia spektralnego w układzie bezszumowym; dla opóźnienia rozszerzyć wektor stanu. Mapy regionów stabilności, czas powrotu, obszar pod trajektorią, analiza wrażliwości i MCSE; niezależne scenariusze i wyniki negatywne.
+      - Rozdzielić kalibrację, rozwój i finalne scenariusze oraz seedy. Zapisać model zerowy, konkurenta, przypadek redukcji i generator poza rodziną. Nie usuwać nieudanych dopasowań z mianownika odzysku.
+      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie. E1.1: jawne komórki podstawowe, seedy i warunki redukcji w main.tex; przed finalnym zbiorem zamrożenie po T03, niezależnej kontroli T04 i kwalifikacji kosztu.'
+  description: |-
+    ## Pytanie i zakres
+
+    W jakich warunkach asymetryczna reakcja na sygnały odrzucenia, opóźniona odpowiedź partnera i sprzężenia zwrotne wywołują utrzymującą się dysregulację relacyjną zamiast przejściowego odchylenia od celu?
+
+    ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01.
+
+    ## Model i symulacja
+
+    Analiza deterministyczna stabilności oraz Monte Carlo dwóch współdziałających syntetycznych regulatorów. Pełny układ: liniowy symetryczny, asymetryczny, opóźniony, nieliniowy z nasyceniem; sparowane perturbacje, szum, zmienność partnera, identyczne lokalne wzmocnienia gdy możliwe.
+
+    Wyznaczyć równowagę, macierz Jacobiego i warunek promienia spektralnego w układzie bezszumowym; dla opóźnienia rozszerzyć wektor stanu. Mapy regionów stabilności, czas powrotu, obszar pod trajektorią, analiza wrażliwości i MCSE; niezależne scenariusze i wyniki negatywne.
+
+    Równania, założenia i ograniczenia: [main.tex](main.tex). Bez rekrutacji, danych empirycznych, aparatury lub zależności od uruchomienia istniejących projektów. Nie zastępuje źródłowych protokołów. Powiązania: [MSC-ATTACH-P01](../MSC-ATTACH-P01/article.yaml), [MSC-ATTACH-P02](../MSC-ATTACH-P02/article.yaml), [MSC-ATTACH-P03](../MSC-ATTACH-P03/article.yaml), [MSC-ATTACH-P04](../MSC-ATTACH-P04/article.yaml), [MSC-ATTACH-P05](../MSC-ATTACH-P05/article.yaml), [MSC-ATTACH-P06](../MSC-ATTACH-P06/article.yaml).
+
+    ## Wkład i ograniczenia
+
+    Koncepcja nie deklaruje bezwzględnej nowości ani wyników. Osiągalna prawda syntetyczna nie potwierdza mechanizmu u człowieka.
+
+    ### Macierz źródeł i decyzja T01 (2026-12-30)
+
+    Zakres: ukierunkowane wyszukiwanie 2026-12-30, publikacje i preprinty, w tym nowsze precedensy. Źródła lokalne: HEAD 7b10700d8b8e9924d0f6930ca23e2e0e89d02795, PR #243. Bez pełnego przeglądu systematycznego; niedostępność pełnych tekstów oznaczono przy źródłach.
+
+    - Gottman, Swanson i Murray (1999), [tekst autorów, s. 3](https://www.johngottman.net/wp-content/uploads/2011/05/The-Mathematics-of-Marital-Conflict-Dynamic-Mathematical-Nonlinear-Modeling-of-Newlywed-Marital-Interaction.pdf): nieliniowe równania różnicowe, wpływ partnera, bezwładność i stany równowagi.
+    - Bielczyk, Foryś i Płatkowski (2013), [DOI](https://doi.org/10.1080/0022250X.2011.597279), abstrakt i preprint [arXiv:1202.2338](https://arxiv.org/abs/1202.2338): analiza warunków zmiany stabilności liniowych modeli interakcji z opóźnieniem.
+    - Foryś (2018), [DOI](https://doi.org/10.3934/dcdsb.2018012), abstrakt: w badanym wariancie warunek stabilności nie zależał od opóźnienia. Pełny tekst wydawcy płatny, nie kupiono. Nie wolno rozszerzać tego wyniku na obecny generator bez weryfikacji założeń.
+    - Butler i Randall (2013), [DOI](https://doi.org/10.1177/1754073912451630), abstrakt: dwukierunkowa koregulacja i stabilność emocjonalna. Nie potwierdza konkretnego modelu odchylenia bliskości. Murray i in. (2006) pozostaje kontekstem psychologicznym, nie dowodem dla współczynników modelu.
+
+    Nakładanie jest wysokie: opóźnienie, sprzężenie, nieliniowość i stabilność mają precedensy. ATTACH-P01 ma własną teorię; ATTACH-P02 odzysk rodziny generatora z trajektorii; P03–P06 skala i metody pomiarowo-predykcyjne. Wartość odrębna może dotyczyć przejściowej amplifikacji i odporności na skończone, znakowo asymetryczne zakłócenia nawet przy równym promieniu spektralnym lub równym lokalnym wygaszaniu. Sam promień spektralny nie określa przejściowego wzmocnienia w układzie nienormalnym. Nie nazywać jednego przekroczenia progu w H utrzymującą się dysregulacją; rozdzielić punktowe przekroczenie, przedłużony pobyt poza otoczeniem i stabilność asymptotyczną.
+
+    Wykonalność techniczna wysoka (NumPy/SciPy), naukowa warunkowa. Przed T02: porównać jawnie równania, twierdzenia, zakresy parametrów i horyzonty w pełnych tekstach Bielczyk i in. oraz Foryś (lub dostępnych autorskich wersjach), określić redukcję do ich modeli i odtworzyć odpowiedni wynik jako kontrolę. Zaproponować pary z wyrównanym rho macierzy rozszerzonej, ale różnym wzmocnieniem skończonego impulsu, oraz wspólne perturbacje, szum i jednoznaczny znak bliskości. Ustalić kontrast czasu w otoczeniu lub miarę transient gain względem nieopóźnionego, symetrycznego komparatora; jeżeli nic nie wnosi poza literaturą, rozważyć jawnie replikację z rozszerzeniem zamiast deklarowania nowości. Nie mapować parametrów na style przywiązania bez osobnych danych.
+
+    Decyzja naukowa REVISE, T01 pozostaje otwarte. Brak pełnego dostępu do najbliższego precedensu to konkretna bramka, nie powód porzucenia artykułu.
+
+    ### E1.1 / T02 (2026-12-30)
+
+    T01: pełny tekst Foryś eq. (3),(4), Theorem 4.1 i Discussion, autorska kopia https://www.researchgate.net/publication/320721606_Some_remarks_on_the_Gottman-Murray_model_of_marital_dissolution_and_time_delays; preprint Bielczyk i in. dostępny w wersji tekstowej https://www.academia.edu/99886452/Dynamical_Models_of_Dyadic_Interactions_with_Delay (dodatek, równania 33–36). Różnice dyskretny/sekwencyjny vs ciągły; wspólne widmo, różna norma i skończona perturbacja. Wniosek GO dla rozszerzenia/replikacji z odmiennym estymandem, bez twierdzenia o bezwzględnej nowości. T03: potwierdzić kontrolę Foryś na jej osobnym schemacie, widma i G_H, nieliniowe przypadki poza izospektralnym kontrastem.
+
+    Pełna operacjonalizacja ADEMP, równania, przestrzeń parametrów, estymand, sposób pomiaru, komórki kontrolne, seedy i plan MCSE: [main.tex](main.tex). Zakresy robocze, nie zamrożony protokół. Kontrole algebraiczne wykonano na wersji bazowej ab13a3f745f3c02c262444704d5d5335a13b6da1 i przygotowanym projekcie E1.1 w Pythonie/NumPy/SciPy; nie przeprowadzono Monte Carlo.
+  provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |-
+    # ROADMAP — MSC-CP-P03
+
+    | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt literatury, wykonalności i odrębności od MSC-ATTACH-P01, MSC-ATTACH-P02, MSC-ATTACH-P03, MSC-ATTACH-P04, MSC-ATTACH-P05, MSC-ATTACH-P06 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; E1.1, pełnotekstowe fragmenty komparatorów i izospektralny kontrast, study.description |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; E1.2.2 [kontrole](results/recovery.json): 144 jednostronnych przypadków, max błąd pochodnej kierunkowej 1,15e−13, maksymalny promień macierzy majoranty 0,946878. W głównej komórce analityczna górna granica ryzyka ze zsumowanych marginalnych ogonów Gaussa i nierówności Markowa wynosi 0,02881% asymetrycznie i 6,59e−8% symetrycznie, uśredniona po orientacjach. To górna granica nie estymata; punkt główny pozostaje bez zmian, REVISE informacyjności przed zamrożeniem. |
+    | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
+    | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
+    | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
+
+    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: checkout d5afec970a9551c1b4c6fb2c887398fe7165282a, python scripts/cp_recovery.py 3 --n 200 --output build/cp-p03-replay.json (utworzyć build; nie nadpisywać dowodu historycznego); kontrole: python -m unittest discover -s manuscripts/MSC-CP-P03/tests -v. Wyniki E1.2.2 zachowane na SHA d5afec970a9551c1b4c6fb2c887398fe7165282a, wcześniejszy pilot na f313b65fb02300d23e8024aca48bad2afe7ad152, kwalifikacja na 13ad81e69a6bad20341597530298cb6357400072. Historyczne candidate_final_n nie są zaleceniami. Po E4.1 kandydat jest wielokrotnością 8 w zakresie 1000–10000, a przy zerowej wariancji pozostaje null; główny punkt końcowy bez zmian.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+    public_summary: null
+  strategy: 'Kandydat: Computational Psychiatry lub czasopismo z psychologii matematycznej, zależnie od udokumentowanego wkładu. Dopasowanie, wymogi, punktację, kwartyla, APC i ścieżkę bez opłat sprawdzić w T06; nie ustalono miejsca zgłoszenia.'
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |-
+  ## 0.1.0 — 2026-12-30
+
+  Utworzono samodzielny prospekt symulacyjny oraz plan badań. Brak wykonanych obliczeń i zmian w powiązanych artykułach.
+
+  ## 0.1.1 — 2026-12-30
+
+  Audyt E1.0: REVISE. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.
+
+  ## 0.2.0 — 2026-12-30
+
+  Projekt E1.1: formalizacja generatorów, estymandu, scenariuszy, kwalifikacja do T03, bez wyników i zamrożenia. W P03 doprecyzowano wkład i zachowano poprzedni punkt końcowy jako dodatkowy.
+
+  ## 0.2.1 — 2026-12-30
+
+  E1.2: częściowa implementacja i pilotaż techniczny, T03 IN_PROGRESS; formalny protokół, stan dowodów i publikacji bez zmian.
+
+  ## 0.2.2 — 2026-12-30
+
+  E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.
+
+  ## 0.2.3 — 2026-12-30
+
+  E1.2.2: diagnostyka odzysku i informacyjności; T03 IN_PROGRESS, T04 BLOCKED. Zachowano formalne rekordy i dotychczasowe dowody.
+
+  ## 0.2.4 — 2026-12-30
+
+  E4.1: poprawiono obliczanie kandydackiej liczebności z zachowaniem ośmiu warstw i brakiem kwalifikacji zerowej wariancji. Historycznych wyników nie przeliczano. T03 IN_PROGRESS, T04 BLOCKED.

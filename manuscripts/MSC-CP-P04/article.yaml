@@ -1,0 +1,163 @@
+schema_version: 1
+metadata:
+  id: MSC-CP-P04
+  title: 'Obliczeniowy model regulacji emocji wspomaganej przez AI: ulga, uczenie się i zastępowanie samodzielnych strategii'
+  area: affect
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CP-P04/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CP-P04/article.yaml
+  schema_version: 3
+overview: |-
+  # MSC-CP-P04
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+  Obliczeniowy model regulacji emocji wspomaganej przez AI: ulga, uczenie się i zastępowanie samodzielnych strategii
+
+  Computational modelling of AI-mediated emotional regulation: Relief, learning and substitution of autonomous strategies
+
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.4, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+
+  [Manuskrypt](main.tex) · [Bibliografia](references.bib)
+
+  Powiązane prace: [MSC-AR-P16](../MSC-AR-P16/article.yaml), [MSC-AR-P24](../MSC-AR-P24/article.yaml).
+
+  AR-P16 zachowuje randomizowany eksperyment frustracji i adaptacji trudności, AR-P24 ośmiotygodniowe obserwacje dzienniczkowe. Nowy artykuł jest niezależnym kontrfaktycznym badaniem generatywnym warunków transferu, substytucji i selekcji; nie jest dowodem zależności od realnego AI.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CP-P04
+    study_type: simulation
+    research_question: W jakich warunkach doraźne wsparcie emocjonalne generowane przez AI prowadzi do poprawy samodzielnej regulacji, jej zastępowania lub wyłącznie pozornej zależności wskutek selektywnego sięgania po wsparcie?
+    hypotheses:
+    - id: H1
+      statement: Generatory transferu i zastępowania mogą dawać podobną natychmiastową ulgę, lecz odmienne umiejętności w niezależnej próbie bez wsparcia; sama selekcja może tworzyć podobną obserwacyjną zależność bez efektu pomocy na umiejętność.
+      status: proposed
+    design:
+      type: Agentowy model umiejętności, 40 zdarzeń i niezależna próba bez AI, wspólne losowe stresory i uniformy. Polityki dostępności nigdy, zawsze, losowa 0,5 i warunkowa z≥1. Transfer, zastępowanie, utrata okazji do praktyki, mieszanka, czysta selekcja; neutralny względem umiejętności generator; heterogeniczność i odroczony test.
+      unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
+      population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
+      sample_size: 200 replik pilotażowych na komórkę; finalnie R z wariancji sparowanego kontrastu, min. 1000, maks. 10000, cel MCSE ≤1 pp; liczba nie świadczy o mocy klinicznej.
+    outcomes:
+      primary:
+        name: Różnica prawdopodobieństwa samodzielnego sukcesu po dostępności AI versus bez dostępności
+        unit: punkty procentowe
+        definition: 100 razy średnia różnica warunkowych prawdopodobieństw sukcesu w pojedynczej próbie bez wsparcia po 40 zdarzeniach treningowych (polityka zawsze dostępna π1 minus nigdy dostępna π0); sparowane syntetyczne osoby i ten sam egzogeniczny stres próby. Kontrasty osobno w każdej rodzinie generatora.
+      secondary:
+      - Błąd i pokrycie identyfikowalnych parametrów (jeżeli dotyczy).
+      - Trafność predykcji, nieestymowalność, negatywne scenariusze i niepewność Monte Carlo.
+    analysis:
+      methods:
+      - Sparowane rollouty na wspólnych egzogenicznych zdarzeniach; odrębnie prawdopodobieństwo samodzielnego sukcesu, bieżąca ulga i częstość korzystania. Symulacja heterogeniczności, braków i odroczonych prób; analiza wrażliwości i MCSE. Nie optymalizować klinicznego zalecenia.
+      - Rozdzielić kalibrację, rozwój i finalne scenariusze oraz seedy. Zapisać model zerowy, konkurenta, przypadek redukcji i generator poza rodziną. Nie usuwać nieudanych dopasowań z mianownika odzysku.
+      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie. E1.1: jawne komórki podstawowe, seedy i warunki redukcji w main.tex; przed finalnym zbiorem zamrożenie po T03, niezależnej kontroli T04 i kwalifikacji kosztu.'
+  description: |-
+    ## Pytanie i zakres
+
+    W jakich warunkach doraźne wsparcie emocjonalne generowane przez AI prowadzi do poprawy samodzielnej regulacji, jej zastępowania lub wyłącznie pozornej zależności wskutek selektywnego sięgania po wsparcie?
+
+    AR-P16 zachowuje randomizowany eksperyment frustracji i adaptacji trudności, AR-P24 ośmiotygodniowe obserwacje dzienniczkowe. Nowy artykuł jest niezależnym kontrfaktycznym badaniem generatywnym warunków transferu, substytucji i selekcji; nie jest dowodem zależności od realnego AI.
+
+    ## Model i symulacja
+
+    Agentowa symulacja zdarzeń stresowych i decyzji o wyborze wsparcia; pięć rodzin generatorów: transfer, zastępowanie, utrata praktyki, mieszanka transferu i zastępowania oraz selekcja bez wpływu na umiejętność; cztery polityki: brak, stała dostępność, losowa dostępność i dostępność warunkowa. Wspólne losowe stresory i próby bez wsparcia; kontrast decyzji obserwacyjnej i kontrolowanej dostępności.
+
+    Sparowane rollouty na wspólnych egzogenicznych zdarzeniach; odrębnie prawdopodobieństwo samodzielnego sukcesu, bieżąca ulga i częstość korzystania. Symulacja heterogeniczności, braków i odroczonych prób; analiza wrażliwości i MCSE. Nie optymalizować klinicznego zalecenia.
+
+    Równania, założenia i ograniczenia: [main.tex](main.tex). Bez rekrutacji, danych empirycznych, aparatury lub zależności od uruchomienia istniejących projektów. Nie zastępuje źródłowych protokołów. Powiązania: [MSC-AR-P16](../MSC-AR-P16/article.yaml), [MSC-AR-P24](../MSC-AR-P24/article.yaml).
+
+    ## Wkład i ograniczenia
+
+    Koncepcja nie deklaruje bezwzględnej nowości ani wyników. Osiągalna prawda syntetyczna nie potwierdza mechanizmu u człowieka.
+
+    ### Macierz źródeł i decyzja T01 (2026-12-30)
+
+    Zakres: ukierunkowane wyszukiwanie 2026-12-30, publikacje i preprinty, w tym nowsze precedensy. Źródła lokalne: HEAD 7b10700d8b8e9924d0f6930ca23e2e0e89d02795, PR #243. Bez pełnego przeglądu systematycznego; niedostępność pełnych tekstów oznaczono przy źródłach.
+
+    - Wang (2026), [DOI](https://doi.org/10.3389/fpsyg.2026.1950163), pełny tekst Methods 2.5.4, Results 3.4–3.6 i tabela 5–7: randomizowano styl odpowiedzi, obserwowano podobną bezpośrednią ulgę, lecz różnice w późniejszym zadaniu bez AI; nie jest to dowód długotrwałej zależności ani przyczynowej mediacji. To bezpośredni precedens dla rozdzielenia ulgi i transferu.
+    - Fang i in. (2025), [arXiv:2503.17473 v2](https://arxiv.org/html/2503.17473v2), pełny tekst, More Time Spent with Chatbot... i Discussion: większość efektów warunków losowych nie była istotna; samodzielnie wybierana intensywność wiązała się z gorszymi wynikami. Czas użycia nie był randomizowany. Cytować przypiętą wersję 2, preprint, nie mieszać z wnioskami z v1.
+    - Risko i Gilbert (2016), [DOI](https://doi.org/10.1016/j.tics.2016.07.002), oraz Bonanno i Burton (2013), [DOI](https://doi.org/10.1177/1745691613504116), wstępna bibliografia konceptualna: odciążanie i elastyczność regulacyjna nie są dowodem zastępowania strategii przez AI; pełny audyt tych źródeł przed zamrożeniem.
+
+    Wkład: formalny wieloepizodowy mechanizm dynamiki umiejętności i identyfikacja selekcji przy endogenicznym użyciu, a nie samo stwierdzenie rozbieżności ulga/transfer (już Wang). AR-P16 to empiryczny eksperyment redukcji trudności i wznowienia; AR-P24 to podłużna zależność między intensywnością użycia a repertuarem strategii. Nowa praca sprawdza, czy odmienne generatory są rozróżnialne przez testy bez wsparcia i randomizację dostępności. Nie estymuje efektu w realnej populacji i nie wykorzystuje LLM jako symulowanych pacjentów.
+
+    Wykonalność wysoka (CPU, prosty model stanu, bez API AI). T02: rozdzielić przydział dostępności I od faktycznego użycia a i zdefiniować efekt polityki dostępności (ITT w generatorze), nie kontrast obserwacyjny a. Zrównać natychmiastową ulgę i egzogeniczne stresory przy porównywaniu konkurentów; zachować generator czystej selekcji z aktualizacją s niezależną od do(a). Włączyć wsparcie neutralne dla umiejętności, transfer, zastąpienie/mniejszą praktykę i mieszankę, także nieliniowość sufitu i nieobserwowaną heterogeniczność. Ustalić okres treningu, momenty niezależnych prób bez AI, kontrast polityk oraz identyczny rozkład stresu w próbie. Symulować różnicę w częstotliwości użycia przy tej samej rzeczywistej umiejętności. Nie utożsamiać s z samooceną ani sukcesu z redukcją objawów.
+
+    Decyzja naukowa GO do T02. Wysoki priorytet ze względu na dostępny precedens empiryczny i wyraźne pytanie o selekcję, transfer i doraźną pomoc. Brak parametrów klinicznych lub rekomendacji wdrożeniowych.
+
+    ### E1.1 / T02 (2026-12-30)
+
+    Wspólny stres, dostępność vs użycie, strukturalny generator selekcji. T03: replay, granice s, zerowy ITT w czystej selekcji, brak przecieku stanu latentnego, rozdzielenie transferu od utraty praktyki; bez interpretacji klinicznego uzależnienia.
+
+    Pełna operacjonalizacja ADEMP, równania, przestrzeń parametrów, estymand, sposób pomiaru, komórki kontrolne, seedy i plan MCSE: [main.tex](main.tex). Zakresy robocze, nie zamrożony protokół. Kontrole algebraiczne wykonano na wersji bazowej ab13a3f745f3c02c262444704d5d5335a13b6da1 i przygotowanym projekcie E1.1 w Pythonie/NumPy/SciPy; nie przeprowadzono Monte Carlo.
+  provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |-
+    # ROADMAP — MSC-CP-P04
+
+    | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt literatury, wykonalności i odrębności od MSC-AR-P16, MSC-AR-P24 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; E1.2.2 [odzysk](results/recovery.json): 200 testowych obserwacji na rodzinę dla każdej komórki braków w cechach. Trafność indywidualna 29,4% bez braków, 29,0% MCAR10, 26,2% MCAR30, 26,9% MNAR. Niezależne kohorty 40 osób (20/ramię dostępność zawsze/nigdy), 100 rozwojowych i 200 testowych kohort na rodzinę, trafność 70,2%. Nieporównywalne jednostki analizy; brak latentnych cech, wykorzystano wynik rzeczywistej próby Bernoulliego. Pozostaje pełny mechanizm braków epizodów, identyfikacja parametrów i plan randomizowanego projektu. |
+    | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
+    | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
+    | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
+
+    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: checkout d5afec970a9551c1b4c6fb2c887398fe7165282a, python scripts/cp_recovery.py 4 --n 200 --output build/cp-p04-replay.json (utworzyć build; nie nadpisywać dowodu historycznego); kontrole: python -m unittest discover -s manuscripts/MSC-CP-P04/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+    public_summary: null
+  strategy: 'Kandydat: Computational Psychiatry lub czasopismo z psychologii matematycznej, zależnie od udokumentowanego wkładu. Dopasowanie, wymogi, punktację, kwartyla, APC i ścieżkę bez opłat sprawdzić w T06; nie ustalono miejsca zgłoszenia.'
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |-
+  ## 0.1.0 — 2026-12-30
+
+  Utworzono samodzielny prospekt symulacyjny oraz plan badań. Brak wykonanych obliczeń i zmian w powiązanych artykułach.
+
+  ## 0.1.1 — 2026-12-30
+
+  Audyt E1.0: GO. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.
+
+  ## 0.2.0 — 2026-12-30
+
+  Projekt E1.1: formalizacja generatorów, estymandu, scenariuszy, kwalifikacja do T03, bez wyników i zamrożenia.
+
+  ## 0.2.1 — 2026-12-30
+
+  E1.2: częściowa implementacja i pilotaż techniczny, T03 IN_PROGRESS; formalny protokół, stan dowodów i publikacji bez zmian.
+
+  ## 0.2.2 — 2026-12-30
+
+  E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.
+
+  ## 0.2.3 — 2026-12-30
+
+  E1.2.2: diagnostyka odzysku i informacyjności; T03 IN_PROGRESS, T04 BLOCKED. Zachowano formalne rekordy i dotychczasowe dowody.
+
+  ## 0.2.4 — 2026-12-30
+
+  E4.1: ujednolicono opis pięciu rodzin generatorów i czterech polityk dostępności; bez zmiany modelu ani wyników. T03 IN_PROGRESS, T04 BLOCKED.

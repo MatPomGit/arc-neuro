@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
+\geometry{margin=27mm}
+\usepackage[hidelinks]{hyperref}
+\title{Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania}
+\author{Mateusz Pomianek}
+\date{Projekt badania, wersja 0.2.4, 30 grudnia 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textit{Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation}
+\end{center}
+\begin{abstract}
+Czy wspólne modelowanie czasu decyzji i wyborów (trafności w odrębnym zadaniu przełączania) przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności? Praca proponuje niezależny eksperyment symulacyjny. Pełne dane o wyborze i czasie reakcji przy skrzyżowanych warunkach informacyjnych poprawią odzyskiwanie rodzin względem samych wyborów; współliniowość i dowolna skala dyfuzji spowodują nieidentyfikowalność. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Wykonano nominalny pilotaż techniczny; badanie nie ma finalnych wyników ani danych uczestników.
+\end{abstract}
+\section{Wprowadzenie}
+Psychiatria obliczeniowa łączy modele teorii i analizy danych w celu wyjaśniania mechanizmów funkcjonowania psychicznego \parencite{huys2016}. Badanie uczenia awersyjnego wskazuje na potencjalną rolę dostosowywania aktualizacji do zmienności otoczenia \parencite{browning2015}. Nie przesądza to, czy awersję do niepewności można odróżnić od ostrożności na podstawie pojedynczego zadania. Projekt rozdziela przebieg decyzji od preferencji i nie utożsamia parametrów z nasileniem lęku.
+
+\textcite{brown2023} rozróżniają modele wyboru pod ryzykiem i niejednoznacznością od modeli generatywnych decyzji oraz uczenia. W zadaniu percepcji zagrożenia \textcite{ozturk2024} powiązali lęk z przesunięciem punktu startowego dyfuzji. Wymaga to uwzględnienia konkurencyjnego mechanizmu uprzedzenia odpowiedzi, niezależnie od granicy i wartościowania.
+
+\section{Cel i hipoteza}
+Czy wspólne modelowanie czasu decyzji i wyborów (trafności w odrębnym zadaniu przełączania) przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności?
+
+Pełne dane o wyborze i czasie reakcji przy skrzyżowanych warunkach informacyjnych poprawią odzyskiwanie rodzin względem samych wyborów; współliniowość i dowolna skala dyfuzji spowodują nieidentyfikowalność.
+
+\section{Kandydacki model generatywny}
+Dla próby $i$ niech $d_i$ oznacza kontrast oczekiwanej wartości, $r_i$ kontrast ryzyka, $u_i$ kontrast niejednoznaczności, a $h_i$ warunek instrukcji. Poziom ryzyka jest znany, niejednoznaczność oznacza świadomie nieznane prawdopodobieństwo. Model dyfuzji:
+\[
+dX_s=v_i\,ds+dW_s,\quad X_0=0,\quad
+v_i=\beta_d d_i-\beta_r r_i-\beta_u u_i .
+\]
+Granice symetryczne $\pm a_i$, $a_i=\exp(a_0+a_hh_i+a_u u_i^{*})$; $u_i^{*}$ jest bezwymiarowym obciążeniem niepewnością całej próby, odrębnym od kontrastu opcji $u_i$. Czas obserwowany to pierwsze przejście plus $t_{\mathrm{nd}}>0$ w sekundach. Ustalona dyfuzja jednostkowa określa skalę; nie estymujemy niezależnie jej amplitudy. Na zadaniu przełączania reguły dryf zależy od siły bodźca i wskaźnika przełączenia, bez wspólnego parametru wyceny wypłat. Powiązanie parametrów między zadaniami jest odrębną hipotezą.
+Rodzina ostrożności ma $a_u\ne0$ i $\beta_u=0$; rodzina wyceny ma $a_u=0$ i $\beta_u\ne0$; oba i null stanowią dalsze warianty. Przy równej wartości oczekiwanej i zerowym kontraście niejednoznaczności manipulacja $u_i^{*}$ izoluje kandydata zmiany granicy. Porównanie rodzin wymaga niezależnego zróżnicowania obu zmiennych i rzeczywistej obserwowalności RT.
+
+\section{Plan eksperymentu symulacyjnego}
+Syntetyczne zadania dwualternatywne: przełączanie reguły oraz odrębne zadanie wyboru, krzyżujące oczekiwaną wartość, ryzyko, szerokość przedziału prawdopodobieństwa i warunek instrukcji szybkość–dokładność. Rodziny: próg, dryf/wycena, obie, null; pominięty generator z lapses. Kandydackie wartości parametrów podano poniżej; wymagają kwalifikacji pilotażowej. Nie będą traktowane jako estymaty kliniczne.
+
+\subsection{Estymand i analiza}
+Główny wynik: Różnica prawdopodobieństwa odzyskania rodziny generatora: wspólny model wyboru i RT minus model jedynie wyborów (punkty procentowe). Model dyfuzyjny z ustaloną skalą szumu; symulacja czasu pierwszego przejścia, wspólne dopasowanie wyboru i RT, hierarchia dopiero po odzysku prostych parametrów. Osobne oceny ryzyka i niejednoznaczności, scenariusz poza rodziną, MCSE i pokrycie.
+
+Projekt zostanie opisany według ADEMP \parencite{morris2019}. Parametry i rodziny modeli należy odzyskiwać na niezależnych danych syntetycznych \parencite{wilson2019}. Próby o nieustalonym wyniku, awarie optymalizacji i brak identyfikacji będą raportowane. Docelową precyzję Monte Carlo ustalimy przed zbiorem finalnym. Nie użyjemy seedów rozwojowych do potwierdzenia hipotezy.
+
+\subsection{Projekt identyfikowalności (ADEMP)}
+Loteria ma dwie wypłaty $m-s,m+s$, z nominalnym prawdopodobieństwem górnej wypłaty $0{,}5$ oraz przedziałem $[0{,}5-w,0{,}5+w]$. Wartości $m\in\{-1,0,1\}$, $s\in\{0{,}5,1\}$, $w\in\{0,0{,}15,0{,}3\}$ tworzą 18 wykonalnych opcji; $m$ jest nominalną wartością, $s$ nominalnym odchyleniem standardowym, $w$ niejednoznacznością. Przy $w>0$ rzeczywista wartość oczekiwana jest nieznana. Kodujemy kontrasty górna minus dolna opcja $d=m_U-m_L$, $r=s_U-s_L$, $u=(w_U-w_L)/0{,}3$, a $u^\star=(w_U+w_L)/0{,}6$. Badamy pary różnych opcji w obu orientacjach z instrukcją $h\in\{-1,1\}$ i kierunkową wskazówką $q\in\{-1,1\}$, niezależną od kontrastów. Próby losuje się w blokach z lustrzanymi parami; pełna macierz projektu musi mieć pełny rząd dla odpowiednich regresorów, a każda replika spełnić próg liczby uwarunkowania 30 (po standaryzacji kolumn innych niż wyraz wolny) przed generowaniem wyników; do 10 powtórzeń losowania projektu, następnie komórka niekwalifikowalna. Preferencja ekonomiczna nie jest trafnością.
+ 
+Ustalona skala dyfuzji to 1 w jednostkach dowodu na pierwiastek sekundy. Rozszerzenie punktu startowego to $X_0=a(2\operatorname{logit}^{-1}(\zeta_q q+\zeta_u u)-1)$, przy czym $\zeta_q$ jest wspólną zmienną zakłócającą wszystkich modeli. Ustalamy $\beta_d=1$, $\beta_r=0{,}4$, $a_0=\log(0{,}8)$, $a_h=0{,}2$, $t_{\rm nd}=0{,}3$ s, $\zeta_q=0{,}2$ jako wartość środkową generatora; wspólne nuisance poza czasem niedecyzyjnym są estymowane. W podstawowym benchmarku $t_{\rm nd}=0{,}3$ s jest znaną stałą projektową obu metod, nie informacją z testu; analiza wrażliwości obejmuje błędną kalibrację i wariant z estymacją z RT. Same wybory bez timeout nie identyfikują $t_{\rm nd}$. Pięć rodzin definiuje niezerowe efekty $(a_u,\beta_u,\zeta_u)$: null, granica, wycena, granica z wyceną, punkt startowy. Aktywne wartości $0{,}3$ lub $0{,}6$, znak ujemny w analizie wrażliwości; efekty poniżej $0{,}1$ to osobny test bliskości redukcji. Próby $N=128,512,2048$, z odrębną analizą przypadków skrajnych; komórka główna to 512 prób i aktywne efekty 0,6. Dla BIC jest to operacyjna reguła klasyfikacji, nie dowód asymptotycznej identyfikowalności w modelu osobliwym. Scenariusze poza rodziną: $5\%$ lapses, czas niedecyzyjny zależny od niepewności, łączne uprzedzenie startu i wycena oraz błędna użyteczność (kwadratowy efekt strat).
+ 
+Dla startu w środku i bez cenzorowania $P(U)=\operatorname{logit}^{-1}(2av)$. Przy starcie poza środkiem stosujemy pełne prawdopodobieństwo pierwszego przejścia, z granicą ciągłą dla $v=0$. Generator czasu pierwszego przejścia i wiarygodność RT muszą zgadzać się z analitycznym prawdopodobieństwem wyboru oraz prawem przeżycia; jeśli stosuje się dyskretyzację, porównujemy kroki $0{,}004$, $0{,}002$ i $0{,}001$ s oraz kontrolujemy błąd przekroczenia granicy. Deadline 8 s od początku bodźca; timeout jest kategorią z prawdopodobieństwem przeżycia, nie usuwaną próbą. Model wyboru używa prawdopodobieństw trzech kategorii z tym samym deadline, a model wspólny gęstości czasu i wyboru oraz przeżycia timeout. Rozstrzygnięcie rodziny na podstawie najmniejszego BIC spośród pięciu modeli, przy równych danych w danym kanale; różnica BIC poniżej 2 daje nierozstrzygnięcie. Wielostartowy fit (10 startów, tolerancja gradientu $10^{-4}$ lub równoważne kryterium optymalizatora z ograniczeniami), granice $\beta_d\in[0,4]$, $\beta_r,\beta_u,a_h,a_u,\zeta_q,\zeta_u\in[-2,2]$, $a_0\in[\log(0{,}2),\log(3)]$. W T03 wymagana różnica prawdopodobieństw kategorii generatora względem niezależnej referencji poniżej 0,005 (z uwzględnieniem MCSE referencji) i różnica log-wiarygodności na obserwację poniżej 0,001 po zwiększeniu dokładności; w przypadku awarii któregokolwiek konkurenta nie uznajemy klasyfikacji za trafną.
+ 
+Estymand to $100\,E[C_{\rm joint}-C_{\rm choice}]$ w zrównoważonych rodzinach na tych samych replikach. Raportujemy macierz pomyłek i wynik każdej rodziny, RMSE i pokrycie parametrów oraz predykcję na nowych parach loterii. Zadanie przełączania reguł pozostaje odrębną analizą: poprawność obiektywna, dryf zależny od siły bodźca i wskaźnika przełączenia, bez wspólnego parametru wyceny.
+
+
+\subsection{Plan replikacji i kwalifikacji}
+Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedyncza próba ani krok. W pilotażu 200 replik na komórkę służy wyłącznie do oszacowania kosztu i wariancji sparowanego kontrastu $D$. Docelowa liczba replik to $\min(10000,\max(1000,\lceil s_{D,\mathrm{pilot}}^2/0{,}01^2\rceil))$ (dla $D\in[-1,1]$ daje konserwatywną kontrolę najgorszego przypadku). MCSE końcowe wynosi $100s_D/\sqrt{R}$ punktów procentowych; jeżeli docelowa precyzja 1 pp nie zostanie osiągnięta w budżecie CPU, raportujemy ograniczenie, bez selekcji korzystnych komórek. R ustala się przed finalnym zbiorem seedów. Niezależne korzenie NumPy SeedSequence: kalibracja 1101, rozwój 2202, pilotaż 3303, finalny 4404, z identyfikatorem artykułu i uporządkowanym identyfikatorem komórki/repliki w spawn key; osobne podstrumienie procesu, obserwacji, braków, estymacji i testu. Wspólne zdarzenia w parze oznaczają te same podstrumienie egzogeniczne, nie dodatkowe jednostki. Ustalamy manifest konfiguracji, wersje Python/NumPy/SciPy, SHA, wszystkie próby i awarie. Przy awarii obliczenia nie imputujemy wyniku korzystnego; dla klasyfikacji liczymy brak trafienia, a dla kontrastów ryzyka raportujemy brak oraz granice najgorszego przypadku i nie kwalifikujemy wadliwej komórki. Przed finalnymi obliczeniami wymagamy kwalifikacji generatora i niezależnej kontroli protokołu.
+
+\section{Pilotaż techniczny}
+Pilotaż generatora obejmował 200 replik dla każdej z pięciu rodzin po 512 prób. Kontrola rzędu i uwarunkowania projektu oraz porównanie dwóch obcięć szeregu przeszły w komórkach nominalnych. W teście rozwojowym modelu zerowego wspólne dopasowanie nie osiągnęło kryterium zbieżności w dziesięciu startach, więc kontrast odzysku rodzin pozostaje nieobliczony. Nie jest to niezależna walidacja generatora.
+
+Po poprawie obliczania logarytmu gęstości i kryterium zbieżności w niezależnym teście rozwojowym modelu zerowego obie metody osiągnęły stacjonarność dla dziesięciu startów. Niezależne rozwiązanie dyskretnego równania wstecznego z granicami pochłaniającymi sprawdzono w 81 punktach; maksymalny błąd prawdopodobieństwa względem rozwiązania analitycznego wyniósł $1{,}255\times10^{-5}$ (tolerancja 0,005). Wynik dotyczy badanej siatki, nie całej przestrzeni dopasowania. Pełny benchmark odzysku rodzin pozostaje niezakwalifikowany.
+
+W teście technicznym jednej repliki na rodzinę wykonano po dziesięć startów dla każdej kombinacji pięciu modeli konkurencyjnych i dwóch kanałów danych, łącznie 500 startów. Zbieżność osiągnięto w 435 przypadkach; nie przerwano replik w mianowniku. Algorytm wspólny poprawnie rozstrzygnął pięć z pięciu replik, algorytm wyborów jedną (cztery przypadki nierozstrzygnięte). Wykorzystano przyspieszenie szeregu do ośmiu składników, sprawdzając każdą zaakceptowaną estymatę względem 32 i 64 składników według pierwotnej tolerancji. Przebieg wymagał 241 sekund i został wznowiony po przerwach z zapisu po każdym starcie. Jest to test funkcjonalny, nie oszacowanie trafności populacyjnej; główny kontrast na 200 replikach w każdej rodzinie pozostaje niewykonany.
+
+\section{Granice wnioskowania}
+ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
+
+\section{Plan odtwarzalności}
+Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repozytorium projektu. Pełna kwalifikacja generatorów i analizy pozostaje w toku. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
+
+\printbibliography
+\end{document}

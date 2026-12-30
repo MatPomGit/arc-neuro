@@ -4,7 +4,7 @@
 
 Program utrzymuje **indeks powiązań**. Właściciel projektu `msc-*` lub istniejącego repozytorium odpowiada za hipotezy, protokoły, analizę, manuskrypt i wyniki. `app-*` dostarcza aplikacje, `lib-*` biblioteki. ARC nie kopiuje cudzych danych ani wewnętrznych metadanych. Puste rejestry oznaczają brak zatwierdzonych publicznych wpisów, **nie brak prowadzonych badań**.
 
-Katalog `manuscripts/` zawiera 77 nazwanych szkiców i koncepcji, z klasyfikacją w metadanych. Wpis projektu zewnętrznego do publicznego katalogu wymaga indywidualnej zgody, SHA-256 metadanych i rzeczywistej recenzji właściciela zgodnie z [polityką publikacji](docs/publication-policy.md). Dwa dodatkowe artefakty niewchodzące do puli prac nie są artykułami.
+Katalog `manuscripts/` zawiera 81 nazwanych szkiców i koncepcji, z klasyfikacją w metadanych. Wpis projektu zewnętrznego do publicznego katalogu wymaga indywidualnej zgody, SHA-256 metadanych i rzeczywistej recenzji właściciela zgodnie z [polityką publikacji](docs/publication-policy.md). Dwa dodatkowe artefakty niewchodzące do puli prac nie są artykułami.
 
 Każdy PR wymaga kontroli aktualnego HEAD i base SHA, proporcjonalnych testów, przeglądu technicznego i respektowania WIP. Szczegóły: [AGENTS.md](AGENTS.md), [procedura](.github/AGENT_WORKFLOW.md), [standard Issues](docs/issues.md). Niezależne review PR jest opcjonalne. Agent nie może zatwierdzić własnych badań, zmienić uprawnień ani uruchomić publikacji. Scalenie kodu nie oznacza zezwolenia na udostępnienie danych, uruchomienie Pages lub zgłoszenie manuskryptu.
 

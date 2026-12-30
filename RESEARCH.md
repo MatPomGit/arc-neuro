@@ -14,6 +14,17 @@ Manuskrypt, zamrożony protokół, prerejestracja, plan analiz, dane i rejestr d
 
 Syntetyczne dane i testy oprogramowania nie są dowodem empirycznej skuteczności metody u człowieka. Projekt badawczy spełnia własne wymogi etyczne, metodologiczne i prawne.
 
+## Psychiatria obliczeniowa: odrębne prospekty symulacyjne MSC-CP
+
+Cztery kandydatury na etapie IDEA_REVIEW, bez rekrutacji; wykonano częściowy pilotaż techniczny, bez finalnych symulacji i bez zamrożenia protokołów. Stanowią osobne pytania o identyfikowalność mechanizmów generatywnych; nie zastępują ani nie zmieniają istniejących projektów, ich protokołów czy danych.
+
+- [MSC-CP-P01](manuscripts/MSC-CP-P01/article.yaml): Dynamika samoregulacji w ADHD: identyfikowalność amplitudy zakłócenia i tempa powrotu do celu.
+- [MSC-CP-P02](manuscripts/MSC-CP-P02/article.yaml): Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania.
+- [MSC-CP-P03](manuscripts/MSC-CP-P03/article.yaml): Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej.
+- [MSC-CP-P04](manuscripts/MSC-CP-P04/article.yaml): Obliczeniowy model regulacji emocji wspomaganej przez AI: ulga, uczenie się i zastępowanie samodzielnych strategii.
+
+Każda praca wymaga audytu literatury i odrębności (T01), formalizacji modelu, konkurentów, estymandu oraz protokołu ADEMP, pilotażu w Pythonie, niezależnych seedów, oceny odzysku parametrów i modeli oraz niepewności Monte Carlo. Wyniki syntetyczne nie są kliniczną walidacją mechanizmu. Nie zmieniono dotychczasowych kart źródłowych ani formalnych rejestrów publikacji.
+
 ## Program MSC-PAIN
 
 [Program P01–P10](docs/arc-pain/PROGRAM.md) opisuje aktualny zakres i rozdzielenie dziesięciu lokalnych manuskryptów. Stan realizacji i dowody są w indywidualnych plikach article.yaml (roadmap, evidence), a status publikacji w publication.record. Nie jest to wpis do zatwierdzonego publicznego portfolio ani zgoda na rekrutację lub publikację.

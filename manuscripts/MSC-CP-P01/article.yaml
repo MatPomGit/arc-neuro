@@ -1,0 +1,164 @@
+schema_version: 1
+metadata:
+  id: MSC-CP-P01
+  title: 'Dynamika samoregulacji w ADHD: identyfikowalność amplitudy zakłócenia i tempa powrotu do celu'
+  area: ndd
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CP-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CP-P01/article.yaml
+  schema_version: 3
+overview: |-
+  # MSC-CP-P01
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+  Dynamika samoregulacji w ADHD: identyfikowalność amplitudy zakłócenia i tempa powrotu do celu
+
+  Self-regulation dynamics in ADHD: Identifiability of perturbation magnitude and recovery rate
+
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.4, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+
+  [Manuskrypt](main.tex) · [Bibliografia](references.bib)
+
+  Powiązane prace: [MSC-ADHD-P01](../MSC-ADHD-P01/article.yaml), [MSC-ADHD-P07](../MSC-ADHD-P07/article.yaml), [MSC-ADHD-P08](../MSC-ADHD-P08/article.yaml), [MSC-ADHD-P09](../MSC-ADHD-P09/article.yaml), [MSC-ADHD-P10](../MSC-ADHD-P10/article.yaml).
+
+  ADHD-P01 zachowuje badanie kliniczne gry i pomiar recovery; P07 dobór strategii, P08 transfer, P09–P10 metody pomiaru i cenzorowanie. Nowy artykuł bada wyłącznie rozróżnialność mechanizmów generujących trajektorię, nie skuteczność interwencji ani wybór miary klinicznej.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CP-P01
+    study_type: simulation
+    research_question: Czy sekwencje poprawności i czasu reakcji po kontrolowanym przełączeniu reguły pozwalają odróżnić dużą amplitudę zakłócenia od wolnego powrotu do regulacji, także przy podobnym czasie przekroczenia progu?
+    hypotheses:
+    - id: H1
+      statement: W scenariuszach o tej samej latencji progowej pełna trajektoria, przy ustalonej skali obserwacji, umożliwi rozróżnienie amplitudy i tempa lepiej niż sam czas powrotu; silny szum i braki mogą znieść tę przewagę.
+      status: proposed
+    design:
+      type: Dwa prototypy o T*=4, 8, 16 s, δ=0,2, A=0,4 lub 0,8, k=log(A/δ)/T*; pomiary do 2T*, Δ=0,25/0,5/1 s; zakłócenia procesu, szum RT, losowe i zależne braki, niezależna kalibracja obu reguł. Rodziny zerowa, pojedynczy parametr, oba i generator poza rodziną.
+      unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
+      population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
+      sample_size: 200 replik pilotażowych na komórkę; finalnie R z wariancji sparowanego kontrastu, min. 1000, maks. 10000, cel MCSE ≤1 pp; liczba nie świadczy o mocy klinicznej.
+    outcomes:
+      primary:
+        name: 'Sparowana różnica trafnej klasyfikacji prototypów: pełne obserwacje minus próg'
+        unit: punkty procentowe
+        definition: Różnica prawdopodobieństw prawidłowej klasyfikacji dwóch sparowanych generatorów o jednakowym deterministycznym czasie progowym, pełne dane minus estymowany próg; 100 razy średnia różnic wskaźników poprawności na niezależnych epizodach; remisy i awarie jako brak trafienia.
+      secondary:
+      - Błąd i pokrycie identyfikowalnych parametrów (jeżeli dotyczy).
+      - Trafność predykcji, nieestymowalność, negatywne scenariusze i niepewność Monte Carlo.
+    analysis:
+      methods:
+      - Dopasowanie modeli stanu metodą maksymalnej wiarygodności lub filtrowania; rozdzielone seedy i scenariusze, macierz pomyłek, błąd odzysku parametrów, pokrycie, log-loss na odłożonych trajektoriach i MCSE. Wykluczyć przeciek z przyszłości.
+      - Rozdzielić kalibrację, rozwój i finalne scenariusze oraz seedy. Zapisać model zerowy, konkurenta, przypadek redukcji i generator poza rodziną. Nie usuwać nieudanych dopasowań z mianownika odzysku.
+      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie. E1.1: jawne komórki podstawowe, seedy i warunki redukcji w main.tex; przed finalnym zbiorem zamrożenie po T03, niezależnej kontroli T04 i kwalifikacji kosztu.'
+  description: |-
+    ## Pytanie i zakres
+
+    Czy sekwencje poprawności i czasu reakcji po kontrolowanym przełączeniu reguły pozwalają odróżnić dużą amplitudę zakłócenia od wolnego powrotu do regulacji, także przy podobnym czasie przekroczenia progu?
+
+    ADHD-P01 zachowuje badanie kliniczne gry i pomiar recovery; P07 dobór strategii, P08 transfer, P09–P10 metody pomiaru i cenzorowanie. Nowy artykuł bada wyłącznie rozróżnialność mechanizmów generujących trajektorię, nie skuteczność interwencji ani wybór miary klinicznej.
+
+    ## Model i symulacja
+
+    Monte Carlo: jawna zmiana reguły A↔B, kalibracja obu reguł, zróżnicowane amplitudy, szybkości, szum, częstotliwość prób, długość okna i braki; pary o wyrównanym czasie progowym, model zerowy oraz jeden i dwa wolne parametry.
+
+    Dopasowanie modeli stanu metodą maksymalnej wiarygodności lub filtrowania; rozdzielone seedy i scenariusze, macierz pomyłek, błąd odzysku parametrów, pokrycie, log-loss na odłożonych trajektoriach i MCSE. Wykluczyć przeciek z przyszłości.
+
+    Równania, założenia i ograniczenia: [main.tex](main.tex). Bez rekrutacji, danych empirycznych, aparatury lub zależności od uruchomienia istniejących projektów. Nie zastępuje źródłowych protokołów. Powiązania: [MSC-ADHD-P01](../MSC-ADHD-P01/article.yaml), [MSC-ADHD-P07](../MSC-ADHD-P07/article.yaml), [MSC-ADHD-P08](../MSC-ADHD-P08/article.yaml), [MSC-ADHD-P09](../MSC-ADHD-P09/article.yaml), [MSC-ADHD-P10](../MSC-ADHD-P10/article.yaml).
+
+    ## Wkład i ograniczenia
+
+    Koncepcja nie deklaruje bezwzględnej nowości ani wyników. Osiągalna prawda syntetyczna nie potwierdza mechanizmu u człowieka.
+
+    ### Macierz źródeł i decyzja T01 (2026-12-30)
+
+    Zakres: ukierunkowane wyszukiwanie 2026-12-30, publikacje i preprinty, w tym nowsze precedensy. Źródła lokalne: HEAD 7b10700d8b8e9924d0f6930ca23e2e0e89d02795, PR #243. Bez pełnego przeglądu systematycznego; niedostępność pełnych tekstów oznaczono przy źródłach.
+
+    - Karalunas i Huang-Pollock (2013), [DOI](https://doi.org/10.1007/s10802-013-9715-2), abstrakt: rozkład RT i funkcje wykonawcze, różnice dryfu. Nie estymuje pary amplituda i wygaszanie po przełączeniu. Dostęp do sekcji pełnego tekstu był ograniczony.
+    - Kofler i in. (2013), [DOI](https://doi.org/10.1016/j.cpr.2013.06.001), highlights i abstrakt: zmienność RT nie jest swoista dla ADHD.
+    - Hlutkowsky i in. (2026), [DOI](https://doi.org/10.1017/S135561772510180X), pełny tekst PMC12888083, Discussion: w badaniu dzieci z i bez ADHD koszt przełączenia obejmował dryf i czas niedecyzyjny; interakcja ADHD × Switch nie potwierdziła swoistego deficytu. To bezpośredni komparator, nie dowód dla A ani k.
+    - Wilson i Collins (2019), [DOI](https://doi.org/10.7554/eLife.49547), sekcje o odzysku parametrów i porównaniu modeli (spis treści i dostępny fragment); Morris i in. (2019), [DOI](https://doi.org/10.1002/sim.8086), abstrakt i dostępny fragment metodyczny: ADEMP, raportowanie prawdy generatora i niepewności Monte Carlo.
+
+    Wkład: wyznaczyć granice rozróżnienia amplitudy od wygaszania przy wyrównanej latencji progowej. Nie powtarzać pomiaru zgodności P09 ani CIF P10; P01 bada kliniczną interwencję, P07–P08 strategię i transfer. Karty źródłowe odczytano na SHA audytu. Hipoteza mechanizmu jest transdiagnostyczna; ADHD jest kontekstem motywującym, nie wykazaną swoistością.
+
+    Wykonalność: wysoka (CPU, NumPy/SciPy, model stanu). T02: ustalić czasy obserwacji niezależne od latentnego stanu, kalibrację b_j i m_j, co najmniej dwa odrębne czasy po perturbacji i obserwacje bazowe; dla bezszumowego modelu dodatnie x w dwóch czasach dają k z nachylenia log x. Przy jednym progu identyfikowalność strukturalna jest niemożliwa. Porównać pełne trajektorie z progiem estymowanym wyłącznie z tych samych obserwacji (nie korzystać z latentnej prawdy), dopasować także ogólny spadek dryfu, zmianę czasu niedecyzyjnego, lapses i niemonotoniczne wygaszanie. Ustalić kryteria rozróżnienia i zrównoważone klasy, raportować błędy A/k, pokrycie i MCSE. Powtórzyć test pod niezależną kalibracją i rozkładami braków.
+
+    Decyzja naukowa GO wyłącznie do T02, z zastrzeżeniem sprawdzenia pełnych tekstów dla szczegółowych twierdzeń przed zamrożeniem. Bez uznania swoistości ADHD, bez potwierdzenia publikowalności czy wyników.
+
+    ### E1.1 / T02 (2026-12-30)
+
+    Próg wyłącznie z obserwacji. Docelowy kontrast prototypów, dodatkowo estymacja A/k. Kryterium T03: poprawne granice OU, bezszumowa identyfikacja, brak przecieku prawdy latentnej, stabilność kwadratury i replay.
+
+    Pełna operacjonalizacja ADEMP, równania, przestrzeń parametrów, estymand, sposób pomiaru, komórki kontrolne, seedy i plan MCSE: [main.tex](main.tex). Zakresy robocze, nie zamrożony protokół. Kontrole algebraiczne wykonano na wersji bazowej ab13a3f745f3c02c262444704d5d5335a13b6da1 i przygotowanym projekcie E1.1 w Pythonie/NumPy/SciPy; nie przeprowadzono Monte Carlo.
+  provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |-
+    # ROADMAP — MSC-CP-P01
+
+    | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt literatury, wykonalności i odrębności od MSC-ADHD-P01, MSC-ADHD-P07, MSC-ADHD-P08, MSC-ADHD-P09, MSC-ADHD-P10 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; E1.2.2 [odzysk](results/recovery.json): 200/200 dopasowań A/k zakończonych, 56 granicznych; RMSE A=0,576, k=0,298 s^-1, obciążenie 0,268 i 0,098. 144/200 dostępnych przedziałów Wald, pokrycie 144/200 dla A i 140/200 dla k z brakami w mianowniku. Zerowa amplituda nie identyfikuje k tylko przy sigma=0; wariancja OU przy szumie zależy od k. Odzysk ilościowy wymaga REVISE, pomimo technicznej zbieżności; pozostała siatka i kalibracja przedziałów. |
+    | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
+    | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
+    | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
+
+    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: checkout d5afec970a9551c1b4c6fb2c887398fe7165282a, python scripts/cp_recovery.py 1 --n 200 --output build/cp-p01-replay.json (utworzyć build; nie nadpisywać dowodu historycznego); kontrole: python -m unittest discover -s manuscripts/MSC-CP-P01/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+    public_summary: null
+  strategy: 'Kandydat: Computational Psychiatry lub czasopismo z psychologii matematycznej, zależnie od udokumentowanego wkładu. Dopasowanie, wymogi, punktację, kwartyla, APC i ścieżkę bez opłat sprawdzić w T06; nie ustalono miejsca zgłoszenia.'
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |-
+  ## 0.1.0 — 2026-12-30
+
+  Utworzono samodzielny prospekt symulacyjny oraz plan badań. Brak wykonanych obliczeń i zmian w powiązanych artykułach.
+
+  ## 0.1.1 — 2026-12-30
+
+  Audyt E1.0: GO. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.
+
+  ## 0.2.0 — 2026-12-30
+
+  Projekt E1.1: formalizacja generatorów, estymandu, scenariuszy, kwalifikacja do T03, bez wyników i zamrożenia.
+
+  ## 0.2.1 — 2026-12-30
+
+  E1.2: częściowa implementacja i pilotaż techniczny, T03 IN_PROGRESS; formalny protokół, stan dowodów i publikacji bez zmian.
+
+  ## 0.2.2 — 2026-12-30
+
+  E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.
+
+  ## 0.2.3 — 2026-12-30
+
+  E1.2.2: diagnostyka odzysku i informacyjności; T03 IN_PROGRESS, T04 BLOCKED. Zachowano formalne rekordy i dotychczasowe dowody.
+
+  ## 0.2.4 — 2026-12-30
+
+  E4.1: przypięto SHA historycznego replay po zmianie współdzielonego runnera; wyniki i model bez zmian. T03 IN_PROGRESS, T04 BLOCKED.

@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
+\geometry{margin=27mm}
+\usepackage[hidelinks]{hyperref}
+\title{Obliczeniowy model regulacji emocji wspomaganej przez AI: ulga, uczenie się i zastępowanie samodzielnych strategii}
+\author{Mateusz Pomianek}
+\date{Projekt badania, wersja 0.2.4, 30 grudnia 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textit{Computational modelling of AI-mediated emotional regulation: Relief, learning and substitution of autonomous strategies}
+\end{center}
+\begin{abstract}
+W jakich warunkach doraźne wsparcie emocjonalne generowane przez AI prowadzi do poprawy samodzielnej regulacji, jej zastępowania lub wyłącznie pozornej zależności wskutek selektywnego sięgania po wsparcie? Praca proponuje niezależny eksperyment symulacyjny. Generatory transferu i zastępowania mogą dawać podobną natychmiastową ulgę, lecz odmienne umiejętności w niezależnej próbie bez wsparcia; sama selekcja może tworzyć podobną obserwacyjną zależność bez efektu pomocy na umiejętność. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Wykonano nominalny pilotaż techniczny; badanie nie ma finalnych wyników ani danych uczestników.
+\end{abstract}
+\section{Wprowadzenie}
+Psychiatria obliczeniowa łączy modele teorii i analizy danych w celu wyjaśniania mechanizmów funkcjonowania psychicznego \parencite{huys2016}. Koncepcja odciążania poznawczego opisuje korzystanie z zasobów zewnętrznych \parencite{risko2016}; elastyczność regulacyjna zależy od relacji między osobą, sytuacją i strategią \parencite{bonanno2013}. Przeniesienie odciążania na regulację emocji jest hipotezą modelu, a nie wykazanym skutkiem korzystania z agentów AI.
+
+W badaniu \textcite{wang2026} podobna doraźna ulga po dwóch stylach odpowiedzi współwystępowała z różnicami w późniejszym zadaniu bez AI. Był to krótkotrwały eksperyment, nie dowód trwałej zależności. W preprincie \textcite{fang2025} dobrowolny czas korzystania wiązał się z mniej korzystnymi wynikami psychospołecznymi, lecz nie był randomizowany. Model rozdziela zatem transfer uczenia, zastępowanie samodzielnych strategii i selekcję użytkowania.
+
+\section{Cel i hipoteza}
+W jakich warunkach doraźne wsparcie emocjonalne generowane przez AI prowadzi do poprawy samodzielnej regulacji, jej zastępowania lub wyłącznie pozornej zależności wskutek selektywnego sięgania po wsparcie?
+
+Generatory transferu i zastępowania mogą dawać podobną natychmiastową ulgę, lecz odmienne umiejętności w niezależnej próbie bez wsparcia; sama selekcja może tworzyć podobną obserwacyjną zależność bez efektu pomocy na umiejętność.
+
+\section{Kandydacki model generatywny}
+Niech $s_t\in[0,1]$ oznacza umiejętność samodzielnej regulacji przed zdarzeniem, $z_t\geq0$ egzogeniczne obciążenie, $a_t\in\{0,1\}$ użycie pomocy i $I_t$ jej dostępność. W modelu obserwacyjnym
+\[
+P(a_t=1\mid I_t=1)=\operatorname{logit}^{-1}(\eta_0+\eta_z z_t-\eta_s s_t),
+\qquad a_t=0\text{ gdy }I_t=0.
+\]
+Prawdopodobieństwo skutecznego poradzenia sobie w zdarzeniu wynosi
+\[
+P(Y_t=1)=\operatorname{logit}^{-1}(b_0+b_s s_t-b_z z_t+\omega a_t).
+\]
+Stan umiejętności aktualizuje się w czasie zdarzeń:
+\[
+s_{t+1}=\operatorname{clip}_{[0,1]}\{(1-\phi)s_t+
+\alpha(1-a_t)Y_t(1-s_t)+\tau a_tY_t(1-s_t)-\kappa a_ts_t\}.
+\]
+$\omega$ opisuje doraźną pomoc, $\tau$ transfer uczenia, $\kappa$ zastępowanie, $\phi$ zapominanie i $\alpha$ uczenie samodzielne. Parametry są bezwymiarowe na zdarzenie. W generatorze czystej selekcji aktualizacja jest niezależna od faktycznego $a_t$ i opiera się na odrębnej, wspólnej potencjalnej okazji uczenia bez wsparcia; nie uzyskuje się jej przez samą równość $\tau=\alpha$ gdy $Y_t$ zależy od pomocy. W pozostałych generatorach testujemy $\tau>0$ i $\kappa>0$ oddzielnie oraz w mieszance. Porównanie wymaga próby bez wsparcia w tym samym środowisku po okresie treningowym.
+
+\section{Plan eksperymentu symulacyjnego}
+Agentowa symulacja zdarzeń stresowych i decyzji o wyborze wsparcia; pięć rodzin generatorów: transfer, zastępowanie, utrata praktyki, mieszanka transferu i zastępowania oraz selekcja bez wpływu na umiejętność; cztery polityki: brak, stała dostępność, losowa dostępność i dostępność warunkowa. Wspólne losowe stresory i próby bez wsparcia; kontrast decyzji obserwacyjnej i kontrolowanej dostępności. Kandydackie wartości parametrów podano poniżej; wymagają kwalifikacji pilotażowej. Nie będą traktowane jako estymaty kliniczne.
+
+\subsection{Estymand i analiza}
+Główny wynik: Różnica prawdopodobieństwa poprawnego samodzielnego poradzenia sobie w syntetycznej próbie bez wsparcia po wspólnej ekspozycji polityk (punkty procentowe). Sparowane rollouty na wspólnych egzogenicznych zdarzeniach; odrębnie prawdopodobieństwo samodzielnego sukcesu, bieżąca ulga i częstość korzystania. Symulacja heterogeniczności, braków i odroczonych prób; analiza wrażliwości i MCSE. Nie optymalizować klinicznego zalecenia.
+
+Projekt zostanie opisany według ADEMP \parencite{morris2019}. Parametry i rodziny modeli należy odzyskiwać na niezależnych danych syntetycznych \parencite{wilson2019}. Próby o nieustalonym wyniku, awarie optymalizacji i brak identyfikacji będą raportowane. Docelową precyzję Monte Carlo ustalimy przed zbiorem finalnym. Nie użyjemy seedów rozwojowych do potwierdzenia hipotezy.
+
+\subsection{Projekt kontrfaktyczny (ADEMP)}
+Każda replika jest jedną osobą syntetyczną z $s_0\sim\mathrm{Beta}(3,3)$, 40 zdarzeniami treningowymi, $z_t\sim\mathrm{Gamma}(2,0{,}5)$ (kształt, skala) i niezależną próbą bez wsparcia po treningu. Polityki dostępności: $\pi_0:I_t=0$, $\pi_1:I_t=1$, $\pi_R:I_t\sim\mathrm{Bernoulli}(0{,}5)$ oraz $\pi_Z:I_t=\mathbf{1}(z_t\ge1)$. Dostępność nie oznacza użycia; losowanie $a_t$ odbywa się według modelu obserwacji. Ta sama replika ma wspólne $s_0$, wszystkie $z_t$, uniformy dla dostępności, użycia, sukcesu i testu w każdej polityce. Użycie odnotowujemy przed wynikiem i aktualizacją stanu; nie dopasowujemy polityki do przyszłego wyniku. Nie stosujemy API modeli językowych.
+ 
+Punkt odniesienia: $b_0=-0{,}5$, $b_s=3$, $b_z=1$, $\eta_0=-0{,}5$, $\eta_z=1$, $\eta_s=1{,}5$, $\omega=1$, $\alpha=0{,}08$, $\phi=0{,}02$. Rodzina transferu ma $\tau=0{,}16,\kappa=0$; zastępowanie jawne $\tau=0,\kappa=0{,}04$; utrata praktyki $\tau=\kappa=0$; mieszanka $\tau=0{,}16,\kappa=0{,}04$. W generatorze czystej selekcji każda polityka aktualizuje stan według $s'=(1-\phi)s+\alpha Y^0(1-s)$ (z ograniczeniem do $[0,1]$), gdzie $Y^0$ jest potencjalnym sukcesem bez pomocy przy tym samym uniformie; $a$ nie wpływa na stan, lecz może zwiększać bieżący sukces przez $\omega$. Czysta selekcja stanowi jednocześnie generator neutralny dla umiejętności; neutralność efektu na stan jest zatem strukturalna i dokładna dla tej samej ścieżki egzogenicznej, nawet gdy użycie i bieżący sukces się różnią. Transfer jako dodatnia ścieżka $\tau$ nie gwarantuje dodatniego efektu całej polityki. Wspólne $\omega$ zapewnia równy bezpośredni wpływ pomocy na logit sukcesu przy tym samym stanie i stresie, nie równość uśrednionej ulgi po rozbieżnych trajektoriach.
+ 
+Czułość: $\omega\in\{0,0{,}5,1,2\}$, $\alpha,\tau\in\{0,0{,}04,0{,}08,0{,}16\}$, $\kappa\in\{0,0{,}02,0{,}04,0{,}08\}$, $\phi\in\{0,0{,}02,0{,}05\}$, $\eta_s\in\{0,1{,}5,3\}$, długość 20/40/80 zdarzeń. Zmiana jednego czynnika lub z góry określonych interakcji $\tau\times\kappa$ i $\eta_s\times\omega$; dodatkowo wspólna ukryta podatność na stres (normalny efekt losowy w logitach użycia i sukcesu) oraz test po 10 dalszych zdarzeniach bez AI, jawnie odrębny od próby natychmiastowej. Są to scenariusze inżynieryjne, nie parametry kliniczne.
+ 
+Po treningu losujemy jeden nowy $z^\star$ niezależny od treningu, wspólny dla obu polityk, i wymuszamy $I=a=0$. Estymand ITT w generatorze to $100\,E[p(s_{40}^{\pi_1},z^\star,0)-p(s_{40}^{\pi_0},z^\star,0)]$. Średnia warunkowych prawdopodobieństw usuwa dodatkowy szum Bernoulliego; jako kontrolę raportujemy sparowaną różnicę sukcesów z tym samym uniformem. Próba nie aktualizuje umiejętności przed odczytem. T03: przy tym samym $Y^0$, $z$ i stanie wymagamy zgodności stanu w czystej selekcji do $10^{-12}$, w każdym kroku $s\in[0,1]$ i $a=0$ gdy $I=0$. Osobno raportujemy różnicę bieżącej skuteczności, udział użycia, stan latentny (tylko odniesienie generatora), kontrasty $\pi_R,\pi_Z$ oraz naiwne powiązanie użycia z sukcesem w próbie bez pomocy. W czystej selekcji efekt ITT na samodzielny sukces jest dokładnie zero; obserwacyjny związek nie musi być zerowy. W analizie dodatkowej klasyfikację rodzin testujemy na obserwowalnych ścieżkach i próbach bez AI, nie traktując $s$ jako obserwacji.
+
+
+\subsection{Plan replikacji i kwalifikacji}
+Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedyncza próba ani krok. W pilotażu 200 replik na komórkę służy wyłącznie do oszacowania kosztu i wariancji sparowanego kontrastu $D$. Docelowa liczba replik to $\min(10000,\max(1000,\lceil s_{D,\mathrm{pilot}}^2/0{,}01^2\rceil))$ (dla $D\in[-1,1]$ daje konserwatywną kontrolę najgorszego przypadku). MCSE końcowe wynosi $100s_D/\sqrt{R}$ punktów procentowych; jeżeli docelowa precyzja 1 pp nie zostanie osiągnięta w budżecie CPU, raportujemy ograniczenie, bez selekcji korzystnych komórek. R ustala się przed finalnym zbiorem seedów. Niezależne korzenie NumPy SeedSequence: kalibracja 1101, rozwój 2202, pilotaż 3303, finalny 4404, z identyfikatorem artykułu i uporządkowanym identyfikatorem komórki/repliki w spawn key; osobne podstrumienie procesu, obserwacji, braków, estymacji i testu. Wspólne zdarzenia w parze oznaczają te same podstrumienie egzogeniczne, nie dodatkowe jednostki. Ustalamy manifest konfiguracji, wersje Python/NumPy/SciPy, SHA, wszystkie próby i awarie. Przy awarii obliczenia nie imputujemy wyniku korzystnego; dla klasyfikacji liczymy brak trafienia, a dla kontrastów ryzyka raportujemy brak oraz granice najgorszego przypadku i nie kwalifikujemy wadliwej komórki. Przed finalnymi obliczeniami wymagamy kwalifikacji generatora i niezależnej kontroli protokołu.
+
+\section{Pilotaż techniczny}
+Pilotaż 200 syntetycznych osób na rodzinę dał dla polityki stałej dostępności względem jej braku różnice prawdopodobieństwa samodzielnego sukcesu: transfer 6,60 pp, zastępowanie $-22{,}37$ pp, utrata praktyki $-8{,}87$ pp, mieszanka $-0{,}07$ pp i selekcja 0 pp. Są to diagnostyczne wyniki z założonych parametrów, nie estymaty efektów rzeczywistego AI.
+
+Rozszerzony pilotaż obejmował 115 komórek po 200 syntetycznych osób oraz próbę po dziesięciu dodatkowych zdarzeniach bez AI. Generator selekcji zachował dokładnie zerowy efekt polityki na umiejętność we wszystkich komórkach. Eksploracyjny klasyfikator najbliższych centroidów, uczony na niezależnych syntetycznych ścieżkach i wykorzystujący wyłącznie dziewięć obserwowalnych cech, osiągnął trafność 28,8\% przy pięciu równolicznych klasach (szansa 20\%). Nie wykazano dostatecznej odzyskiwalności rodzin. Heterogeniczność o odchyleniu 0,5 pozostaje założeniem inżynieryjnym.
+
+Przy klasyfikacji indywidualnej na podstawie obserwowalnych cech trafność w niezależnych próbach wyniosła 29,4\% bez braków, 29,0\% przy MCAR 10\%, 26,2\% przy MCAR 30\% oraz 26,9\% przy zależności braków od wyniku próby. W odrębnym benchmarku kohort 40 syntetycznych osób (20 na ramię dostępności) trafność wyniosła 70,2\% dla 1000 testowych kohort, przy niezależnym zbiorze rozwojowym 500 kohort. Wykorzystano obserwowane sukcesy i użycie, nie latentne parametry. Jednostki analizy są różne, więc wartości nie stanowią sparowanego porównania klasyfikatorów. Model braków cech nie zastępuje modelu braków zdarzeń.
+
+\section{Granice wnioskowania}
+AR-P16 zachowuje randomizowany eksperyment frustracji i adaptacji trudności, AR-P24 ośmiotygodniowe obserwacje dzienniczkowe. Nowy artykuł jest niezależnym kontrfaktycznym badaniem generatywnym warunków transferu, substytucji i selekcji; nie jest dowodem zależności od realnego AI. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
+
+\section{Plan odtwarzalności}
+Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repozytorium projektu. Pełna kwalifikacja generatorów i analizy pozostaje w toku. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
+
+\printbibliography
+\end{document}

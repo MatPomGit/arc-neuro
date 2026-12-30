@@ -1,0 +1,164 @@
+schema_version: 1
+metadata:
+  id: MSC-CP-P02
+  title: 'Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania'
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CP-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CP-P02/article.yaml
+  schema_version: 3
+overview: |-
+  # MSC-CP-P02
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+  Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania
+
+  Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation
+
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.4, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+
+  [Manuskrypt](main.tex) · [Bibliografia](references.bib)
+
+  Powiązane prace: [MSC-ANX-P01](../MSC-ANX-P01/article.yaml), [MSC-PAIN-P02](../MSC-PAIN-P02/article.yaml).
+
+  ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CP-P02
+    study_type: simulation
+    research_question: Czy wspólne modelowanie czasu decyzji i wyborów (trafności tylko w odrębnym zadaniu przełączania) przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności?
+    hypotheses:
+    - id: H1
+      statement: Pełne dane o wyborze i czasie reakcji przy skrzyżowanych warunkach informacyjnych poprawią odzyskiwanie rodzin względem samych wyborów; współliniowość i dowolna skala dyfuzji spowodują nieidentyfikowalność.
+      status: proposed
+    design:
+      type: Pełny zbiór wykonalnych loterii m±s z prawdopodobieństwem górnej wypłaty w przedziale 0,5±w; m ∈ {-1,0,1}, s ∈ {0,5;1}, w ∈ {0;0,15;0,3}. Skrzyżowane porównania, odwrócone strony, instrukcje i cue; 128, 512 lub 2048 prób. Pięć rodzin null, granica, wartościowanie, obie, punkt startowy; osobne zadanie przełączania i generator poza rodziną.
+      unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
+      population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
+      sample_size: 200 replik pilotażowych na komórkę; finalnie R z wariancji sparowanego kontrastu, min. 1000, maks. 10000, cel MCSE ≤1 pp; liczba nie świadczy o mocy klinicznej.
+    outcomes:
+      primary:
+        name: 'Sparowana różnica odzysku rodziny: wybór i RT minus wybór'
+        unit: punkty procentowe
+        definition: 100 razy średnia sparowanej różnicy wskaźników poprawnego odzyskania rodziny generatora (wspólne wybory i RT minus same kategorie wyboru z timeout); remis, awaria i nierozstrzygnięcie jako brak trafienia. Równa waga pięciu rodzin w głównej analizie.
+      secondary:
+      - Błąd i pokrycie identyfikowalnych parametrów (jeżeli dotyczy).
+      - Trafność predykcji, nieestymowalność, negatywne scenariusze i niepewność Monte Carlo.
+    analysis:
+      methods:
+      - Model dyfuzyjny z ustaloną skalą szumu; symulacja czasu pierwszego przejścia, wspólne dopasowanie wyboru i RT, hierarchia dopiero po odzysku prostych parametrów. Osobne oceny ryzyka i niejednoznaczności, scenariusz poza rodziną, MCSE i pokrycie.
+      - Rozdzielić kalibrację, rozwój i finalne scenariusze oraz seedy. Zapisać model zerowy, konkurenta, przypadek redukcji i generator poza rodziną. Nie usuwać nieudanych dopasowań z mianownika odzysku.
+      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie. E1.1: jawne komórki podstawowe, seedy i warunki redukcji w main.tex; przed finalnym zbiorem zamrożenie po T03, niezależnej kontroli T04 i kwalifikacji kosztu.'
+  description: |-
+    ## Pytanie i zakres
+
+    Czy wspólne modelowanie trafności, czasu decyzji i wyborów przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności?
+
+    ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn.
+
+    ## Model i symulacja
+
+    Syntetyczne zadania dwualternatywne: przełączanie reguły oraz odrębne zadanie wyboru, krzyżujące oczekiwaną wartość, ryzyko, szerokość przedziału prawdopodobieństwa i warunek instrukcji szybkość–dokładność. Rodziny: próg, dryf/wycena, obie, null; pominięty generator z lapses.
+
+    Model dyfuzyjny z ustaloną skalą szumu; symulacja czasu pierwszego przejścia, wspólne dopasowanie wyboru i RT, hierarchia dopiero po odzysku prostych parametrów. Osobne oceny ryzyka i niejednoznaczności, scenariusz poza rodziną, MCSE i pokrycie.
+
+    Równania, założenia i ograniczenia: [main.tex](main.tex). Bez rekrutacji, danych empirycznych, aparatury lub zależności od uruchomienia istniejących projektów. Nie zastępuje źródłowych protokołów. Powiązania: [MSC-ANX-P01](../MSC-ANX-P01/article.yaml), [MSC-PAIN-P02](../MSC-PAIN-P02/article.yaml).
+
+    ## Wkład i ograniczenia
+
+    Koncepcja nie deklaruje bezwzględnej nowości ani wyników. Osiągalna prawda syntetyczna nie potwierdza mechanizmu u człowieka.
+
+    ### Macierz źródeł i decyzja T01 (2026-12-30)
+
+    Zakres: ukierunkowane wyszukiwanie 2026-12-30, publikacje i preprinty, w tym nowsze precedensy. Źródła lokalne: HEAD 7b10700d8b8e9924d0f6930ca23e2e0e89d02795, PR #243. Bez pełnego przeglądu systematycznego; niedostępność pełnych tekstów oznaczono przy źródłach.
+
+    - Brown, Price i Dombrovski (2023), [DOI](https://doi.org/10.3758/s13415-023-01080-w), pełny tekst PMC10475148, Choice models of decisions from description and findings in anxiety: odrębne składniki ryzyka, niejednoznaczności i straty; rozróżnienie opisowych oraz generatywnych modeli. Luka wskazana w 2023 nie jest dowodem braku późniejszych badań.
+    - Ozturk i in. (2024), [DOI](https://doi.org/10.1016/j.bpsgos.2023.07.005), abstrakt Methods/Results: w percepcji zagrożenia lęk wiązał się z punktem startowym, nie z efektywnością akumulacji. Konkurent nie może być pominięty. Pełny tekst do sprawdzenia przed zamrożeniem.
+    - Smith, Ebert i Broman-Fulks (2016), [DOI](https://doi.org/10.1016/j.paid.2016.02.018), abstrakt: związek lęku z podejmowaniem ryzyka zależny od niejednoznaczności. Nie dowodzi rozróżnialności parametrów dyfuzji.
+    - Wilson i Collins (2019), [DOI](https://doi.org/10.7554/eLife.49547) oraz Morris i in. (2019), [DOI](https://doi.org/10.1002/sim.8086): dostępne fragmenty i abstrakty uzasadniają odzysk rodzin i ADEMP.
+
+    Wkład: projekt zadania, który rozdziela ostrożność (granica) i preferencję (dryf) z uwzględnieniem punktu startowego; określa, kiedy same wybory są niewystarczające. ANX-P01 testuje związek GAD-7 z kosztem przełączenia, PAIN-P02 rozróżnia cztery motywy kosztów. Nowy artykuł bada proces decyzyjny w czasie. Bez klinicznej atrybucji parametrów i bez uczenia w zadaniu decyzji z opisu.
+
+    Wykonalność: średnia/wysoka, największy koszt to dopasowanie rozkładu czasu pierwszego przejścia. T02: zdefiniować rzeczywiste loterie umożliwiające rozdzielenie wartości, ryzyka, kontrastu niejednoznaczności oraz niepewności całej próby; sprawdzić rangę macierzy projektu i wykonalność kombinacji. Dla symetrycznych granic ±a, jednostkowej dyfuzji i startu 0 prawdopodobieństwo górnej granicy wynosi logistic(2av); wybory same identyfikują iloczyn w pojedynczym warunku. RT dodaje informację, lecz nie gwarantuje identyfikowalności. Włączyć punkt startowy, zmienny czas niedecyzyjny, lapses i błędną specyfikację użyteczności jako konkurentów; sprawdzić dokładność generatora pierwszego przejścia oraz obciążenie dyskretyzacji. Główna ocena na wyborach ekonomicznych (nie mają obiektywnej poprawności); zadanie przełączania jako odrębny komparator, nie wspólny latentny parametr bez dowodu. Liczba prób/seedy z pilotażu i MCSE.
+
+    Decyzja naukowa GO do T02, nie do finalnych symulacji. Model odzyskiwania musi przejść próbę konkurenta z uprzedzeniem punktu startowego.
+
+    ### E1.1 / T02 (2026-12-30)
+
+    Konkurent punktu startowego; rzeczywiste loterie, pełny rząd, timeout w obu kanałach. T03: zweryfikować dokładność pierwszego przejścia, dopasowanie i odzysk na 5 rodzinach, bez awarii wykluczonych z mianownika.
+
+    Pełna operacjonalizacja ADEMP, równania, przestrzeń parametrów, estymand, sposób pomiaru, komórki kontrolne, seedy i plan MCSE: [main.tex](main.tex). Zakresy robocze, nie zamrożony protokół. Kontrole algebraiczne wykonano na wersji bazowej ab13a3f745f3c02c262444704d5d5335a13b6da1 i przygotowanym projekcie E1.1 w Pythonie/NumPy/SciPy; nie przeprowadzono Monte Carlo.
+  provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |-
+    # ROADMAP — MSC-CP-P02
+
+    | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt literatury, wykonalności i odrębności od MSC-ANX-P01, MSC-PAIN-P02 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; E1.2.2 [checkpoint](results/recovery-checkpoint.json), [podsumowanie](results/recovery-summary.json): 5/5 replik technicznych (1/rodzinę, 512 prób), 500/500 startów zapisanych w trzech przebiegach, 435 zbieżnych, max różnica loglik 8/32/64=0 na zaakceptowanych punktach. Joint 5/5, choice 1/5 (4 nierozstrzygnięte), BIC bez zmiany progu. Czas 240,83 s, oszacowanie orientacyjne 13,4 h/CPU dla 200 replik/rodzinę. Główny kontrast NOT_RUN w wymaganej liczbie replik; pozostały właściwy pilot, pełna siatka i poza rodziną. |
+    | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
+    | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
+    | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
+
+    Następny dopuszczalny krok: E1.2.3, właściwy pilot odzysku T03 przed T04. Nie uruchamiać finalnych seedów. Historyczne wyniki E1.2.2 pozostają na SHA d5afec970a9551c1b4c6fb2c887398fe7165282a; wcześniejszy pilot na f313b65fb02300d23e8024aca48bad2afe7ad152, kwalifikacja na 13ad81e69a6bad20341597530298cb6357400072. E4.1: nowe przebiegi korzystają z odrębnego transakcyjnego checkpointu SQLite: python scripts/cp_recovery.py 2 --n 1 --budget-seconds 90 --output build/cp-p02-smoke.sqlite (utworzyć katalog build; ta sama ścieżka do wznowienia); python scripts/cp_recovery_summary.py build/cp-p02-smoke.sqlite build/cp-p02-summary.json. Historyczny JSON tylko do odczytu. Podsumowanie nowego przebiegu mierzy sumę czasów zapisanych dopasowań, nie pełny czas ścienny. Kontrole: python -m unittest discover -s manuscripts/MSC-CP-P02/tests -v. Dla 200 replik/rodzinę potrzebny odrębny checkpoint i harmonogram CPU; nie uruchamiać płatnego CI.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+    public_summary: null
+  strategy: 'Kandydat: Computational Psychiatry lub czasopismo z psychologii matematycznej, zależnie od udokumentowanego wkładu. Dopasowanie, wymogi, punktację, kwartyla, APC i ścieżkę bez opłat sprawdzić w T06; nie ustalono miejsca zgłoszenia.'
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |-
+  ## 0.1.0 — 2026-12-30
+
+  Utworzono samodzielny prospekt symulacyjny oraz plan badań. Brak wykonanych obliczeń i zmian w powiązanych artykułach.
+
+  ## 0.1.1 — 2026-12-30
+
+  Audyt E1.0: GO. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.
+
+  ## 0.2.0 — 2026-12-30
+
+  Projekt E1.1: formalizacja generatorów, estymandu, scenariuszy, kwalifikacja do T03, bez wyników i zamrożenia.
+
+  ## 0.2.1 — 2026-12-30
+
+  E1.2: częściowa implementacja i pilotaż techniczny, T03 IN_PROGRESS; formalny protokół, stan dowodów i publikacji bez zmian.
+
+  ## 0.2.2 — 2026-12-30
+
+  E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.
+
+  ## 0.2.3 — 2026-12-30
+
+  E1.2.2: zakończony test odzysku jednej repliki na rodzinę z zapisem po każdym starcie i wznowieniami; T03 IN_PROGRESS, T04 BLOCKED. Zachowano formalne rekordy i dotychczasowe dowody.
+
+  ## 0.2.4 — 2026-12-30
+
+  E4.1: poprawiono typ numeryczny czasu DDM i transakcyjny zapis pojedynczych startów, kontrolę konfiguracji i pochodzenia RNG oraz pomijanie ukończonych replik. Historyczny smoke pozostaje niezmieniony; pełny pilot NOT_RUN. T03 IN_PROGRESS, T04 BLOCKED.

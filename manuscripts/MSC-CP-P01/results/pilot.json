@@ -1,0 +1,40 @@
+{
+  "configuration": {
+    "T": 8.0,
+    "dt": 0.5,
+    "sigma": 0.05,
+    "rt_sd": 0.3,
+    "mcar": 0,
+    "calibration_per_rule": 100,
+    "development_per_class": 1000
+  },
+  "contrast": {
+    "n": 200,
+    "mean_pp": 5.5,
+    "sd": 0.6356059902757146,
+    "mcse_pp": 4.494413058867486,
+    "candidate_final_n": 4040
+  },
+  "full_correct": 127,
+  "threshold_correct": 116,
+  "quadrature": {
+    "max_delta_81_161_per_observation": 0.001348536329463715,
+    "agreement_81_161": 1.0,
+    "gate_pass": false
+  },
+  "failures": 0,
+  "limitations": [
+    "Nominal cell only; free parameter recovery, MNAR likelihood, off-family rejection and sensitivity not qualified.",
+    "41-node scores computed but convergence gate compares 81 to 161."
+  ],
+  "paper": 1,
+  "requested_n": 200,
+  "seed_root": 3303,
+  "status": "PARTIAL_T03",
+  "elapsed_seconds": 0.9299108859999592,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "source_sha256": "9bd3949230c3bf7b5a9ec0127c8965763fd61238905075cae143f2b7d6730eb3",
+  "runner_sha256": "20c5fe29357d97defa8f8bb0b907576e2fabbd9f3463a1632f1ecd8c6b2d1a88"
+}
