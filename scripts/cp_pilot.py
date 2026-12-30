@@ -48,15 +48,20 @@ def main():
     args = parser.parse_args()
     if not 2 <= args.n <= 200:
         parser.error("pilot only: n must be 2..200")
+    source=ROOT / f"manuscripts/MSC-CP-P{args.paper:02d}/analysis/simulate.py"
+    paths=(source,Path(__file__))
+    hashes=lambda: tuple(hashlib.sha256(p.read_bytes()).hexdigest() for p in paths)
+    digests=hashes()
     model = load(args.paper)
     t = time.perf_counter()
     result = model.pilot(args.n, rng, summarize)
+    if hashes()!=digests:
+        raise RuntimeError("source changed during pilot")
     result.update(paper=args.paper, requested_n=args.n, seed_root=PILOT,
                   status="PARTIAL_T03", elapsed_seconds=time.perf_counter()-t,
                   python=platform.python_version(), numpy=np.__version__,
                   scipy=scipy.__version__,
-                  source_sha256=hashlib.sha256(Path(model.__file__).read_bytes()).hexdigest(),
-                  runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+                  source_sha256=digests[0],runner_sha256=digests[1])
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
 
 

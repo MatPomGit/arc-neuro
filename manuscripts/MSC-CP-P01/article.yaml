@@ -23,7 +23,7 @@ overview: |-
 
   Self-regulation dynamics in ADHD: Identifiability of perturbation magnitude and recovery rate
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.3, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.4, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -115,7 +115,7 @@ roadmap:
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: python scripts/cp_recovery.py 1 --n 200 --output manuscripts/MSC-CP-P01/results/recovery.json; kontrole: python -m unittest discover -s manuscripts/MSC-CP-P01/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA.
+    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: checkout d5afec970a9551c1b4c6fb2c887398fe7165282a, python scripts/cp_recovery.py 1 --n 200 --output build/cp-p01-replay.json (utworzyć build; nie nadpisywać dowodu historycznego); kontrole: python -m unittest discover -s manuscripts/MSC-CP-P01/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA.
   todo: null
   results_plan: null
 publication:
@@ -158,3 +158,7 @@ history: |-
   ## 0.2.3 — 2026-12-30
 
   E1.2.2: diagnostyka odzysku i informacyjności; T03 IN_PROGRESS, T04 BLOCKED. Zachowano formalne rekordy i dotychczasowe dowody.
+
+  ## 0.2.4 — 2026-12-30
+
+  E4.1: przypięto SHA historycznego replay po zmianie współdzielonego runnera; wyniki i model bez zmian. T03 IN_PROGRESS, T04 BLOCKED.

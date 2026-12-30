@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Obliczeniowy model regulacji emocji wspomaganej przez AI: ulga, uczenie się i zastępowanie samodzielnych strategii}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.3, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.4, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -56,7 +56,7 @@ s_{t+1}=\operatorname{clip}_{[0,1]}\{(1-\phi)s_t+
 $\omega$ opisuje doraźną pomoc, $\tau$ transfer uczenia, $\kappa$ zastępowanie, $\phi$ zapominanie i $\alpha$ uczenie samodzielne. Parametry są bezwymiarowe na zdarzenie. W generatorze czystej selekcji aktualizacja jest niezależna od faktycznego $a_t$ i opiera się na odrębnej, wspólnej potencjalnej okazji uczenia bez wsparcia; nie uzyskuje się jej przez samą równość $\tau=\alpha$ gdy $Y_t$ zależy od pomocy. W pozostałych generatorach testujemy $\tau>0$ i $\kappa>0$ oddzielnie oraz w mieszance. Porównanie wymaga próby bez wsparcia w tym samym środowisku po okresie treningowym.
 
 \section{Plan eksperymentu symulacyjnego}
-Agentowa symulacja zdarzeń stresowych i decyzji o wyborze wsparcia; trzy generatory transferu, zastępowania i selekcji bez wpływu na umiejętność; polityki: brak, stała dostępność i warunkowa dostępność. Wspólne losowe stresory i próby bez wsparcia; kontrast decyzji obserwacyjnej i kontrolowanej dostępności. Kandydackie wartości parametrów podano poniżej; wymagają kwalifikacji pilotażowej. Nie będą traktowane jako estymaty kliniczne.
+Agentowa symulacja zdarzeń stresowych i decyzji o wyborze wsparcia; pięć rodzin generatorów: transfer, zastępowanie, utrata praktyki, mieszanka transferu i zastępowania oraz selekcja bez wpływu na umiejętność; cztery polityki: brak, stała dostępność, losowa dostępność i dostępność warunkowa. Wspólne losowe stresory i próby bez wsparcia; kontrast decyzji obserwacyjnej i kontrolowanej dostępności. Kandydackie wartości parametrów podano poniżej; wymagają kwalifikacji pilotażowej. Nie będą traktowane jako estymaty kliniczne.
 
 \subsection{Estymand i analiza}
 Główny wynik: Różnica prawdopodobieństwa poprawnego samodzielnego poradzenia sobie w syntetycznej próbie bez wsparcia po wspólnej ekspozycji polityk (punkty procentowe). Sparowane rollouty na wspólnych egzogenicznych zdarzeniach; odrębnie prawdopodobieństwo samodzielnego sukcesu, bieżąca ulga i częstość korzystania. Symulacja heterogeniczności, braków i odroczonych prób; analiza wrażliwości i MCSE. Nie optymalizować klinicznego zalecenia.

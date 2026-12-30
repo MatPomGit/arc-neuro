@@ -1,5 +1,11 @@
 """Local unit controls for the four E1.2 nominal simulation kernels."""
 import sys
+import copy
+import json
+import sqlite3
+import tempfile
+from contextlib import closing
+from unittest.mock import patch, Mock
 import unittest
 from pathlib import Path
 import numpy as np
@@ -39,11 +45,91 @@ class TestCP(unittest.TestCase):
         # Direct density underflows here; the log density remains finite.
         self.assertTrue(np.isfinite(m.log_density(1.,40.,.5,.01)))
 
+    def test_integer_time_dtype(self):
+        m=load(2)
+        for t in (1,2):
+            for fn in (m.categories,m.lower,m.log_density):
+                expected=fn(1.,1.6,.5,float(t))
+                got=fn(1.,1.6,.5,t)
+                np.testing.assert_array_equal(got,expected)
+                self.assertEqual(got.dtype.kind,"f")
+        np.testing.assert_allclose(m.categories(1.,1.6,.5,1),[.14793833,.73274336,.11931831],atol=1e-8)
+
+    def test_historical_checkpoint_summary_and_duplicate(self):
+        from cp_recovery_summary import summarize
+        folder=Path(__file__).resolve().parents[1]/"results"
+        data=json.loads((folder/"recovery-checkpoint.json").read_text())
+        expected=json.loads((folder/"recovery-summary.json").read_text())
+        self.assertEqual(summarize(data),expected)
+        records=data["records"]["null:0"]["channels"]["joint"]["null"]
+        records[-1]=copy.deepcopy(records[0])
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            summarize(data)
+
+    def test_sqlite_resume_and_provenance(self):
+        import cp_checkpoint as cp
+        import cp_recovery as recovery
+        from cp_recovery_summary import summarize
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"pilot.sqlite"
+            model=Mock()
+            model.FAMILIES=dict.fromkeys(cp.FAMILIES)
+            model.design.return_value=("x",None)
+            model.parameters.return_value=("v","L","z")
+            model.generate.return_value=("y","t")
+            # Two starts commit, then an interrupted third start is not recorded.
+            model.fit_family.side_effect=[{"bic":1.},None,TimeoutError()]
+            with patch.object(recovery,"load",return_value=model):
+                recovery.p02(path,60,1)
+                partial=summarize(cp.read_sqlite(path))
+                self.assertEqual(partial["starts_completed"],2)
+                self.assertEqual(partial["paired_complete"],0)
+                self.assertEqual(model.fit_family.call_args_list[2].kwargs["start_index"],2)
+                model.fit_family.side_effect=None
+                model.fit_family.return_value={"bic":2.}
+                model.fit_family.reset_mock()
+                recovery.p02(path,60,1)
+                self.assertEqual(model.fit_family.call_args_list[0].kwargs["start_index"],2)
+                self.assertEqual(model.fit_family.call_count,498)
+                result=summarize(cp.read_sqlite(path))
+                self.assertEqual(result["starts_completed"],500)
+                self.assertEqual(result["paired_complete"],5)
+                model.reset_mock()
+                recovery.p02(path,60,1)
+                model.design.assert_not_called()
+                model.generate.assert_not_called()
+                model.fit_family.assert_not_called()
+                with self.assertRaisesRegex(ValueError,"configuration mismatch"):
+                    recovery.p02(path,60,2)
+                with patch.object(recovery,"provenance",return_value=dict(recovery.provenance(2),pilot_sha256="changed")):
+                    with self.assertRaisesRegex(ValueError,"provenance"):
+                        recovery.p02(path,60,1)
+            with closing(cp.connect(path)) as db:
+                with self.assertRaises(sqlite3.IntegrityError):
+                    cp.append(db,("null",0,"joint","null",0),None,.1,1)
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM fits").fetchone()[0],500)
+                with self.assertRaises(ValueError):
+                    cp.append(db,("null",0,"joint","null",10),None,.1,1)
+            with self.assertRaises(ValueError):
+                recovery.p02(Path(tmp)/"historical.json",60,1)
+
+    def test_budget_before_generation(self):
+        import cp_checkpoint as cp
+        import cp_recovery as recovery
+        with tempfile.TemporaryDirectory() as tmp:
+            model=Mock()
+            model.FAMILIES=dict.fromkeys(cp.FAMILIES)
+            path=Path(tmp)/"pilot.sqlite"
+            with patch.object(recovery,"load",return_value=model),patch.object(recovery.time,"monotonic",side_effect=[0,2]):
+                recovery.p02(path,1,1)
+            model.design.assert_not_called()
+            self.assertEqual(cp.read_sqlite(path)["records"],{})
+
     def test_checkpoint_summary(self):
         from cp_recovery_summary import summarize
         m=load(2)
         data=dict(starts=10,replicas_per_family=1,elapsed_seconds=1,
-                  records={"null:0":{"truth":"null","channels":{"joint":{"null":[{"result":{"bic":1.}}]}}}})
+                  records={"null:0":{"truth":"null","replica":0,"channels":{"joint":{"null":[{"start":0,"result":{"bic":1.},"seconds":.1}]}}}})
         r=summarize(data)
         self.assertEqual(r["paired_complete"],0)
         self.assertEqual(r["starts_completed"],1)

@@ -43,6 +43,14 @@ def endpoints(states):
     return int(excess[21:31].sum() >= 8), int(excess[30])
 
 
+def balanced_summary(values, summarize):
+    result = summarize(values)
+    candidate = result["candidate_final_n"]
+    # A degenerate pilot cannot qualify the variance-based replication count.
+    result["candidate_final_n"] = None if result["sd"] == 0 else 8*((candidate+7)//8)
+    return result
+
+
 def pilot(n, rng, summarize):
     if n % 8:
         raise ValueError("n must balance orientation, partner and sign")
@@ -67,7 +75,7 @@ def pilot(n, rng, summarize):
                                rho=float(np.abs(eig).max()),gain=gain(r,d)))
     return dict(configuration=dict(delay=1, amplitude=1, sigma=.025, H=30, delta=.2,
                                     balanced_orientation_sign_partner=True),
-                contrast=summarize(differences), secondary_endpoint=summarize(endpoint),
+                contrast=balanced_summary(differences,summarize), secondary_endpoint=balanced_summary(endpoint,summarize),
                 persistent_hits_asymmetric=hits[0], persistent_hits_symmetric=hits[1],
                 spectral_checks=checks, failures=0,
                 limitations=["Nominal risk cell only; source-specific sequential reproduction, "
@@ -116,10 +124,10 @@ def sensitivity(n,rng,summarize):
         a,b=np.array(a),np.array(b)
         row=dict(cell=100+cell,ratio=float(np.exp(mag)),delay=d,amp=amp,sigma=sigma,
                  nonlinear=nonlinear,asymmetry=asymmetry,
-                 persistent=summarize(a[:,0]-b[:,0]),hits=[int(a[:,0].sum()),int(b[:,0].sum())],
-                 endpoint=summarize(a[:,1]-b[:,1]),excess_area_mean_difference=float(np.mean(a[:,2]-b[:,2])),
+                 persistent=balanced_summary(a[:,0]-b[:,0],summarize),hits=[int(a[:,0].sum()),int(b[:,0].sum())],
+                 endpoint=balanced_summary(a[:,1]-b[:,1],summarize),excess_area_mean_difference=float(np.mean(a[:,2]-b[:,2])),
                  restricted_return_index_mean_difference=float(np.mean(a[:,3]-b[:,3])),
-                 no_return=summarize(a[:,4]-b[:,4]),
+                 no_return=balanced_summary(a[:,4]-b[:,4],summarize),
                  zero_event_upper_95=[float(1-.05**(1/n)) if x[:,0].sum()==0 else None for x in (a,b)])
         # Variance-based sample size is unqualified when no event occurs.
         if not any(row["hits"]):

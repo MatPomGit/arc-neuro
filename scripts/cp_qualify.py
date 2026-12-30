@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import scipy
+import cp_pilot
 from cp_pilot import load,rng,summarize
 
 
@@ -51,16 +52,18 @@ def main():
     args=parser.parse_args()
     if args.family is not None and args.paper!=2:
         parser.error("--family applies only to P02")
-    model=Path(load(args.paper).__file__)
-    digest=hashlib.sha256(model.read_bytes()).hexdigest()
+    model=cp_pilot.ROOT / f"manuscripts/MSC-CP-P{args.paper:02d}/analysis/simulate.py"
+    sources=(model,Path(cp_pilot.__file__),Path(__file__))
+    hashes=lambda: tuple(hashlib.sha256(p.read_bytes()).hexdigest() for p in sources)
+    digest,pilot_digest,qualifier_digest=hashes()
     start=time.perf_counter()
     result=qualify(args.paper,args.family)
-    if digest!=hashlib.sha256(model.read_bytes()).hexdigest():
-        raise RuntimeError("model changed during qualification")
+    if hashes()!=(digest,pilot_digest,qualifier_digest):
+        raise RuntimeError("source changed during qualification")
     result.update(paper=args.paper,stage="PARTIAL_T03",elapsed_seconds=time.perf_counter()-start,
                   root_development=2202,root_pilot=3303,python=platform.python_version(),
                   numpy=np.__version__,scipy=scipy.__version__,source_sha256=digest,
-                  qualifier_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+                  pilot_sha256=pilot_digest,qualifier_sha256=qualifier_digest)
     args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
 
 

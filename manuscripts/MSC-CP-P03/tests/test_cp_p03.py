@@ -6,9 +6,28 @@ import numpy as np
 from scipy.integrate import quad
 from scipy.special import expit
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]/"scripts"))
-from cp_pilot import load,rng
+from cp_pilot import load,rng,summarize
 
 class TestCP(unittest.TestCase):
+    def test_balanced_replication_count(self):
+        m=load(3)
+        # 1023 is the historic invalid candidate, round upwards, not down.
+        fake=lambda _:dict(sd=.32,candidate_final_n=1023)
+        self.assertEqual(m.balanced_summary([0,1],fake)["candidate_final_n"],1024)
+        self.assertIsNone(m.balanced_summary([0]*8,summarize)["candidate_final_n"])
+        self.assertEqual(m.balanced_summary([-1,1]*4,summarize)["candidate_final_n"],10000)
+        pilot=m.pilot(8,rng,summarize)
+        self.assertEqual(pilot["persistent_hits_asymmetric"],0)
+        self.assertEqual(pilot["persistent_hits_symmetric"],0)
+        self.assertIsNone(pilot["contrast"]["candidate_final_n"])
+        rows=m.sensitivity(8,rng,summarize)["cells"]
+        for row in rows:
+            for endpoint in ("persistent","endpoint","no_return"):
+                size=row[endpoint]["candidate_final_n"]
+                if size is not None:
+                    self.assertTrue(1000<=size<=10000)
+                    self.assertEqual(size%8,0)
+
     def test_dyad(self):
         m=load(3)
         u=np.zeros((30,2)); x=np.array([0.,1.])

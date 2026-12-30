@@ -62,7 +62,7 @@ def lower(v,L,z,t,density=False,terms=32):
     v,L,z,t=[a.ravel() for a in (v,L,z,t)]
     if np.any(t<=0) or np.any(L<=0) or np.any((z<=0)|(z>=1)):
         raise ValueError("invalid DDM domain")
-    out=np.empty_like(t)
+    out=np.empty_like(t,dtype=float)
     small=t/L**2<.15
     if small.any():
         w,l,s,tt=(a[small,None] for a in (v,L,z,t))
@@ -127,7 +127,7 @@ def log_density(v,L,z,t,terms=32):
         raise ValueError("invalid DDM domain")
     shape=t.shape
     v,L,z,t=[a.ravel() for a in (v,L,z,t)]
-    out=np.empty_like(t)
+    out=np.empty_like(t,dtype=float)
     small=t/L**2<.15
     if small.any():
         w,l,s,tt=(a[small,None] for a in (v,L,z,t))

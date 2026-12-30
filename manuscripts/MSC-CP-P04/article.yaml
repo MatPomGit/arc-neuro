@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of AI-mediated emotional regulation: Relief, learning and substitution of autonomous strategies
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.3, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.4, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -67,7 +67,7 @@ study:
 
     ## Model i symulacja
 
-    Agentowa symulacja zdarzeń stresowych i decyzji o wyborze wsparcia; trzy generatory transferu, zastępowania i selekcji bez wpływu na umiejętność; polityki: brak, stała dostępność i warunkowa dostępność. Wspólne losowe stresory i próby bez wsparcia; kontrast decyzji obserwacyjnej i kontrolowanej dostępności.
+    Agentowa symulacja zdarzeń stresowych i decyzji o wyborze wsparcia; pięć rodzin generatorów: transfer, zastępowanie, utrata praktyki, mieszanka transferu i zastępowania oraz selekcja bez wpływu na umiejętność; cztery polityki: brak, stała dostępność, losowa dostępność i dostępność warunkowa. Wspólne losowe stresory i próby bez wsparcia; kontrast decyzji obserwacyjnej i kontrolowanej dostępności.
 
     Sparowane rollouty na wspólnych egzogenicznych zdarzeniach; odrębnie prawdopodobieństwo samodzielnego sukcesu, bieżąca ulga i częstość korzystania. Symulacja heterogeniczności, braków i odroczonych prób; analiza wrażliwości i MCSE. Nie optymalizować klinicznego zalecenia.
 
@@ -114,7 +114,7 @@ roadmap:
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: python scripts/cp_recovery.py 4 --n 200 --output manuscripts/MSC-CP-P04/results/recovery.json; kontrole: python -m unittest discover -s manuscripts/MSC-CP-P04/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA.
+    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: checkout d5afec970a9551c1b4c6fb2c887398fe7165282a, python scripts/cp_recovery.py 4 --n 200 --output build/cp-p04-replay.json (utworzyć build; nie nadpisywać dowodu historycznego); kontrole: python -m unittest discover -s manuscripts/MSC-CP-P04/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA.
   todo: null
   results_plan: null
 publication:
@@ -157,3 +157,7 @@ history: |-
   ## 0.2.3 — 2026-12-30
 
   E1.2.2: diagnostyka odzysku i informacyjności; T03 IN_PROGRESS, T04 BLOCKED. Zachowano formalne rekordy i dotychczasowe dowody.
+
+  ## 0.2.4 — 2026-12-30
+
+  E4.1: ujednolicono opis pięciu rodzin generatorów i czterech polityk dostępności; bez zmiany modelu ani wyników. T03 IN_PROGRESS, T04 BLOCKED.
