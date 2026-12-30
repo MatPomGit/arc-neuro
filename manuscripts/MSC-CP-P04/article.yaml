@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of AI-mediated emotional regulation: Relief, learning and substitution of autonomous strategies
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.1.0, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.1.1, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -75,8 +75,22 @@ study:
 
     ## Wkład i ograniczenia
 
-    Nowa koncepcja wymaga audytu pokrewnej literatury i odrębności, nie deklaruje nowości ani wyników. Osiągalna prawda syntetyczna nie potwierdza mechanizmu u człowieka.
-  provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; pełny audyt pozostaje T01.'
+    Koncepcja nie deklaruje bezwzględnej nowości ani wyników. Osiągalna prawda syntetyczna nie potwierdza mechanizmu u człowieka.
+
+    ### Macierz źródeł i decyzja T01 (2026-12-30)
+
+    Zakres: ukierunkowane wyszukiwanie 2026-12-30, publikacje i preprinty, w tym nowsze precedensy. Źródła lokalne: HEAD 7b10700d8b8e9924d0f6930ca23e2e0e89d02795, PR #243. Bez pełnego przeglądu systematycznego; niedostępność pełnych tekstów oznaczono przy źródłach.
+
+    - Wang (2026), [DOI](https://doi.org/10.3389/fpsyg.2026.1950163), pełny tekst Methods 2.5.4, Results 3.4–3.6 i tabela 5–7: randomizowano styl odpowiedzi, obserwowano podobną bezpośrednią ulgę, lecz różnice w późniejszym zadaniu bez AI; nie jest to dowód długotrwałej zależności ani przyczynowej mediacji. To bezpośredni precedens dla rozdzielenia ulgi i transferu.
+    - Fang i in. (2025), [arXiv:2503.17473 v2](https://arxiv.org/html/2503.17473v2), pełny tekst, More Time Spent with Chatbot... i Discussion: większość efektów warunków losowych nie była istotna; samodzielnie wybierana intensywność wiązała się z gorszymi wynikami. Czas użycia nie był randomizowany. Cytować przypiętą wersję 2, preprint, nie mieszać z wnioskami z v1.
+    - Risko i Gilbert (2016), [DOI](https://doi.org/10.1016/j.tics.2016.07.002), oraz Bonanno i Burton (2013), [DOI](https://doi.org/10.1177/1745691613504116), wstępna bibliografia konceptualna: odciążanie i elastyczność regulacyjna nie są dowodem zastępowania strategii przez AI; pełny audyt tych źródeł przed zamrożeniem.
+
+    Wkład: formalny wieloepizodowy mechanizm dynamiki umiejętności i identyfikacja selekcji przy endogenicznym użyciu, a nie samo stwierdzenie rozbieżności ulga/transfer (już Wang). AR-P16 to empiryczny eksperyment redukcji trudności i wznowienia; AR-P24 to podłużna zależność między intensywnością użycia a repertuarem strategii. Nowa praca sprawdza, czy odmienne generatory są rozróżnialne przez testy bez wsparcia i randomizację dostępności. Nie estymuje efektu w realnej populacji i nie wykorzystuje LLM jako symulowanych pacjentów.
+
+    Wykonalność wysoka (CPU, prosty model stanu, bez API AI). T02: rozdzielić przydział dostępności I od faktycznego użycia a i zdefiniować efekt polityki dostępności (ITT w generatorze), nie kontrast obserwacyjny a. Zrównać natychmiastową ulgę i egzogeniczne stresory przy porównywaniu konkurentów; zachować generator czystej selekcji z aktualizacją s niezależną od do(a). Włączyć wsparcie neutralne dla umiejętności, transfer, zastąpienie/mniejszą praktykę i mieszankę, także nieliniowość sufitu i nieobserwowaną heterogeniczność. Ustalić okres treningu, momenty niezależnych prób bez AI, kontrast polityk oraz identyczny rozkład stresu w próbie. Symulować różnicę w częstotliwości użycia przy tej samej rzeczywistej umiejętności. Nie utożsamiać s z samooceną ani sukcesu z redukcją objawów.
+
+    Decyzja naukowa GO do T02. Wysoki priorytet ze względu na dostępny precedens empiryczny i wyraźne pytanie o selekcję, transfer i doraźną pomoc. Brak parametrów klinicznych lub rekomendacji wdrożeniowych.
+  provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
 dependencies:
   tools: []
   equipment: []
@@ -87,14 +101,14 @@ roadmap:
 
     | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
     | --- | --- | --- | --- | --- |
-    | T01 | Audyt literatury, wykonalności i odrębności od MSC-AR-P16, MSC-AR-P24 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | PLANNED; brak pełnego audytu |
-    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | BLOCKED; kandydat w main.tex |
+    | T01 | Audyt literatury, wykonalności i odrębności od MSC-AR-P16, MSC-AR-P24 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | PLANNED; kandydat w main.tex; warunki z audytu E1.0 |
     | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | BLOCKED; brak kodu i wyników |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: T01. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
+    Następny dopuszczalny krok: T02; weryfikacja pozostających źródeł przed zamrożeniem. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
   todo: null
   results_plan: null
 publication:
@@ -117,3 +131,7 @@ history: |-
   ## 0.1.0 — 2026-12-30
 
   Utworzono samodzielny prospekt symulacyjny oraz plan badań. Brak wykonanych obliczeń i zmian w powiązanych artykułach.
+
+  ## 0.1.1 — 2026-12-30
+
+  Audyt E1.0: GO. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.

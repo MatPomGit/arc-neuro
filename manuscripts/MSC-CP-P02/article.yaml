@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.1.0, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.1.1, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -75,8 +75,23 @@ study:
 
     ## Wkład i ograniczenia
 
-    Nowa koncepcja wymaga audytu pokrewnej literatury i odrębności, nie deklaruje nowości ani wyników. Osiągalna prawda syntetyczna nie potwierdza mechanizmu u człowieka.
-  provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; pełny audyt pozostaje T01.'
+    Koncepcja nie deklaruje bezwzględnej nowości ani wyników. Osiągalna prawda syntetyczna nie potwierdza mechanizmu u człowieka.
+
+    ### Macierz źródeł i decyzja T01 (2026-12-30)
+
+    Zakres: ukierunkowane wyszukiwanie 2026-12-30, publikacje i preprinty, w tym nowsze precedensy. Źródła lokalne: HEAD 7b10700d8b8e9924d0f6930ca23e2e0e89d02795, PR #243. Bez pełnego przeglądu systematycznego; niedostępność pełnych tekstów oznaczono przy źródłach.
+
+    - Brown, Price i Dombrovski (2023), [DOI](https://doi.org/10.3758/s13415-023-01080-w), pełny tekst PMC10475148, Choice models of decisions from description and findings in anxiety: odrębne składniki ryzyka, niejednoznaczności i straty; rozróżnienie opisowych oraz generatywnych modeli. Luka wskazana w 2023 nie jest dowodem braku późniejszych badań.
+    - Ozturk i in. (2024), [DOI](https://doi.org/10.1016/j.bpsgos.2023.07.005), abstrakt Methods/Results: w percepcji zagrożenia lęk wiązał się z punktem startowym, nie z efektywnością akumulacji. Konkurent nie może być pominięty. Pełny tekst do sprawdzenia przed zamrożeniem.
+    - Smith, Ebert i Broman-Fulks (2016), [DOI](https://doi.org/10.1016/j.paid.2016.02.018), abstrakt: związek lęku z podejmowaniem ryzyka zależny od niejednoznaczności. Nie dowodzi rozróżnialności parametrów dyfuzji.
+    - Wilson i Collins (2019), [DOI](https://doi.org/10.7554/eLife.49547) oraz Morris i in. (2019), [DOI](https://doi.org/10.1002/sim.8086): dostępne fragmenty i abstrakty uzasadniają odzysk rodzin i ADEMP.
+
+    Wkład: projekt zadania, który rozdziela ostrożność (granica) i preferencję (dryf) z uwzględnieniem punktu startowego; określa, kiedy same wybory są niewystarczające. ANX-P01 testuje związek GAD-7 z kosztem przełączenia, PAIN-P02 rozróżnia cztery motywy kosztów. Nowy artykuł bada proces decyzyjny w czasie. Bez klinicznej atrybucji parametrów i bez uczenia w zadaniu decyzji z opisu.
+
+    Wykonalność: średnia/wysoka, największy koszt to dopasowanie rozkładu czasu pierwszego przejścia. T02: zdefiniować rzeczywiste loterie umożliwiające rozdzielenie wartości, ryzyka, kontrastu niejednoznaczności oraz niepewności całej próby; sprawdzić rangę macierzy projektu i wykonalność kombinacji. Dla symetrycznych granic ±a, jednostkowej dyfuzji i startu 0 prawdopodobieństwo górnej granicy wynosi logistic(2av); wybory same identyfikują iloczyn w pojedynczym warunku. RT dodaje informację, lecz nie gwarantuje identyfikowalności. Włączyć punkt startowy, zmienny czas niedecyzyjny, lapses i błędną specyfikację użyteczności jako konkurentów; sprawdzić dokładność generatora pierwszego przejścia oraz obciążenie dyskretyzacji. Główna ocena na wyborach ekonomicznych (nie mają obiektywnej poprawności); zadanie przełączania jako odrębny komparator, nie wspólny latentny parametr bez dowodu. Liczba prób/seedy z pilotażu i MCSE.
+
+    Decyzja naukowa GO do T02, nie do finalnych symulacji. Model odzyskiwania musi przejść próbę konkurenta z uprzedzeniem punktu startowego.
+  provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; E1.0: ukierunkowany audyt T01, zakres dostępu i decyzja opisane w study.description. Nie jest to przegląd systematyczny.'
 dependencies:
   tools: []
   equipment: []
@@ -87,14 +102,14 @@ roadmap:
 
     | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
     | --- | --- | --- | --- | --- |
-    | T01 | Audyt literatury, wykonalności i odrębności od MSC-ANX-P01, MSC-PAIN-P02 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | PLANNED; brak pełnego audytu |
-    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | BLOCKED; kandydat w main.tex |
+    | T01 | Audyt literatury, wykonalności i odrębności od MSC-ANX-P01, MSC-PAIN-P02 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | PLANNED; kandydat w main.tex; warunki z audytu E1.0 |
     | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | BLOCKED; brak kodu i wyników |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: T01. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
+    Następny dopuszczalny krok: T02; weryfikacja pozostających źródeł przed zamrożeniem. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
   todo: null
   results_plan: null
 publication:
@@ -117,3 +132,7 @@ history: |-
   ## 0.1.0 — 2026-12-30
 
   Utworzono samodzielny prospekt symulacyjny oraz plan badań. Brak wykonanych obliczeń i zmian w powiązanych artykułach.
+
+  ## 0.1.1 — 2026-12-30
+
+  Audyt E1.0: GO. Uzupełniono literaturę, odrębność, ryzyka modelu i warunki kolejnego kroku. Nie zmieniono formalnego protokołu, dowodów, statusu publikacji ani wyników.

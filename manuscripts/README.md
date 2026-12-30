@@ -1,10 +1,10 @@
 # Manuskrypty ARC Neuro
 
-81 artykułów i kandydatur w pięciu obszarach ma własne katalogi MSC z `article.yaml` i `main.tex`. Tytuły i etapy pochodzą z centralnej macierzy portfolio. [Indeks techniczny](INDEX.md) obejmuje katalogi i submoduły.
+81 artykułów i kandydatur w pięciu obszarach: [indeks techniczny](INDEX.md), [tytuły i etapy](catalog.json). Każdy MSC ma `article.yaml` i `main.tex`.
 
 ## [Neurorozwój i neuroróżnorodność](ndd/README.md) (18)
 
-- [MSC-CP-P01 — Dynamika samoregulacji w ADHD: identyfikowalność amplitudy zakłócenia i tempa powrotu do celu](MSC-CP-P01/article.yaml)
+- [MSC-CP-P01](MSC-CP-P01/article.yaml)
 
 - [MSC-ADHD-P01 — Gra zamkniętej pętli: wyzwanie, regulacja i powrót do celu u dzieci z ADHD](MSC-ADHD-P01/article.yaml)
 - [MSC-ADHD-P02 — Wartość inkrementalna zachowania twarzy względem telemetrii zadania](MSC-ADHD-P02/article.yaml)
@@ -26,7 +26,7 @@
 
 ## [Afekt, regulacja emocji i stres](affect/README.md) (6)
 
-- [MSC-CP-P04 — Obliczeniowy model regulacji emocji wspomaganej przez AI: ulga, uczenie się i zastępowanie samodzielnych strategii](MSC-CP-P04/article.yaml)
+- [MSC-CP-P04](MSC-CP-P04/article.yaml)
 
 - [MSC-AFFECT-P05 — Kinematyka dłoni jako wskaźnik wymagań poznawczych ponad intensywność ruchu](MSC-AFFECT-P05/article.yaml)
 - [MSC-AR-P16 — Paradoks emocjonalnej adaptacji: ochrona przed dyskomfortem a tolerancja frustracji](MSC-AR-P16/article.yaml)
@@ -37,7 +37,7 @@
 
 ## [Poznanie, pamięć, uwaga i relacje człowiek–AI](cognition/README.md) (19)
 
-- [MSC-CP-P02 — Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania](MSC-CP-P02/article.yaml)
+- [MSC-CP-P02](MSC-CP-P02/article.yaml)
 
 - [MSC-AAL-P02 — Redukcja obciążenia poznawczego dzięki kontekstowej adaptacji interfejsu Smart Home](MSC-AAL-P02/article.yaml)
 - [MSC-AAL-P08 — Pamięć prospektywna po przerwaniu zadania: przypomnienia kontekstowe wobec czasowych](MSC-AAL-P08/article.yaml)
@@ -63,7 +63,7 @@
 
 ## [Relacje, przywiązanie i zachowania społeczne](social/README.md) (26)
 
-- [MSC-CP-P03 — Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej](MSC-CP-P03/article.yaml)
+- [MSC-CP-P03](MSC-CP-P03/article.yaml)
 
 - [MSC-AAL-P06 — Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL](MSC-AAL-P06/article.yaml)
 - [MSC-ATTACH-P01 — Teoria dynamicznej regulacji przywiązania u dorosłych](MSC-ATTACH-P01/article.yaml)
@@ -111,4 +111,4 @@
 
 Historyczne 63 artykuły indeksowane w `site/` przypięto w [`config/historical-manuscripts-63.txt`](../config/historical-manuscripts-63.txt) do commitu `3c831449dd2f88dc1ec0280b61ae5910ad84e836`. `MSC-ANX-P01`, `MSC-FAT-P01` i `MSC-INTERO-P01` to prospektywne szkice poza tą projekcją; migracja historyczna bez zmian. Nie oznacza to praw do publikacji ani potwierdzenia właściciela naukowego; przydział i migracja wymagają oddzielnej zgody.
 
-Maszynowy [`catalog.json`](catalog.json) zawiera foldery, tytuły i etapy. `DRAFT`/`PLANNED` nie potwierdza badania ani publikacji recenzowanej. Repozytorium i historia Git są publiczne; publikacja w GitHub Pages to osobny proces.
+`DRAFT`/`PLANNED` nie potwierdza badań ani recenzowanej publikacji. Publiczne repozytorium i historia Git; Pages wymaga odrębnej decyzji.
