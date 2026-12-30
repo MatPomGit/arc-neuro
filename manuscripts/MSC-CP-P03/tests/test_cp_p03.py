@@ -28,6 +28,20 @@ class TestCP(unittest.TestCase):
                     self.assertTrue(1000<=size<=10000)
                     self.assertEqual(size%8,0)
 
+    def test_endpoint_qualification(self):
+        import importlib.util
+        path=Path(__file__).resolve().parents[1]/"analysis/endpoint_qualification.py"
+        spec=importlib.util.spec_from_file_location("endpoint_qualification",path)
+        q=importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+        self.assertEqual(q.qualify(16),q.qualify(16))
+        with self.assertRaises(ValueError):
+            q.qualify(17)
+        data=q.qualify(16)
+        self.assertEqual(data["primary_counts"],[0,0])
+        self.assertGreater(data["endpoints"]["excess_area"]["distinct_differences"],1)
+        self.assertLess(data["primary_bounds"]["expected_events_upper"][0],3)
+        self.assertEqual(data["decision"],"REVISE_PRIMARY_INFORMATIVENESS")
+
     def test_dyad(self):
         m=load(3)
         u=np.zeros((30,2)); x=np.array([0.,1.])

@@ -23,7 +23,7 @@ overview: |-
 
   Self-regulation dynamics in ADHD: Identifiability of perturbation magnitude and recovery rate
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.4, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.5, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1, E1.2.2 i E1.2.3; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -110,12 +110,12 @@ roadmap:
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-ADHD-P01, MSC-ADHD-P07, MSC-ADHD-P08, MSC-ADHD-P09, MSC-ADHD-P10 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
     | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; E1.2.2 [odzysk](results/recovery.json): 200/200 dopasowań A/k zakończonych, 56 granicznych; RMSE A=0,576, k=0,298 s^-1, obciążenie 0,268 i 0,098. 144/200 dostępnych przedziałów Wald, pokrycie 144/200 dla A i 140/200 dla k z brakami w mianowniku. Zerowa amplituda nie identyfikuje k tylko przy sigma=0; wariancja OU przy szumie zależy od k. Odzysk ilościowy wymaga REVISE, pomimo technicznej zbieżności; pozostała siatka i kalibracja przedziałów. |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; E1.2.2 [odzysk](results/recovery.json): 200/200 dopasowań A/k zakończonych, 56 granicznych; RMSE A=0,576, k=0,298 s^-1, obciążenie 0,268 i 0,098. 144/200 dostępnych przedziałów Wald, pokrycie 144/200 dla A i 140/200 dla k z brakami w mianowniku. Zerowa amplituda nie identyfikuje k tylko przy sigma=0; wariancja OU przy szumie zależy od k. Odzysk ilościowy wymaga REVISE, pomimo technicznej zbieżności; pozostała siatka i kalibracja przedziałów. E1.2.3 [diagnostyka kalibracji](results/recovery-calibration.json): 20 niezależnych grup/klasę w każdym z dwóch zbiorów, siatka 64 punktów A/k, trzy scenariusze (1 epizod z estymowaną kalibracją, 1 epizod z prawdziwą kalibracją, 3 epizody z tymi samymi A/k i estymowaną kalibracją). Graniczne estymaty 14/40, 18/40, 6/40; RMSE A/k 0,525/0,360, 0,568/0,469, 0,365/0,210. Pokrycie wspólnego dyskretnego zbioru wsparcia po kalibracji 40/40 we wszystkich scenariuszach, średnio 50,28, 48,05 i 38,15 punktów z 64: wysoka inkluzja prawdy kosztem małej precyzji. Kontrola 81/161 węzłów dla prawdy i maksimum PASS, maks. różnica poniżej 2e-10 na obserwację. Wynik warunkowy względem jednej kalibracji, tylko dwa prototypy, skromna liczebność; nie są to ciągłe przedziały ufności. Nie zmieniono estymandu głównego. |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: checkout d5afec970a9551c1b4c6fb2c887398fe7165282a, python scripts/cp_recovery.py 1 --n 200 --output build/cp-p01-replay.json (utworzyć build; nie nadpisywać dowodu historycznego); kontrole: python -m unittest discover -s manuscripts/MSC-CP-P01/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA.
+    Następny dopuszczalny krok: dalsza kwalifikacja T03 przed T04; porównać gęstszą siatkę i ciągłe profile wiarygodności, kalibrację na niezależnych zbiorach oraz poza nominalnymi prototypami, wykonać zaplanowany komparator wyłącznie poprawności i pozostałe komórki wrażliwości. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: checkout d5afec970a9551c1b4c6fb2c887398fe7165282a, python scripts/cp_recovery.py 1 --n 200 --output build/cp-p01-replay.json (utworzyć build; nie nadpisywać dowodu historycznego); kontrole: python -m unittest discover -s manuscripts/MSC-CP-P01/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA. Replay E1.2.3: python manuscripts/MSC-CP-P01/analysis/calibrate_recovery.py --output build/cp-p01-calibration-replay.json (nowa ścieżka; ustawić OPENBLAS_NUM_THREADS=1); skrypt, generator i RNG identyfikowane hashami SHA-256 w manifeście.
   todo: null
   results_plan: null
 publication:
@@ -162,3 +162,7 @@ history: |-
   ## 0.2.4 — 2026-12-30
 
   E4.1: przypięto SHA historycznego replay po zmianie współdzielonego runnera; wyniki i model bez zmian. T03 IN_PROGRESS, T04 BLOCKED.
+
+  ## 0.2.5 — 2026-12-30
+
+  E1.2.3: techniczna kwalifikacja dyskretnego odzysku i kalibracji zbiorów wsparcia na osobnych seedach rozwojowych i pilotażowych, z diagnostycznym zwiększeniem liczby epizodów. T03 IN_PROGRESS, T04 BLOCKED; bez zmiany protokołu, statusu i wcześniejszych dowodów.

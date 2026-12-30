@@ -1,0 +1,94 @@
+{
+  "stage": "PARTIAL_T03",
+  "root": 3303,
+  "cell": 300,
+  "n": 200,
+  "allocation": "equal 8 orientation/partner/sign strata",
+  "configuration": {
+    "delay": 1,
+    "amplitude": 1,
+    "sigma": 0.025,
+    "horizon": 30,
+    "threshold": 0.2
+  },
+  "endpoints": {
+    "persistent": {
+      "asymmetric_mean": 0.0,
+      "symmetric_mean": 0.0,
+      "paired_mean": 0.0,
+      "paired_sd": 0.0,
+      "stratified_mcse": 0.0,
+      "nonzero_pairs": 0,
+      "distinct_differences": 1
+    },
+    "endpoint": {
+      "asymmetric_mean": 0.0,
+      "symmetric_mean": 0.0,
+      "paired_mean": 0.0,
+      "paired_sd": 0.0,
+      "stratified_mcse": 0.0,
+      "nonzero_pairs": 0,
+      "distinct_differences": 1
+    },
+    "excess_area": {
+      "asymmetric_mean": 2.5660826176718037,
+      "symmetric_mean": 1.2255336885469734,
+      "paired_mean": 1.3405489291248298,
+      "paired_sd": 1.4255698588056294,
+      "stratified_mcse": 0.01070881629642152,
+      "nonzero_pairs": 199,
+      "distinct_differences": 200
+    },
+    "restricted_return_index": {
+      "asymmetric_mean": 6.935,
+      "symmetric_mean": 4.345,
+      "paired_mean": 2.59,
+      "paired_sd": 3.6946110422842677,
+      "stratified_mcse": 0.09138973319434374,
+      "nonzero_pairs": 193,
+      "distinct_differences": 13
+    },
+    "no_return": {
+      "asymmetric_mean": 0.0,
+      "symmetric_mean": 0.0,
+      "paired_mean": 0.0,
+      "paired_sd": 0.0,
+      "stratified_mcse": 0.0,
+      "nonzero_pairs": 0,
+      "distinct_differences": 1
+    }
+  },
+  "primary_counts": [
+    0,
+    0
+  ],
+  "primary_bounds": {
+    "asymmetric_risk_upper": 0.00028810887789799787,
+    "symmetric_risk_upper": 6.590470292044732e-10,
+    "contrast_pp_lower": -6.590470292044733e-08,
+    "contrast_pp_upper": 0.02881088778979979,
+    "cap_replicas": 10000,
+    "expected_events_upper": [
+      2.881088778979979,
+      6.590470292044733e-06
+    ],
+    "probability_at_least_one_symmetric_upper": 6.590470292044733e-06
+  },
+  "decision": "REVISE_PRIMARY_INFORMATIVENESS",
+  "proposal": "Retain primary as rare-event bound; consider prespecified excess area as new primary only after owner decision, protocol revision and independent qualification. No endpoint selected or frozen here.",
+  "limits": [
+    "Pilot contrasts are descriptive, not confirmatory.",
+    "Analytic bounds are not estimated event frequencies.",
+    "Continuous endpoints have different units, not comparable to the 1 pp criterion.",
+    "No final R, no final seed, no endpoint change."
+  ],
+  "base_sha": "7a9ab72d3297b2123f4af060eb42e1aa8576d912",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "source_sha256": {
+    "qualification": "7ef22abb1bdf897d40e11f394a5a22dc64ca6760903a25a375a733c306e1579d",
+    "model": "9af8ab5b4284780ca3c5b92a10da039da7ba959ab762bcbd273e95a6166c7efc",
+    "pilot": "9431eb298896981efc079b012085338d34820dd4566312d79db82efb8b0acdc9"
+  }
+}
