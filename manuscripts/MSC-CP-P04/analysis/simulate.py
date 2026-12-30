@@ -159,3 +159,71 @@ def sensitivity(n,rng,summarize):
           limitations=["Heterogeneity SD .5 is an engineering choice, not a population estimate.",
                        "Interaction grids evaluated in mixture family only; missingness not evaluated.",
                        "Classifier is exploratory and not a likelihood-based parameter recovery method."])
+
+
+def observed_features(row,exog,root,cell,rng,missing="none"):
+    """Mask observed summaries without using latent skill or conditional success."""
+    x=row["features"].copy()
+    # Hide the probe outcome and training summaries independently; MNAR depends
+    # on the underlying binary observed probe outcome before it goes missing.
+    masks=[]
+    for i in range(len(x)):
+        random=rng(root,4,cell,i,7)
+        probability={"none":0.,"mcar10":.1,"mcar30":.3,"mnar":.1+.4*(1-x[i,-1])}[missing]
+        masks.append(random.random(x.shape[1])<probability)
+    mask=np.array(masks)
+    # NaN is a missing observable; imputation learned on development data only.
+    x[mask]=np.nan
+    return x,mask
+
+
+def nearest_fit_predict(X,Y,Xt,M,Mt):
+    mean=np.nanmean(X,axis=0)
+    mean=np.where(np.isfinite(mean),mean,0)
+    X=np.where(np.isnan(X),mean,X);Xt=np.where(np.isnan(Xt),mean,Xt)
+    X=np.column_stack((X,M));Xt=np.column_stack((Xt,Mt))
+    mu=X.mean(0);sd=X.std(0);sd[sd==0]=1
+    cent=np.stack([((X[Y==j]-mu)/sd).mean(0) for j in range(len(FAMILIES))])
+    return np.argmin(np.sum((((Xt-mu)/sd)[:,None,:]-cent)**2,axis=2),axis=1)
+
+
+def recovery_diagnostics(n,rng):
+    """Independent observed-only benchmarks, individual and randomized cohorts."""
+    results=[]
+    for scenario,missing in enumerate(("none","mcar10","mcar30","mnar")):
+        data=[]
+        for root,size,offset in ((2202,1000,700),(3303,n,800)):
+            X=[];M=[];Y=[]
+            for j,family in enumerate(FAMILIES):
+                cell=offset+10*scenario+j
+                exog=batch_exog(size,40,root,cell,rng)
+                row=batch_rollout(family,"random",exog)
+                features,mask=observed_features(row,exog,root,cell,rng,missing)
+                X.append(features);M.append(mask);Y.extend([j]*size)
+            data.append((np.concatenate(X),np.concatenate(M),np.array(Y)))
+        X,M,Y=data[0];Xt,Mt,Yt=data[1]
+        pred=nearest_fit_predict(X,Y,Xt,M,Mt);conf=np.zeros((5,5),int);np.add.at(conf,(Yt,pred),1)
+        results.append(dict(scenario=missing,accuracy=float(np.mean(pred==Yt)),confusion=conf.tolist(),
+                            actual_missing=float(Mt.mean()),n_per_family=n))
+    # Cohort benchmark: disjoint synthetic individuals, randomized policy arms.
+    # Observable summaries (including actual Bernoulli probe), never paired latent states.
+    groups=[]
+    for root,cohorts,offset in ((2202,100,900),(3303,n,1000)):
+        X=[]; Y=[]
+        for j,family in enumerate(FAMILIES):
+            arm_features=[]
+            for arm,policy in enumerate(("never","always")):
+                exog=batch_exog(cohorts*20,40,root,offset+2*j+arm,rng)
+                f=batch_rollout(family,policy,exog)["features"].reshape(cohorts,20,9)
+                arm_features.append(f.mean(axis=1))
+            X.append(np.column_stack([*arm_features,arm_features[1]-arm_features[0]]))
+            Y.extend([j]*cohorts)
+        groups.append((np.concatenate(X),np.array(Y)))
+    X,Y=groups[0];Xt,Yt=groups[1]
+    pred=nearest_fit_predict(X,Y,Xt,np.zeros_like(X),np.zeros_like(Xt))
+    conf=np.zeros((5,5),int);np.add.at(conf,(Yt,pred),1)
+    return dict(individual=results,cohort=dict(n_per_family=n,development_per_family=100,
+                 individuals_per_arm=20,accuracy=float(np.mean(pred==Yt)),confusion=conf.tolist()),
+                chance=.2,limitations=["Missingness operates on summary features, not a fully modeled event-level mechanism.",
+                  "Randomized cohorts have 40 persons each; accuracy is not directly comparable to individual accuracy.",
+                  "Nearest-centroid benchmark does not establish latent parameter identification."])

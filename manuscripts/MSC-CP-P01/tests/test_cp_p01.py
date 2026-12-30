@@ -41,5 +41,17 @@ class TestCP(unittest.TestCase):
             self.assertLess(abs(a-c)/len(m.TIMES),.001)
             self.assertTrue(np.isfinite(a))
 
+    def test_free_residual_control(self):
+        m=load(1);b,mean=m.calibration(rng)
+        obs=m.episode(1,2202,67000,rng)
+        k=np.log(.8/.2)/m.T
+        a=m.free_loglik(obs,b[0],mean[0],.8,k,161)
+        ref=m.likelihood(obs,b[0],mean[0],m.model(1,161))
+        self.assertLess(abs(a-ref)/len(m.TIMES),.001)
+        self.assertEqual(m.free_loglik(obs,b[0],mean[0],0,.01,sigma=0),
+                         m.free_loglik(obs,b[0],mean[0],0,1.,sigma=0))
+        self.assertNotEqual(m.free_loglik(obs,b[0],mean[0],0,.01),
+                            m.free_loglik(obs,b[0],mean[0],0,1.))
+
 if __name__=="__main__":
     unittest.main()

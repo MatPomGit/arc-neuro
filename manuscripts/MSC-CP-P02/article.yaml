@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.2, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.3, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -110,12 +110,12 @@ roadmap:
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-ANX-P01, MSC-PAIN-P02 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
     | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; Kwalifikacja E1.2.1: [referencja](results/qualification-reference.json); log-gęstość z sumowaniem znakowanym, 10 startów z ograniczeniami i jawny gradient. Na danych rozwojowych null n=128 zbieżność choice i joint 10/10. Niezależne rozwiązanie równania wstecznego CTMC, 81 punktów: max błąd 1,255e−5, różnica siatek 200/400 3,764e−5; PASS dla tolerancji 0,005 w badanych punktach. Główny kontrast odzysku 200 replik/rodzinę niekwalifikowany. Pozostaje benchmark rodzin, pełna siatka parametrów, poza rodziną i koszt. |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; E1.2.2 [checkpoint](results/recovery-checkpoint.json), [podsumowanie](results/recovery-summary.json): 5/5 replik technicznych (1/rodzinę, 512 prób), 500/500 startów zapisanych w trzech przebiegach, 435 zbieżnych, max różnica loglik 8/32/64=0 na zaakceptowanych punktach. Joint 5/5, choice 1/5 (4 nierozstrzygnięte), BIC bez zmiany progu. Czas 240,83 s, oszacowanie orientacyjne 13,4 h/CPU dla 200 replik/rodzinę. Główny kontrast NOT_RUN w wymaganej liczbie replik; pozostały właściwy pilot, pełna siatka i poza rodziną. |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: dokończenie T03 (E1.2.1), niezależna kwalifikacja przed T04. Nie uruchamiać finalnych seedów. Odtworzenie nominalnego pilotażu: z katalogu repozytorium python scripts/cp_pilot.py 2 --output manuscripts/MSC-CP-P02/results/pilot.json; kontrole: python -m unittest discover -s manuscripts/MSC-CP-P02/tests -v. Używać środowiska NumPy/SciPy podanego w manifeście.
+    Następny dopuszczalny krok: E1.2.3, właściwy pilot odzysku T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie smoke: python scripts/cp_recovery.py 2 --n 1 --budget-seconds 90 --output manuscripts/MSC-CP-P02/results/recovery-checkpoint.json (nowa ścieżka do replay, ta sama do wznowienia); python scripts/cp_recovery_summary.py CHECKPOINT SUMMARY. Kontrole: python -m unittest discover -s manuscripts/MSC-CP-P02/tests -v. Dla 200 replik/rodzinę potrzebny odrębny checkpoint i harmonogram CPU; nie uruchamiać płatnego CI.
   todo: null
   results_plan: null
 publication:
@@ -154,3 +154,7 @@ history: |-
   ## 0.2.2 — 2026-12-30
 
   E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.
+
+  ## 0.2.3 — 2026-12-30
+
+  E1.2.2: zakończony test odzysku jednej repliki na rodzinę z zapisem po każdym starcie i wznowieniami; T03 IN_PROGRESS, T04 BLOCKED. Zachowano formalne rekordy i dotychczasowe dowody.

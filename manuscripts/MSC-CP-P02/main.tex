@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.2, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.3, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -72,6 +72,8 @@ Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedy
 Pilotaż generatora obejmował 200 replik dla każdej z pięciu rodzin po 512 prób. Kontrola rzędu i uwarunkowania projektu oraz porównanie dwóch obcięć szeregu przeszły w komórkach nominalnych. W teście rozwojowym modelu zerowego wspólne dopasowanie nie osiągnęło kryterium zbieżności w dziesięciu startach, więc kontrast odzysku rodzin pozostaje nieobliczony. Nie jest to niezależna walidacja generatora.
 
 Po poprawie obliczania logarytmu gęstości i kryterium zbieżności w niezależnym teście rozwojowym modelu zerowego obie metody osiągnęły stacjonarność dla dziesięciu startów. Niezależne rozwiązanie dyskretnego równania wstecznego z granicami pochłaniającymi sprawdzono w 81 punktach; maksymalny błąd prawdopodobieństwa względem rozwiązania analitycznego wyniósł $1{,}255\times10^{-5}$ (tolerancja 0,005). Wynik dotyczy badanej siatki, nie całej przestrzeni dopasowania. Pełny benchmark odzysku rodzin pozostaje niezakwalifikowany.
+
+W teście technicznym jednej repliki na rodzinę wykonano po dziesięć startów dla każdej kombinacji pięciu modeli konkurencyjnych i dwóch kanałów danych, łącznie 500 startów. Zbieżność osiągnięto w 435 przypadkach; nie przerwano replik w mianowniku. Algorytm wspólny poprawnie rozstrzygnął pięć z pięciu replik, algorytm wyborów jedną (cztery przypadki nierozstrzygnięte). Wykorzystano przyspieszenie szeregu do ośmiu składników, sprawdzając każdą zaakceptowaną estymatę względem 32 i 64 składników według pierwotnej tolerancji. Przebieg wymagał 241 sekund i został wznowiony po przerwach z zapisu po każdym starcie. Jest to test funkcjonalny, nie oszacowanie trafności populacyjnej; główny kontrast na 200 replikach w każdej rodzinie pozostaje niewykonany.
 
 \section{Granice wnioskowania}
 ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.

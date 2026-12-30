@@ -23,7 +23,7 @@ overview: |-
 
   Attachment regulation dynamics and vulnerability to dysregulation: A simulation of relational stability
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.2, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.3, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -111,12 +111,12 @@ roadmap:
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-ATTACH-P01, MSC-ATTACH-P02, MSC-ATTACH-P03, MSC-ATTACH-P04, MSC-ATTACH-P05, MSC-ATTACH-P06 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; E1.1, pełnotekstowe fragmenty komparatorów i izospektralny kontrast, study.description |
     | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; Kwalifikacja E1.2.1: [manifest](results/qualification.json); 120 komórek po 200 sparowanych perturbacji, 43 z przynajmniej jednym zdarzeniem. Główna komórka nadal 0/200 w obu ramionach, jednostronna granica 95% 1,49% na ramię; brak kwalifikacji liczby replik z zerowej wariancji. Przy σ=0,1 w komórce o d=1, amplitudzie 1 i |r|=log4: 13 vs 3 zdarzenia (+5 pp). Foryś równ. (4)–(7), Proposition 3.1: 9/9 stabilnych Jacobich (max rho 0,7826), wielomiany zgodne. Pozostają jednostronne kontrole wariantu nieliniowego, ocena informacyjności komórki głównej i niezależna kwalifikacja. |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; E1.2.2 [kontrole](results/recovery.json): 144 jednostronnych przypadków, max błąd pochodnej kierunkowej 1,15e−13, maksymalny promień macierzy majoranty 0,946878. W głównej komórce analityczna górna granica ryzyka ze zsumowanych marginalnych ogonów Gaussa i nierówności Markowa wynosi 0,02881% asymetrycznie i 6,59e−8% symetrycznie, uśredniona po orientacjach. To górna granica nie estymata; punkt główny pozostaje bez zmian, REVISE informacyjności przed zamrożeniem. |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: dokończenie T03 (E1.2.1), niezależna kwalifikacja przed T04. Nie uruchamiać finalnych seedów. Odtworzenie nominalnego pilotażu: z katalogu repozytorium python scripts/cp_pilot.py 3 --output manuscripts/MSC-CP-P03/results/pilot.json; kontrole: python -m unittest discover -s manuscripts/MSC-CP-P03/tests -v. Używać środowiska NumPy/SciPy podanego w manifeście.
+    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: python scripts/cp_recovery.py 3 --n 200 --output manuscripts/MSC-CP-P03/results/recovery.json; kontrole: python -m unittest discover -s manuscripts/MSC-CP-P03/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA.
   todo: null
   results_plan: null
 publication:
@@ -155,3 +155,7 @@ history: |-
   ## 0.2.2 — 2026-12-30
 
   E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.
+
+  ## 0.2.3 — 2026-12-30
+
+  E1.2.2: diagnostyka odzysku i informacyjności; T03 IN_PROGRESS, T04 BLOCKED. Zachowano formalne rekordy i dotychczasowe dowody.

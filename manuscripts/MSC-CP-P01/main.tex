@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika samoregulacji w ADHD: identyfikowalność amplitudy zakłócenia i tempa powrotu do celu}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.2, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.3, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -66,7 +66,7 @@ Obserwacje obejmują okno $[0,2T^\star]$ z $\Delta=0{,}25$, $0{,}5$ lub $1$ s. K
  
 W porównaniu podstawowym każda klasa ma wagę $1/2$. Pełny klasyfikator wykorzystuje iloraz wiarygodności dwóch prototypów z kalibracją niezależną od testu; przy $\sigma_x>0$ całkuje stan metodą kwadratury lub filtra z kontrolą dokładności. Komparator progowy korzysta z tych samych epizodów: w kolejnych 2-sekundowych przedziałach estymuje poprawność $(n_{\rm correct}+0{,}5)/(n_{\rm observed}+1)$, przelicza ją względem skalibrowanego $b_j$ na deficyt i wyznacza pierwszą z dwóch kolejnych dostępnych, sąsiednich kategorii czasowych poniżej $\delta$ (próby jednej docelowej reguły); przy mniej niż dwóch obserwacjach w przedziale jest on niedostępny. Brak przekroczenia i brak danych pozostają oddzielnymi kategoriami; prawdopodobieństwa kategorii na klasę estymuje się na niezależnym zbiorze rozwojowym ze smoothingiem Dirichleta 0,5, bez użycia prawdziwego stanu w teście. To benchmark rozróżnienia ustalonych prototypów, nie estymacja swobodnych mechanizmów klinicznych. Kontrola numeryczna: zwiększamy liczbę węzłów kwadratury z 41 do 81 i 161; różnica log-wiarygodności na obserwację poniżej 0,001 i niezmieniona klasyfikacja w co najmniej 99\% prób kontrolnych. Przy estymacji dodatkowej dopuszczamy $A\in[0,2]$, $k\in[0{,}005,1]$ s$^{-1}$; przypadek $A=0$ traktujemy odrębnie. W analizie dodatkowej oba klasyfikatory korzystają wyłącznie z poprawności, a w odrębnym zadaniu estymuje się $A,k$ przy narzuconej skali i kalibracji.
  
-Estymand główny to $100\,E[C_{\rm full}-C_{\rm threshold}]$, gdzie $C$ jest wskaźnikiem poprawnej klasyfikacji tej samej syntetycznej repliki; remisy i awarie nie są trafieniami. Raportujemy osobno przypadki bez obserwacji, mylenie rodzin, straty logarytmiczne, obciążenie i RMSE estymat $A,k$, pokrycie przedziałów oraz MCSE. Kontrola zerowa: $A=0$ pozostawia $k$ nieidentyfikowalne. Scenariusze poza rodziną nie otrzymują wymuszonej etykiety prawdziwej rodziny; oceniamy odrzucenie lub błąd predykcji.
+Estymand główny to $100\,E[C_{\rm full}-C_{\rm threshold}]$, gdzie $C$ jest wskaźnikiem poprawnej klasyfikacji tej samej syntetycznej repliki; remisy i awarie nie są trafieniami. Raportujemy osobno przypadki bez obserwacji, mylenie rodzin, straty logarytmiczne, obciążenie i RMSE estymat $A,k$, pokrycie przedziałów oraz MCSE. Kontrola zerowa: $A=0$ pozostawia $k$ nieidentyfikowalne w modelu bezszumowym ($\sigma_x=0$). Przy dodatnim szumie procesu wariancja OU zależy od $k$, dlatego możliwa jest informacja o tym parametrze także bez perturbacji średniej. Scenariusze poza rodziną nie otrzymują wymuszonej etykiety prawdziwej rodziny; oceniamy odrzucenie lub błąd predykcji.
 
 
 \subsection{Plan replikacji i kwalifikacji}
@@ -76,6 +76,8 @@ Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedy
 Pilotaż komórki głównej (200 epizodów) dał 127 i 116 poprawnych klasyfikacji odpowiednio dla pełnych obserwacji i progu. Różnica wyniosła 5,5 pp (MCSE 4,49 pp). Kontrola zbieżności filtra nie osiągnęła tolerancji 0,001 na obserwację, więc wynik służy wyłącznie diagnostyce obliczeniowej, a nie potwierdzeniu hipotezy.
 
 Po zastąpieniu dyskretyzacji mas przedziałów kwadraturą trapezową gęstości przejścia wykonano osobną kwalifikację rozwojową i 200 nowych epizodów pilotażowych. Maksymalna różnica log-wiarygodności dla 81 i 161 węzłów wyniosła $6{,}97\times10^{-8}$ na obserwację, a zgodność klasyfikacji 100\%, spełniając pierwotne kryterium. W nowych epizodach uzyskano 137 i 106 trafień (różnica 15,5 pp, MCSE 4,54 pp). Analiza MCAR i MNAR wykorzystywała odrębne repliki. Dane nie kwalifikują jeszcze estymacji wolnych parametrów ani pełnej siatki wrażliwości.
+
+Przy estymacji obu swobodnych parametrów z 200 nowych epizodów odnotowano 200 zakończonych dopasowań, w tym 56 granicznych. RMSE amplitudy wyniósł 0,576, a tempa 0,298 s$^{-1}$. Przedział Wald był dostępny w 144 przypadkach; przy pełnym mianowniku 200 pokrycie wyniosło 144/200 dla amplitudy oraz 140/200 dla tempa. Wyniki wskazują na ograniczoną identyfikowalność na pojedynczym epizodzie przy przyjętej precyzji obserwacji. Przedziały mają charakter eksploracyjny i nie kwalifikują inferencji finalnej.
 
 \section{Granice wnioskowania}
 ADHD-P01 zachowuje badanie kliniczne gry i pomiar recovery; P07 dobór strategii, P08 transfer, P09–P10 metody pomiaru i cenzorowanie. Nowy artykuł bada wyłącznie rozróżnialność mechanizmów generujących trajektorię, nie skuteczność interwencji ani wybór miary klinicznej. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.

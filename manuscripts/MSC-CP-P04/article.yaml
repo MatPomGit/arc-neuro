@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of AI-mediated emotional regulation: Relief, learning and substitution of autonomous strategies
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.2, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.3, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -109,12 +109,12 @@ roadmap:
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-AR-P16, MSC-AR-P24 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
     | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; Kwalifikacja E1.2.1: [manifest](results/qualification.json); 115 komórek po 200 osób, zakresy OFAT, interakcje w mieszance, próba po dodatkowych 10 zdarzeniach bez AI, heterogeniczność SD=0,5 (robocza). Selekcja: dokładny zerowy efekt umiejętności we wszystkich komórkach. Klasyfikator centroidów na obserwowanych ścieżkach jednej polityki losowej, 1000 rozwojowych i 200 testowych osób na rodzinę: 28,8% vs szansa 20%; macierz pomyłek w manifeście. Pozostają braki, pełna identyfikacja i kwalifikacja modelu obserwacji. |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; E1.2.2 [odzysk](results/recovery.json): 200 testowych obserwacji na rodzinę dla każdej komórki braków w cechach. Trafność indywidualna 29,4% bez braków, 29,0% MCAR10, 26,2% MCAR30, 26,9% MNAR. Niezależne kohorty 40 osób (20/ramię dostępność zawsze/nigdy), 100 rozwojowych i 200 testowych kohort na rodzinę, trafność 70,2%. Nieporównywalne jednostki analizy; brak latentnych cech, wykorzystano wynik rzeczywistej próby Bernoulliego. Pozostaje pełny mechanizm braków epizodów, identyfikacja parametrów i plan randomizowanego projektu. |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: dokończenie T03 (E1.2.1), niezależna kwalifikacja przed T04. Nie uruchamiać finalnych seedów. Odtworzenie nominalnego pilotażu: z katalogu repozytorium python scripts/cp_pilot.py 4 --output manuscripts/MSC-CP-P04/results/pilot.json; kontrole: python -m unittest discover -s manuscripts/MSC-CP-P04/tests -v. Używać środowiska NumPy/SciPy podanego w manifeście.
+    Następny dopuszczalny krok: E1.2.3, dokończenie kwalifikacji T03 przed T04. Nie uruchamiać finalnych seedów. Odtworzenie E1.2.2: python scripts/cp_recovery.py 4 --n 200 --output manuscripts/MSC-CP-P04/results/recovery.json; kontrole: python -m unittest discover -s manuscripts/MSC-CP-P04/tests -v. Poprzedni pilotaż i kwalifikacja zachowane na wcześniejszych SHA.
   todo: null
   results_plan: null
 publication:
@@ -153,3 +153,7 @@ history: |-
   ## 0.2.2 — 2026-12-30
 
   E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.
+
+  ## 0.2.3 — 2026-12-30
+
+  E1.2.2: diagnostyka odzysku i informacyjności; T03 IN_PROGRESS, T04 BLOCKED. Zachowano formalne rekordy i dotychczasowe dowody.

@@ -35,5 +35,13 @@ class TestCP(unittest.TestCase):
         # Never includes no usage by design, even with heterogeneous agents.
         self.assertTrue(np.all(b["features"][:,1]==0))
 
+    def test_observed_only_missingness(self):
+        m=load(4);exog=m.batch_exog(12,40,2202,2000,rng)
+        row=m.batch_rollout("selection","random",exog)
+        x,mask=m.observed_features(row,exog,2202,2000,rng,"mcar30")
+        self.assertTrue(np.array_equal(np.isnan(x),mask))
+        np.testing.assert_array_equal(x[~mask],row["features"][~mask])
+        self.assertEqual(x.shape,(12,9))
+
 if __name__=="__main__":
     unittest.main()

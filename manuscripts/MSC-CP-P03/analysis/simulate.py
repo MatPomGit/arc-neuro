@@ -130,3 +130,49 @@ def sensitivity(n,rng,summarize):
         c["rho"]<1 and c["polynomial_error"]<1e-10 for c in checks),
         limitations=["Nonlinear cells not asserted to be isospectral; no final inference.",
                      "Zero-event intervals are one-sided binomial bounds per arm/cell, not simultaneous."])
+
+
+def recovery_diagnostics(n,rng):
+    """Directional local derivatives and rare-event bound for the fixed nominal cell."""
+    from itertools import product
+    from scipy.special import ndtr
+    rows=[]
+    for r,d,asym in product((-np.log(4),0.,np.log(4)),(0,1,3,6),(-.2,0.,.2)):
+        comparison=matrix(r,d)
+        comparison[:2,:2]+=(abs(asym)/2)*np.eye(2)
+        rho=float(np.max(np.abs(np.linalg.eigvals(comparison))))
+        for signs in product((-1,1),repeat=2):
+            J=matrix(r,d)
+            J[:2,:2]-=np.diag(np.array(signs)*asym/2)
+            # Directional derivative in the prescribed orthant, including history.
+            v=np.r_[np.array(signs)*np.array([.7,.4]),np.ones(2*d)*.3]
+            eps=1e-6
+            current=eps*v[:2]
+            delayed=eps*v[2*d:2*d+2][::-1]
+            actual=(.5-np.sign(current)*asym/2)*current+.25*np.exp([r,-r])*np.tanh(delayed)
+            error=float(np.max(np.abs(actual/eps-(J@v)[:2])))
+            rows.append(dict(r=float(r),delay=d,asymmetry=asym,signs=list(signs),
+                             directional_error=error,local_rho=float(np.max(np.abs(np.linalg.eigvals(J)))),
+                             comparison_rho=rho))
+    bounds=[]
+    for r in (-np.log(4),0.,np.log(4)):
+        M=matrix(r,1);B=np.eye(4)[:,:2]
+        for partner,sign in product((0,1),(-1,1)):
+            state=B[:,partner]*sign
+            covariance=np.zeros((4,4)); marginal=[]
+            for t in range(1,31):
+                state=M@state
+                covariance=M@covariance@M.T+.025**2*(B@B.T)
+                if t>=21:
+                    sd=np.sqrt(np.diag(covariance)[:2])
+                    p=ndtr((-.2-state[:2])/sd)+ndtr((state[:2]-.2)/sd)
+                    marginal.append(float(min(1,p.sum())))
+            bounds.append(dict(r=float(r),partner=partner,sign=sign,
+                               bound=min(1.,sum(marginal)/8),marginal_upper=marginal))
+    return dict(directional_cases=rows,maximum_error=max(r["directional_error"] for r in rows),
+                maximum_comparison_rho=max(r["comparison_rho"] for r in rows),
+                nominal_rare_event_bounds=bounds,
+                symmetric_mean_bound=float(np.mean([r["bound"] for r in bounds if r["r"]==0])),
+                asymmetric_mean_bound=float(np.mean([r["bound"] for r in bounds if r["r"]!=0])),
+                explanation="Gaussian marginal union bound plus Markov count/8; no independence across time assumed.",
+                limitation="Upper bounds are not risk estimates, and no new primary endpoint or final R is selected.")

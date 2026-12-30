@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.2, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.3, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -75,6 +75,8 @@ Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedy
 W pilotażu 200 sparowanych perturbacji nie odnotowano trwałego przekroczenia progu w żadnym z dwóch układów. Zaobserwowana różnica i wariancja były zerowe, jednak nie dowodzi to zerowego ryzyka populacyjnego ani nie kwalifikuje do finalnej analizy. Pozostają analiza informacyjności komórki i kontrola modelu źródłowego.
 
 Rozszerzony pilotaż objął 120 komórek po 200 sparowanych perturbacji. W 43 komórkach wystąpiło co najmniej jedno trwałe przekroczenie. W komórce głównej ponownie obserwowano zero zdarzeń w obu ramionach; jednostronna granica 95\% dla ryzyka każdego ramienia wynosi 1,49\%. Przy $\sigma=0{,}1$ oraz niezmienionych pozostałych parametrach zarejestrowano 13 i 3 zdarzenia. To analiza wrażliwości, nie zastąpienie punktu głównego. W osobnej kontroli równania (4) i wielomianu (7) Foryś wszystkie dziewięć Jacobich miało promień spektralny poniżej jedności (maksimum 0,783).
+
+Kontrola jednostronnych pochodnych w 144 przypadkach dała maksymalną rozbieżność $1{,}15\times10^{-13}$. Macierz porównawcza ograniczająca wartości bezwzględne stanów miała maksymalny promień spektralny 0,947. W głównej komórce wykorzystano dokładne marginalne rozkłady Gaussa, sumę prawdopodobieństw przekroczeń i nierówność Markowa dla liczby przekroczeń. Uśredniona górna granica ryzyka wyniosła 0,02881\% w układzie asymetrycznym oraz $6{,}59\times10^{-8}$\% w symetrycznym. Granice nie są estymatami ryzyka. Zachowano pierwotny punkt końcowy; jego mała informacyjność wymaga decyzji przed zamrożeniem.
 
 \section{Granice wnioskowania}
 ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.

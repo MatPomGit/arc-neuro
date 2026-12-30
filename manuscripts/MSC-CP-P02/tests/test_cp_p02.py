@@ -39,5 +39,19 @@ class TestCP(unittest.TestCase):
         # Direct density underflows here; the log density remains finite.
         self.assertTrue(np.isfinite(m.log_density(1.,40.,.5,.01)))
 
+    def test_checkpoint_summary(self):
+        from cp_recovery_summary import summarize
+        m=load(2)
+        data=dict(starts=10,replicas_per_family=1,elapsed_seconds=1,
+                  records={"null:0":{"truth":"null","channels":{"joint":{"null":[{"result":{"bic":1.}}]}}}})
+        r=summarize(data)
+        self.assertEqual(r["paired_complete"],0)
+        self.assertEqual(r["starts_completed"],1)
+        self.assertIsNone(r["rows"][0]["channels"]["joint"]["correct"])
+        x,_=m.design(128,rng(2202,2,2,0,0));v,L,z=m.parameters(x,"both")
+        y,t=m.generate(v,L,z,rng(2202,2,2,0,1))
+        self.assertLess(abs(m.log_likelihood(y,t,v,L,z,terms=8)-
+                            m.log_likelihood(y,t,v,L,z,terms=32))/len(y),.001)
+
 if __name__=="__main__":
     unittest.main()

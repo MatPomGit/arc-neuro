@@ -164,24 +164,28 @@ def log_likelihood(y,t,v,L,z,joint=True,terms=32):
     return float(result)
 
 
-def fit_family(x,y,t,family,joint,random,starts=10):
+def fit_family(x,y,t,family,joint,random,starts=10,start_index=0,terms=32,deadline=None):
     """Bounded multistart BIC; any failed competing family is unresolved."""
     d,r,u,us,h,q=x.T
     active=np.flatnonzero(FAMILIES[family])
     bounds=[(0,4),(-2,2),(np.log(.2),np.log(3)),(-2,2),(-2,2)]+[(-2,2)]*len(active)
     def objective(theta):
+        if deadline is not None:
+            import time
+            if time.monotonic()>=deadline:
+                raise TimeoutError("pilot compute budget exhausted")
         bd,br,a0,ah,zq=theta[:5]
         extras=np.zeros(3); extras[active]=theta[5:]
         au,bu,zu=extras
         try:
             return -log_likelihood(y,t,bd*d-br*r-bu*u,2*np.exp(a0+ah*h+au*us),
-                                   expit(zq*q+zu*u),joint=joint)
+                                   expit(zq*q+zu*u),joint=joint,terms=terms)
         except (FloatingPointError,ValueError,OverflowError):
             return 1e100
     initial=np.array([1.,.4,np.log(.8),.2,.2]+[0.]*len(active))
     candidates=[]
     for i in range(starts):
-        theta=initial if i==0 else np.clip(initial+random.normal(0,.35,len(initial)), *np.array(bounds).T)
+        theta=initial if i+start_index==0 else np.clip(initial+random.normal(0,.35,len(initial)), *np.array(bounds).T)
         result=minimize(objective,theta,method="L-BFGS-B",bounds=bounds,jac="3-point",
                         options={"gtol":5e-5,"ftol":1e-15,"maxiter":500,"maxls":50})
         # A relative function-value stop after a rejected step is not
@@ -197,9 +201,21 @@ def fit_family(x,y,t,family,joint,random,starts=10):
     if not candidates:
         return None
     fit=min(candidates,key=lambda r:r.fun)
-    return dict(bic=float(2*fit.fun+len(bounds)*np.log(len(y))),
+    bd,br,a0,ah,zq=fit.x[:5]
+    extras=np.zeros(3); extras[active]=fit.x[5:]
+    au,bu,zu=extras
+    v=bd*d-br*r-bu*u; L=2*np.exp(a0+ah*h+au*us); z=expit(zq*q+zu*u)
+    try:
+        exact=log_likelihood(y,t,v,L,z,joint=joint,terms=32)
+        finer=log_likelihood(y,t,v,L,z,joint=joint,terms=64)
+    except (FloatingPointError,ValueError,OverflowError):
+        return None
+    error=max(abs(exact+fit.fun),abs(exact-finer))/len(y)
+    if error>=.001:
+        return None
+    return dict(bic=float(-2*exact+len(bounds)*np.log(len(y))),
                 parameters=fit.x.tolist(),converged_starts=len(candidates),
-                attempted_starts=starts)
+                attempted_starts=starts,series_error_per_observation=float(error))
 
 
 def recover(x,y,t,joint,random):

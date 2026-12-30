@@ -169,3 +169,99 @@ def missing_sensitivity(n,rng,summarize):
     return dict(missing=rows,off_family=off,
                 limitations=["Off-family log score only, no forced correct class or calibrated rejection threshold.",
                              "Free A/k estimation, alternative time/noise grids and null nonidentification remain."])
+
+
+def free_loglik(obs,b,m,A,k,nodes=81,sigma=SIGMA):
+    """Residual-state quadrature avoids truncating the moving deterministic mean."""
+    y,rt,keep=obs
+    mean=A*np.exp(-k*TIMES)
+    decay,var=transition(k,DT,sigma)
+    def emission(i,x):
+        if not keep[i]: return np.ones_like(x)
+        p=expit(b-x)
+        if not y[i]: return 1-p
+        return p*np.exp(-.5*((rt[i]-m-GAMMA*x)/RTSD)**2)/(np.sqrt(2*np.pi)*RTSD)
+    if sigma==0:
+        return float(sum(np.log(emission(i,x)) for i,x in enumerate(mean)))
+    grid=np.linspace(-1.25,1.25,nodes)
+    w=np.ones(nodes);w[[0,-1]]=.5
+    def probs(x):
+        lograw=-.5*(grid[None,:]-decay*np.asarray(x)[:,None])**2/var
+        raw=np.exp(lograw-lograw.max(axis=1,keepdims=True))*w
+        return raw/raw.sum(axis=1,keepdims=True)
+    matrix=probs(grid)
+    weight=probs([0.])[0]
+    ll=float(np.log(emission(0,mean[0])))
+    for i in range(1,len(mean)):
+        weight*=emission(i,mean[i]+grid)
+        norm=weight.sum()
+        if norm<=0 or not np.isfinite(norm): raise FloatingPointError("invalid likelihood")
+        ll+=np.log(norm)
+        weight=(weight/norm)@matrix
+    return float(ll)
+
+
+def fit_free(obs,b,m):
+    from scipy.optimize import minimize
+    bounds=[(0.,2.),(np.log(.005),0.)]
+    def objective(theta,nodes=81):
+        return -free_loglik(obs,b,m,theta[0],np.exp(theta[1]),nodes)
+    fits=[]
+    for start in ((.4,np.log(.1)),(1.2,np.log(.04)),(.8,np.log(.5))):
+        fit=minimize(objective,start,method="L-BFGS-B",bounds=bounds,jac="3-point",
+                     options=dict(gtol=1e-5,ftol=1e-12,maxiter=150))
+        if fit.success and np.isfinite(fit.fun): fits.append(fit)
+    if not fits:return None
+    fit=min(fits,key=lambda f:f.fun)
+    q=fit.x
+    fine=objective(q,161)
+    difference=abs(fine-fit.fun)/len(TIMES)
+    if difference>=.001:return None
+    distances=np.minimum(q-np.array(bounds)[:,0],np.array(bounds)[:,1]-q)
+    boundary=bool(np.min(distances)<.005)
+    intervals=None
+    if not boundary:
+        h=.001;eye=np.eye(2)*h
+        H=np.empty((2,2))
+        for i in range(2):
+            H[i,i]=(objective(q+eye[i])-2*objective(q)+objective(q-eye[i]))/h**2
+        H[0,1]=H[1,0]=(objective(q+eye[0]+eye[1])-objective(q+eye[0]-eye[1])-
+                         objective(q-eye[0]+eye[1])+objective(q-eye[0]-eye[1]))/(4*h*h)
+        if np.min(np.linalg.eigvalsh(H))>1e-8:
+            sd=np.sqrt(np.diag(np.linalg.inv(H)))
+            limits=np.clip(q[:,None]+np.array([-1,1])*1.96*sd[:,None],
+                           np.array(bounds)[:,0,None],np.array(bounds)[:,1,None])
+            intervals=np.stack((limits[0],np.exp(limits[1]))).tolist()
+    return dict(A=float(q[0]),k=float(np.exp(q[1])),boundary=boundary,
+                intervals=intervals,converged_starts=len(fits),quadrature_error=difference)
+
+
+def recovery_diagnostics(n,rng):
+    if n%2:raise ValueError("balanced prototypes require even n")
+    b,m=calibration(rng); rows=[]
+    for i in range(n):
+        label=i%2; A=AMPLITUDES[label]; k=np.log(A/.2)/T
+        obs=episode(label,3303,60000+i,rng)
+        result=fit_free(obs,b[0],m[0])
+        rows.append(dict(replica=60000+i,truth=[A,k],fit=result))
+    valid=[r for r in rows if r["fit"] is not None]
+    error=np.array([[r["fit"]["A"]-r["truth"][0],r["fit"]["k"]-r["truth"][1]] for r in valid])
+    covered=[0,0]; interval_count=0
+    for r in valid:
+        if r["fit"]["intervals"] is not None:
+            interval_count+=1
+            for j,(lo,hi) in enumerate(r["fit"]["intervals"]):
+                covered[j]+=int(lo<=r["truth"][j]<=hi)
+    obs=episode(0,2202,65000,rng)
+    deterministic=[free_loglik(obs,b[0],m[0],0,k,sigma=0) for k in (.01,.1,1.)]
+    stochastic=[free_loglik(obs,b[0],m[0],0,k,sigma=SIGMA) for k in (.01,.1,1.)]
+    return dict(n=n,rows=rows,successful=len(valid),failures=n-len(valid),
+                boundary=sum(r["fit"]["boundary"] for r in valid),
+                bias=error.mean(axis=0).tolist() if len(valid) else None,
+                rmse=np.sqrt(np.mean(error**2,axis=0)).tolist() if len(valid) else None,
+                intervals_available=interval_count,coverage_count=covered,
+                coverage_denominator_all=n,
+                zero_control=dict(deterministic=deterministic,stochastic=stochastic,
+                    interpretation="A=0 implies k nonidentification only when process noise is zero; OU variance depends on k otherwise."),
+                limitations=["Conditional Wald intervals are exploratory; boundary and nonpositive Hessian yield no interval.",
+                             "Known observation scale and process noise; not clinical parameter recovery."])

@@ -37,5 +37,12 @@ class TestCP(unittest.TestCase):
         state[:]=1.
         self.assertEqual(m.extended_endpoints(state)[3],31)
 
+    def test_directional_majorant_and_rare_bound(self):
+        m=load(3); r=m.recovery_diagnostics(1,rng)
+        self.assertLess(r["maximum_error"],1e-10)
+        self.assertLess(r["maximum_comparison_rho"],1)
+        self.assertGreater(r["asymmetric_mean_bound"],0.)
+        self.assertLess(r["asymmetric_mean_bound"],.001)
+
 if __name__=="__main__":
     unittest.main()
