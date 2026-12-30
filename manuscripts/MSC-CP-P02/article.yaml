@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.5, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.6, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1 i E1.2.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -115,9 +115,11 @@ roadmap:
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
 
-    Następny dopuszczalny krok: E1.2.4, właściwy pilot odzysku T03 przed T04. Nie uruchamiać finalnych seedów. Historyczne wyniki E1.2.2 pozostają na SHA d5afec970a9551c1b4c6fb2c887398fe7165282a; wcześniejszy pilot na f313b65fb02300d23e8024aca48bad2afe7ad152, kwalifikacja na 13ad81e69a6bad20341597530298cb6357400072. E4.1: nowe przebiegi korzystają z odrębnego transakcyjnego checkpointu SQLite: python scripts/cp_recovery.py 2 --n 1 --budget-seconds 90 --output build/cp-p02-smoke.sqlite (utworzyć katalog build; ta sama ścieżka do wznowienia); python scripts/cp_recovery_summary.py build/cp-p02-smoke.sqlite build/cp-p02-summary.json. Historyczny JSON tylko do odczytu. Podsumowanie nowego przebiegu mierzy sumę czasów zapisanych dopasowań, nie pełny czas ścienny. Kontrole: python -m unittest discover -s manuscripts/MSC-CP-P02/tests -v. Dla 200 replik/rodzinę potrzebny odrębny checkpoint i harmonogram CPU; nie uruchamiać płatnego CI.
+    Następny dopuszczalny krok: E1.2.5, właściwy pilot odzysku T03 przed T04. Nie uruchamiać finalnych seedów. Historyczne wyniki E1.2.2 pozostają na SHA d5afec970a9551c1b4c6fb2c887398fe7165282a; wcześniejszy pilot na f313b65fb02300d23e8024aca48bad2afe7ad152, kwalifikacja na 13ad81e69a6bad20341597530298cb6357400072. E4.1: nowe przebiegi korzystają z odrębnego transakcyjnego checkpointu SQLite: python scripts/cp_recovery.py 2 --n 1 --budget-seconds 90 --output build/cp-p02-smoke.sqlite (utworzyć katalog build; ta sama ścieżka do wznowienia); python scripts/cp_recovery_summary.py build/cp-p02-smoke.sqlite build/cp-p02-summary.json. Historyczny JSON tylko do odczytu. Podsumowanie nowego przebiegu mierzy sumę czasów zapisanych dopasowań, nie pełny czas ścienny. Kontrole: python -m unittest discover -s manuscripts/MSC-CP-P02/tests -v. Dla 200 replik/rodzinę potrzebny odrębny checkpoint i harmonogram CPU; nie uruchamiać płatnego CI.
 
     E1.2.3: [checkpoint właściwego pilota](results/pilot-e123.sqlite) (SHA-256 7e0228191456452829ff51087e00c51683341964f462b16c428609ec7d1bfddf) i [podsumowanie](results/pilot-e123-summary.json), n=200 na rodzinę, 512 prób/replikę, 100000 zaplanowanych startów. Dwie sesje lokalnego CPU po 35 s: pierwsza 73 starty, po wznowieniu 118 startów (114 zbieżnych); 1/1000 pełna para (null:0, obie metody poprawne), 18 startów kolejnej. Czas zapisanych dopasowań 68,10 s. Pierwsze repliki używają tych samych strumieni co wcześniejszy smoke, nie są niezależną replikacją jego wyników. Główny kontrast NOT_RUN; nie wyciągać wniosków z kolejności rodzin. Kontynuacja: na zgodnym środowisku Python 3.12.16/NumPy 2.3.5/SciPy 1.17.0 skopiować checkpoint do build/cp-p02-pilot.sqlite, uruchamiać jednego piszącego workera poleceniem python scripts/cp_recovery.py 2 --n 200 --budget-seconds 900 --output build/cp-p02-pilot.sqlite. Budżet 900 s jest długością proponowanego odcinka, nie zgodą na zdalne uruchomienie. Po każdym odcinku zapisać podsumowanie i zabezpieczyć checkpoint. Utrzymać plan 200 replik na rodzinę, bez obniżania kryteriów; T03 IN_PROGRESS, T04 BLOCKED.
+
+    E1.2.4: [aktualny checkpoint](results/pilot-e124.sqlite) (SHA-256 a68b8a86367d6711c64d7fcf7808810aed74d07cdaf98127ebd1c801470a36d5) i [podsumowanie](results/pilot-e124-summary.json). Kontynuacja kopii E1.2.3 na zgodnym środowisku przez odcinek o budżecie 105 s, 118 → 317 startów (289 zbieżnych), 3/1000 pełne pary i 17 startów kolejnej. 172,51 s łącznego czasu zakończonych dopasowań, 104,41 s nowych. Trzy pełne pary (null:0, threshold:0, valuation:0) wspólny kanał rozstrzygnął poprawnie; w kanale wyboru jedna poprawna i dwie nierozstrzygnięte. Nie jest to estymata trafności ani główny kontrast (NOT_RUN). SQLite integrity_check PASS, porównanie EXCEPT wszystkich rekordów E1.2.3: brak utraconych lub zmienionych rekordów. Do kolejnych odcinków używać wyłącznie kopii pilot-e124.sqlite, zachować historyczny checkpoint E1.2.3 oraz dokładne środowisko i 200 replik na rodzinę. T03 IN_PROGRESS; T04 BLOCKED.
   todo: null
   results_plan: null
 publication:
@@ -168,3 +170,7 @@ history: |-
   ## 0.2.5 — 2026-12-30
 
   E1.2.3: rozpoczęto właściwy pilot z trwałym checkpointem i dwoma sesjami, bez kompletnego kontrastu. T03 IN_PROGRESS, T04 BLOCKED.
+
+  ## 0.2.6 — 2026-12-30
+
+  E1.2.4: kontynuacja właściwego pilota, 317/100000 startów, integralność bazy i zachowanie wszystkich wcześniejszych rekordów. Bez głównego kontrastu. T03 IN_PROGRESS, T04 BLOCKED.
