@@ -1,0 +1,35 @@
+"""Local unit controls for the four E1.2 nominal simulation kernels."""
+import sys
+import unittest
+from pathlib import Path
+import numpy as np
+from scipy.integrate import quad
+from scipy.special import expit
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]/"scripts"))
+from cp_pilot import load,rng
+
+class TestCP(unittest.TestCase):
+    def test_seed(self):
+        self.assertEqual(rng(3303,1,0,0,0).random(),rng(3303,1,0,0,0).random())
+        self.assertNotEqual(rng(3303,1,0,0,0).random(),rng(2202,1,0,0,0).random())
+        with self.assertRaises(ValueError):
+            rng(4404,1,0,0,0)
+
+    def test_ou(self):
+        m=load(1)
+        self.assertAlmostEqual(m.transition(0,.5,.1)[1],.005)
+        for j,a in enumerate(m.AMPLITUDES):
+            self.assertAlmostEqual(a*np.exp(-np.log(a/.2)),.2)
+            x=m.episode(j,3303,0,rng,mcar=0)
+            y=m.episode(j,3303,0,rng,mcar=0)
+            for p,q in zip(x,y):
+                np.testing.assert_array_equal(p,q)
+            self.assertTrue(np.all(x[2]))
+            self.assertTrue(np.all(np.isnan(x[1][~x[0]])))
+            self.assertEqual(m.category(m.episode(j,3303,0,rng,mcar=1),m.B[0]),10)
+        b,mean=m.calibration(rng)
+        self.assertTrue(np.isfinite(m.likelihood(x,b[0],mean[0],m.model(1,161))))
+
+
+if __name__=="__main__":
+    unittest.main()

@@ -16,7 +16,7 @@ Syntetyczne dane i testy oprogramowania nie są dowodem empirycznej skutecznośc
 
 ## Psychiatria obliczeniowa: odrębne prospekty symulacyjne MSC-CP
 
-Cztery kandydatury na etapie IDEA_REVIEW, bez rekrutacji i bez wykonanych symulacji. Stanowią osobne pytania o identyfikowalność mechanizmów generatywnych; nie zastępują ani nie zmieniają istniejących projektów, ich protokołów czy danych.
+Cztery kandydatury na etapie IDEA_REVIEW, bez rekrutacji; wykonano częściowy pilotaż techniczny, bez finalnych symulacji i bez zamrożenia protokołów. Stanowią osobne pytania o identyfikowalność mechanizmów generatywnych; nie zastępują ani nie zmieniają istniejących projektów, ich protokołów czy danych.
 
 - [MSC-CP-P01](manuscripts/MSC-CP-P01/article.yaml): Dynamika samoregulacji w ADHD: identyfikowalność amplitudy zakłócenia i tempa powrotu do celu.
 - [MSC-CP-P02](manuscripts/MSC-CP-P02/article.yaml): Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania.

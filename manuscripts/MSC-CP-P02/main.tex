@@ -19,14 +19,14 @@
 \usepackage[hidelinks]{hyperref}
 \title{Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.0, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.1, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
 \textit{Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation}
 \end{center}
 \begin{abstract}
-Czy wspólne modelowanie czasu decyzji i wyborów (trafności w odrębnym zadaniu przełączania) przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności? Praca proponuje niezależny eksperyment symulacyjny. Pełne dane o wyborze i czasie reakcji przy skrzyżowanych warunkach informacyjnych poprawią odzyskiwanie rodzin względem samych wyborów; współliniowość i dowolna skala dyfuzji spowodują nieidentyfikowalność. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Jest to prospekt bez wykonanych symulacji i danych uczestników.
+Czy wspólne modelowanie czasu decyzji i wyborów (trafności w odrębnym zadaniu przełączania) przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności? Praca proponuje niezależny eksperyment symulacyjny. Pełne dane o wyborze i czasie reakcji przy skrzyżowanych warunkach informacyjnych poprawią odzyskiwanie rodzin względem samych wyborów; współliniowość i dowolna skala dyfuzji spowodują nieidentyfikowalność. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Wykonano nominalny pilotaż techniczny; badanie nie ma finalnych wyników ani danych uczestników.
 \end{abstract}
 \section{Wprowadzenie}
 Psychiatria obliczeniowa łączy modele teorii i analizy danych w celu wyjaśniania mechanizmów funkcjonowania psychicznego \parencite{huys2016}. Badanie uczenia awersyjnego wskazuje na potencjalną rolę dostosowywania aktualizacji do zmienności otoczenia \parencite{browning2015}. Nie przesądza to, czy awersję do niepewności można odróżnić od ostrożności na podstawie pojedynczego zadania. Projekt rozdziela przebieg decyzji od preferencji i nie utożsamia parametrów z nasileniem lęku.
@@ -68,11 +68,15 @@ Estymand to $100\,E[C_{\rm joint}-C_{\rm choice}]$ w zrównoważonych rodzinach 
 \subsection{Plan replikacji i kwalifikacji}
 Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedyncza próba ani krok. W pilotażu 200 replik na komórkę służy wyłącznie do oszacowania kosztu i wariancji sparowanego kontrastu $D$. Docelowa liczba replik to $\min(10000,\max(1000,\lceil s_{D,\mathrm{pilot}}^2/0{,}01^2\rceil))$ (dla $D\in[-1,1]$ daje konserwatywną kontrolę najgorszego przypadku). MCSE końcowe wynosi $100s_D/\sqrt{R}$ punktów procentowych; jeżeli docelowa precyzja 1 pp nie zostanie osiągnięta w budżecie CPU, raportujemy ograniczenie, bez selekcji korzystnych komórek. R ustala się przed finalnym zbiorem seedów. Niezależne korzenie NumPy SeedSequence: kalibracja 1101, rozwój 2202, pilotaż 3303, finalny 4404, z identyfikatorem artykułu i uporządkowanym identyfikatorem komórki/repliki w spawn key; osobne podstrumienie procesu, obserwacji, braków, estymacji i testu. Wspólne zdarzenia w parze oznaczają te same podstrumienie egzogeniczne, nie dodatkowe jednostki. Ustalamy manifest konfiguracji, wersje Python/NumPy/SciPy, SHA, wszystkie próby i awarie. Przy awarii obliczenia nie imputujemy wyniku korzystnego; dla klasyfikacji liczymy brak trafienia, a dla kontrastów ryzyka raportujemy brak oraz granice najgorszego przypadku i nie kwalifikujemy wadliwej komórki. Przed finalnymi obliczeniami wymagamy kwalifikacji generatora i niezależnej kontroli protokołu.
 
+\section{Pilotaż techniczny}
+Pilotaż generatora obejmował 200 replik dla każdej z pięciu rodzin po 512 prób. Kontrola rzędu i uwarunkowania projektu oraz porównanie dwóch obcięć szeregu przeszły w komórkach nominalnych. W teście rozwojowym modelu zerowego wspólne dopasowanie nie osiągnęło kryterium zbieżności w dziesięciu startach, więc kontrast odzysku rodzin pozostaje nieobliczony. Nie jest to niezależna walidacja generatora.
+
 \section{Granice wnioskowania}
 ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
 
 \section{Plan odtwarzalności}
-Kod Python, konfiguracja generatorów, rejestr seedów, wersje zależności, testy wartości granicznych i manifest wyników powstaną po kwalifikacji protokołu. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
+Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repozytorium projektu. Pełna kwalifikacja generatorów i analizy pozostaje w toku. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
 
 \printbibliography
 \end{document}
+

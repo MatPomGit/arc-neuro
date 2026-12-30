@@ -19,14 +19,14 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika samoregulacji w ADHD: identyfikowalność amplitudy zakłócenia i tempa powrotu do celu}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.0, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.1, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
 \textit{Self-regulation dynamics in ADHD: Identifiability of perturbation magnitude and recovery rate}
 \end{center}
 \begin{abstract}
-Czy sekwencje poprawności i czasu reakcji po kontrolowanym przełączeniu reguły pozwalają odróżnić dużą amplitudę zakłócenia od wolnego powrotu do regulacji, także przy podobnym czasie przekroczenia progu? Praca proponuje niezależny eksperyment symulacyjny. W scenariuszach o tej samej latencji progowej pełna trajektoria, przy ustalonej skali obserwacji, umożliwi rozróżnienie amplitudy i tempa lepiej niż sam czas powrotu; silny szum i braki mogą znieść tę przewagę. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Jest to prospekt bez wykonanych symulacji i danych uczestników.
+Czy sekwencje poprawności i czasu reakcji po kontrolowanym przełączeniu reguły pozwalają odróżnić dużą amplitudę zakłócenia od wolnego powrotu do regulacji, także przy podobnym czasie przekroczenia progu? Praca proponuje niezależny eksperyment symulacyjny. W scenariuszach o tej samej latencji progowej pełna trajektoria, przy ustalonej skali obserwacji, umożliwi rozróżnienie amplitudy i tempa lepiej niż sam czas powrotu; silny szum i braki mogą znieść tę przewagę. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Wykonano nominalny pilotaż techniczny; badanie nie ma finalnych wyników ani danych uczestników.
 \end{abstract}
 \section{Wprowadzenie}
 Psychiatria obliczeniowa łączy modele teorii i analizy danych w celu wyjaśniania mechanizmów funkcjonowania psychicznego \parencite{huys2016}. Modelowanie rozkładu czasu reakcji w ADHD ma precedens w modelach dyfuzji \parencite{karalunas2013}; sama zmienność czasu reakcji nie jest specyficznym markerem ADHD \parencite{kofler2013}. Przedmiotem nowej pracy jest rozdzielenie dynamiki po perturbacji od ogólnej zmienności wykonania.
@@ -52,7 +52,7 @@ Parametr $b_j$ pochodzi z niezależnej kalibracji; współczynnik stanu jest ust
 W przypadku bezszumowym $T_\delta=k^{-1}\log(A/\delta)$ dla $A>\delta>0$. Różne pary $(A,k)$ mogą zatem dać identyczne $T_\delta$. Porównamy generator zerowy, rodzinę ze stałym $A$ lub $k$ oraz rodzinę z oboma parametrami. Próg jest wyłącznie syntetycznym punktem odniesienia; nie zmienia definicji recovery w badaniu źródłowym.
 
 \section{Plan eksperymentu symulacyjnego}
-Monte Carlo: jawna zmiana reguły A↔B, kalibracja obu reguł, zróżnicowane amplitudy, szybkości, szum, częstotliwość prób, długość okna i braki; pary o wyrównanym czasie progowym, model zerowy oraz jeden i dwa wolne parametry. Kandydackie wartości parametrów podano poniżej; wymagają kwalifikacji pilotażowej. Nie będą traktowane jako estymaty kliniczne.
+Monte Carlo: jawna zmiana reguły A\(\leftrightarrow\)B, kalibracja obu reguł, zróżnicowane amplitudy, szybkości, szum, częstotliwość prób, długość okna i braki; pary o wyrównanym czasie progowym, model zerowy oraz jeden i dwa wolne parametry. Kandydackie wartości parametrów podano poniżej; wymagają kwalifikacji pilotażowej. Nie będą traktowane jako estymaty kliniczne.
 
 \subsection{Estymand i analiza}
 Główny wynik: Różnica odsetków trafnego rozróżnienia dwóch mechanizmów na niezależnych syntetycznych epizodach; pełna trajektoria minus czas progu (punkty procentowe). Dopasowanie modeli stanu metodą maksymalnej wiarygodności lub filtrowania; rozdzielone seedy i scenariusze, macierz pomyłek, błąd odzysku parametrów, pokrycie, log-loss na odłożonych trajektoriach i MCSE. Wykluczyć przeciek z przyszłości.
@@ -72,11 +72,15 @@ Estymand główny to $100\,E[C_{\rm full}-C_{\rm threshold}]$, gdzie $C$ jest ws
 \subsection{Plan replikacji i kwalifikacji}
 Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedyncza próba ani krok. W pilotażu 200 replik na komórkę służy wyłącznie do oszacowania kosztu i wariancji sparowanego kontrastu $D$. Docelowa liczba replik to $\min(10000,\max(1000,\lceil s_{D,\mathrm{pilot}}^2/0{,}01^2\rceil))$ (dla $D\in[-1,1]$ daje konserwatywną kontrolę najgorszego przypadku). MCSE końcowe wynosi $100s_D/\sqrt{R}$ punktów procentowych; jeżeli docelowa precyzja 1 pp nie zostanie osiągnięta w budżecie CPU, raportujemy ograniczenie, bez selekcji korzystnych komórek. R ustala się przed finalnym zbiorem seedów. Niezależne korzenie NumPy SeedSequence: kalibracja 1101, rozwój 2202, pilotaż 3303, finalny 4404, z identyfikatorem artykułu i uporządkowanym identyfikatorem komórki/repliki w spawn key; osobne podstrumienie procesu, obserwacji, braków, estymacji i testu. Wspólne zdarzenia w parze oznaczają te same podstrumienie egzogeniczne, nie dodatkowe jednostki. Ustalamy manifest konfiguracji, wersje Python/NumPy/SciPy, SHA, wszystkie próby i awarie. Przy awarii obliczenia nie imputujemy wyniku korzystnego; dla klasyfikacji liczymy brak trafienia, a dla kontrastów ryzyka raportujemy brak oraz granice najgorszego przypadku i nie kwalifikujemy wadliwej komórki. Przed finalnymi obliczeniami wymagamy kwalifikacji generatora i niezależnej kontroli protokołu.
 
+\section{Pilotaż techniczny}
+Pilotaż komórki głównej (200 epizodów) dał 127 i 116 poprawnych klasyfikacji odpowiednio dla pełnych obserwacji i progu. Różnica wyniosła 5,5 pp (MCSE 4,49 pp). Kontrola zbieżności filtra nie osiągnęła tolerancji 0,001 na obserwację, więc wynik służy wyłącznie diagnostyce obliczeniowej, a nie potwierdzeniu hipotezy.
+
 \section{Granice wnioskowania}
 ADHD-P01 zachowuje badanie kliniczne gry i pomiar recovery; P07 dobór strategii, P08 transfer, P09–P10 metody pomiaru i cenzorowanie. Nowy artykuł bada wyłącznie rozróżnialność mechanizmów generujących trajektorię, nie skuteczność interwencji ani wybór miary klinicznej. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
 
 \section{Plan odtwarzalności}
-Kod Python, konfiguracja generatorów, rejestr seedów, wersje zależności, testy wartości granicznych i manifest wyników powstaną po kwalifikacji protokołu. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
+Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repozytorium projektu. Pełna kwalifikacja generatorów i analizy pozostaje w toku. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
 
 \printbibliography
 \end{document}
+

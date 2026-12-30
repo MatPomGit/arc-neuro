@@ -1,0 +1,115 @@
+{
+  "configuration": {
+    "trials_per_replica": 512,
+    "active_effect": 0.6,
+    "tnd": 0.3,
+    "deadline": 8.0,
+    "series_terms": [
+      32,
+      64
+    ]
+  },
+  "cells": {
+    "null": {
+      "n": 200,
+      "trials": 102400,
+      "counts": [
+        51347,
+        51052,
+        1
+      ],
+      "expected_counts": [
+        51199.56167097636,
+        51199.561670976385,
+        0.8766580471128496
+      ],
+      "max_condition": 1.2078966691901518,
+      "max_loglik_delta_per_observation": 0.0,
+      "mean_hit_rt": 0.8478878041764385
+    },
+    "threshold": {
+      "n": 200,
+      "trials": 102400,
+      "counts": [
+        50954,
+        51261,
+        185
+      ],
+      "expected_counts": [
+        51109.253038634655,
+        51109.25303863466,
+        181.49392273076793
+      ],
+      "max_condition": 1.2053523223183278,
+      "max_loglik_delta_per_observation": 0.0,
+      "mean_hit_rt": 1.213492844506923
+    },
+    "valuation": {
+      "n": 200,
+      "trials": 102400,
+      "counts": [
+        51060,
+        51340,
+        0
+      ],
+      "expected_counts": [
+        51199.63803189081,
+        51199.638031890805,
+        0.7239362183717648
+      ],
+      "max_condition": 1.2695138838961806,
+      "max_loglik_delta_per_observation": 0.0,
+      "mean_hit_rt": 0.8390361927826291
+    },
+    "both": {
+      "n": 200,
+      "trials": 102400,
+      "counts": [
+        51244,
+        50980,
+        176
+      ],
+      "expected_counts": [
+        51119.33821363395,
+        51119.33821363396,
+        161.32357273208513
+      ],
+      "max_condition": 1.2224590829367408,
+      "max_loglik_delta_per_observation": 0.0,
+      "mean_hit_rt": 1.2029668059809475
+    },
+    "start": {
+      "n": 200,
+      "trials": 102400,
+      "counts": [
+        51155,
+        51245,
+        0
+      ],
+      "expected_counts": [
+        51199.57707179652,
+        51199.577071796535,
+        0.8458564068094773
+      ],
+      "max_condition": 1.2550384037446956,
+      "max_loglik_delta_per_observation": 0.0,
+      "mean_hit_rt": 0.8354049340425838
+    }
+  },
+  "failures": 0,
+  "primary_contrast": "NOT_RUN",
+  "limitations": [
+    "Generator-only pilot; 10-start bounded BIC estimation implemented but not qualified; primary paired family recovery contrast NOT_RUN.",
+    "Independent accuracy reference gate not satisfied; generator and likelihood share analytic series. No final-n estimate."
+  ],
+  "paper": 2,
+  "requested_n": 200,
+  "seed_root": 3303,
+  "status": "PARTIAL_T03",
+  "elapsed_seconds": 46.91104734600003,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "source_sha256": "f7f0939687eaf6d488a4b3c4798a7d3f4702d1a4460fc7c7bd67e2e667097634",
+  "runner_sha256": "20c5fe29357d97defa8f8bb0b907576e2fabbd9f3463a1632f1ecd8c6b2d1a88"
+}
