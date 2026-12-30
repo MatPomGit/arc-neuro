@@ -2,7 +2,7 @@
 
 Plik generowany przez `scripts/build_manuscripts_index.py`. Jednoznacznie oddziela lokalne katalogi (`LOCAL`) od submodułów (`SUBMODULE`).
 
-- Lokalne manuskrypty (`LOCAL`): **77**
+- Lokalne manuskrypty (`LOCAL`): **81**
 - Submoduły manuskryptów (`SUBMODULE`): **0**
 
 ## Manuskrypty
@@ -36,6 +36,10 @@ Plik generowany przez `scripts/build_manuscripts_index.py`. Jednoznacznie oddzie
 | [MSC-ATTACH-P04](MSC-ATTACH-P04/article.yaml) | `LOCAL` | `manuscripts/MSC-ATTACH-P04` | — |
 | [MSC-ATTACH-P05](MSC-ATTACH-P05/article.yaml) | `LOCAL` | `manuscripts/MSC-ATTACH-P05` | — |
 | [MSC-ATTACH-P06](MSC-ATTACH-P06/article.yaml) | `LOCAL` | `manuscripts/MSC-ATTACH-P06` | — |
+| [MSC-CP-P01](MSC-CP-P01/article.yaml) | `LOCAL` | `manuscripts/MSC-CP-P01` | — |
+| [MSC-CP-P02](MSC-CP-P02/article.yaml) | `LOCAL` | `manuscripts/MSC-CP-P02` | — |
+| [MSC-CP-P03](MSC-CP-P03/article.yaml) | `LOCAL` | `manuscripts/MSC-CP-P03` | — |
+| [MSC-CP-P04](MSC-CP-P04/article.yaml) | `LOCAL` | `manuscripts/MSC-CP-P04` | — |
 | [MSC-CR-P01](MSC-CR-P01/article.yaml) | `LOCAL` | `manuscripts/MSC-CR-P01` | — |
 | [MSC-CR-P02](MSC-CR-P02/article.yaml) | `LOCAL` | `manuscripts/MSC-CR-P02` | — |
 | [MSC-CR-P03](MSC-CR-P03/article.yaml) | `LOCAL` | `manuscripts/MSC-CR-P03` | — |

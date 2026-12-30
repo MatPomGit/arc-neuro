@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
+\geometry{margin=27mm}
+\usepackage[hidelinks]{hyperref}
+\title{Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej}
+\author{Mateusz Pomianek}
+\date{Projekt badania, wersja 0.1.0, 30 grudnia 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textit{Attachment regulation dynamics and vulnerability to dysregulation: A simulation of relational stability}
+\end{center}
+\begin{abstract}
+W jakich warunkach asymetryczna reakcja na sygnały odrzucenia, opóźniona odpowiedź partnera i sprzężenia zwrotne wywołują utrzymującą się dysregulację relacyjną zamiast przejściowego odchylenia od celu? Praca proponuje niezależny eksperyment symulacyjny. Przy zbliżonym lokalnym zachowaniu i trafności predykcji modele asymetryczne i opóźnione mogą różnić się odpornością na perturbacje; przewidywalne regiony niestabilności nie muszą odpowiadać różnym stylom przywiązania u ludzi. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Jest to prospekt bez wykonanych symulacji i danych uczestników.
+\end{abstract}
+\section{Wprowadzenie}
+Psychiatria obliczeniowa łączy modele teorii i analizy danych w celu wyjaśniania mechanizmów funkcjonowania psychicznego \parencite{huys2016}. Teoria regulacji ryzyka w relacjach opisuje napięcie między poszukiwaniem bliskości a ochroną przed odrzuceniem \parencite{murray2006}. Proponowany model formalizuje jeden możliwy mechanizm sprzężenia, a nie kompletną teorię przywiązania ani diagnozę kliniczną.
+
+\section{Cel i hipoteza}
+W jakich warunkach asymetryczna reakcja na sygnały odrzucenia, opóźniona odpowiedź partnera i sprzężenia zwrotne wywołują utrzymującą się dysregulację relacyjną zamiast przejściowego odchylenia od celu?
+
+Przy zbliżonym lokalnym zachowaniu i trafności predykcji modele asymetryczne i opóźnione mogą różnić się odpornością na perturbacje; przewidywalne regiony niestabilności nie muszą odpowiadać różnym stylom przywiązania u ludzi.
+
+\section{Kandydacki model generatywny}
+Niech $e_{i,t}$ oznacza podpisane, bezwymiarowe odchylenie postrzeganej bliskości osoby $i$ od stałego celu, dla $i=1,2$ oraz $j\ne i$. W liniowym wariancie:
+\[
+e_{i,t+1}=(1-\lambda_i)e_{i,t}+c_i e_{j,t-d}+u_{i,t},
+\]
+gdzie $\lambda_i$ jest ułamkiem wygaszania na krok, $c_i$ wzmocnieniem sprzężenia, $d$ nieujemnym całkowitym opóźnieniem, a $u_{i,t}$ zewnętrzną perturbacją lub szumem. W wariancie nieliniowym zastępujemy pierwszy składnik przez $e_{i,t}-\lambda_i^+(e_{i,t})_++\lambda_i^-(-e_{i,t})_+$ oraz sprzężenie przez $c_i\tanh(e_{j,t-d})$. $(z)_+=\max(z,0)$. Asymetria definiowana jest względem znaku odchylenia, a nie etykiety klinicznej.
+Dla $d=0$ i bez perturbacji lokalny układ liniowy ma macierz
+\[
+J=\begin{pmatrix}1-\lambda_1&c_1\\ c_2&1-\lambda_2\end{pmatrix}.
+\]
+Równowaga $e=0$ jest asymptotycznie stabilna, gdy $\rho(J)<1$. Dla opóźnienia analizujemy macierz stanu rozszerzonego, a dla asymetrii jednostronne pochodne i symulacje przejść przez zero, bez ekstrapolacji pojedynczego Jacobiego. Punkt końcowy: $\max_i|e_{i,H}|>\delta$, dla wspólnego $H$ i $\delta$ ustalonych przed symulacją.
+
+\section{Plan eksperymentu symulacyjnego}
+Analiza deterministyczna stabilności oraz Monte Carlo dwóch współdziałających syntetycznych regulatorów. Pełny układ: liniowy symetryczny, asymetryczny, opóźniony, nieliniowy z nasyceniem; sparowane perturbacje, szum, zmienność partnera, identyczne lokalne wzmocnienia gdy możliwe. Wartości parametrów, zakresy i rozkłady wymagają kwalifikacji. Nie będą traktowane jako estymaty kliniczne.
+
+\subsection{Estymand i analiza}
+Główny wynik: Różnica odsetków trajektorii pozostających poza z góry ustalonym otoczeniem równowagi po wspólnym horyzoncie perturbacji (punkty procentowe). Wyznaczyć równowagę, macierz Jacobiego i warunek promienia spektralnego w układzie bezszumowym; dla opóźnienia rozszerzyć wektor stanu. Mapy regionów stabilności, czas powrotu, obszar pod trajektorią, analiza wrażliwości i MCSE; niezależne scenariusze i wyniki negatywne.
+
+Projekt zostanie opisany według ADEMP \parencite{morris2019}. Parametry i rodziny modeli należy odzyskiwać na niezależnych danych syntetycznych \parencite{wilson2019}. Próby o nieustalonym wyniku, awarie optymalizacji i brak identyfikacji będą raportowane. Docelową precyzję Monte Carlo ustalimy przed zbiorem finalnym. Nie użyjemy seedów rozwojowych do potwierdzenia hipotezy.
+
+\section{Granice wnioskowania}
+ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
+
+\section{Plan odtwarzalności}
+Kod Python, konfiguracja generatorów, rejestr seedów, wersje zależności, testy wartości granicznych i manifest wyników powstaną po kwalifikacji protokołu. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
+
+\printbibliography
+\end{document}

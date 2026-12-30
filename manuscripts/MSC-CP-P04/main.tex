@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
+\geometry{margin=27mm}
+\usepackage[hidelinks]{hyperref}
+\title{Obliczeniowy model regulacji emocji wspomaganej przez AI: ulga, uczenie się i zastępowanie samodzielnych strategii}
+\author{Mateusz Pomianek}
+\date{Projekt badania, wersja 0.1.0, 30 grudnia 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textit{Computational modelling of AI-mediated emotional regulation: Relief, learning and substitution of autonomous strategies}
+\end{center}
+\begin{abstract}
+W jakich warunkach doraźne wsparcie emocjonalne generowane przez AI prowadzi do poprawy samodzielnej regulacji, jej zastępowania lub wyłącznie pozornej zależności wskutek selektywnego sięgania po wsparcie? Praca proponuje niezależny eksperyment symulacyjny. Generatory transferu i zastępowania mogą dawać podobną natychmiastową ulgę, lecz odmienne umiejętności w niezależnej próbie bez wsparcia; sama selekcja może tworzyć podobną obserwacyjną zależność bez efektu pomocy na umiejętność. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Jest to prospekt bez wykonanych symulacji i danych uczestników.
+\end{abstract}
+\section{Wprowadzenie}
+Psychiatria obliczeniowa łączy modele teorii i analizy danych w celu wyjaśniania mechanizmów funkcjonowania psychicznego \parencite{huys2016}. Koncepcja odciążania poznawczego opisuje korzystanie z zasobów zewnętrznych \parencite{risko2016}; elastyczność regulacyjna zależy od relacji między osobą, sytuacją i strategią \parencite{bonanno2013}. Przeniesienie odciążania na regulację emocji jest hipotezą modelu, a nie wykazanym skutkiem korzystania z agentów AI.
+
+\section{Cel i hipoteza}
+W jakich warunkach doraźne wsparcie emocjonalne generowane przez AI prowadzi do poprawy samodzielnej regulacji, jej zastępowania lub wyłącznie pozornej zależności wskutek selektywnego sięgania po wsparcie?
+
+Generatory transferu i zastępowania mogą dawać podobną natychmiastową ulgę, lecz odmienne umiejętności w niezależnej próbie bez wsparcia; sama selekcja może tworzyć podobną obserwacyjną zależność bez efektu pomocy na umiejętność.
+
+\section{Kandydacki model generatywny}
+Niech $s_t\in[0,1]$ oznacza umiejętność samodzielnej regulacji przed zdarzeniem, $z_t\geq0$ egzogeniczne obciążenie, $a_t\in\{0,1\}$ użycie pomocy i $I_t$ jej dostępność. W modelu obserwacyjnym
+\[
+P(a_t=1\mid I_t=1)=\operatorname{logit}^{-1}(\eta_0+\eta_z z_t-\eta_s s_t),
+\qquad a_t=0\text{ gdy }I_t=0.
+\]
+Prawdopodobieństwo skutecznego poradzenia sobie w zdarzeniu wynosi
+\[
+P(Y_t=1)=\operatorname{logit}^{-1}(b_0+b_s s_t-b_z z_t+\omega a_t).
+\]
+Stan umiejętności aktualizuje się w czasie zdarzeń:
+\[
+s_{t+1}=\operatorname{clip}_{[0,1]}\{(1-\phi)s_t+
+\alpha(1-a_t)Y_t(1-s_t)+\tau a_tY_t(1-s_t)-\kappa a_ts_t\}.
+\]
+$\omega$ opisuje doraźną pomoc, $\tau$ transfer uczenia, $\kappa$ zastępowanie, $\phi$ zapominanie i $\alpha$ uczenie samodzielne. Parametry są bezwymiarowe na zdarzenie. W generatorze czystej selekcji aktualizacja jest niezależna od faktycznego $a_t$ i opiera się na odrębnej, wspólnej potencjalnej okazji uczenia bez wsparcia; nie uzyskuje się jej przez samą równość $\tau=\alpha$ gdy $Y_t$ zależy od pomocy. W pozostałych generatorach testujemy $\tau>0$ i $\kappa>0$ oddzielnie oraz w mieszance. Porównanie wymaga próby bez wsparcia w tym samym środowisku po okresie treningowym.
+
+\section{Plan eksperymentu symulacyjnego}
+Agentowa symulacja zdarzeń stresowych i decyzji o wyborze wsparcia; trzy generatory transferu, zastępowania i selekcji bez wpływu na umiejętność; polityki: brak, stała dostępność i warunkowa dostępność. Wspólne losowe stresory i próby bez wsparcia; kontrast decyzji obserwacyjnej i kontrolowanej dostępności. Wartości parametrów, zakresy i rozkłady wymagają kwalifikacji. Nie będą traktowane jako estymaty kliniczne.
+
+\subsection{Estymand i analiza}
+Główny wynik: Różnica prawdopodobieństwa poprawnego samodzielnego poradzenia sobie w syntetycznej próbie bez wsparcia po wspólnej ekspozycji polityk (punkty procentowe). Sparowane rollouty na wspólnych egzogenicznych zdarzeniach; odrębnie prawdopodobieństwo samodzielnego sukcesu, bieżąca ulga i częstość korzystania. Symulacja heterogeniczności, braków i odroczonych prób; analiza wrażliwości i MCSE. Nie optymalizować klinicznego zalecenia.
+
+Projekt zostanie opisany według ADEMP \parencite{morris2019}. Parametry i rodziny modeli należy odzyskiwać na niezależnych danych syntetycznych \parencite{wilson2019}. Próby o nieustalonym wyniku, awarie optymalizacji i brak identyfikacji będą raportowane. Docelową precyzję Monte Carlo ustalimy przed zbiorem finalnym. Nie użyjemy seedów rozwojowych do potwierdzenia hipotezy.
+
+\section{Granice wnioskowania}
+AR-P16 zachowuje randomizowany eksperyment frustracji i adaptacji trudności, AR-P24 ośmiotygodniowe obserwacje dzienniczkowe. Nowy artykuł jest niezależnym kontrfaktycznym badaniem generatywnym warunków transferu, substytucji i selekcji; nie jest dowodem zależności od realnego AI. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
+
+\section{Plan odtwarzalności}
+Kod Python, konfiguracja generatorów, rejestr seedów, wersje zależności, testy wartości granicznych i manifest wyników powstaną po kwalifikacji protokołu. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
+
+\printbibliography
+\end{document}

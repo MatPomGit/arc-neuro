@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\fi
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\DeclareLanguageMapping{polish}{american-apa}
+\addbibresource{references.bib}
+\geometry{margin=27mm}
+\usepackage[hidelinks]{hyperref}
+\title{Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania}
+\author{Mateusz Pomianek}
+\date{Projekt badania, wersja 0.1.0, 30 grudnia 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textit{Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation}
+\end{center}
+\begin{abstract}
+Czy wspólne modelowanie trafności, czasu decyzji i wyborów przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności? Praca proponuje niezależny eksperyment symulacyjny. Pełne dane o wyborze i czasie reakcji przy skrzyżowanych warunkach informacyjnych poprawią odzyskiwanie rodzin względem samych wyborów; współliniowość i dowolna skala dyfuzji spowodują nieidentyfikowalność. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Jest to prospekt bez wykonanych symulacji i danych uczestników.
+\end{abstract}
+\section{Wprowadzenie}
+Psychiatria obliczeniowa łączy modele teorii i analizy danych w celu wyjaśniania mechanizmów funkcjonowania psychicznego \parencite{huys2016}. Badanie uczenia awersyjnego wskazuje na potencjalną rolę dostosowywania aktualizacji do zmienności otoczenia \parencite{browning2015}. Nie przesądza to, czy awersję do niepewności można odróżnić od ostrożności na podstawie pojedynczego zadania. Projekt rozdziela przebieg decyzji od preferencji i nie utożsamia parametrów z nasileniem lęku.
+
+\section{Cel i hipoteza}
+Czy wspólne modelowanie trafności, czasu decyzji i wyborów przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności?
+
+Pełne dane o wyborze i czasie reakcji przy skrzyżowanych warunkach informacyjnych poprawią odzyskiwanie rodzin względem samych wyborów; współliniowość i dowolna skala dyfuzji spowodują nieidentyfikowalność.
+
+\section{Kandydacki model generatywny}
+Dla próby $i$ niech $d_i$ oznacza kontrast oczekiwanej wartości, $r_i$ kontrast ryzyka, $u_i$ kontrast niejednoznaczności, a $h_i$ warunek instrukcji. Poziom ryzyka jest znany, niejednoznaczność oznacza świadomie nieznane prawdopodobieństwo. Model dyfuzji:
+\[
+dX_s=v_i\,ds+dW_s,\quad X_0=0,\quad
+v_i=\beta_d d_i-\beta_r r_i-\beta_u u_i .
+\]
+Granice symetryczne $\pm a_i$, $a_i=\exp(a_0+a_hh_i+a_u u_i^{*})$; $u_i^{*}$ jest bezwymiarowym obciążeniem niepewnością całej próby, odrębnym od kontrastu opcji $u_i$. Czas obserwowany to pierwsze przejście plus $t_{\mathrm{nd}}>0$ w sekundach. Ustalona dyfuzja jednostkowa określa skalę; nie estymujemy niezależnie jej amplitudy. Na zadaniu przełączania reguły dryf zależy od siły bodźca i wskaźnika przełączenia, bez wspólnego parametru wyceny wypłat. Powiązanie parametrów między zadaniami jest odrębną hipotezą.
+Rodzina ostrożności ma $a_u\ne0$ i $\beta_u=0$; rodzina wyceny ma $a_u=0$ i $\beta_u\ne0$; oba i null stanowią dalsze warianty. Przy równej wartości oczekiwanej i zerowym kontraście niejednoznaczności manipulacja $u_i^{*}$ izoluje kandydata zmiany granicy. Porównanie rodzin wymaga niezależnego zróżnicowania obu zmiennych i rzeczywistej obserwowalności RT.
+
+\section{Plan eksperymentu symulacyjnego}
+Syntetyczne zadania dwualternatywne: przełączanie reguły oraz odrębne zadanie wyboru, krzyżujące oczekiwaną wartość, ryzyko, szerokość przedziału prawdopodobieństwa i warunek instrukcji szybkość–dokładność. Rodziny: próg, dryf/wycena, obie, null; pominięty generator z lapses. Wartości parametrów, zakresy i rozkłady wymagają kwalifikacji. Nie będą traktowane jako estymaty kliniczne.
+
+\subsection{Estymand i analiza}
+Główny wynik: Różnica prawdopodobieństwa odzyskania rodziny generatora: wspólny model wyboru i RT minus model jedynie wyborów (punkty procentowe). Model dyfuzyjny z ustaloną skalą szumu; symulacja czasu pierwszego przejścia, wspólne dopasowanie wyboru i RT, hierarchia dopiero po odzysku prostych parametrów. Osobne oceny ryzyka i niejednoznaczności, scenariusz poza rodziną, MCSE i pokrycie.
+
+Projekt zostanie opisany według ADEMP \parencite{morris2019}. Parametry i rodziny modeli należy odzyskiwać na niezależnych danych syntetycznych \parencite{wilson2019}. Próby o nieustalonym wyniku, awarie optymalizacji i brak identyfikacji będą raportowane. Docelową precyzję Monte Carlo ustalimy przed zbiorem finalnym. Nie użyjemy seedów rozwojowych do potwierdzenia hipotezy.
+
+\section{Granice wnioskowania}
+ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
+
+\section{Plan odtwarzalności}
+Kod Python, konfiguracja generatorów, rejestr seedów, wersje zależności, testy wartości granicznych i manifest wyników powstaną po kwalifikacji protokołu. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
+
+\printbibliography
+\end{document}

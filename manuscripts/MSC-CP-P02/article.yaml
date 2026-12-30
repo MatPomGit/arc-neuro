@@ -1,0 +1,119 @@
+schema_version: 1
+metadata:
+  id: MSC-CP-P02
+  title: 'Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania'
+  area: cognition
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-neuro
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-CP-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-CP-P02/article.yaml
+  schema_version: 3
+overview: |-
+  # MSC-CP-P02
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
+
+  Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania
+
+  Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation
+
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.1.0, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Brak wyników symulacji, danych ludzi i zamrożenia protokołu.
+
+  [Manuskrypt](main.tex) · [Bibliografia](references.bib)
+
+  Powiązane prace: [MSC-ANX-P01](../MSC-ANX-P01/article.yaml), [MSC-PAIN-P02](../MSC-PAIN-P02/article.yaml).
+
+  ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-CP-P02
+    study_type: simulation
+    research_question: Czy wspólne modelowanie trafności, czasu decyzji i wyborów przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności?
+    hypotheses:
+    - id: H1
+      statement: Pełne dane o wyborze i czasie reakcji przy skrzyżowanych warunkach informacyjnych poprawią odzyskiwanie rodzin względem samych wyborów; współliniowość i dowolna skala dyfuzji spowodują nieidentyfikowalność.
+      status: proposed
+    design:
+      type: 'Syntetyczne zadania dwualternatywne: przełączanie reguły oraz odrębne zadanie wyboru, krzyżujące oczekiwaną wartość, ryzyko, szerokość przedziału prawdopodobieństwa i warunek instrukcji szybkość–dokładność. Rodziny: próg, dryf/wycena, obie, null; pominięty generator z lapses.'
+      unit_of_analysis: Niezależna replika syntetyczna; sparowane scenariusze i kontrasty na poziomie replik.
+      population: Wyłącznie syntetyczne epizody/agenci; brak uczestników ludzkich.
+      sample_size: Do ustalenia po pilotażu i analizie kosztu; liczba replik wg docelowej precyzji Monte Carlo, nie liczebności klinicznej.
+    outcomes:
+      primary:
+        name: 'Różnica prawdopodobieństwa odzyskania rodziny generatora: wspólny model wyboru i RT minus model jedynie wyborów'
+        unit: punkty procentowe
+        definition: 'Różnica prawdopodobieństwa odzyskania rodziny generatora: wspólny model wyboru i RT minus model jedynie wyborów. Formalny kontrast, tolerancję rozróżnienia, horyzont i reguły nieestymowalności zatwierdzić przed finalnym zbiorem seedów.'
+      secondary:
+      - Błąd i pokrycie identyfikowalnych parametrów (jeżeli dotyczy).
+      - Trafność predykcji, nieestymowalność, negatywne scenariusze i niepewność Monte Carlo.
+    analysis:
+      methods:
+      - Model dyfuzyjny z ustaloną skalą szumu; symulacja czasu pierwszego przejścia, wspólne dopasowanie wyboru i RT, hierarchia dopiero po odzysku prostych parametrów. Osobne oceny ryzyka i niejednoznaczności, scenariusz poza rodziną, MCSE i pokrycie.
+      - Rozdzielić kalibrację, rozwój i finalne scenariusze oraz seedy. Zapisać model zerowy, konkurenta, przypadek redukcji i generator poza rodziną. Nie usuwać nieudanych dopasowań z mianownika odzysku.
+      validation: 'ADEMP: cel, generator, estymand, metody, miary. Zakresy parametrów i progi są propozycjami inżynieryjnymi, kliniczne wartości wymagają źródeł. Przed finalnym uruchomieniem zamrozić protokół, tolerancje, seedy i kryteria STOP; raportować MCSE, pokrycie i wszystkie awarie.'
+  description: |-
+    ## Pytanie i zakres
+
+    Czy wspólne modelowanie trafności, czasu decyzji i wyborów przy eksperymentalnie rozdzielonych źródłach niepewności odróżnia ostrożność decyzyjną od zmiany wartościowania ryzyka lub niejednoznaczności?
+
+    ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn.
+
+    ## Model i symulacja
+
+    Syntetyczne zadania dwualternatywne: przełączanie reguły oraz odrębne zadanie wyboru, krzyżujące oczekiwaną wartość, ryzyko, szerokość przedziału prawdopodobieństwa i warunek instrukcji szybkość–dokładność. Rodziny: próg, dryf/wycena, obie, null; pominięty generator z lapses.
+
+    Model dyfuzyjny z ustaloną skalą szumu; symulacja czasu pierwszego przejścia, wspólne dopasowanie wyboru i RT, hierarchia dopiero po odzysku prostych parametrów. Osobne oceny ryzyka i niejednoznaczności, scenariusz poza rodziną, MCSE i pokrycie.
+
+    Równania, założenia i ograniczenia: [main.tex](main.tex). Bez rekrutacji, danych empirycznych, aparatury lub zależności od uruchomienia istniejących projektów. Nie zastępuje źródłowych protokołów. Powiązania: [MSC-ANX-P01](../MSC-ANX-P01/article.yaml), [MSC-PAIN-P02](../MSC-PAIN-P02/article.yaml).
+
+    ## Wkład i ograniczenia
+
+    Nowa koncepcja wymaga audytu pokrewnej literatury i odrębności, nie deklaruje nowości ani wyników. Osiągalna prawda syntetyczna nie potwierdza mechanizmu u człowieka.
+  provenance: 'Koncepcja 2026-12-30 z kwalifikacji psychiatrii obliczeniowej PR #243. Powiązania odnoszą się do istniejących kart, bez kopiowania danych, wyników, protokołów lub statusów. Źródła w bibliografii sprawdzono na poziomie metadanych i dostępnych treści; pełny audyt pozostaje T01.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |-
+    # ROADMAP — MSC-CP-P02
+
+    | ID | Zadanie | Zależność | Kryterium odbioru | Stan / dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt literatury, wykonalności i odrębności od MSC-ANX-P01, MSC-PAIN-P02 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | PLANNED; brak pełnego audytu |
+    | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | BLOCKED; kandydat w main.tex |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | BLOCKED; brak kodu i wyników |
+    | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
+    | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
+    | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
+
+    Następny dopuszczalny krok: T01. Nie uruchamiać finalnych obliczeń ani nie deklarować statusu potwierdzającego przed bramkami.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+    public_summary: null
+  strategy: 'Kandydat: Computational Psychiatry lub czasopismo z psychologii matematycznej, zależnie od udokumentowanego wkładu. Dopasowanie, wymogi, punktację, kwartyla, APC i ścieżkę bez opłat sprawdzić w T06; nie ustalono miejsca zgłoszenia.'
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |-
+  ## 0.1.0 — 2026-12-30
+
+  Utworzono samodzielny prospekt symulacyjny oraz plan badań. Brak wykonanych obliczeń i zmian w powiązanych artykułach.
