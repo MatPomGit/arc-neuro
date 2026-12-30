@@ -19,14 +19,14 @@
 \usepackage[hidelinks]{hyperref}
 \title{Obliczeniowy model regulacji emocji wspomaganej przez AI: ulga, uczenie się i zastępowanie samodzielnych strategii}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.11, 31 grudnia 2026}
+\date{Wersja 0.3.0, 31 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
 \textit{Computational modelling of AI-mediated emotional regulation: Relief, learning and substitution of autonomous strategies}
 \end{center}
 \begin{abstract}
-W jakich warunkach doraźne wsparcie emocjonalne generowane przez AI prowadzi do poprawy samodzielnej regulacji, jej zastępowania lub wyłącznie pozornej zależności wskutek selektywnego sięgania po wsparcie? Praca proponuje niezależny eksperyment symulacyjny. Generatory transferu i zastępowania mogą dawać podobną natychmiastową ulgę, lecz odmienne umiejętności w niezależnej próbie bez wsparcia; sama selekcja może tworzyć podobną obserwacyjną zależność bez efektu pomocy na umiejętność. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Wykonano nominalny pilotaż techniczny; badanie nie ma finalnych wyników ani danych uczestników.
+W jakich warunkach doraźne wsparcie emocjonalne generowane przez AI prowadzi do poprawy samodzielnej regulacji, jej zastępowania lub wyłącznie pozornej zależności wskutek selektywnego sięgania po wsparcie? Przeprowadzono niezależny eksperyment symulacyjny. Generatory transferu i zastępowania mogą dawać podobną natychmiastową ulgę, lecz odmienne umiejętności w niezależnej próbie bez wsparcia; sama selekcja może tworzyć podobną obserwacyjną zależność bez efektu pomocy na umiejętność. Zamrożony benchmark obejmował 139 komórek po 1000 par syntetycznych. Nominalne różnice warunkowego prawdopodobieństwa samodzielnego sukcesu wyniosły 6,63 pp dla transferu, $-22{,}74$ pp dla zastępowania, $-9{,}66$ pp dla utraty praktyki, 0,02 pp dla mieszanki i dokładnie zero dla selekcji. Maksymalny MCSE głównego wyniku wyniósł 0,293 pp. Zysk w trakcie treningu nie gwarantował zysku po odłączeniu wsparcia. Wyniki odnoszą się do syntetycznych mechanizmów, bez danych uczestników i walidacji klinicznej.
 \end{abstract}
 \section{Wprowadzenie}
 Psychiatria obliczeniowa łączy modele teorii i analizy danych w celu wyjaśniania mechanizmów funkcjonowania psychicznego \parencite{huys2016}. Koncepcja odciążania poznawczego opisuje korzystanie z zasobów zewnętrznych \parencite{risko2016}; elastyczność regulacyjna zależy od relacji między osobą, sytuacją i strategią \parencite{bonanno2013}. Przeniesienie odciążania na regulację emocji jest hipotezą modelu, a nie wykazanym skutkiem korzystania z agentów AI.
@@ -110,18 +110,44 @@ Niezależny odbiór odtworzył wszystkie 278 przebiegów z bezpośrednio zrekons
 
 Po kwalifikacji zaproponowano stałą alokację $R=1000$ par na każdą ze 139 komórek. Maksymalna oszacowana SD sparowanej różnicy prawdopodobieństw w obu rozłącznych zbiorach pilotażowych wynosiła 0,099706, co przy takiej alokacji daje przewidywane MCSE 0,315298 pp. Pięć komórek nominalnych (40 zdarzeń) obejmuje główny kontrast zawsze minus nigdy osobno dla każdej rodziny. Pozostałe 134 komórki są analizami wrażliwości, a nie pełnym iloczynem czynników. Dla pięciu komórek nominalnych raportujemy również cztery polityki dostępności, bieżącą skuteczność, udział użycia, realizacje próby Bernoulliego oraz naiwne powiązanie użycia z samodzielnym sukcesem. Dodatkowy test po dziesięciu dalszych zdarzeniach bez AI pozostaje odrębny od pierwszego testu.
 
-Przed końcowym przebiegiem zamrozimy kolejność komórek 4000--4138 z manifestu pilotażowego i niezależny korzeń 4404; identyfikatory replik 0--999 oraz podstrumienie procesu, obserwacji i testu odpowiednio 0, 1, 4. Nie zwiększamy liczebności na podstawie znaku uzyskanego efektu, nie zastępujemy nieudanych replik innymi seedami. Dla niekompletnych komórek zachowujemy wszystkie zapisy, raportujemy brak, granice najgorszego przypadku dla różnic w $[-1,1]$ i blokujemy kwalifikację w przypadku naruszenia kontroli numerycznych lub strukturalnych. Osiągnięcie celu 1 pp będzie sprawdzone bez zmiany kryterium po odczycie efektu. Przedziały niepewności Monte Carlo dotyczą wyłącznie średnich symulowanych różnic, nie populacji klinicznej. Wtórne obserwacyjne klasyfikacje pozostają negatywnym benchmarkiem ograniczonej identyfikowalności; nie utożsamiamy kalibracji odmowy ani aliasów z odzyskiem parametrów modelu. Na etapie opisywanego pilotażu protokół nie był zamrożony i nie uruchomiono finalnych seedów.
+Przed końcowym przebiegiem zamrożono kolejność komórek 4000--4138 z manifestu pilotażowego i niezależny korzeń 4404; identyfikatory replik 0--999 oraz podstrumienie procesu, obserwacji i testu odpowiednio 0, 1, 4. Nie zwiększamy liczebności na podstawie znaku uzyskanego efektu, nie zastępujemy nieudanych replik innymi seedami. Dla niekompletnych komórek zachowujemy wszystkie zapisy, raportujemy brak, granice najgorszego przypadku dla różnic w $[-1,1]$ i blokujemy kwalifikację w przypadku naruszenia kontroli numerycznych lub strukturalnych. Osiągnięcie celu 1 pp sprawdzono bez zmiany kryterium po odczycie efektu. Przedziały niepewności Monte Carlo dotyczą wyłącznie średnich symulowanych różnic, nie populacji klinicznej. Wtórne obserwacyjne klasyfikacje pozostają negatywnym benchmarkiem ograniczonej identyfikowalności; nie utożsamiamy kalibracji odmowy ani aliasów z odzyskiem parametrów modelu. Na etapie opisywanego pilotażu protokół nie był zamrożony i nie uruchomiono finalnych seedów.
 
 \subsection{Zamrożony protokół generatywnego ITT}
-Po niezależnym odbiorze technicznym ustalono 139 komórek, każdą z 1000 parami, identyfikatory 4000--4138, osobny korzeń 4404, repliki 0--999 oraz podstrumienie 0, 1 i 4. Zachowano główny kontrast zawsze minus nigdy, odrębną próbę odroczoną oraz pozostałe polityki w pięciu komórkach nominalnych. Konfiguracja, źródła i poprzednie wyniki kwalifikacji zostały przypięte skrótami SHA-256. Runner wymaga jawnego trybu finalnego i skrótu zamrożonej karty artykułu. Nie wykonano nim finalnych symulacji.
+Po niezależnym odbiorze technicznym ustalono 139 komórek, każdą z 1000 parami, identyfikatory 4000--4138, osobny korzeń 4404, repliki 0--999 oraz podstrumienie 0, 1 i 4. Zachowano główny kontrast zawsze minus nigdy, odrębną próbę odroczoną oraz pozostałe polityki w pięciu komórkach nominalnych. Konfiguracja, źródła i poprzednie wyniki kwalifikacji zostały przypięte skrótami SHA-256. Runner wymaga jawnego trybu finalnego i skrótu zamrożonej karty artykułu. W chwili zamrożenia nie wykonano jeszcze finalnych symulacji.
 
 W próbie technicznej pięć grup nominalnych po 16 par na strumieniu rozwojowym zostało obliczonych i zapisanych; w dwóch małych grupach odnotowano ograniczenie precyzji. Nie są to wyniki końcowe ani podstawa zmiany alokacji. Zweryfikowano odmowę użycia niezamrożonej karty, niezgodnych skrótów, nadpisywania wyników oraz wznawianie kompletnego prefiksu po przerwie. Zapis po każdej komórce zachowuje identyfikatory i niepewność Monte Carlo. Niepowodzenie kontroli strukturalnej lub numerycznej wstrzymuje przebieg; nie zastępujemy nieudanych replik innymi seedami. Ograniczenie precyzji raportujemy bez zwiększania liczebności na podstawie uzyskanych efektów. Wnioski kliniczne i obserwacyjny odzysk parametrów nie stanowią zakresu zamrożonego benchmarku.
+
+\section{Wyniki zamrożonego benchmarku}
+Wykonano 139 komórek z 1000 sparowanymi replikami na komórkę (139000 par) na niezależnym korzeniu 4404, bez awarii i bez przekroczenia docelowego MCSE 1 pp w głównym oraz odroczonym kontraście całej siatki. Maksymalne MCSE wyniosły odpowiednio 0,2933 i 0,2696 pp. Potwierdzono 27 dokładnych nulli strukturalnych oraz 96 porównań aliasów w 16 komórkach. Niezależna kontrola arytmetyczna wszystkich 338 zapisanych podsumowań potwierdziła ich liczebności, MCSE i punktowe przedziały Monte Carlo; nie wykonywano powtórnego losowania finalnych replik. Tabela~\ref{tab:cp04-nom} zestawia kontrasty nominalne.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Nominalne różnice zawsze minus nigdy (pp); punktowe przedziały 95\% niepewności Monte Carlo dla wyniku głównego.}
+\label{tab:cp04-nom}
+\begin{tabular}{lrrrr}
+\hline
+Rodzina & Samodz. & 95\% MC & Odrocz. & Trening \\
+\hline
+Transfer & 6,63 & [6,42; 6,84] & 3,60 & 13,36 \\
+Zastępowanie & $-22{,}74$ & [$-23{,}20$; $-22{,}29$] & $-15{,}42$ & $-3{,}80$ \\
+Utrata praktyki & $-9{,}66$ & [$-10{,}01$; $-9{,}30$] & $-5{,}93$ & 2,59 \\
+Mieszanka & 0,02 & [$-0{,}16$; 0,21] & 0,05 & 9,33 \\
+Selekcja & 0,00 & [0,00; 0,00] & 0,00 & 7,80 \\
+\hline
+\end{tabular}
+\end{table}
+
+Transfer zwiększył samodzielną skuteczność, zastępowanie i utrata praktyki ją zmniejszyły. Ponadto w generatorze utraty praktyki wzrost skuteczności w trakcie dostępności wsparcia współwystępował ze spadkiem skuteczności samodzielnej. Mieszanka dała niemal zerową różnicę w samodzielnej próbie mimo wzrostu sukcesu podczas treningu o 9,33 pp. W czystej selekcji różnica samodzielnej skuteczności pozostała dokładnie zerowa, chociaż sukces podczas treningu wzrósł o 7,80 pp. Selekcja stanowi kontrolę strukturalną, a nie oszacowanie efektu populacyjnego. Nominalny wynik nie potwierdził jednak podobnej średniej skuteczności treningowej transferu i zastępowania: w drugim przypadku skuteczność spadła. Równy bezpośredni wpływ wsparcia na logit nie wymusza równych wyników uśrednionych po różnych trajektoriach stanu.
+
+Warianty losowej i warunkowej dostępności dały odpowiednio następujące nominalne kontrasty pierwszej próby bez wsparcia (pp): transfer 4,34 i 4,50; zastępowanie $-10{,}44$ i $-10{,}31$; utrata praktyki $-4{,}19$ i $-3{,}24$; mieszanka 0,17 i $-0{,}23$; selekcja 0 i 0. Nie stanowi to rankingu zalecanych interwencji. W każdej z 20 nominalnych grup polityka--rodzina naiwne porównanie osób korzystających kiedykolwiek ze wsparcia z niekorzystającymi było nieokreślone: jedna podgrupa była pusta. Dwie dodatkowe kontrole realizacji Bernoulliego w polityce zawsze dostępnej przekroczyły 1 pp MCSE (1,321 dla zastępowania i 1,017 dla utraty praktyki). Zachowano je bez dodatkowego losowania. Granicę precyzji dla pierwotnego kontrastu warunkowych prawdopodobieństw osiągnięto we wszystkich komórkach.
+
+W pełnej siatce wrażliwości natychmiastowy kontrast zmieniał znak w rodzinach innych niż strukturalny generator selekcji. Przykładowo wartości dla transferu obejmowały zakres od $-9{,}52$ do 29,97 pp, dla zastępowania od $-31{,}44$ do 0,02 pp, dla utraty praktyki od $-31{,}17$ do 6,47 pp, a dla mieszanki od $-31{,}03$ do 22,04 pp. Są to zakresy punktowych średnich przy zadanych scenariuszach, a nie przedziały ani dowód znaku we wszystkich możliwych konfiguracjach. Wyniki obserwacyjnego rozpoznawania rodzin pozostają odrębnymi negatywnymi diagnostykami z etapu pilotażu.
 
 \section{Granice wnioskowania}
 AR-P16 zachowuje randomizowany eksperyment frustracji i adaptacji trudności, AR-P24 ośmiotygodniowe obserwacje dzienniczkowe. Nowy artykuł jest niezależnym kontrfaktycznym badaniem generatywnym warunków transferu, substytucji i selekcji; nie jest dowodem zależności od realnego AI. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
 
 \section{Plan odtwarzalności}
-Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repozytorium projektu. Pełna kwalifikacja generatorów i analizy pozostaje w toku. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
+Kod Python, testy, zamrożony manifest i pełny wynik JSONL skompresowany bezstratnie wraz z podsumowaniem są dostępne w repozytorium projektu. Finalny przebieg wykonano na rewizji e212434e2070b164f79f810596ef4358a5c7d4bd. Reprodukcja wymaga dokładnie tej rewizji i skrótów określonych w karcie artykułu. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
 
 \printbibliography
 \end{document}

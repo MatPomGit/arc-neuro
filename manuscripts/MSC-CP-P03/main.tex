@@ -19,14 +19,14 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.3.0, 31 grudnia 2026}
+\date{Projekt badania, wersja 0.3.1, 31 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
 \textit{Attachment regulation dynamics and vulnerability to dysregulation: A simulation of relational stability}
 \end{center}
 \begin{abstract}
-W jakich warunkach asymetryczna reakcja na sygnały odrzucenia, opóźniona odpowiedź partnera i sprzężenia zwrotne zwiększają nasilenie oraz czas odchyleń od celu w skończonym oknie? Praca proponuje niezależny eksperyment symulacyjny. Przy równym widmie i identycznej skali stanów oraz perturbacji izospektralna asymetria sprzężenia może zwiększyć pole ponad progiem, miarę łączącą nasilenie i czas odchylenia. Stabilność asymptotyczna nie oznacza krótkiego powrotu. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Wykonano nominalny pilotaż techniczny; badanie nie ma finalnych wyników ani danych uczestników.
+W jakich warunkach asymetryczna reakcja na sygnały odrzucenia, opóźniona odpowiedź partnera i sprzężenia zwrotne zwiększają nasilenie oraz czas odchyleń od celu w skończonym oknie? Praca proponuje niezależny eksperyment symulacyjny. Przy równym widmie i identycznej skali stanów oraz perturbacji izospektralna asymetria sprzężenia może zwiększyć pole ponad progiem, miarę łączącą nasilenie i czas odchylenia. Stabilność asymptotyczna nie oznacza krótkiego powrotu. Plan obejmuje konkurencyjne generatory, ocenę identyfikowalności i niepewności Monte Carlo. Na zamrożonej konfiguracji wykonano 80320 par symulacji w 120 komórkach. W głównej komórce różnica pola wyniosła 1,340710 jednostki stanu razy krok (MCSE 0,005233); jednak trwałe przekroczenia nie wystąpiły w żadnym ramieniu. Wyniki są wyłącznie syntetyczne, bez danych uczestników.
 \end{abstract}
 \section{Wprowadzenie}
 Psychiatria obliczeniowa łączy modele teorii i analizy danych w celu wyjaśniania mechanizmów funkcjonowania psychicznego \parencite{huys2016}. Teoria regulacji ryzyka w relacjach opisuje napięcie między poszukiwaniem bliskości a ochroną przed odrzuceniem \parencite{murray2006}. Proponowany model formalizuje jeden możliwy mechanizm sprzężenia, a nie kompletną teorię przywiązania ani diagnozę kliniczną.
@@ -102,11 +102,21 @@ W odbiorze E1.2.9 ponownie obliczono wszystkie 120 komórek przez odrębną reku
 
 W E1.3 zamrożono plan zakwalifikowany w E1.2.9, przyjmując $R=1000$ dla każdej z 80 komórek losowych, po 125 par na warstwę, i dokładnie osiem par bez losowania dla każdej z 40 komórek deterministycznych. Główny kontrast dotyczy komórki 1034; pozostałe są analizą wrażliwości. Nie zwiększamy liczby replik po obserwacji efektu. W finalnym wyniku dla pola raportujemy średnie warstwowe, wariancję różnic i MCSE, a dla ryzyka dodatkowo konserwatywne granice oparte na dokładnych przedziałach dwumianowych obu ramion i ośmiu warstw z korektą Bonferroniego. Nie utożsamiamy zerowej wariancji próbki z osiągniętą precyzją. Zamrożony manifest i źródła przypięto kryptograficznym skrótem; finalny runner wymaga zgodności plików z zapisaną rewizją oraz zewnętrznie potwierdzonym skrótem protokołu. W razie naruszenia integralności pojedyncza para unieważnia komórkę, zachowujemy pełny mianownik i zatrzymujemy dalsze obliczenia. W tym etapie wykonano wyłącznie testy na historycznych seedach pilotażu i sztucznie wprowadzonych awariach. Nie uruchomiono finalnych seedów ani nie uzyskano finalnych wyników.
 
+
+\section{Wyniki finalne}
+Po zamrożeniu protokołu przeprowadzono jeden blok finalny obejmujący 80 tysięcy losowych i 320 deterministycznych par. Wszystkie 120 komórek oraz wszystkie zaplanowane pary zostały ukończone. Cel MCSE $\leq 0{,}05$ jednostki stanu razy krok osiągnięto we wszystkich 80 losowych komórkach (największe MCSE: 0,037695 w komórce 1065). W niezależnej reaggregacji zapisanych danych odtworzono średnie, wariancje, liczniki, błędy Monte Carlo i granice dwumianowe. Nie dostrajano kryteriów ani liczby prób po uzyskaniu wyniku.
+
+W głównej komórce (układ liniowy, $d=1$, $|r|=\log 4$, amplituda 1, $\sigma=0{,}025$) średnie pole wyniosło 2,566082 i 1,225372 jednostki stanu razy krok w ramionach asymetrycznym i symetrycznym. Sparowany kontrast był dodatni i wyniósł 1,340710 (MCSE 0,005233; przybliżony przedział MC 95\%: 1,330453--1,350967). Hipoteza dla tego generatora znalazła wsparcie. Nie oznacza to, że każda perturbacja prowadziła do większego odchylenia: 500 par dało różnicę dodatnią, 487 ujemną, a 13 zerową. W czterech z ośmiu warstw średnia różnica była ujemna. Uśredniony kontrast przy równej alokacji odzwierciedla w szczególności niejednorodną odpowiedź na orientację i stronę perturbacji.
+
+Trwałego przekroczenia progu nie stwierdzono w żadnym z 1000 epizodów obu ramion. Konserwatywny przedział różnicy ryzyk wyniósł od $-5{,}038$ do $5{,}038$ punktów procentowych; błąd Monte Carlo przy zerowej obserwowanej wariancji pozostaje nieokreślony. Nie interpretujemy zera zdarzeń jako dowodu zerowego ryzyka. Wcześniejsza analityczna górna granica zależy od założeń modelu i pozostaje wynikiem odrębnym od częstości empirycznej w symulacji. Różnica ograniczonego czasu powrotu wyniosła 2,436 kroku (MCSE 0,03979; przybliżony przedział MC 95\%: 2,358--2,514), bez cenzorowanych powrotów. To wyniki dodatkowe.
+
+W analizach wrażliwości średnia różnica pola miała dodatni znak w 80/80 komórkach losowych i 40/40 deterministycznych. Dla losowych komórek zakres wynosił 0,040316--2,343779 jednostki stanu razy krok. Równa liczba trwałych przekroczeń wystąpiła w 36/80 losowych komórkach (zera w obu ramionach). W pozostałych 44 komórkach licznik był wyższy w ramieniu asymetrycznym. Komórki nieliniowe nie tworzą izospektralnego eksperymentu, a wyniki wrażliwości nie są jednoczesnym testem wnioskowania. Nie przypisujemy uzyskanych wartości obserwowanym osobom ani danym klinicznym.
+
 \section{Granice wnioskowania}
 ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
 
 \section{Plan odtwarzalności}
-Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repozytorium projektu. Pełna kwalifikacja generatorów i analizy pozostaje w toku. Przed finalnym uruchomieniem zostaną ustalone kryteria odbioru oraz reguły błędów i zatrzymania. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
+Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repozytorium projektu. Finalny przebieg oraz niezależna agregacja danych zostały ukończone. Kryteria, seedy i reguły zatrzymania zamrożono w poprzedniej rewizji; pełny artefakt i podsumowanie zapisano bezstratnie wraz z sumami kontrolnymi. Pozostał niezależny odbiór naukowy manuskryptu i przygotowanie rycin. Badanie nie obejmuje danych ludzkich; stan prawny i wymagania publikacyjne będą sprawdzone przed zgłoszeniem.
 
 \printbibliography
 \end{document}
