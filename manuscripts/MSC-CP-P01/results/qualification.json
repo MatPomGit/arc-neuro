@@ -1,0 +1,173 @@
+{
+  "development": {
+    "configuration": {
+      "T": 8.0,
+      "dt": 0.5,
+      "sigma": 0.05,
+      "rt_sd": 0.3,
+      "mcar": 0,
+      "calibration_per_rule": 100,
+      "development_per_class": 1000,
+      "evaluation_root": 2202,
+      "replica_offset": 2000
+    },
+    "contrast": {
+      "n": 200,
+      "mean_pp": 6.0,
+      "sd": 0.59849056364647,
+      "mcse_pp": 4.23196736030578,
+      "candidate_final_n": 3582
+    },
+    "full_correct": 123,
+    "threshold_correct": 111,
+    "quadrature": {
+      "max_delta_81_161_per_observation": 7.132101842444172e-08,
+      "agreement_81_161": 1.0,
+      "gate_pass": true
+    },
+    "failures": 0,
+    "limitations": [
+      "Nominal cell only; free parameter recovery, MNAR likelihood, off-family rejection and sensitivity not qualified.",
+      "41-node scores computed but convergence gate compares 81 to 161."
+    ]
+  },
+  "new_pilot": {
+    "configuration": {
+      "T": 8.0,
+      "dt": 0.5,
+      "sigma": 0.05,
+      "rt_sd": 0.3,
+      "mcar": 0,
+      "calibration_per_rule": 100,
+      "development_per_class": 1000,
+      "evaluation_root": 3303,
+      "replica_offset": 10000
+    },
+    "contrast": {
+      "n": 200,
+      "mean_pp": 15.5,
+      "sd": 0.642682037250945,
+      "mcse_pp": 4.544448266869285,
+      "candidate_final_n": 4131
+    },
+    "full_correct": 137,
+    "threshold_correct": 106,
+    "quadrature": {
+      "max_delta_81_161_per_observation": 6.964135137925978e-08,
+      "agreement_81_161": 1.0,
+      "gate_pass": true
+    },
+    "failures": 0,
+    "limitations": [
+      "Nominal cell only; free parameter recovery, MNAR likelihood, off-family rejection and sensitivity not qualified.",
+      "41-node scores computed but convergence gate compares 81 to 161."
+    ]
+  },
+  "sensitivity": {
+    "missing": [
+      {
+        "offset": 30000,
+        "mcar": 0.1,
+        "mnar": false,
+        "full_correct": 120,
+        "ignored_correct": 120,
+        "threshold_correct": 101,
+        "full_vs_threshold": {
+          "n": 200,
+          "mean_pp": 9.5,
+          "sd": 0.6543054163687224,
+          "mcse_pp": 4.62663796881411,
+          "candidate_final_n": 4282
+        },
+        "full_vs_ignored": {
+          "n": 200,
+          "mean_pp": 0.0,
+          "sd": 0.0,
+          "mcse_pp": 0.0,
+          "candidate_final_n": 1000
+        }
+      },
+      {
+        "offset": 32000,
+        "mcar": 0.3,
+        "mnar": false,
+        "full_correct": 119,
+        "ignored_correct": 119,
+        "threshold_correct": 101,
+        "full_vs_threshold": {
+          "n": 200,
+          "mean_pp": 9.0,
+          "sd": 0.6588401564558691,
+          "mcse_pp": 4.65870342347951,
+          "candidate_final_n": 4341
+        },
+        "full_vs_ignored": {
+          "n": 200,
+          "mean_pp": 0.0,
+          "sd": 0.0,
+          "mcse_pp": 0.0,
+          "candidate_final_n": 1000
+        }
+      },
+      {
+        "offset": 34000,
+        "mcar": 0.0,
+        "mnar": true,
+        "full_correct": 136,
+        "ignored_correct": 124,
+        "threshold_correct": 105,
+        "full_vs_threshold": {
+          "n": 200,
+          "mean_pp": 15.5,
+          "sd": 0.6806551676777545,
+          "mcse_pp": 4.812958847146067,
+          "candidate_final_n": 4633
+        },
+        "full_vs_ignored": {
+          "n": 200,
+          "mean_pp": 6.0,
+          "sd": 0.4442824942234016,
+          "mcse_pp": 3.1415516442784037,
+          "candidate_final_n": 1974
+        }
+      }
+    ],
+    "off_family": [
+      {
+        "offset": 50000,
+        "scenario": {
+          "off_family": true
+        },
+        "mean_mixture_logscore_per_observation": -0.6668473458937173
+      },
+      {
+        "offset": 51000,
+        "scenario": {
+          "rt_shift": 0.3
+        },
+        "mean_mixture_logscore_per_observation": -1.0831890045276886
+      },
+      {
+        "offset": 52000,
+        "scenario": {
+          "lapses": 0.1
+        },
+        "mean_mixture_logscore_per_observation": -0.7066403952566034
+      }
+    ],
+    "limitations": [
+      "Off-family log score only, no forced correct class or calibrated rejection threshold.",
+      "Free A/k estimation, alternative time/noise grids and null nonidentification remain."
+    ]
+  },
+  "paper": 1,
+  "stage": "PARTIAL_T03",
+  "elapsed_seconds": 5.865326501999959,
+  "root_development": 2202,
+  "root_pilot": 3303,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "source_sha256": "109aeaa5e7512a98bae862b824e83cb637b135907f16fc5fc726004ccffe349d",
+  "qualifier_sha256": "0eda064b27acec4e2aba52d44bd1a382ae4f7cedefb0d3ce455080d7d036851f"
+}

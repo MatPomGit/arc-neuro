@@ -31,5 +31,15 @@ class TestCP(unittest.TestCase):
         self.assertTrue(np.isfinite(m.likelihood(x,b[0],mean[0],m.model(1,161))))
 
 
+    def test_quadrature_and_missing(self):
+        m=load(1)
+        b,mean=m.calibration(rng)
+        for label in (0,1):
+            obs=m.episode(label,2202,2050,rng,mnar=True)
+            a=m.likelihood(obs,b[0],mean[0],m.model(label,81),mnar=True)
+            c=m.likelihood(obs,b[0],mean[0],m.model(label,161),mnar=True)
+            self.assertLess(abs(a-c)/len(m.TIMES),.001)
+            self.assertTrue(np.isfinite(a))
+
 if __name__=="__main__":
     unittest.main()

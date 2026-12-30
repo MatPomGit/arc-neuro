@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika regulacji przywiązania i podatność na dysregulację: symulacyjna analiza stabilności relacyjnej}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.1, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.2, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -59,7 +59,7 @@ Główny wynik: różnica prawdopodobieństwa utrzymującego się przekroczenia 
 Projekt zostanie opisany według ADEMP \parencite{morris2019}. Parametry i rodziny modeli należy odzyskiwać na niezależnych danych syntetycznych \parencite{wilson2019}. Próby o nieustalonym wyniku, awarie optymalizacji i brak identyfikacji będą raportowane. Docelową precyzję Monte Carlo ustalimy przed zbiorem finalnym. Nie użyjemy seedów rozwojowych do potwierdzenia hipotezy.
 
 \subsection{Kontrast skończonych perturbacji}
-Model dyskretny Foryś \parencite{forys2018} w równaniu (4) rozdziela wpływ chwili bieżącej i poprzedniej z częściowo sekwencyjną aktualizacją; twierdzenie 4.1 zachowuje stabilność przy dodatnich pochodnych funkcji wpływu i iloczynie mniejszym od iloczynu współczynników wygaszania. Model Bielczyk i in. \parencite{bielczyk2013} analizuje natomiast równania różniczkowe z opóźnieniem i zmianę stabilności (w preprincie dodatek, równania (33)--(36)). Nie utożsamiamy jego czasu ciągłego z iteracjami modelu dyskretnego. Wkładem jest kontrolowane porównanie skończonego czasu powrotu przy zadanym widmie, nie kolejne wyprowadzenie warunku stabilności.
+Model dyskretny Foryś \parencite{forys2018} w równaniu (4) rozdziela wpływ chwili bieżącej i poprzedniej z częściowo sekwencyjną aktualizacją; Proposition 3.1 dotyczy tego wariantu, a twierdzenie 4.1 dłuższego opóźnienia reakcji drugiego partnera. Przyjęty warunek zachowuje stabilność przy dodatnich pochodnych funkcji wpływu i iloczynie mniejszym od iloczynu współczynników wygaszania. Model Bielczyk i in. \parencite{bielczyk2013} analizuje natomiast równania różniczkowe z opóźnieniem i zmianę stabilności (w preprincie dodatek, równania (33)--(36)). Nie utożsamiamy jego czasu ciągłego z iteracjami modelu dyskretnego. Wkładem jest kontrolowane porównanie skończonego czasu powrotu przy zadanym widmie, nie kolejne wyprowadzenie warunku stabilności.
  
 W układzie liniowym ustalamy $1-\lambda_1=1-\lambda_2=a=0{,}5$ i $c_1=ce^r$, $c_2=ce^{-r}$, $c=0{,}25$; $r\in\{0,\pm\log2,\pm\log4\}$. Skala obu stanów jest z góry wspólna i bezwymiarowa. Przy $d=0$ macierze są podobne do symetrycznej macierzy z $r=0$ przez $S=\operatorname{diag}(e^{r/2},e^{-r/2})$, więc mają te same wartości własne $a\pm c$. Ta sama transformacja blokowa działa dla opóźnienia $d\in\{0,1,3,6\}$ na stanie rozszerzonym, ale nie zachowuje normy stanu fizycznego ani zakłócenia. Wielomian charakterystyczny wynosi $z^{2d}(z-a)^2-c^2$. Dla $|z|\ge1$, $|z|^{2d}|z-a|^2\ge(1-a)^2>c^2$, co wyklucza pierwiastki poza kołem jednostkowym. Współczynniki dodatnie dają więc kontrolę zgodną z warunkiem stabilności Foryś (3), choć schemat aktualizacji jest inny. Jako osobny test kontrolny odtwarzamy jej równanie (4) z liniowymi funkcjami wpływu o nachyleniach 0,25, współczynnikami zachowania stanu 0,5 oraz wagami pamięci 0, 0,5 i 1. W T03 wymagamy zgodności widm w parach do $10^{-8}$ (po dopasowaniu wielozbiorów), zgodności mocy macierzy z iteracją stanu do $10^{-10}$ w normie względnej oraz stabilności testowego Jacobiego źródłowego.
  
@@ -74,6 +74,8 @@ Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedy
 \section{Pilotaż techniczny}
 W pilotażu 200 sparowanych perturbacji nie odnotowano trwałego przekroczenia progu w żadnym z dwóch układów. Zaobserwowana różnica i wariancja były zerowe, jednak nie dowodzi to zerowego ryzyka populacyjnego ani nie kwalifikuje do finalnej analizy. Pozostają analiza informacyjności komórki i kontrola modelu źródłowego.
 
+Rozszerzony pilotaż objął 120 komórek po 200 sparowanych perturbacji. W 43 komórkach wystąpiło co najmniej jedno trwałe przekroczenie. W komórce głównej ponownie obserwowano zero zdarzeń w obu ramionach; jednostronna granica 95\% dla ryzyka każdego ramienia wynosi 1,49\%. Przy $\sigma=0{,}1$ oraz niezmienionych pozostałych parametrach zarejestrowano 13 i 3 zdarzenia. To analiza wrażliwości, nie zastąpienie punktu głównego. W osobnej kontroli równania (4) i wielomianu (7) Foryś wszystkie dziewięć Jacobich miało promień spektralny poniżej jedności (maksimum 0,783).
+
 \section{Granice wnioskowania}
 ATTACH-P01 pozostaje teorią i zgłoszonym manuskryptem, P02 benchmarkiem odzysku rodziny modeli z obserwacji; P03–P06 zachowują pomiar i predykcję. Nowa praca dotyczy właściwości układu sprzężonego i odporności na perturbacje, a nie kolejnego benchmarku klasyfikacji rodzin lub zmiany teorii P01. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
 
@@ -82,4 +84,3 @@ Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repoz
 
 \printbibliography
 \end{document}
-

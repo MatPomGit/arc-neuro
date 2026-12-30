@@ -73,3 +73,60 @@ def pilot(n, rng, summarize):
                 limitations=["Nominal risk cell only; source-specific sequential reproduction, "
                              "nonlinear sensitivity and remaining endpoints not qualified.",
                              "Zero pilot variance does not prove a zero population risk."])
+
+
+def forys_control(alpha,beta):
+    """Foryś (2018), eqs. (4)–(7), Proposition 3.1, p. 184."""
+    A=C=.5; f=g=.25
+    def step(state):
+        x,y,previous=state
+        nx=A*x+f*(alpha*previous+(1-alpha)*y)
+        ny=C*y+g*(beta*x+(1-beta)*nx)
+        return np.array([nx,ny,y])
+    J=np.column_stack([step(e) for e in np.eye(3)])
+    polynomial=np.array([1,-(A+C+(1-alpha)*(1-beta)*f*g),
+                         A*C-(alpha*(1-beta)+beta*(1-alpha))*f*g,
+                         -alpha*beta*f*g])
+    return dict(alpha=alpha,beta=beta,rho=float(np.max(np.abs(np.linalg.eigvals(J)))),
+                polynomial_error=float(np.max(np.abs(np.poly(J)-polynomial))))
+
+
+def extended_endpoints(states):
+    peak=np.max(np.abs(states),axis=1)
+    excess=peak>.2
+    hits=np.flatnonzero(np.convolve((~excess).astype(int),np.ones(5,dtype=int),mode="valid")==5)
+    return np.array([int(excess[21:31].sum()>=8),int(excess[-1]),
+                     np.maximum(peak-.2,0).sum(),hits[0] if len(hits) else 31,int(not len(hits))])
+
+
+def sensitivity(n,rng,summarize):
+    from itertools import product
+    if n%8: raise ValueError("balanced allocation")
+    rows=[]
+    for cell,(mag,d,amp,sigma,nonlinear,asymmetry) in enumerate(
+        list(product((np.log(2),np.log(4)),(0,1,3,6),(.5,1.),(0.,.025,.1),(False,),(0.,)))+
+        list(product((np.log(4),),(0,1,3,6),(.5,1.),(0.,.025,.1),(True,),(-.2,0.,.2)))):
+        a,b=[],[]
+        for i in range(n):
+            r=(1 if i%2 else -1)*mag
+            impulse=np.zeros(2); impulse[(i//2)%2]=amp*(1 if (i//4)%2 else -1)
+            noise=rng(3303,3,100+cell,i,0).normal(0,sigma,(30,2))
+            a.append(extended_endpoints(rollout(r,d,impulse,noise,nonlinear,asymmetry)))
+            b.append(extended_endpoints(rollout(0,d,impulse,noise,nonlinear,asymmetry)))
+        a,b=np.array(a),np.array(b)
+        row=dict(cell=100+cell,ratio=float(np.exp(mag)),delay=d,amp=amp,sigma=sigma,
+                 nonlinear=nonlinear,asymmetry=asymmetry,
+                 persistent=summarize(a[:,0]-b[:,0]),hits=[int(a[:,0].sum()),int(b[:,0].sum())],
+                 endpoint=summarize(a[:,1]-b[:,1]),excess_area_mean_difference=float(np.mean(a[:,2]-b[:,2])),
+                 restricted_return_index_mean_difference=float(np.mean(a[:,3]-b[:,3])),
+                 no_return=summarize(a[:,4]-b[:,4]),
+                 zero_event_upper_95=[float(1-.05**(1/n)) if x[:,0].sum()==0 else None for x in (a,b)])
+        # Variance-based sample size is unqualified when no event occurs.
+        if not any(row["hits"]):
+            row["persistent"]["candidate_final_n"]=None
+        rows.append(row)
+    checks=[forys_control(a,b) for a,b in product((0.,.5,1.),repeat=2)]
+    return dict(cells=rows,source_control=checks,n=n,source_gate=all(
+        c["rho"]<1 and c["polynomial_error"]<1e-10 for c in checks),
+        limitations=["Nonlinear cells not asserted to be isospectral; no final inference.",
+                     "Zero-event intervals are one-sided binomial bounds per arm/cell, not simultaneous."])

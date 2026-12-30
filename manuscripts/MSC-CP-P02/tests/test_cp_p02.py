@@ -30,5 +30,14 @@ class TestCP(unittest.TestCase):
         self.assertTrue(np.isfinite(m.log_likelihood(*a,v,L,z)))
 
 
+    def test_reference_and_log_density(self):
+        m=load(2)
+        for v,L,z,t in ((0.,1.6,.5,.5),(2.,4.,.25,7.7),(-2.,1.2,.75,.25)):
+            np.testing.assert_allclose(m.categories(v,L,z,t),m.reference_cdf(v,L,z,t,400),atol=.005)
+            self.assertAlmostEqual(float(np.exp(m.log_density(v,L,z,t))),
+                                   float(m.lower(v,L,z,t,density=True)),places=12)
+        # Direct density underflows here; the log density remains finite.
+        self.assertTrue(np.isfinite(m.log_density(1.,40.,.5,.01)))
+
 if __name__=="__main__":
     unittest.main()

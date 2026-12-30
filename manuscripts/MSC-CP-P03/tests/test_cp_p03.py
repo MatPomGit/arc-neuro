@@ -25,5 +25,17 @@ class TestCP(unittest.TestCase):
         self.assertTrue(np.isfinite(m.rollout(np.log(4),1,x,u,True,.2)).all())
 
 
+    def test_source_sequential_control(self):
+        m=load(3)
+        for alpha in (0.,.5,1.):
+            for beta in (0.,.5,1.):
+                row=m.forys_control(alpha,beta)
+                self.assertLess(row["rho"],1.)
+                self.assertLess(row["polynomial_error"],1e-10)
+        state=np.zeros((31,2))
+        self.assertEqual(m.extended_endpoints(state)[3],0)
+        state[:]=1.
+        self.assertEqual(m.extended_endpoints(state)[3],31)
+
 if __name__=="__main__":
     unittest.main()

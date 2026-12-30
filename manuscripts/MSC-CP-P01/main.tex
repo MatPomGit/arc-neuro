@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Dynamika samoregulacji w ADHD: identyfikowalność amplitudy zakłócenia i tempa powrotu do celu}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.1, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.2, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -75,6 +75,8 @@ Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedy
 \section{Pilotaż techniczny}
 Pilotaż komórki głównej (200 epizodów) dał 127 i 116 poprawnych klasyfikacji odpowiednio dla pełnych obserwacji i progu. Różnica wyniosła 5,5 pp (MCSE 4,49 pp). Kontrola zbieżności filtra nie osiągnęła tolerancji 0,001 na obserwację, więc wynik służy wyłącznie diagnostyce obliczeniowej, a nie potwierdzeniu hipotezy.
 
+Po zastąpieniu dyskretyzacji mas przedziałów kwadraturą trapezową gęstości przejścia wykonano osobną kwalifikację rozwojową i 200 nowych epizodów pilotażowych. Maksymalna różnica log-wiarygodności dla 81 i 161 węzłów wyniosła $6{,}97\times10^{-8}$ na obserwację, a zgodność klasyfikacji 100\%, spełniając pierwotne kryterium. W nowych epizodach uzyskano 137 i 106 trafień (różnica 15,5 pp, MCSE 4,54 pp). Analiza MCAR i MNAR wykorzystywała odrębne repliki. Dane nie kwalifikują jeszcze estymacji wolnych parametrów ani pełnej siatki wrażliwości.
+
 \section{Granice wnioskowania}
 ADHD-P01 zachowuje badanie kliniczne gry i pomiar recovery; P07 dobór strategii, P08 transfer, P09–P10 metody pomiaru i cenzorowanie. Nowy artykuł bada wyłącznie rozróżnialność mechanizmów generujących trajektorię, nie skuteczność interwencji ani wybór miary klinicznej. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
 
@@ -83,4 +85,3 @@ Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repoz
 
 \printbibliography
 \end{document}
-

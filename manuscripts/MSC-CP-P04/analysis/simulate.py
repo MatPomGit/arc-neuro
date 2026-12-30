@@ -63,3 +63,99 @@ def pilot(n, rng, summarize):
                 cells=cells, failures=0,
                 limitations=["Nominal parameter sets only; heterogeneity, delayed probe, observation-based "
                              "family recovery and sensitivity grid not qualified."])
+
+
+def batch_exog(n,length,root,cell,rng):
+    rows=[]
+    for i in range(n):
+        p=rng(root,4,cell,i,0); o=rng(root,4,cell,i,1); t=rng(root,4,cell,i,4)
+        rows.append((p.beta(3,3),p.gamma(2,.5,length+10),o.random((3,length+10)),
+                     t.gamma(2,.5,2),t.random(2),p.normal()))
+    return tuple(np.stack(a) for a in zip(*rows))
+
+
+def batch_rollout(family,policy,exog,length=40,omega=1.,alpha=.08,tau=None,kappa=None,
+                  phi=.02,eta_s=1.5,heterogeneity=0.):
+    s,z,uniforms,probes,test_u,latent=exog
+    s=s.copy()
+    tau0,kappa0=FAMILIES[family]
+    tau=tau0 if tau is None else tau
+    kappa=kappa0 if kappa is None else kappa
+    latent=heterogeneity*latent
+    use=[]; success=[]
+    for j in range(length+10):
+        available={"never":False,"always":True,"random":uniforms[:,0,j]<.5,
+                   "stress":z[:,j]>=1}[policy] if j<length else False
+        a=np.asarray(available & (uniforms[:,1,j]<expit(-.5+z[:,j]-eta_s*s+latent)),dtype=int)
+        logit=-.5+3*s-z[:,j]-latent
+        y=(uniforms[:,2,j]<expit(logit+omega*a)).astype(int)
+        y0=(uniforms[:,2,j]<expit(logit)).astype(int)
+        s=np.clip((1-phi)*s+(alpha*y0*(1-s) if family=="selection" else
+            alpha*(1-a)*y*(1-s)+tau*a*y*(1-s)-kappa*a*s),0,1)
+        if j<length:
+            use.append(a); success.append(y)
+        if j==length-1:
+            p=expit(-.5+3*s-probes[:,0]-latent)
+            immediate_state=s.copy()
+    delayed=expit(-.5+3*s-probes[:,1]-latent)
+    use,success=np.array(use).T,np.array(success).T
+    # Only observables, never latent skill, susceptibility, or conditional probabilities.
+    features=np.column_stack([z[:,:length].mean(axis=1),use.mean(axis=1),success.mean(axis=1),
+        use[:,:length//2].mean(axis=1),use[:,length//2:].mean(axis=1),
+        success[:,:length//2].mean(axis=1),success[:,length//2:].mean(axis=1),
+        probes[:,0],(test_u[:,0]<p).astype(int)])
+    return dict(p=p,delayed=delayed,features=features,state=immediate_state,delayed_state=s)
+
+
+def sensitivity(n,rng,summarize):
+    rows=[]
+    defaults=dict(length=40,omega=1.,alpha=.08,phi=.02,eta_s=1.5,heterogeneity=0.)
+    ranges=dict(length=[20,40,80],omega=[0,.5,1,2],alpha=[0,.04,.08,.16],
+                tau=[0,.04,.08,.16],kappa=[0,.02,.04,.08],phi=[0,.02,.05],
+                eta_s=[0,1.5,3],heterogeneity=[0,.5])
+    for family,(tau,kappa) in FAMILIES.items():
+        base=dict(defaults,tau=tau,kappa=kappa)
+        scenarios=[("base",base)]
+        for field,levels in ranges.items():
+            for value in levels:
+                if value!=base[field]:
+                    scenarios.append((field,dict(base,**{field:value})))
+        if family=="mixture":
+            for t in ranges["tau"]:
+                for k in ranges["kappa"]:
+                    if t!=tau and k!=kappa:
+                        scenarios.append(("tau_x_kappa",dict(base,tau=t,kappa=k)))
+            for eta in ranges["eta_s"]:
+                for omega in ranges["omega"]:
+                    if eta!=base["eta_s"] and omega!=base["omega"]:
+                        scenarios.append(("eta_s_x_omega",dict(base,eta_s=eta,omega=omega)))
+        for name,params in scenarios:
+            cell=100+len(rows)
+            x=batch_exog(n,params["length"],3303,cell,rng)
+            a=batch_rollout(family,"always",x,**params)
+            b=batch_rollout(family,"never",x,**params)
+            rows.append(dict(family=family,scenario=name,cell=cell,params=params,
+                             immediate=summarize(a["p"]-b["p"]),
+                             delayed=summarize(a["delayed"]-b["delayed"]),
+                             max_state_difference=float(np.max(np.abs(a["state"]-b["state"])))))
+    # Mechanism classification on one observed rollout per individual (random availability),
+    # development-fitted standardized nearest-centroid benchmark, independent pilot cells.
+    X=[]; Y=[]; Xt=[]; Yt=[]
+    for j,family in enumerate(FAMILIES):
+        for root,cell,size,dest,labels in ((2202,500+j,1000,X,Y),(3303,600+j,n,Xt,Yt)):
+            exog=batch_exog(size,40,root,cell,rng)
+            dest.append(batch_rollout(family,"random",exog)["features"])
+            labels.extend([j]*size)
+    X,Y,Xt,Yt=np.concatenate(X),np.array(Y),np.concatenate(Xt),np.array(Yt)
+    mu=X.mean(axis=0); sd=X.std(axis=0); sd[sd==0]=1
+    centroids=np.stack([((X[Y==j]-mu)/sd).mean(axis=0) for j in range(len(FAMILIES))])
+    pred=np.argmin(np.sum((((Xt-mu)/sd)[:,None,:]-centroids)**2,axis=2),axis=1)
+    confusion=np.zeros((len(FAMILIES),len(FAMILIES)),int)
+    np.add.at(confusion,(Yt,pred),1)
+    return dict(cells=rows,classification=dict(families=list(FAMILIES),confusion=confusion.tolist(),
+          accuracy=float(np.mean(pred==Yt)),chance=.2,train_per_family=1000,test_per_family=n,
+          method="nearest centroid; one random-availability observed rollout, nine summary features",
+          feature_exclusions="latent skill, susceptibility, conditional probabilities, unobserved policies"),
+          limitations=["Heterogeneity SD .5 is an engineering choice, not a population estimate.",
+                       "Interaction grids evaluated in mixture family only; missingness not evaluated.",
+                       "Classifier is exploratory and not a likelihood-based parameter recovery method."])

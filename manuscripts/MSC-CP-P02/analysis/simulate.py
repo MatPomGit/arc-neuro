@@ -6,7 +6,7 @@ The likelihood recovery benchmark and independent reference gate are not run her
 """
 from itertools import product, combinations
 import numpy as np
-from scipy.special import expit, log_ndtr
+from scipy.special import expit, log_ndtr, logsumexp
 from scipy.optimize import minimize
 
 DEADLINE, TND = 8., .3
@@ -120,17 +120,48 @@ def generate(v,L,z,random,terms=32):
     return y,t
 
 
+def log_density(v,L,z,t,terms=32):
+    """Signed log-sums prevent underflow in very unlikely RT observations."""
+    v,L,z,t=np.broadcast_arrays(v,L,z,t)
+    if np.any(t<=0) or np.any(L<=0) or np.any((z<=0)|(z>=1)):
+        raise ValueError("invalid DDM domain")
+    shape=t.shape
+    v,L,z,t=[a.ravel() for a in (v,L,z,t)]
+    out=np.empty_like(t)
+    small=t/L**2<.15
+    if small.any():
+        w,l,s,tt=(a[small,None] for a in (v,L,z,t))
+        x=l*s; offsets=x+2*l*np.arange(-terms,terms+1)
+        logmag=np.log(np.abs(offsets))-.5*np.log(2*np.pi*tt**3)-offsets**2/(2*tt)-w*x-w*w*tt/2
+        value,sign=logsumexp(logmag,b=np.sign(offsets),axis=1,return_sign=True)
+        if np.any(sign<=0): raise FloatingPointError("invalid image density")
+        out[small]=value
+    if (~small).any():
+        w,l,s,tt=(a[~small,None] for a in (v,L,z,t))
+        k=np.arange(1,terms+1)
+        lam=.5*((k*np.pi/l)**2+w*w)
+        logmag=np.log(np.pi/l**2*k)-w*l*s-lam*tt
+        value,sign=logsumexp(logmag,b=np.sin(k*np.pi*s),axis=1,return_sign=True)
+        if np.any(sign<=0): raise FloatingPointError("invalid spectral density")
+        out[~small]=value
+    if not np.isfinite(out).all(): raise FloatingPointError("invalid log density")
+    return out.reshape(shape)
+
+
 def log_likelihood(y,t,v,L,z,joint=True,terms=32):
-    probs=categories(v,L,z,terms=terms)
-    val=probs[np.arange(len(y)),y].copy()
-    if joint:
-        hit=y!=2
-        sign=np.where(y[hit]==0,1,-1)
-        val[hit]=lower(v[hit]*sign,L[hit],np.where(sign==1,z[hit],1-z[hit]),
-                       t[hit]-TND,density=True,terms=terms)
-    if np.any(val<=0):
-        raise FloatingPointError("zero likelihood")
-    return float(np.log(val).sum())
+    if not joint:
+        probs=categories(v,L,z,terms=terms)[np.arange(len(y)),y]
+        if np.any(probs<=0): raise FloatingPointError("zero choice likelihood")
+        return float(np.log(probs).sum())
+    hit=y!=2
+    sign=np.where(y[hit]==0,1,-1)
+    result=log_density(v[hit]*sign,L[hit],np.where(sign==1,z[hit],1-z[hit]),
+                       t[hit]-TND,terms=terms).sum()
+    if (~hit).any():
+        probs=categories(v[~hit],L[~hit],z[~hit],terms=terms)[:,2]
+        if np.any(probs<=0): raise FloatingPointError("zero timeout likelihood")
+        result+=np.log(probs).sum()
+    return float(result)
 
 
 def fit_family(x,y,t,family,joint,random,starts=10):
@@ -150,9 +181,9 @@ def fit_family(x,y,t,family,joint,random,starts=10):
     initial=np.array([1.,.4,np.log(.8),.2,.2]+[0.]*len(active))
     candidates=[]
     for i in range(starts):
-        theta=initial if i==0 else np.array([random.uniform(a,b) for a,b in bounds])
-        result=minimize(objective,theta,method="L-BFGS-B",bounds=bounds,
-                        options={"gtol":1e-4,"ftol":1e-10,"maxiter":500})
+        theta=initial if i==0 else np.clip(initial+random.normal(0,.35,len(initial)), *np.array(bounds).T)
+        result=minimize(objective,theta,method="L-BFGS-B",bounds=bounds,jac="3-point",
+                        options={"gtol":5e-5,"ftol":1e-15,"maxiter":500,"maxls":50})
         # A relative function-value stop after a rejected step is not
         # evidence of a constrained stationary point.
         grad=np.asarray(result.jac).copy()
@@ -208,3 +239,48 @@ def pilot(n,rng,summarize):
                              "paired family recovery contrast NOT_RUN.",
                              "Independent accuracy reference gate not satisfied; generator and "
                              "likelihood share analytic series. No final-n estimate."])
+
+
+def reference_cdf(v,L,z,t,intervals):
+    """Independent finite-difference backward equation with absorbing boundaries.
+
+    The substochastic interior CTMC is reversible after diagonal similarity;
+    solve the steady committor and propagate the transient with a tridiagonal
+    eigensolver. No first-passage image or continuum spectral series is used.
+    """
+    from scipy.linalg import eigh_tridiagonal, solve_banded
+    h=L/intervals
+    plus=.5/h**2+v/(2*h)
+    minus=.5/h**2-v/(2*h)
+    if min(plus,minus)<=0:
+        raise ValueError("reference grid too coarse")
+    n=intervals-1
+    diag=np.full(n,plus+minus)
+    band=np.zeros((3,n))
+    band[0,1:]=-plus; band[1]=diag; band[2,:-1]=-minus
+    rhs=np.zeros(n); rhs[0]=minus
+    committor=solve_banded((1,1),band,rhs)
+    ev,U=eigh_tridiagonal(-diag,np.full(n-1,np.sqrt(plus*minus)))
+    scaling=np.exp(np.arange(1,n+1)*.5*np.log(minus/plus))
+    def propagate(f):
+        return scaling*(U@(np.exp(t*ev)*(U.T@(f/scaling))))
+    lo=committor-propagate(committor)
+    hi=1-committor-propagate(1-committor)
+    point=z*intervals
+    lo=float(np.interp(point,np.arange(intervals+1),np.r_[1,lo,0]))
+    hi=float(np.interp(point,np.arange(intervals+1),np.r_[0,hi,1]))
+    return np.array([lo,hi,1-lo-hi])
+
+
+def reference_check():
+    errors=[]; gaps=[]
+    for v,L,z,t in product((-2.,0.,2.),(1.2,2.,4.),(.25,.5,.75),(.25,1.,7.7)):
+        ref200=reference_cdf(v,L,z,t,200)
+        ref400=reference_cdf(v,L,z,t,400)
+        ana=categories(v,L,z,t)
+        errors.append(float(np.max(np.abs(ana-ref400))))
+        gaps.append(float(np.max(np.abs(ref200-ref400))))
+    return dict(cases=len(errors), max_error=max(errors), max_grid_gap=max(gaps),
+                criterion=.005, gate_pass=max(errors)<.005 and max(gaps)<.005,
+                v=[-2,0,2],L=[1.2,2,4],z=[.25,.5,.75],times=[.25,1,7.7],
+                scope="deterministic grid only, not a proof over all fit bounds")

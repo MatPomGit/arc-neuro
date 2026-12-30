@@ -23,7 +23,7 @@ overview: |-
 
   Self-regulation dynamics in ADHD: Identifiability of perturbation magnitude and recovery rate
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.1, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.2, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -110,7 +110,7 @@ roadmap:
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-ADHD-P01, MSC-ADHD-P07, MSC-ADHD-P08, MSC-ADHD-P09, MSC-ADHD-P10 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
     | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; [kod](analysis/simulate.py), [pilotaż](results/pilot.json); 200 replik zrównoważonych, pełny 127/200 vs próg 116/200; różnica 5,5 pp, MCSE 4,49 pp. Kontrola 81–161 węzłów FAIL: max 0,00134854 na obserwację przy zgodności klasyfikacji 100%. Protokół wymaga <0,001; poprawić integrację na seedach rozwojowych, potem odrębna kwalifikacja. Pozostają odzysk A/k, MNAR, wrażliwość i poza rodziną. |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; Kwalifikacja E1.2.1: [manifest](results/qualification.json); trapezowa kwadratura gęstości przejścia, 200 nowych epizodów (offset 10000), 137/200 vs 106/200, kontrast +15,5 pp, MCSE 4,54 pp; kontrola 81–161 PASS (6,97e−8 na obserwację, zgodność 100%). MCAR 10/30% i MNAR po 200; MNAR pełny vs ignorujący +6,0 pp. Trzy scenariusze poza rodziną: logscore bez wymuszonej etykiety; brak skalibrowanego odrzucenia. Pozostają odzysk A/k, siatka T, szumu, częstotliwości i identyfikowalność null. |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
@@ -150,3 +150,7 @@ history: |-
   ## 0.2.1 — 2026-12-30
 
   E1.2: częściowa implementacja i pilotaż techniczny, T03 IN_PROGRESS; formalny protokół, stan dowodów i publikacji bez zmian.
+
+  ## 0.2.2 — 2026-12-30
+
+  E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.

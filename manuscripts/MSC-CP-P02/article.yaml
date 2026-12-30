@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of anxiety and decision-making under uncertainty: Distinguishing caution from valuation
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.1, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.2, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -110,7 +110,7 @@ roadmap:
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-ANX-P01, MSC-PAIN-P02 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
     | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; [kod](analysis/simulate.py), [pilotaż](results/pilot.json); 200 replik generatora na każdą z 5 rodzin (512 prób/replikę, 512000 prób łącznie); max condition 1,270, zgodność 32–64 składników w nominalnym loglik. 10-start fit na danych rozwojowych null n=128: choice 10/10 zbieżnych, joint 0/10; T03 FAIL dla odzysku. Główny kontrast NOT_RUN, niezależna referencja generatora NOT_RUN; poprawić optymalizację, sprawdzić referencję i wykonać pełny benchmark. |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; Kwalifikacja E1.2.1: [referencja](results/qualification-reference.json); log-gęstość z sumowaniem znakowanym, 10 startów z ograniczeniami i jawny gradient. Na danych rozwojowych null n=128 zbieżność choice i joint 10/10. Niezależne rozwiązanie równania wstecznego CTMC, 81 punktów: max błąd 1,255e−5, różnica siatek 200/400 3,764e−5; PASS dla tolerancji 0,005 w badanych punktach. Główny kontrast odzysku 200 replik/rodzinę niekwalifikowany. Pozostaje benchmark rodzin, pełna siatka parametrów, poza rodziną i koszt. |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
@@ -150,3 +150,7 @@ history: |-
   ## 0.2.1 — 2026-12-30
 
   E1.2: częściowa implementacja i pilotaż techniczny, T03 IN_PROGRESS; formalny protokół, stan dowodów i publikacji bez zmian.
+
+  ## 0.2.2 — 2026-12-30
+
+  E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.

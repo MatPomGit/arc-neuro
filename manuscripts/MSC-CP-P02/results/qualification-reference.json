@@ -1,0 +1,72 @@
+{
+  "reference": {
+    "cases": 81,
+    "max_error": 1.2545900847371616e-05,
+    "max_grid_gap": 3.7638565950737224e-05,
+    "criterion": 0.005,
+    "gate_pass": true,
+    "v": [
+      -2,
+      0,
+      2
+    ],
+    "L": [
+      1.2,
+      2,
+      4
+    ],
+    "z": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "times": [
+      0.25,
+      1,
+      7.7
+    ],
+    "scope": "deterministic grid only, not a proof over all fit bounds"
+  },
+  "development": {
+    "choice": {
+      "bic": 140.04784380551672,
+      "parameters": [
+        1.6785950851224254,
+        0.4148878748100846,
+        -0.8913302559551806,
+        0.47751185376367106,
+        0.48125643554741043
+      ],
+      "converged_starts": 10,
+      "attempted_starts": 10
+    },
+    "joint": {
+      "bic": 218.94612939897462,
+      "parameters": [
+        0.8712919193792991,
+        0.5446024176696618,
+        -0.18454153565085804,
+        0.22107743775408403,
+        0.3130509404155534
+      ],
+      "converged_starts": 10,
+      "attempted_starts": 10
+    }
+  },
+  "smoke": {},
+  "recovery_status": "NOT_RUN",
+  "limitations": [
+    "Only one recovery replicate per selected family, not a 200-replicate contrast.",
+    "Reference grid bounded to specified points; no off-family recovery."
+  ],
+  "paper": 2,
+  "stage": "PARTIAL_T03",
+  "elapsed_seconds": 5.513506717999974,
+  "root_development": 2202,
+  "root_pilot": 3303,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "source_sha256": "3c742ede8c95c139648132add37ef58bbcd120363e308ba3c6c8f1a160e0d0e9",
+  "qualifier_sha256": "0eda064b27acec4e2aba52d44bd1a382ae4f7cedefb0d3ce455080d7d036851f"
+}

@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Obliczeniowy model regulacji emocji wspomaganej przez AI: ulga, uczenie się i zastępowanie samodzielnych strategii}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.1, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.2, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -79,6 +79,8 @@ Jednostką niezależną jest replika (epizod albo osoba syntetyczna), nie pojedy
 \section{Pilotaż techniczny}
 Pilotaż 200 syntetycznych osób na rodzinę dał dla polityki stałej dostępności względem jej braku różnice prawdopodobieństwa samodzielnego sukcesu: transfer 6,60 pp, zastępowanie $-22{,}37$ pp, utrata praktyki $-8{,}87$ pp, mieszanka $-0{,}07$ pp i selekcja 0 pp. Są to diagnostyczne wyniki z założonych parametrów, nie estymaty efektów rzeczywistego AI.
 
+Rozszerzony pilotaż obejmował 115 komórek po 200 syntetycznych osób oraz próbę po dziesięciu dodatkowych zdarzeniach bez AI. Generator selekcji zachował dokładnie zerowy efekt polityki na umiejętność we wszystkich komórkach. Eksploracyjny klasyfikator najbliższych centroidów, uczony na niezależnych syntetycznych ścieżkach i wykorzystujący wyłącznie dziewięć obserwowalnych cech, osiągnął trafność 28,8\% przy pięciu równolicznych klasach (szansa 20\%). Nie wykazano dostatecznej odzyskiwalności rodzin. Heterogeniczność o odchyleniu 0,5 pozostaje założeniem inżynieryjnym.
+
 \section{Granice wnioskowania}
 AR-P16 zachowuje randomizowany eksperyment frustracji i adaptacji trudności, AR-P24 ośmiotygodniowe obserwacje dzienniczkowe. Nowy artykuł jest niezależnym kontrfaktycznym badaniem generatywnym warunków transferu, substytucji i selekcji; nie jest dowodem zależności od realnego AI. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
 
@@ -87,4 +89,3 @@ Wersja pilotażowa kodu Python, testy i manifesty wyników są dostępne w repoz
 
 \printbibliography
 \end{document}
-

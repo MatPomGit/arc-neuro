@@ -24,5 +24,16 @@ class TestCP(unittest.TestCase):
                 np.testing.assert_array_equal(row["states"],m.rollout(family,policy,exog)["states"])
 
 
+    def test_batched_structural_null(self):
+        m=load(4)
+        exog=m.batch_exog(12,40,2202,90,rng)
+        a=m.batch_rollout("selection","always",exog,heterogeneity=.5)
+        b=m.batch_rollout("selection","never",exog,heterogeneity=.5)
+        np.testing.assert_array_equal(a["p"],b["p"])
+        np.testing.assert_array_equal(a["delayed"],b["delayed"])
+        self.assertEqual(a["features"].shape,(12,9))
+        # Never includes no usage by design, even with heterogeneous agents.
+        self.assertTrue(np.all(b["features"][:,1]==0))
+
 if __name__=="__main__":
     unittest.main()

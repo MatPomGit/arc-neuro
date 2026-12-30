@@ -23,7 +23,7 @@ overview: |-
 
   Computational modelling of AI-mediated emotional regulation: Relief, learning and substitution of autonomous strategies
 
-  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.1, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
+  Rodzaj: IDEA. Etap: IDEA_REVIEW. Wersja 0.2.2, 2026-12-30. Samodzielna praca symulacyjna, zainicjowana na podstawie zgody właściciela na utworzenie czterech odrębnych artykułów. Wykonano częściowy pilotaż techniczny E1.2 i kwalifikację E1.2.1; brak finalnych wyników symulacyjnych, danych ludzi i zamrożenia protokołu.
 
   [Manuskrypt](main.tex) · [Bibliografia](references.bib)
 
@@ -109,7 +109,7 @@ roadmap:
     | --- | --- | --- | --- | --- |
     | T01 | Audyt literatury, wykonalności i odrębności od MSC-AR-P16, MSC-AR-P24 | brak | Macierz źródeł i decyzja GO/REVISE/HOLD z uzasadnieniem wkładu | GO do T02; audyt E1.0 w study.description |
     | T02 | Formalizacja i kwalifikacja generatorów oraz estimandu | T01 GO | ADEMP, równania, warunki redukcji, jednostki, tolerancje, zakresy parametrów, reguły awarii, niezależne seedy | GO do T03; projekt v0.2.0 w main.tex, kontrola algebraiczna PASS |
-    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; [kod](analysis/simulate.py), [pilotaż](results/pilot.json); 200 osób syntetycznych na każdą z 5 rodzin, cztery polityki i wspólna próba bez AI. ITT zawsze vs nigdy: transfer +6,60 pp, jawne zastępowanie −22,37 pp, utrata praktyki −8,87 pp, mieszanka −0,07 pp, selekcja 0,00 pp; MCSE odpowiednio 0,23/0,50/0,33/0,19/0,00 pp. Strukturalny null PASS (0 dokładnie). Pozostają heterogeniczność, odroczona próba, klasyfikacja obserwacyjna i wrażliwość; brak wyników empirycznych. |
+    | T03 | Implementacja i testy w Pythonie, pilotaż symulacyjny | T02 | Testy graniczne, deterministyczny replay, generator poza rodziną, MCSE i koszt; archiwizacja konfiguracji | IN_PROGRESS; Kwalifikacja E1.2.1: [manifest](results/qualification.json); 115 komórek po 200 osób, zakresy OFAT, interakcje w mieszance, próba po dodatkowych 10 zdarzeniach bez AI, heterogeniczność SD=0,5 (robocza). Selekcja: dokładny zerowy efekt umiejętności we wszystkich komórkach. Klasyfikator centroidów na obserwowanych ścieżkach jednej polityki losowej, 1000 rozwojowych i 200 testowych osób na rodzinę: 28,8% vs szansa 20%; macierz pomyłek w manifeście. Pozostają braki, pełna identyfikacja i kwalifikacja modelu obserwacji. |
     | T04 | Niezależna kwalifikacja i finalne symulacje | T03 | Zamrożony protokół, manifest, wyniki na nowych seedach, pokrycie oraz awarie; nie zmieniać kryteriów po wynikach | BLOCKED |
     | T05 | Analiza i redakcja | T04 | Tabele, wykresy, weryfikacja twierdzeń, niezależne odtworzenie i PDF | BLOCKED |
     | T06 | Ocena czasopism i gotowości | T05 | Sprawdzone wymagania, koszty, status REVISE/GO/HOLD; odrębna zgoda przed zgłoszeniem | BLOCKED |
@@ -149,3 +149,7 @@ history: |-
   ## 0.2.1 — 2026-12-30
 
   E1.2: częściowa implementacja i pilotaż techniczny, T03 IN_PROGRESS; formalny protokół, stan dowodów i publikacji bez zmian.
+
+  ## 0.2.2 — 2026-12-30
+
+  E1.2.1: rozszerzona kwalifikacja techniczna; pierwotny pilot pozostaje w historii i results/pilot.json. T03 IN_PROGRESS; T04 BLOCKED, formalny protokół i status dowodów bez zmian.
