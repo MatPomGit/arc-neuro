@@ -19,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Obliczeniowy model lęku i podejmowania decyzji w warunkach niepewności: rozróżnianie ostrożności i wartościowania}
 \author{Mateusz Pomianek}
-\date{Projekt badania, wersja 0.2.6, 30 grudnia 2026}
+\date{Projekt badania, wersja 0.2.7, 30 grudnia 2026}
 \begin{document}
 \maketitle
 \begin{center}
@@ -78,6 +78,13 @@ W teście technicznym jednej repliki na rodzinę wykonano po dziesięć startów
 Rozpoczęto właściwy pilotaż odzysku (200 replik na rodzinę, 512 prób na replikę, 10 startów na dopasowanie). W dwóch ograniczonych sesjach lokalnych zapisano 118 ze 100000 planowanych startów, w tym 114 zbieżnych. Jedna pełna para dla generatora zerowego została rozpoznana poprawnie przez oba kanały. Zapisano również 18 startów kolejnej pary. Pierwsze repliki wykorzystują strumienie wcześniejszego testu technicznego; nie są jego niezależną replikacją. Czas zakończonych dopasowań wyniósł 68,10 s. Kolejność rodzin jest ustalona, więc częściowy checkpoint nie uprawnia do porównania odzysku. Główny kontrast pozostaje nieobliczony.
 
 W kolejnym odcinku o budżecie 105 s, bez zmiany konfiguracji i źródeł, wznowiono ten sam pilotaż. Łącznie zapisano 317 startów (289 zbieżnych) i trzy pełne pary na 1000, oraz 17 startów czwartej pary. Zakończone dopasowania zajęły 172,51 s łącznie. W trzech kompletnych parach wspólny kanał rozstrzygnął poprawnie; kanał wyboru rozstrzygnął jedną poprawnie, a dwie pozostawił nierozstrzygnięte. Kontrola integralności bazy SQLite i porównanie wszystkich wcześniejszych rekordów powiodły się. Wyniki nadal opisują postęp techniczny, nie trafność populacyjną ani główny kontrast.
+
+\subsection{Kwalifikacja kosztu obliczeń}
+Przetestowano dwa uproszczenia implementacyjne: stabilną sumę znakowaną z wydzieleniem największych wyrazów oraz obliczanie prawdopodobieństw kategorii tylko dla dokładnie powtórzonych konfiguracji używanych regresorów. Przywracano pierwotną kolejność obserwacji przed sumowaniem log-wiarygodności. Nie zmieniono liczby wyrazów szeregu, dyfuzji, algorytmu optymalizacji, tolerancji, progów BIC ani rozkładu stanowiącego przedmiot estymacji. Porównano 50 par identycznych startów (pierwszy start dla każdej kombinacji pięciu generatorów, pięciu modeli konkurencyjnych i dwóch kanałów, po 512 prób syntetycznych). We wszystkich przypadkach uzyskano identyczne rekordy dopasowania, w tym 43 zbieżne. Łączny czas CPU samych dopasowań zmniejszył się z 140,315 do 108,945 s (o 22,4\%), a suma czasów ściennych z 140,605 do 109,154 s. Dla wspólnego kanału CPU wyniósł odpowiednio 25,832 i 15,894 s, a dla kanału wyborów 114,484 i 93,052 s. Wspólne przygotowanie danych i grupowania nie jest objęte pomiarem; czas zależy od środowiska obliczeniowego. Jest to test na lokalnym stanowisku, nie gwarancja przyspieszenia pełnego pilotażu.
+
+Dla generatora zerowego powtórzono pełny zestaw dziesięciu startów w każdym z pięciu modeli konkurencyjnych i obu kanałów. W 100 parach (w tym 10 z pierwszego porównania) uzyskano identyczne wyniki, w tym 96 zbieżnych. Oba kanały i obie implementacje sklasyfikowały replikę jako null przy progu BIC równym 2. Czas CPU wyniósł 424,000 s dla odniesienia i 307,707 s dla kandydata (o 27,4\% mniej). Łącznie oba przekroje obejmują 140 różnych par startów. Nie są to niezależne repliki syntetyczne.
+
+Nie przełączono silnika właściwego pilotażu. Dotychczasowy checkpoint zachowano bez zmian, a kandydat wymaga pełnej kontroli dziesięciu startów dla każdej rodziny, przypadków poza rodziną i niezależnej oceny zgodności numerycznej oraz kosztu całego przebiegu. Rankingi z jednego startu nie zastępują protokołowej reguły wielostartowej. Pełny estymand odzysku pozostaje nieobliczony.
 
 \section{Granice wnioskowania}
 ANX-P01 zachowuje badanie przekrojowe GAD-7 i koszt przełączania; PAIN-P02 zachowuje cztery generatory motywów kosztów. Nowy artykuł rozdziela ostrożność oraz dryf i użyteczność w danych czasowo-decyzyjnych; nie bada bezpośrednio objawów ani ich przyczyn. Hipotezy nie stanowią wyników. Model nie jest klinicznym narzędziem decyzji; walidacja empiryczna wymaga odrębnego projektu. Negatywne wyniki identyfikowalności mogą uzasadniać ograniczenie zakresu lub uproszczenie modelu.
