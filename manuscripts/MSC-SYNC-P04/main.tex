@@ -2,74 +2,74 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 \usepackage{lmodern}
 \usepackage{geometry}
 \geometry{margin=27mm}
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 
-\title{Przedziały niepewności synchronizacji smartfon--EEG przy dryfie i utracie pakietów}
+\title{Uncertainty intervals for smartphone--EEG synchronization under drift and packet loss}
 \author{Mateusz Pomianek\\\small \texttt{m.pomianek@prz.edu.pl}}
-\date{Szkic naukowy, wersja 1.1.0 | 15 grudnia 2026}
+\date{Research draft, version 1.1.0 | 15 December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Łączenie zdarzeń rejestrowanych przez smartfon z sygnałem elektroencefalograficznym wymaga oszacowania nie tylko przesunięcia zegarów, lecz także niepewności czasu pojedynczych zdarzeń. Celem niniejszego opracowania koncepcyjnego jest określenie, w jaki sposób ocenić kalibrację nominalnych 95-procentowych przedziałów predykcji, uwzględniając względny dryf zegarów, zmienność opóźnień i utratę pakietów. Rozpatrzono model stałego przesunięcia oraz model afiniczny z estymacją względnej szybkości zegarów. Proponowany kontrast główny stanowi różnica bezwzględnych odchyleń pokrycia od wartości nominalnej, oszacowana na wspólnym zbiorze niezależnie zweryfikowanych zdarzeń, dla których oba modele wyznaczają przedziały. Dopełnienie oceny stanowią szerokość przedziałów, dostępność predykcji oraz błąd punktowy. Odróżniono utratę danych kalibracyjnych od utraty zdarzeń lub próbek EEG, a także niepewność predykcji od niepewności samej referencji. Z analizy metodycznej wynika, że ocena pokrycia bez raportowania dostępności może premiować procedury pomijające trudne zdarzenia. Wobec nakładania się aparatury i procedur z MSC-ADHD-P05 proponowane kryteria mają wartość przede wszystkim jako możliwe rozszerzenie jego walidacji technicznej, nie jako niezależne badanie. Nie przeprowadzono nowych eksperymentów ani symulacji.
+Combining events recorded on a smartphone with electroencephalographic signals requires estimating not only clock offset but also temporal uncertainty of individual events. This conceptual work aims to establish how to evaluate calibration of nominal 95-percent prediction intervals accounting for relative clock drift, latency variation and packet loss. A constant-offset model and an affine model estimating relative clock rate were considered. The proposed primary contrast is the difference in absolute deviations of coverage from the nominal level, estimated on a common set of independently verified events for which both models supply intervals. Interval width, prediction availability and point error supplement the assessment. Calibration-data loss was distinguished from loss of events or EEG samples, and prediction uncertainty from reference uncertainty itself. Methodological analysis shows that evaluating coverage without reporting availability can reward procedures that omit difficult events. Given overlap in apparatus and procedures with MSC-ADHD-P05, the proposed criteria have value primarily as a possible extension of its technical validation, not as an independent study. No new experiments or simulations were conducted.
 \end{abstract}
 
-\noindent\textbf{Słowa kluczowe:} EEG, synchronizacja, dryf zegara, niepewność pomiaru, pokrycie przedziału predykcji, utrata pakietów
+\noindent\textbf{Keywords:} EEG, synchronization, clock drift, measurement uncertainty, prediction interval coverage, packet loss
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-W eksperymentach łączących dane behawioralne i fizjologiczne interpretacja sygnałów zależy od poprawnego umieszczenia zdarzeń na wspólnej osi czasu. Zarejestrowanie reakcji w aplikacji mobilnej nie oznacza jeszcze, że odpowiadający jej znacznik został przyporządkowany do właściwej próbki EEG. Znacznik może odnosić się do chwili wywołania funkcji programu, dostarczenia zdarzenia do kolejki systemowej, jego fizycznej prezentacji albo odbioru komunikatu przez inny proces. Rozróżnienie tych chwil jest niezbędne: różnica między zegarami nie jest tym samym co opóźnienie urządzenia lub transmisji. Zalecenia COBIDAS MEEG podkreślają znaczenie dokumentowania akwizycji i przetwarzania danych EEG oraz udostępniania informacji potrzebnych do odtworzenia analiz (Pernet et al., 2020).
+In experiments combining behavioral and physiological data, signal interpretation depends on correctly placing events on a common time axis. Recording a response in a mobile application does not establish that the corresponding marker is aligned with the correct EEG sample. A marker may refer to a software-function call, delivery to a system queue, physical presentation, or message reception by another process. These times must be distinguished: a difference between clocks is not equivalent to device or transmission latency. COBIDAS MEEG guidelines emphasize documenting EEG data acquisition and processing and supplying information needed to reproduce analyses (Pernet et al., 2020).
 
-Dryf względny powstaje, gdy zegary dwóch urządzeń nie odmierzają czasu w identycznym tempie. Nawet przy poprawnym ustaleniu przesunięcia początkowego błąd może narastać wraz z czasem od kalibracji. Dodatkowo zmienna dostępność pakietów synchronizacyjnych ogranicza możliwość aktualizowania parametrów mapowania. Kothe et al. (2025) opisują w kontekście Lab Streaming Layer rozróżnienie pomiędzy przesunięciem, powolnymi zmianami czasu i składową losową oraz wskazują na opóźnienia toru akwizycji niedostępne dla samej synchronizacji programowej. Nie wynika z tego, że w badanym układzie zastosowano LSL ani że jego dokładność została potwierdzona. Praca uzasadnia rozdzielenie źródeł błędu.
+Relative drift occurs when two device clocks do not measure time at identical rates. Even with correct initial offset, error may increase with elapsed time since calibration. Variable availability of synchronization packets further limits updating mapping parameters. In the context of Lab Streaming Layer, Kothe et al. (2025) distinguish offset, slow temporal changes and a random component, and identify acquisition-path delays inaccessible to software synchronization alone. This does not imply that LSL was used in the proposed system or that its accuracy was confirmed. The work motivates separating error sources.
 
-Niski średni błąd czasu nie jest wystarczającym dowodem poprawnej kalibracji przedziałów predykcji. Przedział może być zbyt wąski mimo niewielkiego błędu średniego lub nadmiernie szeroki mimo wysokiego pokrycia. Metoda oceny zgodności Bland i Altman (1986) uzasadnia analizę różnic pomiędzy sparowanymi pomiarami zamiast ograniczenia się do korelacji. W przypadku synchronizacji należy natomiast dodatkowo sprawdzić, czy przedział wyznaczony indywidualnie dla zdarzenia zawiera jego czas odniesienia z częstością odpowiadającą deklarowanemu poziomowi.
+Low mean timing error is insufficient evidence of correctly calibrated prediction intervals. An interval may be too narrow despite small mean error or excessively wide despite high coverage. Bland and Altman's (1986) agreement assessment motivates analyzing differences between paired measurements rather than relying on correlation. In synchronization one must additionally assess whether an event-specific interval contains the reference time with frequency matching its declared level.
 
-\subsection{Zakres dowodów porównawczych}
-Kothe i współpracownicy (2025) rozróżniają kompensację przesunięć i zmienności znaczników od opóźnienia między fizycznym zdarzeniem a nadaniem znacznika przez tor pomiarowy. To rozróżnienie jest istotne nawet przy poprawnym dopasowaniu obu zegarów: marker pochodzący z tej samej ścieżki programowej nie sprawdza niezależnie czasu zdarzenia. Bland i Altman (1986) rozpatrują rozkład różnic w sparowanych pomiarach. Granice zgodności uzyskane dla całości materiału nie są jednak równoznaczne z przedziałami predykcji zależnymi od odległości konkretnego zdarzenia od zakresu kalibracji. Reguła punktacji dla przedziałów u Gneitinga i Raftery'ego (2007) ilustruje z kolei, dlaczego samo pokrycie nie wystarcza: można je zwiększyć przez nieużyteczne rozszerzenie przedziału. Łącznie prace te uzasadniają oddzielną ocenę błędu punktowego, pokrycia, szerokości i dostępności, lecz nie potwierdzają działania urządzeń w proponowanej konfiguracji.
+\subsection{Scope of comparative evidence}
+Kothe and colleagues (2025) distinguish compensation for offsets and timestamp variability from delays between physical events and timestamp assignment in the measurement pathway. This distinction matters even with accurate matching of both clocks: a marker from the same software path cannot independently verify event time. Bland and Altman (1986) examine the distribution of paired measurement differences. Limits of agreement calculated across the full dataset, however, are not equivalent to prediction intervals depending on an individual event's distance from calibration range. The interval scoring rule in Gneiting and Raftery (2007) further illustrates why coverage alone is insufficient: it can be increased by making intervals unhelpfully wide. Together these works motivate separate assessment of point error, coverage, width and availability, but do not validate device performance in the proposed configuration.
 
-\section{Cel i pytania badawcze}
+\section{Objective and research questions}
 
-Przedmiotem pracy jest metrologiczna ocena niepewności czasu pojedynczego zdarzenia po przeliczeniu znacznika czasu ze smartfonu na wspólną oś odniesienia. Główne pytanie dotyczy tego, czy uwzględnienie względnej szybkości zegarów pozwoli uzyskać pokrycie bliższe wartości nominalnej niż korekcja samego przesunięcia. Pytania uzupełniające obejmują zmianę szerokości przedziałów w funkcji czasu od ostatniego dostępnego znacznika kalibracyjnego oraz rozróżnienie degradacji dokładności od spadku dostępności predykcji przy losowej i blokowej utracie pakietów.
+The subject is metrological assessment of individual-event timing uncertainty after conversion of smartphone timestamps onto a common reference axis. The primary question is whether accounting for relative clock rate yields coverage closer to nominal than offset correction alone. Supplementary questions concern interval-width change with time since the last available calibration marker and distinction between accuracy degradation and reduced prediction availability under random and block packet loss.
 
-Hipoteza robocza H1 zakłada, że w scenariuszach z monotonicznym dryfem przedziały wyznaczone przez model z estymacją nachylenia relacji zegarów będą miały pokrycie bliższe nominalnym 95 procentom niż przedziały modelu stałego przesunięcia. Hipoteza dotyczy kalibracji predykcyjnej na danych niewykorzystanych do dopasowania, nie istotności statystycznej parametru nachylenia. Przy braku dryfu model prostszy może mieć przewagę ze względu na mniejszą liczbę estymowanych parametrów. Przy bardzo ograniczonej ilości informacji kalibracyjnej estymacja nachylenia może być niestabilna. Kierunek efektu w tych warunkach pozostaje pytaniem otwartym.
+Working hypothesis H1 posits that in scenarios with monotonic drift, intervals from a model estimating slope of the clock relationship will have coverage closer to nominal 95 percent than intervals from a constant-offset model. The hypothesis concerns predictive calibration on data not used for fitting, not statistical significance of the slope parameter. Without drift, the simpler model may have an advantage due to fewer estimated parameters. With very limited calibration information, slope estimation may be unstable. Effect direction under these conditions remains open.
 
-\section{Podstawy modelu synchronizacji}
+\section{Synchronization model foundations}
 
-\subsection{Wielkość mierzona i mapa czasu}
+\subsection{Measurand and time mapping}
 
-Niech $x_i$ oznacza monotoniczny znacznik czasu zdarzenia w smartfonie, $y_i$ odpowiadający mu czas na niezależnej osi referencyjnej, a $x_0$ początek lokalnego układu współrzędnych. Wszystkie czasy i różnice wyrażane są w sekundach, chyba że podano inną jednostkę. W przypadku zdarzeń fizycznych referencja musi rejestrować tę samą fazę zdarzenia, która jest przedmiotem predykcji. Czas odbioru pakietu nie stanowi samodzielnie referencji chwili powstania zdarzenia.
+Let $x_i$ denote a monotonic smartphone event timestamp, $y_i$ the corresponding time on an independent reference axis, and $x_0$ the origin of local coordinates. All times and differences are expressed in seconds unless otherwise specified. For physical events, the reference must record the same event phase targeted by prediction. Packet reception time is not in itself a reference for event occurrence time.
 
-Dla odcinka o stabilnym tempie zegarów model obserwacji można zapisać jako
+For a segment with stable clock rates, the observation model is
 \begin{equation}
  y_i = a+b(x_i-x_0)+\varepsilon_i,
  \label{eq:clock}
 \end{equation}
-gdzie $a$ jest czasem referencyjnym odpowiadającym $x_0$, $b$ jest bezwymiarowym przelicznikiem tempa zegarów, a $\varepsilon_i$ obejmuje nieujęte w mapie różnice czasowe. Parametr $a$ nie jest opóźnieniem sieciowym. Odchylenie tempa od jedności można wyrazić w częściach na milion jako $10^6(b-1)$ ppm. Zmienność systematyczna $\varepsilon_i$, np. po restarcie urządzenia, świadczy o niedopasowaniu modelu, a nie automatycznie o zwiększeniu wariancji losowej.
+where $a$ is the reference time corresponding to $x_0$, $b$ the dimensionless clock-rate conversion factor, and $\varepsilon_i$ encompasses timing differences not captured by the map. Parameter $a$ is not network latency. Rate deviation from unity can be expressed in parts per million as $10^6(b-1)$ ppm. Systematic variation in $\varepsilon_i$, for example after device restart, indicates model misfit rather than automatically elevated random variance.
 
-Rozważane są dwa modele zagnieżdżone:
+Two nested models are considered:
 \begin{align}
  M_0:\quad \widehat y_i &= \widehat a_0+(x_i-x_0),\\
  M_1:\quad \widehat y_i &= \widehat a_1+\widehat b(x_i-x_0).
 \end{align}
-W najprostszym wariancie $M_0$ jest dopasowywany przez średnią różnicę między sparowanymi znacznikami po uwzględnieniu $x_0$, natomiast $M_1$ przez regresję liniową. Oba wykorzystują te same dostępne pary kalibracyjne. Dopasowanie wymaga nie tylko odpowiedniej liczby par, ale także rozpiętości czasowej pozwalającej rozróżnić przesunięcie i tempo. Dodatnie nachylenie jest warunkiem zachowania porządku czasowego w danym segmencie. Zmiana urządzenia lub nieciągłość wskazań zegara wymaga identyfikacji nowego segmentu i nie powinna być traktowana jako dalszy przebieg jednego modelu.
+In the simplest variant, $M_0$ is fitted using the mean difference between paired timestamps accounting for $x_0$, whereas $M_1$ uses linear regression. Both use the same available calibration pairs. Fitting requires not only adequate pair count but also temporal spread enabling distinction between offset and rate. Positive slope is necessary to preserve time order within a segment. Device change or clock discontinuity requires identifying a new segment and should not be treated as continuation of one model.
 
-Przy prawidłowo znanym przesunięciu w chwili $x_0$ i stałym $b$, pominięcie dryfu prowadzi do systematycznej różnicy
+With correctly known offset at $x_0$ and constant $b$, neglecting drift produces a systematic difference:
 \begin{equation}
  \widehat y_0-y=(1-b)(x-x_0).
  \label{eq:drift}
 \end{equation}
-Dla przykładowej, założonej wyłącznie ilustracyjnie różnicy tempa 20 ppm i odcinka 600 s moduł różnicy wynosi 0,012 s (12 ms). Jest to bezpośrednia ilustracja równania, nie wynik pomiaru aparatury. W modelu, w którym przesunięcie estymowane jest na całym odcinku kalibracyjnym, punkt zerowego błędu może przypadać blisko średniej czasu kalibracji.
+For an illustrative assumed rate difference of 20 ppm and segment of 600 s, absolute difference is 0.012 s (12 ms). This directly illustrates the equation; it is not an apparatus measurement. In a model estimating offset across the entire calibration segment, the zero-error point may lie near the mean calibration time.
 
-\subsection{Niepewność pojedynczego zdarzenia}
+\subsection{Individual-event uncertainty}
 
-Przedział ufności średniej mapy czasu opisuje niepewność parametrów modelu. Nie służy on bezpośrednio do oceny czasu nowego zdarzenia. Przedział predykcji musi uwzględniać również zmienność nowego pomiaru, w tym zmienność krótkookresową (ang. jitter) i inne składniki odpowiednie dla zdefiniowanego celu predykcji. Przy założeniu niezależności, normalności i stałej wariancji reszt oraz pomijalnego błędu osi $x$, klasyczny przedział predykcji z regresji liniowej ma postać
+A confidence interval for the mean time map describes uncertainty in model parameters. It does not directly assess the time of a new event. A prediction interval must also account for variability of new measurements, including short-term jitter and other components relevant to the defined prediction target. Assuming independent, normally distributed, homoscedastic residuals and negligible error on the $x$ axis, the classical linear-regression prediction interval is
 \begin{align}
  I_1(x)&=[\widehat y(x)-h_1(x),\widehat y(x)+h_1(x)],\\
  h_1(x)&=t_{n-2,0{,}975}\,s_1
@@ -77,93 +77,93 @@ Przedział ufności średniej mapy czasu opisuje niepewność parametrów modelu
  {\sum_{j=1}^n(x_j-\overline x)^2}},
  \label{eq:pi}
 \end{align}
-gdzie $n>2$ jest liczbą par kalibracyjnych, $s_1$ jest odchyleniem standardowym reszt z mianownikiem $n-2$, a $t_{\nu,p}$ oznacza kwantyl rozkładu Studenta. Zakłada się dodatnią sumę kwadratów odchyleń znaczników od średniej. Dla modelu $M_0$ analogiczny półzakres pod tymi samymi założeniami wynosi $h_0=t_{n-1,0{,}975}s_0\sqrt{1+1/n}$, gdzie $s_0$ opisuje rozrzut reszt względem ustalonego nachylenia jednostkowego. Wyrażenia są propozycją prostych modeli odniesienia, nie potwierdzonymi regułami kwalifikacji zdarzeń.
+where $n>2$ is the number of calibration pairs, $s_1$ is residual standard deviation with denominator $n-2$, and $t_{\nu,p}$ denotes a Student t quantile. The sum of squared deviations of timestamps from their mean is assumed positive. For model $M_0$, the analogous half-width under the same assumptions is $h_0=t_{n-1,0{,}975}s_0\sqrt{1+1/n}$, where $s_0$ describes residual spread about the fixed unit slope. These expressions are proposed simple reference models, not validated event qualification rules.
 
-W równaniu \eqref{eq:pi} składnik zależny od odległości od średniej czasu par kalibracyjnych odzwierciedla wzrost niepewności estymacji nachylenia podczas ekstrapolacji. Nie obejmuje natomiast dowolnego przyszłego dryfu nieliniowego, nagłego przesunięcia zegara ani zmiany wariancji opóźnień. Gdy założenia rozkładowe nie są spełnione, nominalny poziom pokrycia nie stanowi gwarancji; bez niezależnej oceny nie należy zastępować empirycznego sprawdzenia samym wzorem.
+In Equation \eqref{eq:pi}, the term depending on distance from the mean calibration-pair time reflects increasing slope-estimation uncertainty during extrapolation. It does not cover arbitrary future nonlinear drift, sudden clock offset or latency-variance change. When distributional assumptions fail, the nominal coverage level is not a guarantee; without independent assessment, empirical verification should not be replaced by the formula alone.
 
-Niezależna referencja również ma określoną rozdzielczość i niepewność. Jeżeli $y_i$ oznacza odczyt referencyjny, powyższy przedział przewiduje odczyt w jednostkach tej referencji, a nie niedostępny bezpośrednio czas fizyczny. W bilansie niepewności fizycznego czasu zdarzenia należałoby uwzględnić rozdzielczość znacznika, niepewność referencji, ewentualne opóźnienie toru i ich współzależności. Składników już zawartych w empirycznych resztach nie wolno sumować ponownie. Jeżeli prawdziwy czas jest jedynie ograniczony do przedziału referencyjnego, pełne zawieranie tego przedziału w predykcji oraz ich niepuste przecięcie dostarczają odpowiednio dolnego i górnego ograniczenia wskaźnika pokrycia zgodnego z tym ograniczeniem referencyjnym. Nie są to dwa dodatkowe oszacowania nominalnego pokrycia.
+The independent reference also has finite resolution and uncertainty. If $y_i$ denotes a reference reading, the interval above predicts a reading in units of that reference, not directly inaccessible physical time. An uncertainty budget for the physical event time would have to include timestamp resolution, reference uncertainty, possible measurement-path latency and their interdependence. Components already represented by empirical residuals must not be added again. If true time is only bounded by a reference interval, full containment of that interval within the prediction and their nonempty intersection provide lower and upper bounds, respectively, on coverage consistent with the reference constraint. They are not two additional estimates of nominal coverage.
 
-\section{Materiał i metody: rozważany wariant rozszerzenia}
+\section{Materials and methods: candidate extension}
 
-Poniższe założenia opisują potencjalne rozszerzenie istniejącej walidacji synchronizacji. Nie stanowią zatwierdzonego protokołu, aktywacji eksperymentu, wyboru aparatury ani ustalenia liczebności. Stan MSC-SYNC-P04 pozostaje \texttt{STOP\_STANDALONE}. Dalsza realizacja wymagałaby odrębnej decyzji o integracji z MSC-ADHD-P05 lub wznowieniu.
+The following assumptions describe a potential extension of existing synchronization validation. They constitute neither an approved protocol, experiment activation, apparatus selection nor sample-size determination. MSC-SYNC-P04 remains \texttt{STOP\_STANDALONE}. Further implementation would require a separate decision to integrate with MSC-ADHD-P05 or resume the work.
 
-\subsection{Referencja, jednostka obserwacji i podział informacji}
+\subsection{Reference, observational unit and information partition}
 
-Jednostką oceny byłoby zdarzenie o jednoznacznej tożsamości i czasie wyrównanym do niezależnego układu odniesienia. Potencjalny zapis obejmowałby identyfikator zdarzenia i sesji, znacznik monotoniczny smartfonu, czas referencyjny, identyfikator segmentu, znacznik kompletności danych oraz informację, czy zdarzenie należy do zbioru kalibracyjnego czy walidacyjnego. Znaczniki systemowe, czasy transmisji i czasy akwizycji powinny być przechowywane oddzielnie. Niezależność referencji oznacza tutaj, że jej odczyt nie jest wyprowadzony z testowanej mapy zegarowej.
+The evaluation unit would be an event with unambiguous identity and time aligned to an independent reference system. Potential records would include event and session identifiers, monotonic smartphone timestamp, reference time, segment identifier, data-completeness flag and designation as calibration or validation event. System timestamps, transmission and acquisition times should be stored separately. Reference independence here means that its reading is not derived from the clock map under test.
 
-Pary służące estymacji oraz ustalaniu reguł jakości musiałyby być rozłączne z parami przeznaczonymi do oceny pokrycia. Podział powinien uwzględniać strukturę czasową i granice sesji. Losowe mieszanie sąsiednich zdarzeń może zaniżać błąd ekstrapolacji. W przypadku wykorzystania online predykcja może używać wyłącznie informacji dostępnej w chwili jej wyznaczenia; analiza retrospektywna, która korzysta również z późniejszych znaczników, wymaga odrębnego oznaczenia. Porównanie $M_0$ i $M_1$ powinno przebiegać w tym samym trybie informacyjnym.
+Pairs used for estimation and development of quality rules would have to be disjoint from pairs used to assess coverage. Partitioning should account for temporal structure and session boundaries. Randomly mixing adjacent events may underestimate extrapolation error. In online use, predictions may use only information available at prediction time; retrospective analysis also using subsequent markers requires separate labelling. Comparison of $M_0$ and $M_1$ should use the same information mode.
 
-\subsection{Mechanizmy utraty informacji}
+\subsection{Information loss mechanisms}
 
-Utrata pakietów nie zawsze ma ten sam skutek metrologiczny. Brak par kalibracyjnych ogranicza informację o związku zegarów, natomiast brak znacznika zdarzenia może uniemożliwić identyfikację jego czasu. Brak próbek EEG może z kolei uniemożliwić wykorzystanie zdarzenia w analizie neurofizjologicznej nawet wtedy, gdy jego przedział czasu jest dostępny. Rozdzielenie tych przypadków zapobiega utożsamieniu poprawności mapowania z kompletnością całego rejestru.
+Packet loss does not always have the same metrological consequence. Missing calibration pairs limit information about clock relationships, whereas absence of an event marker may prevent identifying its time. Missing EEG samples may make an event unusable in neurophysiological analysis even when its timing interval is available. Separating these cases avoids equating mapping quality with completeness of the entire record.
 
-Jeżeli zatwierdzono by symulację, znana mapa czasu pozwalałaby przetestować działanie modeli bez danych uczestników. Warunki porównania obejmowałyby brak dryfu i dryf monotoniczny, brak utraty pakietów, pojedyncze losowe utraty pakietów oraz serie kolejnych braków. Scenariusze o różnych długościach luk mogą mieć odmienne skutki mimo identycznego udziału brakujących pakietów. Wspólne realizacje zakłóceń dla modeli ułatwiłyby porównanie wyników. Odrębnie należałoby ocenić model, w którym prawdopodobieństwo utraty zależy od obciążenia systemu lub opóźnienia. Nie ustalono zakresów parametrów, liczby scenariuszy, liczby replikacji ani progów dopuszczalności.
+If simulation were approved, a known time map would allow testing model behavior without participant data. Conditions would include no drift and monotonic drift, no packet loss, individual random packet losses and consecutive missing-packet runs. Scenarios with different gap durations may have differing consequences despite identical proportions of missing packets. Shared noise realizations across models would facilitate comparison. A model with loss probability dependent on system load or latency should be assessed separately. Parameter ranges, scenario counts, replicate counts and admissibility thresholds have not been established.
 
-\subsection{Scenariusz porównania w wariancie symulacyjnym}
-Za jednostkę replikacji w wariancie symulacyjnym przyjęto niezależnie wygenerowany przebieg zegarów wraz z obserwacjami kalibracyjnymi i kontrolnymi. Pełny przebieg określa czas odniesienia zdarzenia, natomiast wprowadzanie braków ogranicza wyłącznie informację widoczną dla modeli. Oba modele w danej replice otrzymują te same dostępne pary oraz te same pozycje braków. Wspólny przebieg pozwala odnieść różnicę pokrycia do modelu, a nie do odmiennej realizacji zakłóceń.
+\subsection{Comparison scenario in the simulation variant}
+The replication unit in the simulation variant was defined as an independently generated clock trajectory with calibration and control observations. The complete trajectory determines the event reference time; introducing missingness limits only information visible to the models. Both models in a replicate receive the same available pairs and missingness positions. A common trajectory attributes coverage differences to the models rather than different noise realizations.
 
-Scenariusz bez dryfu sprawdza koszt oszacowania dodatkowego nachylenia, a scenariusz dryfu monotonicznego sprawdza konsekwencje pominięcia zmiany tempa zegara. Losowe ubytki i ubytki blokowe rozdzielają efekt odsetka braków od skutków dłuższych okresów bez kalibracji. Dla każdej repliki rozróżnia się zdarzenie o znanym czasie odniesienia bez dostępnej predykcji od zdarzenia, którego czasu nie da się samodzielnie zweryfikować. Pierwsze wpływa na dostępność metody, drugie na kompletność materiału referencyjnego. Nie przyjmuje się tu liczby replikacji ani progów kwalifikacji. Jest to opis możliwego porównania w analizie zintegrowanej, a nie wynik symulacji ani zatwierdzenie odrębnego eksperymentu.
+The no-drift scenario checks the cost of estimating an additional slope, while monotonic drift checks consequences of omitting clock-rate change. Random and block losses distinguish the effect of missingness proportion from longer periods without calibration. In each replicate, an event with known reference time but no available prediction is distinguished from an event whose time cannot be independently verified. The former affects method availability, the latter reference-material completeness. No replicate count or qualification thresholds are assumed here. This describes a possible integrated comparison, not a simulation result or approval of a separate experiment.
 
-\section{Plan analizy metrologicznej}
+\section{Metrological analysis plan}
 
-\subsection{Pokrycie, szerokość i dostępność}
+\subsection{Coverage, width and availability}
 
-Niech $V$ oznacza zbiór zdarzeń z niezależnie ustalonym i dostępnym czasem referencyjnym, który spełnia prospektywnie określone wymagania jakości. Dla metody $m$ niech $V_m\subseteq V$ obejmuje te zdarzenia, dla których wyznaczono skończony przedział $I_{mi}=[L_{mi},U_{mi}]$ o uporządkowanych końcach. Definicje warunkowego pokrycia i dostępności to
+Let $V$ denote the set of events with independently established and available reference time meeting prospectively specified quality requirements. For method $m$, let $V_m\subseteq V$ include those events for which a finite interval $I_{mi}=[L_{mi},U_{mi}]$ with ordered endpoints was calculated. Conditional coverage and availability are defined as
 \begin{align}
  C_m&=\frac{1}{|V_m|}\sum_{i\in V_m}
      \mathbf{1}\{L_{mi}\le y_i\le U_{mi}\},\\
  A_m&=\frac{|V_m|}{|V|}.
 \end{align}
-Gdy $V_m$ jest pusty, pokrycie i szerokość nie są określone. Nie należy przypisywać im zera. Jeżeli $V$ jest pusty, także dostępność jest nieokreślona. Osobno należy odnotować liczbę zdarzeń bez dostępnej niezależnej referencji względem wszystkich zaplanowanych lub zidentyfikowanych zdarzeń, o ile znany jest taki mianownik.
+When $V_m$ is empty, coverage and width are undefined. They should not be assigned zero. If $V$ is empty, availability is also undefined. Separately, count events without an independent reference relative to all scheduled or identified events, if such a denominator is known.
 
-Pokrycie $C_m$ odnosi się do zdarzeń, dla których metoda dostarczyła predykcję. Uzupełniający wskaźnik $A_m C_m$, gdy $|V_m|>0$, jest udziałem zdarzeń referencyjnych, które zarówno otrzymały przedział, jak i zostały przez niego pokryte. Wartość ta wynosi zero przy dodatnim $|V|$ i pustym $V_m$. Nie jest ona estymatorem warunkowego pokrycia nominalnego. Dostarcza natomiast informacji o praktycznej kompletności poprawnych predykcji.
+Coverage $C_m$ concerns events for which the method supplied predictions. The supplementary indicator $A_m C_m$, when $|V_m|>0$, is the proportion of reference events that both received an interval and were covered by it. This value is zero for positive $|V|$ and empty $V_m$. It is not an estimator of conditional nominal coverage. Instead, it informs the practical completeness of correct predictions.
 
-Bezpośrednie sparowane porównanie wymaga wspólnego zbioru $V_*=V_0\cap V_1$. Niech $C_m^*$ będzie pokryciem obliczonym dla metody $m$ w tym samym zbiorze $V_*$. Pierwszorzędowy kontrast przewidziany w H1 można zapisać jako
+Direct paired comparison requires the common set $V_*=V_0\cap V_1$. Let $C_m^*$ be method $m$ coverage on the same set $V_*$. The primary contrast specified in H1 can be written
 \begin{equation}
  \Delta=|C_0^*-0{,}95|-|C_1^*-0{,}95|.
 \end{equation}
-Dodatnia wartość oznacza że pokrycie modelu afinicznego jest bliższe poziomowi nominalnemu. Kontrast raportowany byłby w punktach procentowych po przemnożeniu przez 100. Wspólny mianownik pozwala porównać metody na tych samych zdarzeniach, ale ogranicza wniosek do zdarzeń obsłużonych przez obie metody. Różnice dostępności, indywidualne pokrycia $C_m$, liczebności $|V|$, $|V_m|$, $|V_*|$ i przyczyny braku predykcji muszą towarzyszyć temu kontrastowi.
+A positive value means that affine-model coverage is closer to its nominal level. The contrast would be reported in percentage points after multiplication by 100. A common denominator permits comparing methods on the same events but restricts inference to events handled by both. Availability differences, method-specific coverage $C_m$, counts $|V|$, $|V_m|$, $|V_*|$ and reasons for absent predictions must accompany the contrast.
 
-Szerokość $W_{mi}=U_{mi}-L_{mi}$ byłaby raportowana w milisekundach, z rozkładem i miarą położenia. Pokrycie i szerokość odpowiadają odpowiednio kalibracji i precyzji przedziału, dlatego żadna z tych miar rozpatrywana osobno nie wystarcza do wyboru modelu. Pomocniczo można rozważyć wynik przedziałowy (Gneiting \& Raftery, 2007), którego mniejsza wartość jest korzystniejsza:
+Width $W_{mi}=U_{mi}-L_{mi}$ would be reported in milliseconds with a distribution and location measure. Coverage and width concern calibration and interval precision, respectively, so neither alone is sufficient for model selection. An auxiliary interval score (Gneiting \& Raftery, 2007) may be used, where smaller values are preferable:
 \begin{equation}
  S_q=(U-L)+\frac{2}{q}\max(0,L-y)
                      +\frac{2}{q}\max(0,y-U),
  \label{eq:score}
 \end{equation}
-gdzie $q=0{,}05$ dla centralnego przedziału 95-procentowego. Miara obciąża zarówno jego szerokość, jak i odległość od referencji w przypadku niepokrycia. Nie zastępuje planowanego kontrastu głównego.
+where $q=0{,}05$ for a central 95-percent interval. This measure penalizes both width and distance from the reference when the interval fails to cover it. It does not replace the proposed primary contrast.
 
-\subsection{Diagnostyka błędów i niepewność estymacji}
+\subsection{Error diagnostics and estimation uncertainty}
 
-Błąd punktowy $\widehat y_i-y_i$ powinien być analizowany oddzielnie od pokrycia. Wartość średnia opisuje obciążenie, średni błąd bezwzględny opisuje typową skalę odchylenia, a rozkład reszt w czasie pozwala uwidocznić trend oraz zmianę wariancji. Dodatkowe wykresy pokrycia i szerokości w funkcji odległości od dostępnych znaczników kalibracyjnych mogłyby ujawnić problemy ukryte przez agregację. W ocenie online istotna jest odległość od ostatniego dostępnego znacznika, a nie od znacznika przyszłego.
+Point error $\widehat y_i-y_i$ should be analyzed separately from coverage. Mean error describes bias, mean absolute error describes a typical deviation scale, and residual distribution over time can reveal trends and changing variance. Additional plots of coverage and width against distance from available calibration markers could reveal issues obscured by aggregation. For online assessment, the relevant distance is from the last available marker, not a future marker.
 
-Zdarzenia w obrębie jednej sesji nie muszą być niezależne: współdzielą parametry zegara i zakłócenia transmisji. Przedział ufności dla kontrastu $\Delta$ powinien uwzględniać parowanie metod oraz zależność między zdarzeniami. Jeżeli w przyszłości dostępne będą niezależne sesje, można zastosować ponowne losowanie całych sesji z ponownym obliczaniem obu pokryć i kontrastu, a nie niezależne losowanie pojedynczych znaczników. W badaniu symulacyjnym analogiczną jednostką może być niezależna realizacja procesu. Nie ustalono jeszcze sposobu ważenia sesji lub scenariuszy, oczekiwanej precyzji estymacji, granic równoważności ani reguł wnioskowania wielokrotnego. Ich określenie musi poprzedzać ocenę danych.
+Events within one session need not be independent: they share clock parameters and transmission disturbances. The confidence interval for contrast $\Delta$ should account for method pairing and inter-event dependence. If independent sessions become available, entire sessions may be resampled with recalculation of both coverages and contrast, rather than independently resampling individual markers. An analogous unit in simulation may be an independent process realization. Session or scenario weighting, expected estimation precision, equivalence margins and multiplicity rules have not yet been determined. They must be specified before evaluating data.
 
-\section{Wynik opracowania koncepcyjnego i odrębność naukowa}
+\section{Outcome of conceptual work and scientific distinction}
 
-Rezultatem oceny metodycznej T01 jest identyfikacja trzech odrębnych aspektów jakości synchronizacji: błędu punktowego, kalibracji przedziału predykcji oraz dostępności informacji umożliwiającej predykcję. Wzory określają ich znaczenie i zależności, lecz nie dostarczają empirycznych wartości dla żadnego urządzenia. Dodatnia wartość $\Delta$ nie przesądza o przydatności modelu do EEG, jeśli poprawę pokrycia uzyskano kosztem nadmiernej szerokości albo utraty dostępności.
+The outcome of T01 methodological assessment is identification of three distinct aspects of synchronization quality: point error, prediction-interval calibration and availability of information enabling prediction. Formulas specify their meanings and relationships but do not provide empirical values for any device. Positive $\Delta$ does not establish suitability for EEG if coverage improvement came at the expense of excessive width or reduced availability.
 
-Rozważono trzy sposoby wykorzystania tego podejścia. Samodzielny benchmark MSC-SYNC-P04 odpowiadałby na pytanie o kalibrację niepewności czasu, lecz wymagałby powtórzenia znaczącej części infrastruktury i procedur synchronizacyjnych. Włączenie do MSC-SYNC-P01 rozszerzałoby analizę punktowego błędu czasu, ale tam właściwym celem jest propagacja błędu do wyniku recovery. MSC-ADHD-P05 obejmuje natomiast walidację mapy zegarów, referencję i kwalifikację okien EEG. Wspólna walidacja umożliwiałaby raportowanie błędu, szerokości, pokrycia i dostępności bez tworzenia drugiego niezależnego eksperymentu.
+Three uses of this approach were considered. A standalone MSC-SYNC-P04 benchmark would address calibration of timing uncertainty but require duplication of much synchronization infrastructure and procedures. Integration into MSC-SYNC-P01 would extend point-error analysis, but that project's actual focus is propagation of timing error into the recovery outcome. MSC-ADHD-P05, in contrast, includes clock-map validation, reference and EEG-window qualification. Joint validation could report error, width, coverage and availability without creating a second independent experiment.
 
-Przyjęte rozstrzygnięcie \texttt{STOP\_STANDALONE} nie neguje potencjalnej wartości odrębnego estymandu. Oznacza, że w ramach aktualnej organizacji badań preferowaną formą wykorzystania tej koncepcji jest ewentualny komponent MSC-ADHD-P05. Szczegóły decyzji i jej podstawę źródłową zawiera \texttt{ROADMAP.md}. Nie uzyskano danych empirycznych ani wyników symulacyjnych i nie zmieniono innych prac.
+The adopted \texttt{STOP\_STANDALONE} decision does not negate potential value of a distinct estimand. It means that under current research organization, potential integration into MSC-ADHD-P05 is the preferred use of this concept. Details and supporting sources are in \texttt{ROADMAP.md}. No empirical data or simulation results were obtained and other work was unchanged.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Ocena użyteczności wymaga zestawienia pokrycia z dostępnością prognoz. Jeżeli oba modele dostarczają przedziały dla różnych zdarzeń, porównanie pokrycia wyłącznie wśród dostępnych predykcji może uprzywilejować model, który odmawia prognozy w najtrudniejszych momentach. Dlatego odrębnie interpretuje się wspólny zbiór kwalifikowalnych zdarzeń, udział zdarzeń bez dostępnej prognozy oraz szerokość dostarczonych przedziałów. Prawidłowa kalibracja w generatorze o znanej strukturze nie będzie dowodem synchronizacji czasu fizycznego bez niezależnej referencji przy rzeczywistym torze rejestracji.
+Utility assessment requires examining coverage alongside prediction availability. If models supply intervals for different events, comparing coverage only among available predictions may privilege a model that declines to predict at the most difficult moments. Hence the common eligible-event set, proportion without an available prediction and widths of supplied intervals are interpreted separately. Correct calibration in a generator with known structure would not establish physical-time synchronization without an independent reference on an actual recording pathway.
 
-Podstawową trudnością jest odróżnienie niepewności czasu fizycznego zdarzenia od niepewności dopasowania relacji dwóch zegarów. Dokładna matematycznie mapa czasu nie usuwa automatycznie opóźnienia między wywołaniem bodźca a jego rzeczywistą prezentacją. Trafność zależy od zdefiniowania właściwej wielkości mierzonej oraz kwalifikacji referencji. W przypadku opóźnienia zależnego od urządzenia, obciążenia lub sposobu rejestracji, jeden wspólny rozkład reszt może nie być odpowiedni dla wszystkich warunków.
+The primary challenge is distinguishing uncertainty of physical event time from uncertainty in fitting a relationship between two clocks. A mathematically accurate time map does not automatically remove delay between requesting a stimulus and its actual presentation. Validity depends on defining the correct measurand and qualifying the reference. If latency depends on device, load or recording method, one common residual distribution may be inappropriate across conditions.
 
-Model afiniczny jest metodą o niewielkiej liczbie parametrów i przejrzystej interpretacji. Jego zaletą jest możliwość oddzielenia przesunięcia i względnej szybkości zegarów. Ograniczeniem pozostaje założenie stałego tempa w modelowanym segmencie. Nieciągłości, nieliniowy dryf, autokorelacja błędów i zależność strat pakietów od warunków pracy mogą naruszać założenia użyte do konstrukcji przedziału. Nominalne 95 procent jest własnością zadeklarowanego modelu, nie wynikiem walidacji. W szczególności pokrycie uśrednione w wielu scenariuszach nie oznacza prawidłowej kalibracji w każdym stanie urządzenia.
+An affine model has few parameters and clear interpretation. Its advantage is distinguishing offset from relative clock rate. A limitation is the assumption of constant rate within the modelled segment. Discontinuities, nonlinear drift, error autocorrelation and dependence of packet loss on operating conditions may violate interval-construction assumptions. Nominal 95 percent is a property of the specified model, not an outcome of validation. In particular, coverage averaged over multiple scenarios does not imply correct calibration in every device state.
 
-Dla badań EEG ważna jest również relacja niepewności czasu do częstotliwości próbkowania oraz do wymagań konkretnego okna analizy. Przesunięcie o $\delta$ sekund odpowiada przesunięciu o $\delta f_s$ okresów próbkowania przy częstotliwości $f_s$ wyrażonej w Hz. Nie wynika stąd uniwersalny próg poprawności, ponieważ dopuszczalna rozbieżność zależy od badanego zjawiska, definicji okna i przetwarzania sygnału. Ocena wykonana na syntetycznej mapie czasu mogłaby weryfikować zachowanie estymatora przy znanych założeniach, lecz nie potwierdzałaby opóźnień fizycznej aparatury, poprawności klinicznej ani jakości danych uczestników.
+In EEG research, the relationship of timing uncertainty to sampling rate and the requirements of a specific analysis window is also important. Offset of $\delta$ seconds corresponds to $\delta f_s$ sampling periods at sampling frequency $f_s$ in Hz. No universal correctness threshold follows, because permissible discrepancy depends on the phenomenon studied, window definition and signal processing. Assessment on a synthetic time map could verify estimator behavior under known assumptions, but would not confirm physical apparatus delays, clinical validity or participant-data quality.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Ocena niepewności synchronizacji smartfon--EEG wymaga równoczesnego określenia kalibracji przedziałów predykcji, ich szerokości oraz odsetka zdarzeń, dla których predykcja jest dostępna. Model stałego przesunięcia i model afiniczny można porównać na rozłącznych względem dopasowania zdarzeniach, pod warunkiem użycia wspólnej, niezależnej referencji i jawnych mianowników. Przy obecnym stanie dowodów nie można stwierdzić przewagi żadnego modelu ani potwierdzić fizycznego pokrycia. Decyzja \texttt{STOP\_STANDALONE} pozostaje w mocy; preferowana jest ewentualna integracja tej metrologicznej oceny z MSC-ADHD-P05 po odrębnej decyzji właściciela, a nie reaktywacja osobnego eksperymentu.
+Assessment of smartphone--EEG synchronization uncertainty requires simultaneous determination of prediction-interval calibration, width and proportion of events for which predictions are available. Constant-offset and affine models can be compared on events disjoint from fitting, given a common independent reference and explicit denominators. Current evidence does not establish superiority of either model or physical coverage. The \texttt{STOP\_STANDALONE} decision remains in effect; potential integration of metrological assessment into MSC-ADHD-P05 after a separate owner decision is preferred to reactivation of a standalone experiment.
 
-\section*{Dostępność danych i kwestie etyczne}
-Opracowanie ma charakter koncepcyjny. Nie wykorzystano danych uczestników ani pomiarów aparaturowych. Przed badaniem z udziałem ludzi wymagane jest zatwierdzenie właściwych procedur etycznych, zasad zgody i ochrony danych. Nie ustalono liczebności, nie potwierdzono kwalifikacji aparatury i nie rozpoczęto badania.
+\section*{Data availability and ethical considerations}
+This is conceptual work. Participant data and apparatus measurements were not used. Research with people requires approval of appropriate ethical procedures, consent and data-protection rules. Sample size was not determined, apparatus qualification was not confirmed, and the study was not launched.
 
-\section*{Bibliografia}
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
