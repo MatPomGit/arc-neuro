@@ -106,6 +106,12 @@ All 2,880 bank-by-scenario trajectories were processed by all four estimators (1
 
 \section{Discussion}
 The exploratory benchmark demonstrated a conditional gain under correct auxiliary calibration and a marked failure under loading-sign misspecification. Its no-state stress test also illustrates false apparent variation. These results motivate a comparison with the simpler time-only estimator and independent calibration, rather than a larger human sample without an independent state reference. The simulated model cannot establish the validity of any cognitive-state interpretation in clinical or educational populations. No human data or confirmatory results were obtained.
+\section{Limitations}
+The exploratory simulation benchmark evaluates four estimators on synthetic trajectories with reused random seeds across scenarios, which limits generalization beyond the specified state-space dynamics and auxiliary calibration assumptions. In particular, the observed failure under loading-sign misspecification highlights that auxiliary-stream misspecification can harm state estimation even when response-only models remain stable.
+
+\section{Conclusions}
+Dynamic state-space item response modeling yields conditional RMSE gains in cognitive-state estimation when auxiliary signals are properly calibrated, but can fail markedly under sign or specification errors. Confirming practical utility requires pre-registered diagnostics for auxiliary calibration and validation on empirical longitudinal assessment data.
+
 \section{Ethics statement}
 This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
 

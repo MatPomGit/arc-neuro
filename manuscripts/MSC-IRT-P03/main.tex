@@ -106,6 +106,12 @@ All 5,040 bank-by-scenario participant instances were processed by all six polic
 
 \section{Discussion}
 A robust integration method should gradually reduce the influence of a degraded auxiliary stream rather than make the stable trait estimate depend on unverified data quality. The consequences of a wrongly calibrated reliability probability are an important part of the scientific question. Where the noise itself depends on ability or quality proxies have subgroup-related bias, the gate can introduce rather than remove systematic error. The exploratory benchmark favors correcting contamination rather than trusting every observed count, but it does not establish a material advantage of probabilistic gating over simple quality exclusion at the nominal prevalence. Hard exclusion should remain the primary practical competitor. Independent calibration and misspecified-noise sensitivity are necessary before a complex model is preferred. No empirical participant observations or confirmatory simulated results were obtained.
+\section{Limitations}
+The simulation evaluates six estimator policies across synthetic item banks and specified degradation scenarios with reused initial draws across conditions. Consequently, results characterize relative robustness within the modeled auxiliary-stream error structures rather than guaranteed performance on real eye-tracking data or unmodeled sensor failure modes. Empirical validation with human-subjects datasets remains necessary before deploying reliability-conditioned weighting in operational testing.
+
+\section{Conclusions}
+Reliability-conditioned integration of auxiliary eye-tracking observations avoids degrading stable latent-trait estimates under clean and zero-loading controls while gradually down-weighting degraded streams. Full empirical validation will require independent calibration of auxiliary measurement quality and evaluation on held-out human-subjects assessments.
+
 \section{Ethics statement}
 This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
 
