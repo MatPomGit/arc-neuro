@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -15,11 +15,11 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Odbiór zachowania humanoida na nagraniu wideo}
+\title{Perception of humanoid behavior in video recordings}
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
+\date{Scientific draft, version 1.1.0 | 22 December 2026}
 
 \begin{document}
 
@@ -27,88 +27,88 @@
 
 \begin{abstract}
 
-Czytelność ruchu robota można operacjonalizować jako trafność rozpoznania przyszłego celu na podstawie częściowej obserwacji. Zaproponowano porównanie dwóch wersji nagrań humanoida, różniących się informacją kierunkową w przygotowaniu ruchu, z odcięciem przed ruchem właściwym. Pierwszorzędowy estymand obejmuje marginalną różnicę prawdopodobieństwa poprawnej odpowiedzi przy ustalonym banku klipów. Rozdzielono rozpoznawanie celu od ocen przewidywalności i intencjonalności. Kwalifikacja bodźców, prawa do nagrań i symulacja liczebności pozostają warunkami dalszych badań.
+Robot motion legibility can be operationalized as the accuracy of identifying a future goal from a partial observation. A comparison was proposed between two versions of humanoid videos that differ in directional information during motion preparation, with playback stopped before the main movement. The primary estimand is the marginal difference in the probability of a correct answer for a fixed clip bank. Goal recognition was distinguished from ratings of predictability and intentionality. Stimulus qualification, video rights and sample size simulation remain prerequisites for further research.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Ocena sprawczości wiąże się z przypisywaniem zdolności do zamierzonego działania (Gray et al., 2007). W animacji ruch przygotowawczy służy wskazaniu następującego po nim działania (Lasseter, 1987).
+Assessments of agency involve attributing the capacity for intentional action (Gray et al., 2007). In animation, preparatory movement serves to indicate the action that follows (Lasseter, 1987).
 
-Opis antycypacji w animacji u Lasseter (1987) dotyczy przygotowania obserwatora na następującą akcję. Nie jest to dowód, że dany ruch przygotowawczy humanoida niesie informację o jednym z dwóch celów. Z kolei dwa wymiary percepcji umysłu u Gray et al. (2007) dotyczą sądów o zdolnościach podmiotu, a nie trafności przewidywania trajektorii. Projekt rozdziela te poziomy: poprawną odpowiedź sprawdza się wobec faktycznego celu z pełnego klipu; ocenę intencjonalności rejestruje się jako osobny sąd obserwatora.
+Lasseter's (1987) account of anticipation in animation concerns preparing an observer for an upcoming action. It does not demonstrate that a particular preparatory movement by a humanoid contains information about one of two goals. The two dimensions of mind perception in Gray et al. (2007), meanwhile, concern judgments of an agent's capacities rather than trajectory prediction accuracy. The project separates these levels: the correct answer is checked against the actual goal in the complete clip, whereas perceived intentionality is recorded as a separate observer judgment.
 
-\subsection{Czytelność ruchu i niepewność obserwatora}
-Dragan i współautorzy (2013) rozróżnili czytelność ruchu (wnioskowanie o celu z obserwowanego przebiegu) od przewidywalności przebiegu przy znanym celu. Odróżnienie ma znaczenie w eksperymencie z częściowym nagraniem. Jeżeli obserwator ma dwie możliwe odpowiedzi, wskazówka jest użyteczna wtedy, gdy zmienia relatywną wiarygodność hipotez o celu. W uproszczonym modelu obserwatora
+\subsection{Motion legibility and observer uncertainty}
+Dragan and colleagues (2013) distinguished motion legibility (inferring the goal from an observed trajectory) from trajectory predictability given a known goal. This distinction matters in an experiment using partial video recordings. When an observer has two possible answers, a cue is useful if it changes the relative likelihoods of the goal hypotheses. In a simplified observer model,
 \[
  P(G=g\mid X)=\frac{P(X\mid G=g)P(G=g)}
  {\sum_{h\in\{L,R\}}P(X\mid G=h)P(G=h)}.
 \]
-$X$ oznacza widoczny fragment, zaś $G$ jeden z dwóch neutralnych celów ruchu. Przy równych prawdopodobieństwach a priori i symetrii kosztów decyzja odpowiada większemu prawdopodobieństwu a posteriori. Nie zakłada się żadnej konkretnej realizacji tego modelu w ludzkim mózgu. Przedmiotem H1 jest informacja kierunkowa w przygotowaniu ruchu, nie nieuwarunkowana sprawczość robota i nie nowość samego pojęcia czytelności. P01 dotyczył innego zakresu interakcji, P02 jest koncepcją pomiaru postrzeganej sprawczości; P03 ma zdefiniowaną poprawność względem pełnego nagrania i nie wymaga adaptacyjnego sterowania robotem ani kontaktu z nim.
+$X$ denotes the visible segment, and $G$ one of two neutral movement goals. With equal prior probabilities and symmetrical costs, the decision corresponds to the higher posterior probability. No particular implementation of this model in the human brain is assumed. H1 concerns directional information in the preparatory movement, not unconstrained robot agency or the novelty of the concept of legibility itself. P01 addressed a different interaction scope, while P02 is a concept for measuring perceived agency. P03 defines accuracy against the full video and requires neither adaptive robot control nor interaction with the robot.
 
-\section{Cel i pytania badawcze}
+\section{Aim and research questions}
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+The working hypotheses require approval before formal verification begins.
 
-\paragraph{H1.} Klipy z ruchem przygotowawczym zgodnym z późniejszym celem zwiększą prawdopodobieństwo poprawnego odgadnięcia celu względem klipów bez informacji kierunkowej, gdy nagranie zostanie zatrzymane przed ruchem właściwym.
+\paragraph{H1.} Clips containing preparatory movement consistent with the subsequent goal will increase the probability of correctly guessing the goal compared with clips lacking directional information, when playback is stopped before the main movement.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Pierwszorzędowy wskaźnik: różnica prawdopodobieństw trafnego wskazania celu ruchu.
+Primary outcome: difference in the probabilities of correctly identifying the movement goal.
 
-Warianty tego samego ruchu zachowają kadr, czas i prędkość właściwego odcinka. Wynik główny to różnica prawdopodobieństw poprawnej odpowiedzi z modelu logistycznego ze skrzyżowanymi efektami obserwatora i klipu. Subiektywne oceny przewidywalności i intencjonalności będą wynikami dodatkowymi.
+Variants of the same movement will preserve framing, duration and speed of the main segment. The primary outcome is the difference in probabilities of a correct answer from a logistic model with crossed observer and clip effects. Subjective ratings of predictability and intentionality will be secondary outcomes.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Ethical requirements, consent procedures and data protection must be approved before research involving humans.
 
-\subsection{Bodziec, klucz i jednostka próby}
+\subsection{Stimulus, answer key and trial unit}
 
-W schemacie bodźców oba warianty pary oparto na tym samym ruchu źródłowym. Różni je informacja o kierunku przed momentem odcięcia. Obserwator wskazuje jeden z dwóch celów, nie widząc wykonania ruchu. Klucz ustala się z pełnego nagrania niezależnie od odpowiedzi. Każdy ruch źródłowy jest prezentowany danej osobie tylko w jednej wersji, dzięki czemu nie można użyć pamięci drugiego wariantu. Równoważenie strony i celu ogranicza utożsamienie efektu przygotowania z częstszym wyborem jednej strony.
+In the stimulus design, both variants in each pair are based on the same source movement. They differ in directional information before the cutoff. The observer indicates one of two goals without seeing execution of the movement. The answer key is established from the full video independently of the response. Each source movement is presented to an individual in only one version, preventing the use of memory of the other variant. Balancing side and goal reduces the risk of conflating the preparatory effect with more frequent choices of one side.
 
-\subsection{Warunki bodźców i ich niezależna kwalifikacja}
-Kandydat obejmuje 24 niezależne ruchy źródłowe, po 12 do każdej strony, w neutralnych zadaniach sięgania do przedmiotów. Każdy ruch ma dwa warianty, z informacją kierunkową zgodną z przyszłym celem albo bez takiej informacji w przygotowaniu; to 48 klipów w banku, lecz 24 jednostki źródłowe. Liczby są scenariuszem do kwalifikacji, nie istniejącą kolekcją. Preferować nagrania już legalnie dostępne lub kontrolowane animacje o tym samym wyglądzie humanoida; nie łączyć obu trybów w głównym porównaniu bez zaplanowanej warstwy. Pełny przebieg określa cel, a fragment testowy kończy się przed rozpoczęciem właściwego ruchu. Parę kwalifikuje się na identycznych wymiarach obrazu, długości, momencie odcięcia, tle, położeniu obiektów i statycznym kadrze. Pliki i klucz mają własne identyfikatory źródła, warunku, wersji i niejawnego w testowaniu celu. Rejestr musi potwierdzić prawa do przetworzenia i wyświetlania. W razie braku materiału nie zastępuje się go dowolnym wideo z sieci.
+\subsection{Stimulus conditions and independent qualification}
+The candidate design includes 24 independent source movements, 12 to each side, in neutral object-reaching tasks. Each movement has two variants, with directional information consistent with the future goal or no such information during preparation. This gives 48 clips in the bank but 24 source units. These numbers represent a scenario for qualification, not an existing collection. Prefer legally available recordings or controlled animations with the same humanoid appearance; do not combine both modes in the primary comparison without a planned stratum. The complete trajectory defines the goal, while the test segment ends before the main movement begins. A pair is qualified for identical image dimensions, duration, cutoff, background, object positions and static framing. Files and keys have distinct identifiers for source, condition, version and the goal concealed during testing. The register must confirm rights to modify and display the material. If material is unavailable, it must not be replaced with arbitrary online video.
 
-Niezależna kontrola dwóch osób sprawdza każdą parę przed badaniem: poprawność klucza z pełnego przebiegu, zgodność długości i kadru, brak tekstowych oznaczeń celu i dodatkowych wskazówek. Warunek neutralny może zawierać ten sam czas przygotowania bez informacji kierunkowej. Dopuszczalny jest błąd kwalifikacji; w razie wykrycia różnicy innej niż planowana para wymaga poprawy przed testem. Pilot 20 dorosłych, odrębny od oceny głównej, może sprawdzić rozumienie zadania, rozkład czasu odpowiedzi i adekwatność klipów; nie wyklucza się materiału po uzyskaniu właściwego wyniku H1. Każdy obserwator otrzyma tylko jedną wersję danego ruchu. Zrównoważone listy przypisują równe liczby wersji i stron, a porządek jest losowy. Po odcięciu badany wskazuje stronę, następnie ewentualnie ocenia subiektywną pewność, przewidywalność i intencjonalność. Pełnego ruchu nie pokazuje się do końca całego zadania, aby nie dostarczać zwrotnej etykiety następnych prób. Odpowiedź przed upływem ustalonego limitu oznacza dokonaną decyzję; brak odpowiedzi i błąd wyświetlenia są osobnymi statusami.
+Two independent assessors check every pair before the study for the correctness of the answer key based on the full movement, matching length and framing, absence of textual goal markings and additional cues. The neutral condition may contain the same preparation duration without directional information. Qualification errors are possible; if an unintended difference is detected, the pair requires correction before testing. A separate pilot of 20 adults may examine task comprehension, response-time distribution and clip adequacy. Material is not excluded after obtaining the formal H1 result. Each observer receives only one version of a given movement. Balanced lists allocate equal numbers of versions and sides, with randomized order. After the cutoff, the participant selects a side and may then rate subjective confidence, predictability and intentionality. Full movements are not shown until the end of the entire task, to avoid providing feedback labels for later trials. A response within the specified time limit denotes a completed decision; no response and a display error are separate statuses.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+The estimand, quality assessment rules and handling of missing observations will be frozen before outcome data are accessed. The report will include an estimate of the primary contrast with an uncertainty interval and complete denominators. If secondary hypotheses are specified, multiplicity control should be established before analysis.
 
-\subsection{Prospektywna decyzja metodologiczna}
-Wybrano zestaw sparowanych klipów przedstawiających ruchy ku dwóm celom reprezentowanym w równych proporcjach. Rzeczywisty cel rozpoznaje się na podstawie pełnego nagrania, którego nie wyświetla się obserwatorowi. Dwa warunki: przygotowanie zgodne kierunkowo i przygotowanie niedostarczające informacji kierunkowej, z identycznym kadrem i momentem odcięcia przed ruchem właściwym. Nie nazywać tego kontrastem naturalności ani intencjonalności. Obserwator otrzymuje jedną wersję danego ruchu; losowanie warunku i równoważenie celu/strony oraz źródła klipu. Niezależni oceniający sprawdzają brak niezamierzonej wskazówki, równoważność czasową i czytelność; pilotaż 20 osób wyłącznie po zgodach. Główny kontrast marginalnej różnicy poprawności, model logistyczny z efektami obserwatora i źródłowego ruchu, standaryzacja po banku i bootstrap osób dla wnioskowania warunkowego; generalizacja na nowe ruchy wymaga niezależnych klipów i osobnej kalibracji niepewności. Roboczy cel planowania 0,10 różnicy ryzyka; N po symulacji zależności, braków i liczby niezależnych klipów, w wielokrotnościach 20. Wtórnie przewidywalność i intencjonalność. Nie utożsamiać oceny nagrania z reakcją podczas interakcji fizycznej P01. HOLD i prawa do klipów bez zmian.
+\subsection{Prospective methodological decision}
+A set of paired clips was chosen depicting movements toward two equally represented goals. The actual goal is identified from the full video, which is not presented to the observer. The two conditions are directionally consistent preparation and preparation providing no directional information, with identical framing and cutoff before the main movement. This is not a contrast of naturalness or intentionality. The observer receives one version of each movement, with randomized condition and balanced goal/side and clip source. Independent assessors check for unintended cues, temporal equivalence and legibility; a 20-person pilot follows only after approvals. The primary contrast is the marginal difference in accuracy, with a logistic model containing observer and source-movement effects, standardization over the bank and participant bootstrap for conditional inference. Generalization to new movements requires independent clips and separate uncertainty calibration. The working planning target is a 0.10 risk difference; N is determined after simulation of dependence, missingness and the number of independent clips, in multiples of 20. Predictability and intentionality are secondary. Evaluation of a video must not be equated with responses during the physical interaction in P01. HOLD status and video rights remain unchanged.
 
-\subsection{Model statystyczny i estymand}
-Niech $Y_{ij}$ oznacza poprawność decyzji obserwatora $i$ dla ruchu źródłowego $j$, $Z_{ij}=1$ informacyjne przygotowanie, $Z_{ij}=0$ neutralne. Dla efektu obserwatora $u_i$ i ruchu $v_j$:
+\subsection{Statistical model and estimand}
+Let $Y_{ij}$ denote the accuracy of observer $i$'s decision for source movement $j$, $Z_{ij}=1$ informative preparation, and $Z_{ij}=0$ neutral preparation. For the observer effect $u_i$ and movement effect $v_j$:
 \[
  \operatorname{logit}P(Y_{ij}=1\mid u_i,v_j)=
  \alpha+\beta Z_{ij}+\gamma G_j+\eta o_{ij}+u_i+v_j,
  \qquad
  u_i\sim N(0,\sigma_u^2),\quad v_j\sim N(0,\sigma_v^2).
 \]
-$G_j$ koduje rzeczywisty cel/stronę, $o_{ij}$ uprzednio określony efekt kolejności. Główny estymand dla konkretnego banku ma postać
+$G_j$ codes the actual goal/side, and $o_{ij}$ a prespecified order effect. The primary estimand for the specific bank is
 \[
  \Delta_{\cal B}=\frac1{J}\sum_{j=1}^J
  \int [p(1,j,u)-p(0,j,u)]\,dF_u(u),
 \]
-przy wspólnym zrównoważonym rozkładzie pozycji w sekwencji. Różnica dodatnia wspiera H1; nie jest współczynnikiem logitu. Efekty ruchów pozostają warunkowe względem ustalonego banku; 95-procentowy przedział uzyska się przez bootstrap 5000 całych obserwatorów z ponownym dopasowaniem. Uwzględnienie różnych ruchów nie oznacza jeszcze generalizacji na nowe typy ruchów; uzupełniająca analiza bootstrapu skrzyżowanych osób i źródeł wymaga wystarczającej liczby niezależnych źródeł. W przypadku nieestymowalności raportuje się udział nieudanych dopasowań, nie przechodzi automatycznie do testu po klatkach. Raportuje się poprawność i pokrycie osobno, a także wrażliwość wyniku na uznanie braku decyzji za błąd w próbach technicznie ważnych. Modele ocen porządkowych przewidywalności i intencjonalności są wtórne; brak przypisywanej intencji nie unieważnia poprawnej decyzji.
+with a common balanced distribution of sequence positions. A positive difference supports H1; it is not the logit coefficient. Movement effects remain conditional on the fixed bank. A 95 percent interval will be obtained through bootstrap resampling of 5000 whole observers with refitting. Including different movements does not yet imply generalization to new types of movement; a supplementary crossed bootstrap of people and sources requires a sufficient number of independent sources. When estimation fails, the proportion of failed fits is reported rather than automatically switching to frame-level tests. Accuracy and coverage are reported separately, alongside sensitivity to treating nondecisions as errors in technically valid trials. Ordinal models of predictability and intentionality ratings are secondary; lack of attributed intention does not invalidate a correct decision.
 
-\section{Kwalifikacja materiału i planowanie eksperymentu}
+\section{Material qualification and experimental planning}
 
-Przed pilotem odrębni oceniający sprawdzają, czy wersje zatrzymują się w tym samym punkcie czasowym, pozostają czytelne i nie zdradzają celu przez różnice kadru lub sygnały, które nie należą do manipulacji. Pilotaż i symulacja liczebności odpowiadają na różne pytania: pierwszy ma ocenić wykonalność procedury, druga wrażliwość planowanego kontrastu na braki i zależności w obrębie obserwatora oraz ruchu źródłowego. W projekcie zakłada się wnioskowanie dla ustalonego banku; większa liczba ocen tych samych klipów nie zastępuje powiększenia liczby niezależnych ruchów, gdy celem jest uogólnienie na inny materiał. Generator syntetyczny ma odtwarzać zrównoważony przydział klipów, różnice między obserwatorami i ruchami oraz niepewność i braki. W scenariuszu zerowym $\beta=0$; alternatywę kalibruje się do kandydackiej marginalnej różnicy 0,10, a nie do współczynnika 0,10 na skali logit. Wrażliwość obejmuje skłonność do wyboru jednej strony, zależność jakości materiału od celu i większą wariancję między klipami. Plan N jako wielokrotność 20 dobiera się przed akwizycją według mocy i poprawności przedziałów, z rozłącznymi ziarnami kwalifikacji i walidacji. Testy deterministyczne sprawdzają kompletność par, odcięcie, identyczność etykiety celu w parze, brak przecieku drugiej wersji i równość kontrastu przy identycznych prawdopodobieństwach. T01 pozostaje HOLD do audytu odrębności, praw i dostępności materiału; nie przeprowadzono żadnego pokazu ani pomiarów.
+Before the pilot, separate assessors check whether the versions stop at the same time point, remain legible and avoid revealing the goal through framing differences or signals outside the manipulation. Piloting and sample size simulation answer different questions: the former evaluates procedural feasibility, whereas the latter assesses sensitivity of the planned contrast to missingness and dependence within observers and source movements. The project assumes inference for a fixed bank; increasing the number of ratings of the same clips does not substitute for increasing the number of independent movements when generalization to other material is intended. A synthetic generator should reproduce balanced clip assignment, differences between observers and movements, uncertainty and missingness. Under the null scenario, $\beta=0$; the alternative is calibrated to a candidate marginal difference of 0.10 rather than a coefficient of 0.10 on the logit scale. Sensitivity scenarios include a tendency to choose one side, dependence of material quality on the goal, and greater between-clip variance. The sample size plan, in multiples of 20, is selected before acquisition using power and interval validity, with separate qualification and validation seeds. Deterministic tests check pair completeness, cutoff, identical goal labels within pairs, absence of leakage from the other version and equality of the contrast when probabilities are identical. T01 remains HOLD pending an audit of distinctness, rights and material availability. No screenings or measurements have been conducted.
 
-\section{Wyniki}
+\section{Results}
 
-Nie przeprowadzono badania obserwatorów. Nie oszacowano kontrastu trafności ani nie ustalono, czy proponowane warianty bodźców spełniają kryteria równoważności.
+No observer study has been conducted. The accuracy contrast has not been estimated, nor has it been established whether the proposed stimulus variants meet equivalence criteria.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Trafność przewidywania celu i postrzegana intencjonalność mogą się rozchodzić. Obserwator może skutecznie przewidzieć kierunek ruchu dzięki wskazówce kinematycznej, nie przypisując humanoidowi intencji. Możliwa jest również ocena działania jako celowego bez poprawnego wskazania konkretnego celu. Porównanie sparowanych wersji z niezależnym kluczem pozwoli ocenić dostępność informacji o kierunku, ale nie dowiedzie autonomii sterowania.
+Goal prediction accuracy and perceived intentionality can diverge. An observer may successfully predict the direction of motion from a kinematic cue without attributing intentions to the humanoid. A movement can also be perceived as purposeful without correct identification of its particular goal. Comparison of paired versions with an independent answer key will assess the availability of directional information, but will not demonstrate autonomous control.
 
-Trafne rozpoznanie celu może zależeć od sygnału równoległego do ruchu przygotowawczego, np. położenia ręki względem obiektu w kadrze. Niezależny przegląd materiału ogranicza ten problem, lecz nie gwarantuje niezależności wskazówek. Wniosek dotyczy rozpoznawania dwóch zdefiniowanych celów na zatrzymanym klipie. Nie obejmuje przewidywania dowolnych ruchów ani reakcji na fizycznego humanoida.
+Correct goal recognition may depend on a cue parallel to the preparatory motion, such as the position of the hand relative to an object in the frame. Independent material review limits this problem but does not guarantee independent cues. Conclusions concern recognition of two predefined goals in a stopped clip; they do not extend to prediction of arbitrary movements or responses to a physical humanoid.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+The hypotheses and measurement approach provide a basis for feasibility assessment and preparation of the formal protocol.
 
-\section*{Bibliografia}
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
