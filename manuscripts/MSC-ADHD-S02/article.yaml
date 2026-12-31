@@ -54,8 +54,8 @@ study:
     analysis:
       methods:
       - Walidacja JSON Schema i semantyki, oddzielny test specyficzności diagnostyk, raport JSON/CSV z każdą porażką.
-      - 'Kontrola niezmienników I01–I08 zgodnie z protokołem T02 w study.md: tożsamość, deduplikacja, porządek, kompletność zakresu, monotoniczność, wersje, replay i braki. Osobne mianowniki dla testów sekwencji.'
-      validation: Archiwizacja SHA, poleceń, środowiska, raportu i testów replay/kolejki. Wyniki syntetyczne i exact SHA w ROADMAP.md; niezależny pełny checkout i końcowy pakiet jeszcze wymagane. Odtwarzanie pełnej sesji wymaga wiarygodnych granic, ciągłości i zgodności czasu; rozróżnić od replay pojedynczej decyzji. Nie przypisywać limitu obserwacji jako rzeczywistego czasu przedwczesnego cenzorowania.
+      - 'Kontrola niezmienników I01–I08 zgodnie z protokołem T02 w sekcji study.description pliku article.yaml: tożsamość, deduplikacja, porządek, kompletność zakresu, monotoniczność, wersje, replay i braki. Osobne mianowniki dla testów sekwencji.'
+      validation: Archiwizacja SHA, poleceń, środowiska, raportu i testów replay/kolejki. Wyniki syntetyczne i exact SHA w sekcji roadmap.plan pliku article.yaml; niezależny końcowy pakiet pełnego odtworzenia jeszcze wymagany. Odtwarzanie pełnej sesji wymaga wiarygodnych granic, ciągłości i zgodności czasu; rozróżnić od replay pojedynczej decyzji. Nie przypisywać limitu obserwacji jako rzeczywistego czasu przedwczesnego cenzorowania.
   description: |
     # MSC-ADHD-S02 — Reprodukowany schemat zdarzeń recovery i deterministyczny replay
 
@@ -67,8 +67,8 @@ study:
 
     - **Proponowany wynik główny:** Zgodność syntetycznego korpusu: akceptacja 3/3 referencji, odrzucenie 7/7 mutacji i 7/7 właściwych diagnostyk. Jednostka: przypadek testowy. Są to kryteria odbioru, nie wyniki.
     - **Zakres i odrębność:** Artykuł metody informatycznej: kontrakt recovery i walidacja syntetyczna, nie badanie skuteczności ani pomiarów ludzi. Relacja do xAPI i xAPI-SG: mapowanie reprezentacji oraz dodatkowe niezmienniki, nie deklaracja niekompatybilności.
-    - **Metodologia:** ustalone przypadki referencyjne i mutacje, osobne mianowniki dla kolejki, sekwencji i replay; pełna dyskretna dziedzina konfiguracji kontrolera. Wyniki i rewizje w ROADMAP.md i METHOD_VALIDATION_CHECKLIST.md. Brak rekrutacji.
-    - **Powiązane MSC:** MSC-ADHD-P01 (definicja recovery), P09 (zgodność pomiarowa), P10 (cenzorowanie), R01 (przegląd miar); odrębność opisana w ROADMAP.md.
+    - **Metodologia:** ustalone przypadki referencyjne i mutacje, osobne mianowniki dla kolejki, sekwencji i replay; pełna dyskretna dziedzina konfiguracji kontrolera. Wyniki i rewizje w sekcji roadmap.plan pliku article.yaml i METHOD_VALIDATION_CHECKLIST.md. Brak rekrutacji.
+    - **Powiązane MSC:** MSC-ADHD-P01 (definicja recovery), P09 (zgodność pomiarowa), P10 (cenzorowanie), R01 (przegląd miar); odrębność opisana w sekcji roadmap.plan pliku article.yaml.
 
     ## Stanowisko badawcze
 
@@ -105,7 +105,7 @@ study:
     - [contracts/schemas/recovery_event.schema.json](contracts/schemas/recovery_event.schema.json)
     - [contracts/schemas/telemetry_queue_record.schema.json](contracts/schemas/telemetry_queue_record.schema.json)
 
-    Rewizje zależności i ograniczenia audytu T01: [ROADMAP.md](article.yaml). Procedura wykonania: [METHOD_VALIDATION_CHECKLIST.md](METHOD_VALIDATION_CHECKLIST.md). Migrowane skrypty nie stanowią potwierdzonego API bibliotek.
+    Rewizje zależności i ograniczenia audytu T01: [plan i dowody S02](article.yaml) (sekcja roadmap.plan). Procedura wykonania: [METHOD_VALIDATION_CHECKLIST.md](METHOD_VALIDATION_CHECKLIST.md). Migrowane skrypty nie stanowią potwierdzonego API bibliotek.
 
     ## T02. Protokół zgodności zdarzeń i sekwencji
 
@@ -149,24 +149,24 @@ dependencies:
     role: PRIMARY
     contract_path: manuscripts/MSC-ADHD-S02/article.yaml
     validation_status: NOT_VERIFIED
-    notes: Public repository exists; source inspection only. See ROADMAP.md for pinned revisions and execution limitations.
+    notes: Public repository exists; source inspection only. See article.yaml, roadmap.plan, for pinned revisions and execution limitations.
   - ref: lib-adapt
     role: PROPOSED_LIBRARY
     contract_path: manuscripts/MSC-ADHD-S02/article.yaml
     validation_status: NOT_VERIFIED
-    notes: Public repository exists; source inspection only. See ROADMAP.md for pinned revisions and execution limitations.
+    notes: Public repository exists; pinned synthetic contract tests executed; application integration remains unverified. See article.yaml, roadmap.plan, for pinned revisions and execution limitations.
   - ref: lib-events
     role: PROPOSED_LIBRARY
     contract_path: manuscripts/MSC-ADHD-S02/article.yaml
     validation_status: NOT_VERIFIED
-    notes: Public repository exists; source inspection only. See ROADMAP.md for pinned revisions and execution limitations.
+    notes: Public repository exists; pinned synthetic contract tests executed; application integration remains unverified. See article.yaml, roadmap.plan, for pinned revisions and execution limitations.
   equipment: []
   datasets: []
 roadmap:
   plan: |
     # ROADMAP — MSC-ADHD-S02 — Reprodukowany schemat zdarzeń recovery i deterministyczny replay
 
-    ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
+    Sekcja roadmap.plan w article.yaml jest kanonicznym rejestrem planu, statusów i dowodów. Issues wyłącznie dla konkretnych blokad, usterek i wspólnych zależności; brak dowodu nie oznacza cofnięcia postępu.
 
     Plan prospektywny. [Projekt](article.yaml), [manuskrypt](main.tex). Zależności: [plan programu](../../ROADMAP.md#adhd) Przed realizacją odczytaj aktualny protokół, Issues i dowody; nie duplikuj istniejących prac. Nie zmieniaj statusu naukowego ani zgód.
 
