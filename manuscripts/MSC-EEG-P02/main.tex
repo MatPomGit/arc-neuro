@@ -20,6 +20,8 @@
 \begin{abstract}
 A technical startup study of Muse S Athena and EEG Neurolyze in one configuration was designed. The primary evaluation concerns full acquisition and archive reproducibility in six planned technical trials (three per pathway), without recruitment of a study group. Assessment of independent timing and amplitude accuracy requires a separate reference and is not part of the minimal demonstration. Evidence was organized by unit, configuration and validation level. Seven software tests were performed without the device. Planned physical measurements have not been conducted. Additionally, sharp identification bounds for drift under bounded, varying delay were derived and tested in 45 synthetic cases. Over a 60 s interval, an unknown 20 ms delay change can mimic a clock-rate change of 333 ppm.
 \end{abstract}
+\noindent\textbf{Keywords:} EEG, technical validation, Muse S Athena, reproducibility, timing drift
+
 
 \section{Introduction}
 EEG reproducibility depends on documenting the device, recording, metadata and processing rules \citep{pernet2020}. EEG-BIDS describes how measurement data and metadata are stored \citep{pernet2019}. Correct dataset structure and measurement quality answer different questions. MSC-EEG-P01 evaluates numerical software agreement. In P02, the unit of qualification is a configuration comprising a device instance, firmware, preset, driver, backend and latency mode. Conclusions concern the configurations actually tested.
@@ -108,6 +110,9 @@ Agreement in packet order does not establish that a timestamp occurs at physical
 A gap in host notifications may reflect buffering, invocation delay or transport behavior. Duplicate timestamps may arise from the software source. Interpreting sample loss requires establishing counter semantics and denominator. Differences in record counts across separate sessions of two backends describe separate runs. Qualification of the complete pathway additionally requires verifying channels, repeatability and independent timing measurement. EEG-BIDS file validity requires running a validator on the specific dataset.
 \subsection{Limits of clock-model interpretation}
 Linearity, correct pairing and known disturbance range are strong assumptions. With clock resets, nonlinear drift, event-matching mistakes or reference errors, the set may be empty or may fail to include the true rate. The model determines neither absolute delay nor EEG quality, and does not resolve electrode mapping. The count of physical trials was not increased and the demonstration criterion was not changed. Distinctness of P02 depends on future technical evaluation, especially whether physical qualification reveals a meaningful limitation relative to P01.
+
+\section{Ethics and regulatory status}
+No human-subjects data have been collected in this methodological work. Any subsequent empirical validation involving human participants will require institutional ethics approval, informed consent, and data-protection safeguards.
 
 \bibliographystyle{apalike}
 \bibliography{references}

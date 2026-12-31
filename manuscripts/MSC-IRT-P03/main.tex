@@ -14,6 +14,8 @@
 \begin{abstract}
 Auxiliary eye-tracking observations can inform psychometric estimation only to the extent that their measurement properties and relationship to the latent construct are established. This computational study evaluates a reliability-conditioned mixture likelihood for gaze fixation counts combined with item responses and response times. Its primary estimand is the change in ability-estimation root mean squared error relative to ungated multimodal estimation at an equal item budget. Calibration error, informative missingness, correlated sensor failures and corruption outside the assumed noise family are explicit challenge conditions. In an exploratory benchmark of 720 synthetic participants per scenario, nominal RMSE was 0.454 for ungated fusion, 0.388 for hard exclusion and 0.385 for the calibrated mixture. At 40 percent corruption the mixture gave 0.394 versus 0.550 for ungated fusion, but its advantage over hard exclusion remained smaller. Incorrect reliability calibration impaired both approaches, and misspecified corrupt counts eliminated the mixture advantage over ungated fusion. These findings delimit conditional value, not empirical gaze-based trait validity.
 \end{abstract}
+\noindent\textbf{Keywords:} item response theory, multimodal estimation, sensor uncertainty, latent trait, quality awareness
+
 
 \section{Introduction}
 Psychometric assessment estimates unobservable characteristics through observable responses. The addition of behavioral measurements does not guarantee a more valid score: a variable that correlates with the target construct may also reflect task demands, speed, search strategy, motor control or characteristics of the measurement instrument. Eye-tracking data require a measurement chain from calibration and recorded positions through event detection to item-level summaries. Deviations at any stage can change the number of detected fixations without a corresponding change in the participant's ability.
@@ -104,5 +106,8 @@ All 5,040 bank-by-scenario participant instances were processed by all six polic
 
 \section{Discussion}
 A robust integration method should gradually reduce the influence of a degraded auxiliary stream rather than make the stable trait estimate depend on unverified data quality. The consequences of a wrongly calibrated reliability probability are an important part of the scientific question. Where the noise itself depends on ability or quality proxies have subgroup-related bias, the gate can introduce rather than remove systematic error. The exploratory benchmark favors correcting contamination rather than trusting every observed count, but it does not establish a material advantage of probabilistic gating over simple quality exclusion at the nominal prevalence. Hard exclusion should remain the primary practical competitor. Independent calibration and misspecified-noise sensitivity are necessary before a complex model is preferred. No empirical participant observations or confirmatory simulated results were obtained.
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
+
 \printbibliography
 \end{document}

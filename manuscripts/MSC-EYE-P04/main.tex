@@ -28,6 +28,8 @@
 \begin{abstract}
 A model was developed to evaluate hint policies in a mobile interface with uncertain gaze measurement, accounting for unnecessary interventions, omission of needed assistance and successful task completion. Six policies were compared in ten configurations of a synthetic target-search process, using a common schedule of decision opportunities, independent qualification of the quality threshold, and exact expectations for a process with absorbing terminal states. In the nominal configuration, the high-quality gate reduced unnecessary hints from 3.91\% to 0.51\% of scheduled opportunities, but reduced completion relative to ungated adaptation from 84.67\% to 77.00\%. In a gate-favorable scenario, completion increased from 55.71\% to 70.40\%. We also showed that the conjunction of fewer unnecessary hints than reactive adaptation and noninferior completion relative to no hints can be satisfied by a policy providing no assistance. The results establish conditions for interpreting success criteria; they are neither gaze measurements nor results from participant studies.
 \end{abstract}
+\noindent\textbf{Keywords:} adaptive interface, gaze quality, cautious adaptation, mobile 2D, hint timing
+
 \section{Introduction}
 Automatic interface adaptation to user behavior relies on indirect inference about the user's current need. Gaze estimation on devices equipped with RGB cameras is technically feasible, but its error depends in part on device geometry, individual characteristics and calibration. In experiments by \textcite{source1}, screen-point estimation error differed between phones and tablets; calibration could reduce it. These findings do not establish accurate recognition of user difficulty: gaze direction is not equivalent to intention, need for assistance or affective state.
 
@@ -69,7 +71,7 @@ Denote the static no-hint, reactive and gated policies by \(s,r,g\), respectivel
 \subsection{Target-search process}
 Fictitious trials of searching for an on-screen symbol were generated. Trials could end with a correct choice, incorrect choice or timeout. We specified \(K=12\) discrete decision opportunities. Trial difficulty was sampled with a fixed probability of 0.45. Need was determined by an independent key: \(N_t=1\) if the trial was difficult or the number of elapsed points reached the late-need threshold \(l\). Nominally \(l=6\); in one scenario, \(l=3\) or \(l=9\) was drawn with equal probability. The key was a model assumption, not an empirical indicator of participant need.
 
-The probability of correct choice at an active point without a hint was 0.04 when assistance was needed and 0.22 when not needed. A hint increased it by \(b=0.18\) when needed or decreased it by \(c=0.08\) when not needed. Incorrect-choice probability at an active point was 0.025 with need and 0.015 without need, regardless of hints. Either choice terminated the trial, with the remaining probability assigned to the next point. Parameters specified only synthetic conditions. Human reaction-time distributions, fixation locations and image processing were not modelled.
+The probability of correct choice at an active point without a hint was 0.04 when assistance was needed and 0.22 when not needed. A hint increased it by \(b=0.18\) when needed or decreased it by \(c=0.08\) when not needed. Incorrect-choice probability at an active point was 0.025 with need and 0.015 without need, regardless of hints. Either choice terminated the trial, with the remaining probability assigned to the next point. Parameters specified only synthetic conditions. Human reaction-time distributions, fixation locations and image processing were not modeled.
 
 \subsection{Quality signal and policies}
 Quality \(Q\) took three values: low, medium or high. The nominal distribution was (0.20; 0.35; 0.45), independent of need. Detector \(X\) generated a binary need signal with probabilities (0.60; 0.75; 0.90) given \(N=1\) and (0.55; 0.27; 0.07) given \(N=0\), respectively, for the three quality levels. These were arbitrary explicit detector-error probabilities, not parameters obtained with a phone camera.
@@ -175,5 +177,8 @@ Thresholds, quality distributions and termination probabilities were illustrativ
 
 \section{Conclusions}
 We presented a reproducible model and an analysis of conditions under which a policy withholding assistance may meet formal improvement criteria without a genuine utility increment. Intervention assessment requires information about unnecessary and omitted hints, task completion against both comparators, and availability of quality in states of need. Independent-set testing and precise definition of evaluation units are essential before empirical verification.
+\section{Ethics and regulatory status}
+No human-subjects data have been collected. Prior to any pilot or empirical study, institutional ethics approval, informed consent procedures, and data-protection safeguards must be secured.
+
 \printbibliography[title={References}]
 \end{document}

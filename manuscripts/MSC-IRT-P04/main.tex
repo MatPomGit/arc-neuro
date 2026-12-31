@@ -14,6 +14,8 @@
 \begin{abstract}
 A conventional item response model treats individual ability as stable during assessment. Transient changes in task performance, however, may arise from processes not represented by a time-invariant trait. This simulation study investigates a constrained two-component latent model for stable ability and an autoregressive within-session deviation. Online estimates are contrasted with static expected-a-posteriori scoring and response-only dynamic filtering, with a response-time extension and a retrospective smoothing benchmark. In a known-parameter exploratory benchmark, joint filtering reduced state RMSE from 0.394 to 0.288, whereas a wrong-signed time loading increased it to 0.617. A time-only comparator recovered the state nearly as well as the joint model. These results identify a dependence on auxiliary-signal validity rather than establish empirical cognitive-state measurement.
 \end{abstract}
+\noindent\textbf{Keywords:} item response theory, dynamic state-space models, cognitive state estimation, simulation
+
 
 \section{Introduction and research question}
 Cognitive performance is observed indirectly through behavioral responses. A stable latent score summarizes a characteristic on a calibrated measurement scale, whereas a state describes a temporarily altered condition relative to the person's own baseline. Errors in individual responses do not establish that the characteristic changed; a series of errors may reflect item difficulty, local dependence, a change in response strategy or measurement noise. A state model is useful only if it separates a predictable transient component from these alternatives.
@@ -104,5 +106,8 @@ All 2,880 bank-by-scenario trajectories were processed by all four estimators (1
 
 \section{Discussion}
 The exploratory benchmark demonstrated a conditional gain under correct auxiliary calibration and a marked failure under loading-sign misspecification. Its no-state stress test also illustrates false apparent variation. These results motivate a comparison with the simpler time-only estimator and independent calibration, rather than a larger human sample without an independent state reference. The simulated model cannot establish the validity of any cognitive-state interpretation in clinical or educational populations. No human data or confirmatory results were obtained.
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
+
 \printbibliography
 \end{document}

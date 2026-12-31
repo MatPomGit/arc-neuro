@@ -27,8 +27,10 @@
 \begin{abstract}
 Can sequences of accuracy and reaction time after controlled rule switching distinguish large perturbation magnitude from slow recovery of regulation, even with similar threshold crossing times? This paper proposes an independent simulation experiment. In scenarios sharing threshold latency, the full trajectory with fixed observation scale will distinguish magnitude and rate better than recovery time alone; substantial noise and missingness may eliminate this advantage. The plan includes competing generators, identification assessment and Monte Carlo uncertainty. A nominal technical pilot was conducted; the study has no final results or participant data.
 \end{abstract}
+\noindent\textbf{Keywords:} ADHD, self-regulation dynamics, identifiability, perturbation, recovery rate, computational psychiatry
+
 \section{Introduction}
-Computational psychiatry combines theoretical models and data analysis to explain mechanisms of mental functioning \parencite{huys2016}. Reaction-time distribution modelling in ADHD has precedents in diffusion models \parencite{karalunas2013}; reaction-time variability alone is not specific to ADHD \parencite{kofler2013}. The new paper separates post-perturbation dynamics from general performance variability.
+Computational psychiatry combines theoretical models and data analysis to explain mechanisms of mental functioning \parencite{huys2016}. Reaction-time distribution modeling in ADHD has precedents in diffusion models \parencite{karalunas2013}; reaction-time variability alone is not specific to ADHD \parencite{kofler2013}. The new paper separates post-perturbation dynamics from general performance variability.
 
 In a rule-switching study, \textcite{hlutkowsky2026} distinguished task-set inertia from reconfiguration. They found no ADHD-specific switch cost but observed generally slower evidence accumulation. The present model addresses a distinct question about multi-trial recovery dynamics following perturbation, independently of hypotheses about clinical differences.
 
@@ -106,6 +108,9 @@ ADHD-P01 retains the clinical game study and recovery measurement; P07 strategy 
 
 \section{Reproducibility plan}
 Pilot Python code, tests and result manifests are available in the project repository. Full qualification of generators and analysis remains in progress. Acceptance criteria and failure and stopping rules will be established before the final run. The study does not involve human data; legal status and publication requirements will be checked before submission.
+
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
 
 \printbibliography
 \end{document}

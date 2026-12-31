@@ -240,7 +240,7 @@ Cognitive load is a theoretical construct. The proposed primary indicator is the
 
 Secondary indicators include critical-error count, successful completion, exposure time and time to goal. Error and success criteria derive from scenario specifications, not assessments after effects are known. They are not direct cognitive-load measures.
 
-Search cost and reorientation cost are proposed mediating mechanisms. Recorded events such as time to first correct choice and returns to earlier screens may serve as exploratory process indicators. Without independent validation and identification assumptions they do not establish mediation. User experience is a potential moderator and control variable; order and trial number are potential learning and fatigue sources.
+Search cost and reorientation cost are proposed mediating mechanisms. Recorded events such as time to first correct choice and returns to earlier screens may provide exploratory process indicators. Without independent validation and identification assumptions they do not establish mediation. User experience is a potential moderator and control variable; order and trial number are potential learning and fatigue sources.
 
 \subsection{Evaluation criteria and inference limits}
 
@@ -440,7 +440,7 @@ Y_{ijk}=\beta_0+\beta_A a+\beta_C c+\beta_{AC}ac
 \]
 Variable $a$ takes 1 in A and 0 in S; $c$ is 1 for complex and 0 for simple scenarios. Vector $\boldsymbol{x}$ contains period, sequence, experience and scenario contrasts within complexity level. Terms $u_i$ and $b_i$ are independent participant random effects (intercept and A slope), and $\varepsilon_{ijk}$ is conditional error. The H1 contrast is $\beta_A+\beta_{AC}/2$, and H2 contrast is $\beta_{AC}$. In an ordinal model, contrasts are derived on the predicted outcome scale after standardization.
 
-Use REML and intervals with Satterthwaite degrees-of-freedom correction or an explicitly described participant bootstrap preserving assignment blocks. In case of singularity or nonconvergence, simplify to a participant random intercept; if the model remains unidentifiable, report this and the simple D contrast from complete participants as a limited analysis. This rule does not depend on effect direction or significance.
+Use REML and intervals with Satterthwaite degrees-of-freedom correction or an explicitly described participant bootstrap preserving assignment blocks. For singularity or nonconvergence, simplify to a participant random intercept; if the model remains unidentifiable, report this and the simple D contrast from complete participants as a limited analysis. This rule does not depend on effect direction or significance.
 
 \subsection{Observation dependence and participant contrasts}
 
@@ -454,7 +454,7 @@ The model captures individual baseline rating levels and variation in individual
 \[
  D_i=\tfrac12(Y_{i,A,0}-Y_{i,S,0}+Y_{i,A,1}-Y_{i,S,1})
 \]
-eliminates the random intercept. Conditional on the fixed design it has variance $\sigma_b^2+\sigma_e^2$ under the above assumptions, since the four error coefficients are $\pm1/2$. However, the simple mean of $D_i$ does not adjust potential period and scenario imbalance after observation loss. The intended mixed model remains the primary analysis; $D_i$ serves as descriptive sensitivity analysis or limited fallback analysis in accordance with protocol.
+eliminates the random intercept. Conditional on the fixed design it has variance $\sigma_b^2+\sigma_e^2$ under the above assumptions, since the four error coefficients are $\pm1/2$. However, the simple mean of $D_i$ does not adjust potential period and scenario imbalance after observation loss. The intended mixed model remains the primary analysis; $D_i$ provides a descriptive sensitivity analysis or limited fallback analysis in accordance with protocol.
 
 Let $R_{ik}=1$ denote an available rating. MAR assumes that conditional on available data the probability of $R_{ik}=1$ does not depend on unobserved $Y_{ik}$. This assumption cannot be confirmed from observed data alone. In sensitivity analysis, MAR-imputed missing ratings in A relative to S are shifted by fixed values and then bounded to the permissible range. Shift magnitude is not estimated from observed missingness. Changes in conclusions across imputation scenarios will demonstrate dependence on assumptions, not test missingness mechanisms.
 
@@ -490,7 +490,7 @@ For H1, a two-sided type I error level of 0.05 and 95-percent CI are proposed wi
 
 The working reference is a half-width of a 95-percent confidence interval no greater than 5 points in at least 90\% of hypothetical repetitions. Recruitment is 60 without adaptive increases, extending recruitment to replace missing data or optional stopping according to significance. A 20-person pilot will describe score distribution, contrast variability and feasibility; it is not a basis for reselecting N. If actual precision is insufficient, limit inferential strength and report interval width rather than changing N or thresholds after data access.
 
-Before main research, freeze variable definitions, contrasts, missingness plan, diagnostic criteria, testing hierarchy and computational reproduction procedure. Analysis code should use versioned dependencies, explicit seeds for random operations and tests with clearly labelled synthetic data. Preliminary simulation of precision for a simplified within-person contrast was conducted, as described in Results. It describes precision limitations at a fixed sample size; it is not evidence of power or a basis for further sample-size optimization.
+Before main research, freeze variable definitions, contrasts, missingness plan, diagnostic criteria, testing hierarchy and computational reproduction procedure. Analysis code should use versioned dependencies, explicit seeds for random operations and tests with clearly labeled synthetic data. Preliminary simulation of precision for a simplified within-person contrast was conducted, as described in Results. It describes precision limitations at a fixed sample size; it is not evidence of power or a basis for further sample-size optimization.
 
 Future findings should include participant and trial counts, missing data, variable distributions, effect estimates, uncertainty, model diagnostics and interpretive limitations. Preserve analysis-code version and data schema allowing computations to be reproduced from legally and ethically permitted material. No approved analysis plan or empirical evidence supporting these calculations currently exists.
 
