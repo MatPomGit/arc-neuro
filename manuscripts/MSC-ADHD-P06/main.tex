@@ -1,90 +1,93 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 \usepackage{csquotes}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{geometry}
 \geometry{margin=27mm}
 \usepackage[backend=biber,style=apa]{biblatex}
-% APA localization fallback: TeX Live does not ship polish-apa.lbx.
-\DeclareLanguageMapping{polish}{english-apa}
+\DeclareLanguageMapping{english}{english-apa}
 \addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
 
-\title{Synergia EEG, mimiki i zachowania w pomiarze recovery}
-\author{Mateusz Pomianek}
-\date{Szkic naukowy, wersja 0.1.1 | 22 grudnia 2026}
+\title{Synergy of EEG, facial expression and behavior in recovery measurement}
+\author{Mateusz Pomianek\\
+\small Department of Computer and Control Engineering,\\
+\small Rzeszów University of Technology, Rzeszów, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
+\date{Scientific draft, version 0.1.1 | 22 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 
-Wczesna prognoza poprawnego wznowienia zadania może korzystać z telemetrii, ruchu twarzy i EEG, o ile wszystkie cechy są dostępne przed punktem decyzji. Zaproponowano porównanie czterech zagnieżdżonych zestawów predyktorów na tych samych epizodach i uczestnikach. Pierwszorzędowy kontrast to różnica błędów Briera modelu pełnego i telemetrii, z równą wagą osób. Wstępnie określono warunki kwalifikacji czasu, pokrycia i niepewności. Projekt pozostaje odroczony; nie ma dowodów sprzętowych ani empirycznej synergii.
+Early prediction of correct task resumption may use telemetry, facial movement and EEG if all features are available before the decision point. A comparison of four nested predictor sets on identical episodes and participants was proposed. The primary contrast is the difference in Brier scores between the full and telemetry models, weighting individuals equally. Preliminary conditions for temporal qualification, coverage and uncertainty were defined. The project remains deferred; no hardware evidence or empirical synergy has been established.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Zalecenia dla EEG wskazują znaczenie udokumentowania artefaktów i synchronizacji \parencite{source2}, a literatura kalibracji odróżnia trafność klasyfikacji od zgodności prognozowanych prawdopodobieństw z częstością zdarzeń \parencite{source1}.
+EEG recommendations emphasize documenting artifacts and synchronization \parencite{source2}, while calibration literature distinguishes classification accuracy from agreement of predicted probabilities with event frequencies \parencite{source1}.
 
-\subsection{Znaczenie dotychczasowych badań dla projektu}
-Pomiar sygnału nie oznacza jeszcze trafnej prognozy. Niższa wartość wyniku Briera w porównaniu sparowanym bada, czy dodanie sygnałów poprawia jakość przewidywanych prawdopodobieństw, ale nie identyfikuje mechanizmu fizjologicznego ani klinicznego. Podobnie prawidłowe znaczniki EEG i mimiki umożliwiają łączenie danych, lecz nie gwarantują wartości predykcyjnej tych modalności.
+\subsection{Relevance of previous research}
+Signal measurement does not yet imply an accurate prediction. A lower Brier score in a paired comparison assesses whether adding signals improves predicted probability quality, but does not identify a physiological or clinical mechanism. Similarly, accurate EEG and facial-expression timestamps enable data integration but do not guarantee predictive value of either modality.
 
-\subsection{Uzupełnianie informacji a wspólne artefakty}
-Telemetria opisuje wykonane czynności, EEG rejestruje różnice potencjałów na powierzchni głowy, a cechy twarzy są obserwacjami ruchu i geometrii. Żadna modalność nie mierzy w sposób bezpośredni gotowości do wznowienia zadania. Sygnały mogą się uzupełniać, lecz ruch głowy lub mięśni twarzy może równocześnie wpłynąć na cechy wizyjne oraz EEG. Korelacja między kanałami może w takiej sytuacji opisywać wspólny artefakt, a nie odrębne informacje o procesie poznawczym. \textcite{neverova2016} wykazali możliwość uczenia reprezentacji odpornych na utratę modalności w zadaniu rozpoznawania gestów. Wynik ten uzasadnia osobną ocenę awarii kanałów, nie dowodzi przewagi EEG lub mimiki w pomiarze recovery. W P06 podstawowy model pozostaje prostą regresją logistyczną, aby ocenić przyrost informacji przy porównywalnym koszcie uczenia.
+\subsection{Complementary information and shared artifacts}
+Telemetry describes completed actions, EEG records potential differences on the scalp, and facial features are observations of movement and geometry. No modality directly measures readiness to resume a task. Signals may be complementary, but movement of the head or facial muscles can simultaneously affect visual features and EEG. Correlation between channels can then describe a common artifact rather than distinct information about the cognitive process. \textcite{neverova2016} demonstrated the possibility of learning representations robust to modality loss in a gesture-recognition task. This justifies separate assessment of channel failures but does not establish an advantage of EEG or facial expression in recovery measurement. In P06, the baseline model remains a simple logistic regression, allowing incremental information to be assessed at comparable training cost.
 
-Odrębność od MSC-ADHD-P02 i P05 jest warunkowa: P02 przewiduje nadmierną trudność bloku względem samoopisu przy check-in poza recovery, P05 mierzy powrót widma EEG do referencji, zaś P06 prognozuje zdarzenie behawioralne w ściśle ograniczonym oknie. MSC-NDD-P01 również dotyczy prognozowania powrotu do zadania; P06 musi wykazać dodatkową odrębną wartość EEG i ścisłej kwalifikacji trzech zegarów oraz ablacją czterech zagnieżdżonych modeli. Jeśli definicje, próby i pytania po kwalifikacji pokrywają się, należy skonsolidować prace zamiast podwójnie raportować te same dane. Nie potwierdzono jeszcze zgodności populacji i praw do wspólnego wykorzystania materiału.
+Distinctness from MSC-ADHD-P02 and P05 is conditional: P02 predicts excessive block difficulty relative to self-report at a check-in outside recovery, P05 measures return of the EEG spectrum to a reference, whereas P06 predicts a behavioral event within a narrowly defined window. MSC-NDD-P01 also concerns prediction of task resumption; P06 must demonstrate distinct additional value of EEG and rigorous qualification of three clocks, alongside ablation of four nested models. If definitions, samples and questions overlap after qualification, studies should be consolidated rather than reporting the same data twice. Compatibility of populations and rights to shared material use have not yet been confirmed.
 
-\section{Cel i pytania badawcze}
+\section{Aim and research questions}
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+The working hypotheses require approval before formal verification begins.
 
-\paragraph{H1.} Model wykorzystujący EEG, mimikę i telemetrię z pierwszych 5 s od zakłócenia osiągnie niższy wynik Briera niż model wykorzystujący tę samą telemetrię przy prognozowaniu poprawnego wznowienia zadania w przedziale od 5. do 30. sekundy, włącznie.
+\paragraph{H1.} A model using EEG, facial expression and telemetry from the first 5 s after interruption will achieve a lower Brier score than one using the same telemetry when predicting correct task resumption from the 5th through the 30th second, inclusive.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Pierwszorzędowy wskaźnik: wynik Briera modelu multimodalnego pomniejszony o wynik Briera modelu opartego wyłącznie na telemetrii. Wartość ujemna oznacza przewagę modelu multimodalnego.
+Primary outcome: Brier score of the multimodal model minus that of the telemetry-only model. A negative value denotes an advantage for the multimodal model.
 
-Porównanie obejmie epizody bez wznowienia przed 5. sekundą. Wszystkie predyktory pochodzą z przedziału $[0,5)$ s, a poprawne wznowienie określi zapis zdarzeń zadaniowych w przedziale $[5,30]$ s. Reguła dotyczy także telemetrii; zdarzenie dokładnie w 5. sekundzie należy wyłącznie do okna wyniku. Wynik dodatni wymaga udokumentowanego poprawnego wznowienia w oknie wyniku; wynik ujemny wymaga kompletnej obserwacji do 30. sekundy bez takiego zdarzenia. Utrata obserwacji przed końcem okna bez wcześniej potwierdzonego zdarzenia oznacza brak etykiety, nie wynik ujemny. Takie epizody wyłącza się z głównego sparowanego kontrastu, raportuje ich liczebność według uczestnika i ocenia w analizie wrażliwości; uczestnicy bez ocenialnych epizodów nie wchodzą do średniej. Proponowany kontrast obliczy się na tych samych epizodach w walidacji grupowanej według osoby: najpierw średnia sparowanych różnic kwadratowych błędów predykcji w obrębie osoby, następnie średnia tych różnic z równą wagą osób. Niepewność zostanie oszacowana przez ponowne losowanie na poziomie uczestnika; szczegółową procedurę należy zamrozić przed analizą. Porównania z pominięciem EEG lub mimiki oraz analiza epizodów z brakującym sygnałem będą analizami dodatkowymi.
+The comparison includes episodes without resumption before the 5th second. All predictors come from $[0,5)$ s, and correct resumption is defined by recorded task events within $[5,30]$ s. The rule applies to telemetry as well; an event at exactly the 5th second belongs only to the outcome window. A positive outcome requires documented correct resumption within that window; a negative outcome requires full observation through the 30th second without such an event. Observation loss before the end of the window without a previously confirmed event means a missing label, not a negative outcome. Such episodes are excluded from the primary paired contrast, counted by participant and evaluated in sensitivity analysis; participants without evaluable episodes do not enter the mean. The proposed contrast is computed for identical episodes in person-grouped validation: first average paired differences in squared prediction errors within each person, then average these differences with equal person weights. Uncertainty will be estimated by participant-level resampling; the detailed procedure must be frozen before analysis. Comparisons excluding EEG or facial expression and analyses of episodes with unavailable signals will be supplementary.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Ethical requirements, consent procedures and data protection must be approved before research involving humans.
 
-\subsection{Porównywalność obserwacji}
-W definicji epizodu rozdzielono okno predyktorów i okno wyniku. Epizod ze wznowieniem przed punktem prognostycznym nie należy do populacji celu. Wznawianie dokładnie w punkcie granicznym jest natomiast etykietą, a nie cechą. Jeżeli ostatnia próbka jest zarejestrowana odpowiednio wcześnie, ale wyprowadzona cecha staje się dostępna później, nie jest to informacja użyteczna dla zdefiniowanego punktu prognozy.
+\subsection{Comparability of observations}
+Episode definition separates predictor and outcome windows. An episode with resumption before the prediction point does not belong to the target population. Resumption at exactly the boundary point, in contrast, is an outcome label rather than a feature. If the last sample was recorded early enough but its derived feature becomes available later, it is not information usable at the specified prediction point.
 
-\subsection{Warunkowa kwalifikacja czasu}
-W istniejącym planie T1 kotwicą pozostaje chwila zakłócenia $t_0$, zapisywana niezależnie od początku monitorowania. Zegar monotoniczny telemetrii jest proponowaną referencją, a czas lokalny modalności $m$ mapuje się na jego skalę:
+\subsection{Conditional temporal qualification}
+In the existing T1 plan, the anchor remains interruption time $t_0$, recorded independently of monitoring onset. The telemetry monotonic clock is the proposed reference, and modality $m$ local time is mapped to that scale:
 \[
  \widehat t^{(m)}_{\mathrm{ref}}=a_m+b_m t_m,\qquad
  r_{mk}=t^{\mathrm{ref}}_k-\widehat t^{(m)}_k .
 \]
-Wyznaczenie parametrów i walidacja korzystają z rozłącznych wspólnych znaczników początku, środka i końca. Należy udokumentować rozkład $|r|$, dryf, straty, duplikaty, reset zegara i niepewność znaczników. Wstępny budżet T1: P95 błędu bezwzględnego nie większy niż 50 ms, maksimum nie większe niż 100 ms oraz nie większe niż 10\% najkrótszego okna cechy. To kandydackie progi inżynierskie, nie wynik ani standard kliniczny. Reset unieważnia segment do ponownej kwalifikacji. P95 nie gwarantuje granicy błędu dla pojedynczej próbki.
+Parameter estimation and validation use separate shared markers at the beginning, middle and end. The distribution of $|r|$, drift, losses, duplicates, clock resets and marker uncertainty should be documented. Preliminary T1 budget: P95 absolute error no greater than 50 ms, maximum no greater than 100 ms and no greater than 10\% of the shortest feature window. These are candidate engineering thresholds rather than results or clinical standards. A reset invalidates the segment until requalification. P95 does not guarantee an error bound for an individual sample.
 
-Dla cechy o granicy niepewności $u$ początek okna $l$ po mapowaniu musi spełniać $l-u\ge t_0$, a koniec $r$, ostatnia próbka $t_s$ oraz chwila rzeczywistej dostępności $t_a$ muszą spełniać
+For a feature with uncertainty bound $u$, the mapped window start $l$ must satisfy $l-u\ge t_0$, and window end $r$, last sample $t_s$ and actual availability time $t_a$ must satisfy
 \[
   \max(r,t_s,t_a)+u<c=t_0+5\ \mathrm{s},
 \]
-przy wspólnym konserwatywnym $u$; jeśli poszczególne znaczniki mają różne budżety, dodaje się odpowiedni budżet do każdego znacznika osobno. Filtry korzystające z przyszłych próbek, retrospektywne rozpoznanie stabilności i przesuwanie okna względem zaobserwowanego wyniku dyskwalifikują cechę. Zdarzenie dokładnie w $c$ jest częścią wyniku. Epizody z niepewną etykietą i cechy niekwalifikujące się czasowo raportuje się osobno. Kwalifikacja wymaga pomiaru na rzeczywistym stanowisku ST-07 bez uczestników, po uzyskaniu dostępu do interfejsów P02/P05; nie została wykonana.
+using a shared conservative $u$; when individual timestamps have different budgets, the corresponding budget is added to each separately. Filters using future samples, retrospective detection of stability and shifting windows relative to the observed outcome disqualify a feature. An event precisely at $c$ is part of the outcome. Episodes with uncertain labels and temporally ineligible features are reported separately. Qualification requires measurement on the actual ST-07 setup without participants, after obtaining access to P02/P05 interfaces; it has not been performed.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Modalności należy rejestrować równolegle i przed właściwą analizą sprawdzić dopuszczalny błąd synchronizacji. W walidacji z wyłączeniem całego uczestnika dobór cech, strojenie i kalibracja korzystają wyłącznie z danych treningowych. Projekt pozostaje odroczony.
+Modalities should be recorded in parallel and acceptable synchronization error verified before formal analysis. In leave-one-participant-out validation, feature selection, tuning and calibration use training data alone. The project remains deferred.
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+The estimand, quality assessment rules and handling of missing observations will be frozen before outcome data are accessed. The report will include an estimate of the primary contrast with an uncertainty interval and complete denominators. If secondary hypotheses are specified, multiplicity control should be established before analysis.
 
-\subsection{Decyzja o fuzji i czasie predykcji}
-Za punkt odniesienia przyjmujemy chwilę zakłócenia, a nie początek monitorowania, aby nie zmieniać H1 i badać wczesną prognozę użyteczną także podczas sekwencji regulacji. Oba znaczniki zapisujemy osobno. Poprawne wznowienie nie oznacza potwierdzonej stabilności P01. Oprócz telemetrii (T) porównujemy T+mimikę, T+EEG i T+oba sygnały, stosując identyczne epizody, podziały osób, dostępne predyktory czasowe i regularyzowaną regresję logistyczną z kalibracją na danych treningowych. Znaczniki dostępności, końca okna i ostatniej próbki wraz z budżetem błędu muszą poprzedzać 5. sekundę. Główny kontrast pozostaje pełny minus T. Warunkowa decyzja o dodatkowej modalności wymaga co najmniej 0,01 poprawy Briera (cel projektowy) i 95-procentowego przedziału wykluczającego brak poprawy względem T oraz przewagi nad każdym pojedynczym rozszerzeniem (dwa wtórne kontrasty, Holm). W razie braku przewagi nad prostszym modelem preferujemy ten ostatni; nie nazywamy samego przyrostu synergizmem. Miary jakości i dostępności sygnałów będą wspólnymi predyktorami. Pokrycie zostanie przeanalizowane oddzielnie. Projekt odroczony do kwalifikacji P02/P05 i sprzętu; nie ustalono N.
+\subsection{Decision on fusion and prediction timing}
+Interruption onset, rather than monitoring onset, is adopted as the reference so H1 remains unchanged and early prediction usable during regulation sequences is investigated. Both markers are recorded separately. Correct resumption does not imply confirmed stability in P01. In addition to telemetry (T), compare T+facial expression, T+EEG, and T+both signals, using identical episodes, person splits, temporally available predictors, and regularized logistic regression with training-data calibration. Availability, window-end and last-sample timestamps plus their error budget must precede the 5th second. The primary contrast remains full minus T. A conditional decision to include an additional modality requires at least a 0.01 Brier improvement (design target) and a 95 percent interval excluding no improvement versus T, as well as an advantage over each single-modality extension (two secondary contrasts, Holm). In the absence of an advantage over a simpler model, prefer the latter; incremental value alone is not termed synergy. Signal quality and availability measures are common predictors. Coverage will be analyzed separately. The project is deferred until P02/P05 and equipment qualification; N has not been established.
 
-\subsection{Formalizacja czterech zestawów predyktorów}
-Niech $x^T,x^F,x^E$ oznaczają cechy telemetrii, twarzy i EEG, a $q$ wspólne maski i wskaźniki jakości/dostępności. Dla każdej modalności brakująca cecha zostaje zastąpiona wartością referencyjną wyznaczoną wyłącznie w zbiorze treningowym, ze znacznikiem dostępności. Cztery modele $M$ mają postać
+\subsection{Formalization of the four predictor sets}
+Let $x^T,x^F,x^E$ denote telemetry, facial and EEG features, and $q$ shared masks and quality/availability indicators. For each modality, a missing feature is replaced with a reference value determined only in training data, accompanied by an availability indicator. The four models $M$ take the form
 \[
  \widehat p_{ij}^{(M)}=\sigma(w_M^\top z_{ij}^{(M)}+b_M),
  \qquad z^{(M)}=[x^T,q,\{x^m:m\in M\}],
 \]
-gdzie $M=\varnothing,\{F\},\{E\},\{F,E\}$, $\sigma$ jest funkcją logistyczną, a regularyzacja L2 dotyczy nachyleń. Wspólne $q$ mogą same przewidywać recovery; kontrast odpowiada dodatkowi wartości cech ponad telemetrię i dostępność, nie przewadze całego nowego urządzenia nad telemetrią bez metadanych. Oddzielny model T bez $q$ może opisywać tę drugą różnicę eksploracyjnie. W głównym porównaniu każdy model otrzymuje te same osoby i etykiety, z równoważnym strojeniem hiperparametrów wewnątrz podziałów osobowych. Standaryzację, imputację i kalibrację dopasowuje się wyłącznie w danych treningowych. Walidacja z wyłączeniem całej osoby ma zachować odrębność danych testowych również od kalibracji. Kandydacko wykorzystuje się grupowo wyznaczone predykcje poza próbą wewnętrzną do dopasowania prostej kalibracji logistycznej, a w razie braku wystarczających obu klas raportuje się problem, nie dopasowuje kalibratora na teście.
+where $M=\varnothing,\{F\},\{E\},\{F,E\}$, $\sigma$ is the logistic function, and L2 regularization applies to slopes. Shared $q$ may themselves predict recovery; the contrast represents additional feature value beyond telemetry and availability rather than the advantage of an entire new device over telemetry without metadata. A separate T model without $q$ may describe this latter difference exploratorily. In the primary comparison, each model receives the same people and labels, with equivalent hyperparameter tuning within person-level splits. Standardization, imputation and calibration are fitted exclusively in training data. Leave-one-person-out validation preserves separation of test data from calibration as well. As a candidate approach, groupwise out-of-inner-sample predictions are used to fit simple logistic calibration; insufficient representation of both classes is reported as a problem, rather than fitting a calibrator on test data.
 
 \[
  \Delta_B=\frac1{n}\sum_{i=1}^{n}\frac1{m_i}
@@ -92,26 +95,26 @@ gdzie $M=\varnothing,\{F\},\{E\},\{F,E\}$, $\sigma$ jest funkcją logistyczną, 
  (\widehat p^{(FE)}_{ij}-y_{ij})^2-
  (\widehat p^{(\varnothing)}_{ij}-y_{ij})^2\right].
 \]
-$m_i$ jest liczbą ocenialnych sparowanych epizodów danej osoby. Wartość ujemna oznacza przyrost trafności probabilistycznej. Kandydacko 2000 replik sparowanego bootstrapu osób dla zamrożonych predykcji poza próbą, ze świadomością, że nie ujmuje to pełnej niepewności ponownego uczenia. Wrażliwość wymaga resamplingu osób z ponownym dopasowaniem i zachowaniem rozłączności tożsamości w podziałach; powielona osoba nigdy nie trafia do różnych stron. Raportuje się Brier każdego modelu, wykres kalibracji, nachylenie i intercept kalibracji, pokrycie i liczniki etykiet, wraz z dwoma wtórnymi kontrastami pełny minus pojedyncze rozszerzenie (Holm). Reguła wyboru pozostaje zgodna z T1: co najmniej 0,01 poprawy względem T oraz przedział wykluczający brak poprawy, a także przewaga nad każdym pojedynczym rozszerzeniem. Nie oznacza to dowodu interakcji fizjologicznej.
+$m_i$ is the number of evaluable paired episodes for that person. A negative value denotes improved probabilistic accuracy. A candidate approach uses 2000 paired participant-bootstrap replications for frozen out-of-sample predictions, recognizing that this does not capture full retraining uncertainty. Sensitivity analysis requires person-level resampling with refitting and identity separation across splits; a duplicated person never enters opposite sides. Report Brier score for each model, calibration plots, calibration slope and intercept, coverage, label counts, and two secondary full-minus-single-extension contrasts (Holm). The selection rule remains consistent with T1: at least a 0.01 improvement over T with an interval excluding no improvement and an advantage over each single extension. This does not constitute evidence of a physiological interaction.
 
-\section{Eksperyment i zakres weryfikacji}
-W eksperymencie predykcyjnym zaplanowano porównanie konfiguracji na tym samym zbiorze epizodów i z tym samym podziałem uczestników. Wyłączenie modalności ma pozwolić odróżnić przyrost dzięki pojedynczemu kanałowi od dodatkowej wartości pełnej fuzji. Epizody utracone z powodu wymogu dostępności kanałów trzeba ujawnić osobno: poprawa na podzbiorze kompletnym nie dowodzi poprawy we wszystkich rozpatrywanych epizodach.
+\section{Experiment and verification scope}
+The predictive experiment is planned to compare configurations on the same episode set and with the same participant split. Excluding a modality distinguishes incremental value of a single channel from additional value of full fusion. Episodes lost because of channel availability requirements must be disclosed separately: an improvement in the complete-case subset does not establish improvement across all episodes under consideration.
 
-\subsection{Kwalifikacja wykonalności modelu}
-Na poziomie koncepcji można zdefiniować generator z latentną trudnością epizodu, indywidualnym efektem osoby, użyteczną informacją telemetrii oraz przyrostami informacyjnymi EEG i twarzy. Powinien odtwarzać zdarzenia przed 5 s i etykiety w $[5,30]$ osobno, zmienną częstość utraty obserwacji, wspólny artefakt ruchowy, skorelowane braki kanałów oraz nieliniowość kalibracji. Scenariusze kontrolne: brak dodatkowej informacji, informacja tylko z jednego kanału, komplementarność dwóch kanałów, pozorny przyrost wynikający z samego $q$ oraz zależność utraty etykiety od trudności. Przed ewentualnym T3 należy ustalić siatkę liczebności w wielokrotnościach 20 na podstawie wykonalnej liczby epizodów i obsady stanowiska; docelowa precyzja dotyczy kontrastu Briera ważonego osobami, a nie liczby próbek EEG. Symulacja powinna sprawdzić pokrycie, błąd I rodzaju, możliwość wykrycia minimalnego projektowego przyrostu 0,01 oraz utratę pokrycia. Nie uruchomiono generatora ani nie ustalono N. Decyzję o dalszym opracowaniu T2--T5 pozostawiono zależną od T1, kwalifikacji P02/P05 oraz decyzji właściciela. Odróżnia się udokumentowaną analizę wykonalności od uruchomienia badania.
+\subsection{Model feasibility qualification}
+At concept level, a generator can be defined with latent episode difficulty, individual person effects, useful telemetry information, and incremental information from EEG and facial features. It should separately reproduce events before 5 s and labels in $[5,30]$, variable observation loss rates, shared motion artifacts, correlated channel missingness and nonlinear calibration. Control scenarios include no additional information, information from just one channel, complementarity of two channels, an apparent gain due solely to $q$, and dependence of label loss on difficulty. Before any T3 stage, establish a sample size grid in multiples of 20 based on feasible episode counts and setup capacity; target precision concerns the person-weighted Brier contrast rather than EEG sample counts. Simulation should assess coverage, type I error, the ability to detect a minimum design gain of 0.01 and coverage loss. The generator has not been run, and N has not been established. Further development of T2--T5 remains contingent on T1, qualification of P02/P05 and the owner's decision. Documented feasibility analysis is distinguished from launching the study.
 
-\section{Wyniki}
-Brak danych empirycznych i wyników analiz. Nie należy interpretować projektu porównań modeli jako dowodu synergii.
+\section{Results}
+There are no empirical data or analytical results. The model comparison design should not be interpreted as evidence of synergy.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Ocena wartości predykcyjnej dotyczy epizodów, które pozostają nierozstrzygnięte po oknie predyktorów. Jeżeli większą poprawę wyniku Briera widać tylko po ograniczeniu materiału do prób z kompletnym zapisem wszystkich sygnałów, wniosek dotyczy tak wyznaczonego podzbioru. Odrębnie należy oceniać wykonalność: czy sygnały są dostępne w momencie decyzji przy porównywalnym koszcie utraty epizodów. Kontrast pełnej fuzji z telemetrią nie wystarcza do przypisania przyrostu obu modalnościom; potrzebne są zaplanowane porównania z każdym wariantem jednomodalnego rozszerzenia.
-Potencjalne ograniczenia obejmują artefakty EEG, niejednoznaczność mimiki jako wskaźnika stanu afektywnego, nierówną jakość kanałów, brakujące obserwacje i różnice między uczestnikami. Dodatkowa trafność predykcyjna nie dowodzi przyczynowej roli modalności ani użyteczności klinicznej. Odrębność planowanej pracy wobec MSC-ADHD-P02 oraz MSC-ADHD-P05 wymaga oceny na podstawie rzeczywistych protokołów.
+Predictive-value assessment concerns episodes that remain unresolved after the predictor window. If greater Brier improvement is observed only when material is restricted to trials with complete recordings of all signals, conclusions concern that subset. Feasibility should be assessed separately: whether signals are available at decision time with comparable episode loss. Full fusion versus telemetry alone does not suffice to attribute incremental value to both modalities; the planned comparisons with each single-modality extension are needed.
+Potential limitations include EEG artifacts, ambiguity of facial expression as an affective-state indicator, unequal channel quality, missing observations and between-participant differences. Additional predictive accuracy does not establish a causal role of modalities or clinical usefulness. Distinctness from MSC-ADHD-P02 and MSC-ADHD-P05 requires evaluation based on actual protocols.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+The hypotheses and measurement approach provide a basis for feasibility assessment and preparation of the formal protocol.
 
-\printbibliography[title={Bibliografia}]
+\printbibliography[title={References}]
 
 \end{document}

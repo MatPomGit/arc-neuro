@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -15,11 +15,14 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Triangulacja ocen rodziców i nauczycieli}
+\title{Triangulation of parent and teacher ratings}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+\small VIZJA University, Warsaw, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 
-\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
+\date{Scientific draft, version 1.1.0 | 22 December 2026}
 
 \begin{document}
 
@@ -27,113 +30,113 @@
 
 \begin{abstract}
 
-Triangulacja raportów rodziców i nauczycieli ma wartość wtedy, gdy ich częściowo odmienne informacje poprawiają przewidywanie niezależnego pomiaru zachowania. Zaproponowano porównanie regresji grzbietowej opartej na obu raportach z lepszym modelem jednoźródłowym, wybranym wyłącznie na danych rozwojowych. Głównym estymandem jest sparowana różnica średniego błędu bezwzględnego na ujednoliconym kryterium obserwacji w domu i szkole, z podziałami na poziomie placówek. Przedstawiono model zależnych obserwacji, warunki równoważności kryterium, schemat ochrony przed przeciekiem informacji oraz analizę braków i niepewności. Nie przeprowadzono badania empirycznego.
+Triangulation of parent and teacher reports is valuable when their partially distinct information improves prediction of an independent behavioral measurement. A comparison was proposed between ridge regression using both reports and the better single-source model, selected exclusively on development data. The primary estimand is the paired difference in mean absolute error against a harmonized home and school observation criterion, with institution-level splits. A model of dependent observations, conditions for criterion equivalence, a scheme to prevent information leakage, and missing-data and uncertainty analyses were presented. No empirical study has been conducted.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Raporty rodziców i nauczycieli dostarczają informacji z różnych kontekstów (De Los Reyes et al., 2015). Opis czasu i sytuacji pomaga interpretować zmienność pomiaru zachowania (Shiffman et al., 2008).
+Parent and teacher reports provide information from different contexts (De Los Reyes et al., 2015). Describing time and situation helps interpret variation in behavioral measurement (Shiffman et al., 2008).
 
-\subsection{Uzasadnienie w świetle literatury}
+\subsection{Rationale in light of the literature}
 
-W ocenie wieloźródłowej zgodność raportów i przyrost trafności predykcji to odrębne własności (De Los Reyes i in., 2015). Raporty mogą się różnić, lecz ich połączenie nadal może poprawiać przewidywanie niezależnego kryterium. Odwrotnie, zgodność bez poprawy predykcji nie uzasadnia wniosku o przyroście wartości informacyjnej. To rozróżnienie oddziela niniejsze badanie od modelowania rozbieżności w MSC-NDD-P03.
+In multi-informant assessment, agreement between reports and incremental predictive accuracy are distinct properties (De Los Reyes et al., 2015). Reports may differ, yet combining them may improve prediction of an independent criterion. Conversely, agreement without predictive improvement does not justify concluding incremental informational value. This distinction separates the present study from discrepancy modeling in MSC-NDD-P03.
 
-Kraemer i in. (2003) zaproponowali integrowanie raportów na podstawie różnic w kontekście i perspektywie informatora; przedstawili zastosowania tego podejścia w kilku zbiorach danych. Zatem połączenie raportów, samo w sobie, ma już rozbudowany precedens. Badanie De Los Reyes i in. (2009) wiązało rozbieżności informacji z behawioralnymi obserwacjami w różnych sytuacjach. Uzasadnia to analizę przyrostowej wartości źródła, ale nie przesądza, że dowolny algorytm integracji poprawi ocenę indywidualnego dziecka. Wkład niniejszego projektu dotyczy precyzyjnie zdefiniowanego benchmarku predykcyjnego z równoważonym, niezależnym kryterium i walidacją na odłożonych placówkach.
+Kraemer et al. (2003) proposed integrating reports based on differences in context and informant perspective, presenting applications of the approach in several datasets. Combining reports in itself therefore has substantial precedent. De Los Reyes et al. (2009) linked informant discrepancies with behavioral observations across situations. This supports evaluating incremental source value, but does not establish that any particular integration algorithm will improve individual child assessment. The contribution of the present project concerns a precisely defined predictive benchmark with an equally weighted independent criterion and validation on held-out institutions.
 
-\subsection{Model pomiarowy i informacja komplementarna}
-Niech $\theta_i$ oznacza wspólną latentną składową zachowania dziecka, a $h_i$ i $s_i$ składniki swoiste dla domu i szkoły. Przykładowy model roboczy raportów ma postać
+\subsection{Measurement model and complementary information}
+Let $\theta_i$ denote a common latent component of child behavior, and $h_i$ and $s_i$ the home- and school-specific components. An illustrative working report model is
 \begin{align}
  X_{iP}&=\lambda_P\theta_i+\eta_P h_i+b_P+\epsilon_{iP},\\
  X_{iT}&=\lambda_T\theta_i+\eta_T s_i+b_T+\epsilon_{iT}.
 \end{align}
-Oznaczenia $P$ i $T$ odnoszą się do rodzica i nauczyciela. Różne współczynniki odzwierciedlają różnice dostępnych obserwacji, a $b$ i $\epsilon$ dotyczą systematycznych i losowych właściwości pomiaru. Model nie zakłada, że ocena rodzica lub nauczyciela jest wartością rzeczywistą. Ponieważ informator i kontekst są tu związane ze sobą, ich efektów nie można identyfikować oddzielnie na podstawie tych dwóch raportów. Ten model wykorzystuje się do konstruowania scenariuszy symulacyjnych, a nie do indywidualnego różnicowania dzieci.
+The subscripts $P$ and $T$ denote parent and teacher. Different coefficients reflect differences in available observations, while $b$ and $\epsilon$ concern systematic and random measurement properties. The model does not assume that parent or teacher ratings are true values. Because informant and context are associated here, their effects cannot be identified separately from these two reports alone. This model is used to construct simulation scenarios rather than differentiating individual children.
 
-Jeżeli oba raporty zawierają niezależne informacje o wspólnym kryterium lub komplementarne informacje o środowiskach, ich integracja może poprawiać predykcję. Jeśli drugi raport powiela pierwszy albo wnosi głównie szum i systematyczne przesunięcie, przewaga nie musi wystąpić. Różnica pomiędzy predykcją połączoną i jednoźródłową jest zatem wielkością wymagającą empirycznego oszacowania.
+If both reports contain independent information about the common criterion or complementary information about settings, integration may improve prediction. If the second report duplicates the first or contributes mainly noise and systematic offset, an advantage need not occur. The difference between combined and single-source prediction therefore requires empirical estimation.
 
-\section{Cel i pytania badawcze}
+\section{Aim and research questions}
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+The working hypotheses require approval before formal verification begins.
 
-\paragraph{H1.} Model wykorzystujący oba raporty poprawi predykcję niezależnej obserwacji zachowania w porównaniu z lepszym z modeli opartych na jednym źródle podczas walidacji na danych nowych dzieci.
+\paragraph{H1.} A model using both reports will improve prediction of independent behavioral observation compared with the better of two single-source models when validated on data from new children.
 
-\paragraph{H2.} Przyrost będzie większy dla kryterium obserwowanego równolegle w domu i w szkole niż dla kryterium ograniczonego do jednego środowiska.
+\paragraph{H2.} The incremental advantage will be greater for a criterion observed in both home and school than for one restricted to a single setting.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Pierwszorzędowy wskaźnik: różnica średnich bezwzględnych błędów predykcji.
+Primary outcome: difference in mean absolute prediction errors.
 
-Oceny dorosłych należy zebrać w tym samym tygodniu, a niezależną obserwację wykonać bez dostępu do raportów. Główna miara to błąd bezwzględny prognozy ujednoliconego wyniku obserwacji. Niekompletne pary i współzależność dzieci w klasach wymagają analizy wrażliwości.
+Adult ratings should be collected in the same week, and independent observations performed without access to the reports. The primary measure is absolute prediction error on a harmonized observation score. Incomplete pairs and dependence among children in classrooms require sensitivity analysis.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Ethical requirements, consent procedures and data protection must be approved before research involving humans.
 
-\subsection{Jednostka analizy i kontrola pomiaru}
+\subsection{Unit of analysis and measurement control}
 
-Aby ograniczyć przeciek informacji, przewidziano dwa zabezpieczenia: osoby zbierające obserwacje kryterialne nie mają dostępu do raportów informatorów, a model jednoźródłowy wybiera się bez danych testowych. Kryterium w dwóch środowiskach wymaga porównywalnego pomiaru w obu miejscach; sama obecność dwóch raportów nie wypełnia tego warunku.
+Two safeguards were planned to limit information leakage: those collecting criterion observations do not have access to informant reports, and the single-source model is selected without test data. A two-setting criterion requires comparable measurement in both places; having two reports alone does not satisfy this condition.
 
-\subsection{Kryterium i organizacja pomiarów}
-Docelowy wynik stanowi średnia dwóch ocen uzyskanych z niezależnych, ustalonych warunków obserwacji,
+\subsection{Criterion and measurement organization}
+The target outcome is the mean of two scores obtained from independent specified observation conditions,
 \[
  Y_i=\tfrac12\left(Y_{iH}+Y_{iS}\right).
 \]
-Obie oceny muszą mieć porównywalną interpretację i wspólną skalę; $H$ odpowiada domowi, $S$ szkole. Narzędzie obserwacyjne ma opisane kategorie, reguły kwalifikowania epizodów i współczynnik zgodności koderów. Osoby kodujące kryterium nie otrzymują raportów rodzica ani nauczyciela. Jeśli wspólnej skali nie da się ustalić lub jeden kontekst jest niedostępny, główna hipoteza pozostaje nierozstrzygnięta, zamiast użyć wyniku z jednego środowiska lub uśredniać nieporównywalne jednostki.
+Both scores must have comparable interpretations and a common scale; $H$ denotes home and $S$ school. The observation instrument has described categories, episode-qualification rules and a coder agreement coefficient. Criterion coders receive neither parent nor teacher reports. If a common scale cannot be established or one context is unavailable, the primary hypothesis remains unresolved rather than using a single-setting outcome or averaging incomparable units.
 
-Raporty i obserwacje odnoszą się do tego samego ustalonego tygodnia, z odrębnymi znacznikami czasu i dokumentacją faktycznej dostępności. Porównanie ma zatem charakter walidacji predykcyjnej niezależnego kryterium w nowych dzieciach, nie prognozy zmiany zachowania w odległej przyszłości. Przed akwizycją trzeba ustalić konkretną populację, zakres wieku, inwariancję skali i uprawnienia do pozyskania danych. Liczebność opiera się na liczbie niezależnych placówek, dzieci i współdzielonych informatorów; powtórzone obserwacje nie zwiększają automatycznie liczby niezależnych jednostek.
+Reports and observations refer to the same specified week with separate timestamps and documentation of actual availability. The comparison is thus a predictive validation of an independent criterion for new children rather than forecasting long-term behavioral change. Before acquisition, specify the population, age range, scale invariance and data acquisition rights. Sample size depends on the number of independent institutions, children and shared informants; repeated observations do not automatically increase the number of independent units.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+The estimand, quality assessment rules and handling of missing observations will be frozen before outcome data are accessed. The report will include an estimate of the primary contrast with an uncertainty interval and complete denominators. If secondary hypotheses are specified, multiplicity control should be established before analysis.
 
-\subsection{Prospektywna decyzja metodologiczna}
-Wybrano wspólne kryterium: średnia dwóch równoważonych wyników niezależnej obserwacji w domu i szkole, uzyskanych bez dostępu do raportów, w tym samym tygodniu. Jeśli nie ma porównywalnej skali i obu kontekstów, nie testować H1 na zastępczym wyniku. Modele regresji grzbietowej: te same bazowe współzmienne, rodzic, nauczyciel, oboje. Najlepszy model oparty na jednym źródle należy wybrać wyłącznie na danych rozwojowych w grupowych podziałach placówek, zamrozić przed testem. Główny kontrast sparowany MAE zamrożonego najlepszego modelu minus MAE modelu obu raportów na tych samych nowych dzieciach; równoważne wagi, bootstrap placówek (lub jednostek wyższego poziomu przy współdzielonych informatorach). Dodatnia dolna granica 95-procentowego przedziału wspiera H1; przyrost 0,10 SD kryterium (skala wyznaczona w rozwoju) jako roboczy cel planowania, nie próg kliniczny. Wtórnie H2 w poszczególnych środowiskach i brakujące raporty, z osobną oceną pokrycia; nie porównywać różnych populacji testowych. T01/HOLD bez zmiany. Przed akwizycją kwalifikacja narzędzi, inwariancji, praw i niezależnego kryterium; odrębność od P03, które bada niezgodność, nie predykcję.
+\subsection{Prospective methodological decision}
+A common criterion was selected: the mean of two equally weighted independent observation scores in home and school, obtained without report access during the same week. If a comparable scale and both contexts are unavailable, do not test H1 using a substitute outcome. Ridge regression models: identical baseline covariates, parent, teacher, both. Select the better single-source model exclusively on development data in grouped institution splits, and freeze before testing. The primary paired contrast is MAE of the frozen best single-source model minus MAE of the model with both reports on the same new children; equally weight them and bootstrap institutions (or higher-level units with shared informants). A positive lower 95 percent interval bound supports H1; an improvement of 0.10 criterion SD (scale defined in development) is the working planning target, not a clinical threshold. H2 within individual settings and missing reports are secondary, with coverage evaluated separately; do not compare distinct test populations. T01/HOLD remain unchanged. Before acquisition, qualify instruments, invariance, rights and the independent criterion; distinguish this work from P03, which concerns discrepancy rather than prediction.
 
-\subsection{Estymand i postępowanie modelowe}
-Dla ustalonego zbioru cech bazowych $Z_i$ porównuje się regresję grzbietową:
+\subsection{Estimand and modeling procedure}
+For a fixed set of baseline features $Z_i$, ridge regression models are compared:
 \begin{align}
  \widehat Y_{iP}&=\alpha_P+\beta_P^\top Z_i+\gamma_P^\top X_{iP},\\
  \widehat Y_{iT}&=\alpha_T+\beta_T^\top Z_i+\gamma_T^\top X_{iT},\\
  \widehat Y_{iPT}&=\alpha+\beta^\top Z_i+
                     \gamma_P^\top X_{iP}+\gamma_T^\top X_{iT}.
 \end{align}
-Nieparametryzowane współzmienne i predyktory podlegają temu samemu, deklarowanemu schematowi przetwarzania. Parametry i natężenie kary dopasowuje się wyłącznie podczas rozwoju, we wspólnych podziałach grupowych i z identycznym kryterium. Transformacje (w tym standaryzacja i ewentualna imputacja dostępnych cech) są dopasowywane od nowa w każdym foldzie rozwojowym. Model jednoźródłowy $B$ wybiera się na podstawie niższego MAE rozwoju i zamraża wraz z modelem obu raportów. Odróżnia się tę praktyczną regułę od nierealistycznego wyboru lepszego modelu na podstawie wyników odłożonego testu.
+Unparameterized covariates and predictors undergo the same declared preprocessing scheme. Parameters and penalty strength are fitted exclusively during development with common grouped splits and identical criterion. Transformations (including standardization and any imputation of available features) are fitted anew in every development fold. The single-source model $B$ is selected by lower development MAE and frozen alongside the model using both reports. This practical rule is distinguished from the unrealistic choice of the better model based on held-out test results.
 
-Dla niezależnych dzieci z kompletnym kryterium i oboma raportami definiuje się
+For independent children with a complete criterion and both reports, define
 \[
  d_i=|Y_i-\widehat Y_{iB}|-|Y_i-\widehat Y_{iPT}|,\qquad
  \Delta_{\rm MAE}=E_i[d_i].
 \]
-Estymator to średnia $d_i$ w odłożonych grupach, z równymi wagami dzieci. Dodatnia wartość oznacza redukcję błędu; dodatnia dolna granica dwustronnego 95-procentowego przedziału stanowi kryterium wspierające H1. Próg 0{,}10 SD kryterium (SD określone w rozwoju) jest roboczą wartością planowania precyzji, a nie kliniczną granicą zmiany. Należy przedstawić obydwa MAE, ich różnicę w jawnych jednostkach, przedział oraz liczebności.
+The estimator is the mean of $d_i$ in held-out groups, weighting children equally. Positive values denote error reduction; a positive lower bound of a two-sided 95 percent interval is the criterion supporting H1. The target of 0.10 criterion SD (SD defined in development) is a working precision-planning value rather than a clinical change threshold. Report both MAEs, their difference in explicit units, interval and sample sizes.
 
-Podział obejmuje całe placówki lub większe jednostki połączone wspólnymi nauczycielami/informatorami. Współdzielonego nauczyciela nie można traktować jako niezależnego w każdym zbiorze. Model o tym samym profilu danych nie jest testowany na tym samym dziecku, na którym uczono parametry. Statystyczną niepewność oszacowania z zamrożonymi modelami uzyskuje się przez bootstrap odłożonych niezależnych placówek; dodatkowy symulowany lub zagnieżdżony bootstrap rozwoju ocenia zmienność treningu i wyboru modelu. Przy małej liczbie grup wymagane jest warunkowe lub opisowe raportowanie.
+Splits cover entire institutions or larger units connected by shared teachers/informants. A shared teacher cannot be treated as independent in each dataset. A model using the same data profile is not tested on a child used to train its parameters. Statistical uncertainty for the estimate with frozen models is obtained by bootstrapping held-out independent institutions; an additional simulated or nested development bootstrap assesses training and selection variability. With few groups, conditional or descriptive reporting is required.
 
-H2 dotyczy różnicy przyrostu predykcji dla kryterium dwukontekstowego i pojedynczego środowiska. Wtórnie należy dopasować osobne modele dla $Y_{iH}$ i $Y_{iS}$ w tych samych grupach rozwojowych i porównać je na tych samych kompletnych dzieciach. Porównanie wymaga zgodnych jednostek lub skali określonej w rozwoju; różne wariancje kryteriów mogą wyjaśniać różnice MAE. Jest to pytanie drugorzędowe, z odrębną niepewnością, nie reinterpretacja głównego wyniku.
+H2 concerns the difference in predictive gain for the two-context and single-setting criteria. Secondary analyses should fit separate models for $Y_{iH}$ and $Y_{iS}$ in the same development groups and compare them on the same complete-case children. Comparison requires matching units or a scale defined in development; different criterion variances may explain MAE differences. This is a secondary question with separate uncertainty, rather than a reinterpretation of the primary result.
 
-\subsection{Kwalifikacja syntetyczna i brakujące raporty}
-Przed ewentualnym badaniem empirycznym należy ocenić benchmark z syntetycznym generatorem raportów i niezależnym kryterium, którego prawda konstrukcyjna jest znana. Proponowane scenariusze obejmują 10, 20 lub 40 placówek, 10 lub 20 dzieci na placówkę, niski i wysoki udział wspólnej składowej zachowania, różne wariancje informatorów oraz brakujący drugi raport w 0, 15 i 35 procentach przypadków. Te liczby są wartościami do kwalifikacji, nie zatwierdzonymi liczebnościami. W scenariuszu zerowym drugi raport nie zawiera dodatkowej informacji warunkowo względem pierwszego i cech wspólnych. W scenariuszu komplementarnym raporty dostarczają informacji o składowych dwóch kontekstów. Dodatkowe warunki obejmują dominację jednego kontekstu w kryterium, zależny błąd obu raportów, przesunięcie skali i przeniesienie do nowego rodzaju placówki.
+\subsection{Synthetic qualification and missing reports}
+Before any empirical study, evaluate the benchmark with a synthetic report generator and independent criterion whose construction truth is known. Proposed scenarios include 10, 20 or 40 institutions, 10 or 20 children per institution, low and high contributions of a common behavioral component, varying informant variances and a missing second report in 0, 15 and 35 percent of cases. These numbers serve qualification and are not approved sample sizes. Under the null scenario, the second report contains no additional information conditional on the first and common features. Under complementarity, reports provide information on components of both contexts. Additional conditions include criterion dominance by one context, dependent errors of both reports, scale shift and transfer to a new institution type.
 
-Ocenia się średni błąd i pokrycie przedziału różnicy, odsetek błędnie faworyzowanych modeli w scenariuszu zerowym, niestabilność wyboru jednoźródłowego i wrażliwość na liczbę placówek. Replikacje i praktyczny efekt docelowy ustala się przed oceną niezależnych ziaren, po analizie precyzji Monte Carlo. Niepełna para raportów zmienia populację, w której można stosować model pełnej integracji. Główna ocena wykorzystuje wspólny kompletny zbiór, a wtórnie raportuje się pokrycie modelu i wydajność procedury zastępczej, gdy dostępny jest tylko jeden raport. Mechanizmy braków zależne od charakterystyki dziecka lub jakości relacji z placówką wymagają jawnej analizy wrażliwości; niedostępności nie koduje się jako niskiego natężenia zachowania.
+Assess mean error and coverage of the difference interval, false model-favoring rates in the null scenario, instability of single-source selection, and sensitivity to institution count. Replications and the practical target effect are specified before evaluation on independent seeds, following Monte Carlo precision analysis. An incomplete report pair changes the population for which the full integration model can be used. The primary evaluation uses the shared complete set; model coverage and fallback procedure performance when only one report is available are reported secondarily. Missingness mechanisms depending on child characteristics or relationships with the institution require explicit sensitivity analysis; unavailability is not coded as low behavioral intensity.
 
-\section{Plan weryfikacji empirycznej i zakres interpretacji}
+\section{Empirical verification plan and scope of interpretation}
 
-Prospektywne porównanie wykorzystuje sparowane błędy przewidywania dla tych samych nowych dzieci. Raportuje się ich różnicę oraz niepewność z uwzględnieniem skupienia obserwacji w placówkach. Porównanie na różnych zbiorach dzieci nie odpowiada na główne pytanie o wartość dodania drugiego raportu.
+The prospective comparison uses paired prediction errors for the same new children. Their difference and uncertainty are reported with clustering within institutions accounted for. Comparing different sets of children does not answer the primary question about adding a second report.
 
-\subsection{Właściwy punkt odniesienia dla modelu wieloźródłowego}
+\subsection{Appropriate reference for a multi-source model}
 
-Rozbieżność raportów rodzica i nauczyciela nie wyklucza ich komplementarności: każde źródło może odzwierciedlać inny fragment zachowania. W projekcie przyrost ma sens wtedy, gdy model wykorzystujący oba raporty zmniejszy błąd względem lepszego modelu jednoźródłowego, wybranego bez wglądu w odpowiedzi z próby testowej. Do porównania potrzebne są te same dzieci, to samo kryterium i te same dane bazowe po obu stronach kontrastu. Jeżeli kryterium nadmiernie odzwierciedla tylko jeden kontekst, różnica błędów może faworyzować raport z tego kontekstu zamiast rozstrzygać o korzyści z integracji obu źródeł.
+Discrepancies between parent and teacher reports do not preclude complementarity: each source may reflect a different part of behavior. In this design, incremental gain is meaningful when the model using both reports reduces error relative to the better single-source model selected without inspecting test outcomes. The comparison requires the same children, criterion and baseline data on both sides of the contrast. If a criterion disproportionately reflects only one context, the error difference may favor that context's report rather than determining the benefit of integrating both sources.
 
-\section{Wyniki}
+\section{Results}
 
-Nie przeprowadzono symulacji ani pomiarów spełniających przedstawiony kontrakt. Przyrost predykcyjny pozostaje nierozstrzygnięty.
+Neither simulations nor measurements satisfying the stated contract have been performed. Incremental predictive value remains unresolved.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Nawet niezależna obserwacja jest obarczona błędem oraz ograniczona okresem i warunkami obserwacji. Zysk predykcyjny wobec tak zdefiniowanego kryterium nie oznacza prawdziwości wszystkich raportów ani trafności klinicznej oceny indywidualnej. Brak korzyści może wynikać z nadmiarowości drugiego raportu, niedoskonałości modelu, małej próby lub pomiaru niewykorzystującego różnic środowiskowych. P03 dotyczy samej rozbieżności; P02 opisuje zachowanie w konkretnym kontekście. Wspólny benchmark P04 stanowi oddzielne pytanie o predykcję, nie zastępuje badań tych zagadnień.
+Even independent observation is subject to error and constrained by observation period and conditions. Predictive gains against this defined criterion do not establish truthfulness of every report or clinical validity of individual evaluation. Absence of a benefit may result from redundancy of the second report, model limitations, small sample size or a measurement that does not capture contextual differences. P03 addresses discrepancies themselves, while P02 describes behavior within a specific context. The shared P04 benchmark addresses a distinct predictive question and does not replace investigations of those topics.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Kryterium dwukontekstowe i wspólna walidacja pozwalają ocenić przyrostową informację drugiego raportu bez przecieku wyników. Ostateczna decyzja jest zależna od kwalifikacji wspólnej skali i dostępności niezależnego kryterium.
+A two-context criterion and common validation enable assessment of incremental information from the second report without outcome leakage. The final decision depends on qualification of the common scale and availability of an independent criterion.
 
-\section*{Bibliografia}
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}

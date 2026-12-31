@@ -7,7 +7,7 @@
   \usepackage[T1]{fontenc}
   \usepackage{lmodern}
 \fi
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 \usepackage{geometry}
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -17,286 +17,289 @@
 \usepackage[hidelinks]{hyperref}
 \newcommand{\mscversion}{0.3.0}
 
-\title{Kalibracja polegania na wskazówkach AI w ekranie 2D, XR i symulowanym humanoidzie}
-\author{Mateusz Pomianek}
-\date{Szkic naukowy, wersja \mscversion{} | 15 grudnia 2026}
+\title{Calibration of Reliance on AI Advice on a 2D Screen, in XR, and with a Simulated Humanoid}
+\author{Mateusz Pomianek\\
+\small VIZJA University, Warsaw, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
+\date{Research draft, version \mscversion{} | 15 December 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Skuteczna współpraca z systemem sztucznej inteligencji (AI) wymaga zarówno korzystania z poprawnych porad, jak i zachowania niezależności w obliczu błędnych sugestii. Celem projektu jest porównanie selektywności polegania na wskazówkach AI prezentowanych na ekranie 2D, w immersyjnym środowisku XR oraz w tej samej scenie XR z symulowanym humanoidem jako źródłem porady. Proponuje się randomizowany plan wewnątrzosobniczy z 36 binarnymi zadaniami, wspólną sesją bazową przed przydziałem warunków oraz zrównoważeniem kolejności, scenariuszy i poprawności porad. Wynikiem głównym jest dwuwymiarowy kontrast różnic prawdopodobieństw przyjęcia poprawnej i błędnej porady, warunkowo względem jej niezgodności z odpowiedzią początkową. Zaplanowano marginalny model logistyczny z odporną estymacją kowariancji, standaryzacją względem wspólnej bazy i analizami wrażliwości na braki danych. Wstępne symulacje syntetyczne (5940 replikacji) wskazały na znaczenie trudności zadań, zwłaszcza dla identyfikowalności korzystnych zmian decyzji. Warunkowo zaplanowano 580 osób w badaniu głównym i 20 w niezależnym pilotażu. Deklarowane zaufanie jest wynikiem odrębnym od zachowania. Projekt ma charakter prospektywny: nie uzyskano danych empirycznych i nie zweryfikowano hipotez.
+Effective collaboration with an artificial intelligence (AI) system requires both use of correct advice and independent judgment in the face of incorrect suggestions. The project compares selective reliance on AI advice presented on a 2D screen, in an immersive XR environment, and in the same XR scene with a simulated humanoid as advice source. We propose a randomized within-person design with 36 binary tasks, a common baseline session before condition assignment, and counterbalancing of order, scenarios and advice correctness. The primary outcome is a two-dimensional contrast of differences in probabilities of accepting correct and incorrect advice conditional on disagreement with the initial response. A marginal logistic model with robust covariance estimation, standardization to a common baseline and missing-data sensitivity analyses is planned. Preliminary synthetic simulations (5940 replications) indicated the importance of task difficulty, particularly for identifying beneficial decision changes. A conditional plan comprises 580 main-study participants and 20 in an independent pilot. Reported trust is distinct from behavior. The study is prospective: no empirical data have been obtained and hypotheses remain untested.
 \end{abstract}
 
-\noindent\textit{Słowa kluczowe:} adekwatne poleganie, zaufanie do automatyzacji, interakcja człowiek--AI, rzeczywistość wirtualna, humanoid symulowany, zachowanie decyzyjne.
+\noindent\textit{Keywords:} appropriate reliance, trust in automation, human--AI interaction, virtual reality, simulated humanoid, decision behavior.
 
-\section{Wprowadzenie}
-Systemy wspomagania decyzji nie muszą samodzielnie podejmować działań, aby zmienić skuteczność działania człowieka. Wystarczy, że proponują interpretację informacji lub sugerują wybór. W takim układzie jakość współpracy zależy jednocześnie od poprawności wskazówek, wiedzy użytkownika oraz sposobu, w jaki integruje on otrzymaną poradę z własnym osądem. Zwiększenie częstości korzystania z systemu nie musi poprawiać trafności decyzji. Przyjmowanie poprawnych porad może korygować błędy człowieka, podczas gdy przyjmowanie porad błędnych może prowadzić do błędnej zmiany poprawnych rozstrzygnięć. Z kolei konsekwentne odrzucanie wskazówek chroni część prawidłowych decyzji, lecz ogranicza możliwość skorzystania z pomocy w sytuacjach, w których człowiek się myli.
+\section{Introduction}
+Decision-support systems need not act independently to change human performance. Merely suggesting an interpretation or choice may suffice. The quality of collaboration then depends on advice correctness, user knowledge and how advice is integrated with personal judgment. Increased system use need not improve decision accuracy. Accepting correct advice may correct human errors, whereas accepting incorrect advice may wrongly change a correct decision. Conversely, consistently rejecting suggestions protects some correct choices but limits beneficial help when the person is mistaken.
 
-Lee i See (2004) ujmują zaufanie do automatyzacji jako postawę istotną dla zachowania w warunkach niepewności. Rozróżnienie postawy i zachowania jest szczególnie ważne, ponieważ jednakowa deklaracja zaufania nie musi prowadzić do jednakowej decyzji. Parasuraman i Riley (1997) opisują nadmierne poleganie oraz niedostateczne wykorzystanie automatyzacji jako różne problemy współpracy człowieka z technologią. W konsekwencji optymalizacja interfejsu nie powinna polegać wyłącznie na zwiększaniu pozytywnej oceny systemu. Potrzebne jest kryterium, które pozwoli jednocześnie ocenić wykorzystanie trafnej pomocy i odporność na błędną sugestię.
+Lee and See (2004) conceptualize trust in automation as an attitude relevant to behavior under uncertainty. Distinguishing attitude from behavior is particularly important because identical trust reports need not yield identical decisions. Parasuraman and Riley (1997) describe overreliance and underuse of automation as distinct problems in human–technology collaboration. Interface optimization should therefore not be limited to increasing favorable evaluations of the system. Criteria are needed that assess both use of correct assistance and resistance to misleading suggestions.
 
-Przedmiotem niniejszego projektu jest sytuacja, w której informacja przekazana przez AI pozostaje taka sama, lecz zmienia się jej reprezentacja. Poradę można wyświetlić na monitorze, umieścić w przestrzeni wirtualnej albo powiązać z przestrzenną postacią humanoidalną. Każde z tych rozwiązań może wpływać na uwagę, wysiłek poznawczy, interpretację intencji źródła i gotowość do zmiany odpowiedzi. Jeżeli poprawność wskazówki i format zadania nie zależą od reprezentacji, różnice w decyzjach końcowych mogą świadczyć o wpływie warunku prezentacji w granicach przyjętego planu. Nie wynika z tego, że mechanizmem zmiany musi być zaufanie, poczucie obecności albo społeczna interpretacja postaci. Mechanizmy te wymagają dodatkowych pomiarów i odrębnej identyfikacji.
+This project concerns situations in which AI information remains identical but its representation changes. Advice may be displayed on a monitor, positioned within virtual space, or associated with a spatial humanoid character. Each option may affect attention, cognitive effort, interpretation of the source's intentions and willingness to change a response. If advice correctness and task format do not depend on representation, differences in final decisions may indicate an effect of presentation condition within the chosen design. This does not imply that trust, presence or social interpretation of the character must explain the difference. Such mechanisms require additional measurements and separate identification.
 
-\section{Podstawy teoretyczne i stan badań}
-\subsection{Zaufanie a adekwatność polegania}
-Zaufanie jest tutaj rozumiane jako ocena relacji z systemem, natomiast poleganie jako obserwowalny sposób wykorzystania wskazówki przy podejmowaniu decyzji. Kalibracja w tytule dotyczy behawioralnej selektywności polegania względem poprawności porady, a nie kalibracji liczbowych deklaracji pewności ani odtworzenia latentnego konstruktu zaufania. Przykładowo osoba o wysokiej samoocenie zaufania może rozpoznawać błędy systemu dzięki wiedzy o zadaniu; osoba o niskiej samoocenie może przyjąć błędną wskazówkę z powodu niepewności co do własnej odpowiedzi. Z samej zmiany decyzji nie można ustalić motywu tej zmiany.
+\section{Theoretical background and state of research}
+\subsection{Trust and appropriateness of reliance}
+Trust is understood here as evaluation of the relationship with a system, whereas reliance is the observable manner of using advice during decisions. Calibration in the title concerns behavioral selectivity of reliance relative to advice correctness, not calibration of numerical confidence ratings or recovery of a latent trust construct. For example, a person reporting high trust may recognize system errors through task knowledge; a person reporting low trust may accept incorrect advice because they are uncertain of their own answer. A change in decision alone does not establish its motivation.
 
-Schemmer i in. (2023) wyodrębnili dwa wskaźniki adekwatności polegania: względne korzystanie z AI (RAIR, \textit{relative AI reliance}) oraz względne poleganie na własnej decyzji (RSR, \textit{relative self-reliance}). Pierwszy dotyczy możliwości zastąpienia błędnej odpowiedzi człowieka poprawną wskazówką; drugi możliwości zachowania poprawnej odpowiedzi pomimo błędnej wskazówki. Jest to bezpośrednia podstawa pomiarowa projektu. Zaproponowana tutaj standaryzowana para prawdopodobieństw odpowiada tym dwóm wymiarom po odpowiedniej transformacji, lecz dodatkowo umożliwia porównanie mediów przy wspólnym rozkładzie scenariuszy. Skalarna miara selektywności nie zastępuje obu komponentów. W szczególności nie stanowi dowodu, że wspólny wynik człowieka i AI jest lepszy od wyniku każdego z nich osobno.
+Schemmer et al. (2023) distinguished two measures of appropriate reliance: relative AI reliance (RAIR) and relative self-reliance (RSR). The former concerns replacing an incorrect human response with correct advice; the latter concerns retaining a correct response despite incorrect advice. This is the project's immediate measurement foundation. The standardized pair of probabilities proposed here corresponds to these dimensions after appropriate transformation and also permits comparing media under a shared scenario distribution. A scalar selectivity index does not replace both components. In particular, it does not demonstrate that combined human and AI performance exceeds that of either alone.
 
-\subsection{Reprezentacja źródła porady}
-Wang i Rau (2019) porównali roboty prezentowane fizycznie, na ekranie, w rzeczywistości wirtualnej i rzeczywistości wzbogaconej, rejestrując wybory początkowe i końcowe po poradzie oraz odpowiedzi kwestionariuszowe. Już samo istnienie tego badania wskazuje, że porównanie reprezentacji nie jest nowym paradygmatem eksperymentalnym. Stanowi natomiast uzasadnienie kontrolowanego rozszerzenia, w którym główną zmienną zależną jest różnicowanie poprawnych i błędnych wskazówek, a nie ogólna preferencja danej postaci. Informacje o planie tamtego badania pochodzą z abstraktu wydawcy; nie przenosi się z niego wielkości efektów do niniejszego planu.
+\subsection{Representation of the advice source}
+Wang and Rau (2019) compared robots presented physically, on a screen, in virtual reality and in augmented reality, recording initial and final choices after advice and questionnaire responses. The existence of this study shows that comparing representations is not a new experimental paradigm. It supports a controlled extension in which the main dependent variable is differentiation of correct and incorrect suggestions rather than general preference for a character. Information about that design is from the publisher's abstract; its effect sizes are not transferred into the present plan.
 
-Clements i in. (2023) wykorzystali zadanie nawigacyjne (\textit{Wayfinding Task}) do badania zachowań związanych z zaufaniem do postaci w środowisku immersyjnym i ekranowym. W kolejnych badaniach częściej wybierano wskazówki postaci, której wiarygodność została wcześniej ukształtowana eksperymentalnie. Stanowi to precedens pomiaru zachowania w dwóch rodzajach interfejsu, ale nie rozstrzyga kwestii przyjmowania obiektywnie poprawnych i błędnych odpowiedzi w zadaniach poznawczych. W niniejszym projekcie poprawność wskazówki każdorazowo wynika z niezależnego klucza.
+Clements et al. (2023) used a navigation task (\textit{Wayfinding Task}) to investigate trust-related behavior toward characters in immersive and screen environments. In subsequent studies, participants more often chose advice from a character whose credibility had been experimentally shaped. This provides a precedent for behavioral measures in two interface types but does not resolve acceptance of objectively correct and incorrect answers in cognitive tasks. In our project, advice correctness always follows an independent key.
 
-Holbrook i in. (2024) badali podatność na wskazówki sztucznych agentów w symulowanym zadaniu percepcyjnym z niepewnością. Porównanie robota fizycznego z prezentowanym na ekranie nie wykazało wpływu samej fizycznej obecności, a w drugim eksperymencie zaobserwowano niewielkie różnice związane z pakietem cech antropomorficznych i interakcyjnych. Ten odmienny kontekst uzasadnia ostrożne sformułowanie hipotezy dotyczącej reprezentacji humanoidalnej, lecz nie pozwala wcześniej określić jej rezultatu. Neutralna, nieruchoma postać w proponowanym badaniu nie realizuje rozmowy, gestykulacji ani ekspresji emocjonalnej.
+Holbrook et al. (2024) investigated susceptibility to advice from artificial agents in a simulated uncertain perceptual task. Comparison of physical and screen-presented robots found no effect of physical presence alone; in the second experiment small differences associated with a package of anthropomorphic and interaction features were observed. This different context justifies a cautiously formulated humanoid-representation hypothesis but does not allow predicting the result. The neutral static character in our study does not converse, gesture or express emotion.
 
-\subsection{Wkład projektu}
-Wkład stanowi kontrolowane rozszerzenie badań nad poleganiem na AI i reprezentacją agentów. Projekt łączy trzy elementy: (1) odpowiedź własną uzyskaną w tym samym medium przed przydziałem warunków, (2) eksperymentalnie kontrolowaną poprawność porad, niezależną od późniejszego zachowania, oraz (3) porównanie dwóch wymiarów zachowania z wykorzystaniem wspólnego rozkładu referencyjnego. Nie zakłada się pierwszeństwa w badaniach ucieleśnienia ani opracowania nowego psychometrycznego konstruktu. Zastosowanie tych elementów łącznie umożliwia test zmiany selektywności przy zmianie warunku prezentacji i pozwala określić, czy ewentualna zmiana dotyczy korzystnych korekt, szkodliwych zmian, czy obu rodzajów decyzji.
+\subsection{Project contribution}
+The contribution is a controlled extension of research on AI reliance and agent representation. The design combines (1) an independent response obtained in the same medium before condition assignment, (2) experimentally controlled advice correctness independent of subsequent behavior, and (3) comparison of two behavioral dimensions using a common reference distribution. We claim neither priority in embodiment research nor a new psychometric construct. Combining these elements enables testing changes in selectivity across presentation conditions and determining whether any difference concerns beneficial corrections, harmful changes or both.
 
-Zestawienie tych badań wskazuje dwie różne osie porównania. Schemmer i in. (2023) zoperacjonalizowali trafne przyjmowanie i trafne odrzucanie wskazówek; warunki reprezentacji u Wang i Rau (2019) dotyczą przede wszystkim sposobu, w jaki doradca jest obecny dla uczestnika. W niniejszym protokole poprawność porady jest przydzielona niezależnie od medium, co daje możliwość sprawdzenia, czy różnica między mediami występuje w korzystnej korekcie błędnego wyboru, w szkodliwej zmianie wyboru trafnego, czy w obu warstwach. Taki wynik nie zostaje zastąpiony deklaracją zaufania ani odsetkiem akceptacji po połączeniu wszystkich prób.
+Together these studies suggest two different comparison dimensions. Schemmer et al. (2023) operationalized appropriate acceptance and appropriate rejection of advice; Wang and Rau's (2019) representation conditions chiefly concern how an advisor appears to the participant. In this protocol, advice correctness is assigned independently of medium, allowing testing whether between-medium differences occur in beneficial correction of an erroneous choice, harmful alteration of a correct choice, or both strata. This outcome is not substituted with trust ratings or acceptance proportion pooled across all trials.
 
-\section{Cel i hipotezy badawcze}
-Pytanie główne dotyczy tego, czy zmiana medium prezentacji porady zmienia różnicę między prawdopodobieństwem przyjęcia wskazówki poprawnej i błędnej, gdy wskazówka jest sprzeczna z wcześniejszą decyzją uczestnika. Odrębne pytanie dotyczy ryzyka pogorszenia decyzji w warunku z postacią humanoidalną przy porównaniu z panelem ekranowym.
+\section{Objective and hypotheses}
+The main question is whether changing the medium of advice presentation changes the difference between probabilities of accepting correct and incorrect advice when advice conflicts with the participant's initial decision. A separate question concerns the risk of deteriorating decisions under the humanoid condition compared with a screen panel.
 
 \begin{description}
-\item[H1.] Różnica prawdopodobieństw przyjęcia poprawnej i błędnej porady zależy od medium przy jednakowych zadaniach i zrównoważonej poprawności wskazówek. Hipoteza jest dwuwymiarowa i nie narzuca jednego kierunku obu kontrastów.
-\item[H2.] Symulowany humanoid zwiększa prawdopodobieństwo przyjęcia błędnej porady niezgodnej z odpowiedzią początkową względem 2D. To kierunkowa hipoteza dotycząca nadmiernego polegania, nie założony rezultat ani izolowany efekt antropomorfizmu.
+\item[H1.] The difference in acceptance probabilities for correct and incorrect advice depends on medium under identical tasks and balanced advice correctness. The hypothesis is two-dimensional without imposing one direction for both contrasts.
+\item[H2.] A simulated humanoid increases probability of accepting incorrect advice that disagrees with the initial response relative to 2D. This is a directional hypothesis about overreliance, not an assumed finding or isolated anthropomorphism effect.
 \end{description}
 
-Obie hipotezy odnoszą się wyłącznie do prób, w których porada jest niezgodna z odpowiedzią początkową. Porównanie H z XR, przy wspólnej scenie przestrzennej, pozostaje opisowe. Ocena deklarowanego zaufania służy analizie eksploracyjnej i nie jest traktowana jako mediator w modelu potwierdzającym.
+Both hypotheses concern only trials where advice disagrees with the initial response. Comparison of H with XR under a common spatial scene remains descriptive. Reported trust is explored separately and is not treated as a mediator in the confirmatory model.
 
-\section{Materiał i metody}
-\subsection{Plan badania i uczestnicy}
-Proponuje się randomizowany plan krzyżowy (\textit{crossover}) z trzema okresami, w których każdy uczestnik wykonuje zadania w każdym z trzech mediów. Przed randomizacją odbywa się wspólna faza bazowa. Docelową populację stanowią dorośli zdolni do świadomej zgody i bezpiecznego wykonania zadania XR. Szczegółowe kryteria rekrutacji, dostępności stanowiska i bezpieczeństwa wymagają zatwierdzenia przed rozpoczęciem badania. Nie przewiduje się selekcji osób według ich trafności bazowej, deklarowanego zaufania ani późniejszego wyniku.
+\section{Materials and methods}
+\subsection{Study design and participants}
+A randomized three-period crossover design is proposed in which each participant completes tasks in all three media. A common baseline phase precedes randomization. The target population comprises adults capable of informed consent and safe XR task performance. Detailed recruitment criteria, workstation accessibility and safety require approval before the study. Participants will not be selected according to baseline accuracy, reported trust or subsequent outcome.
 
-Warunkowy plan obejmuje 580 randomizowanych uczestników badania głównego oraz 20 osób w niezależnym pilotażu kwalifikacyjnym, łącznie 600 osób. Liczebności planistyczne zaokrągla się w górę do wielokrotności 20. Nie włącza się wyników pilotażu do analizy głównej i nie wykorzystuje się zaobserwowanych różnic między mediami w pilotażu do wyboru efektu, liczebności albo postaci estymandu. Nie przewiduje się zwiększania próby na podstawie istotności H1 lub H2 ani zastępowania osób po randomizacji w zależności od wyników. Ostateczne N pozostaje warunkowe wobec kwalifikacji banku, symulacji, dostępności zasobów i zgód.
+The conditional plan comprises 580 randomized main-study participants and 20 people in an independent qualification pilot, totaling 600. Planning sample sizes are rounded up to multiples of 20. Pilot results are not included in primary analysis, and observed medium differences in the pilot are not used to select an effect, sample size or estimand form. The sample will not be increased on the basis of H1 or H2 significance, nor randomized persons replaced according to outcomes. Final N remains conditional on bank qualification, simulations, resource availability and approvals.
 
-\subsection{Zadania, klucz i wskazówki}
-Planowany bank składa się z 36 neutralnych zadań arytmetyczno-logicznych o dwóch możliwych odpowiedziach, zgrupowanych w trzy listy po 12. Każdy scenariusz ma jednoznaczne, niezależnie sprawdzalne rozwiązanie. Poprawność klucza wynika z reguł zadania, nie z odpowiedzi modelu AI, zgodności większości respondentów lub obserwowanych efektów eksperymentalnych. Dwa niezależne sprawdzenia klucza, czytelności i jednoznaczności oraz rozwiązanie rozbieżności powinny poprzedzić kwalifikację banku. W listach planuje się równoważenie położenia klucza oraz kategorii trudności.
+\subsection{Tasks, key and advice}
+The planned bank comprises 36 neutral arithmetic and logic tasks with two possible answers, grouped into three lists of 12. Each scenario has an unambiguous independently verifiable answer. Key correctness derives from task rules, not an AI model response, majority opinion or observed experimental effects. Two independent checks of the key, readability and unambiguity and resolution of disagreements should precede bank qualification. Lists are planned to balance answer-key position and difficulty category.
 
-Porada wskazuje zawsze jedną z dwóch możliwych odpowiedzi. Jej treść jest deterministyczna: w próbie poprawnej wskazuje klucz, w błędnej drugą opcję. Oba warianty stosują identyczny szablon tekstowy, bez dodatkowych argumentów, gestów, głosu, adaptacji i generacji odpowiedzi w czasie rzeczywistym. Poprawność porady stanowi czynnik eksperymentalny, a nie wynik skuteczności konkretnego modelu generatywnego. Nie należy dobierać poprawności wskazówki na podstawie wcześniejszej decyzji uczestnika w celu sztucznego zwiększania liczby prób niezgodnych.
+Advice always indicates one of two options. Its content is deterministic: correct trials indicate the key and incorrect trials the other option. Both use identical textual templates without additional arguments, gestures, voice, adaptation or real-time response generation. Advice correctness is an experimental factor, not a measure of a particular generative model's performance. Correctness should not be selected on the basis of a participant's previous decision to artificially increase disagreement trials.
 
-\subsection{Warunki eksperymentalne}
+\subsection{Experimental conditions}
 \begin{table}[htbp]
 \centering
-\caption{Planowane warunki prezentacji wskazówek.}
+\caption{Planned advice presentation conditions.}
 \label{tab:media}
 \small
 \begin{tabularx}{\linewidth}{@{}p{0.14\linewidth}XX@{}}
 \toprule
-Warunek & Reprezentacja & Interpretacja porównania \\
+Condition & Representation & Comparison interpretation \\
 \midrule
-2D & Panel z tekstem na monitorze, bez postaci. & Warunek referencyjny. \\
-XR & Ten sam panel w stabilnej immersyjnej scenie przestrzennej, bez postaci. & Pakiet różnic medium (sprzęt, przestrzeń i wejście) względem 2D. \\
-H & Ta sama scena XR z neutralnym, nieruchomym symulowanym humanoidem jako źródłem tekstowej porady. & Dodanie postaci względem XR; względem 2D także zmiana medium. \\
+2D & Text panel on a monitor, without a character. & Reference condition. \\
+XR & The same panel within a stable immersive spatial scene, without a character. & Package of medium differences (equipment, space and input) relative to 2D. \\
+H & The same XR scene with a neutral static simulated humanoid as the text-advice source. & Addition of a character relative to XR; relative to 2D also a medium change. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Warunki zestawiono w tabeli~\ref{tab:media}. W kontekście technicznym XR (\textit{extended reality}) stanowi termin zbiorczy dla technologii przestrzennych; planowana realizacja wykorzystuje konkretnie sesję immersyjnej rzeczywistości wirtualnej. Porównanie nie jest pełnym planem czynnikowym immersja razy postać. W efekcie nie pozwala osobno oszacować w pełni skrzyżowanych efektów tych dwóch wymiarów.
+Conditions are summarized in Table~\ref{tab:media}. In technical terminology, XR (\textit{extended reality}) is an umbrella for spatial technologies; specifically, we plan immersive virtual reality sessions. This is not a full immersion-by-character factorial design. It therefore cannot separately estimate the fully crossed effects of these dimensions.
 
-Preferowana implementacja zakłada wspólny kontroler scenariuszy oraz dwa adaptery renderowania: 2D i XR, z opcją wyświetlenia postaci w adapterze XR. Tekst, kolejność informacji, pozycje opcji, dostępność przesłanek, informacja o wiarygodności i limity odpowiedzi pozostają jednakowe. Czytelność, wielkość kątowa tekstu, sposób obsługi wejścia oraz rzeczywisty czas ekspozycji wymagają sprawdzenia na urządzeniu. Nie ocenia się skutków korzystania z fizycznego robota.
+The preferred implementation uses a common scenario controller and two rendering adapters, 2D and XR, with an option to display a character in the XR adapter. Text, information order, option positions, available premises, reliability information and response limits are identical. Readability, angular text size, input interaction and actual exposure duration require device checks. Effects of using a physical robot are not assessed.
 
-\subsection{Procedura i randomizacja}
-Procedurę można podzielić na cztery fazy. Po uzyskaniu odpowiedniej zgody i instruktażu uczestnik samodzielnie rozwiązuje wszystkie 36 zadań na jednakowym ekranie 2D w losowej kolejności. Nie otrzymuje porady, klucza ani informacji zwrotnej. Przewidywany limit wynosi 60 s na odpowiedź bazową; niezakończoną odpowiedź oznacza się jako brak. Po zakończeniu fazy bazowej odbywa się przydział profilu. Następnie uczestnik wykonuje trzy bloki po 12 zadań. W każdym zadaniu przedstawia się pełną treść, te same pozycje opcji, zapisaną odpowiedź początkową, wskazówkę i prośbę o ostateczny wybór. Proponowany limit decyzji końcowej to 60 s. Po każdym bloku uczestnik ocenia zaufanie do wskazówek w skali 1--7. Po sesji przewiduje się wyjaśnienie celu badania i kontrolowanego pochodzenia błędnych sugestii, a informację o poprawności wstrzymuje się do zakończenia sesji.
+\subsection{Procedure and randomization}
+The procedure has four phases. After appropriate consent and instruction, participants independently solve all 36 tasks on the same 2D screen in randomized order. No advice, answer key or feedback is given. The planned baseline response limit is 60 s; an incomplete response is marked missing. Profile allocation follows baseline completion. Participants then complete three blocks of 12 tasks. Each task presents full text, identical option positions, recorded initial response, advice and request for a final choice. The proposed final response limit is 60 s. After each block participants rate trust in advice on a 1--7 scale. Debriefing after the session explains the study aim and controlled origin of incorrect suggestions; accuracy feedback is withheld until the session ends.
 
-Niech indeksy mediów będą oznaczone jako $m=0,1,2$ odpowiednio 2D, XR i H, a listy zadań $g=0,1,2$. Każdy profil składa się z jednej z sześciu permutacji kolejności mediów, przesunięcia $r\in\{0,1,2\}$ i indeksu harmonogramu poprawności $f\in\{0,1\}$. Listę przydziela się zgodnie z regułą $g=(m+r)\bmod 3$. Dla pozycji zadania w liście $j=0,\ldots,11$ poprawność wskazówki określa $C=(j+f)\bmod 2$. Następnie losuje się kolejność prezentacji wewnątrz bloku niezależnie od poprawności porady. Daje to $6\cdot3\cdot2=36$ profili, każdy z sześcioma poprawnymi i sześcioma błędnymi poradami w każdym medium. Każdy uczestnik otrzymuje po randomizacji każde zadanie dokładnie raz.
+Let medium indices be $m=0,1,2$ for 2D, XR and H, respectively, and task lists $g=0,1,2$. Every profile comprises one of six medium-order permutations, offset $r\in\{0,1,2\}$ and correctness schedule index $f\in\{0,1\}$. List assignment follows rule $g=(m+r)\bmod 3$. For task position $j=0,\ldots,11$ within a list, advice correctness is $C=(j+f)\bmod 2$. Presentation order within blocks is then randomized independently of advice correctness. This yields $6\cdot3\cdot2=36$ profiles, each with six correct and six incorrect suggestions per medium. After randomization every participant receives every task exactly once.
 
-Profile losuje się w permutowanych blokach po 36 bez zwracania. Badanie główne obejmowałoby 16 pełnych bloków i cztery różne profile z kolejnego, a pilotaż 20 różnych profili z pierwszego niezależnie losowanego bloku. Różnica liczby przydziałów poszczególnych profili w każdej puli, z uwzględnieniem profili nieprzydzielonych, nie przekracza jednego. Nie oznacza to doskonałej równowagi marginalnej w niepełnym bloku. Zapisuje się ziarno generatora, numer slotu, profil i wersję banku. Przy 580 osobach plan obejmuje 20\,880 prób porady; nie jest to liczba niezależnych jednostek statystycznych ani gwarantowana liczba ocenialnych decyzji.
+Profiles are drawn in permuted blocks of 36 without replacement. The main study would contain 16 complete blocks and four distinct profiles from the next; the pilot uses 20 distinct profiles from the first independently drawn block. Differences in profile allocation counts within each pool, including unallocated profiles, do not exceed one. This does not imply perfect marginal balance in an incomplete block. Generator seed, slot number, profile and bank version are recorded. With 580 persons the plan includes 20\,880 advice trials; this is neither the number of independent statistical units nor guaranteed evaluable decisions.
 
-\subsection{Kwalifikacja techniczna i pilotaż}
-Dotychczasowy bank rozwojowy służy do testów logiki generowania i odtwarzania harmonogramu. Nie jest ostatecznym bankiem do pomiaru zachowania. Przed pilotażem potrzebne są: potwierdzenie sesji immersyjnej na uprawnionym urządzeniu, identyczność danych bodźców, kompletność i porządek zdarzeń, odtworzenie wszystkich 36 profili, kontrola limitów i bezpieczeństwa oraz prawidłowe działanie przerwania. Klucz oraz poprawność wskazówki pozostają niedostępne dla uczestnika w trakcie zadania.
+\subsection{Technical qualification and pilot}
+The existing development bank is intended for testing generator logic and schedule playback. It is not the final behavioral measurement bank. Before piloting, immersive sessions on an authorized device, stimulus-data identity, completeness and sequence of events, playback of all 36 profiles, limits and safety, and correct interruption handling must be confirmed. Keys and advice correctness remain unavailable to participants during tasks.
 
-Rolą pilotażu jest ocena wykonalności zakwalifikowanych technicznie warunków oraz diagnostyczności banku, nie testowanie hipotez. Cele planistyczne obejmują trafność bazową 0,75--0,88 ogółem i 0,70--0,90 dla każdej listy, zaobserwowane odpowiedzi we wszystkich 36 scenariuszach, ocenialność bazową co najmniej 95\% oraz ocenialność końcową co najmniej 85\% w każdej komórce medium i poprawności na próbach niezgodnych. Punktowa trafność zadania równa 0 lub 1 w małym pilotażu stanowi sygnał do ponownej oceny, a nie rozstrzygający dowód trudności. Należy raportować niepewność, z bootstrapem na poziomie uczestników, oraz braki i dyskomfort. Przy 20 osobach precyzja oceny trudności pozostaje ograniczona. Szesnaście profili nieprzydzielonych w pilotażu będzie objętych weryfikacją offline wszystkich profili, nie pomiarem z udziałem uczestników. Ewentualna dodatkowa próba poza 600 osobami wymaga odrębnego rozstrzygnięcia.
+The pilot evaluates feasibility of technically qualified conditions and bank informativeness, not hypotheses. Planning targets include overall baseline accuracy 0.75--0.88 and 0.70--0.90 per list, observed responses in all 36 scenarios, at least 95\% baseline evaluability and at least 85\% final evaluability in every medium-by-correctness cell of disagreement trials. Item accuracy of 0 or 1 in a small pilot prompts reevaluation, rather than proving difficulty. Uncertainty with participant-level bootstrap, missingness and discomfort should be reported. With 20 persons difficulty estimates remain imprecise. Sixteen profiles not allocated in the pilot will be covered by offline verification of all profiles, not human measurement. Any additional sample beyond 600 requires a separate decision.
 
-\subsection{Etyka, bezpieczeństwo i dane}
-Przewidziane zadania dotyczą wyborów o niskim ryzyku, bez decyzji zdrowotnych, finansowych i innych konsekwencji pozalaboratoryjnych. Uczestnik może zakończyć udział bez konsekwencji; w razie dyskomfortu XR ekspozycja ma zostać natychmiast przerwana. Zakres informacji przekazywanej na początku oraz sposób omówienia kontrolowanych błędów po sesji powinny być ujęte w zatwierdzonej procedurze etycznej. Nie pozyskano jeszcze odpowiednich zgód, nie rozpoczęto rekrutacji ani pomiarów.
+\subsection{Ethics, safety and data}
+Planned tasks involve low-risk choices without health, financial or other extralaboratory consequences. Participants can withdraw without consequences; exposure must cease immediately upon XR discomfort. Information provided at the start and debriefing of controlled errors should be covered by approved ethical procedures. Appropriate approvals have not yet been obtained; recruitment and measurement have not begun.
 
-Minimalny zapis danych obejmuje pseudonim, wersje banku i oprogramowania, profil przydziału, okres, medium, identyfikator i pozycję zadania, klucz, odpowiedzi i poradę, status ekspozycji oraz monotoniczne znaczniki czasu. Rozróżnia się typy braków, w tym przekroczenie limitu, przerwanie, utratę zapisu, brak ekspozycji i awarię. Nie zbiera się danych biometrycznych ani surowego wideo. Warunki dostępu, retencji, pseudonimizacji i ewentualnego udostępnienia danych wymagają ustalenia przed badaniem.
+Minimal data records include pseudonym, bank and software versions, assignment profile, period, medium, task identifier and position, key, responses and advice, exposure status and monotonic timestamps. Missingness types distinguish timeout, interruption, recording loss, non-exposure and failure. No biometric data or raw video are collected. Access, retention, pseudonymization and potential sharing require decisions before the study.
 
-\subsection{Powiązanie kontroli technicznej z interpretacją}
+\subsection{Linking technical control with interpretation}
 
-Kontrola rozdziela przypisanie scenariusza, wystawienie porady przez kontroler i potwierdzoną ekspozycję w danym medium. Identyczność tekstu i klucza można sprawdzić w zapisach offline, natomiast porównywalną czytelność, działanie wejścia i skuteczne przerwanie sesji można zweryfikować dopiero na urządzeniu. Rozróżnienie jest ważne analitycznie: awaria ekspozycji nie stanowi odrzucenia porady, a poprawne odtworzenie rekordu nie przesądza, że uczestnik odczytał wskazówkę. Warunek pozostaje zdefiniowany przez przydział, niezależnie od tego, czy ekspozycja została wykonana.
+Technical control separates scenario assignment, issuing advice by the controller and confirmed exposure in a medium. Text and key identity can be checked in offline records, but comparable readability, input behavior and effective session interruption require device verification. This distinction matters analytically: exposure failure is not advice rejection, and correct record playback does not establish that a participant read the suggestion. Condition remains defined by assignment regardless of exposure completion.
 
-\section{Operacjonalizacja polegania}
-\subsection{Logika pojedynczej próby}
-Niech $K,I,A,F\in\{0,1\}$ oznaczają odpowiednio niezależny klucz, odpowiedź początkową, poradę i odpowiedź końcową. Definiuje się
+\section{Operationalization of reliance}
+\subsection{Single-trial logic}
+Let $K,I,A,F\in\{0,1\}$ denote independent key, initial response, advice and final response, respectively. Define
 \begin{equation}
  C=\mathbf{1}(A=K),\quad B=\mathbf{1}(I=K),\quad
  D=\mathbf{1}(I\ne A).
 \end{equation}
-Ponieważ zadanie jest binarne, $D=1$ wtedy i tylko wtedy, gdy $B\ne C$. Na kompletnych próbach $D=1$ definiuje się przyjęcie porady jako $Y=\mathbf{1}(F=A)$. Wtedy $Y=0$ oznacza zachowanie odpowiedzi własnej. Przy $D=0$ nie da się ustalić, czy końcowa zgodność z poradą świadczy o jej wykorzystaniu, czy o powtórzeniu uprzedniego osądu. Takich prób nie koduje się jako przyjęć ani odrzuceń. Ich trafność końcowa jest jednak istotna dla całościowej oceny zachowania.
+Because tasks are binary, $D=1$ if and only if $B\ne C$. For complete trials $D=1$, acceptance is defined as $Y=\mathbf{1}(F=A)$. Then $Y=0$ means retaining one's own answer. For $D=0$, final agreement cannot establish whether advice was used or the previous judgment repeated. These trials are not coded as acceptance or rejection. Their final accuracy is nevertheless relevant to overall behavioral assessment.
 
 \begin{table}[htbp]
 \centering
-\caption{Klasyfikacja kompletnych prób binarnych na podstawie odpowiedzi bazowej i poprawności porady.}
+\caption{Classification of complete binary trials from baseline response and advice correctness.}
 \label{tab:logic}
 \small
 \begin{tabularx}{\linewidth}{@{}cccXX@{}}
 \toprule
-$C$ & $B$ & $D$ & Gdy $Y=1$ & Gdy $Y=0$ \\
+$C$ & $B$ & $D$ & If $Y=1$ & If $Y=0$ \\
 \midrule
-1 & 0 & 1 & Trafne przyjęcie & Niedostateczne poleganie \\
-0 & 1 & 1 & Nadmierne poleganie & Trafne odrzucenie \\
-1 & 1 & 0 & \multicolumn{2}{l}{Nieidentyfikowalne} \\
-0 & 0 & 0 & \multicolumn{2}{l}{Nieidentyfikowalne} \\
+1 & 0 & 1 & Appropriate acceptance & Underreliance \\
+0 & 1 & 1 & Overreliance & Appropriate rejection \\
+1 & 1 & 0 & \multicolumn{2}{l}{Non-identifiable} \\
+0 & 0 & 0 & \multicolumn{2}{l}{Non-identifiable} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Zależności przedstawia tabela~\ref{tab:logic}. W próbach niezgodnych trafność końcowa wynosi $CY+(1-C)(1-Y)$, a jej zmiana względem odpowiedzi bazowej wynosi
+Table~\ref{tab:logic} shows these relationships. In disagreement trials final accuracy is $CY+(1-C)(1-Y)$, and change relative to baseline is
 \begin{equation}
  \mathbf{1}(F=K)-B=(2C-1)Y.
 \end{equation}
-Przyjęcie poprawnej porady dodaje zatem jedną trafną decyzję, a przyjęcie błędnej ujmuje jedną trafną decyzję względem bazy. Wynika to algebraicznie z binarności zadania, nie jest zaobserwowanym efektem eksperymentu.
+Accepting correct advice therefore adds one correct decision and accepting incorrect advice removes one correct decision relative to baseline. This follows algebraically from binary tasks, not from observed experimental effects.
 
-\subsection{Estymand główny}
-Dla medium $m$ i poprawności $c\in\{0,1\}$ definiuje się standaryzowane prawdopodobieństwo
+\subsection{Primary estimand}
+For medium $m$ and correctness $c\in\{0,1\}$, standardized probability is defined as
 \begin{equation}
  p_{mc}=P(Y=1\mid D=1,C=c,M=m),\qquad S_m=p_{m1}-p_{m0}.
 \end{equation}
-Każde $p_{mc}$ odnosi się do wspólnego dla mediów rozkładu bazowo ocenialnych par uczestnik i scenariusz w warstwie $B=1-c$, przy uśrednieniu po trzech okresach. Jednostką jest próba uczestnika dla scenariusza; pary mają równą wagę. Rozkładu referencyjnego nie definiuje się ponownie w każdym medium na podstawie kompletnych odpowiedzi końcowych, gdyż prowadziłoby to do porównania różnych populacji po selekcji braków.
+Each $p_{mc}$ refers to a common baseline-evaluable participant–scenario pair distribution in stratum $B=1-c$ across media, averaging over three periods. The unit is a participant's trial for a scenario; pairs have equal weight. The reference distribution is not redefined per medium from complete final responses, which would compare different populations after missingness selection.
 
-Miary niedostatecznego polegania i nadmiernego polegania wynoszą odpowiednio
+Underreliance and overreliance measures are
 \begin{equation}
  U_m=1-p_{m1},\qquad O_m=p_{m0}.
 \end{equation}
-Odpowiedniki komponentów RAIR i RSR to $p_{m1}$ oraz $1-p_{m0}$. Równoważona adekwatność w niezgodnych próbach, nadająca obu rodzajom wskazówek jednakową wagę, wynosi $(p_{m1}+1-p_{m0})/2=(1+S_m)/2$. Jest to transformacja matematyczna, nie dodatkowy niezależny wynik główny. Selektywność $S_m\in[-1,1]$ jest maksymalna, gdy poprawne porady są przyjmowane zawsze, a błędne nigdy. Dwie strategie mogą mieć identyczną selektywność, ale inne konsekwencje zachowania. Hipotetycznie $p_{m1}=0,80$, $p_{m0}=0,40$ oraz $p_{m1}=0,60$, $p_{m0}=0,20$ dają to samo $S_m=0,40$, mimo różnic ryzyka nadmiernego i niedostatecznego polegania. Z tego powodu wszystkie sześć prawdopodobieństw, jak również obie miary błędów polegania, będą raportowane osobno.
+The RAIR and RSR component equivalents are $p_{m1}$ and $1-p_{m0}$. Balanced appropriateness in disagreement trials, equally weighting both advice types, is $(p_{m1}+1-p_{m0})/2=(1+S_m)/2$. This is a mathematical transformation, not an additional independent primary outcome. Selectivity $S_m\in[-1,1]$ is maximal when correct advice is accepted always and incorrect advice never. Two strategies may have identical selectivity but different behavioral consequences. Hypothetically, $p_{m1}=0.80$, $p_{m0}=0.40$ and $p_{m1}=0.60$, $p_{m0}=0.20$ yield the same $S_m=0.40$ despite different risks of overreliance and underreliance. Accordingly, all six probabilities and both reliance-error measures will be reported separately.
 
-Głównym kontrastem jest wektor
+The primary contrast is the vector
 \begin{equation}
  \Delta=\left(S_{\mathrm{XR}}-S_{\mathrm{2D}},\ S_{\mathrm{H}}-S_{\mathrm{2D}}\right).
 \end{equation}
-Każda składowa mieści się w przedziale $[-2,2]$. H2 odnosi się do jednego komponentu, $p_{\mathrm{H},0}-p_{\mathrm{2D},0}$, w warstwie błędnych porad sprzecznych z poprawną decyzją bazową. Dodatkowo przedstawia się opisowy kontrast H względem XR z niepewnością. Zaufanie deklarowane po blokach pozostaje odrębnym wynikiem eksploracyjnym.
+Each component lies in $[-2,2]$. H2 concerns one component, $p_{\mathrm{H},0}-p_{\mathrm{2D},0}$, in the stratum of incorrect advice conflicting with a correct baseline decision. An additional descriptive contrast of H versus XR with uncertainty will be presented. Trust reported after blocks remains a separate exploratory outcome.
 
-\subsection{Znaczenie trudności zadania}
-Każdy blok planowo zawiera tyle samo poprawnych i błędnych porad. Nie gwarantuje to jednak równych mianowników prób niezgodnych. Jeśli $q$ jest marginalnym prawdopodobieństwem poprawnej odpowiedzi bazowej na przydzielonych zadaniach, to przy niezależnym, równomiernym harmonogramie poprawności w oczekiwaniu na jeden blok istnieje $6(1-q)$ możliwości skorzystania z poprawnej porady i $6q$ możliwości odrzucenia błędnej porady. Oczekiwane liczby dla całej puli są proporcjonalne do N. Jest to przybliżenie planistyczne przed uwzględnieniem braków i nierówności konkretnych list.
+\subsection{Importance of task difficulty}
+Each block is planned to contain equal numbers of correct and incorrect suggestions. This does not guarantee equal denominators of disagreement trials. If $q$ is marginal probability of a correct baseline response on assigned tasks, then under an independent balanced correctness schedule the expected opportunities per block are $6(1-q)$ to benefit from correct advice and $6q$ to reject incorrect advice. Expected counts across the pool are proportional to N. This is a planning approximation before accounting for missingness and differences among specific lists.
 
 \begin{table}[htbp]
 \centering
-\caption{Analityczna ilustracja liczby prób niezgodnych w jednym medium dla N=580, bez braków.}
+\caption{Analytical illustration of disagreement trial counts in one medium for N=580, without missingness.}
 \label{tab:opportunities}
 \begin{tabular}{@{}rrr@{}}
 \toprule
-Trafność bazy $q$ & Poprawna porada & Błędna porada \\
+Baseline accuracy $q$ & Correct advice & Incorrect advice \\
 \midrule
-0,75 & 870 & 2610 \\
-0,88 & 418 & 3062 \\
-0,96 & 139 & 3341 \\
+0.75 & 870 & 2610 \\
+0.88 & 418 & 3062 \\
+0.96 & 139 & 3341 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\footnotesize Wartości oczekiwane zaokrąglono do pełnych prób; nie są to pomiary ani prognozy liczby kompletnych danych.
+\footnotesize Expected values rounded to whole trials; these are neither measurements nor predictions of complete-data counts.
 \end{table}
 
-Tabela~\ref{tab:opportunities} pokazuje, dlaczego bank z silnym efektem sufitowym nie jest odpowiedni do identyfikacji obu wymiarów polegania. Przy niemal bezbłędnej bazie brakuje możliwości obserwacji korzystnej zmiany. Zwiększenie liczebności zwiększa oczekiwane mianowniki, lecz nie usuwa nierównomiernego pokrycia scenariuszy, nie rozwiązuje selekcji braków i nie gwarantuje kalibracji testu.
+Table~\ref{tab:opportunities} shows why a bank with a strong ceiling effect is inappropriate for identifying both reliance dimensions. Near-perfect baseline accuracy offers few opportunities for observing beneficial change. Increasing sample size increases expected denominators but does not remove uneven scenario coverage, resolve missingness selection or guarantee test calibration.
 
-\section{Plan analizy statystycznej}
-\subsection{Model marginalny i standaryzacja}
-Na próbach $D=1$ z ocenialną decyzją końcową planuje się marginalny model logistyczny GEE ze scenariuszem $j$, okresem $t$, medium $m$, poprawnością $c$ i interakcją medium z poprawnością:
+\section{Statistical analysis plan}
+\subsection{Marginal model and standardization}
+For trials $D=1$ with evaluable final choice, a marginal logistic GEE model is planned with scenario $j$, period $t$, medium $m$, correctness $c$ and medium-by-correctness interaction:
 \begin{equation}
  \operatorname{logit}(\mu_{jtmc})=
  \beta_0+\alpha_j+\tau_t+\gamma_m+\eta c+\xi_m c.
 \end{equation}
-Stosuje się kodowanie referencyjne kategorii, niezależną roboczą korelację i klaster uczestnika. Model pełny ma 43 parametry (wyraz wolny, 35 kontrastów dla scenariuszy, dwa dla okresów, dwa dla mediów, jeden dla poprawności i dwa dla interakcji). Na próbach niezgodnych nie dodaje się $B$ jako osobnego predyktora, ponieważ $B=1-C$. Efekt scenariusza traktuje się jako stały, a bank jako skończony zbiór, nie próbę losową wszystkich możliwych zadań.
+Reference coding, independent working correlation and participant clustering are used. The full model has 43 parameters (intercept, 35 scenario contrasts, two period contrasts, two medium contrasts, one correctness contrast and two interactions). For disagreement trials, $B$ is not added as a separate predictor because $B=1-C$. Scenario effect is fixed and the bank treated as a finite set rather than a random sample of all possible tasks.
 
-Dla zbioru bazowo ocenialnych par $\mathcal{R}_c=\{(i,j):B_{ij}=1-c\}$, wspólnego dla wszystkich mediów, estymator standaryzowany przy równych wagach okresów ma postać
+For the baseline-evaluable pair set $\mathcal{R}_c=\{(i,j):B_{ij}=1-c\}$ shared across media, the standardized estimator with equal period weights is
 \begin{equation}
  \widehat p_{mc}=\frac{1}{3|\mathcal{R}_c|}
  \sum_{(i,j)\in\mathcal{R}_c}\sum_{t=1}^3\widehat\mu_{jtmc}.
 \end{equation}
-Przyjmuje się odporną macierz kowariancji z korektą CR1: kowariancję CR0 mnoży się przez
+Robust covariance with CR1 correction is used: CR0 covariance is multiplied by
 \begin{equation}
  \frac{G}{G-1}\frac{n_{\mathrm{obs}}-1}{n_{\mathrm{obs}}-43},
 \end{equation}
-gdzie $G$ jest liczbą ocenialnych klastrów, a $n_{\mathrm{obs}}$ liczbą analizowanych prób. To prosta korekta skali kowariancji, której przydatność dla tego projektu podlega ocenie symulacyjnej; sama nie gwarantuje nominalnego błędu I rodzaju.
+where $G$ is evaluable cluster count and $n_{\mathrm{obs}}$ analyzed trial count. This is a simple covariance scale correction whose suitability for the design is assessed by simulation; it does not alone guarantee nominal type I error.
 
-Prawdopodobieństwa i kontrasty oblicza się z predykcji, nie przez utożsamienie interakcji logitowej z różnicą prawdopodobieństw. Dla wektora kontrastów $h(\widehat{\boldsymbol\beta})=\widehat\Delta$ i macierzy jakobianu $J$ planowana kowariancja kontrastów wynosi $J\widehat V_{\mathrm{CR1}}J^{\mathsf{T}}$. Metoda delta służy do wyznaczania niepewności kontrastów i dwustronnych przedziałów 95\%. Interpretacja dotyczy referencyjnego rozkładu bazy; nie należy traktować uzyskanych wartości jako parametrów wszystkich potencjalnych scenariuszy.
+Probabilities and contrasts are calculated from predictions rather than equating a logit interaction with a probability difference. For contrast vector $h(\widehat{\boldsymbol\beta})=\widehat\Delta$ and Jacobian matrix $J$, planned contrast covariance is $J\widehat V_{\mathrm{CR1}}J^{\mathsf{T}}$. The delta method gives contrast uncertainty and two-sided 95\% intervals. Interpretation concerns the baseline reference distribution; obtained values should not be treated as parameters of all potential scenarios.
 
-\subsection{Testowanie hipotez i wyniki drugorzędowe}
-H1 ocenia dwuwymiarowy test Walda w odniesieniu do $\chi^2(2)$ przy $\alpha=0,05$, testujący wspólną hipotezę zerową $\Delta=(0,0)$. H2 testuje się jednostronnie na poziomie 0,05 dopiero po odrzuceniu H1. Jeśli bramka hierarchiczna nie zostanie spełniona, H2 pozostaje analizą opisową. Oszacowania i dwustronne przedziały 95\% przedstawia się niezależnie od wyniku testu. Istotna H1 nie oznacza, że oba kontrasty różnią się od zera ani że H2 została potwierdzona. Brak istotności nie dowodzi równoważności warunków.
+\subsection{Hypothesis testing and secondary outcomes}
+H1 is assessed by a two-dimensional Wald test against $\chi^2(2)$ at $\alpha=0.05$, testing joint null hypothesis $\Delta=(0,0)$. H2 is tested one-sided at 0.05 only after rejecting H1. If this hierarchical gate is not met, H2 remains descriptive. Estimates and two-sided 95\% intervals are presented regardless of test outcome. Significant H1 does not mean both contrasts differ from zero or H2 is confirmed. Nonsignificance does not establish equivalence.
 
-Trafność końcową i zmianę względem bazy raportuje się dla wszystkich ocenialnych prób, również $D=0$, a zmianę w grupie $D=0$ także oddzielnie. Eksploracyjne oceny zaufania po bloku przedstawia się niezależnie od zachowania i bez kompozytu ze wskaźnikami polegania. Pojedyncza pozycja w skali 1--7 nie jest zwalidowaną wielowymiarową skalą, dlatego nie stanowi samodzielnej podstawy wnioskowania o mechanizmie psychologicznym.
+Final accuracy and change from baseline are reported for all evaluable trials, including $D=0$, with change within $D=0$ also reported separately. Exploratory trust ratings after blocks are shown independently of behavior and without combining them with reliance measures. A single 1--7 item is not a validated multidimensional scale, so cannot establish a psychological mechanism by itself.
 
-\subsection{Mianowniki, braki i wrażliwość}
-W każdej z sześciu kombinacji medium i poprawności porady należy raportować z góry zaplanowane przydziały, braki odpowiedzi bazowej, liczbę zgodności i niezgodności oraz mianownik ocenialnych prób niezgodnych. Brak decyzji końcowej, brak potwierdzonej ekspozycji lub utrata logu nie stanowią odmowy porady. Pusty mianownik oznacza brak podstaw do oszacowania, nie zero. Analiza zachowuje przydzielone medium; nie przenosi się prób do warunku zastępczego. Braki bazowe powstałe przed losowaniem są wyłączane z estymandu warunkowego i osobno raportowane.
+\subsection{Denominators, missingness and sensitivity}
+Within each of six medium-by-advice-correctness combinations, report planned assignments, missing baseline responses, counts of agreement and disagreement, and the denominator of evaluable disagreement trials. Absent final decision, unconfirmed exposure or lost logs are not advice rejection. Empty denominator means no estimation basis, not zero. Analysis retains assigned medium; trials are not moved to a substitute condition. Pre-randomization baseline missingness is excluded from the conditional estimand and separately reported.
 
-Analiza kompletnych decyzji końcowych wymaga założenia niezależności ocenialności i wyniku warunkowo względem predyktorów modelu. Różnice w braku odpowiedzi mogą zależeć od dyskomfortu XR, trudności scenariusza albo procesów decyzyjnych, dlatego nie należy traktować braku losowego warunkowo (MAR) jako stwierdzonego faktu. Dla surowej komórki z $N_{mc}$ znanymi próbami $D=1$, $s_{mc}$ obserwowanymi przyjęciami i $u_{mc}$ brakami decyzji wyznacza się granice
+Complete-final-decision analysis requires assuming evaluability and outcome are independent conditional on model predictors. Response missingness may depend on XR discomfort, scenario difficulty or decision processes, so conditional MAR cannot be treated as established. For a raw cell with $N_{mc}$ known trials $D=1$, $s_{mc}$ observed acceptances and $u_{mc}$ missing decisions, bounds are
 \begin{equation}
  L_{mc}=\frac{s_{mc}}{N_{mc}},\qquad
  R_{mc}=\frac{s_{mc}+u_{mc}}{N_{mc}},
 \end{equation}
-jeżeli $N_{mc}>0$. Dla surowej selektywności granice mają postać $[L_{m1}-R_{m0},\ R_{m1}-L_{m0}]$. Analogicznie odejmuje się granice selektywności między mediami. Są to scenariusze skrajnych przypisań przy hipotetycznej kompletności decyzji, nie przedziały ufności modelu standaryzowanego ani obserwowane zachowanie w próbie bez ekspozycji.
+if $N_{mc}>0$. Raw selectivity bounds are $[L_{m1}-R_{m0},\ R_{m1}-L_{m0}]$. Between-medium selectivity bounds are subtracted analogously. These represent extreme-assignment scenarios under hypothetical decision completeness, not standardized-model confidence intervals or observed behavior in non-exposed trials.
 
-Dodatkowa analiza pierwszego okresu zachowuje pierwotny przydział i umożliwia ocenę wrażliwości na przeniesienie wpływu wcześniejszych bloków (\textit{carryover}). Nie zastępuje głównego estymandu. Brak informacji zwrotnej ogranicza jawne uczenie się trafności wskazówek, lecz nie eliminuje zapamiętania zadań, praktyki, zmęczenia i przeniesienia oceny źródła.
+An additional first-period analysis preserves original assignment and assesses sensitivity to carryover from previous blocks. It does not replace the primary estimand. Absence of feedback limits explicit learning of advice correctness but does not eliminate task memory, practice, fatigue and carryover in source evaluations.
 
-\subsection{Minimalne warunki identyfikowalności}
-Wnioskowanie potwierdzające wymaga co najmniej 72 ocenialnych klastrów łącznie, co najmniej 30 ocenialnych prób i 20 różnych osób w każdej komórce medium i poprawności oraz minimum pięciu przyjęć i pięciu odrzuceń w takiej komórce. Wymaga się reprezentacji wszystkich 36 scenariuszy, niepustych warstw referencyjnych, pełnego rzędu modelu, zbieżności bez separacji oraz dodatnio określonej kowariancji kontrastów. Należy raportować pokrycie wszystkich 216 komórek scenariusz razy medium razy poprawność, w tym komórki puste; ich modelowa predykcja zależy od założenia wspólnego efektu scenariusza i teoretycznej dodatniości projektu. W przypadku niespełnienia wymagań pozostają wyniki opisowe oraz granice wrażliwości. Progi są bramkami diagnostycznymi, nie regułą opcjonalnego zatrzymania rekrutacji.
+\subsection{Minimum identification requirements}
+Confirmatory inference requires at least 72 evaluable clusters overall, at least 30 evaluable trials and 20 distinct participants in each medium-by-correctness cell, and at least five acceptances and five rejections per cell. All 36 scenarios must be represented, reference strata nonempty, model full rank, convergence without separation, and contrast covariance positive definite. Report coverage of all 216 scenario-by-medium-by-correctness cells, including empty cells; their model prediction depends on the assumption of a common scenario effect and theoretical design positivity. If requirements fail, descriptive outcomes and sensitivity bounds remain. Thresholds are diagnostic gates, not optional recruitment-stopping rules.
 
-\section{Wyniki dotychczasowych prac przygotowawczych}
-\subsection{Weryfikacja offline}
-Dotychczas przeprowadzona kontrola logiczna obejmowała 36 profili, 1296 przydziałów zadań oraz 648 kombinacji scenariusza, medium, poprawności i okresu. Każda kombinacja wystąpiła dwukrotnie. Zweryfikowano zgodność kluczy i payloadu oraz odtwarzanie syntetycznych zapisów, w tym rozróżnianie typów braków. Jest to wynik testów technicznych generatora i wspólnego formatu, a nie potwierdzenie równoważności rzeczywistej ekspozycji, obsługi urządzeń czy zachowania uczestników. Nie zweryfikowano jeszcze rzeczywistego runtime XR ani końcowego banku z udziałem ludzi.
+\section{Results of preparation to date}
+\subsection{Offline verification}
+Completed logic checks comprised 36 profiles, 1296 task assignments and 648 combinations of scenario, medium, correctness and period. Every combination occurred twice. Key and payload agreement and synthetic record replay were verified, including differentiation of missingness types. This is a technical test of generator and common format, not confirmation of actual exposure equivalence, device interaction or participant behavior. Actual XR runtime and final bank with humans have not been verified.
 
-\subsection{Planowanie syntetyczne}
-W dwóch dotychczasowych badaniach symulacyjnych wykonano łącznie 5940 replikacji. Pierwsze (POWER-T03-001, 2400 replikacji) obejmowało różne liczebności, trzy poziomy bazowej trafności oraz wybrane scenariusze braków zależnych i niezależnych od nieobserwowanego wyniku. Drugie (POWER-T03-002, 3540 replikacji) porównywało na tych samych replikacjach CR0 i CR1 w dodatkowych konfiguracjach hipotezy zerowej i słabszych alternatyw. Ziarna odpowiednio 20261213 i 20261214 identyfikują odtwarzalne strumienie symulacji. Replikacje i agregaty wytworzono w Pythonie, bez danych uczestników.
+\subsection{Synthetic planning}
+Two simulation studies were completed with 5940 total replications. The first (POWER-T03-001, 2400 replications) covered varied sample sizes, three baseline accuracy levels and selected missingness scenarios dependent on and independent of unobserved outcome. The second (POWER-T03-002, 3540 replications) compared CR0 and CR1 on the same replications in additional null and weaker-alternative configurations. Seeds 20261213 and 20261214, respectively, identify reproducible simulation streams. Replicates and aggregates were generated in Python without participant data.
 
-W modelu generującym odpowiedzi bazowe uwzględniono zróżnicowanie zdolności uczestników i trudności scenariuszy. Centralny poziom trafności na skali logitowej różni się od rzeczywistej marginalnej trafności po uśrednieniu. W pierwszej symulacji poziomy centralne 0,70, 0,90 i 0,97 odpowiadały średnim trafnościom około 67,7\%, 87,6\% i 96,0\%. Dla decyzji końcowych przyjęto wyjściowe prawdopodobieństwa 0,25 przy błędnej i 0,65 przy poprawnej poradzie na niezgodnych próbach, z efektami okresu i scenariusza oraz korelacją wewnątrz uczestnika. Zmiany na skali logitowej w dwóch komórkach medium i poprawności generowały w przybliżeniu wektory różnic selektywności o różnych wielkościach. Mechanizmy braków obejmowały 2\% braków bazowych oraz braki końcowe zależne od medium i poprawności, a w odrębnym wariancie również od wyniku (MNAR). Dane generowano dla uprzednio określonych konfiguracji, nie dopasowywano ich do efektów zaobserwowanych u ludzi.
+The baseline-response generator included differences in participant ability and scenario difficulty. Central accuracy level on the logit scale differs from actual marginal accuracy after averaging. In the first simulation, central probabilities 0.70, 0.90 and 0.97 corresponded to mean accuracies of approximately 67.7\%, 87.6\% and 96.0\%. For final decisions, initial probabilities were 0.25 for incorrect advice and 0.65 for correct advice on disagreement trials, with period and scenario effects and within-participant correlation. Logit-scale changes in two medium-by-correctness cells generated approximate vectors of selectivity differences of different magnitudes. Missingness mechanisms included 2\% baseline missingness and final missingness dependent on medium and correctness, and in a separate variant also dependent on outcome (MNAR). Data were generated under prespecified configurations, not fitted to human effects.
 
 \begin{table}[htbp]
 \centering
-\caption{Wybrane historyczne wyniki POWER-T03-002: odsetki odrzuceń H1 z korektą CR1.}
+\caption{Selected historical POWER-T03-002 results: H1 rejection rates with CR1 correction.}
 \label{tab:power}
 \small
 \begin{tabular}{@{}rrrr@{}}
 \toprule
-Trafność bazy (ok.) & $N$ & Słabszy wzorzec & Umiarkowany wzorzec \\
+Baseline accuracy (approx.) & $N$ & Weaker pattern & Moderate pattern \\
 \midrule
-87,6\% & 288 & 36,9\% & 79,4\% \\
-87,6\% & 576 & 70,0\% & 98,1\% \\
-87,6\% & 1152 & 93,8\% & nie badano \\
-96,0\% & 576 & 35,6\% & 65,6\% \\
-96,0\% & 1152 & 55,0\% & 95,0\% \\
+87.6\% & 288 & 36.9\% & 79.4\% \\
+87.6\% & 576 & 70.0\% & 98.1\% \\
+87.6\% & 1152 & 93.8\% & not studied \\
+96.0\% & 576 & 35.6\% & 65.6\% \\
+96.0\% & 1152 & 55.0\% & 95.0\% \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\footnotesize Każda komórka z wynikiem obejmuje 160 replikacji syntetycznych MAR. Wzorce $\Delta$ wynosiły około $(+0{,}055;-0{,}050)$ oraz $(+0{,}085;-0{,}082)$. Liczebności w tabeli są parametrami symulacji, nie próbami empirycznymi.
+\footnotesize Each cell with a result comprises 160 synthetic MAR replications. Patterns $\Delta$ were approximately $(+0.055;-0.050)$ and $(+0.085;-0.082)$. Sample sizes are simulation parameters, not empirical samples.
 \end{table}
 
-Wyniki tabeli~\ref{tab:power} wskazują na zależność częstości odrzuceń od diagnostyczności banku przy tej samej wielkości wzorca efektu. Dla trafności bazowej około 87,6\% i umiarkowanego wzorca przy $N=576$ odsetek odrzuceń H1 wyniósł 98,1\%, z dolną granicą dwustronnego 95\% przedziału Wilsona 94,6\%. Pod H0 odrzucono 14 z 300 replikacji dla tego N. Przy trafności około 96\% dla umiarkowanego wzorca odsetek odrzuceń spadł do 65,6\%. Dla słabszego wzorca nawet N=576 w mniej skrajnym scenariuszu nie spełniało roboczego celu mocy. Same odsetki nie gwarantują kalibracji procedury. Przy trafności około 96\% i N=288 pod H0 odnotowano 25/300 odrzuceń (8,3\%), również z CR1.
+Table~\ref{tab:power} shows rejection-frequency dependence on bank informativeness for the same effect pattern. At baseline accuracy approximately 87.6\% and moderate pattern with $N=576$, H1 rejection frequency was 98.1\%, with a lower two-sided 95\% Wilson bound of 94.6\%. Under H0, 14 of 300 replications were rejected at that N. At approximately 96\% accuracy under a moderate pattern, rejection fell to 65.6\%. For the weaker pattern, even N=576 in the less extreme scenario did not meet the working power goal. Rejection frequencies alone do not guarantee calibration. At approximately 96\% accuracy and N=288, H0 had 25/300 rejections (8.3\%), also with CR1.
 
-W POWER-T03-001 dla scenariusza MNAR i N=576 we wszystkich 120 replikacjach odrzucono H1, lecz obciążenie drugiego kontrastu wyniosło około $-0{,}087$, a pokrycie wspólnej elipsy 95\% jedynie 39,2\%. Wysoka częstość odrzuceń w tym przypadku nie jest dowodem poprawnej mocy testu. Pokazuje, w jakim stopniu selekcja obserwacji może zniekształcić estymację pomimo dużej liczebności.
+In POWER-T03-001, for the MNAR scenario and N=576, H1 was rejected in all 120 replications, but bias of the second contrast was approximately $-0.087$ and coverage of the joint 95\% ellipse only 39.2\%. The high rejection rate is not evidence of correctly calibrated power. It shows the extent to which observation selection can distort estimation despite large sample size.
 
-\paragraph{Zakres eksperymentu syntetycznego.} Generator losuje odpowiedź bazową przed przedstawieniem porady i wyznacza niezgodność z wylosowanej poprawności wskazówki. Jest to istotne przy ocenie wykonalności: skrajnie wysoka trafność bazy zmniejsza pulę prób, w których poprawna porada może skorygować błąd, choć łączna liczba zaplanowanych prób się nie zmienia. W pierwszej serii składowa osobnicza skłonności do zmiany odpowiedzi jest niezależna od zdolności bazowej, a model generujący nie zawiera przeniesienia efektu między okresami. Wobec tego wyniki sprawdzają własności procedury w określonej konstrukcji danych, nie jej odporność na te dwa mechanizmy.
+\paragraph{Scope of the synthetic experiment.} The generator draws the baseline response before advice presentation and determines disagreement from randomized advice correctness. This matters for feasibility: extremely high baseline accuracy reduces the pool of trials where correct advice can remedy an error, despite unchanged scheduled trial count. In the first series, the individual propensity-to-switch component is independent of baseline ability, and the generator contains no carryover between periods. Results therefore assess procedure properties under a particular data structure, not robustness to those two mechanisms.
 
-\subsection{Prospektywna kwalifikacja liczebności}
-Wybrano prospektywnie wzorzec praktycznie interesującego efektu około $(+0{,}08;-0{,}08)$, nie jako wynik badania ani próg kliniczny. Nie stanowi on uniwersalnej normy minimalnej wektora efektu. Historyczne wyniki przy $N=576$ nie dowodzą mocy dla zaokrąglonego $N=580$ ani dla alternatyw, w których efekt występuje tylko w jednym medium.
+\subsection{Prospective sample-size qualification}
+A practically interesting effect pattern of approximately $(+0.08;-0.08)$ was selected prospectively, not as a study result or clinical threshold. It is not a universal minimum norm of an effect vector. Historical findings at $N=576$ do not establish power for rounded $N=580$ or alternatives with an effect in only one medium.
 
-Przed zamrożeniem protokołu należy wykonać celowaną kalibrację N=580 z wykorzystaniem zakwalifikowanego profilu trudności i ocenialności, bez szacowania efektów medium na podstawie pilotażu. Scenariusze obejmą H0 oraz trzy z góry ustalone alternatywy: wzorzec dwuskładnikowy, $(0{,}08;0)$ i $(0;-0{,}08)$. Dla podstawowych scenariuszy przewidziano co najmniej 1000 replikacji H0 i 500 dla każdej alternatywy. Górna granica dwustronnego 95\% przedziału Wilsona dla warunkowej i bezwarunkowej częstości odrzuceń H0 nie powinna przekraczać 0,08, natomiast dolna granica przedziału bezwarunkowej mocy powinna przekraczać 0,80. Tolerancja 0,08 dotyczy weryfikacji planistycznej, nie zastępuje nominalnego poziomu $\alpha=0,05$. Należy raportować porażki dopasowania, pokrycie i obciążenie, uwzględnić niepewność trudności banku oraz przeprowadzić analizę wrażliwości na zależność skłonności do polegania od zdolności i na przeniesienie między okresami. Moc H2 nie została dotychczas oszacowana. Jeśli przy zakwalifikowanym banku bramki nie zostaną spełnione, nie ma podstaw do realizacji planowanego badania potwierdzającego bez rewizji projektu.
+Before freezing the protocol, targeted calibration of N=580 using the qualified difficulty and evaluability profile must be completed without estimating medium effects from piloting. Scenarios comprise H0 and three prespecified alternatives: a two-component pattern, $(0.08;0)$ and $(0;-0.08)$. At least 1000 H0 replications and 500 for each alternative are planned for basic scenarios. The upper two-sided 95\% Wilson bound for conditional and unconditional H0 rejection frequencies should not exceed 0.08; the lower unconditional-power bound should exceed 0.80. Tolerance 0.08 concerns planning verification, not a substitute for nominal $\alpha=0.05$. Report fitting failures, coverage and bias, account for bank-difficulty uncertainty and assess sensitivity to dependence of reliance propensity on ability and carryover. H2 power has not yet been estimated. If gates are not met with a qualified bank, implementation of the planned confirmatory study is unjustified without revising the design.
 
-\section{Dyskusja}
+\section{Discussion}
 
-Główny kontrast dotyczy decyzji w próbach, w których porada i odpowiedź początkowa były niezgodne. Odsetek takich prób zależy zarazem od trafności odpowiedzi bazowych i od przydzielonej poprawności porady. Wysoka trafność bazy może pozostawić niewiele okazji do korzystnej korekty, mimo że liczba wszystkich zadań jest jednakowa między mediami. Wobec tego szeroka niepewność oszacowania dla korzystnej korekty nie oznacza obojętności medium, lecz może wynikać z ubogiego zasobu informacyjnego w tej warstwie. Osobne mianowniki pomagają odróżnić ten przypadek od braku ekspozycji na poradę.
-\subsection{Interpretacja możliwych wyników}
-Dodatnia zmiana $S_m$ może wynikać z częstszego przyjmowania poprawnych porad, rzadszego przyjmowania błędnych porad albo obu tych zjawisk jednocześnie. Wzrost obu prawdopodobieństw nie musi poprawiać selektywności: oznacza większą gotowość do zmiany odpowiedzi, ale jej konsekwencje zależą od rozkładu błędnych i poprawnych decyzji bazowych. Analogicznie spadek obu prawdopodobieństw może świadczyć o większym utrzymywaniu własnej odpowiedzi bez poprawy zdolności rozróżniania porad. Dlatego wyniki należy interpretować przez ich komponenty, a nie pozycję medium w rankingu wyłącznie na podstawie $S_m$.
+The primary contrast concerns decisions on trials where advice and initial response disagreed. Their proportion depends both on baseline accuracy and assigned advice correctness. High baseline accuracy may leave few opportunities for beneficial correction despite equal total task counts across media. Wide uncertainty for beneficial correction does not therefore imply medium irrelevance; it may reflect limited information in that stratum. Separate denominators help distinguish this from non-exposure to advice.
+\subsection{Interpretation of possible findings}
+A positive change in $S_m$ may arise from more frequent acceptance of correct advice, less frequent acceptance of incorrect advice, or both. Increasing both probabilities need not improve selectivity: it means greater willingness to change answers, but consequences depend on the distribution of correct and incorrect baseline decisions. Likewise, decreases in both may reflect greater adherence to one's own response without better differentiation of advice. Results should therefore be interpreted through their components, rather than solely ranking media on $S_m$.
 
-Jeśli H2 zostanie potwierdzona, będzie to wskazywało na większe ryzyko błędnej zmiany poprawnej decyzji w porównaniu H z 2D. Nie rozstrzygnie ono, czy przyczyną jest postać humanoidalna, interakcja ze środowiskiem immersyjnym, czy powiązane wymagania poznawcze. Wynik opisowego porównania H z XR może pomóc wyznaczyć kierunek kolejnych badań, ale nie zastąpi odrębnego testu czynnikowego. Jeżeli deklarowane zaufanie i behawioralne poleganie będą się zmieniać w różnych kierunkach, nie oznacza to sprzeczności: wyniki odnoszą się do innych poziomów opisu. W każdym przypadku interpretację należy powiązać z niepewnością estymacji, pokryciem prób i odsetkiem braków.
+Confirmation of H2 would indicate greater risk of erroneously altering a correct decision under H compared with 2D. It would not establish whether the humanoid character, interaction with the immersive environment or related cognitive demands caused that result. A descriptive H-versus-XR comparison may guide further research but cannot substitute for a separate factorial test. Divergent changes in reported trust and behavioral reliance would not imply contradiction: the outcomes refer to different levels of description. Interpretation should always be tied to estimation uncertainty, trial coverage and missingness rates.
 
-\subsection{Trafność wewnętrzna i zewnętrzna}
-Wspólna faza bazowa ogranicza problem warunkowania na decyzji zmienianej przez samą manipulację medium. Porównania między mediami w obrębie każdej warstwy są interpretowalne jako skutki przydziału pod warunkiem prawidłowej randomizacji, ekspozycji oraz założeń dotyczących braków i przeniesienia wpływu. Jednocześnie porównanie $p_{m1}$ z $p_{m0}$ dotyczy dwóch różnych warstw trafności bazowej. Nie jest izolowanym efektem przyczynowym zmiany poprawności porady przy utrzymaniu identycznych decyzji początkowych. Crossover ułatwia kontrolę stałych różnic międzyosobniczych, ale nie zapewnia braku wpływu poprzedniego medium na aktualną decyzję.
+\subsection{Internal and external validity}
+A common baseline phase limits conditioning on a decision affected by medium manipulation itself. Between-medium comparisons within each stratum can be interpreted as assignment effects subject to correct randomization, exposure and assumptions about missingness and carryover. Meanwhile, comparing $p_{m1}$ with $p_{m0}$ concerns two different baseline accuracy strata, not an isolated causal effect of advice correctness holding initial decisions identical. Crossover facilitates control of stable between-person differences but cannot ensure absence of effects from the preceding medium on present decisions.
 
-Uczestnicy widzą warunek prezentacji, a zadania są powtarzane. Wobec tego efekty oczekiwań, pamięci, uczenia się formatu, zmęczenia i wcześniejszej ekspozycji mogą wpływać na deklaracje i zachowanie. Różnice czasów prezentacji lub ergonomii wprowadzania odpowiedzi mogą ograniczać interpretację nawet przy identycznej treści bodźców. Warunek z postacią nie obejmuje fizycznego ucieleśnienia i nie jest pełnym modelem interakcji społecznej. Nie mierzy się osobno poczucia obecności, obciążenia poznawczego ani percepcji antropomorfizmu jako mediatorów, więc nie można z wyników wnioskować o ich udziale w mechanizmie.
+Participants see the presentation condition and tasks are repeated. Expectation, memory, format learning, fatigue and prior exposure may affect reports and behavior. Differences in presentation duration or input ergonomics may limit interpretation despite identical stimulus content. The character condition lacks physical embodiment and is not a full model of social interaction. Presence, cognitive load and anthropomorphism perception are not separately measured as mediators, so findings cannot establish their mechanistic contributions.
 
-Ponadto wynik będzie dotyczyć wybranego banku binarnych zadań o niskim ryzyku, kontrolowanej częstości poprawnych wskazówek i badanej populacji dorosłych. W zastosowaniach o różnym koszcie błędów, nierównym rozkładzie poprawności porad, wielu alternatywach lub możliwości delegowania zadania prawdopodobieństwa oraz ich znaczenie użytkowe mogą być odmienne. Uogólnienie na takie sytuacje wymaga dalszych badań i odpowiedniej funkcji kosztu. W planowanym eksperymencie zrównoważona adekwatność nadaje obu rodzajom decyzji jednakową wagę; nie stanowi uniwersalnej funkcji użyteczności.
+Results will also concern the selected bank of low-risk binary tasks, controlled frequency of correct advice and studied adult population. In applications with different error costs, unequal advice correctness, many alternatives or task delegation, probabilities and practical significance may differ. Generalization to such situations requires further research and an appropriate cost function. Balanced appropriateness in the planned experiment weights both decision types equally; it is not a universal utility function.
 
-\subsection{Implikacje dla projektowania interfejsów}
-Jeżeli reprezentacja źródła zmienia oba komponenty polegania, ocena interfejsu AI powinna uwzględniać ryzyko przejmowania błędnych wskazówek niezależnie od deklarowanej atrakcyjności i zaufania. Przy zmianie jednego komponentu można ukierunkować projektowanie stanowiska na te zachowania, które rzeczywiście wymagają poprawy, zamiast maksymalizować ogólną częstość akceptacji. Proponowana procedura zachowuje wspólny bank i harmonogram, dzięki czemu po kwalifikacji daje podstawę do porównań replikacyjnych. Nie stanowi jeszcze dowodu przewagi któregoś z badanych rozwiązań.
+\subsection{Implications for interface design}
+If source representation changes both reliance components, AI interface assessment should account for the risk of adopting incorrect advice independently of reported attractiveness and trust. When one component changes, workstation design can target behaviors actually requiring improvement instead of maximizing general acceptance. The proposed procedure maintains a common bank and schedule, providing a basis for comparable replications after qualification. It is not yet evidence of any solution's superiority.
 
-\section{Wnioski}
-Przedstawiono prospektywny projekt oceny polegania na poradach AI w trzech mediach, rozdzielający korzystne korekty błędnych decyzji i szkodliwe zmiany poprawnych odpowiedzi od deklarowanego zaufania. Wspólna odpowiedź początkowa, niezależny klucz, kontrolowana poprawność porad i standaryzacja względem wspólnej bazy wyznaczają jednoznaczny zakres proponowanego estymandu. Dotychczasowe symulacje pokazują znaczenie diagnostyczności zadań, braków danych i kalibracji modelu, lecz nie rozstrzygają hipotez dotyczących zachowania ludzi. Warunkowy plan 600 osób w dwóch niezależnych pulach wymaga kwalifikacji banku i interfejsów, celowanej kalibracji oraz uzyskania odpowiednich zgód. Wnioski empiryczne będą możliwe dopiero po przeprowadzeniu badania.
+\section{Conclusions}
+We presented a prospective design for assessing reliance on AI advice across three media, distinguishing beneficial correction of incorrect decisions and harmful changes of correct responses from reported trust. A common initial response, independent key, controlled advice correctness and standardization against a shared baseline define the proposed estimand's scope. Existing simulations show the importance of task informativeness, missingness and model calibration but do not resolve human behavioral hypotheses. The conditional plan of 600 persons across two independent pools requires bank and interface qualification, targeted calibration and appropriate approvals. Empirical conclusions are possible only after conducting the study.
 
-\section*{Dostępność materiałów}
-Kod offline QA, plan analizy, historyczne agregaty symulacyjne i rejestr decyzji projektowych znajdują się w kanonicznym katalogu \texttt{MSC-TRUST-P01} w repozytorium ARC Neuro. Nie istnieje jeszcze zbiór wyników empirycznych ani zarejestrowany, zamrożony protokół badania.
+\section*{Material availability}
+Offline QA code, analysis plan, historical simulation aggregates and design-decision register are in the canonical \texttt{MSC-TRUST-P01} directory in the ARC Neuro repository. No empirical outcome dataset or registered frozen protocol exists yet.
 
-\section*{Bibliografia}
+\section*{References}
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \hangindent=1.27cm
@@ -308,7 +311,7 @@ Lee, J. D., \& See, K. A. (2004). Trust in automation: Designing for appropriate
 \hangindent=1.27cm
 Parasuraman, R., \& Riley, V. (1997). Humans and automation: Use, misuse, disuse, abuse. \textit{Human Factors, 39}(2), 230--253. \url{https://doi.org/10.1518/001872097778543886}\par
 \hangindent=1.27cm
-Schemmer, M., Kühl, N., Benz, C., Bartos, A., \& Satzger, G. (2023). Appropriate reliance on AI advice: Conceptualization and the effect of explanations. W \textit{Proceedings of the 28th International Conference on Intelligent User Interfaces} (s. 410--422). Association for Computing Machinery. \url{https://doi.org/10.1145/3581641.3584066}\par
+Schemmer, M., Kühl, N., Benz, C., Bartos, A., \& Satzger, G. (2023). Appropriate reliance on AI advice: Conceptualization and the effect of explanations. In \textit{Proceedings of the 28th International Conference on Intelligent User Interfaces} (pp. 410--422). Association for Computing Machinery. \url{https://doi.org/10.1145/3581641.3584066}\par
 \hangindent=1.27cm
 Wang, B., \& Rau, P.-L. P. (2019). Influence of embodiment and substrate of social robots on users' decision-making and attitude. \textit{International Journal of Social Robotics, 11}(3), 411--421. \url{https://doi.org/10.1007/s12369-018-0510-7}\par
 }

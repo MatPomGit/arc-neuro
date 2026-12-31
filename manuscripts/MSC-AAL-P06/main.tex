@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\IfFileExists{polish.ldf}{\usepackage[polish]{babel}}{\usepackage[polish,provide=*]{babel}}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -16,11 +16,14 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL}
+\title{User autonomy, trust and caregiver workload in AAL alarm escalation}
 
-\author{Mateusz Pomianek\\\small\texttt{m.pomianek@prz.edu.pl}}
+\author{Mateusz Pomianek\\
+\small VIZJA University, Warsaw, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 
-\date{Szkic naukowy, wersja 0.1.5 | 23 grudnia 2026}
+\date{Scientific draft, version 0.1.5 | 23 December 2026}
 
 \begin{document}
 
@@ -28,87 +31,85 @@
 
 \begin{abstract}
 
-Celem projektu jest zbadanie wpływu jawnego uzasadnienia alarmu na decyzję opiekuna oraz możliwości potwierdzenia niepilnego przekazania informacji na postrzeganą kontrolę osoby starszej. Pierwszorzędowy kontrast pozostaje różnicą prawdopodobieństw trafnej eskalacji przy ustalonym priorytecie. Model teorii detekcji sygnałów oddziela rozróżnianie sytuacji od skłonności do podejmowania działania. W analizie ilustracyjnej obliczono dokładnie 48 kombinacji częstości sytuacji, względnych kosztów pominięcia i zbędnej eskalacji oraz zmian odsetka zbędnych eskalacji. Jednakowa poprawa trafnych eskalacji o 10 punktów procentowych nie gwarantowała zmniejszenia oczekiwanej straty: dla wzrostu zbędnych eskalacji o 25 punktów procentowych uzyskano pięć przypadków poprawy, jeden remis i sześć pogorszeń. Model nie wyznacza kosztów klinicznych ani progu interwencji. Nie prowadzono pomiarów z udziałem ludzi; protokół pozostaje prospektywny.
+The project aims to investigate how explicit alarm justification affects caregiver decisions and how the option to confirm nonurgent information forwarding affects older adults' perceived control. The primary contrast remains the probability difference in correct escalation at fixed priority. A signal detection model distinguishes situation discrimination from propensity to act. An illustrative analysis calculated exactly 48 combinations of situation prevalence, relative costs of missed and unnecessary escalations, and changes in rates of unnecessary escalation. An equal improvement of 10 percentage points in correct escalations did not guarantee reduced expected loss: a 25-percentage-point increase in unnecessary escalations produced five improvements, one tie and six deteriorations. The model establishes neither clinical costs nor intervention thresholds. No human measurements were conducted; the protocol remains prospective.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Model zaufania do automatyzacji uzasadnia rozdzielenie decyzji o eskalacji od deklarowanego zaufania (Lee \& See, 2004). Autonomia opisuje możliwość działania zgodnie z własną decyzją (Patrick et al., 2007). Badanie dotyczy węższego konstruktu postrzeganej kontroli nad przekazaniem informacji, nie ogólnej autonomii.
+The model of trust in automation motivates distinguishing escalation decisions from reported trust (Lee \& See, 2004). Autonomy describes the ability to act in accordance with one's own decision (Patrick et al., 2007). The study addresses the narrower construct of perceived control over information forwarding rather than general autonomy.
 
-\subsection{Znaczenie dotychczasowych badań dla projektu}
-Przegląd Lee i See ujmuje zaufanie jako jeden z poprzedników polegania na automatyzacji. Nie zrównuje obu konstruktów: ta sama deklaracja może prowadzić do innego działania przy zmianie kontekstu lub skutków błędu. W tym projekcie uzasadnienie komunikatu jest częścią interfejsu, a nie manipulacją historią niezawodności. Trafność eskalacji oraz postrzegana kontrola pozostają odrębnymi wynikami.
+\subsection{Relevance of previous research}
+Lee and See's review frames trust as one antecedent of reliance on automation. It does not equate the two constructs: the same reported trust may lead to different actions when context or error consequences change. In this project, message justification is part of the interface rather than a manipulation of reliability history. Escalation accuracy and perceived control remain distinct outcomes.
 
+\subsection{Justification, response criterion and consequences of omission}
+In a mixed-methods study of remote activity monitoring for people with dementia, Zmora and colleagues (2021) analyzed system ratings and caregiver experiences. They indicated that alarm significance depends on context of use and delivery method. The available abstract does not document isolation of the contrast planned here between explanations while holding priority and information constant. From the perspective of Lee and See's model (2004, Fig. 4), trust alone does not uniquely determine decisions: task demands, constraints and possible consequences also influence reliance on automation. A message may facilitate integrating premises, encourage escalation without better situation recognition, or conversely shift effort from making a decision to interpreting its form. Each mechanism allows different combinations of correct and unnecessary escalations.
 
-\subsection{Uzasadnienie, kryterium odpowiedzi i konsekwencje pominięcia}
-W badaniu mieszanym poświęconym zdalnemu monitorowaniu aktywności osób z otępieniem Zmora i współpracownicy (2021) analizowali oceny systemu i doświadczenia opiekunów. Wskazali, że znaczenie alarmów zależy od kontekstu ich użycia i sposobu przekazania. Dostępny abstrakt nie dokumentuje izolacji planowanego tutaj kontrastu uzasadnienia przy zachowaniu tego samego priorytetu i informacji. Z perspektywy modelu Lee i See (2004, rys. 4) samo zaufanie nie wyznacza jednoznacznie decyzji: wymagania zadania, ograniczenia i możliwe konsekwencje działania również kształtują poleganie na automatyzacji. Komunikat może ułatwiać integrację przesłanek, zachęcać do eskalacji bez lepszego rozpoznania sytuacji albo przeciwnie, przenosić wysiłek z decyzji na interpretację formy. Wszystkie mechanizmy dopuszczają różne kombinacje trafnych i zbędnych eskalacji.
-
-Niech $A=0,1$ oznacza przydział komunikatu ogólnego lub uzasadnionego, $S=1$ potrzebę interwencji według finalnego klucza panelu, $S=0$ jej brak, a $Y=1$ decyzję przekazania alarmu. Trafność $H_a=P(Y=1\mid S=1,A=a)$ oraz zbędna eskalacja $F_a=P(Y=1\mid S=0,A=a)$ stanowią różne prawdopodobieństwa warunkowe. Definicje odnoszą się do finalnego banku scenariuszy i populacji opiekunów; nie opisują czułości czujnika ani rozpoznania stanu zdrowia. Pierwszorzędowy efekt $\Delta H=H_1-H_0$ pozostaje bez zmian. W modelu normalnym o równej wariancji znormalizowane rozdzielenie dwóch rozkładów i kryterium decyzji wynoszą odpowiednio
+Let $A=0,1$ denote assignment to a generic or justified message, $S=1$ the need for intervention according to the final panel key, $S=0$ absence of that need, and $Y=1$ a decision to forward the alarm. Correct escalation $H_a=P(Y=1\mid S=1,A=a)$ and unnecessary escalation $F_a=P(Y=1\mid S=0,A=a)$ are different conditional probabilities. Definitions refer to the final scenario bank and caregiver population rather than sensor sensitivity or health-state diagnosis. The primary effect $\Delta H=H_1-H_0$ remains unchanged. In a normal equal-variance model, standardized separation of the two distributions and the decision criterion are respectively
 \[
 d'_a=\Phi^{-1}(H_a)-\Phi^{-1}(F_a),\qquad
 c_a=-\tfrac12[\Phi^{-1}(H_a)+\Phi^{-1}(F_a)]
 \]
-Jak opisują Stanislaw i Todorov (1999, s. 139--143), miary te rozdzielają dwie własności odpowiedzi w ramach przyjętego modelu. Bez założenia równej wariancji i równoważności sytuacji nie należy traktować $d'$ jako czystej miary psychologicznego mechanizmu. W analizie uczestnik po uczestniku wartości skrajne będą korygowane zgodnie z istniejącym planem, a nie zastępowane zerem lub arbitralnym dużym wynikiem. Wyniki SDT są eksploracyjne; nie wymagają nowej rodziny testów potwierdzających. Zmiana kryterium przy stałym rozdzieleniu rozkładów podwyższa lub obniża oba odsetki. Dlatego poprawa wyłącznie wskaźnika H1 może odpowiadać przesunięciu kryterium, także gdy decyzji o eskalacji jest po prostu więcej.
+As described by Stanislaw and Todorov (1999, pp. 139--143), these measures distinguish two response properties within the adopted model. Without equal-variance and situation-equivalence assumptions, $d'$ should not be treated as a pure measure of a psychological mechanism. In participant-level analysis, extreme values will be corrected according to the existing plan rather than replaced with zero or arbitrary large values. SDT outcomes are exploratory and do not require a new family of confirmatory tests. Shifting criterion at constant distribution separation raises or lowers both rates. Improvement in H1 alone may thus correspond to a criterion shift, including when escalation decisions are simply more frequent.
 
-\section{Cel i pytania badawcze}
+\section{Aim and research questions}
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+The working hypotheses require approval before formal verification begins.
 
-\paragraph{H1.} W próbach z alarmem wymagającym interwencji jawne uzasadnienie zwiększy prawdopodobieństwo trafnej eskalacji w porównaniu z ogólnym komunikatem o tym samym priorytecie.
+\paragraph{H1.} In trials where an alarm requires intervention, explicit justification will increase probability of correct escalation relative to a generic message of the same priority.
 
-\paragraph{H2.} W scenariuszach niewymagających natychmiastowej reakcji możliwość samodzielnego potwierdzenia przekazania alarmu zwiększy ocenę kontroli użytkownika względem przekazania automatycznego.
+\paragraph{H2.} In scenarios not requiring an immediate response, the ability to independently confirm alarm forwarding will increase ratings of user control relative to automatic forwarding.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Pierwszorzędowy wskaźnik: różnica prawdopodobieństw trafnej eskalacji w H1.
+Primary outcome: probability difference in correct escalation for H1.
 
-Wynik główny to różnica prawdopodobieństw trafnej eskalacji w H1, szacowana jako średnia różnic ryzyka z jednakową wagą dla każdego scenariusza z ostatecznego banku, z przedziałem ufności uwzględniającym grupowanie obserwacji według uczestników w warstwach odpowiadających komplementarnym listom. Model logistyczny z efektami uczestnika i scenariusza zachowano jako analizę wrażliwości. Klucz poprawności ustala niezależny panel przed badaniem. Deklarowane obciążenie opiekuna po bloku alarmów i odsetek zbędnych eskalacji są wynikami dodatkowymi. Mianownik odsetka zbędnych eskalacji obejmuje ocenialne próby niewymagające interwencji, osobno według przydziału; licznik obejmuje eskalacje w tych próbach. Raportuje się również mianownik wszystkich przydzielonych prób i braki. Brak decyzji nie oznacza decyzji negatywnej. Proponowany pomiar chwilowego obciążenia to nieważona średnia sześciu kompletnych ocen Raw NASA-TLX (Hart, 2006), w zakresie 0--100, po całym mieszanym bloku H1. Wynik ma charakter opisowy, nie mierzy przewlekłego obciążenia opiekuna ani efektu wersji komunikatu. Wybrano do oceny własny przekład RTLX 0.1.0 z oryginału NASA, nie wersję opublikowaną w 2010 r.; wymaga on niezależnej oceny językowej i pilotażu. W H2 proponuje się autorską miarę SPKP-3, średnią trzech kompletnych ocen w zakresie 1--5, po bloku. Obejmuje ona postrzegany wpływ na przekazanie informacji, swobodę wyboru i sprawczość. Nie została zwalidowana. Pojedyncza autorska pozycja deklarowanego zaufania (Z1, 1--5) ma charakter eksploracyjny, a test znajomości reguły przekazania pozostaje odrębny od SPKP-3. Trafność eskalacji nie mierzy zaufania ani adekwatnego polegania na rekomendacji AI. Przed badaniem wymagane są sprawdzenie praw, ocena treści i zrozumiałości oraz pilotaż. W H1 przewiduje się udział pełnoletnich opiekunów nieformalnych osób starszych mieszkających w domu, z proponowanym minimum trzech miesięcy regularnej opieki. Wersje komunikatu losuje się wewnątrz uczestnika, z równoważeniem scenariuszy między uczestnikami i losową kolejnością prób. Priorytet i opisany koszt przerwania tej samej czynności różnicuje się niezależnie w banku rozwojowym. Oba komunikaty zawierają te same fakty i przesłanki; wariant uzasadniony jawnie wiąże je z podstawą alarmu. W H2 przewiduje się odrębną randomizację międzygrupową osób w wieku co najmniej 65 lat mieszkających poza placówką całodobową, zdolnych do świadomej zgody i wykonania zadania po instruktażu. W obu warunkach ewentualne symulowane przekazanie niepilnego alarmu następuje po 60 sekundach. W warunku potwierdzenia odmowa lub brak odpowiedzi skutkują brakiem przekazania. Nie wysyła się rzeczywistych powiadomień.
+The primary outcome is the probability difference in correct escalation for H1, estimated as a mean of risk differences with equal weights for every scenario in the final bank, with a confidence interval accounting for observations clustered by participants within strata corresponding to complementary lists. A logistic model with participant and scenario effects was retained as sensitivity analysis. An independent panel establishes the answer key before the study. Reported caregiver workload after an alarm block and unnecessary escalation rate are supplementary outcomes. The denominator for unnecessary escalations includes evaluable trials not requiring intervention, separately by assignment; the numerator comprises escalations in those trials. The denominator of all assigned trials and missingness are also reported. No decision does not mean a negative decision. The proposed measure of momentary workload is the unweighted mean of six complete Raw NASA-TLX ratings (Hart, 2006), ranging from 0--100, after the entire mixed H1 block. This outcome is descriptive, not a measure of chronic caregiver burden or an effect of message version. Our own RTLX translation 0.1.0 from the NASA original was selected for evaluation rather than the version published in 2010; it requires independent linguistic assessment and piloting. H2 proposes the custom SPKP-3 measure, the mean of three complete 1--5 ratings after the block. It covers perceived influence over information forwarding, freedom of choice and agency. It has not been validated. One custom reported-trust item (Z1, 1--5) is exploratory, and a test of knowledge of the forwarding rule remains separate from SPKP-3. Escalation accuracy does not measure trust or appropriate reliance on AI recommendations. Before the study, verify rights, content, comprehensibility and pilot performance. H1 anticipates adult informal caregivers of older adults living at home, with a proposed minimum of three months of regular caregiving. Message versions are randomized within participant with balancing of scenarios across participants and randomized trial order. Priority and described cost of interrupting the same activity vary independently in the development bank. Both messages contain identical facts and premises; the justified version explicitly connects them to the alarm rationale. H2 involves separate between-group randomization of individuals aged at least 65 living outside round-the-clock care facilities, able to give informed consent and perform the task after instruction. In both conditions, any simulated nonurgent alarm forwarding occurs after 60 seconds. In the confirmation condition, declining or not responding results in no forwarding. No actual notifications are sent.
 
-Bank rozwojowy obejmuje 16 scenariuszy H1 i 8 H2. Przed badaniem należy opracować kontrolowany ostateczny bank scenariuszy i uzyskać niezależne oceny panelu: minimum pięć kompletnych ocen, co najmniej 80\% zgodności w jednej kategorii klucza (niejednoznaczność pozostaje w mianowniku), ocenę treści, równoważności wersji i niepilności. Walidacji nie przeprowadzono.
+The development bank comprises 16 H1 and 8 H2 scenarios. Before the study, develop a controlled final scenario bank and obtain independent panel ratings: at least five complete ratings, at least 80\% agreement in a single key category (ambiguity remains in the denominator), assessment of content, equivalence of versions and nonurgency. Validation has not been performed.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Ethical requirements, consent procedures and data protection must be approved before research involving humans.
 
-\subsection{Porównywalność obserwacji}
-W projekcie rozdzielono dwa rodzaje prób według konsekwencji błędu. Dla alarmów wymagających interwencji bank porównuje uzasadnienie z komunikatem ogólnym przy tym samym priorytecie. Dla alarmów niepilnych odrębne porównanie dotyczy potwierdzenia przez użytkownika i automatycznego przekazania. Panel ocenia klucz i równoważność wersji niezależnie od decyzji uczestników; pozorna zgoda osiągnięta przez usunięcie ocen niejednoznacznych nie jest dopuszczalna.
+\subsection{Comparability of observations}
+The design separates two trial types according to error consequences. For alarms requiring intervention, the bank compares justification with a generic message at equal priority. For nonurgent alarms, a separate comparison concerns user confirmation against automatic forwarding. The panel evaluates the key and variant equivalence independently of participant decisions; apparent agreement obtained by removing ambiguous ratings is not acceptable.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. H1 jest jedynym wynikiem pierwszorzędowym. Estymator komórkowy uśrednia różnice ryzyka w poszczególnych scenariuszach i wymaga niezależności obserwacji wyniku od jego wartości warunkowo względem komunikatu i scenariusza. Złożony GLMM nie jest konieczny do wnioskowania o ustalonym banku. Symulacje 1000 replik na konfigurację wskazały dla efektu 10 p.p. warunkowo 160 opiekunów: dolna granica 95\% przedziału Monte Carlo mocy osiągnęła 0{,}90 w czterech profilach bez MNAR. Efekt 10 p.p. to pragmatyczny cel projektowy (około jedna dodatkowa trafna eskalacja na dziesięć prób), nie próg kliniczny. Przy 5 p.p. nie osiągnięto mocy 0{,}80 w badanej siatce do 320 osób; 15 p.p. wymagałoby mniej osób, lecz jest bardziej optymistyczne. Przy MNAR sam wzrost liczebności nie usuwa obciążenia; raport obejmuje skrajne granice, przesunięcia logitu i analizę punktu odwrócenia oraz wrażliwość na fałszywe alarmy. H2 zachowuje status wtórnego testu w ustalonej hierarchii (test po dodatnim istotnym H1 i kwalifikacji SPKP-3, inaczej estymacja opisowa). Dla różnicy 0{,}4 punktu na skali 1--5 wybrano warunkowo 320 osób starszych; w trudniejszych zapisanych scenariuszach moc marginalna wynosiła 0{,}825 i 0{,}873, nie jest to moc łączna hierarchii. Pilotaż planuje się oddzielnie po 20 osób z każdej populacji, bez włączania do prób głównych. Łącznie plan warunkowy obejmuje 520 uczestników. Przed zamrożeniem wymagane są walidacja banku i skali, ponowna ocena mocy i braków na finalnym projekcie oraz zgody. Nie zwiększać liczebności na podstawie obserwowanego efektu.
+The estimand, quality assessment rules and handling of missing observations will be frozen before outcome data are accessed. Reporting includes the primary contrast estimate with an uncertainty interval and complete denominators. H1 is the sole primary outcome. The cellwise estimator averages scenario-specific risk differences and requires outcome observability to be independent of outcome value conditionally on message and scenario. A complex GLMM is not necessary for inference about a fixed bank. Simulations using 1000 replications per configuration indicated a conditional plan of 160 caregivers at a 10 percentage point effect: the lower bound of the 95\% Monte Carlo power interval reached 0.90 in four profiles without MNAR. A 10 percentage point effect is a pragmatic design target (approximately one additional correct escalation per ten trials), not a clinical threshold. At 5 percentage points, power of 0.80 was not reached on the examined grid up to 320 people; 15 percentage points would require fewer people but is more optimistic. Under MNAR, increasing sample size alone does not remove bias; report extreme bounds, logit shifts, tipping-point analysis and sensitivity to false alarms. H2 remains a secondary test in a fixed hierarchy (tested after positive significant H1 and SPKP-3 qualification; otherwise descriptive estimation). For a 0.4-point difference on the 1--5 scale, 320 older adults were conditionally selected; in more difficult recorded scenarios, marginal power was 0.825 and 0.873, which is not the joint power of the hierarchy. Separate pilots of 20 people per population are planned, without including them in the main samples. The conditional plan comprises 520 participants in total. Before freezing, validate the bank and scale, reassess power and missingness in the final design, and obtain approvals. Do not increase sample size based on observed effects.
 
-
-\subsection{Analiza wrażliwości wartości decyzji}
-Uzupełnieniem odrębnych odsetków jest model warunkowej oczekiwanej straty dla rozpatrywanego banku, a nie algorytm kliniczny. Wprowadźmy $\pi\in(0,1)$ jako hipotetyczny udział sytuacji wymagających interwencji oraz $C_M>0,C_F>0$ jako hipotetyczne jednostkowe straty pominięcia i zbędnego przekazania. Przez normalizację $r=C_M/C_F$ otrzymujemy
+\subsection{Sensitivity analysis of decision value}
+Separate rates are complemented by a model of conditional expected loss for the scenario bank rather than a clinical algorithm. Let $\pi\in(0,1)$ denote a hypothetical proportion of situations requiring intervention, and $C_M>0,C_F>0$ hypothetical unit losses of omission and unnecessary forwarding. Normalizing by $r=C_M/C_F$ yields
 \[
 L_a/C_F=\pi r(1-H_a)+(1-\pi)F_a,\qquad
 B=(L_0-L_1)/C_F=\pi r\Delta H-(1-\pi)\Delta F
 \]
-$B>0$ oznacza zmniejszenie straty modelowej przy danym zestawie założeń. Dla $\Delta H>0$ oraz $\Delta F>0$ warunek równowagi to $r=(1-\pi)\Delta F/(\pi\Delta H)$, lub równoważnie $\pi=\Delta F/(r\Delta H+\Delta F)$. Przy dodatnim $\Delta H$ i niedodatnim $\Delta F$ model wskazuje dominację dla każdej dodatniej wagi obu klas. Przy wzroście obu częstości poprawa pierwszorzędowego wyniku może prowadzić do przeciwstawnej oceny przy różnych kosztach. Wagi nie są odsetkami zrównoważonego banku ani zmierzonymi kosztami opieki. Statyczny model pomija sekwencje alarmów, kumulację wysiłku, koszt opóźnienia, niejednorodną dotkliwość zdarzeń i autonomię. Nie służy wyznaczeniu reguły rzeczywistej eskalacji.
+$B>0$ denotes reduced model loss under given assumptions. For $\Delta H>0$ and $\Delta F>0$, the break-even condition is $r=(1-\pi)\Delta F/(\pi\Delta H)$, or equivalently $\pi=\Delta F/(r\Delta H+\Delta F)$. With positive $\Delta H$ and nonpositive $\Delta F$, the model indicates dominance for any positive weights of both classes. When both rates increase, improvement in the primary outcome can produce opposing evaluations under different costs. Weights are neither prevalence from the balanced bank nor measured caregiving costs. The static model omits alarm sequences, cumulative effort, delay cost, varying event severity and autonomy. It is not intended to define an actual escalation rule.
 
-Proponuje się jawnie przedstawiać dopuszczalne kombinacje klas i warunków oraz oszacowania $\Delta H$ i $\Delta F$ ze wspólnego przelosowania uczestników w obrębie list randomizacyjnych. Przedziały marginalne nie dają automatycznie przedziału kontrastu ważonego; przy przyszłej ewaluacji konieczne jest zachowanie wspólnej zależności obu estymatorów. Jeżeli w zakresie założeń o brakach lub wagach znak $B$ ulega zmianie, wniosek o poprawie miałby charakter warunkowy. Kontrast H1 w ustalonej hierarchii nie jest zastępowany tym modelem. Parametry $\pi$ i $r$ pozostają ilustracyjne, nie należy wybierać ich po obserwacji danych, aby uzyskać korzystny wynik.
+Report admissible class-condition combinations explicitly, along with estimates of $\Delta H$ and $\Delta F$ from shared resampling of participants within randomization lists. Marginal intervals do not automatically yield an interval for a weighted contrast; future evaluation must retain shared dependence of both estimators. If the sign of $B$ changes across assumptions about missingness or weights, any conclusion of improvement would be conditional. The H1 contrast in the fixed hierarchy is not replaced by this model. Parameters $\pi$ and $r$ remain illustrative and must not be selected after observing data to obtain a favorable result.
 
-Przy brakujących decyzjach w danej komórce o $n$ przypisanych próbach i $m$ brakach, z $k$ obserwowanymi eskalacjami, możliwy odsetek leży w $[k/n,(k+m)/n]$ przy braku dodatkowych założeń. Granice dla różnic należy najpierw wyznaczać w odpowiednich komórkach scenariuszy, następnie uśredniać z wagami planu. Jeśli $\Delta H\in[h_l,h_u]$ i $\Delta F\in[f_l,f_u]$, konserwatywny przedział wartości modelowej to
+For missing decisions in a cell with $n$ assigned trials and $m$ missing, with $k$ observed escalations, the possible rate lies in $[k/n,(k+m)/n]$ without additional assumptions. Bounds for differences should first be calculated within the appropriate scenario cells and then averaged using design weights. If $\Delta H\in[h_l,h_u]$ and $\Delta F\in[f_l,f_u]$, a conservative model-value interval is
 \[
 [\pi r h_l-(1-\pi)f_u,\ \pi r h_u-(1-\pi)f_l]
 \]
-Są to granice wynikające z założeń o brakach, nie przedział ufności. Nie przypisuje się automatycznie decyzji osobie, która wycofała zgodę.
+These bounds follow from missingness assumptions and are not confidence intervals. A decision is not automatically assigned to a person who has withdrawn consent.
 
-\section{Eksperyment i zakres weryfikacji}
-Zaplecze syntetyczne obejmuje warianty estymatora marginalnego, modelu mieszanego i mechanizmów braków danych opisane w protokole analitycznym. Analizy te sprawdzają własności procedury w narzuconych scenariuszach, nie trafność treści banku ani reakcje użytkowników. Przyszły eksperyment ocenia efekt przydzielonego komunikatu, natomiast porównanie metod statystycznych nie rozstrzyga H1 ani H2.
+\section{Experiment and verification scope}
+Synthetic supporting analyses include variants of a marginal estimator, mixed model and missing-data mechanisms described in the analysis protocol. These analyses assess procedural properties in prescribed scenarios rather than bank content validity or user reactions. The future experiment evaluates effects of assigned messages; comparison of statistical methods does not resolve H1 or H2.
 
-\section{Wyniki}
+\section{Results}
 
-Nie zebrano danych empirycznych dla tej koncepcji.
+No empirical data were collected for this concept.
 
-\subsection{Ilustracyjne obliczenia interpretacji H1}
-Wykonano deterministyczne przeliczenie z jednakowym $\Delta H=0{,}10$, czterema hipotetycznymi wartościami $\Delta F$, czterema udziałami sytuacji $\pi\in\{0{,}05;0{,}20;0{,}50;0{,}80\}$ oraz trzema względnymi kosztami $r\in\{1,3,10\}$. Żadne wartości nie pochodzą z obserwacji opieki. Wszystkie 48 wyników wyznaczono arytmetyką wymierną, bez błędów klasyfikacji remisu wynikających z zaokrąglenia. Tabela \ref{tab:benefit} przedstawia liczby kombinacji, w których zmniejsza się, pozostaje stała lub rośnie strata modelowa. Wartości te nie są prawdopodobieństwami wystąpienia korzyści.
+\subsection{Illustrative calculations for interpreting H1}
+Deterministic calculations were performed using fixed $\Delta H=0.10$, four hypothetical $\Delta F$ values, four situation proportions $\pi\in\{0.05;0.20;0.50;0.80\}$ and three relative costs $r\in\{1,3,10\}$. None of these values comes from caregiving observations. All 48 outcomes were computed using rational arithmetic, avoiding tie misclassification from rounding. Table \ref{tab:benefit} lists numbers of combinations in which model loss decreases, remains constant or increases. These values are not probabilities of benefit occurrence.
 
 \begin{table}[htbp]
 \centering
-\caption{Kierunek zmiany modelowej straty dla stałej poprawy trafnych eskalacji o 10 p.p.}
+\caption{Direction of change in model loss for fixed improvement in correct escalations of 10 percentage points.}
 \label{tab:benefit}
 \begin{tabular}{rrrr}
 \toprule
-$\Delta F$ (p.p.) & Poprawa & Remis & Pogorszenie\\
+$\Delta F$ (pp) & Improvement & Tie & Deterioration\\
 \midrule
 $-5$ & 12 & 0 & 0\\
 $0$ & 12 & 0 & 0\\
@@ -118,21 +119,20 @@ $25$ & 5 & 1 & 6\\
 \end{tabular}
 \end{table}
 
-W przykładzie z $\pi=0{,}20$, $r=3$ i $\Delta F=0{,}10$ wartość $B=-0{,}02$: zysk wynikający z trafnych eskalacji nie kompensuje kosztu dodatkowych zbędnych przekazań. Dla tych samych różnic ryzyka przy $r=10$ uzyskuje się $B=0{,}12$. Ten odwrócony wniosek wynika wyłącznie ze zmiany hipotetycznej wagi. Wniosek naukowy dotyczy niepełności samego kontrastu trafnych decyzji jako wskaźnika wartości użytkowej. Nie jest to dowód, że realny komunikat zmienia zachowanie, ani argument do ustalania kosztów na potrzeby opieki.
+In the example with $\pi=0.20$, $r=3$ and $\Delta F=0.10$, $B=-0.02$: gains from correct escalations do not offset the costs of additional unnecessary forwarding. At the same risk differences but $r=10$, $B=0.12$. The reversed conclusion follows solely from a different hypothetical weight. The scientific conclusion concerns insufficiency of the correct-decision contrast alone as a utility indicator. It does not show that an actual message changes behavior or provide a basis for setting caregiving costs.
 
+\section{Discussion and limitations}
 
-\section{Dyskusja i ograniczenia}
+A higher proportion of correct escalations in situations requiring intervention may reflect better situation discrimination or general propensity to escalate. Therefore, interpret H1 alongside unnecessary escalations in evaluable trials where intervention was not required. Increases in both rates do not suffice to conclude improved alarm discrimination. The H2 outcome concerns perceived control over forwarding: even improvement does not determine actual caregiver burden or whether decisions became safer.
 
-Większy odsetek trafnych eskalacji w sytuacjach wymagających interwencji może odzwierciedlać dokładniejsze rozpoznanie sytuacji albo ogólną skłonność do eskalowania. Dlatego obok kontrastu H1 należy interpretować zbędne eskalacje w ocenialnych próbach, w których interwencja nie była potrzebna. Jeżeli oba odsetki wzrosną, nie wystarczy to do wniosku o lepszym rozróżnianiu alarmów. W H2 wynik dotyczy postrzeganej kontroli nad przekazaniem: nawet jego poprawa nie rozstrzyga o faktycznym obciążeniu opiekuna ani o tym, czy decyzje były bezpieczniejsze.
+Limitations include possible measurement errors, sampling, ceiling effects and limited generalizability. H1 concerns message wording rather than an isolated causal reasoning mechanism. H2 concerns perceived control over information forwarding rather than general autonomy. Correlation does not establish causation; technical correctness does not demonstrate clinical significance.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, efekt sufitowy i ograniczoną możliwość uogólniania. Kontrast H1 dotyczy sformułowania komunikatu, nie izolowanego mechanizmu rozumowania przyczynowego. H2 dotyczy postrzeganej kontroli nad przekazaniem informacji, nie ogólnej autonomii. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+\section{Conclusions}
 
-\section{Wnioski}
-
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+The hypotheses and measurement approach provide a basis for feasibility assessment and preparation of the formal protocol.
 
 \clearpage
-\section*{Bibliografia}
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}

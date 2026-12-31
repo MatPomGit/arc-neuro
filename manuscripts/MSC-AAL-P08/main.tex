@@ -2,7 +2,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 \usepackage{lmodern}
 \usepackage{amsmath}
 \usepackage{geometry}
@@ -12,324 +12,327 @@
 
 % Kanoniczny tytuł zgodny z identyfikatorem MSC-AAL-P08.
 % Rodzaj tekstu: koncepcja przyszłego badania empirycznego (IDEA/HOLD).
-% Afiliacja autora: do potwierdzenia przed zgłoszeniem, bez domniemania instytucji.
-% ORCID autora: do weryfikacji i uzupełnienia po potwierdzeniu identyfikatora.
+% Author affiliation: VIZJA University, Warsaw, Poland.
+% Author ORCID: 0000-0001-7769-8919.
 % CRediT: szczegółowe role należy uzgodnić z rzeczywistymi wkładami przed zgłoszeniem.
 % Finansowanie, konflikty interesów, dostępność danych i pozostałe oświadczenia:
 % należy zweryfikować i uzupełnić zgodnie z wymaganiami docelowego czasopisma.
-\title{Pamięć prospektywna po przerwaniu zadania: przypomnienia kontekstowe wobec czasowych}
-\author{Mateusz Pomianek}
-\date{Szkic naukowy, wersja 0.9.3, 2026-12-03}
+\title{Prospective Memory after Task Interruption: Context-Based versus Time-Based Reminders}
+\author{Mateusz Pomianek\\
+\small VIZJA University, Warsaw, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
+\date{Research draft, version 0.9.3, 2026-12-03}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Pamięć prospektywna umożliwia realizację zamiaru odroczonego podczas wykonywania innych czynności. Przerwania zadania mogą utrudniać rozpoznanie właściwego momentu działania i powrót do wcześniejszego celu. Niniejszy tekst przedstawia koncepcję przyszłego eksperymentu behawioralnego porównującego przypomnienia wyzwalane kontekstem czynności z przypomnieniami opartymi na czasie w symulowanym środowisku domowym 2D. Projekt zakłada kontrolę planowanej liczby komunikatów oraz rozdzielenie poprawnego wykonania odroczonej intencji od pominięć, powtórzeń czynności i czasu wznowienia zadania. Jako potencjalny wskaźnik główny rozważa się odsetek poprawnie wykonanych odroczonych intencji w uprzednio zdefiniowanym oknie. Przed realizacją wymagane są weryfikacja literatury i odrębności koncepcji, ustalenie schematu porównania, estymandu, reguł pomiaru i planu analiz oraz ocena warunków etycznych i technicznych. Koncepcja pozostaje w stanie \texttt{NEW\_CROSS\_PROGRAM\_IDEA\_HOLD}. Nie zebrano danych i nie przeprowadzono analiz, dlatego nie formułuje się wniosków o skuteczności któregokolwiek rodzaju przypomnienia.
+Prospective memory enables execution of a deferred intention during other activities. Task interruptions may impair recognition of the appropriate moment to act and return to an earlier goal. This paper presents a concept for a future behavioral experiment comparing reminders triggered by activity context with time-based reminders in a simulated 2D home environment. The design controls the planned number of messages and distinguishes successful execution of deferred intentions from omissions, repeated actions and task-resumption time. A potential primary outcome is the proportion of correct deferred-intention executions within a prespecified window. Before implementation, literature and conceptual distinctness must be verified, comparison design, estimand, measurement rules and analysis plan established, and ethical and technical conditions evaluated. The concept remains in state \texttt{NEW\_CROSS\_PROGRAM\_IDEA\_HOLD}. No data were collected and no analyses performed; therefore, no conclusions are drawn about effectiveness of either reminder.
 \end{abstract}
 
-\noindent\textbf{Słowa kluczowe:} pamięć prospektywna; przerwanie zadania; przypomnienia kontekstowe; przypomnienia czasowe; odroczona intencja; wspomaganie czynności domowych.
+\noindent\textbf{Keywords:} prospective memory; task interruption; context-based reminders; time-based reminders; deferred intention; home activity assistance.
 
-\section{Status koncepcji i granice własności}
-Właścicielem naukowym i autorem szkicu jest Mateusz Pomianek. Identyfikator koncepcji to \texttt{MSC-AAL-P08}. Jest to propozycja przyszłego badania empirycznego, pozostająca na etapie \texttt{IDEA/HOLD}, a nie manuskrypt oparty na zgromadzonych danych. Obecność szkicu w \texttt{arc-neuro} nie przesądza o lokalizacji kanonicznego projektu, protokołu ani danych. Ich właściciel musi zostać potwierdzony w portfolio przed rozpoczęciem realizacji. Powiązania z koncepcjami \texttt{MSC-AAL-P02}, \texttt{MSC-AAL-P06} i \texttt{MSC-ADHD-P01} wymagają sprawdzenia pod kątem rozłączności pytań i wyników badawczych.
+\section{Concept status and ownership boundaries}
+The scientific owner and author of the draft is Mateusz Pomianek. Concept identifier: \texttt{MSC-AAL-P08}. This is a proposed future empirical study at the \texttt{IDEA/HOLD} stage rather than a manuscript based on collected data. Presence of the draft in \texttt{arc-neuro} does not determine the canonical project, protocol or data location. Their owner must be confirmed in the portfolio before implementation. Relationships to \texttt{MSC-AAL-P02}, \texttt{MSC-AAL-P06} and \texttt{MSC-ADHD-P01} require checking for distinct research questions and outcomes.
 
-\section{Wprowadzenie}
-Pamięć prospektywna oznacza realizację wcześniej sformułowanego zamiaru w odpowiednim momencie. Wieloprocesowy model jej funkcjonowania rozróżnia świadome monitorowanie wskazówek oraz bardziej spontaniczne przywoływanie zamiaru, zależne od właściwości sytuacji i zadania \citep{McDanielEinstein2000}. Przerwanie czynności może angażować konkurujące cele. Model aktywacji celów opisuje wznowienie działania w kategoriach dostępności celu, interferencji i wskazówek wspomagających jego odzyskanie \citep{AltmannTrafton2002}.
+\section{Introduction}
+Prospective memory means executing a previously formed intention at an appropriate time. The multiprocess model distinguishes deliberate monitoring for cues from more spontaneous retrieval of intentions, depending on situational and task characteristics \citep{McDanielEinstein2000}. Interruptions may engage competing goals. The goal activation model describes action resumption in terms of goal accessibility, interference and cues supporting goal recovery \citep{AltmannTrafton2002}.
 
-Zewnętrzne przypomnienia stanowią sposób odciążenia pamięci. Badania nad strategicznym przenoszeniem odroczonych intencji do otoczenia wskazują, że użytkownicy mogą dostosowywać ustanawianie wskazówek do obciążenia pamięciowego i ryzyka rozproszenia \citep{Gilbert2015}. Nie oznacza to automatycznie, że przypomnienia generowane przez system będą równie skuteczne ani że przypomnienie kontekstowe przewyższy czasowe.
+External reminders provide a way to offload memory. Research on strategically externalizing deferred intentions indicates that users may adapt cue setting to memory load and distraction risk \citep{Gilbert2015}. This does not automatically imply equal effectiveness of system-generated reminders or superiority of context-based over time-based reminders.
 
-W projekcie domowego interfejsu 2D szczególnie ważne jest odróżnienie rozpoznania okazji do wykonania odroczonej czynności od kosztów wznowienia zadania głównego. Różnica między interwencjami może wynikać ze zgodności wskazówki z sytuacją, jej przewidywalności, rzeczywistego czasu prezentacji albo dodatkowego kosztu uwagowego. Luka badawcza pozostaje hipotezą wymagającą przeglądu badań bezpośrednio porównujących oba typy przypomnień przy kontrolowanej liczbie, treści i czasie komunikatów.
+In designing a 2D home interface, distinguishing recognition of an opportunity to execute a deferred action from costs of primary-task resumption is especially important. Differences between interventions may arise from situational congruence, predictability, actual presentation time or additional attentional cost. The research gap remains a hypothesis requiring review of studies directly comparing both reminder types while controlling message count, content and timing.
 
-\section{Ramy pojęciowe i stan literatury}
-\subsection{Monitorowanie i spontaniczne przywołanie zamiaru}
-Wieloprocesowa koncepcja pamięci prospektywnej zakłada różny udział monitorowania i spontanicznego przypominania w zależności od właściwości sygnału \citep{McDanielEinstein2000}. Kontekstowe wyzwalanie przypomnienia może zwiększyć diagnostyczność sygnału, ale wymaga empirycznej kontroli związku między sygnałem a okazją do działania.
+\section{Conceptual framework and literature}
+\subsection{Monitoring and spontaneous retrieval of intentions}
+The multiprocess concept of prospective memory assumes varying involvement of monitoring and spontaneous retrieval according to cue characteristics \citep{McDanielEinstein2000}. Context-triggered reminders may increase cue informativeness but require empirical control of the relationship between cue and action opportunity.
 
-\subsection{Przerwanie zadania i dostępność celu}
-Model pamięci celów wskazuje na znaczenie interferencji, aktywacji reprezentacji celu i wspomagających wskazówek \citep{AltmannTrafton2002}. Wykonanie odroczonego zamiaru nie jest równoznaczne z szybkim wznowieniem zadania. Należy rozdzielić miary obu procesów oraz kontrolować czas trwania przerwania i związane z nim wymagania.
+\subsection{Task interruption and goal accessibility}
+The goal-memory model emphasizes interference, goal-representation activation and supporting cues \citep{AltmannTrafton2002}. Execution of a deferred intention is not equivalent to rapid task resumption. These processes require separate measures and control of interruption duration and demands.
 
-\subsection{Zewnętrzne wspomaganie i koszt uwagi}
-Zewnętrzne wskazówki mogą zastępować część wewnętrznego monitorowania intencji, czego przykładem są badania nad strategicznym ustanawianiem przypomnień \citep{Gilbert2015}. Projektowane powiadomienia dostarczane przez system różnią się jednak od wskazówek samodzielnie tworzonych przez uczestnika. Możliwe jest zarówno ułatwienie pamiętania, jak i niekorzystne zakłócenie trwającej czynności.
+\subsection{External assistance and attentional cost}
+External cues may replace part of the internal monitoring of intentions, as illustrated by studies of strategic reminder setting \citep{Gilbert2015}. However, planned system-generated notifications differ from participant-generated cues. They may facilitate remembering or undesirably disrupt ongoing activity.
 
-\subsection{Konkurencyjne mechanizmy}
-Rozważane wyjaśnienia obejmują większą zgodność przypomnienia kontekstowego z okazją do działania, większą przewidywalność przypomnienia czasowego, różnice w rzeczywistej chwili prezentacji oraz koszt przełączenia uwagi. Tych mechanizmów nie należy utożsamiać. Jeżeli nie da się ich odrębnie manipulować lub mierzyć, interpretacja musi dotyczyć porównania całych wariantów interfejsu.
+\subsection{Competing mechanisms}
+Candidate explanations include greater congruence between context reminder and opportunity to act, greater predictability of time-based reminders, differences in actual presentation time, and attentional switching costs. These mechanisms should not be equated. If they cannot be independently manipulated or measured, interpretation must concern the complete interface variants.
 
-\subsection{Warunkowy charakter luki badawczej}
-Zweryfikowane źródła uzasadniają znaczenie wskazówek, pamięci celów i zewnętrznego wspomagania, lecz nie dowodzą braku eksperymentów dokładnie porównujących oba typy przypomnień w scenariuszu AAL. Zadaniem przed wznowieniem prac jest systematyczne wyszukiwanie badań bezpośrednich oraz sprawdzenie odrębności wobec powiązanych koncepcji \texttt{MSC-AAL-P02}, \texttt{MSC-AAL-P06} i \texttt{MSC-ADHD-P01}.
+\subsection{Conditional nature of the research gap}
+Verified sources support the importance of cues, goal memory and external assistance, but do not establish that no experiments directly compare the two reminder types in an AAL scenario. Before resumption, direct studies must be systematically sought and distinctness from \texttt{MSC-AAL-P02}, \texttt{MSC-AAL-P06} and \texttt{MSC-ADHD-P01} checked.
 
-\subsection{Znaczenie dotychczasowych badań dla projektu}
-W ujęciu McDaniela i Einsteina to właściwości wskazówki i bieżącego zadania określają, jak łatwo może dojść do przywołania zamiaru bez stałego monitorowania. W badaniu Gilberta uczestnicy mogli sami tworzyć oznaczenia, dlatego jego wyniki przemawiają za możliwością odciążenia pamięci, ale nie pozwalają przenieść szacunku efektu na przypomnienia systemowe. Model pamięci celów Altmanna i Traftona dostarcza odrębnego punktu odniesienia dla opóźnienia wznowienia, które nie zastępuje wskaźnika poprawnego wykonania zamiaru.
+\subsection{Relevance of previous research to the design}
+In McDaniel and Einstein's account, cue and ongoing-task characteristics determine ease of intention retrieval without continuous monitoring. In Gilbert's study, participants could create markers themselves; the findings therefore support the possibility of memory offloading but do not transfer effect estimates to system-generated reminders. Altmann and Trafton's goal-memory model provides a separate reference for delay in task resumption, which does not substitute for successful intention execution.
 
-\section{Cel, pytania badawcze i hipotezy robocze}
-Głównym celem przyszłego badania jest porównanie prawdopodobieństwa poprawnego wykonania odroczonej intencji po przerwaniu zadania w warunkach przypomnienia kontekstowego i czasowego. Liczba oraz treść komunikatów powinny być porównywalne. Definicja okazji do działania, estymand i schemat losowania wymagają zatwierdzenia.
+\section{Aim, research questions and working hypotheses}
+The main aim of future research is to compare probabilities of correctly executing a deferred intention after task interruption under context-based and time-based reminders. Message count and content should be comparable. Definition of action opportunity, estimand and randomization design require approval.
 
-\subsection{Pytanie główne}
-Czy rodzaj przypomnienia różnicuje prawdopodobieństwo poprawnego wykonania odroczonego zamiaru w ustalonym oknie po przerwaniu zadania?
+\subsection{Primary question}
+Does reminder type affect the probability of correct execution of a deferred intention within a specified window after task interruption?
 
-\subsection{Potencjalna hipoteza konfirmacyjna}
-Hipoteza robocza \texttt{H1} przewiduje różnicę między warunkami w prawdopodobieństwie poprawnej realizacji zamiaru. Jest to hipoteza dwustronna. Nie jest jeszcze prerejestrowana ani zatwierdzona do testowania konfirmacyjnego. Nadanie jej takiego statusu wymaga przeglądu literatury porównawczej, wyboru estymandu, ustalenia liczebności próby oraz zamrożenia planu analiz przed dostępem do danych. Nie ma obecnie dostatecznych podstaw do deklarowania kierunkowej przewagi przypomnień kontekstowych.
+\subsection{Potential confirmatory hypothesis}
+Working hypothesis \texttt{H1} predicts a between-condition difference in probability of successful intention execution. It is two-sided. It has not been preregistered or approved for confirmatory testing. Such designation requires comparative literature review, estimand selection, sample-size determination and freezing analysis before access to data. There is currently insufficient basis for declaring directional superiority of context-based reminders.
 
-\subsection{Pytania eksploracyjne}
-Eksploracyjnie można badać pominięcia, powtórzenia czynności, czas wznowienia zadania i koszt uwagowy. Rozważanymi moderatorami są długość przerwania, diagnostyczność wskazówki i odstęp między przypomnieniem a okazją do działania. Analizy eksploracyjne nie powinny być później przedstawiane jako pierwotnie konfirmacyjne.
+\subsection{Exploratory questions}
+Omissions, repeated actions, task-resumption time and attentional cost may be investigated exploratorily. Potential moderators include interruption duration, cue informativeness and interval between reminder and action opportunity. Exploratory analyses should not later be represented as originally confirmatory.
 
-\subsection{Alternatywne interpretacje}
-Ewentualny efekt może wynikać z czasu prezentacji albo informacyjności komunikatu, niekoniecznie z samego rodzaju wyzwalacza. Bez niezależnej kontroli tych cech dopuszczalny będzie wniosek o różnicy między całymi wariantami interfejsu. Brak wykrytej różnicy nie dowodzi równoważności warunków.
+\subsection{Alternative interpretations}
+An effect may arise from presentation time or message informativeness rather than trigger type itself. Without independent control of these features, conclusions must concern differences between entire interface variants. Failure to detect a difference does not establish equivalence.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Kandydatem na wynik pierwszorzędowy jest poprawne wykonanie odroczonego zamiaru w ustalonym oknie czasowym. Jest to propozycja, nie zatwierdzony punkt końcowy.
+A candidate primary outcome is correct execution of a deferred intention within a specified time window. This is a proposal, not an approved endpoint.
 
-\subsection{Charakter badania i status protokołu}
-Rozważany jest kontrolowany eksperyment behawioralny w dwuwymiarowym środowisku symulującym wykonywanie czynności domowych. Zadanie główne polegałoby na realizowaniu sekwencji działań w interfejsie, a zadanie prospektywne na wykonaniu wcześniej zakomunikowanej, odroczonej czynności w odpowiednim oknie. Pojawiające się przerwanie powinno wprowadzać odrębną aktywność wymagającą czasowego zawieszenia zadania głównego. Proponowaną jednostką obserwacji jest okazja do realizacji zamiaru w określonej próbie, z uwzględnieniem zależności między próbami tego samego uczestnika i zadania.
+\subsection{Nature of study and protocol status}
+A controlled behavioral experiment in a two-dimensional environment simulating domestic activities is considered. The primary task would involve performing a sequence of interface actions, while the prospective task would involve executing a previously communicated deferred action during an appropriate window. An interruption should introduce a separate activity requiring temporary suspension of the main task. The proposed observational unit is an intention-execution opportunity within a specified trial, accounting for dependence among trials from the same participant and task.
 
-Warianty eksperymentalne różniłyby się regułą wyzwolenia przypomnienia. W wariancie kontekstowym komunikat pojawiałby się po spełnieniu uprzednio zdefiniowanego warunku odnoszącego się do stanu zadania. W wariancie czasowym jego pojawienie się zależałoby od zegara lub ustalonego odstępu, bez wykorzystania bieżącego stanu zadania. Planowana jest jedna prezentacja na okazję, bez ponawiania, przy identycznej treści, wyglądzie, modalności i długości ekspozycji. Rozkład opóźnień wariantu czasowego zostanie dopasowany przed badaniem do niezależnych scenariuszy referencyjnych, bez wykorzystania zachowania bieżącego uczestnika. Brak kwalifikującego kontekstu oznacza niedostarczenie bez komunikatu zastępczego. Rzeczywista liczba prezentacji, czas i niedostarczenia będą raportowane oddzielnie. Tolerancje opóźnień i zachowanie kontrastu strategii wymagają testów technicznych. Jeżeli reguła czasowa i kontekstowa wywołują powiadomienia w odmiennych momentach, różnica ta stanowi część porównywanej interwencji. Dla rozdzielenia mechanizmów potrzebny byłby dodatkowy warunek kontrolny albo niezależna manipulacja momentem prezentacji.
+Experimental variants would differ in reminder-trigger rule. In the context-based variant, a message appears after a prespecified condition related to task state is satisfied. In the time-based variant, appearance depends on a clock or specified interval without using current task state. One presentation per opportunity is planned without repetition, using identical content, appearance, modality and exposure duration. Delay distribution of the time-based variant will be aligned before the study to independent reference scenarios without using the current participant's behavior. Absence of qualifying context means nondelivery without fallback message. Actual presentation count, timing and nondelivery will be reported separately. Delay tolerances and preservation of strategy contrast require technical tests. If the time-based and context-based rules trigger at different times, this difference is part of the compared intervention. Separating mechanisms would require an additional control condition or independent manipulation of presentation timing.
 
-Roboczy schemat jest wewnątrzosobniczy. Uczestnicy będą losowani do zrównoważonych sekwencji warunków i przypisań równoważnych scenariuszy do okresów, bez powtarzania scenariusza w obrębie osoby. Pełne kombinacje będą równoważone blokowo; liczba prób i wielkość bloków wymagają ustalenia przed akwizycją. Ryzyko przenoszenia strategii i uczenia się wymaga oceny przed zatwierdzeniem projektu. Nie ustalono jeszcze liczby prób ani długości sesji.
+The working design is within-person. Participants will be randomized to balanced condition sequences and assignments of equivalent scenarios to periods, without repeating scenarios within person. Full combinations will be block balanced; trial count and block size must be established before acquisition. Risk of strategy carryover and learning requires evaluation before design approval. Trial count and session duration are not yet fixed.
 
-\subsection{Populacja, rekrutacja i kryteria kwalifikacji}
-Populacją roboczą mogliby być dorośli zdolni do świadomego udzielenia zgody i obsługi standardowego interfejsu 2D po instruktażu. Planowane kryteria włączenia obejmowałyby pełnoletność, świadomą zgodę, wystarczające rozumienie instrukcji w języku badania oraz możliwość wykonania czynności w zastosowanym interfejsie przy dopuszczonych udogodnieniach dostępności. Należy określić sposób rekrutacji i dokumentowania kryteriów, unikając arbitralnego wykluczania osób wyłącznie na podstawie diagnozy lub niepełnosprawności.
+\subsection{Population, recruitment and eligibility}
+The working population could consist of adults capable of informed consent and using a standard 2D interface after instruction. Planned inclusion criteria comprise adulthood, informed consent, sufficient comprehension of study-language instructions and ability to perform interface actions with allowed accessibility accommodations. Recruitment and documentation of criteria must be specified, avoiding arbitrary exclusion solely on diagnosis or disability.
 
-Brak ważnej zgody lub niemożność zrozumienia procedury pomimo standaryzowanego instruktażu uniemożliwia randomizację. Niedostarczenie przypomnienia nie uzasadnia wyłączenia po przypisaniu; awaria uniemożliwiająca pomiar jest kodowana jako brak obserwowalnego wyniku. Reguły powinny rozróżniać wyłączenie osoby przed rozpoczęciem badania od nieważności pojedynczej próby i zostać ustalone przed akwizycją. Potrzebne są także procedury dobrowolnego wycofania się oraz sposób postępowania z już zapisanymi danymi zgodny z informacją przekazaną uczestnikom.
+Lack of valid consent or inability to understand the procedure despite standardized instruction precludes randomization. Reminder nondelivery does not justify post-assignment exclusion; a failure preventing measurement is coded as unavailable observable outcome. Rules should distinguish pre-study participant exclusion from invalidity of individual trials and be specified before acquisition. Voluntary withdrawal procedures and handling of already recorded data consistent with participant information are also required.
 
-Plan liczebności próby będzie zależał od ostatecznego estymandu, projektu powtarzanych pomiarów, przewidywanej częstości poprawnych wykonań, korelacji wewnątrzosobniczej i dopuszczalnej niepewności oszacowania. Nie ustala się arbitralnej liczby uczestników. Przed rekrutacją należy przygotować udokumentowane obliczenie lub symulację wymaganego rozmiaru próby, z realistycznymi założeniami i uzasadnieniem ich źródeł.
+Sample-size planning depends on final estimand, repeated-measures design, expected frequency of correct executions, within-person correlation and acceptable estimation uncertainty. No arbitrary participant count is established. Before recruitment, a documented calculation or simulation of required sample size must be prepared with realistic assumptions and justified sources.
 
-\subsection{Konstrukty, manipulacja i operacjonalizacja}
-Głównym konstruktem jest skuteczność realizacji odroczonego zamiaru po przerwaniu zadania. Zmienna niezależna to reguła wyzwolenia przypomnienia: kontekstowa albo czasowa. Potencjalny wynik główny stanowi binarny wskaźnik poprawnej realizacji intencji podczas zdefiniowanej okazji. Poprawne wykonanie oznaczałoby wykonanie właściwego działania w odpowiednim kontekście i oknie czasowym, bez zastępowania tego wyniku samym kliknięciem potwierdzającym odbiór komunikatu.
+\subsection{Constructs, manipulation and operationalization}
+The main construct is successful execution of a deferred intention following task interruption. The independent variable is context-based versus time-based reminder-trigger rule. A potential primary outcome is a binary indicator of correct intention execution during a defined opportunity. Correct execution means performing the appropriate action in the appropriate context and time window, not simply clicking to acknowledge receipt of a message.
 
-Zakończenie wystandaryzowanego przerwania stanowi wspólne zero zegara monotonicznego. Okazja do wykonania odrębnej intencji jest udostępniana niezależnie od przypomnienia. Okno intencji to \([a,b)\), gdzie \(0\leq a<b\); co najmniej jedno poprawne wykonanie oznacza sukces. Wznowienie to pierwsza poprawna operacja kontynuująca poprzedni cel, mierzona do odrębnego horyzontu \(R>0\). Zdarzenie wznowienia w chwili R wlicza się do wyniku. Potwierdzony sukces pozostaje sukcesem mimo późniejszej utraty logu, jeśli zapis zachował integralność. Powtórzenia i błędy czasowe rejestruje się osobno. Każda okazja powinna otrzymać jeden pierwotny kod wyniku, a dodatkowe zdarzenia należy zachować w dzienniku do analizy wtórnej. Próbę, w której okazja do działania nie wystąpiła z powodu błędu scenariusza, należy oznaczyć jako technicznie nieważną, a nie jako niepowodzenie pamięci. Brak reakcji mimo ważnej okazji jest potencjalnym pominięciem, nie automatycznie brakiem danych.
+The end of the standardized interruption serves as common origin of a monotonic clock. Opportunity to execute the separate intention is available independently of reminder. The intention window is \([a,b)\), where \(0\leq a<b\); at least one correct execution constitutes success. Resumption is the first correct operation continuing the previous goal, measured to a separate horizon \(R>0\). Resumption at R counts toward the outcome. Confirmed success remains success despite subsequent log loss if record integrity is preserved. Repetitions and timing errors are recorded separately. Every opportunity should receive one primary outcome code, with additional events retained for secondary analysis. A trial where action opportunity failed to occur because of scenario error is technically invalid, not a memory failure. No response during a valid opportunity is a potential omission, not automatically missing data.
 
-Drugorzędowe konstrukty obejmują częstość pominięć, powtórzeń i działań w nieprawidłowym momencie, opóźnienie wykonania intencji względem otwarcia okna oraz czas i poprawność wznowienia zadania głównego. Wskaźniki te nie są zamienne z wynikiem głównym. Jako potencjalne czynniki zakłócające należy uwzględnić doświadczenie w obsłudze interfejsów, trudność zadania, kolejność warunków, czas przerwania, obciążenie zadania zakłócającego, diagnostyczność wskazówki i faktyczny czas pojawienia się przypomnienia.
+Secondary constructs include frequency of omissions, repeated actions and incorrect-timing actions, intention-execution delay relative to window opening, and time and accuracy of main-task resumption. These indicators are not interchangeable with the primary outcome. Potential confounders include interface experience, task difficulty, condition order, interruption duration, interrupting-task workload, cue informativeness and actual reminder timing.
 
-\subsection{Instrumenty i środowisko pomiarowe}
-Podstawowym instrumentem byłby interaktywny scenariusz 2D z rejestracją zdarzeń i znaczników czasu. Przed zbieraniem danych należy przygotować specyfikację interfejsu, listę scenariuszy, instrukcję uczestnika, zestaw prób treningowych, definicję zdarzeń i wersjonowany słownik danych. Planowany \texttt{app-2d-desktop} ma w dokumentacji status \texttt{PLANNED\_NOT\_CREATED}; nie należy traktować go jako gotowego narzędzia ani przypisywać mu zweryfikowanych funkcji. Przywoływane w dokumentacji stanowisko \texttt{ST-07} ma status \texttt{NOT\_VERIFIED}.
+\subsection{Instruments and measurement environment}
+The primary instrument would be an interactive 2D scenario recording events and timestamps. Before data acquisition, an interface specification, scenario list, participant instructions, training trials, event definitions and versioned data dictionary should be prepared. The planned \texttt{app-2d-desktop} has documentation status \texttt{PLANNED\_NOT\_CREATED}; it should not be treated as a finished instrument or credited with verified functionality. Workstation \texttt{ST-07} mentioned in documentation has status \texttt{NOT\_VERIFIED}.
 
-Projekt nie zakłada obowiązkowych pomiarów EEG, okulograficznych ani użycia urządzeń XR. Takie pomiary mogłyby stanowić odrębne rozszerzenie po uzasadnieniu konstruktu i osobnym protokole. W podstawowej wersji konieczne są tylko zachowania rejestrowane przez interfejs, bez domniemanego dostępu do aparatury lub bibliotek.
+The project does not mandate EEG, eye-tracking or XR devices. These could be separate extensions after construct justification and a separate protocol. The basic version requires only interface-recorded behavior, without assumed access to apparatus or libraries.
 
-\subsection{Plan przebiegu sesji i pojedynczej próby}
-Po przekazaniu informacji o badaniu i uzyskaniu właściwej zgody uczestnik otrzymałby instrukcję oraz próbę treningową pozwalającą sprawdzić rozumienie zadania. Dopiero potem następowałby przydział do sekwencji warunków i rozpoczęcie prób badawczych. Na początku próby uczestnik zapoznawałby się z odroczonym zamiarem, rozpoczynał zadanie główne i wykonywał je do momentu wystąpienia z góry określonego przerwania. Następnie realizowałby zadanie zakłócające, wracał do scenariusza i mógł wykonać odroczoną czynność po pojawieniu się odpowiedniej okazji. Odpowiedni komunikat byłby prezentowany według przypisanej reguły wyzwolenia.
+\subsection{Session and individual trial plan}
+After study information and appropriate consent, participants would receive instructions and a training trial to check task understanding. Assignment to condition sequence and research trials would then begin. At trial start, participants learn the deferred intention, begin the main task and continue until a prespecified interruption. They then perform the interrupting task, return to the scenario and may execute the deferred action when an appropriate opportunity arises. The corresponding reminder is presented according to assigned rule.
 
-Obserwację obu wyników prowadzi się niezależnie do odpowiednich horyzontów; próba nie kończy się po samym sukcesie intencji ani wznowieniu. Koniec planowanej obserwacji następuje nie wcześniej niż \(\max(b,R)\). Awarie i wycofanie dokumentuje się oddzielnie. Uczestnik nie powinien otrzymywać informacji o poprawności w sposób zmieniający strategię między warunkami, chyba że taka informacja jest jednakowo przewidziana w protokole. Plan przerw wypoczynkowych, kryteria przerwania sesji i sposób obsługi nieukończonych prób wymagają zatwierdzenia. Warto sprawdzić podczas przyszłego pilotażu, czy przerwanie rzeczywiście wymusza zawieszenie celu oraz czy oba warianty powiadomień są zrozumiałe.
+Both outcomes are observed independently to their respective horizons; the trial does not terminate solely upon intention success or resumption. Planned observation ends no earlier than \(\max(b,R)\). Technical failures and withdrawal are documented separately. Participants should not receive accuracy feedback that changes strategy between conditions unless equally included in the protocol. Rest-break plan, stopping criteria and handling of incomplete trials require approval. Future piloting should check whether interruption actually forces goal suspension and whether both notification variants are comprehensible.
 
-\subsection{Rejestracja zdarzeń i integralność danych}
-Dziennik powinien zawierać pseudonimowy identyfikator uczestnika, identyfikator sesji i próby, wersję scenariusza, warunek, kolejność prezentacji oraz znaczniki ustanowienia zamiaru, rozpoczęcia i zakończenia przerwania, otwarcia okna, wyzwolenia i wyświetlenia przypomnienia, działania uczestnika i wznowienia zadania. Należy osobno zapisać zaplanowaną i rzeczywistą chwilę prezentacji komunikatu, aby wykrywać opóźnienia systemowe.
+\subsection{Event recording and data integrity}
+The log should contain pseudonymous participant ID, session and trial IDs, scenario version, condition, presentation order, and timestamps of intention formation, interruption onset and end, window opening, reminder trigger and display, participant action and task resumption. Planned and actual message-presentation times should be recorded separately to detect system delays.
 
-Zdarzenia wymagają wspólnej monotonicznej podstawy czasu w obrębie sesji i kontroli poprawności kolejności. Dane powinny pozwalać na niezależne odtworzenie wskaźników z pierwotnego dziennika, z zachowaniem wersji reguł klasyfikacji. Nie należy rejestrować niepotrzebnych danych identyfikujących, nagrań ekranu ani danych biometrycznych. Plan bezpiecznego przechowywania, retencji, dostępu i usuwania informacji musi zostać przyjęty przed badaniem.
+Events require a common monotonic time base within each session and ordering checks. Data should permit independent reconstruction of measures from the original log while preserving classification-rule versions. Unnecessary identifying information, screen recordings and biometric data should not be recorded. A plan for secure storage, retention, access and deletion must be adopted before the study.
 
-\subsection{Kontrola jakości, pilotaż i zasady wyłączeń}
-Przed rekrutacją należy przeprowadzić izolowane testy scenariuszy obejmujące granice okien czasowych, duplikaty komunikatów, brak okazji do działania, spóźnione zdarzenia i awarie rejestracji. Test techniczny nie jest dowodem skuteczności interwencji. W przyszłym pilotażu z udziałem ludzi należy ocenić zrozumiałość instrukcji, wykonalność próby, czytelność powiadomień, dopasowanie trudności oraz kompletność logów. Przeprowadzenia pilotażu jeszcze nie potwierdzono.
+\subsection{Quality control, pilot and exclusion rules}
+Before recruitment, isolated scenario tests should cover time-window boundaries, duplicate messages, missing action opportunities, delayed events and recording failures. Technical testing is not evidence of intervention effectiveness. Future human piloting should evaluate instruction comprehension, trial feasibility, notification readability, difficulty matching and log completeness. No pilot has yet been confirmed.
 
-Reguły odrzucania prób powinny być ustalone przed dostępem do wyników i rozdzielać awarie techniczne od błędów wykonania uczestnika. Należy raportować liczbę prób planowanych, wykonanych, nieważnych technicznie i nieuwzględnionych w analizie wraz z przyczynami. Kontrole jakości nie mogą usuwać rzeczywistych pominięć wyłącznie dlatego, że pogarszają wynik warunku.
+Trial-rejection rules must be established before accessing outcomes, distinguishing technical failures from participant performance errors. Report numbers of planned, executed, technically invalid and excluded trials with reasons. Quality checks must not selectively remove genuine omissions merely because they worsen condition outcomes.
 
-\subsection{Aspekty etyczne i warunki uruchomienia}
-Przed pozyskaniem danych od ludzi konieczne jest ustalenie wymagań komisji etycznej albo innej właściwej procedury oceny, zasad świadomej zgody, prawa do wycofania oraz sposobu minimalizacji ryzyka i ochrony danych osobowych. Dokumentacja powinna obejmować cele, przebieg, czas obciążenia, dobrowolność udziału i możliwe niedogodności. Nie zakłada się, że zgodę już uzyskano lub że jej uzyskanie nie jest wymagane.
+\subsection{Ethics and implementation conditions}
+Before acquiring human data, determine requirements of an ethics committee or other appropriate review procedure, informed consent, withdrawal rights, risk minimization and personal-data protection. Documentation should cover aims, procedure, duration and burden, voluntariness and possible inconvenience. There is no assumption that approval has been obtained or is unnecessary.
 
-Status \texttt{NEW\_CROSS\_PROGRAM\_IDEA\_HOLD} pozostaje bez zmian. Przed wykonaniem choćby pilotażu konieczne są potwierdzenie kanonicznego projektu, odrębności pytania badawczego, gotowości instrumentu, szczegółowego protokołu, planu analizy, zgód i środków ochrony danych. Żadna z opisanych procedur nie jest deklaracją przeprowadzonego badania.
+Status \texttt{NEW\_CROSS\_PROGRAM\_IDEA\_HOLD} remains unchanged. Before even piloting, the canonical project, research-question distinctness, instrument readiness, detailed protocol, analysis plan, approvals and data protection must be confirmed. None of the procedures described constitutes a declaration of completed research.
 
-\subsection{Porównywalność obserwacji}
-W kontrakcie technicznym poprawność dotyczy zarówno operacji, jak i właściwego obiektu. Wiarygodność śladu i potwierdzona dostępność okazji są odrębnymi warunkami klasyfikacji; sam brak zapisu akcji nie wystarcza do przypisania niepowodzenia. Koniec wiarygodnej obserwacji nie musi pokrywać się z późniejszym momentem wykrycia awarii.
+\subsection{Comparability of observations}
+In the technical contract, correctness concerns both the action and the correct object. Trace credibility and confirmed opportunity availability are separate classification conditions; absence of an action record alone is insufficient to designate failure. The end of credible observation need not coincide with the later detection of a failure.
 
-\section{Plan analizy statystycznej i reprodukowalności}
-\subsection{Status planu i populacja analityczna}
-Poniższa specyfikacja jest propozycją przyszłego planu analizy statystycznej, a nie prerejestracją ani dokumentacją przeprowadzonych obliczeń. Podstawowy estymand dotyczy efektu przypisania reguły wśród wszystkich zaplanowanych randomizowanych okazji. W przypadku awarii scenariusza lub rejestracji celem jest hipotetyczny wynik przy dostępnej okazji i sprawnym pomiarze. Awaria prezentacji przy obserwowalnym wyniku pozostaje częścią przypisanej strategii. Nie należy uzależniać włączenia okazji do mianownika od tego, czy uczestnik zauważył przypomnienie lub zrealizował zamiar.
+\section{Statistical analysis and reproducibility plan}
+\subsection{Plan status and analysis population}
+The following specification is a proposal for a future statistical analysis plan, not a preregistration or documentation of completed computations. The primary estimand concerns the effect of rule assignment across all scheduled randomized opportunities. In the case of scenario or logging failure, the target is a hypothetical outcome with an available opportunity and functioning measurement. Presentation failure with observable outcome remains part of the assigned strategy. Opportunity inclusion in the denominator should not depend on whether a participant noticed the reminder or executed the intention.
 
-Populację analityczną określi protokół wraz z momentem randomizacji, zasadami kwalifikacji prób i postępowania w przypadku wycofania zgody. Przed rozpoczęciem akwizycji trzeba zatwierdzić sposób traktowania niedostarczonych komunikatów, zdarzeń bez prawidłowej okazji do działania oraz prób przerwanych z przyczyn technicznych. W przypadku losowania wewnątrzosobniczego analiza musi uwzględniać korelację prób tej samej osoby i powtarzalność scenariuszy.
+The protocol will specify the analysis population, randomization time, trial-qualification and consent-withdrawal handling rules. Before acquisition, handling of undelivered messages, events without valid action opportunities and trials interrupted for technical reasons must be approved. With within-person randomization, analysis must account for repeated trials within individuals and repeated scenarios.
 
-\subsection{Pierwszorzędowy wynik i estymand}
-Kandydatem na zmienną wynikową jest wskaźnik binarny \(Y_{ijt}\), przyjmujący wartość 1, gdy uczestnik \(i\) wykonał poprawnie odroczoną intencję w dopuszczonym oknie próby \(t\) ze scenariuszem \(j\), oraz 0 dla ważnej okazji bez poprawnego wykonania. Definicje poprawności, granic okna, prób z wielokrotnymi działaniami i mianownika wymagają zamrożenia przed badaniem. Pominięcie w ważnej próbie nie jest brakiem danych.
+\subsection{Primary outcome and estimand}
+A candidate outcome is binary indicator \(Y_{ijt}\), equal to 1 if participant \(i\) correctly executes a deferred intention in the allowed window of trial \(t\) with scenario \(j\), and 0 for a valid opportunity without correct execution. Correctness definitions, window boundaries, handling of multiple actions and denominator require freezing before the study. Omission during a valid trial is not missingness.
 
-Proponowany pierwszorzędowy estymand to różnica marginalnych prawdopodobieństw poprawnego wykonania przy przypisaniu przypomnienia kontekstowego (\(C\)) względem czasowego (\(T\)), uśredniona po zdefiniowanej populacji uczestników i rozkładzie scenariuszy:
+The proposed primary estimand is the difference of marginal probabilities of correct execution under assignment to context-based (\(C\)) versus time-based (\(T\)) reminders, averaged over the defined participant population and scenario distribution:
 \[
 \Delta = \Pr(Y=1\mid \operatorname{do}(C))-\Pr(Y=1\mid \operatorname{do}(T)).
 \]
-Zapis przyczynowy jest celem planowanego eksperymentu, nie dowodem identyfikowalności. Interpretacja \(\Delta\) jako efektu przyczynowego wymaga poprawnej randomizacji, spójności interwencji, pozytywności i przejrzystego postępowania z brakami danych. Jeśli randomizacja nie zostanie wdrożona, należy zmienić estymand oraz ograniczyć język przyczynowy.
+Causal notation expresses the planned experimental target, not proof of identification. Interpreting \(\Delta\) as causal requires proper randomization, intervention consistency, positivity and transparent missing-data handling. If randomization is not implemented, the estimand must change and causal language be restricted.
 
-Wartością podstawową byłaby różnica ryzyk w punktach procentowych, wraz z przedziałem ufności. Iloraz szans lub współczynnik na skali logitowej mogą służyć diagnostyce modelu, ale ze względu na niekolapsowalność ilorazu szans nie powinny zastępować marginalnej różnicy prawdopodobieństw bez uzasadnienia.
+The primary measure would be a risk difference in percentage points with a confidence interval. Odds ratios or logit-scale coefficients may serve model diagnostics, but because odds ratios are noncollapsible they should not replace marginal probability differences without justification.
 
-\subsection{Model główny i sposób oszacowania}
-Jako model roboczy rozważana jest regresja logistyczna dla prawdopodobieństwa poprawnej odpowiedzi, z efektem warunku, uczestnika i scenariusza:
+\subsection{Primary model and estimation}
+A working model is logistic regression of correct-response probability with condition, participant and scenario effects:
 \[
 \operatorname{logit}\{\Pr(Y_{ijt}=1)\}
  = \beta_0+\beta_1 C_{ijt}+b_i+u_j+\boldsymbol{\gamma}^{\mathsf T}\mathbf X_{ijt}.
 \]
-W tym zapisie \(b_i\) i \(u_j\) są efektami losowymi uczestnika i scenariusza, a \(\mathbf X\) obejmuje tylko zmienne uwzględnione w zatwierdzonym planie, w tym okres, kolejność prób i z góry określony poziom trudności. Ostateczna struktura efektów, ewentualne nachylenie losowe dla warunku, zasady standaryzacji do marginalnych prawdopodobieństw i metoda wyznaczania niepewności wymagają decyzji po ustaleniu schematu doświadczenia, lecz przed ujawnieniem wyników.
+Here \(b_i\) and \(u_j\) are participant and scenario random effects; \(\mathbf X\) includes only covariates specified in the approved plan, including period, trial order and prespecified difficulty. Final effect structure, possible condition random slope, rules for standardizing to marginal probabilities and uncertainty estimation method require decisions after experiment design but before outcomes are revealed.
 
-Estymacja różnicy ryzyk powinna być wykonana przez marginalną standaryzację przewidywań modelu, a nie bezpośrednie odczytanie \(\beta_1\). Procedura przedziałów ufności musi uwzględniać zagnieżdżenie i niezależne jednostki losowania, np. przez odpowiedni bootstrap klastrowy lub przybliżenie parametryczne po sprawdzeniu jego zasadności. Przed analizą należy określić postępowanie przy separacji, braku zbieżności i bardzo rzadkich zdarzeniach. Każda zmiana modelu po obejrzeniu wyników musi być ujawniona jako odstępstwo lub analiza eksploracyjna.
+Risk difference should be estimated through marginal standardization of model predictions rather than direct reading of \(\beta_1\). Confidence-interval procedures must account for nesting and independent randomization units, e.g., appropriate cluster bootstrap or parametric approximation after justification. Handling of separation, nonconvergence and very rare events must be defined before analysis. Any model change after inspecting outcomes should be disclosed as a deviation or exploratory analysis.
 
-\subsection{Hipoteza i wielokrotne testowanie}
-Hipoteza zerowa odpowiada kontrastowi \(\Delta=0\), bez uprzednio przyjętego kierunku różnicy. Przed prerejestracją należy zatwierdzić poziom błędu pierwszego rodzaju, jednostkę randomizacji i jedyny pierwszorzędowy kontrast. Przy jednym potwierdzonym teście głównym nie jest potrzebna korekta za wielokrotność w obrębie tego testu, o ile nie wybiera się po fakcie najkorzystniejszego wskaźnika, modelu ani podgrupy.
+\subsection{Hypothesis and multiple testing}
+The null hypothesis corresponds to contrast \(\Delta=0\) without prespecified difference direction. Type I error level, randomization unit and sole primary contrast require approval before preregistration. With one approved primary test, multiplicity correction within that test is unnecessary provided that the most favorable measure, model or subgroup is not selected retrospectively.
 
-Porównania pominięć, powtórzeń, opóźnienia wykonania i wznowienia zadania są na razie wtórne lub eksploracyjne. Jeśli przed badaniem powstanie rodzina dodatkowych hipotez konfirmacyjnych, należy zdefiniować jej zakres i metodę kontroli rodzinnego prawdopodobieństwa błędu, np. procedurę Holma. W przeciwnym razie należy raportować estymaty i przedziały niepewności oraz jawnie opisać eksploracyjność; nominalnych wartości \(p\) nie należy przedstawiać jako niezależnych potwierdzeń.
+Comparisons of omissions, repetitions, execution delay and task resumption are currently secondary or exploratory. If a family of additional confirmatory hypotheses is created before the study, its scope and familywise error control method, such as Holm procedure, must be specified. Otherwise report estimates and uncertainty intervals and explicitly describe exploration; nominal \(p\) values should not be presented as independent confirmations.
 
-\subsection{Braki danych, awarie i zdarzenia po przypisaniu}
-Brak poprawnego działania przy zarejestrowanej, ważnej okazji do wykonania intencji należy kodować jako niepowodzenie. Brak śladu zdarzenia z powodu utraty logu, awarii aplikacji lub nieotwarcia okna wykonania oznacza inny problem i wymaga osobnego kodu przyczyny. Nie należy dopisywać wyniku 0 ani 1 bez podstawy w logu. W raporcie trzeba podać liczby i odsetki braków osobno dla warunków, uczestników i typów przyczyn.
+\subsection{Missing data, failures and post-assignment events}
+Absence of correct action during a recorded valid intention opportunity should be coded as failure. Absence of an event trace because of lost logs, application failure or failure to open the execution window is a distinct problem requiring a separate reason code. Do not assign outcome 0 or 1 without a basis in the log. Report missingness counts and proportions separately by condition, participant and reason.
 
-Niedostarczenie wynikające z reguły jest częścią interwencji, a nie kryterium wyłączenia. Przy zachowanym pomiarze analizuje się wynik zgodnie z przypisaniem. Dla nieobserwowanych wyników robocza analiza główna zakłada MAR warunkowo względem przypisania, okresu, scenariusza i zmiennych sprzed randomizacji oraz dodatnie prawdopodobieństwo obserwacji. Model logistyczny dopasowany do obserwowanych wyników służy standaryzacji do wszystkich zaplanowanych okazji z integracją efektów losowych. Analiza wrażliwości obejmuje skrajne przypisania brakujących wyników, z zachowaniem mianownika wszystkich zaplanowanych okazji i wspólnych wag. Jeżeli założenia identyfikacyjne są niewiarygodne, wnioskowanie przyczynowe należy ograniczyć.
+Nondelivery resulting from the rule is part of the intervention, not an exclusion criterion. With retained measurement, analyze according to assignment. For unobserved outcomes the working primary analysis assumes MAR conditional on assignment, period, scenario and pre-randomization variables, and positive observation probability. The logistic model fitted to observed outcomes is standardized to all planned opportunities integrating random effects. Sensitivity analysis includes extreme assignments of missing outcomes while retaining the denominator of all planned opportunities and common weights. If identification assumptions are implausible, causal inference must be limited.
 
-\subsection{Analizy wrażliwości i modele wtórne}
-Przed badaniem należy określić ograniczoną listę analiz sprawdzających stabilność \(\Delta\) względem definicji okna czasowego, klasyfikacji prób technicznie nieważnych, trudności scenariusza, kolejności warunków i długości przerwania. Warto rozważyć model bez wybranych kowariatów oraz alternatywną strukturę efektów, pod warunkiem że wybór nie będzie oparty na korzystnym wyniku.
+\subsection{Sensitivity analyses and secondary models}
+Before the study, define a limited list of analyses checking stability of \(\Delta\) to time-window definition, classification of technically invalid trials, scenario difficulty, condition order and interruption duration. A model without selected covariates and alternative effect structure may be considered, provided choice is not based on a favorable result.
 
-Zmienne związane z rzeczywistym czasem pojawienia się przypomnienia mogą leżeć na ścieżce mechanizmu interwencji. Ich automatyczne uwzględnienie jako zwykłych zmiennych kontrolnych może zmienić estymand i prowadzić do błędnej interpretacji. Analiza z takim dostosowaniem powinna być jawnie oznaczona jako mechanistyczna albo eksploracyjna, a nie jako zamiennik całkowitego efektu przypisania.
+Variables related to actual reminder timing may be on the intervention's mechanistic pathway. Automatically including them as ordinary covariates can change the estimand and produce erroneous interpretation. Such adjustment should be explicitly labelled mechanistic or exploratory, not a substitute for the total assignment effect.
 
-Wtórnie oszacowane będą prawdopodobieństwo poprawnego wznowienia do R i ograniczony średni czas do wznowienia (RMST), czyli wartość oczekiwana minimum czasu wznowienia i R. Analiza zdarzeń uwzględni zależność prób uczestników i scenariuszy oraz administracyjne prawostronne cenzorowanie przy R. Przedwczesna utrata obserwacji wymaga osobnego kodu; cenzorowanie w ostatnim wiarygodnym czasie wymaga uzasadnienia warunkowej niezależności, a w przeciwnym razie analizy wrażliwości i ograniczenia interpretacji. Nie ogranicza się analizy do prób zakończonych wznowieniem. Pominięcia i powtórzenia należy analizować zgodnie z ich typem danych, możliwością wielokrotnego zajścia i ekspozycją.
+Secondary estimates include probability of correct resumption by R and restricted mean time to resumption (RMST), the expected minimum of resumption time and R. Event analysis accounts for dependence among participant and scenario trials and administrative right censoring at R. Premature loss of observation requires a separate code; censoring at last credible time requires justification of conditional independence, otherwise sensitivity analysis and limited interpretation. Analysis is not restricted to resumed trials. Omissions and repetitions should be analyzed in accordance with data type, possibility of repeated occurrence and exposure.
 
-\subsection{Liczebność i precyzja oszacowania}
-Plan liczebności próby musi uwzględniać oczekiwane prawdopodobieństwa poprawnego wykonania, minimalną istotną naukowo różnicę, liczbę okazji na uczestnika, korelację wewnątrzosobniczą, zróżnicowanie scenariuszy, plan randomizacji i przewidywane straty danych. Preferowane jest udokumentowane badanie symulacyjne właściwości planowanego modelu lub analiza precyzji, poprzedzone uzasadnieniem założeń. Wartości parametrów i kryteria akceptacji nie są jeszcze ustalone; nie deklaruje się mocy ani wymaganej liczebności.
+\subsection{Sample size and estimation precision}
+Sample-size planning must account for expected correct-execution probabilities, smallest scientifically important difference, opportunity count per participant, within-person correlation, scenario variation, randomization plan and expected data loss. A documented simulation study of properties of the proposed model or precision analysis is preferred, preceded by justification of assumptions. Parameter values and acceptance criteria are not yet fixed; no power or required sample size is claimed.
 
-\subsection{Oddzielenie prerejestracji od eksploracji}
-Przed dostępem do danych wynikowych należy zdeponować datowaną i jednoznacznie wersjonowaną specyfikację hipotezy, zmiennej głównej, estymandu, populacji, wykluczeń, modelu, niepewności i zakresu analiz wrażliwości. Eksploracja pilotażowa służąca dopracowaniu instrumentu nie może być bez ujawnienia łączona z badaniem konfirmacyjnym. Jeśli po prerejestracji nastąpi zmiana protokołu, należy podać datę, przyczynę, zakres oraz to, czy zmiana poprzedzała wgląd w dane. Analizy spoza planu powinny zachować odrębną etykietę.
+\subsection{Separating preregistration from exploration}
+Before access to outcome data, deposit dated and unambiguously versioned specification of hypothesis, primary variable, estimand, population, exclusions, model, uncertainty and sensitivity-analysis scope. Pilot exploration for instrument refinement must not be combined with confirmatory study without disclosure. If a protocol change follows preregistration, provide date, reason, scope and whether it preceded data inspection. Out-of-plan analyses must retain a separate label.
 
-\subsection{Ślad reprodukowalności i środowisko narzędziowe}
-Dla przyszłego badania trzeba zachować wersję i dokładny SHA zatwierdzonego protokołu, instrumentu, definicji scenariuszy, słownika zdarzeń, skryptu klasyfikacji prób i skryptów analitycznych. Raport odtwarzalności powinien identyfikować system operacyjny, wersję języka programowania, pakietów statystycznych, zależności i ich plik blokady, a także sposób uruchomienia analizy i użyte ziarna generatora liczb pseudolosowych. Nazw konkretnych wersji nie podaje się przed wyborem i zweryfikowaniem oprogramowania.
+\subsection{Reproducibility trace and software environment}
+For future research preserve version and exact SHA of approved protocol, instrument, scenario definitions, event dictionary, trial-classification script and analysis scripts. The reproducibility report should identify operating system, programming language version, statistical packages, dependencies and their lockfile, along with analysis commands and pseudorandom seeds. Specific versions are not named before software selection and verification.
 
-Po zatwierdzeniu kanonicznego projektu jego repozytorium będzie przechowywać kod, protokół i uprawnione materiały źródłowe. Niniejszy szkic w \texttt{arc-neuro} nie jest ich drugim źródłem prawdy. Do niezależnego odtworzenia należy zapewnić maszynowo sprawdzalną ścieżkę od dziennika zdarzeń przez walidację, wyznaczenie zmiennych i model do tabel wynikowych. Tam, gdzie danych indywidualnych nie wolno upublicznić, możliwe jest udostępnienie zgodnych z uprawnieniami skryptów, słownika danych i sztucznych danych testowych, wyraźnie oddzielonych od dowodów empirycznych.
+After canonical-project approval its repository will retain code, protocol and authorized source materials. This draft in \texttt{arc-neuro} is not a second source of truth. Independent reproduction requires a machine-verifiable path from event log through validation, variable derivation and model to result tables. Where individual data cannot be made public, authorized scripts, data dictionary and artificial test data may be shared, clearly separated from empirical evidence.
 
-\subsection{Bramki gotowości analitycznej}
-Warunkami przejścia z \texttt{HOLD} do realizacji są potwierdzony właściciel kanonicznego projektu, rozstrzygnięty zakres badania, formalnie uzgodniony protokół i estymand, kompletna specyfikacja zdarzeń, zatwierdzony plan liczebności oraz odpowiednie wymogi etyczne i techniczne. Nie uruchomiono analiz, nie oceniano zbieżności modelu i nie potwierdzono reprodukcji żadnych wyników.
+\subsection{Analytical readiness gates}
+Transition from \texttt{HOLD} to implementation requires confirmed canonical-project owner, resolved study scope, formally agreed protocol and estimand, complete event specification, approved sample-size plan and appropriate ethical and technical requirements. No analyses were run, model convergence was not assessed and reproduction of results was not confirmed.
 
-Zamrożenie estymandu i reguł analizy musi nastąpić przed dostępem do danych.
+The estimand and analysis rules must be frozen before data access.
 
-\section{Eksperyment i zakres weryfikacji}
-Syntetyczny kontrakt zdarzeń pozwala sprawdzać przypadki brzegowe: brak potwierdzonej okazji, zdarzenie po zatrzymaniu i równoczesne przyczyny zatrzymania. Służy weryfikacji reguł klasyfikacji, a nie szacowaniu skuteczności przypomnień. Bank scenariuszy i ocena, czy zadania w obu warunkach są dostatecznie porównywalne dla uczestników, pozostają odrębnymi elementami przygotowania.
+\section{Experiment and verification scope}
+The synthetic event contract permits testing boundary cases: absence of confirmed opportunity, an event after stopping and simultaneous stopping reasons. This verifies classification rules rather than estimates reminder effectiveness. Scenario bank and assessment of whether tasks are sufficiently comparable between conditions for participants remain separate preparation elements.
 
-\section{Wyniki}
-\subsection{Status szablonów i zasady prezentacji}
-Poniższe tabele i opis wykresu określają wyłącznie przyszły format raportowania. Są szablonami dla projektu \texttt{IDEA/HOLD}, a nie wynikami ani wynikami syntetycznymi. Nie zgromadzono danych i nie wykonano analiz. Wszelkie wartości liczbowe, przedziały ufności i oznaczenia istotności wolno wprowadzić dopiero na podstawie udokumentowanych analiz właściwego badania.
+\section{Results}
+\subsection{Template status and presentation rules}
+The following tables and figure description define only a future reporting format. They are templates for an \texttt{IDEA/HOLD} project, not results or synthetic results. No data have been acquired and no analyses performed. Numerical values, confidence intervals and significance markers may be entered only from documented analyses of the actual study.
 
-W przyszłym raporcie należy najpierw przedstawić przepływ uczestników i prób, następnie wynik główny, a dopiero później wyniki wtórne i eksploracyjne. Podpisy muszą określać jednostkę analizy, mianownik wskaźnika, rodzaj estymaty, poziom niepewności i populację analityczną. Wszystkie miary czasu należy wyrażać w sekundach, różnicę ryzyk w punktach procentowych, a prawdopodobieństwa w procentach albo jako liczby od 0 do 1, konsekwentnie w całym tekście.
+The future report should first present participant and trial flow, then the primary outcome, and then secondary and exploratory results. Captions must specify analysis unit, measure denominator, estimate type, uncertainty level and analysis population. Express time measures in seconds, risk differences in percentage points, and probabilities either as percentages or numbers from 0 to 1 consistently throughout the text.
 
-\subsection{Przepływ uczestników i kompletność prób}
-Tabela~\ref{tab:flow-template} wyznacza układ przyszłego zestawienia liczebności. Należy w niej rozdzielić osoby zakwalifikowane, poddane randomizacji i analizowane, a także okazje ważne, technicznie nieważne oraz nieobserwowalne. Wyniki mają pochodzić z rejestru przyczyn wyłączenia, a nie z odtwarzania liczebności na podstawie samych poprawnych odpowiedzi.
+\subsection{Participant flow and trial completeness}
+Table~\ref{tab:flow-template} defines the future count summary layout. It must distinguish eligible, randomized and analyzed persons and valid, technically invalid and unobservable opportunities. Counts must come from the register of exclusion reasons, not reconstruction from correct-response counts alone.
 
 \begin{table}[htbp]
 \centering
-\caption{Szablon raportowania przepływu osób i okazji do wykonania intencji. Wszystkie pola wynikowe wymagają danych empirycznych.}
+\caption{Reporting template for participant flow and intention-execution opportunities. All outcome fields require empirical data.}
 \label{tab:flow-template}
 \small
 \begin{tabular}{p{0.48\linewidth}p{0.19\linewidth}p{0.19\linewidth}}
 \hline
-Kategoria i jednostka & Kontekstowe & Czasowe \\
+Category and unit & Context-based & Time-based \\
 \hline
-Uczestnicy przypisani, osoby & do uzupełnienia & do uzupełnienia \\
-Okazje zaplanowane, próby & do uzupełnienia & do uzupełnienia \\
-Okazje ważne, próby & do uzupełnienia & do uzupełnienia \\
-Próby technicznie nieważne, próby & do uzupełnienia & do uzupełnienia \\
-Wynik nieobserwowalny, próby & do uzupełnienia & do uzupełnienia \\
+Participants assigned, persons & pending & pending \\
+Scheduled opportunities, trials & pending & pending \\
+Valid opportunities, trials & pending & pending \\
+Technically invalid trials & pending & pending \\
+Unobservable outcome, trials & pending & pending \\
 \hline
 \end{tabular}
 \end{table}
 
-W schemacie wewnątrzosobniczym ta sama osoba może wystąpić w obu kolumnach; liczby uczestników nie podlegają wówczas sumowaniu. Dla każdej przyczyny wyłączenia należy opisać regułę i etap jej zastosowania. Liczebności prób nie mogą być utożsamiane z liczebnościami osób.
+In a within-person design, the same person may occur in both columns; participant counts must not then be summed. Each exclusion reason should include rule and stage of application. Trial counts must not be equated with person counts.
 
-\subsection{Wynik pierwszorzędowy i niepewność}
-Tabela~\ref{tab:primary-template} określa format prezentacji poprawnych realizacji zamiaru. Odsetek surowy należy odróżniać od marginalnego prawdopodobieństwa oszacowanego modelem. Jedynym roboczym kontrastem pierwszorzędowym pozostaje różnica marginalnych prawdopodobieństw pomiędzy przypisaniem przypomnienia kontekstowego i czasowego. Przedziały ufności i metoda ich wyznaczania wymagają uprzedniego zatwierdzenia w planie analiz.
+\subsection{Primary outcome and uncertainty}
+Table~\ref{tab:primary-template} defines the presentation format for correct intention executions. Raw proportion must be distinguished from model-estimated marginal probability. The sole working primary contrast remains the marginal probability difference between assignment to context-based and time-based reminders. Confidence intervals and estimation methods require prior approval in the analysis plan.
 
 \begin{table}[htbp]
 \centering
-\caption{Szablon wyniku głównego. Odsetki dotyczą poprawnych wykonań na ważną okazję; kontrast modelowy jest różnicą ryzyk w punktach procentowych. Nie przedstawiono oszacowań.}
+\caption{Primary-outcome template. Proportions concern correct executions per valid opportunity; the model contrast is a risk difference in percentage points. No estimates are presented.}
 \label{tab:primary-template}
 \small
 \begin{tabular}{p{0.52\linewidth}p{0.35\linewidth}}
 \hline
-Miara i jednostka & Wartość po analizie \\
+Measure and unit & Value after analysis \\
 \hline
-Poprawne wykonania w warunku kontekstowym, liczba/okazje & do uzupełnienia \\
-Poprawne wykonania w warunku czasowym, liczba/okazje & do uzupełnienia \\
-Surowy odsetek poprawnych wykonań, \% w obu warunkach & do uzupełnienia \\
-Marginalna różnica prawdopodobieństw, pkt proc. & do uzupełnienia \\
-Przedział ufności dla różnicy, pkt proc. & do uzupełnienia \\
+Correct executions in context condition, count/opportunities & pending \\
+Correct executions in time condition, count/opportunities & pending \\
+Raw proportion correct, \% in both conditions & pending \\
+Marginal probability difference, pp & pending \\
+Confidence interval for difference, pp & pending \\
 \hline
 \end{tabular}
 \end{table}
 
-Jeżeli model nie będzie identyfikowalny, nie zbiegnie się lub liczba zdarzeń okaże się niewystarczająca, należy to zgłosić zamiast zastępować wynik nieudokumentowaną estymacją. Raport powinien opisywać właściwy mianownik, zastosowaną standaryzację, strukturę efektów losowych i ewentualne odstępstwa od prerejestracji.
+If the model is non-identifiable, fails to converge or events are too sparse, report this rather than substituting undocumented estimation. The report should describe the correct denominator, standardization, random-effect structure and any preregistration deviations.
 
-\subsection{Wyniki wtórne, eksploracyjne i analizy wrażliwości}
-Przyszłe zestawienia wtórne powinny obejmować pominięcia, powtórzenia odroczonych czynności i opóźnienie wznowienia zadania. Dla zdarzeń należy podawać liczebność, właściwy mianownik i procent albo częstość, a dla czasu jednostkę w sekundach, liczbę dostępnych obserwacji oraz odpowiednią miarę położenia i rozproszenia. Nie wolno łączyć braku reakcji przy ważnej okazji z utratą danych wskutek awarii.
+\subsection{Secondary, exploratory and sensitivity results}
+Future secondary summaries should include omissions, repetitions of deferred actions and task-resumption latency. For events, report counts, correct denominator and percentage or rate; for time, seconds, number of available observations and suitable location and dispersion measures. Nonresponse during a valid opportunity must not be combined with data loss due to failure.
 
-Wyniki eksploracyjne oraz analizy wrażliwości powinny być raportowane oddzielnie od testu H1. Przy analizach wielokrotnych należy jawnie wskazać rodzinę porównań i zastosowaną korektę, jeżeli została uprzednio zaplanowana. Brak wykrytej różnicy nie uzasadnia twierdzenia o równoważności przypomnień.
+Exploratory results and sensitivity analyses should be reported separately from H1 testing. Under multiple analyses, explicitly specify the comparison family and correction if prespecified. Failure to detect a difference does not establish equivalence of reminders.
 
-\subsection{Projekt wykresu i reguły jego przygotowania}
-Rycina~\ref{fig:effect-plan} przedstawia jedynie specyfikację przyszłej wizualizacji, bez nanoszenia punktów, przedziałów ani danych demonstracyjnych. Oś pozioma ma obrazować różnicę marginalnych prawdopodobieństw w punktach procentowych, a planowana estymata punktowa i przedział ufności mają zostać wyznaczone z zatwierdzonej analizy. Pionowa linia odniesienia powinna odpowiadać zerowej różnicy ryzyk. Oś pionowa może oznaczać zatwierdzony kontrast główny oraz oddzielnie oznaczone kontrasty pomocnicze. Należy zamieścić czytelne etykiety, kierunek różnicy (kontekstowe minus czasowe), zakres osi uzasadniony estymandem i podpis rozróżniający wyniki konfirmacyjne od eksploracyjnych.
+\subsection{Figure design and preparation rules}
+Figure~\ref{fig:effect-plan} describes only a future visualization specification, without plotting points, intervals or demo data. The horizontal axis will show marginal probability difference in percentage points, and planned point estimate and confidence interval will come from an approved analysis. The vertical reference line should correspond to zero risk difference. The vertical axis may identify the approved primary contrast and separately labelled auxiliary contrasts. Include readable labels, difference direction (context-based minus time-based), axis range justified by estimand and caption distinguishing confirmatory and exploratory outcomes.
 
 \begin{figure}[htbp]
 \centering
 \fbox{\parbox{0.83\linewidth}{\centering
-\textbf{SPECYFIKACJA RYCINY, BEZ DANYCH}\\[1ex]
-Oś X: różnica prawdopodobieństw, punkty procentowe.\\
-Oś Y: zatwierdzony kontrast (ewentualne dodatkowe kontrasty osobno).\\
-Po analizie: punkt oszacowania, przedział ufności, linia wartości zerowej.\\
-Na etapie \texttt{IDEA/HOLD} nie umieszcza się wykresu empirycznego.
+\textbf{FIGURE SPECIFICATION, NO DATA}\\[1ex]
+X-axis: probability difference, percentage points.\\
+Y-axis: approved contrast (any additional contrasts separately).\\
+After analysis: point estimate, confidence interval, zero reference line.\\
+At \texttt{IDEA/HOLD} stage, no empirical plot is included.
 }}
-\caption{Plan przyszłego wykresu efektów przypomnień kontekstowych względem czasowych. Ramka jest opisem formatu, nie wizualizacją obserwacji.}
+\caption{Plan of future plot showing effects of context-based relative to time-based reminders. The box describes the format, not observations.}
 \label{fig:effect-plan}
 \end{figure}
 
-Materiały wynikowe należy generować ze zweryfikowanego dziennika zdarzeń i wersjonowanych skryptów. Podpisy tabel i rycin powinny wskazywać populację analityczną, wersję analizy i dokładne źródło pochodzenia danych. Nie należy ręcznie przepisywać wyników do ilustracji bez możliwości ich odtworzenia.
+Result materials should be generated from verified event logs and versioned scripts. Table and figure captions should specify analysis population, analysis version and exact data provenance. Results must not be manually copied into illustrations without reproducibility.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Stwierdzenie, że przypomnienie kontekstowe poprawia pamięć prospektywną, wymaga odróżnienia dwóch źródeł przewagi: możliwości otrzymania komunikatu w danym przebiegu i reakcji na komunikat po jego otrzymaniu. Wskaźnik liczony wyłącznie wśród prób z wyświetlonym przypomnieniem może pomijać przebiegi, w których reguła nie znalazła odpowiedniego momentu. Liczebność tej grupy oraz czas ekspozycji należy zestawić z przepływem przypisanych prób. Zmiana poprawności odroczonej czynności przy równoczesnym wydłużeniu wznowienia zadania głównego wskazywałaby na kompromis między oboma zadaniami, a nie na jednolitą poprawę wykonania.
-\subsection{Granice obecnego stanu wiedzy}
-Dyskusja jest planem interpretacji przyszłych dowodów, nie omówieniem wyników przeprowadzonego eksperymentu. Hipoteza H1, wskaźnik główny i estymand nie zostały zatwierdzone ani prerejestrowane. Nie zebrano danych, dlatego nie można rozstrzygnąć, który rodzaj przypomnienia jest korzystniejszy. Po wykonaniu badania podstawą interpretacji powinny być estymata marginalnej różnicy prawdopodobieństw poprawnego wykonania intencji, przedział ufności, charakter randomizacji, kompletność danych i zgodność z protokołem.
+A claim that contextual reminders improve prospective memory requires distinguishing two potential sources of advantage: whether the reminder is received in a given trajectory and the response after receiving it. A measure calculated only among trials with displayed reminders may omit cases in which the rule did not identify an appropriate moment. Counts in that group and exposure timing should be considered alongside the flow of assigned trials. Improvement in accuracy of the deferred action together with slower main-task resumption would suggest a tradeoff between tasks rather than uniform performance improvement.
+\subsection{Limits of current knowledge}
+This discussion plans interpretation of future evidence, not findings of a completed experiment. H1, the primary indicator and the estimand are neither approved nor preregistered. No data have been collected, so the preferable reminder type cannot be determined. Once the study is conducted, interpretation should be based on the marginal probability difference for correct intention execution, confidence interval, randomization, data completeness and protocol adherence.
 
-\subsection{Interpretacja możliwych rozstrzygnięć hipotezy H1}
-Dodatnia różnica prawdopodobieństw, obliczona jako warunek kontekstowy minus czasowy, wskazywałaby na przewagę warunku kontekstowego w badanej populacji i zestawie prób, z zastrzeżeniem precyzji oszacowania. Wynik ujemny wskazywałby na możliwość przewagi warunku czasowego. W obu przypadkach zakres wniosku zależałby od przydziału warunków, poprawności pomiaru i wrażliwości na decyzje analityczne. Nie wolno utożsamiać znaku oszacowania z dowodem konkretnego mechanizmu poznawczego.
+\subsection{Interpreting possible outcomes of H1}
+A positive probability difference, calculated as context-based minus time-based condition, would indicate an advantage for the context-based condition in the investigated population and trial set, subject to estimation precision. A negative result would suggest a possible advantage for the time-based condition. In either case inference scope depends on condition assignment, measurement correctness and sensitivity to analytical decisions. The sign of an estimate must not be equated with evidence for a specific cognitive mechanism.
 
-Przedział ufności obejmujący zero albo obejmujący jednocześnie efekty o odmiennym znaczeniu praktycznym świadczyłby o ograniczonej rozstrzygalności, a nie o wykazanej równoważności. Równoważność wymaga osobnego planu i uzasadnionego marginesu. Hipotezę H1 wolno traktować konfirmacyjnie tylko wtedy, gdy jej kontrast, populacja, model i reguły wyłączeń zostały ustalone przed dostępem do danych. W przeciwnym przypadku wyniki byłyby eksploracyjne.
+A confidence interval including zero or effects with different practical implications would indicate limited conclusiveness, not demonstrated equivalence. Equivalence requires a separate plan and justified margin. H1 may be treated as confirmatory only if its contrast, population, model and exclusion rules were established before data access. Otherwise, findings would be exploratory.
 
-\subsection{Konkurencyjne mechanizmy}
-Odmienny wynik obu warunków może wynikać z trafności kontekstowej wskazówki, przewidywalności przypomnienia czasowego, rzeczywistej chwili jego prezentacji lub kosztów przełączania uwagi. Wieloprocesowy model pamięci prospektywnej \citep{McDanielEinstein2000} i model aktywacji celów \citep{AltmannTrafton2002} opisują różne, potencjalnie współdziałające procesy. Wynik behawioralny nie identyfikuje samodzielnie ich udziału. Badania nad samodzielnym ustanawianiem przypomnień \citep{Gilbert2015} również nie przesądzają o skuteczności powiadomień generowanych przez system. Bez osobnych manipulacji można porównać pakiety interwencji, lecz nie wyizolowany mechanizm wyzwalania.
+\subsection{Competing mechanisms}
+Different outcomes may arise from the relevance of contextual cues, predictability of time-based reminders, actual presentation moment or attentional switching costs. The multiprocess prospective-memory model \citep{McDanielEinstein2000} and goal-activation model \citep{AltmannTrafton2002} describe distinct potentially interacting processes. A behavioral outcome does not identify their individual contributions. Research on self-generated reminders \citep{Gilbert2015} also does not determine the effectiveness of system-generated notifications. Without separate manipulations, complete intervention packages may be compared but not an isolated trigger mechanism.
 
-\subsection{Wykonanie zamiaru a wznowienie działania}
-Możliwa korzyść w realizacji odroczonej intencji może współwystępować z wydłużeniem wznowienia zadania głównego. Możliwy jest również odwrotny układ. Te wskaźniki należy raportować osobno, bez tworzenia nieuzasadnionej miary złożonej. Efektywność pamięci prospektywnej, koszt uwagowy przypomnienia i poprawność powrotu do działania to powiązane, lecz nietożsame cechy zachowania.
+\subsection{Intention execution versus task resumption}
+A potential benefit in executing a deferred intention may co-occur with delayed main-task resumption. The reverse pattern is also possible. These measures should be reported separately rather than combined into an unjustified composite. Prospective-memory effectiveness, attentional cost of reminders and correct return to action are related but distinct behavioral properties.
 
-\subsection{Implikacje naukowe i projektowe}
-Jeżeli przyszły eksperyment będzie wystarczająco kontrolowany, może dostarczyć oszacowania zależności między rodzajem przypomnienia a wykonaniem zamiaru po przerwaniu. Możliwym wkładem byłoby rozdzielenie korzyści pamięciowych od kosztów wznowienia i wskazanie warunków, w których sygnał zewnętrzny wspiera działanie. Wyniki symulacji 2D nie będą jednak same w sobie walidacją kliniczną, dowodem bezpieczeństwa systemu AAL ani uzasadnieniem wdrożenia w opiece domowej.
+\subsection{Scientific and design implications}
+If the future experiment is sufficiently controlled, it may estimate the association between reminder type and intention execution following interruption. A possible contribution is separating memory benefits from resumption costs and identifying conditions where external cues support action. Results of a 2D simulation would not themselves constitute clinical validation, evidence of AAL-system safety, or justification for deployment in home care.
 
-\section{Ograniczenia i zagrożenia trafności planowanego badania}
-\subsection{Trafność konstruktu i pomiaru}
-Poprawne wykonanie czynności w określonym oknie jest wskaźnikiem zachowania, nie bezpośrednim pomiarem pamięci prospektywnej. Niepowodzenie może wynikać z niezrozumienia instrukcji, błędu obsługi, niedostarczenia komunikatu, opóźnionej reakcji lub zapomnienia intencji. Należy zatem sprawdzić czytelność sygnałów, poprawność definicji okazji do działania, dokładność znaczników czasu i powtarzalność klasyfikacji prób. Wyrównanie liczby powiadomień nie gwarantuje równoważności ich czasu pojawienia się ani informacyjności.
+\section{Limitations and threats to validity of the planned study}
+\subsection{Construct and measurement validity}
+Correct action within a defined window is a behavioral indicator, not a direct measure of prospective memory. Failure may result from misunderstood instructions, interaction error, undelivered message, late response or forgotten intention. Cue readability, correctness of opportunity definitions, timestamp accuracy and repeatability of trial classification must therefore be checked. Matching notification count does not guarantee equivalence of timing or informativeness.
 
-\subsection{Trafność wewnętrzna i źródła zakłóceń}
-Efekt kolejności warunków, uczenie się scenariuszy, przenoszenie strategii, zmęczenie i trudność przerwań mogą wpływać na wynik. Nawet prawidłowy przydział losowy nie eliminuje błędów dostarczenia interwencji, różnic w jej faktycznym czasie i selektywnych braków danych. Gdy moment prezentacji komunikatów stanowi składnik manipulacji, nie należy automatycznie kontrolować go jako zwykłej kowariaty, ponieważ zmieniłoby to interpretowany estymand.
+\subsection{Internal validity and confounding}
+Condition-order effects, scenario learning, strategy carryover, fatigue and interruption difficulty may influence outcomes. Even correct random assignment does not eliminate intervention-delivery errors, differences in actual timing or selective missingness. When message timing is part of the manipulation, it should not be automatically adjusted as an ordinary covariate because this would change the interpreted estimand.
 
-\subsection{Dobór próby i ograniczenia statystyczne}
-Rekrutacja dogodnościowa oraz wymagania obsługi interfejsu 2D mogą ograniczać reprezentatywność próby. Liczebność, liczba prób i korelacje wewnątrzosobnicze wymagają uzasadnienia przed badaniem. Mała liczba zdarzeń, niepełne logi, brak zbieżności modelu lub duży odsetek technicznie nieważnych prób mogą uniemożliwić precyzyjną estymację. Pominięcie przy ważnej okazji musi zostać odróżnione od utraty pomiaru. Wiele wskaźników wtórnych i analiz podgrup zwiększa ryzyko pozornych odkryć, dlatego ich status konfirmacyjny lub eksploracyjny wymaga jawnego określenia.
+\subsection{Sample selection and statistical limitations}
+Convenience recruitment and 2D interface requirements may limit representativeness. Sample size, trial count and within-person correlations require justification before research. Sparse events, incomplete logs, model nonconvergence or high proportion of technically invalid trials may preclude precise estimation. Omission during a valid opportunity must be distinguished from measurement loss. Multiple secondary indicators and subgroup analyses increase false-discovery risk, so their confirmatory or exploratory status must be explicit.
 
-\subsection{Generalizacja i trafność ekologiczna}
-Symulacja 2D nie odtwarza wszystkich wymagań rzeczywistych czynności domowych: wielozmysłowych rozproszeń, nawyków, interakcji społecznych i skutków błędów. Obserwacje u dorosłych użytkowników środowiska komputerowego nie powinny być automatycznie uogólniane na osoby z zaburzeniami poznawczymi, populacje kliniczne ani użytkowników rzeczywistych systemów AAL. Transfer wymagałby dodatkowej walidacji w odpowiednich środowiskach i populacjach.
+\subsection{Generalization and ecological validity}
+A 2D simulation does not reproduce every demand of actual domestic activities: multisensory distractions, habits, social interaction and consequences of error. Observations among adult computer-environment users should not automatically be generalized to people with cognitive impairment, clinical populations or actual AAL-system users. Transfer requires further validation in appropriate settings and populations.
 
-\section{Wnioski koncepcyjne i warunki wznowienia}
-Opracowana koncepcja pozwala zaplanować porównanie przypomnień kontekstowych i czasowych po przerwaniu zadania oraz rozdzielić wykonanie intencji od wznowienia czynności. Podstawy teoretyczne dopuszczają konkurencyjne mechanizmy, nie uzasadniają jednak z góry przewagi jednego wariantu. Brak danych empirycznych nie pozwala zweryfikować H1, oszacować efektu ani formułować zaleceń wdrożeniowych.
+\section{Conceptual conclusions and conditions for resumption}
+The concept enables planning a comparison of context-based and time-based reminders after task interruption and separating intention execution from activity resumption. Its theoretical foundations admit competing mechanisms but do not establish superiority of either variant in advance. Without empirical data, H1 cannot be verified, effects estimated or deployment recommendations formulated.
 
-Przed zmianą statusu \texttt{NEW\_CROSS\_PROGRAM\_IDEA\_HOLD} konieczne są potwierdzenie kanonicznego projektu i odrębności pytania badawczego, uzupełnienie przeglądu badań porównawczych, uzgodnienie manipulacji, hipotezy i estymandu, przygotowanie protokołu oraz potwierdzenie wymogów etycznych, ochrony danych i gotowości technicznej. Interpretacja ewentualnych przyszłych obserwacji musi zachować rozdział pomiędzy związkiem statystycznym, uprawnionym wnioskowaniem przyczynowym i zastosowaniem praktycznym.
+Before changing \texttt{NEW\_CROSS\_PROGRAM\_IDEA\_HOLD}, confirm canonical project and research-question distinctness, supplement comparative literature review, agree on manipulation, hypothesis and estimand, prepare the protocol, and confirm ethical, data protection and technical readiness requirements. Interpretation of any future observations must distinguish statistical association, justified causal inference and practical application.
 
-\section*{Literatura zweryfikowana na etapie koncepcyjnym}
+\section*{Literature verified at the conceptual stage}
 \begin{thebibliography}{9}
 \bibitem[Altmann \& Trafton(2002)]{AltmannTrafton2002} Altmann, E. M., \& Trafton, J. G. (2002). Memory for goals: An activation-based model. \textit{Cognitive Science, 26}(1), 39--83. \url{https://doi.org/10.1207/s15516709cog2601_2}
 \bibitem[Gilbert(2015)]{Gilbert2015} Gilbert, S. J. (2015). Strategic offloading of delayed intentions into the external environment. \textit{Quarterly Journal of Experimental Psychology, 68}(5), 971--992. \url{https://doi.org/10.1080/17470218.2014.972963}
 \bibitem[McDaniel \& Einstein(2000)]{McDanielEinstein2000} McDaniel, M. A., \& Einstein, G. O. (2000). Strategic and automatic processes in prospective memory retrieval: A multiprocess framework. \textit{Applied Cognitive Psychology, 14}(7), S127--S144. \url{https://doi.org/10.1002/acp.775}
 \end{thebibliography}
 
-\section*{Transparentność badawcza i oświadczenia wydawnicze}
-\subsection*{Autorstwo, afiliacja i wkłady}
-Autorem obecnego szkicu i właścicielem naukowym koncepcji \texttt{MSC-AAL-P08} jest Mateusz Pomianek. Nie przypisano współautorów bez potwierdzonego wkładu. Afiliacja oraz ORCID wymagają weryfikacji przed ewentualnym zgłoszeniem tekstu. Oświadczenie CRediT będzie opierać się na rzeczywistych wkładach, bez deklarowania nieprzeprowadzonej akwizycji danych, analiz formalnych lub walidacji.
+\section*{Research transparency and publication statements}
+\subsection*{Authorship, affiliation and contributions}
+The author of the current draft and scientific owner of concept \texttt{MSC-AAL-P08} is Mateusz Pomianek. No coauthors were assigned without confirmed contribution. Author affiliation is VIZJA University, Warsaw, Poland; ORCID 0000-0001-7769-8919. The CRediT statement will be based on actual contributions without claiming unperformed data acquisition, formal analyses or validation.
 
-\subsection*{Stan badania i prerejestracja}
-Koncepcja ma status \texttt{NEW\_CROSS\_PROGRAM\_IDEA\_HOLD}. Nie przeprowadzono eksperymentu, pilotażu ani analizy danych. Nie potwierdzono prerejestracji tego badania i nie podaje się jej identyfikatora ani daty. Przed rozpoczęciem zbierania danych należy zamrozić wersję hipotezy H1, estymandu, definicji wyniku głównego, randomizacji, kryteriów wyłączeń i planu statystycznego w kanonicznym projekcie. Każde późniejsze odstępstwo będzie wymagać daty, uzasadnienia i informacji, czy nastąpiło przed ujawnieniem wyników.
+\subsection*{Study status and preregistration}
+The concept has status \texttt{NEW\_CROSS\_PROGRAM\_IDEA\_HOLD}. No experiment, pilot or data analysis was conducted. Preregistration has not been confirmed and no identifier or date is provided. Before data collection, freeze the version of H1, estimand, primary-outcome definition, randomization, exclusion criteria and statistical plan in the canonical project. Subsequent deviations require date, rationale and whether they preceded disclosure of outcomes.
 
-\subsection*{Ocena etyczna i świadoma zgoda}
-Przed rekrutacją konieczne jest rozstrzygnięcie właściwej ścieżki oceny etycznej, zasad informacji dla uczestników, świadomej zgody, prawa do wycofania oraz minimalizacji ryzyka. Nie podano numeru decyzji ani nie zadeklarowano uzyskania zgody komisji. Nie zakłada się również zwolnienia z oceny etycznej. Ostateczne oświadczenie może zostać sformułowane dopiero po potwierdzeniu stanu formalnego.
+\subsection*{Ethical review and informed consent}
+Before recruitment, determine the appropriate ethical review pathway, participant information and informed consent, withdrawal rights and risk minimization. No decision number is given and no committee approval claimed. Exemption from ethical review is not assumed. A final statement can be formulated only after confirming formal status.
 
-\subsection*{Dostępność danych i kodu}
-Ponieważ badania nie przeprowadzono, nie istnieje potwierdzony zbiór wyników empirycznych dla tego manuskryptu. Nie deklaruje się publicznego udostępnienia danych ani działającego pakietu analitycznego. Po ustaleniu kanonicznego repozytorium przyszły protokół powinien określić, jakie materiały, słowniki danych, skrypty i pochodne zestawienia można legalnie udostępnić oraz na jakich warunkach. Dzienniki zdarzeń i identyfikatory osób muszą podlegać ocenie ryzyka ponownej identyfikacji. Dane przykładowe lub syntetyczne, jeśli powstaną, będą wyraźnie oddzielone od wyników z udziałem ludzi.
+\subsection*{Data and code availability}
+Because the study has not been conducted, no confirmed empirical outcome dataset exists for the manuscript. Public data sharing or a working analytical package is not claimed. After establishing the canonical repository, the future protocol should specify what materials, data dictionaries, scripts and derived summaries can legally be shared and on what terms. Event logs and person identifiers require re-identification-risk assessment. Example or synthetic data, if produced, will be clearly separated from human results.
 
-\subsection*{Finansowanie i konflikty interesów}
-Źródła finansowania i potencjalne konflikty interesów nie zostały zweryfikowane dla tego szkicu. Brak potwierdzonej informacji nie jest równoznaczny z oświadczeniem, że finansowania lub konfliktów nie ma. Treść właściwych deklaracji należy uzgodnić z autorem i udokumentować przed wysłaniem manuskryptu do wydawcy.
+\subsection*{Funding and conflicts of interest}
+Funding sources and possible conflicts of interest have not been verified for this draft. Absence of confirmed information is not equivalent to declaring absence of funding or conflicts. Appropriate declarations must be agreed with the author and documented before submission to a publisher.
 
-\subsection*{Granice jawności i odpowiedzialność za źródła}
-Publiczny szkic w \texttt{arc-neuro} nie jest miejscem przechowywania danych uczestników, materiałów poufnych, identyfikatorów niepublicznych projektów ani surowych zapisów pomiarowych. Własność przyszłego protokołu, analiz i materiału dowodowego musi zostać jednoznacznie przypisana do projektu kanonicznego. Nie należy publikować plików przez GitHub Pages bez odrębnego zatwierdzenia. Informacje o dostępności materiałów będą wymagać sprawdzenia praw do udostępniania i zgodności z dokumentacją zgody uczestników.
+\subsection*{Limits of openness and source responsibility}
+The public draft in \texttt{arc-neuro} is not a storage location for participant data, confidential materials, nonpublic project identifiers or raw measurement records. Ownership of future protocol, analyses and evidence must be explicitly assigned to the canonical project. Files should not be published through GitHub Pages without separate authorization. Information about resource availability requires checking sharing rights and consistency with participant consent documentation.
 
-\subsection*{Standard raportowania}
-Dla przyszłego artykułu empirycznego odpowiednim punktem odniesienia będą \emph{APA Journal Article Reporting Standards for Quantitative Research} (JARS--Quant), obejmujące opis planu, uczestników, procedur, analiz, wielkości efektów, niepewności i ograniczeń. Aktualne wytyczne są dostępne w serwisie APA: \url{https://apastyle.apa.org/jars/index}. Jeśli ostateczny projekt przyjmie postać badania randomizowanego objętego zakresem CONSORT, należy dodatkowo ocenić właściwość listy CONSORT 2025; nie wolno jednak automatycznie traktować prostego eksperymentu laboratoryjnego jako badania klinicznego. Zasady jawności materiałów, kodu i prerejestracji można oceniać również według wytycznych Transparency and Openness Promotion: \url{https://www.apa.org/pubs/journals/resources/transparency-openness-promotion}. Przywołanie tych standardów nie oznacza, że projekt już spełnił ich wymagania.
+\subsection*{Reporting standard}
+For the future empirical article, an appropriate reference is the \emph{APA Journal Article Reporting Standards for Quantitative Research} (JARS--Quant), covering design, participants, procedures, analyses, effect sizes, uncertainty and limitations. Current guidance is available through APA: \url{https://apastyle.apa.org/jars/index}. If the final design is a randomized study within CONSORT's scope, applicability of the CONSORT 2025 checklist should additionally be evaluated; a simple laboratory experiment should not automatically be treated as a clinical trial. Openness of materials, code and preregistration can also be evaluated against Transparency and Openness Promotion guidelines: \url{https://www.apa.org/pubs/journals/resources/transparency-openness-promotion}. Referencing these standards does not mean that the project already meets their requirements.
 
 \end{document}

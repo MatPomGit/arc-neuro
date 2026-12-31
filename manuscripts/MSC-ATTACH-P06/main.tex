@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -15,47 +15,50 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Identyfikowalność modeli porządkowych bliskości i autonomii}
+\title{Identifiability of ordinal models of closeness and autonomy}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+\small VIZJA University, Warsaw, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 
-\date{Szkic naukowy, wersja 1.2.1 | 24 grudnia 2026}
+\date{Research manuscript, version 1.2.1 | 24 December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Porównanie modeli jedno- i dwuczynnikowego na podstawie odpowiedzi porządkowych zależy od jednostki oceny predykcji. Przedstawiono metodologiczną analizę marginalnych ocen pojedynczych pozycji oraz wspólnych bloków odpowiedzi nowych syntetycznych osób. Wstępna diagnostyka 72 symulowanych zbiorów przy znanych parametrach wykazała malejący zysk predykcyjny wraz ze wzrostem korelacji czynników. Nie rozstrzyga jednak identyfikowalności po estymacji parametrów. Plan benchmarku obejmuje obydwa kryteria predykcyjne, niezależne dopasowanie modeli, scenariusze niezmienniczości i rozłączne zbiory osób. Bliskość i autonomia stanowią przykład zastosowania; nie uzyskano danych empirycznych.
+Comparing one- and two-factor models using ordinal responses depends on the unit of predictive assessment. This methodological analysis presents marginal scores for single items and joint scores for response blocks from new synthetic individuals. Preliminary diagnostics on 72 simulated datasets with known parameters showed a declining predictive gain as the factor correlation increased. However, these diagnostics do not establish identifiability after parameter estimation. The benchmark plan includes both predictive criteria, independent model fitting, invariance scenarios, and disjoint sets of individuals. Closeness and autonomy provide an illustrative application; no empirical data were obtained.
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Teoria autodeterminacji ujmuje autonomię i więź jako odrębne potrzeby (Patrick et al., 2007). Wymiary stanowią przykład problemu rozdzielności pomiarowej w modelach syntetycznych.
+Self-determination theory treats autonomy and relatedness as distinct needs (Patrick et al., 2007). These dimensions illustrate the problem of measurement separability in synthetic models.
 
-\subsection{Autonomia nie jest przeciwieństwem bliskości}
-Patrick i współpracownicy (2007) ujęli więź i autonomię jako odrębne potrzeby w badaniach funkcjonowania relacji. Rozróżnienie teoretyczne nie waliduje konkretnych pozycji pomiarowych i nie przesądza, czy ich odpowiedzi wymagają dwóch czynników. Projekt winiet oddziela dostępność wsparcia od swobody decyzji, dzięki czemu scenariusz może obejmować jednocześnie wysoki poziom obu właściwości. Test struktury pomiaru jest odrębny od oceny, czy każda manipulacja mocniej zmienia odpowiadającą jej współrzędną.
+\subsection{Autonomy is not the opposite of closeness}
+Patrick and colleagues (2007) treated relatedness and autonomy as separate needs in research on relationship functioning. The theoretical distinction neither validates particular measurement items nor determines whether their responses require two factors. The vignette design separates support availability from freedom of decision, allowing scenarios to contain high levels of both properties simultaneously. Testing the measurement structure is distinct from assessing whether each manipulation changes its corresponding dimension more strongly.
 
-\subsection{Ujęcie sytuacyjne i odrębność wkładu}
-W badaniach Kluwer i współautorów (2020) zaspokojenie potrzeb więzi i autonomii rozpatrywano w kontekście utrzymania relacji. Wynik ten dostarcza przesłanki, że autonomia i bliskość nie powinny być modelowane automatycznie jako końce tej samej osi. W P06 bliskość to oceniana w konkretnej sytuacji subiektywna więź emocjonalna z partnerem, nie częstotliwość kontaktu ani globalna satysfakcja. Autonomia to poczucie dobrowolności i możliwości wyboru zgodnego z własną wolą; nie oznacza samowystarczalności ani oddalenia. Wysoka bliskość przy wysokiej autonomii jest zatem dopuszczalna podobnie jak pozostałe kombinacje. Czynniki mogą korelować; rozdzielność oznacza dodatkową informację pomiarową. P01 programu ATTACH przedstawia dynamiczny model stanów, celów i regulacji zachowania. P06 ocenia kryteria porównania konkurencyjnych modeli pomiarowych na syntetycznych blokach osób, bez walidacji konstruktów ani dynamiki P01.
+\subsection{Situational perspective and distinct contribution}
+Kluwer and colleagues (2020) considered the satisfaction of relatedness and autonomy needs in the context of relationship maintenance. Their findings provide grounds for not automatically modeling autonomy and closeness as opposite ends of one axis. In P06, closeness refers to a subjective emotional bond with the partner assessed in a particular situation, not contact frequency or global relationship satisfaction. Autonomy denotes a sense of volition and choice consistent with one's own wishes, not self-sufficiency or distance. High closeness with high autonomy is therefore possible, as are the remaining combinations. The factors may correlate; separability means that they provide additional measurement information. P01 in the ATTACH program presents a dynamic model of states, goals, and behavioral regulation. P06 evaluates criteria for comparing competing measurement models on synthetic person-level blocks, without validating the constructs or the dynamics of P01.
 
-\section{Cel i pytanie badawcze}
-W jakich warunkach kryterium predykcji pojedynczych odpowiedzi nie odróżnia jedno- i dwuczynnikowej struktury, a kryterium wspólnego bloku pozwala ją rozróżnić? Porównanie ma określić ryzyko błędnego wyboru przy podobnych rozkładach marginalnych i wysokiej korelacji. Empiryczne H1/H2 pozostają odroczonymi hipotezami, nie wnioskami z symulacji.
+\section{Aim and research question}
+Under what conditions does the predictive criterion for individual responses fail to distinguish one- and two-factor structures, while the joint-block criterion distinguishes them? The comparison aims to quantify the risk of incorrect selection when marginal distributions are similar and the factor correlation is high. Empirical H1/H2 remain deferred hypotheses, not conclusions from the simulations.
 
-\section{Metody}
-Syntetyczny projekt wykorzystuje osiem kombinacji wsparcia, swobody i kontekstu, po trzy wskaźniki każdego czynnika oraz siedem kategorii. Nie wykorzystuje ocen uczestników. Parametry generatora i parametry dopasowanych modeli muszą pozostać odrębne.
-\subsection{Model odpowiedzi porządkowych}
-Niech $i$ oznacza osobę, $v$ winietę, $j$ pozycję z $K_j$ kategoriami, a $\mathbf x_v$ wektor wsparcia, swobody, kontekstu i ich zaplanowanych interakcji. Model dwuczynnikowy określa średni stan sytuacyjny $\mathbf z_{iv}=\mathbf B\mathbf x_v+\mathbf u_i$, gdzie $\mathbf u_i\sim N(\mathbf0,\boldsymbol\Sigma)$, $\boldsymbol\Sigma$ ma wariancje jednostkowe i korelację $\rho$. Odpowiedź opisuje porządkowa funkcja logistyczna:
+\section{Methods}
+The synthetic design uses eight combinations of support, freedom, and context, with three indicators per factor and seven response categories. It uses no participant ratings. The data-generating parameters and the parameters of fitted models must remain distinct.
+\subsection{Ordinal response model}
+Let $i$ denote an individual, $v$ a vignette, $j$ an item with $K_j$ categories, and $\mathbf x_v$ the vector of support, freedom, context, and their planned interactions. The two-factor model defines the mean situational state as $\mathbf z_{iv}=\mathbf B\mathbf x_v+\mathbf u_i$, where $\mathbf u_i\sim N(\mathbf0,\boldsymbol\Sigma)$, and $\boldsymbol\Sigma$ has unit variances and correlation $\rho$. Responses follow an ordinal logistic function:
 \[
  P(Y_{ivj}\leq k\mid\mathbf z_{iv})=
  \operatorname{logit}^{-1}(\tau_{jk}-\boldsymbol\lambda_j^\top\mathbf z_{iv}),
  \quad k=1,\ldots,K_j-1.
 \]
-Progi są uporządkowane, a pozycje mają przypisanie do jednej współrzędnej. Wektor $\mathbf x_v$ kodujemy kontrastowo względem jednego ustalonego warunku referencyjnego, w którym $\mathbf x_v=\mathbf0$; bez swobodnego interceptu czynnika jego średnia referencyjna wynosi zero. Wariancje jednostkowe ustalają skalę, dodatni ładunek jednej zakotwiczonej pozycji na czynnik ustala znak. W scenariuszach DIF utrzymać co najmniej dwie inwariantne pozycje na czynnik (progi i ładunki), a DIF wprowadzać do pozostałych pozycji. Bez inwariantnych kotwic wspólne przesunięcie progów o $\boldsymbol\lambda_j^\top\mathbf c$ i średniej latentnej o $\mathbf c$ zachowuje te same prawdopodobieństwa: odrębne oszacowanie przesunięcia progów i średniej nie jest wtedy zidentyfikowane. Scenariusz bez kotwic można wykorzystać wyłącznie jako kontrolę tej nierozstrzygalności. Model jednoczynnikowy ma analogiczną strukturę średnich i progów, jeden czynnik oraz dopuszczalne ujemne ładunki, aby mógł reprezentować hipotetyczną oś bliskość--dystans. Porównanie ma wykorzystywać te same pozycje, warunki i definicje braków. Wrażliwość obejmuje wspólny dla obu modeli efekt konkretnej winiety, zależność resztową pozycji o podobnym brzmieniu, dodatkowe ładunki krzyżowe i zróżnicowanie progów między kontekstami; bez rozbudowy tylko jednego modelu na podstawie testu.
+Thresholds are ordered, and items are assigned to one dimension. The vector $\mathbf x_v$ uses contrast coding relative to one fixed reference condition in which $\mathbf x_v=\mathbf0$; without a free factor intercept, its reference mean is zero. Unit variances set the scale, and a positive loading on one anchored item per factor establishes the sign. In DIF scenarios, at least two invariant items per factor (thresholds and loadings) must be retained, and DIF introduced into the remaining items. Without invariant anchors, shifting thresholds jointly by $\boldsymbol\lambda_j^\top\mathbf c$ and the latent mean by $\mathbf c$ leaves the probabilities unchanged: separate estimation of the threshold shift and the mean shift is then unidentified. The scenario without anchors may serve only as a control for this indistinguishability. The one-factor model has an analogous structure of means and thresholds, one factor, and permits negative loadings so that it can represent a hypothetical closeness--distance axis. The comparison must use identical items, conditions, and definitions of missingness. Sensitivity analysis covers a vignette-specific effect shared by both models, residual dependence between similarly worded items, additional cross-loadings, and threshold variation across contexts, without extending only one model based on the test data.
 
 
-\subsection{Jednostka logarytmicznej oceny predykcji}
-Główną ocenę prowadzimy na pełnym bloku $F_i$ niezależnej osoby syntetycznej, w tym samym układzie pozycji i winiet dla obu modeli. Pełne odpowiedzi zbioru testowego są znane w symulacji i nigdy nie trafiają do dopasowania ani wyboru modelu. Dla dowolnego niepustego zbioru $A_i$ pozycji definiujemy dwie miary; w ocenie głównej $A_i=F_i$:
+\subsection{Unit of logarithmic predictive scoring}
+The primary evaluation is conducted on the complete block $F_i$ of an independent synthetic individual, using the same items and vignettes for both models. Complete test responses are known in the simulation and are never used for fitting or model selection. For any nonempty set $A_i$ of items, we define two measures; in the primary evaluation $A_i=F_i$:
 \[
  S^{\mathrm{item}}_{mi}=\frac{1}{|A_i|}\sum_{(v,j)\in A_i}
  \log\int p_m(y_{ivj}\mid x_v,u)\phi_m(u)\,du,
@@ -64,23 +67,23 @@ Główną ocenę prowadzimy na pełnym bloku $F_i$ niezależnej osoby syntetyczn
  S^{\mathrm{block}}_{mi}=\frac{1}{|A_i|}\log\int
  \prod_{(v,j)\in A_i}p_m(y_{ivj}\mid x_v,u)\phi_m(u)\,du.
 \]
-Miarą każdej metody jest różnica modelu dwuczynnikowego i jednoczynnikowego uśredniona po osobach. Jeśli rozkłady marginalne są jednakowe, oczekiwana różnica itemwise wynosi zero niezależnie od struktury współzależności. Dla pełnego bloku o prawdziwym rozkładzie $q$ różnica oczekiwanych ocen modeli to
+For each scoring method, the outcome is the two-factor minus one-factor model difference averaged across individuals. If the marginal distributions are identical, the expected itemwise difference is zero irrespective of the dependence structure. For a complete block with true distribution $q$, the difference in expected model scores is
 \[
  \frac{D_{\mathrm{KL}}(q\Vert p_1)-D_{\mathrm{KL}}(q\Vert p_2)}{|A_i|}.
 \]
-Wspólny rozkład może więc odróżnić modele o identycznych marginesach, lecz nie gwarantuje identyfikowalności parametrów przy skończonej próbie. W analizie braków maskujemy odpowiedzi treningowe i, oddzielnie, testowe; wynik dla $A_i=O_i$ (obserwowany podzbiór pełnego bloku) raportujemy wyłącznie jako diagnostykę z mianownikami osób i pozycji, a $O_i=\varnothing$ jako brak wyniku, nie zero. Przy MNAR funkcja marginalizująca po czynniku nie uwzględnia rozkładu mechanizmu obserwacji, zatem nie jest właściwym log-score warunkowym względem wzorca braków. Równe pełne marginesy mogą po selekcji różnić się. Taka diagnostyka nie kwalifikuje identyfikowalności.
+The joint distribution may therefore distinguish models with identical marginals, but does not guarantee parameter identifiability in finite samples. In the missingness analysis, we mask training responses and, separately, test responses; the score for $A_i=O_i$ (the observed subset of the full block) is reported only as a diagnostic with person and item denominators, and $O_i=\varnothing$ represents a missing score, not zero. Under MNAR, marginalization over the factor does not account for the distribution of the observation mechanism and hence does not provide a proper log-score conditional on the missingness pattern. Identical complete-data marginals may differ after selection. Such diagnostics do not qualify identifiability.
 
-Oba modele dopasujemy do tych samych odpowiedzi przy nieznanych progach, ładunkach i efektach warunku; skala i znak muszą być zidentyfikowane. Podział 70/30 obejmie całe osoby, a integracja po czynniku nowej osoby nie wykorzysta jej ocen do dostrojenia modelu. Różnice ocen z tych samych osób porównamy sparowanym bootstrapem całych osób. Przed główną symulacją ustalimy strefę praktycznej nierozstrzygalności i dokładność kwadratury; znak różnicy sam nie będzie kryterium wyboru.
+Both models will be fitted to identical responses with unknown thresholds, loadings, and condition effects; the scale and sign must be identified. The 70/30 split will keep whole individuals together, and integration over the new individual's factor will not use that person's responses to tune the model. Score differences from the same individuals will be compared using a paired bootstrap of whole individuals. Before the principal simulation, we will establish a region of practical indistinguishability and the required quadrature accuracy; the sign of the difference alone will not determine model selection.
 
-\subsection{Scenariusze}
-Ekran obejmuje N=40, 100, 200 i 400 syntetycznych osób, prawdziwy model jednoczynnikowy oraz modele o korelacjach 0,5, 0,8 i 0,95. Dodatkowe przypadki obejmują DIF, zależność resztową oraz braki zależne od warunku lub odpowiedzi. Kontrola równych pełnych marginaliów: oba modele mają identyczne progi, dodatnie ładunki i zerowe średnie latentne w każdym warunku (równoważnie można użyć tej samej wspólnej średniej w obu współrzędnych). Jednoczynnikowy model używa wspólnego standardowego czynnika, dwuczynnikowy dwóch zmiennych standardowych o korelacji $\rho<1$. Każda pozycja ma ten sam marginalny rozkład porządkowy, ponieważ jej liniowy predyktor ma w obu modelach ten sam rozkład. Zależność między pozycjami różnych czynników może się różnić, dlatego kontrola izoluje informację rozkładu wspólnego od różnic średnich. Odzyskanie parametrów generatora, pokrycie i kontrasty mierzymy osobno po ustaleniu kotwic; nie wyprowadzamy identyfikacji z przewagi kryterium predykcji. Raport obejmie błąd wyboru, niejednoznaczność, różnice ocen, pokrycie, stabilność korelacji, wszystkie nieudane dopasowania oraz niepewność Monte Carlo. Liczbę replik zwiększymy wyłącznie w celu osiągnięcia uprzednio ustalonej precyzji. Dopasowanie i ocenę końcową poprzedzi zamrożenie konfiguracji oraz rozłącznych ziaren.
+\subsection{Scenarios}
+The screening design includes N=40, 100, 200, and 400 synthetic individuals, a true one-factor model, and models with correlations of 0.5, 0.8, and 0.95. Additional cases include DIF, residual dependence, and missingness depending on condition or response. The equal complete-marginals control specifies identical thresholds, positive loadings, and zero latent means in each condition for both models (equivalently, the same common mean may be used for both dimensions). The one-factor model uses a common standard factor, whereas the two-factor model uses two standard variables with correlation $\rho<1$. Every item has the same marginal ordinal distribution because its linear predictor has the same distribution in both models. Dependence between items assigned to different factors may differ, so this control isolates information from the joint distribution from differences in means. Recovery of generator parameters, coverage, and contrasts are measured separately after establishing anchors; we do not infer identifiability from predictive superiority. Reporting will include the selection error, ambiguity, score differences, coverage, correlation stability, all failed fits, and Monte Carlo uncertainty. Replications will be increased only to achieve a predetermined precision criterion. Configuration and disjoint random seeds will be frozen before fitting and final evaluation.
 
-\section{Wyniki wstępne}
-W diagnostyce 72 syntetycznych zbiorów (15\,840 bloków) parametry pomiarowe były znane. Przy N=400 średni zysk log-score wspólnego bloku z marginalizacją czynnika wynosił odpowiednio 0,021923, 0,005405 i 0,000723 nata na odpowiedź przy korelacjach 0,5, 0,8 i 0,95. Pod modelem zerowym średnia różnica wyniosła 0,000066, a 4/6 replikacji dało dodatnią wartość. Kontrola kwadratury 61 i 121 węzłów wykazała maksymalną różnicę 0,0000723. Jest to diagnostyka numeryczna przy znanych parametrach, nie wynik pełnego porównania obu kryteriów po dopasowaniu ani kwalifikacja liczebności.
+\section{Preliminary results}
+The diagnostics comprised 72 synthetic datasets (15\,840 blocks) with known measurement parameters. At N=400, the mean joint-block log-score gain after marginalizing over the factor was 0.021923, 0.005405, and 0.000723 nats per response at correlations of 0.5, 0.8, and 0.95, respectively. Under the null model, the mean difference was 0.000066, with 4/6 replications producing a positive value. A quadrature check using 61 and 121 nodes yielded a maximum difference of 0.0000723. These are numerical diagnostics under known parameters, not a complete comparison of both criteria after fitting or a sample-size qualification.
 
-\section{Dyskusja}
-Rozdzielność marginesów nie odpowiada rozdzielności struktury wspólnej. Wyższa predykcja wspólnego bloku może wynikać także z zależności lokalnych, zatem porównanie wymaga scenariuszy alternatywnych i kontroli niezmienniczości. Badanie metodologiczne nie potwierdza empirycznej odrębności bliskości i autonomii ani skuteczności manipulacji. Odrębny protokół CA pozostaje niezmieniony; badanie uczestników wymaga osobnego uzasadnienia i zgód.
-\section*{Bibliografia}
+\section{Discussion}
+Separability of marginals is not equivalent to separability of joint structure. Superior joint-block prediction may also reflect local dependence, so the comparison requires alternative scenarios and invariance checks. This methodological study does not establish empirical separability of closeness and autonomy or the effectiveness of the manipulations. The separate CA protocol remains unchanged; research with participants requires separate justification and approval.
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}

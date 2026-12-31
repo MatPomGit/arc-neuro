@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -15,11 +15,15 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Architektura kontekstowej fuzji multimodalnej dla NDD}
+\title{A contextual multimodal fusion architecture for NDD}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+\small Department of Computer and Control Engineering,\\
+\small Rzeszów University of Technology, Rzeszów, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 
-\date{Szkic naukowy, wersja 0.2.0 | 22 grudnia 2026}
+\date{Scientific draft, version 0.2.0 | 22 December 2026}
 
 \begin{document}
 
@@ -27,90 +31,90 @@
 
 \begin{abstract}
 
-W pracy przedstawiono architekturę kontekstowej fuzji multimodalnej w badaniach nad zaburzeniami neurorozwojowymi (NDD). Zdefiniowano model informacji dostępnej w chwili zakłócenia oraz niezależnie kodowany powrót do uprzednio określonego zadania w ciągu 30 s. Główną miarę stanowi różnica straty logarytmicznej pomiędzy modelem zawierającym telemetrię i kontekst a modelem pełnej fuzji. Zaplanowano porównania ablacyjne, kontrolę dostępności sygnałów i kwalifikację w symulacji przed ewentualnym użyciem legalnych danych. Badanie dotyczy predykcji zdarzenia w określonym środowisku, nie rozpoznawania zaburzenia. Wynik przyrostu predykcyjnego pozostaje nieznany.
+This paper presents a contextual multimodal fusion architecture for research on neurodevelopmental disorders (NDD). A model of information available at the time of interruption and an independently coded return to a predefined task within 30 s were defined. The primary measure is the difference in logarithmic loss between a model containing telemetry and context and a full-fusion model. Ablation comparisons, signal availability controls and simulation qualification were planned before any use of legal data. The study concerns prediction of an event within a particular setting rather than diagnosis of a disorder. The incremental predictive benefit remains unknown.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Wielomodalne systemy obserwacji mogą zarejestrować ruch, reakcje na zadanie, dostępność interfejsu oraz zdarzenia w środowisku, ale każdy kanał mierzy inny aspekt procesu. Przerwanie czynności może wynikać z potrzeby odpoczynku, zmiany celu, interakcji społecznej lub trudności zadania. To samo zachowanie nie ma jednej, uniwersalnej interpretacji psychologicznej. W badaniach nad neuroróżnorodnością szczególną wartość ma oddzielenie obserwowalnego zdarzenia od przypisywanego mu mechanizmu i od diagnozy.
+Multimodal observation systems can record movement, responses to tasks, interface availability and environmental events, but each channel measures a different aspect of the process. Activity interruptions may arise from the need for rest, a change in goals, social interactions or task difficulty. The same behavior does not have one universal psychological interpretation. In neurodiversity research, separating an observable event from the mechanism attributed to it and from diagnosis is particularly valuable.
 
-\subsection{Uzasadnienie w świetle literatury}
+\subsection{Rationale in light of the literature}
 
-Przegląd De Los Reyes i in. (2015) wskazuje, że zgodność między informatorami zależy od pary informatorów, domeny i metody pomiaru. To argument za rozdzieleniem informacji o kontekście od informacji o zachowaniu, nie dowód, że sygnały cyfrowe poprawiają rozpoznanie zaburzeń neurorozwojowych. W niniejszym projekcie kryterium przyrostu wartości informacyjnej stanowi przewidywanie odrębnie kodowanego zdarzenia, nie zgodność różnych strumieni ze sobą.
+The review by De Los Reyes et al. (2015) indicates that informant agreement depends on the informant pair, domain and measurement method. This supports separating contextual information from behavioral information, rather than demonstrating that digital signals improve recognition of neurodevelopmental disorders. In this project, the criterion for incremental informational value is prediction of an independently coded event, not agreement among streams.
 
-Przegląd Baltru\v{s}aitisa i in. (2019) porządkuje wyzwania fuzji, reprezentacji i dopasowania czasowego modalności. Neverova i in. (2016) wykazali możliwość uczenia reprezentacji wielomodalnych odpornych na brak części kanałów w zadaniu rozpoznawania gestów. Odporność na nieobserwowany sygnał jest więc przedmiotem wcześniejszych prac, ale ich wyniki nie potwierdzają skuteczności predykcji powrotu do zadania ani trafności klinicznej w NDD. Wkład niniejszego badania dotyczy oceny przyrostowej wartości jawnie zdefiniowanego sygnału przy kontrolowanym czasie dostępu, kontekście i jakości, nie wynalezienia wielomodalności.
+The review by Baltru\v{s}aitis et al. (2019) organizes challenges of fusion, representation and temporal alignment across modalities. Neverova et al. (2016) demonstrated the possibility of learning multimodal representations robust to missing channels in a gesture-recognition task. Robustness to unobserved signals is thus a topic of prior work, but those findings do not establish effectiveness in predicting return to task or clinical validity in NDD. The contribution of this study concerns evaluating the incremental value of an explicitly defined signal with access time, context and quality controlled, rather than inventing multimodality.
 
-\subsection{Architektura pomiarowa}
-Dla osoby $i$ i epizodu $j$ oznaczmy chwilę rozpoczęcia zakłócenia przez $t_{ij}$. Informacja wejściowa obejmuje tylko dane, których czas pomiaru \textit{i} faktycznego udostępnienia algorytmowi nie przekracza $t_{ij}$. Rozróżnienie jest ważne przy przetwarzaniu wsadowym, opóźnieniu transmisji i oknach filtracji. Każdy kanał $m$ zachowuje wartość cechy $X_{ijm}$, znacznik czasu, wskaźnik dostępności $A_{ijm}$ i wskaźnik jakości $Q_{ijm}$; brak sygnału nie oznacza wartości liczbowej zero. Kandydacki wektor zawiera telemetrię zadania, cechy kontekstu $C_{ij}$ oraz dostępne kanały ruchu lub wzroku, jeśli ich pomiar zostanie odrębnie zakwalifikowany. Konkretna aparatura nie jest założona jako dostępna.
+\subsection{Measurement architecture}
+For person $i$ and episode $j$, let $t_{ij}$ denote the onset of interruption. Input includes only data whose measurement time \textit{and} actual availability to the algorithm do not exceed $t_{ij}$. This distinction matters in batch processing, transmission delay and filtering windows. Each channel $m$ retains feature value $X_{ijm}$, timestamp, availability indicator $A_{ijm}$ and quality indicator $Q_{ijm}$; missing signals do not signify a numerical value of zero. The candidate vector contains task telemetry, contextual features $C_{ij}$ and available motion or gaze channels, subject to independent measurement qualification. No specific equipment is assumed to be available.
 
-Synchronizację opisuje się w jednej osi czasu wraz z przesunięciem, dryfem, opóźnieniem i niepewnością dopasowania. Okno cech powinno kończyć się przed zdarzeniem; orientacyjny wybór długości (np. 5, 10 lub 20 s) należy ustalić przy wykorzystaniu danych rozwojowych, nie przyszłych etykiet. Feature extraction i progi jakości są zależne od konkretnej modalności; nie wprowadza się w tym projekcie nowego estymatora wzroku lub EEG. W razie braku legalnych i zakwalifikowanych strumieni pozostaje wariant symulacyjny.
+Synchronization is described on a common timeline, including offset, drift, delay and alignment uncertainty. The feature window should end before the event; its indicative length (e.g., 5, 10 or 20 s) should be established using development data rather than future labels. Feature extraction and quality thresholds depend on each modality; this project introduces neither a new gaze estimator nor an EEG estimator. If legal and qualified streams are unavailable, the simulation variant remains.
 
-\section{Cel i pytania badawcze}
+\section{Aim and research questions}
 
-Celem pracy jest ocena architektury kontekstowej fuzji multimodalnej w badaniach nad NDD. Główna miara dotyczy poprawy trafności predykcji powrotu do zadania, kodowanego niezależnie. Prospektywna hipoteza robocza zakłada redukcję straty logarytmicznej po dodaniu dostępnych modalności do telemetrii z kontekstem na tych samych niezależnych osobach. Zysk 0{,}02 nata jest wartością projektową do kwalifikacji, a nie ustalonym klinicznie progiem.
+The aim is to evaluate the contextual multimodal fusion architecture for NDD research. The primary measure concerns improved predictive accuracy for an independently coded return to task. The prospective working hypothesis assumes a reduction in logarithmic loss after adding available modalities to telemetry with context in the same independent individuals. A gain of 0.02 nats is a design value for qualification, not an established clinical threshold.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Strumienie multimodalne z kontrolą synchronizacji i jakości sygnału w różnych kontekstach NDD. Pierwszorzędowy wskaźnik: przyrost jakości predykcji zdarzenia po dodaniu kontekstu i kolejnych modalności. Nie zebrano danych w ramach tego szkicu. Przed rozpoczęciem badania z udziałem ludzi należy ustalić plan doboru i liczebności próby, wymogi etyczne, procedury zgody i ochrony danych.
+Multimodal streams with synchronization and signal-quality controls in different NDD contexts. Primary outcome: incremental event prediction quality after adding context and further modalities. No data have been collected for this draft. Recruitment and sample size planning, ethical requirements, consent procedures and data protection must be established before research involving humans.
 
-\subsection{Jednostka analizy i kontrola pomiaru}
+\subsection{Unit of analysis and measurement control}
 
-Za jednostkę oceny przyjęto kwalifikowane zakłócenie z uprzednio określonym celem aktywności. Etykieta zależy od obserwowalnego okna po zdarzeniu, natomiast wejście modelu kończy się w chwili zakłócenia; to rozdzielenie chroni przed wykorzystaniem informacji o późniejszym powrocie. Dostępność pomiaru i jakość sygnału nie są etykietą zachowania.
+An eligible interruption with a predefined activity goal was adopted as the unit of assessment. The label depends on the observable window after the event, whereas model input ends at the interruption; this separation prevents the use of information about later return. Measurement availability and signal quality are not behavioral labels.
 
-\subsection{Zdarzenia i referencyjny wynik}
-Zakłócenie wymaga wcześniej udokumentowanego celu oraz obserwowalnego odstąpienia od jego realizacji. Wynik $Y_{ij}=1$ dotyczy ponownego działania na rzecz tego samego celu w ciągu 30 s; zmiana celu ani bierna obecność nie stanowią powrotu. $Y_{ij}=0$ oznacza pełne, obserwowalne okno bez powrotu. Nieobserwowalne lub niejednoznaczne okno otrzymuje osobny stan brakującego wyniku. Koderowie nie mają dostępu do predykcji i sygnałów modelu, ustalają niezależne oznaczenia na podstawie zakwalifikowanej obserwacji zachowania i wspólnego kodeksu. Raportuje się zgodność pierwszych kodowań, rozbieżności, granice czasowe i regułę rozstrzygania. Nie przypisuje się zdarzeniu diagnozy ani oceny osoby.
+\subsection{Events and reference outcome}
+An interruption requires a previously documented goal and observable discontinuation of actions directed toward it. Outcome $Y_{ij}=1$ denotes resumption of action toward the same goal within 30 s; changing goals or passive presence do not constitute return. $Y_{ij}=0$ denotes a complete observable window without return. Unobservable or ambiguous windows receive a separate missing-outcome status. Coders do not have access to model predictions or signals and make independent annotations based on qualified behavioral observation and a common coding manual. Initial coding agreement, discrepancies, temporal boundaries and adjudication rules are reported. The event is not assigned a diagnosis or personal evaluation.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Proponowany plan analityczny: walidacja z podziałem według osób i sesji oraz analiza ablacyjna modalności. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
+The proposed analysis involves validation with person- and session-level splits and modality ablation. The estimand, quality criteria and sensitivity analyses will be frozen before data are accessed; estimates and results are not available at this stage.
 
-\subsection{Prospektywna decyzja metodologiczna}
-Wybrano prospektywnie binarny wynik poprawnego powrotu do uprzednio określonej czynności w ciągu 30 s po kwalifikowanym zakłóceniu. Etykieta z niezależnego kodowania zachowania, bez predyktorów modelu; przy braku obserwowalnego okna wynik nieznany. Predykcja wyłącznie na podstawie informacji dostępnej w chwili zakłócenia; znaczniki synchronizacji i maski jakości rejestrowane. Modele regresji logistycznej z regularyzacją grzbietową: telemetria bazowa, telemetria z kontekstem, następnie z pojedynczymi modalnościami i pełna fuzja; wspólne maski dostępności i identyczny zbiór testowy. Główny kontrast log-loss telemetrii z kontekstem minus pełna fuzja, z równą wagą osób; przyrost 0,02 nata jako cel projektowy. Odrębnie efekt samego kontekstu, analiza ablacyjna każdej modalności, kontrola availability-only i rzeczywiste pokrycie. Podziały według osób, dodatkowo test odłożonego kontekstu bez strojenia; nie deklarować generalizacji na nowe konteksty, jeśli nie ma ich niezależnego testu. P05 dotyczy różnic profili, P01 architektury predykcji zdarzenia. Najpierw syntetyczna kwalifikacja, następnie legalny zbiór i niezależna kwalifikacja pomiaru; bez diagnozowania NDD i bez pozyskiwania nowych danych. T01 wymaga audytu źródeł i proweniencji.
+\subsection{Prospective methodological decision}
+A binary outcome of successful return to a predefined activity within 30 s after an eligible interruption was selected prospectively. The label derives from independent behavioral coding, without model predictors; when the window is unobservable the outcome is unknown. Prediction uses information available at interruption onset only; synchronization timestamps and quality masks are recorded. Ridge-regularized logistic regression models comprise baseline telemetry, telemetry with context, then individual modalities and full fusion; availability masks and the test set are identical. The primary contrast is log-loss of telemetry with context minus full fusion, weighting individuals equally; an increase of 0.02 nats is the design target. The context-only addition, ablation of each modality, availability-only control and actual coverage are evaluated separately. Splits are by person, with an additional evaluation in a held-out context without tuning. Generalization to new contexts is not claimed without an independent test. P05 concerns profile differences, whereas P01 concerns event prediction architecture. Synthetic qualification precedes legal data use and independent measurement qualification, without diagnosing NDD or collecting new data. T01 requires an audit of sources and provenance.
 
-\subsection{Model referencyjny i kontrast}
-Niech $Z_{ij}$ oznacza telemetrię, $C_{ij}$ kontekst, a $A_{ij}$ zbiór masek. Dla każdej modalności po standaryzacji z danych treningowych tworzy się wektor $A_{ijm}X^*_{ijm}$, przy czym zerowe wypełnienie służy wyłącznie implementacji maski. Maska i dostępna jakość są jawne; porównywane modele otrzymują wspólne maski, żeby model pełnej fuzji nie uzyskał dodatkowej informacji tylko przez wskazanie braku. Proponowana prosta architektura to regularyzowana regresja logistyczna:
+\subsection{Reference model and contrast}
+Let $Z_{ij}$ denote telemetry, $C_{ij}$ context, and $A_{ij}$ the set of masks. For each modality standardized using training data, form the vector $A_{ijm}X^*_{ijm}$, where zero filling serves solely to implement the mask. The mask and available quality are explicit; compared models receive common masks so the full-fusion model cannot obtain additional information merely through indicating missingness. The proposed simple architecture is regularized logistic regression:
 \[
  {\rm logit}(p_{ij})=\beta_0+\beta_Z^\top Z_{ij}+
       \beta_C^\top C_{ij}+\beta_A^\top A_{ij}+
       \sum_m \beta_m^\top(A_{ijm}X^*_{ijm}).
 \]
-Cechy jakości mogą podlegać uprzednio zdefiniowanej selekcji i maskowaniu; nie przekształca się ich w etykietę powrotu. Porównuje się telemetrię bez kontekstu, kontekst z telemetrią, kontekst plus każdą pojedynczą modalność i fuzję pełną, a także model wykorzystujący wyłącznie dostępność. Dodatkowa ablacja odejmuje jeden kanał od pełnej fuzji. Wspólne modele korzystają z identycznego zbioru epizodów i tego samego podziału danych, także przy braku modalności.
+Quality features can be subject to prespecified selection and masking; they are not converted into return labels. Compare telemetry without context, context with telemetry, context plus each individual modality, full fusion, and an availability-only model. An additional ablation removes one channel from full fusion. The shared models use an identical episode set and data split, including when modalities are missing.
 
-Niech $\ell(y,p)=-y\log p-(1-y)\log(1-p)$, przy wspólnej numerycznie stabilnej regule obliczania logarytmu. Dla $m_i$ ocenialnych epizodów osoby $i$ definiuje się
+Let $\ell(y,p)=-y\log p-(1-y)\log(1-p)$ with a common numerically stable rule for computing logarithms. For $m_i$ evaluable episodes of person $i$, define
 \[
  d_i=\frac1{m_i}\sum_{j=1}^{m_i}
    [\ell(Y_{ij},p^{\rm context}_{ij})-
     \ell(Y_{ij},p^{\rm fusion}_{ij})],\quad \Delta=E_i[d_i].
 \]
-Estymator to średnia różnych osób, nie średnia dowolnej liczby zdarzeń. Dodatnia wartość wspiera hipotezę. Raportuje się log-loss obu modeli i różnicę w natach, kalibrację, odsetek zakwalifikowanych epizodów oraz wartość predykcyjną masek. Bootstrap całych niezależnych osób (placówek, jeśli współdzielą istotne źródła zależności) uwzględnia zagnieżdżenie. Cechy, normalizacja, kary i progi wykorzystują wyłącznie grupowe podziały rozwoju; dane wszystkich sesji testowej osoby pozostają poza uczeniem. Osobno ocenia się odłożony typ środowiska nieobecny w rozwoju.
+The estimator averages distinct individuals rather than an arbitrary number of events. Positive values support the hypothesis. Report log-loss for both models and their difference in nats, calibration, proportion of eligible episodes and the predictive value of masks. Bootstrap resampling of whole independent individuals (institutions, if they share substantial sources of dependence) accounts for nesting. Features, normalization, penalties and thresholds use only grouped development splits; all sessions of test individuals remain outside training. A held-out environment type absent during development is evaluated separately.
 
-\subsection{Kwalifikacja na danych syntetycznych}
-Generator obejmuje losowe cechy osobowe i konteksty, binarny wynik logistyczny oraz kanały z informacją wspólną, komplementarną lub bez dodatkowego sygnału. Kandydackie scenariusze obejmują 50, 100 i 200 osób, 10--30 epizodów na osobę, brak kanałów w 0, 15 i 40 procentach obserwacji, awarie skorelowane z kontekstem i niezależnym stanem latentnym. Porównuje się osobno brak rzeczywistej wartości dodanej, korelację kanałów oraz zmianę domeny, w której zależność między dostępnością a wynikiem się odwraca. Przesunięcia znaczników i brak obserwowalnego wyniku są oddzielnymi testami jakości. Wszystkie te wartości służą ocenie metody, nie reprezentują empirycznych częstości NDD.
+\subsection{Qualification on synthetic data}
+The generator includes random person characteristics and contexts, a binary logistic outcome, and channels with shared, complementary or no additional information. Candidate scenarios contain 50, 100 and 200 individuals, 10--30 episodes per person, channels missing in 0, 15 and 40 percent of observations, and failures correlated with context and an independent latent state. Scenarios separately consider no true incremental value, correlated channels and domain shift in which the association between availability and outcome reverses. Timestamp offsets and unobservable outcomes are separate quality tests. All these values serve methodological assessment rather than representing empirical NDD frequencies.
 
-Przed niezależnym benchmarkiem wybiera się na podstawie precyzji Monte Carlo liczbę replikacji, praktyczną wielkość efektu i regułę raportowania nieestymowalnych przypadków. Testy implementacji obejmują zgodność prefiksu czasowego, brak przecieku między osobami, poprawność maskowania, wariant bez wartości dodatkowej, deterministyczne podziały i ocenę kalibracji. Podaje się mianowniki wszystkich kwalifikowanych, obserwowalnych i nieobserwowalnych epizodów; analizy wrażliwości obejmują braki związane z wynikiem. Nie oblicza się jednej statystyki klinicznej z danych syntetycznych.
+Before the independent benchmark, choose the number of replications, practical effect size and rules for reporting nonestimable cases based on Monte Carlo precision. Implementation tests include temporal-prefix compliance, absence of leakage between individuals, correct masking, no-incremental-value conditions, deterministic splits and calibration assessment. Report denominators of all eligible, observable and unobservable episodes; sensitivity analyses include outcome-related missingness. A single clinical statistic is not calculated from synthetic data.
 
-\section{Plan eksperymentu i zakres interpretacji}
+\section{Experimental plan and scope of interpretation}
 
-Prospektywny eksperyment obliczeniowy porównuje modele na tym samym zbiorze zdarzeń i przy wspólnych maskach dostępności. Kontrola oparta wyłącznie na dostępności sygnałów ma ujawnić, czy poprawę może wyjaśniać wzorzec braków. Wynik w odłożonym kontekście interpretuje się odrębnie od wyniku dla nowych osób; żaden z nich nie jest trafnością diagnostyczną.
+The prospective computational experiment compares models on the same event set with shared availability masks. The availability-only control is intended to reveal whether improvement can be explained by missingness patterns. Results in the held-out context are interpreted separately from those for new individuals; neither represents diagnostic validity.
 
-\subsection{Próba rozdzielenia wartości sygnału i kontekstu}
+\subsection{Distinguishing signal and context value}
 
-Rozbieżność obserwacji między środowiskami uzasadnia osobne badanie informacji niesionej przez kontekst i informacji niesionej przez przebieg sygnału. W planowanym porównaniu należy odczytać wynik modelu bazowego, wynik po dodaniu kontekstu i wynik po dodaniu modalności dla tych samych epizodów. Kontrola uwzględniająca dostępność kanałów pomaga wykryć sytuację, w której model rozpoznaje okoliczności pomiaru zamiast zachowania. Jeżeli przyrost wystąpi tylko po ograniczeniu materiału do kompletnych zapisów, zakres wniosku będzie dotyczył właśnie takich obserwacji. Braku zarejestrowanego powrotu nie można interpretować jako niepowodzenia, gdy zapis nie obejmował potrzebnego okna.
+Discrepancies in observations across settings justify separate investigation of information carried by context and by signal dynamics. In the planned comparison, read out the baseline model result, the result after adding context and the result after adding modalities for the same episodes. The control accounting for channel availability helps detect whether the model identifies measurement circumstances rather than behavior. If incremental value emerges only after restricting the material to complete records, conclusions will concern those observations. An absence of recorded return cannot be interpreted as failure when the recording did not cover the required window.
 
-\section{Wyniki}
+\section{Results}
 
-Nie przeprowadzono opisanej kwalifikacji syntetycznej ani analizy danych ludzkich. Przyrost predykcyjny, odporność i uogólnienie na nowe osoby i konteksty pozostają nierozstrzygnięte.
+Neither the described synthetic qualification nor human data analysis has been conducted. Incremental predictive value, robustness and generalization to new individuals and contexts remain unresolved.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Sygnały mogą odzwierciedlać warunki rejestracji, dostępność pomocy i sposób wykonania zadania, a nie badaną własność człowieka. Wzrost trafności predykcyjnej nie jest dowodem skuteczności interwencji ani rozpoznania NDD. Oddzielny test kontekstu pozwala sprawdzić, czy zależność utrzymuje się poza środowiskiem uczenia. Wniosek ogranicza się do grup, zadań i urządzeń o potwierdzonej jakości. Odróżnia się tę pracę od MSC-NDD-P05, dotyczącego profili, oraz od MSC-IRT-P03, dotyczącego latentnego pomiaru.
+Signals may reflect recording conditions, assistance availability and the way a task is executed rather than the human characteristic under study. Increased predictive accuracy is not evidence of intervention effectiveness or NDD diagnosis. A separate context test evaluates whether the association persists outside the training setting. Conclusions are restricted to groups, tasks and devices of confirmed quality. This study is distinguished from MSC-NDD-P05, which concerns profiles, and MSC-IRT-P03, which concerns latent measurement.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających poza dostępny stan dowodów.
+A framework has been defined, but no conclusions exceeding the available evidence have been drawn.
 
-\section*{Bibliografia}
+\section*{References}
 
 Baltru\v{s}aitis, T., Ahuja, C., \& Morency, L.-P. (2019). Multimodal machine learning: A survey and taxonomy. \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence, 41}(2), 423--443. \url{https://doi.org/10.1109/TPAMI.2018.2798607}\par
 Neverova, N., Wolf, C., Taylor, G. W., \& Nebout, F. (2016). ModDrop: Adaptive multi-modal gesture recognition. \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence, 38}(8), 1692--1706. \url{https://doi.org/10.1109/TPAMI.2015.2461544}\par

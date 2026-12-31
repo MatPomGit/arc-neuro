@@ -10,22 +10,26 @@
 \setmainfont{Latin Modern Roman}
 \fi
 
-\usepackage[polish]{babel}
+\usepackage[american]{babel}
 
 \usepackage{geometry}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=apa]{biblatex}
-\DeclareLanguageMapping{polish}{american-apa}
+\DeclareLanguageMapping{american}{american-apa}
 \addbibresource{references.bib}
 
 \geometry{margin=27mm}
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Wnioskowanie o czasie recovery przy cenzorowaniu i niepełnej obserwacji}
+\title{Inference on recovery time under censoring and incomplete observation}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+\small Department of Computer and Control Engineering,\\
+\small Rzeszów University of Technology, Rzeszów, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 
 \date{}
 
@@ -35,121 +39,120 @@
 
 \begin{abstract}
 
-Porównano estymację skumulowanej częstości poprawnego powrotu do celu w obecności terminalnego porzucenia, cenzorowania zależnego od obserwowalnych i ukrytych kowariat oraz przerw obserwacji. Ukończono 12\,000 syntetycznych prób w sześciu scenariuszach i dwóch liczebnościach, z 399 replikami bootstrapu dla estymatorów punktowych. W ośmiu konfiguracjach z konkurencją estymator Aalena--Johansena miał mniejsze bezwzględne obciążenie względem CIF niż dopełnienie Kaplana--Meiera. Przy cenzorowaniu zależnym od obserwowanej kowariaty ważenie odwrotnością prawdopodobieństwa niecenzorowania zmniejszyło obciążenie względem nieważonej estymacji, lecz nie gwarantuje identyfikacji przy ukrytych czynnikach. W analizie 8000 prób z utratą lub lukami danych ostre granice obejmowały pełny zrealizowany odsetek powrotów; nie są przedziałami ufności. Wyniki określają warunki zastosowania procedur, nie potwierdzają klinicznej trafności recovery.
+Estimation of the cumulative incidence of correct goal resumption was compared in the presence of terminal abandonment, censoring dependent on observed and latent covariates, and observation gaps. A total of 12\,000 synthetic samples was completed across six scenarios and two sample sizes, with 399 bootstrap replications for point estimators. In eight configurations with competing risks, the Aalen--Johansen estimator had lower absolute bias against the cumulative incidence function (CIF) than the complement of Kaplan--Meier. Under censoring dependent on an observed covariate, inverse probability of censoring weighting reduced bias relative to unweighted estimation, but does not guarantee identification with latent factors. In an analysis of 8000 samples with missing data or observation gaps, sharp bounds contained the full realized proportion of recoveries; they are not confidence intervals. The results delineate conditions for use of these procedures rather than establishing clinical validity of recovery.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Zdarzenie konkurencyjne zmienia interpretację prawdopodobieństwa zdarzenia docelowego \parencite{austin2016}. Wynik Briera pozwala oceniać jakość prognoz przeżycia przy odpowiedniej korekcie cenzorowania \parencite{graf1999}.
+A competing event changes interpretation of the probability of the target event \parencite{austin2016}. The Brier score allows assessment of survival prediction quality with appropriate censoring adjustment \parencite{graf1999}.
 
-\subsection{Znaczenie dotychczasowych badań dla projektu}
-Rozróżnienie między ryzykiem netto a skumulowaną częstością zdarzenia jest istotą porównania. \Textcite{zabor2026} przedstawili ważenie IPCW dla danych z konkurującymi zdarzeniami przy zależnym cenzorowaniu. Niniejsza praca stanowi analizę zastosowania tych znanych metod do zdefiniowanego powrotu do celu, a nie propozycję nowego estymatora. W opisie symulacji rozróżniono cel, mechanizmy generowania, estymand, metody i własności estymacji, zgodnie ze wskazaniami \textcite{morris2019}. Gdy porzucenie uniemożliwia późniejszy powrót w danym epizodzie, cenzorowanie porzucenia nie jest neutralnym wyborem technicznym. Skumulowana częstość odpowiada na pytanie o powrót w obecności takiego zdarzenia konkurencyjnego, podczas gdy dopełnienie Kaplana i Meiera służy innemu celowi interpretacyjnemu.
+\subsection{Relevance of previous research}
+Distinguishing net risk from cumulative incidence is central to the comparison. \Textcite{zabor2026} presented IPCW for competing-event data with dependent censoring. The present study analyzes application of these established methods to a defined goal-resumption event rather than proposing a new estimator. The simulation description distinguishes aim, data-generating mechanisms, estimand, methods and performance measures, following recommendations from \textcite{morris2019}. When abandonment precludes later return within an episode, censoring abandonment is not a neutral technical choice. Cumulative incidence addresses the probability of recovery in the presence of that competing event, whereas the Kaplan--Meier complement serves a different interpretive purpose.
 
-\section{Cel i pytania badawcze}
+\section{Aim and research questions}
 
-Hipoteza dotyczy syntetycznej próby o zdefiniowanym prawdopodobieństwie referencyjnym.
+The hypothesis concerns a synthetic sample with a defined reference probability.
 
-\paragraph{H1.} Przy dodatniej częstości definitywnego porzucenia zadania estymator skumulowanej częstości powrotu uwzględniający porzucenie ma mniejsze bezwzględne obciążenie prawdopodobieństwa powrotu do 30 s niż dopełnienie estymatora Kaplana i Meiera cenzorujące porzucenie.
+\paragraph{H1.} With a positive incidence of definitive task abandonment, a cumulative incidence estimator accounting for abandonment has lower absolute bias for probability of recovery by 30 s than the Kaplan--Meier complement censoring abandonment.
 
-\section{Status koncepcji i granice dowodów}
+\section{Concept status and evidence boundaries}
 
-Przeprowadzono wyłącznie badanie syntetyczne. Nie pozyskano obserwacji uczestników, nie kwalifikowano klinicznej miary czasu powrotu do celu i nie przeprowadzono badania interwencji.
+Only a synthetic study was conducted. No participant observations were collected, no clinical measure of goal-resumption time was qualified, and no intervention study was undertaken.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Pierwszorzędowy wskaźnik: bezwzględne obciążenie oszacowania skumulowanej częstości poprawnego powrotu do 30 s.
+Primary outcome: absolute bias of estimated cumulative incidence of correct recovery by 30 s.
 
-Jednostką analizy jest kwalifikowany epizod, a początek ryzyka ($t=0$) stanowi rozpoczęcie fazy powrotu do celu. W symulacji epizody są niezależne. Pierwsze zdarzenie ma typ $J=1$ dla poprawnego powrotu lub $J=2$ dla definitywnego porzucenia uniemożliwiającego powrót w tym epizodzie. Przejściowa przerwa nie jest porzuceniem. Pełne okno bez zdarzenia kończy się administracyjnie w 30 s; zdarzenie dokładnie w 30 s jest wliczane. Utrata obserwacji nie stanowi dowodu porzucenia. Nierozstrzygnięte typy i kolejność zdarzeń pozostają nieznane.
+The unit of analysis is an eligible episode, with risk onset ($t=0$) at the start of the goal-resumption phase. Episodes are independent in simulation. The first event has type $J=1$ for correct recovery or $J=2$ for definitive abandonment precluding return in that episode. A temporary break is not abandonment. A fully observed event-free window ends administratively at 30 s; an event at exactly 30 s is included. Observation loss is not evidence of abandonment. Unresolved event type or order remains unknown.
 
-Estymand to $F_R(30)=P(T\leq 30,J=1)$. W generatorze czasy ryzyk są niezależne warunkowo względem binarnej kowariaty $X$. Warunkowa wartość referencyjna w symulacji wynosi
+The estimand is $F_R(30)=P(T\leq 30,J=1)$. In the generator, event times are conditionally independent given a binary covariate $X$. The conditional reference value is
 \[
 F_R(t\mid X)=\frac{\lambda_R}{\lambda_R+\lambda_A}
 (1-\exp[-(\lambda_R+\lambda_A)t]).
 \]
-Marginalną wartość referencyjną wyznacza średnia względem rozkładu $X$. Scenariusze obejmowały brak konkurencji, porzucenie, niezależne cenzorowanie, cenzorowanie zależne od obserwowanej i ukrytej kowariaty oraz luki obserwacji. Szczegółowe parametry prospektywne podano w \texttt{study.md}.
+The marginal reference value is obtained by averaging over the distribution of $X$. Scenarios include absence of competing risks, abandonment, independent censoring, censoring dependent on observed and latent covariates, and observation gaps. Detailed prospective parameters are provided in \texttt{study.md}.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Ethical requirements, consent procedures and data protection must be approved before research involving humans.
 
-\subsection{Porównywalność obserwacji}
-Mechanizm generowania oddziela czas powrotu, czas porzucenia i proces obserwacji. Znana granica okna administracyjnego nie zastępuje informacji utraconej wcześniej. Metody estymacji CIF dla danych przedziałowych wymagają uwzględnienia mechanizmu obserwacji \parencite{hudgens2001}. Przy danych przedziałowych w głównej analizie wykorzystuje się informację, czy zdarzenie na pewno przypada przed granicą horyzontu lub po niej; środek przedziału nie jest obserwowanym czasem zdarzenia.
+\subsection{Comparability of observations}
+The generating mechanism separates recovery time, abandonment time and observation process. A known administrative endpoint does not substitute for information lost earlier. Estimation of CIF for interval-censored data requires accounting for the observation mechanism \parencite{hudgens2001}. In the primary analysis of interval data, use information on whether the event certainly occurs before or after the horizon; the interval midpoint is not an observed event time.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Porównanie obejmuje dopełnienie estymatora Kaplana i Meiera (ryzyko netto), estymator Aalena i Johansena (CIF przy niezależnym cenzorowaniu) oraz jego wariant IPCW przy warunkowej niezależności cenzorowania, dodatniości i adekwatnym modelu wag. Model wag ponownie dopasowywano w każdej próbie bootstrapowej. W scenariuszu bez konkurencji pierwsze dwa estymatory powinny być zgodne na tych samych dokładnych danych.
+The comparison includes the Kaplan--Meier complement (net risk), the Aalen--Johansen estimator (CIF under independent censoring), and its IPCW variant under conditional censoring independence, positivity and an adequate weight model. The weight model was refitted in every bootstrap sample. In the scenario without competing risks, the first two estimators should agree on identical exact data.
 
-Główną miarą jest $|\overline{\widehat F_R(30)}-F_R(30)|$, a nie średni błąd bezwzględny. Raportowano także obciążenie ze znakiem, pokrycie nominalnego przedziału 95\%, błąd Monte Carlo i mianowniki wraz z nieudanymi replikacjami. Zastosowano $N=200$ i $500$, po 1000 replikacji oraz 399 prób bootstrapowych na replikację z estymatorem punktowym. Dla jednej komórki rozszerzono liczbę niezależnych replikacji do 1500 w celu spełnienia warunku precyzji Monte Carlo.
+The primary measure is $|\overline{\widehat F_R(30)}-F_R(30)|$, rather than mean absolute error. Signed bias, nominal 95\% interval coverage, Monte Carlo error and denominators including failed replications were also reported. Sample sizes were $N=200$ and $500$, with 1000 replications and 399 bootstrap samples per replication involving a point estimator. One cell was extended to 1500 independent replications to meet the Monte Carlo precision criterion.
 
-Przedział czasu $(L,U]$ zachowuje się bez imputacji punktowej w analizie głównej. Znany pierwszy powrót z $U\leq30$ rozstrzyga wynik horyzontowy; nierozstrzygnięty wynik uwzględnia się przez granice udziału potwierdzonych powrotów i udziału potwierdzonych powrotów powiększonego o wszystkie nierozstrzygnięte epizody. Są to granice identyfikacyjne, nie przedziały ufności. Przy cenzorowaniu zależnym od nieobserwowanego stanu nie zakłada się identyfikacji punktowej. Analiza wrażliwości przy zależnym cenzorowaniu wymaga dodatkowych założeń \parencite{huang2008}; w tej pracy nie stosowano modelu kopułowego. Plan zastosowania do danych empirycznych nie został zamrożony.
+Time interval $(L,U]$ is retained without point imputation in the main analysis. A known first recovery with $U\leq30$ resolves the horizon outcome; unresolved outcomes are represented by bounds from proportion of confirmed recoveries to that proportion plus all unresolved episodes. These are identification bounds rather than confidence intervals. Point identification is not assumed under censoring dependent on unobserved states. Sensitivity analysis under dependent censoring requires additional assumptions \parencite{huang2008}; a copula model was not used here. The plan for applying the method to empirical data has not been frozen.
 
-\paragraph{Prospektywna decyzja metodologiczna.}
-Wybór estymatora zależy od założeń identyfikacyjnych. Jeśli typy i czasy zdarzeń są znane dokładnie, a utrata obserwacji jest niezależna, należy użyć estymatora Aalena i Johansena (AJ). Jeśli utrata obserwacji jest niezależna warunkowo względem obserwowanej zmiennej $X$, zachodzi założenie dodatniości, a model cenzorowania spełnia kryteria kwalifikacji, należy użyć IPCW-AJ. Estymator 1-KM służy wyłącznie jako punkt odniesienia dla ryzyka netto. W przypadku informacyjnej utraty obserwacji zależnej od nieobserwowanych czynników należy podać granice dla ustalonego horyzontu i jawne założenia analizy wrażliwości, a nie pojedynczą zidentyfikowaną wartość. Dla przedziałów lub luk w obserwacji należy stosować istniejące granice dla horyzontu bez imputacji punktów środkowych. Przy intensywnościach zdarzeń ze scenariusza S02 analityczna wartość CIF wynosi 0.5191750127, a hipotetyczne ryzyko marginalne po wyeliminowaniu porzucenia zadania wynosi 0.6522516436 (różnica 0.1330766308, obliczona bezpośrednio w Pythonie). Druga wartość nie musi odpowiadać marginalnej granicy estymatora 1-KM przy heterogenicznych ryzykach. Estymandy zatem różnią się jeszcze przed porównaniem metodą Monte Carlo. Należy zachować H1 i sparowany kontrast obciążeń bezwzględnych. Siatkę uzupełniono, nie powtarzając poprawnych partii; oddzielnie podano pokrycie i mianowniki, błąd standardowy Monte Carlo (MCSE) oraz diagnostykę dodatniości. W tym badaniu punkt końcowy obejmuje także zdarzenia w 30 s, w odróżnieniu od ostrej granicy potwierdzenia w P01.
+\paragraph{Prospective methodological decision.}
+Estimator choice depends on identification assumptions. If event types and times are known exactly and observation loss is independent, use Aalen--Johansen (AJ). If observation loss is conditionally independent given observed variable $X$, positivity holds, and the censoring model meets qualification criteria, use IPCW-AJ. The 1-KM estimator serves only as a net-risk reference. For informative observation loss depending on unobserved factors, report bounds for a fixed horizon and explicit sensitivity assumptions rather than a single identified value. For observation intervals or gaps, use existing horizon bounds without midpoint imputation. With S02 event intensities, the analytical CIF is 0.5191750127 and hypothetical marginal risk after eliminating task abandonment is 0.6522516436 (difference 0.1330766308, calculated directly in Python). The latter need not equal the marginal limit of 1-KM under heterogeneous risks. Estimands therefore differ even before Monte Carlo comparison. Retain H1 and paired absolute-bias contrast. The grid was completed without repeating valid batches; coverage, denominators, Monte Carlo standard error (MCSE) and positivity diagnostics were reported separately. In this study, the endpoint includes events at 30 s, unlike the strict confirmation boundary in P01.
 
-\section{Eksperyment i zakres weryfikacji}
-Pilotaż T04 udokumentowano dla 10 replikacji i 39 prób bootstrapowych dla kanonicznych scenariuszy i liczebności, z 120 próbami łącznie. Zweryfikowano też zgodność obliczeń z referencją skalarną na 360 porównaniach przy tolerancji bezwzględnej 1e-12. Pilotaż służył sprawdzeniu wykonalności obliczeń, ale niska precyzja Monte Carlo nie pozwala potraktować go jako końcowego benchmarku ani potwierdzenia H1.
+\section{Experiment and verification scope}
+The T04 pilot was documented for 10 replications and 39 bootstrap samples under canonical scenarios and sample sizes, giving 120 samples in total. Calculations were also checked against a scalar reference across 360 comparisons at absolute tolerance 1e-12. Piloting assessed computational feasibility, but low Monte Carlo precision precludes treating it as the final benchmark or confirmation of H1.
 
+\subsection{Implementation and precision checks}
+Recovery intensities of \(0.05\) and \(0.025\,\mathrm{s}^{-1}\) were used, depending on a balanced binary covariate, and abandonment intensity was 0 in S01 and \(0.02\,\mathrm{s}^{-1}\) in other scenarios. In S01 and S02, observation loss did not occur; in S03 its intensity was \(0.01\,\mathrm{s}^{-1}\) independently of the covariate; and in S04 and S05 intensities were \(0.005\) and \(0.03\,\mathrm{s}^{-1}\). The covariate was available to the estimator in S04 but not S05. In S06, observations were interval-based every 5 s with a gap spanning 25--35 s, without random censoring. S05 represents an unobserved common factor; weighting via an observed-state model does not remove this problem. For exactly observed times, an exponential censoring model was fitted separately in observed covariate strata using exposure until the first event or end of observation. The reference value is the analytical CIF rather than an estimate from another random sample.
 
-\subsection{Realizacja i kontrola precyzji}
-Zastosowano intensywności powrotu \(0{,}05\) oraz \(0{,}025\,\mathrm{s}^{-1}\), zależne od binarnej kowariaty o równomiernym rozkładzie, oraz intensywność porzucenia 0 w S01 i \(0{,}02\,\mathrm{s}^{-1}\) w pozostałych scenariuszach. W S01 i S02 nie występowała utrata obserwacji, w S03 jej intensywność wynosiła \(0{,}01\,\mathrm{s}^{-1}\) niezależnie od kowariaty, w S04 i S05 intensywności były równe \(0{,}005\) i \(0{,}03\,\mathrm{s}^{-1}\). Kowariata była dostępna estymatorowi w S04, lecz niedostępna w S05. W S06 stosowano obserwacje przedziałowe co 5 s i lukę obejmującą 25--35 s, bez cenzorowania losowego. S05 odpowiada nieobserwowanemu czynnikowi wspólnemu: ważenie przez model obserwowanego stanu nie eliminuje tego problemu. Dla dokładnie obserwowanych czasów model wykładniczy cenzorowania dopasowano osobno w obserwowanych stratach kowariaty z ekspozycją do pierwszego zdarzenia lub końca obserwacji. Wartość referencyjna jest analitycznym CIF, nie estymatem z innego losowego zbioru.
+The missing 4520 replications were performed while preserving 7480 existing replications in validated batches and the same mapping from seed to scenario, sample size and replication. There were 12\,000 samples and 30\,000 method-result records, including 28\,000 point estimates with 399 bootstrap replications each. The complete dataset was verified by the checkpoint validator (matching configuration, generator identity, nonoverlapping ranges and full method set). NumPy 2.3.5 and base seed 20261203 were used, retaining independent streams across configurations. In S01, identical point estimates from the two methods were a negative control; separate bootstrap streams for individual methods meant that intervals need not be identical.
 
-Wykonano brakujące 4520 replikacji, zachowując istniejące 7480 replikacji w zwalidowanych partiach i to samo odwzorowanie ziarna na scenariusz, liczebność i replikację. Zebrano 12\,000 prób oraz 30\,000 rekordów wyników metod, w tym 28\,000 estymat punktowych z 399 replikami bootstrapu każda. Stwierdzono poprawność kompletnego zbioru przez walidator checkpointów (zgodna konfiguracja, tożsamość generatora, nieprzecinające się zakresy i pełen zestaw metod). Użyto NumPy 2.3.5, ziarna bazowego 20261203, przy zachowaniu niezależnych strumieni dla konfiguracji. W S01 identyczne estymaty punktowe obydwu metod stanowiły kontrolę ujemną; bootstrap poszczególnych metod używał odrębnych strumieni, dlatego przedziały nie musiały być identyczne.
+Monte Carlo precision criteria were MCSE of bias no greater than 0.005 and MCSE of coverage no greater than 0.01. For estimated 1-KM coverage in S03 at \(N=200\), MCSE 0.01165 exceeded the criterion. An additional 500 replications indexed 1000--1499 were performed in that cell (399 bootstraps per method) without parameter changes or replacing the initial 1000 outcomes. Following extension, all three methods in that cell met the criteria. The extension was retained separately from the primary grid.
 
-Kryteria precyzji Monte Carlo wynosiły MCSE bias nie większy niż 0,005 oraz MCSE pokrycia nie większy niż 0,01. Dla oszacowania pokrycia 1-KM w S03 przy \(N=200\) wartość MCSE 0,01165 przekraczała kryterium. Wykonano w tej komórce dodatkowych 500 replikacji indeksowanych 1000--1499 (399 bootstrapów na metodę), bez zmiany parametrów i bez zastępowania pierwotnych 1000 wyników. Po rozszerzeniu kryteria spełniły wszystkie trzy metody w tej komórce. Rozszerzenie zachowano oddzielnie od podstawowej siatki.
-
-\section{Wyniki obliczeniowe}
+\section{Computational results}
 \begin{table}[htbp]
 \centering
-\caption{Obciążenie ze znakiem i pokrycie nominalnego przedziału 95\% względem CIF przy \(N=500\); po 1000 replikacji na komórkę.}
+\caption{Signed bias and nominal 95\% interval coverage relative to CIF at \(N=500\); 1000 replications per cell.}
 \label{tab:result}
 \small
 \begin{tabular}{lrrrrrr}
 \toprule
 & \multicolumn{2}{c}{1-KM} & \multicolumn{2}{c}{AJ} & \multicolumn{2}{c}{IPCW-AJ}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Scen. & Bias & Pokr. & Bias & Pokr. & Bias & Pokr.\\
+Scenario & Bias & Cov. & Bias & Cov. & Bias & Cov.\\
 \midrule
-S01 & -0,0004 & 0,949 & -0,0004 & 0,937 & -0,0004 & 0,945\\
-S02 & 0,1335 & 0,000 & 0,0007 & 0,945 & 0,0007 & 0,943\\
-S03 & 0,1326 & 0,002 & -0,0003 & 0,956 & -0,0003 & 0,956\\
-S04 & 0,1554 & 0,000 & 0,0166 & 0,888 & 0,0002 & 0,948\\
-S05 & 0,1551 & 0,001 & 0,0165 & 0,894 & -- & --\\
+S01 & -0.0004 & 0.949 & -0.0004 & 0.937 & -0.0004 & 0.945\\
+S02 & 0.1335 & 0.000 & 0.0007 & 0.945 & 0.0007 & 0.943\\
+S03 & 0.1326 & 0.002 & -0.0003 & 0.956 & -0.0003 & 0.956\\
+S04 & 0.1554 & 0.000 & 0.0166 & 0.888 & 0.0002 & 0.948\\
+S05 & 0.1551 & 0.001 & 0.0165 & 0.894 & -- & --\\
 \bottomrule
 \end{tabular}
 \end{table}
-W S01 wszystkie estymatory punktowe były zgodne, z obciążeniem bezwzględnym poniżej 0,001 przy obu liczebnościach. W S02--S05 uzyskano mniejsze bezwzględne obciążenie AJ względem 1-KM we wszystkich ośmiu konfiguracjach (różnice od -0,13943 do -0,13135; przedziały z bootstrapu sparowanych replikacji nie przekraczały zera). Potwierdza to H1 w określonym modelu syntetycznym, lecz różnica wynika w znacznej mierze z odmiennych estymandów, a nie ogólnej przewagi jednego estymatora nad drugim. Przy \(N=500\) i braku utraty obserwacji (S02) bias 1-KM względem CIF wyniósł 0,1335 przy pokryciu zero, a bias AJ 0,0007 przy pokryciu 0,945. Większa precyzja nie usuwała błędu celu wnioskowania. Pokrycie 0,000 oznacza brak pokrycia w 1000 próbach, a nie dowód, że prawdopodobieństwo pokrycia jest dokładnie równe zeru.
+In S01, all point estimators agreed, with absolute bias below 0.001 at both sample sizes. In S02--S05, absolute bias of AJ relative to 1-KM was smaller across all eight configurations (differences from -0.13943 to -0.13135; intervals from paired replication bootstrap did not cross zero). This supports H1 in the specified synthetic model, but the difference largely reflects different estimands rather than general superiority of one estimator over another. At \(N=500\) without observation loss (S02), 1-KM bias relative to CIF was 0.1335 with zero coverage, while AJ bias was 0.0007 with coverage 0.945. Greater precision did not resolve mismatch of the inference target. Coverage 0.000 means no coverage in 1000 samples, not evidence that coverage probability is exactly zero.
 
-W S04 nieważony AJ miał dodatnie obciążenie 0,0166 (\(N=500\)), a stosowanie IPCW przy poprawnie ujętej kowariacie zredukowało je do 0,0002; pokrycie wzrosło z 0,888 do 0,948. Największa waga wyniosła 3,284, a najmniejsza efektywna liczebność zbioru ryzyka 25,659. Dla \(N=200\) wartości te wyniosły 4,704 i 5,764, co wskazuje na konieczność diagnostyki wsparcia przy mniejszych próbach. W S05 obciążenie AJ wyniosło 0,0165, a IPCW-AJ nie obliczano z powodu niedostępnej kowariaty; nie interpretowano go jako nieudanej replikacji estymatora. We wszystkich zaplanowanych konfiguracjach i metodach punktowych otrzymano oszacowania i przedziały bez awarii obliczeniowych. W rozszerzonej S03 (\(N=200\), 1500 powtórzeń) pokrycie 1-KM utrzymywało się na 0,162 (MCSE 0,00951), bias wyniósł 0,1320, a AJ i IPCW-AJ osiągnęły pokrycie 0,944; różnica bezwzględnych bias AJ minus 1-KM wyniosła -0,13079, z przedziałem [-0,13388; -0,12665].
+In S04, unweighted AJ had positive bias of 0.0166 (\(N=500\)); applying IPCW with the correctly included covariate reduced it to 0.0002, while coverage increased from 0.888 to 0.948. The maximum weight was 3.284 and minimum effective risk-set size 25.659. At \(N=200\), the values were 4.704 and 5.764, indicating the need for support diagnostics with smaller samples. In S05, AJ bias was 0.0165, and IPCW-AJ was not computed because the covariate was unavailable; this was not interpreted as a failed estimator replication. Estimates and intervals were obtained without computational failures for all planned point-estimator configurations and methods. In extended S03 (\(N=200\), 1500 replications), 1-KM coverage remained at 0.162 (MCSE 0.00951), bias was 0.1320, and AJ and IPCW-AJ achieved coverage 0.944; difference in absolute bias AJ minus 1-KM was -0.13079 with interval [-0.13388; -0.12665].
 
-\subsection{Analiza wrażliwości w horyzoncie}
-Dla każdej próby z niepełną obserwacją określono \(L\) jako udział potwierdzonych powrotów do 30 s, a \(U\) jako udział potwierdzonych powrotów powiększony o udział zdarzeń nierozstrzygniętych. Spełniona jest zależność:
+\subsection{Horizon sensitivity analysis}
+For every sample with incomplete observation, \(L\) was defined as the proportion of confirmed recoveries by 30 s and \(U\) as confirmed proportion plus proportion of unresolved events. The relation holds:
 \[
  F_{\mathrm{real}}=L+q(U-L),\qquad q\in[0,1],
 \]
-gdzie \(q\) jest nieznanym odsetkiem powrotów wśród nierozstrzygniętych epizodów. W symulacji można zweryfikować pełny zrealizowany odsetek przez odtworzenie latentnych czasów według tych samych deterministycznych strumieni, co wykonano dla S03--S06. Nie używano wartości latentnych do estymacji na obserwowanych danych. W 8000 z 8000 replikacji granice zawierały pełny zrealizowany odsetek; ponadto 2000/2000 granic S06 odtworzyło wcześniejsze checkpointy dokładnie. Nie jest to pokrycie populacyjnego CIF. W S06 udział prób, w których granice zawierały prawdziwy populacyjny CIF, wynosił 0,633 przy \(N=200\) oraz 0,835 przy \(N=500\). Różnica pozwala odróżnić identyfikowalność na poziomie zrealizowanej próby od niepewności losowania.
+where \(q\) is the unknown proportion of recoveries among unresolved episodes. In simulation, the full realized proportion can be verified by replaying latent times using the same deterministic streams, which was performed for S03--S06. Latent values were not used for estimation from observed data. In 8000 of 8000 replications, bounds contained the full realized proportion; additionally 2000/2000 S06 bounds reproduced previous checkpoints exactly. This is not population CIF coverage. In S06, the proportion of samples in which bounds contained the true population CIF was 0.633 at \(N=200\) and 0.835 at \(N=500\). This difference separates identifiability at the realized sample level from sampling uncertainty.
 
 \begin{table}[htbp]
 \centering
-\caption{Średnie granice horyzontowe i wyniki analizy założeń o \(q\), \(N=500\).}
+\caption{Mean horizon bounds and sensitivity analysis results under assumptions about \(q\), \(N=500\).}
 \begin{tabular}{lrrrrrr}
 \toprule
-Scen. & \(L\) & \(q=0{,}25\) & \(q=0{,}5\) & \(q=0{,}75\) & \(U\) & Pełny odsetek\\
+Scenario & \(L\) & \(q=0.25\) & \(q=0.5\) & \(q=0.75\) & \(U\) & Full proportion\\
 \midrule
-S03 & 0,467 & 0,500 & 0,533 & 0,566 & 0,598 & 0,519\\
-S04 & 0,448 & 0,500 & 0,552 & 0,603 & 0,655 & 0,520\\
-S05 & 0,447 & 0,500 & 0,552 & 0,604 & 0,656 & 0,519\\
-S06 & 0,482 & 0,498 & 0,514 & 0,530 & 0,546 & 0,519\\
+S03 & 0.467 & 0.500 & 0.533 & 0.566 & 0.598 & 0.519\\
+S04 & 0.448 & 0.500 & 0.552 & 0.603 & 0.655 & 0.520\\
+S05 & 0.447 & 0.500 & 0.552 & 0.604 & 0.656 & 0.519\\
+S06 & 0.482 & 0.498 & 0.514 & 0.530 & 0.546 & 0.519\\
 \bottomrule
 \end{tabular}
 \end{table}
-Przy ukrytej kowariacie (S05) średnia szerokość granic wyniosła 0,209, a dla S06 0,064. Zwiększenie liczebności nie usuwa nierozstrzygniętych wyników, jeśli mechanizm obserwacji pozostaje niezmienny. Parametr \(q\) nie jest identyfikowalny z samych zaobserwowanych danych; jego wartości w tabeli są wyłącznie analizą wrażliwości, nie imputacją wyniku ani prawdopodobieństwem klinicznym. Odtworzone latentne udziały odpowiednio 0,343 i 0,572 wśród epizodów nierozstrzygniętych w S05 i S06 służą kontroli generatora, nie doborowi założenia w danych empirycznych.
+With a latent covariate (S05), mean bound width was 0.209, and for S06 it was 0.064. Increasing sample size does not remove unresolved outcomes if the observation mechanism remains unchanged. Parameter \(q\) is not identifiable from observed data alone; values in the table are sensitivity assumptions rather than outcome imputations or clinical probabilities. Reconstructed latent proportions of 0.343 and 0.572 among unresolved episodes in S05 and S06, respectively, serve generator checks rather than assumption selection in empirical data.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Mechanizm modelowano jako niezależne wykładnicze czasy ryzyk warunkowo względem prostego stanu binarnego. Model IPCW był zgodny z mechanizmem generatora, a nie zweryfikowany dla rzeczywistych danych. Nie modelowano zależności między epizodami jednej osoby, błędów klasyfikacji recovery, ograniczeń urządzenia ani efektów interwencji. W przyszłej analizie powtarzanych epizodów należy zachować struktury uczestników i przeliczać wagi na poziomie właściwych jednostek; stan obserwacji i typ zdarzenia nie są wymienne. Rozróżnienie punktów końcowych pozostaje warunkiem interpretacji: CIF dla faktycznego powrotu przed porzuceniem, netto-risk dla odmiennych założeń, granice przy nieidentyfikowalności. Wyniki nie potwierdzają znaczenia klinicznego horyzontu 30 s.
+The mechanism used independent exponential event times conditional on a simple binary state. The IPCW model matched the generating mechanism rather than having been verified for actual data. Within-person episode dependence, recovery classification errors, device constraints and intervention effects were not modeled. Future analyses of repeated episodes must retain participant structures and recalculate weights at the appropriate unit level; observation status and event type are not interchangeable. Distinguishing endpoints remains essential to interpretation: CIF for actual recovery before abandonment, net risk under different assumptions, and bounds under nonidentifiability. The results do not establish clinical significance of the 30 s horizon.
 
-\section{Wnioski}
+\section{Conclusions}
 
-W kanonicznej siatce syntetycznej AJ miał mniejsze bezwzględne obciążenie względem CIF niż 1-KM przy konkurencji. Uwzględnienie obserwowanej kowariaty w dobrze określonym modelu IPCW ograniczało błąd zależnej utraty. Przy nieobserwowanych czynnikach i niepełnym czasie należy raportować granice i jawne założenia zamiast pozornej dokładności.
+In the canonical synthetic grid, AJ had lower absolute bias against CIF than 1-KM in the presence of competing risks. Including the observed covariate in a correctly specified IPCW model reduced bias from dependent loss. With unobserved factors and incomplete time information, report bounds and explicit assumptions rather than apparent precision.
 
-\printbibliography[title={Bibliografia}]
+\printbibliography[title={References}]
 \end{document}

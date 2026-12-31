@@ -8,132 +8,134 @@
   \usepackage{fontspec}
   \setmainfont{Latin Modern Roman}
 \fi
-\usepackage[polish]{babel}
+\usepackage[american]{babel}
 \usepackage{csquotes}
 \usepackage{amsmath,amssymb}
 \usepackage[margin=25mm]{geometry}
 \usepackage[backend=biber,style=apa]{biblatex}
-\DeclareLanguageMapping{polish}{american-apa}
+\DeclareLanguageMapping{american}{american-apa}
 \addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
-\title{Selektywna utrata danych a zgodność pomiaru czasu powrotu do celu: analiza syntetyczna}
+\title{Selective data loss and agreement in measurements of time to goal resumption: a synthetic analysis}
 \author{Mateusz Pomianek\\
-\small Katedra Informatyki i Automatyki, Politechnika Rzeszowska\\
-\small \texttt{m.pomianek@prz.edu.pl}}
+\small Department of Computer and Control Engineering,\\
+\small Rzeszów University of Technology, Rzeszów, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Przedmiotem pracy była zgodność równoczesnych pomiarów czasu powrotu do celu przy niepełnej telemetrii. Porównano estymand warunkowy, obliczany na dostępnych parach, z estymandem pełnego śladu w kontrolowanych danych syntetycznych. Wyznaczono granice częściowej identyfikacji mediany i udziału zgodnych par, przy zachowaniu równych wag bloków. W kontrprzykładzie utrata 8\% pomiarów rozbieżnych dała obserwowany kontrast median równy 0 ms, mimo kontrastu pełnego śladu wynoszącego 1000 ms. W innym przypadku zgodność warunkowa wyniosła 1, choć zgodność pełnego śladu wynosiła 0,92. W wyczerpującej enumeracji 476 konfiguracji liczebności i maskowania, nawet pojedyncza utrata w bloku 25 epizodów mogła ukryć różnicę median. Wykazano też, że odbiór całego niezależnego bloku technicznego i uśredniony udział zgodnych epizodów wymagają odrębnych reguł precyzji. Wyniki uzasadniają jawne raportowanie mianowników, granic identyfikacji i założeń o brakach danych. Nie stanowią walidacji fizycznej urządzeń, pomiaru klinicznego ani oszacowania częstości braków w rzeczywistych zastosowaniach.
+This study examined agreement between simultaneous measurements of time to goal resumption under incomplete telemetry. A conditional estimand based on available pairs was compared with a full-trace estimand using controlled synthetic data. Partial-identification bounds were determined for the median and the proportion of agreeing pairs, with equal block weights retained. In a counterexample, loss of 8\% of discrepant measurements yielded an observed median contrast of 0 ms despite a full-trace contrast of 1000 ms. In another case, conditional agreement was 1 although full-trace agreement was 0.92. In an exhaustive enumeration of 476 count and masking configurations, even a single loss in a block of 25 episodes could conceal a median difference. It was also shown that acceptance of an entire independent technical block and the averaged proportion of agreeing episodes require distinct precision rules. The results support explicit reporting of denominators, identification bounds and missing-data assumptions. They do not constitute physical device validation, clinical measurement or estimation of missingness rates in real-world applications.
 \end{abstract}
 
-\noindent\textbf{Słowa kluczowe:} zgodność pomiarów; braki danych; częściowa identyfikacja; telemetria; czas powrotu do celu; walidacja techniczna.
+\noindent\textbf{Keywords:} measurement agreement; missing data; partial identification; telemetry; time to goal resumption; technical validation.
 
-\section{Wprowadzenie}
-Ocena zgodności dwóch metod pomiarowych wymaga rozdzielenia ich rozbieżności od korelacji wyników. Duża korelacja nie oznacza małych różnic bezwzględnych między metodami \parencite{source1}. Przy powtarzanych pomiarach u tej samej osoby dodatkowego znaczenia nabiera zależność wyników w obrębie uczestnika \parencite{bland2007}. W pomiarach ekologicznych kontekst obserwacji może wpływać zarówno na zachowanie człowieka, jak i na dostępność oraz jakość rejestracji \parencite{source2}. Dlatego zgodność oszacowana na parach z kompletną telemetrią nie musi odpowiadać zgodności w zaplanowanym zbiorze epizodów.
+\section{Introduction}
+Assessing agreement between two measurement methods requires separating their discrepancy from correlation between results. High correlation does not imply small absolute differences between methods \parencite{source1}. With repeated measurements of the same individual, within-participant dependence also becomes important \parencite{bland2007}. In ecological assessment, observation context can influence both human behavior and recording availability and quality \parencite{source2}. Consequently, agreement estimated from pairs with complete telemetry need not reflect agreement in the planned episode set.
 
-Rozważanym przykładem jest czas powrotu do celu (\textit{recovery}), rozumiany operacyjnie jako czas od rozpoczęcia monitorowania do pierwszego wejścia w sekwencję stabilnego powrotu potwierdzoną retrospektywnie przez kolejne aktualizacje. Dwa urządzenia lub tory pomiarowe mogą różnić się nie tylko opóźnieniem i rozdzielczością czasową, ale również tym, które epizody udaje się poprawnie zarejestrować. Celem pracy było wykazanie na w pełni kontrolowanych przykładach, jak selektywna utrata danych wpływa na ocenę zgodności oraz jakie ograniczenia tej oceny dają się wyznaczyć bez zakładania losowości braków. Wkład dotyczy procedury pomiarowo-analitycznej i rozróżnienia estymandów, a nie deklarowania nowej metody klinicznej ani pierwszeństwa w analizie zgodności.
+The example considered is time to goal resumption (\textit{recovery}), operationally defined as the time from monitoring onset until the first entry into a stable resumption sequence confirmed retrospectively by subsequent updates. Two devices or measurement channels may differ not only in delay and temporal resolution but also in which episodes are successfully recorded. The study aimed to demonstrate through fully controlled examples how selective data loss affects agreement assessment and which limitations of this assessment can be bounded without assuming random missingness. The contribution concerns measurement and analysis procedures and distinguishing estimands, rather than claiming a new clinical method or priority in agreement analysis.
 
-\section{Definicja wyniku i estymandy}
-\subsection{Synchronizacja i kwalifikacja par}
-Dla obu torów A i B przyjęto ten sam epizod, wspólną skalę czasu oraz jednakową definicję stabilnego powrotu. W syntetycznej procedurze replay wykorzystano horyzont 20000 ms, aktualizacje co 1000 ms i trzy kolejne kwalifikujące aktualizacje; najpóźniejszy potwierdzalny moment wejścia wyniósł 18000 ms. Czas wejścia i czas jego potwierdzenia to odrębne wyniki. Tych samych definicji należy używać niezależnie od częstotliwości próbkowania danych źródłowych. W rzeczywistej aparaturze wspólną skalę czasu trzeba zweryfikować niezależnie od obliczanych czasów powrotu; zgodność pomiarów A i B nie oznacza ich trafności względem fizycznego ani klinicznego wzorca.
+\section{Outcome definition and estimands}
+\subsection{Synchronization and pair qualification}
+Both channels A and B used the same episode, common time scale and identical definition of stable resumption. The synthetic replay procedure used a 20000 ms horizon, updates every 1000 ms and three consecutive qualifying updates; the latest confirmable entry time was 18000 ms. Entry time and confirmation time are distinct outcomes. The same definitions should be used regardless of the sampling frequency of the source data. In actual equipment, the common time scale must be verified independently of computed resumption times; agreement between A and B does not establish accuracy against a physical or clinical reference.
 
-Dla ważnej pary w bloku osoby $i$, epizodzie $j$ i kontekście $c$ oznaczono różnicę $d_{ijc}=T_{B,ijc}-T_{A,ijc}$ oraz $a_{ijc}=|d_{ijc}|$. Kontekst $c=0$ odpowiadał warunkowi referencyjnemu, a $c=1$ warunkowi z potencjalnie odmiennym działaniem toru B. Oznaczenia te nie stanowią dowodu rzeczywistego wpływu mobilności lub rozproszenia.
+For a valid pair in person block $i$, episode $j$ and context $c$, the difference was denoted $d_{ijc}=T_{B,ijc}-T_{A,ijc}$ and $a_{ijc}=|d_{ijc}|$. Context $c=0$ represented the reference condition, and $c=1$ the condition with potentially different operation of channel B. These labels do not establish an actual effect of mobility or distraction.
 
-\subsection{Estymand warunkowy i pełnego śladu}
-Niech $n$ oznacza liczbę bloków, a $m_{ic}$ liczbę ważnych par w bloku $i$ w kontekście $c$. Przy równych wagach bloków i równym rozdziale wagi wewnątrz bloków ważona dystrybuanta empiryczna ma postać
+\subsection{Conditional and full-trace estimands}
+Let $n$ denote the number of blocks and $m_{ic}$ the number of valid pairs in block $i$ and context $c$. With equal block weights and equal weighting within blocks, the weighted empirical distribution function is
 \[
  F_{w,c}(x)=\frac{1}{n}\sum_{i=1}^{n}\frac{1}{m_{ic}}
                \sum_{j=1}^{m_{ic}}\mathbf{1}(a_{ijc}\leq x).
 \]
-Przyjęto kwantyl jako odwrotność tej dystrybuanty,
+The quantile was defined as the inverse of this distribution function:
 \[
- M_c = \inf\{x:F_{w,c}(x)\geq 0{,}5\},\qquad D=M_1-M_0.
+ M_c = \inf\{x:F_{w,c}(x)\geq 0.5\},\qquad D=M_1-M_0.
 \]
-Estymand warunkowy $D$ odnosi się do wspólnej populacji bloków mających co najmniej jedną ważną obserwowaną parę w obu kontekstach. Nie jest różnicą marginalnych median czasów A i B, ani medianą indywidualnych kontrastów. Udział par zgodnych w roboczym marginesie $e$ ma postać $P_c=F_{w,c}(e)$. W eksperymencie przyjęto $e=500$ ms, a przykładowy margines zmiany mediany 250 ms. Są to wartości ilustracyjne, a nie zatwierdzone progi kliniczne lub metrologiczne.
+The conditional estimand $D$ refers to the common population of blocks with at least one valid observed pair in both contexts. It is neither the difference between marginal medians of times A and B nor the median of individual contrasts. The proportion of pairs agreeing within the working margin $e$ is $P_c=F_{w,c}(e)$. The experiment used $e=500$ ms and an illustrative median-change margin of 250 ms. These are illustrative values rather than approved clinical or metrological thresholds.
 
-Na potrzeby analizy selekcji zdefiniowano odrębny skończony estymand $D^*$ dla kompletnego śladu w kontrolowanym generatorze, w którym każde docelowe zdarzenie posiadało dwie potencjalnie obserwowane wartości przed zamaskowaniem. Ten hipotetyczny zbiór znano w symulacji z konstrukcji eksperymentu. Nie obejmował on prawidłowo cenzorowanych epizodów, przerw bezpieczeństwa ani nieustalonych stanów empirycznych.
+For selection analysis, a separate finite estimand $D^*$ was defined for the complete trace in a controlled generator in which each target event had two potentially observable values before masking. This hypothetical dataset was known by construction in the simulation. It did not include correctly censored episodes, safety interruptions or undetermined empirical states.
 
-\section{Częściowa identyfikacja przy brakach danych}
-Niech $a_{ijc}\in[l_{ijc},u_{ijc}]$ oznacza dopuszczalny przedział bezwzględnej rozbieżności pary. Dla par obserwowanych $l=u=a$, dla par zamaskowanych granice wyznaczono ze znanej wartości A i zakresu potencjalnych wartości B. W obliczeniach pełnego śladu wagi określono względem stałego zbioru docelowych epizodów, a nie liczby dostępnych par. Monotoniczność ważonej mediany względem każdej składowej daje
+\section{Partial identification under missing data}
+Let $a_{ijc}\in[l_{ijc},u_{ijc}]$ denote the admissible interval of a pair's absolute discrepancy. For observed pairs $l=u=a$; for masked pairs, bounds were determined from the known A value and range of potential B values. Full-trace calculations used weights defined relative to a fixed target set of episodes rather than the number of available pairs. Monotonicity of the weighted median in each component yields
 \begin{align}
  M_c^*&\in[Q_{0.5,w}(l_c),Q_{0.5,w}(u_c)]
  =[M_c^-,M_c^+],\\
  D^*&\in[M_1^- - M_0^+,M_1^+-M_0^-].
 \end{align}
-Dla pełnośladowego udziału zgodnych par dolną granicę wyznacza ważony udział $u_{ijc}\leq e$, a górną udział $l_{ijc}\leq e$. Granice są osiągalne przy dopuszczeniu odpowiednich uzupełnień skrajnych we wszystkich brakujących parach bez dalszych ograniczeń. Nie są przedziałami ufności i nie uwzględniają niepewności próbkowania. Nie wymagają założenia losowości utrat, lecz wymagają uzasadnionego zbioru docelowego i uzasadnionych granic wartości. W rzeczywistym badaniu status brakującego pomiaru (na przykład potencjalna obserwacja czy cenzorowanie) może być nieznany; nie wolno wówczas bezwarunkowo przenosić tej identyfikacji na wszystkie epizody.
+For the full-trace proportion of agreeing pairs, the lower bound is the weighted proportion satisfying $u_{ijc}\leq e$ and the upper bound is the proportion satisfying $l_{ijc}\leq e$. The bounds are attainable under appropriate extreme completions of all missing pairs without further restrictions. They are not confidence intervals and do not account for sampling uncertainty. They do not require assuming randomness of data loss, but do require a justified target set and justified value bounds. In an actual study, the status of a missing measurement (for example, potentially observable or censored) may be unknown; this identification cannot then be transferred unconditionally to all episodes.
 
-\section{Eksperyment syntetyczny}
-\subsection{Konstrukcja kontrprzykładów}
-W czterech deterministycznych przypadkach wykorzystano 20 syntetycznych bloków po 25 epizodów w każdym kontekście. Oznacza to 500 epizodów na kontekst, nie próbę 500 uczestników. A wskazywał wejście w czasie 5000 ms, B w czasie 5000 albo 6000 ms; oba czasy mogły zostać potwierdzone we wspólnym horyzoncie po kolejnych dwóch odstępach aktualizacji. Kontekst referencyjny miał zawsze rozbieżność 0 ms. W przypadku częstych rozbieżności 13 z 25 par na blok miało opóźnienie B o 1000 ms, a w przypadku rzadkich rozbieżności były to dwie pary. Maskowano dwa wybrane pomiary B w każdym bloku. Dopuszczalny zakres wejścia B wynosił 1000--18000 ms, co przy A=5000 ms ograniczało maksymalną różnicę bezwzględną do 13000 ms.
+\section{Synthetic experiment}
+\subsection{Construction of counterexamples}
+Four deterministic cases used 20 synthetic blocks of 25 episodes in each context. This represents 500 episodes per context, not a sample of 500 participants. A indicated entry at 5000 ms, and B at either 5000 or 6000 ms; both times could be confirmed within the common horizon after two subsequent update intervals. The reference context always had a discrepancy of 0 ms. In the frequent-discrepancy case, 13 of 25 pairs per block had a B delay of 1000 ms; in the rare-discrepancy case, there were two such pairs. Two selected B measurements were masked in each block. The admissible B entry range was 1000--18000 ms, which at A=5000 ms bounded the maximum absolute discrepancy at 13000 ms.
 
 \begin{table}[htbp]
 \centering
-\caption{Syntetyczne kontrprzykłady: kontrast median w ms oraz udział zgodnych par w marginesie 500 ms.}
+\caption{Synthetic counterexamples: median contrast in ms and proportion of pairs agreeing within a 500 ms margin.}
 \small
 \begin{tabular}{lrrrr}
 \hline
-Maskowanie & Dostępność & $D^*$ & $D$ & Pełna/warunkowa zgodność \\
+Masking & Availability & $D^*$ & $D$ & Full/conditional agreement \\
 \hline
-Brak & 1,00 & 1000 & 1000 & 0,48/0,48 \\
-Dwie rozbieżne & 0,92 & 1000 & 0 & 0,48/0,522 \\
-Dwie zgodne & 0,92 & 1000 & 1000 & 0,48/0,435 \\
-Rzadkie, maskowane & 0,92 & 0 & 0 & 0,92/1,00 \\
+None & 1.00 & 1000 & 1000 & 0.48/0.48 \\
+Two discrepant & 0.92 & 1000 & 0 & 0.48/0.522 \\
+Two agreeing & 0.92 & 1000 & 1000 & 0.48/0.435 \\
+Rare, masked & 0.92 & 0 & 0 & 0.92/1.00 \\
 \hline
 \end{tabular}
 \label{tab:cases}
 \end{table}
 
-Przy zamaskowaniu dwóch rozbieżnych par (tab.~\ref{tab:cases}) granice $D^*$ wynosiły $[0,1000]$ ms, a granice udziału $[0{,}48;0{,}56]$. Gdy maskowano pary zgodne, mediana była identyfikowalna w wartości 1000 ms, a udział mieścił się w $[0{,}40;0{,}48]$. W ostatnim przypadku mediana nie wykazywała pogorszenia, a wszystkie dostępne pary spełniały margines. Udział pełnego śladu pozostawał jednak w przedziale $[0{,}92;1]$; spełnienie progu 0,95 nie było identyfikowalne. W każdym maskowanym scenariuszu dostępność dwóch ważnych statusów wyniosła 92\%, a rozbieżność obserwowany/cenzorowany 0\%. Identyczne wartości tych dwóch wskaźników nie rozstrzygały wpływu braków.
+When two discrepant pairs were masked (Table~\ref{tab:cases}), the bounds for $D^*$ were $[0,1000]$ ms, and the proportion bounds were $[0.48;0.56]$. When agreeing pairs were masked, the median was identifiable at 1000 ms, and the proportion lay within $[0.40;0.48]$. In the final case, the median did not indicate deterioration and all available pairs met the margin. The full-trace proportion nevertheless remained within $[0.92;1]$; compliance with the 0.95 threshold was not identifiable. In every masked scenario, availability of two valid statuses was 92\%, and observed/censored status discrepancy was 0\%. Identical values of these two indicators did not determine the effect of missingness.
 
-\subsection{Wyczerpująca enumeracja maskowania}
-Wyliczono wszystkie odrębne konfiguracje liczebności w blokach 25 epizodów, aby ocenić zakres wcześniejszych kontrprzykładów. Liczba pełnośladowych rozbieżności 1000 ms wynosiła $d=0,\dots,25$, liczba zamaskowanych epizodów $m=0,\dots,5$, a liczba zamaskowanych rozbieżności spełniała
+\subsection{Exhaustive enumeration of masking}
+All distinct count configurations in blocks of 25 episodes were enumerated to assess the scope of the preceding counterexamples. The number of full-trace discrepancies of 1000 ms was $d=0,\dots,25$, the number of masked episodes was $m=0,\dots,5$, and the number of masked discrepant pairs satisfied
 \[
  \max(0,m-(25-d))\leq x\leq\min(m,d).
 \]
-Dla każdej konfiguracji porównano prawdziwą i obserwowaną medianę, prawdziwy i warunkowy udział w marginesie oraz granice częściowej identyfikacji. Nie nadawano konfiguracjom wag probabilistycznych: jest to enumeracja skończonych liczebności, nie szacowanie częstości występowania błędu w populacji.
+For every configuration, the true and observed median, true and conditional proportion within the margin, and partial-identification bounds were compared. No probability weights were assigned to configurations: this is enumeration of finite counts, not estimation of population error frequency.
 
 \begin{table}[htbp]
 \centering
-\caption{Wyniki 476 odrębnych konfiguracji liczebności. Ukrycie oznacza $D^*=1000$ ms i $D=0$, zawyżenie odwrotną sytuację. Fałszywy próg oznacza warunkowy udział co najmniej 0,95 mimo pełnośladowego udziału poniżej 0,95.}
+\caption{Results for 476 distinct count configurations. Concealment means $D^*=1000$ ms and $D=0$, overstatement the reverse. False threshold denotes a conditional proportion of at least 0.95 despite a full-trace proportion below 0.95.}
 \small
 \begin{tabular}{rrrrrr}
 \hline
-$m$ & Dostępność & Konfiguracje & Ukrycie & Zawyżenie & Fałszywy próg \\
+$m$ & Availability & Cases & Concealment & Overstatement & False threshold \\
 \hline
-0 & 1,00 & 26 & 0 & 0 & 0 \\
-1 & 0,96 & 50 & 1 & 0 & 1 \\
-2 & 0,92 & 72 & 1 & 1 & 3 \\
-3 & 0,88 & 92 & 3 & 1 & 5 \\
-4 & 0,84 & 110 & 3 & 3 & 7 \\
-5 & 0,80 & 126 & 6 & 3 & 9 \\
+0 & 1.00 & 26 & 0 & 0 & 0 \\
+1 & 0.96 & 50 & 1 & 0 & 1 \\
+2 & 0.92 & 72 & 1 & 1 & 3 \\
+3 & 0.88 & 92 & 3 & 1 & 5 \\
+4 & 0.84 & 110 & 3 & 3 & 7 \\
+5 & 0.80 & 126 & 6 & 3 & 9 \\
 \hline
 \end{tabular}
 \label{tab:grid}
 \end{table}
 
-Spośród 148 konfiguracji z dostępnością co najmniej 90\% dwie ukrywały rzeczywisty kontrast median, jedna go zawyżała, a cztery dawały warunkowy udział zgodnych par co najmniej 0,95 mimo pełnośladowego udziału poniżej tego poziomu. W ośmiu konfiguracjach mediana pełnego śladu nie była jednoznacznie identyfikowalna z dostępnych wartości i ograniczeń pomiaru. Już utrata pojedynczego epizodu (4\% bloku) mogła ukryć zmianę o 1000 ms. Wszystkie 476 wartości generowanej prawdy mieściły się w odpowiednich granicach zarówno dla mediany, jak i dla udziału. Nie oznacza to, że pełna procedura kwalifikacji zaakceptowałaby stabilność w tych przypadkach: oceniała ona dodatkowo bezwzględną zgodność, niepewność i degenerację bootstrapu. Ocena przekroczenia progu w tab.~\ref{tab:grid} dotyczyła estymaty punktowej, nie decyzji opartej na przedziale ufności.
+Of 148 configurations with availability of at least 90\%, two concealed the actual median contrast, one overstated it, and four produced a conditional proportion of agreement of at least 0.95 despite full-trace agreement below this level. In eight configurations, the full-trace median was not uniquely identifiable from available values and measurement constraints. Loss of just one episode (4\% of a block) could conceal a 1000 ms change. All 476 generated truth values lay within the relevant bounds for both median and proportion. This does not imply that the complete qualification procedure would accept stability in these cases: it also evaluated absolute agreement, uncertainty and bootstrap degeneracy. Threshold crossing in Table~\ref{tab:grid} concerned a point estimate rather than a confidence-interval-based decision.
 
-\subsection{Weryfikacja obliczeń}
-Kod deterministyczny wykorzystał ważone kwantyle z istniejącej procedury replay. Granice monotoniczne sprawdzono również przez pełną enumerację małego przykładu z nierówną liczbą epizodów w blokach. Odtworzenie raportu JSON było identyczne bajtowo, a wszystkie 11 wcześniejszych testów replay i cztery dodatkowe testy regresji granic przeszły, obejmując parowanie, zegary, luki, mianowniki, statusy i nierozstrzygającą sytuację przy zdegenerowanym bootstrapie. Nie badano rozkładu czasów rzeczywistych, mocy badania ani fizycznej dokładności aparatury.
+\subsection{Verification of computations}
+The deterministic code used weighted quantiles from the existing replay procedure. Monotonic bounds were also checked through full enumeration of a small example with unequal episode counts across blocks. Replay of the JSON report was byte-identical, and all 11 preceding replay tests and four additional bound-regression tests passed, covering pairing, clocks, gaps, denominators, statuses and an inconclusive case with a degenerate bootstrap. Actual time distributions, study power and physical equipment accuracy were not examined.
 
-\section{Rozróżnienie kwalifikacji systemu i badania ludzi}
-Dla estymatora udziału zgodnych par uśrednianego po niezależnych uczestnikach w $[0,1]$ w planie bazowym przyjęto konserwatywny 95\% przedział oparty na nierówności Hoeffdinga \parencite{hoeffding1963} o promieniu $\sqrt{\log(40)/(2n)}$. Nawet przy samych sukcesach jego dolna granica osiąga 0,95 dopiero dla $n\geq738$. Inny wynik można zdefiniować w osobnej kwalifikacji technicznej: niezależny blok prób z wcześniej określonej dystrybucji przypadków testowych jest sukcesem tylko wtedy, gdy wszystkie zaplanowane epizody ukończono, mają ważne statusy i mieszczą się w tolerancji. Przy samych sukcesach prawdopodobieństwo tego wyniku wynosi $p^n$. Odwrócenie testu dwumianowego \parencite{clopper1934} daje dokładną jednostronną dolną granicę 95\% równą $0{,}05^{1/n}$. Dla progu 0,95 potrzeba co najmniej 59 niezależnych bloków bez niepowodzenia; przy 58 granica wyniosła 0,94966, przy 59 -- 0,95049.
+\section{Distinguishing system qualification from human studies}
+For an estimator of agreement proportion averaged across independent participants in $[0,1]$, the baseline plan adopted a conservative 95\% interval based on Hoeffding's inequality \parencite{hoeffding1963}, with radius $\sqrt{\log(40)/(2n)}$. Even with all successes, its lower bound reaches 0.95 only at $n\geq738$. A different outcome can be defined in separate technical qualification: an independent block of trials from a previously defined distribution of test cases succeeds only if all scheduled episodes are completed, have valid statuses, and fall within tolerance. The probability of all successes is $p^n$. Inverting the binomial test \parencite{clopper1934} gives the exact one-sided 95\% lower bound $0.05^{1/n}$. At least 59 independent blocks without failure are necessary for the 0.95 threshold; at 58 the bound was 0.94966, and at 59 it was 0.95049.
 
-Jest to inny estymand, inny rodzaj jednostki i inny rodzaj przedziału. Nie wolno zastępować nim ogólnego udziału epizodów uśrednianego po uczestnikach. Liczba 59 nie jest kwalifikacją sprzętu, planem liczebności badania ludzi ani automatycznym zamiennikiem wcześniejszej bramki. Użyteczność tej reguły zależy od rzeczywiście niezależnych bloków, ustalonej dystrybucji przypadków oraz uprzednio określonego binarnego kryterium odbioru.
+This is a different estimand, unit type and interval type. It cannot replace the overall episode-agreement proportion averaged across participants. The number 59 does not constitute hardware qualification, a human-study sample size plan or automatic replacement of an earlier criterion. Usefulness of this rule depends on genuinely independent blocks, a fixed distribution of cases and a prespecified binary acceptance criterion.
 
-\section{Dyskusja}
-Selektywna utrata pomiarów może zmienić estymand warunkowy mimo niewielkiego odsetka braków i pozornie wysokiej dostępności. W szczególności mediana, będąca kwantylem odpornym na wartości skrajne, nie jest odporna na usunięcie obserwacji w pobliżu miejsca przecięcia dystrybuanty z poziomem 0,5. Nie wynika z tego, że mediana jest nieodpowiednią miarą zgodności. Wynika natomiast, że trzeba określić zbiór, na którym jest obliczana.
+\section{Discussion}
+Selective measurement loss may alter the conditional estimand despite a small missingness rate and apparently high availability. In particular, the median, a quantile robust to extreme values, is not robust to deleting observations near the intersection of the cumulative distribution function with level 0.5. This does not imply that the median is an inappropriate measure of agreement. Instead, the set over which it is computed must be specified.
 
-W praktyce celowe jest równoległe raportowanie rozkładu podpisanych różnic, warunkowej mediany i udziału zgodności, pełnych mianowników oraz dostępności i zgodności statusów. Jeżeli znane są wiarygodne ograniczenia brakujących wartości, granice pełnośladowe stanowią osobną analizę wrażliwości, a ich szerokość obrazuje ograniczoną identyfikowalność. Brak lub nieważność pomiaru, prawidłowe cenzorowanie oraz przerwanie bezpieczeństwa muszą pozostać odrębnymi statusami. Nie należy imputować czasu cenzorowanego wartościami horyzontu.
+In practice, it is useful to report the distribution of signed differences, conditional median and agreement proportion, full denominators, availability and status agreement in parallel. When credible bounds on missing values are known, full-trace bounds provide a distinct sensitivity analysis, and their width illustrates limited identifiability. Missing or invalid measurement, proper censoring and safety interruption must remain distinct statuses. Censored times should not be imputed using horizon values.
 
-Wyniki enumeracji wykorzystują dwie możliwe pełnośladowe rozbieżności, identyczną budowę bloków i jawny mechanizm maskowania. Nie dowodzą, że utraty danych w konkretnym urządzeniu są selektywne. Nie oceniono nieskończonej populacji śladów, błędu fizycznej synchronizacji ani występowania zdarzeń w warunkach mobilnych. W rzeczywistym badaniu potrzebna jest niezależna kwalifikacja urządzeń, projekt pomiarów równoczesnych i uzasadnienie granic dopuszczalnej rozbieżności. Hipoteza o wzroście rozbieżności w kontekście mobilnym z rozproszeniami pozostaje nieweryfikowana; bieżąca analiza opisuje zachowanie procedury, nie ludzi ani urządzeń.
+Enumeration results use two possible full-trace discrepancies, identical block construction and an explicit masking mechanism. They do not demonstrate that data losses in a particular device are selective. An infinite population of traces, physical synchronization error and event occurrence under mobile conditions were not assessed. An actual study requires independent device qualification, a design for concurrent measurements and justification of admissible discrepancy bounds. The hypothesis of increased discrepancy in a mobile context with distractions remains unverified; the current analysis describes the behavior of the procedure rather than people or devices.
 
-\section{Wnioski}
-Zgodności warunkowej na dostępnych parach nie należy utożsamiać ze zgodnością pełnego śladu. Selektywne braki mogą ukryć zmianę mediany oraz zawyżyć udział par zgodnych z marginesem; analiza granic częściowej identyfikacji pomaga ujawnić te ograniczenia. Binarna kwalifikacja całego bloku może stanowić odrębne narzędzie odbioru technicznego, bez automatycznego zastępowania oceny uczestników ani walidacji aparatury.
+\section{Conclusions}
+Conditional agreement on available pairs should not be equated with full-trace agreement. Selective missingness can conceal median changes and overstate the proportion of pairs within a margin; partial-identification bounds help expose these limitations. Binary qualification of an entire block may provide a separate technical acceptance tool without automatically replacing participant assessment or equipment validation.
 
-\section*{Dostępność kodu i danych}
-Wykorzystano wyłącznie skonstruowane dane syntetyczne. Kod replay, skrypt enumeracji, konfiguracja i zagregowany raport JSON znajdują się w repozytorium badawczym \parencite{p09code}. Nie przeprowadzano akwizycji danych osobowych, walidacji klinicznej ani kwalifikacji fizycznej.
+\section*{Code and data availability}
+Only constructed synthetic data were used. Replay code, enumeration script, configuration and aggregated JSON report are available in the research repository \parencite{p09code}. No personal data acquisition, clinical validation or physical qualification was performed.
 
-\printbibliography[title={Bibliografia}]
+\printbibliography[title={References}]
 \end{document}

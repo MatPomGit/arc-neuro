@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[american]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -15,104 +15,108 @@
 
 \usepackage[hidelinks]{hyperref}
 \usepackage[backend=biber,style=apa]{biblatex}
-\DeclareLanguageMapping{polish}{american-apa}
+\DeclareLanguageMapping{american}{american-apa}
 \addbibresource{references.bib}
 
-\title{Kinematyka dłoni jako wskaźnik wymagań poznawczych ponad intensywność ruchu}
+\title{Hand kinematics as an indicator of cognitive demands beyond movement intensity}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+\small Department of Computer and Control Engineering,\\
+\small Rzeszów University of Technology, Rzeszów, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 
-\date{Szkic naukowy, wersja 0.1.4, 2026-12-22}
+\date{Scientific draft, version 0.1.4, 2026-12-22}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Badanie ma ocenić, czy cechy kinematyczne dłoni poprawiają przewidywanie eksperymentalnie określonych wymagań poznawczych względem modelu opartego na podstawowych parametrach ruchu. Proponuje się powtarzane, randomizowane próby u 1--3 osób oraz walidację na odłożonych sesjach. Wyniki empiryczne nie są dostępne.
+The study aims to assess whether hand kinematic features improve prediction of experimentally defined cognitive demands relative to a model using basic movement parameters. Repeated randomized trials in 1--3 individuals and validation on held-out sessions are proposed. Empirical results are not available.
 \end{abstract}
 
-\section{Wprowadzenie}
-Dodatkowe wymagania poznawcze mogą pogarszać wykonanie ruchu bez analogicznego wpływu na adaptację wzrokowo-motoryczną \parencite{langsdorf2022}. W zadaniach wymagających podzielności uwagi obserwowano również zmianę synchronizacji głowy i ręki \parencite{lustig2023}. Nie wynika z tego, że kinematyka samej dłoni jest swoistą miarą obciążenia poznawczego. Przedmiotem pracy jest dodatkowa wartość predykcyjna ponad prostsze wyjaśnienia ruchowe.
+\section{Introduction}
+Additional cognitive demands may impair motor performance without an analogous effect on visuomotor adaptation \parencite{langsdorf2022}. Changes in head--hand coordination have also been observed in divided-attention tasks \parencite{lustig2023}. This does not imply that hand kinematics alone provide a specific measure of cognitive load. The study examines incremental predictive value beyond simpler explanations related to movement.
 
-\subsection{Znaczenie dotychczasowych badań dla projektu}
-W eksperymencie Langsdorf i współpracowników oddzielono pogorszenie bieżącego wykonania ruchu od adaptacji do transformacji wzrokowo-ruchowej. Wskazuje to, że cechy ruchu mogą reagować na wymagania dodatkowego zadania, ale ten związek zależy od operacjonalizacji. Nie dowodzi swoistości cech dłoni dla obciążenia poznawczego. W projekcie podstawowy model ruchowy ma stanowić punkt odniesienia dla oceny wartości dodatkowych cech.
+\subsection{Relevance of previous research}
+In the experiment of Langsdorf and colleagues, impaired ongoing motor performance was distinguished from adaptation to a visuomotor transformation. This suggests that movement characteristics may respond to demands of an additional task, but the association depends on operationalization. It does not demonstrate specificity of hand features for cognitive load. In this project, a basic movement model provides the reference for assessing additional features.
 
-\subsection{Mechanizmy kontroli motorycznej}
-W metodzie Cognitive Circles analizowano ruch palca kreślącego okręgi na tablecie podczas równoległego zadania poznawczego \parencite{mendez2025circles}. W autorskiej wersji pracy model wykorzystujący średnie cech ruchowych uzyskał trafność 75\% dla zadanej trudności na odłożonych osobach; bardziej złożone reprezentacje nie zwiększyły tej trafności w tym porównaniu. Wyniki różniły się między typami zadań. W proponowanym badaniu nie zakłada się wyższej trafności ani nowości klasyfikacji kinematycznej. Oceniany będzie warunkowy przyrost jakości predykcji ponad wspólny model kontrolujący parametry ruchu w odłożonych sesjach tej samej osoby. Jest to inny estymand niż trafność klasyfikacji na odłożonych osobach.
+\subsection{Motor control mechanisms}
+In the Cognitive Circles method, finger movements drawing circles on a tablet were analyzed during a concurrent cognitive task \parencite{mendez2025circles}. In the authors' version of the work, a model using mean movement features achieved 75\% accuracy for assigned difficulty in held-out individuals; more complex representations did not improve accuracy in that comparison. Results differed by task type. The proposed study assumes neither higher accuracy nor novelty of kinematic classification. Conditional incremental prediction quality will be evaluated beyond a common model controlling movement parameters in held-out sessions from the same person. This is a different estimand from classification accuracy in held-out individuals.
 
-Rozróżnienie między wymaganiami instrukcji, zasobami poznawczymi i wykonaniem motorycznym jest istotne dla interpretacji predyktora. Dodatkowe zadanie angażuje procesy aktualizacji informacji i utrzymania celu; wykonawca może jednak dostosować strategię, tempo lub priorytet czynności. To samo zachowanie motoryczne może zatem odpowiadać różnym stanom obciążenia. Model minimalizacji kwadratu trzeciej pochodnej położenia dłoni opisuje wybrane własności ruchów dowolnych \parencite{flash1985}; płynność zależy również od skali ruchu i sposobu jej obliczania \parencite{balasubramanian2015}. W projekcie dodatkowa informacja z kinematyki oznacza poprawę przewidywania przypisanej instrukcji po uwzględnieniu podstawowych parametrów ruchu, nie identyfikację procesów neuronalnych ani skalę obciążenia. Dane optyczne mogą nieść także informację o geometrii kamery, zasłonięciu dłoni i błędach rekonstrukcji, dlatego te wielkości traktuje się jako konkurencyjne wyjaśnienia.
+Distinguishing instructional demands, cognitive resources and motor performance matters for interpreting the predictor. An additional task engages information updating and goal maintenance, but a performer may adjust strategy, pace or activity priority. Consequently, identical motor behavior may correspond to different load states. A model minimizing squared third derivatives of hand position describes selected properties of voluntary movement \parencite{flash1985}; smoothness also depends on movement scale and how it is calculated \parencite{balasubramanian2015}. In this project, additional information from kinematics means improved prediction of assigned instruction after accounting for basic movement parameters, rather than identifying neural processes or providing a cognitive load scale. Optical data may also contain information about camera geometry, hand occlusion and reconstruction errors; these are treated as competing explanations.
 
-\section{Cel i pytania badawcze}
-Hipoteza robocza zakłada, że model rozszerzony o cechy kinematyczne osiągnie mniejszą stratę logarytmiczną niż model odniesienia na tych samych odłożonych próbach. Zmienna docelowa oznacza przypisaną instrukcję eksperymentalną, a nie ukryty stan poznawczy.
+\section{Aim and research questions}
+The working hypothesis is that a model extended with kinematic features will achieve lower logarithmic loss than the reference model on identical held-out trials. The target variable denotes the assigned experimental instruction rather than a latent cognitive state.
 
-\section{Materiał i metody}
-Przewiduje się randomizowane próby o dopasowanych wymaganiach ruchowych w powtarzanych sesjach u 1--3 osób. Kontrole obejmują długość trajektorii, prędkość, czas i liczbę gestów, dominację ręki, znajomość zadania, kolejność i jakość śledzenia. Planowana aparatura to Leap Motion Controller 2; identyfikacja modelu nie potwierdza sprawności ani praw do akwizycji. W porównaniu z systemem Vicon u 11 osób średni RMSE kątów stawowych dla pięciu zadań zginania i prostowania wyniósł 14,8 stopnia, z większymi odchyleniami w stawach międzypaliczkowych bliższych \parencite{sprague2025}. W niezależnym badaniu kontrolowanego ruchu modelu dłoni mediana błędu położeń palców LMC2 zwiększała się od 9,4 mm w centralnym obszarze do 32,4 mm w narożnikach testowanej siatki \parencite{matuszczyk2025}. Te wartości dotyczą odmiennych wielkości i konfiguracji pomiarowych; nie są progami akceptacji P05 ani oszacowaniem błędu jerk lub entropii. Uzasadniają kwalifikację położenia dłoni względem sensora, rozróżnienie stawów oraz kontrolę okluzji i jakości śledzenia niezależnie od przydziału instrukcji. Przed pomiarami wymagane są weryfikacja SDK, kwalifikacja aparatury i odpowiednie zgody.
+\section{Materials and methods}
+Randomized trials with matched motor demands are planned across repeated sessions in 1--3 individuals. Controls cover trajectory length, speed, duration and number of gestures, hand dominance, task familiarity, order and tracking quality. The planned equipment is the Leap Motion Controller 2; identifying the model confirms neither functionality nor acquisition rights. In comparison with a Vicon system in 11 individuals, the mean joint-angle RMSE over five flexion and extension tasks was 14.8 degrees, with larger deviations in proximal interphalangeal joints \parencite{sprague2025}. In an independent study of controlled movement of a hand model, median LMC2 finger-position error increased from 9.4 mm in the central area to 32.4 mm at the corners of the tested grid \parencite{matuszczyk2025}. These values concern different quantities and measurement configurations; they are neither P05 acceptance thresholds nor estimates of jerk or entropy error. They motivate qualification of hand position relative to the sensor, discrimination among joints, and control of occlusion and tracking quality independently of instruction assignment. SDK verification, equipment qualification and appropriate approvals are required before measurements.
 
-\subsection{Porównywalność obserwacji}
-Porównanie dotyczy prób o porównywalnych wymaganiach ruchowych, w których etykietą jest przypisana instrukcja. Cechy ruchowe i dodatkowe cechy kinematyczne muszą odnosić się do tego samego fragmentu próby. Spadek jakości śledzenia lub zmiana ręki używanej do wykonania zadania nie są same w sobie wskaźnikami wymagań poznawczych, a nierównowaga tych warunków może wyjaśnić pozorny przyrost jakości.
+\subsection{Comparability of observations}
+The comparison concerns trials with comparable movement demands whose label is the assigned instruction. Movement and additional kinematic features must concern the same trial segment. Declining tracking quality or switching the hand used for the task are not themselves indicators of cognitive demands, and imbalances in these conditions may explain apparent incremental quality.
 
-\subsection{Projekt zadań i pomiar}
-Dla każdej osoby przewiduje się sześć sesji na rozdzielnych dniach. Kandydacki scenariusz M1 obejmuje dwa zadania ruchowe (sięganie do kolejnych celów oraz śledzenie trajektorii), w każdym dwa poziomy wymagań poznawczych. Uczestnik wykonuje ten sam zestaw ruchów według tych samych wskazówek, a równolegle utrzymuje prostą informację lub wykonuje aktualizację sekwencji. Odpowiedź na zadanie dodatkowe rejestruje się po oknie ruchu, aby odmienne gesty odpowiedzi nie stanowiły cechy klasyfikatora. Projekt obejmuje kandydacko osiem prób na komórkę w każdej sesji, zrównoważonych w krótkich blokach i randomizowanych w obrębie typu zadania. Porządek zadań i przerwy zaplanować przed akwizycją; nie zmieniać etykiety, gdy uczestnik nie wykona zadania poznawczego poprawnie. Trafność odpowiedzi i subiektywny wysiłek stanowią kontrole manipulacji, nie cechy obu modeli. Dodatkowa kontrola motoryczna zmienia prędkość lub długość drogi przy tej samej instrukcji poznawczej, aby sprawdzić, czy predykcja reaguje na samą intensywność. Nie włączać jej do głównego kontrastu.
+\subsection{Task design and measurement}
+Six sessions on separate days are planned for each person. Candidate scenario M1 includes two motor tasks (reaching successive targets and trajectory following), each with two cognitive demand levels. Participants execute the same movement set using the same cues while concurrently maintaining simple information or updating a sequence. Responses to the additional task are recorded after the movement window so differing response gestures do not become classifier features. The design provisionally includes eight trials per cell in each session, balanced in short blocks and randomized within task type. Task order and breaks should be planned before acquisition; do not change labels when the participant performs the cognitive task incorrectly. Response accuracy and subjective effort are manipulation checks rather than features of either model. An additional motor control changes speed or path length under the same cognitive instruction to test whether prediction responds to intensity alone. It is not included in the primary contrast.
 
-Wymiar przestrzenny opisuje się w metrach, czas w sekundach, a śledzenie stanowi szereg $(t_k,\mathbf p_k,\mathbf a_k,q_k)$ z położeniem dłoni, kątami stawowymi i wskaźnikami jakości. Najpierw należy sprawdzić semantykę timestampów, układ, rzeczywiste próbkowanie i przesunięcie markerów zdarzeń. Dane nieprawidłowe, luki i utrata śledzenia otrzymują osobne kody. Nie różniczkuje się trajektorii przez lukę. Wygładzanie, długość dopuszczalnej luki, częstość próbkowania po resamplingu i progi kwalifikacji będą wybrane na podstawie testów technicznych i zamrożone przed sesjami głównymi; wszystkie modele wykorzystają jednakowe okna i maski.
+Spatial dimensions are expressed in meters and time in seconds, with tracking represented as a series $(t_k,\mathbf p_k,\mathbf a_k,q_k)$ containing hand position, joint angles and quality indicators. First verify timestamp semantics, coordinate system, actual sampling and event-marker offsets. Invalid data, gaps and tracking loss receive distinct codes. Trajectories are not differentiated across gaps. Smoothing, allowable gap length, resampled sampling frequency and qualification thresholds will be selected in technical tests and frozen before main sessions; all models use identical windows and masks.
 
-\subsection{Operacjonalizacja cech}
-Dla pojedynczego ciągłego segmentu o czasie $T>0$ i trajektorii $\mathbf p(t)$ długość $L=\int_0^T\|\dot{\mathbf p}(t)\|\,dt$. Model bazowy uwzględnia $L$, średnią prędkość $L/T$, czas, liczbę ruchów, typ zadania, pozycję próby w sesji oraz odsetek braków. Zmienne różnią się jednostkami i są standaryzowane wyłącznie w treningu. Dodatkowy model wykorzystuje trzy wstępnie wybrane cechy:
+\subsection{Feature operationalization}
+For one continuous segment of duration $T>0$ and trajectory $\mathbf p(t)$, length is $L=\int_0^T\|\dot{\mathbf p}(t)\|\,dt$. The baseline model includes $L$, mean speed $L/T$, duration, number of movements, task type, trial position in the session and missingness proportion. Variables have different units and are standardized only in training. The additional model uses three preliminarily selected features:
 \[
  J=\frac{T^5}{L^2}\int_0^T\|\mathbf p^{(3)}(t)\|^2\,dt,\quad
  H=-\frac{\sum_{b=1}^{B}p_b\log p_b}{\log B},\quad
  \tau=\frac{\arg\max_t\|\dot{\mathbf p}(t)\|}{T}.
 \]
-$J$ to bezwymiarowa energia jerk z normalizacją długością trajektorii (wariant własny, nie utożsamiany z każdą definicją gładkości), $H$ to znormalizowana entropia histogramu wybranego kąta zgięcia palca, $p_b$ to udział próbek w komórce o szerokości ustalonej przed pomiarem, zaś $\tau$ to względny czas maksimum prędkości (pierwsze maksimum przy remisie). Zerowa długość, za krótki segment lub nieważna anatomia oznaczają nieokreśloną cechę, nie wartość zero; raportuje się liczebności. Kandydacka implementacja oblicza cechy na odrębnych ważnych ruchach i agreguje medianą w próbie. Założenie niezmienniczości $J$ na skalowanie przestrzeni i czasu sprawdza się na analitycznej trajektorii, a odporność na szum metodą perturbacji współrzędnych. Entropia kąta nie jest entropią procesu poznawczego; jest opisem rozkładu ruchu.
+$J$ denotes dimensionless jerk energy normalized by trajectory length (a specific adopted variant, not equated with all smoothness definitions); $H$ is normalized histogram entropy of a selected finger flexion angle, $p_b$ is the proportion of samples in a bin whose width was specified before measurement, and $\tau$ is relative time of maximum velocity (first maximum when tied). Zero trajectory length, a segment that is too short or invalid anatomy imply an undefined feature rather than zero; report counts. The candidate implementation calculates features on separate valid movements and aggregates by trial median. The assumption of invariance of $J$ to spatial and temporal scaling is checked using an analytical trajectory, while noise robustness is assessed by perturbing coordinates. Angular entropy is not cognitive-process entropy; it describes a movement distribution.
 
-\subsection{Analityczny wzorzec kwalifikacji cech}
-Przed pomiarami można sprawdzić normalizację bez danych uczestników. Dla prostoliniowego ruchu o dodatniej długości $L$ przyjmijmy $\mathbf p(t)=\mathbf p_0+L\mathbf e\,g(t/T)$, gdzie $\|\mathbf e\|=1$, $g(u)=10u^3-15u^4+6u^5$ i $u\in[0,1]$. Ponieważ $g'(u)=30u^2(1-u)^2\geq0$, długość drogi wynosi $L$, a maksimum prędkości występuje dla $u=1/2$. Trzecia pochodna bezwymiarowa $g'''(u)=60-360u+360u^2$ prowadzi do wzorca
+\subsection{Analytical reference for feature qualification}
+Normalization can be checked before measurement without participant data. For rectilinear movement of positive length $L$, assume $\mathbf p(t)=\mathbf p_0+L\mathbf e\,g(t/T)$, where $\|\mathbf e\|=1$, $g(u)=10u^3-15u^4+6u^5$ and $u\in[0,1]$. Since $g'(u)=30u^2(1-u)^2\geq0$, path length is $L$ and maximum speed occurs at $u=1/2$. The dimensionless third derivative $g'''(u)=60-360u+360u^2$ yields the reference
 \[
   J=\int_0^1(60-360u+360u^2)^2\,du=720,\qquad \tau=1/2.
 \]
-Dowolne dodatnie skalowanie długości i czasu pozostawia te dwie wartości niezmienione w modelu ciągłym. Przesunięcie przestrzenne i obrót w układzie ortonormalnym również nie zmieniają $J$. Dla stałego kąta w jednej komórce histogramu $H=0$; dla $B\geq2$ jednakowo obsadzonych komórek $H=1$, przy konwencji $0\log0=0$. Są to dokładne analityczne wartości odniesienia, nie wyniki z kamery ani dowód dokładności różniczkowania próbek. W skończonym próbkowaniu należy osobno ocenić odchylenie od wzorca w zależności od rozdzielczości czasowej i filtra. Nie można stosować wzorca do odcinków przedzielonych luką.
+Any positive rescaling of length and time leaves these two values unchanged in the continuous model. Spatial translation and orthonormal rotation also leave $J$ unchanged. For a constant angle in one histogram bin, $H=0$; for $B\geq2$ equally occupied bins, $H=1$, with the convention $0\log0=0$. These are exact analytical reference values, not camera-derived results or evidence of accurate sample differentiation. Under finite sampling, deviations from the reference must be evaluated separately as a function of temporal resolution and filter. The reference cannot be applied to segments separated by a gap.
 
-\section{Plan analizy}
-Model odniesienia i rozszerzony wykorzystają regularyzowaną regresję logistyczną; drugi dodatkowo uwzględni kandydackie cechy jerk, entropii pozy i dynamiki czasowej. Proponowany estymand to różnica strat logarytmicznych obu modeli na identycznych odłożonych próbach, uśredniana najpierw w obrębie sesji, a następnie między sesjami z równymi wagami. Walidacja ma być wewnątrzosobnicza, z odłożeniem całych sesji; walidacja między typami zadań wymaga obu warunków w każdym typie. Dopasowanie przekształceń i parametrów nastąpi wyłącznie na danych treningowych. Definicje cech i progi jakości wymagają zamrożenia przed akwizycją. Przy niewystarczającej liczbie niezależnych sesji analiza pozostanie opisowa.
+\section{Analysis plan}
+The reference and extended models use regularized logistic regression; the latter also includes candidate jerk, pose entropy and temporal-dynamics features. The proposed estimand is the difference in logarithmic losses on identical held-out trials, averaged first within sessions and then across equally weighted sessions. Validation is within-person, holding out entire sessions; cross-task-type validation requires both conditions in every type. Transformation and parameter fitting use training data alone. Feature definitions and quality thresholds require freezing before acquisition. With insufficient independent sessions, analysis remains descriptive.
 
-\subsection{Decyzja projektowa}
-Zachowano techniczny charakter wielosesyjnego studium przypadków, nie badania populacyjnego. Preferowany scenariusz to trzy osoby i sześć rozdzielnych sesji na osobę, z randomizacją wymagań poznawczych w każdym typie zadania i dopasowaniem ruchowym. Walidacja wewnątrzosobnicza leave-one-session-out; hiperparametry wyłącznie w wewnętrznych podziałach sesji treningowych, wspólne testy obu modeli. Pierwszorzędowy log-loss bazowy minus rozszerzony, osobno dla osób, równoważne sesje; roboczy cel 0,02 nata na próbę, nie próg kliniczny. Kontrola jakości śledzenia i przerw jako wspólne cechy; nie uznawać efektu samej dostępności za informację kinematyczną. Raportować wyniki każdej odłożonej sesji i pokrycie; bez p-wartości opartych na traktowaniu prób jako niezależnych osób i bez generalizacji populacyjnej. Badanie potwierdzające na niezależnych osobach wymaga osobnego planu mocy i liczebności. Zgody, SDK, sprzęt i wykonalność niepotwierdzone.
+\subsection{Design decision}
+The technical multisession case-study character was retained rather than a population study. The preferred scenario is three people and six separate sessions per person, randomizing cognitive demands within each task type and matching movement. Within-person leave-one-session-out validation; hyperparameters only within inner splits of training sessions, common tests for both models. Primary outcome: baseline minus extended log-loss, separately by person with equal session weights; working target 0.02 nats per trial rather than a clinical threshold. Tracking quality and gaps are controlled as common features; an availability effect alone is not kinematic information. Report each held-out session and coverage, without p-values treating trials as independent people or population-level generalization. A confirmatory study in independent individuals requires separate power and sample size planning. Approvals, SDK, equipment and feasibility remain unconfirmed.
 
-\subsection{Estymand i rozdzielenie źródeł informacji}
-Niech $y_{ist}\in\{0,1\}$ oznacza instrukcję w próbie $t$ sesji $s$ osoby $i$, $\mathbf x$ cechy bazowe, $\mathbf z=(J,H,\tau)$. Dla każdego odłożonego dnia osobno dopasowuje się
+\subsection{Estimand and separation of information sources}
+Let $y_{ist}\in\{0,1\}$ denote instruction in trial $t$ of session $s$ for person $i$, $\mathbf x$ the baseline features, and $\mathbf z=(J,H,\tau)$. For every held-out day, separately fit
 \[
  P_B(y=1)=\sigma(\alpha+\boldsymbol\beta^\top\mathbf x),\quad
  P_E(y=1)=\sigma(\gamma+\boldsymbol\theta^\top\mathbf x+
                           \boldsymbol\eta^\top\mathbf z).
 \]
-Oba modele korzystają z regularyzacji L2, tej samej siatki parametrów i rozłącznych sesji wewnętrznych do strojenia. Nie włącza się etykiet instrukcji ani cech związanych z generowaniem bodźca poznawczego. W każdej sesji testowej wykorzystuje się identyczny zbiór kwalifikowanych prób $A_{is}$. Dla straty $\ell(p,y)=-y\log p-(1-y)\log(1-p)$ i $S_i^+$ sesji z obliczalną statystyką:
+Both models use L2 regularization, the same parameter grid and separate inner sessions for tuning. Instruction labels and features related to cognitive stimulus generation are not included. In each test session, use the identical set of eligible trials $A_{is}$. For loss $\ell(p,y)=-y\log p-(1-y)\log(1-p)$ and $S_i^+$ sessions with a computable statistic:
 \[
  d_{is}=\frac1{|A_{is}|}\sum_{t\in A_{is}}[
        \ell(\hat p_{B},y_{ist})-\ell(\hat p_E,y_{ist})],\quad
  \Delta_i=\frac1{|S_i^+|}\sum_{s\in S_i^+}d_{is}.
 \]
-Dodatni kontrast stanowi poprawę na odłożonych sesjach; robocza wartość 0,02 nata na próbę nie oznacza klinicznie istotnej różnicy. Raportuje się każdy $d_{is}$, rozrzut i zakres po dniach, pokrycie prób według warunku, także dni nieocenialne. Wobec sześciu sesji i współdzielonych zbiorów treningowych nie stosuje się naiwnych przedziałów niezależnych foldów. Analiza wrażliwości obejmuje zmianę podziału całych sesji, permutacje etykiet zgodne z blokiem randomizacji z ponownym dopasowaniem obu pipeline oraz osobne ablacje każdej cechy. Jeżeli liczba ważnych dni i obu klas nie pozwala na zagnieżdżone strojenie, analizę ogranicza się do opisu technicznego; nie zastępuje walidacji losowaniem klatek.
+A positive contrast denotes improvement on held-out sessions; the working value of 0.02 nats per trial does not denote a clinically important difference. Report each $d_{is}$, dispersion and range across days, trial coverage by condition and nonevaluable days. With six sessions and overlapping training sets, naive intervals treating folds as independent are not used. Sensitivity analyses vary whole-session partitions, permute labels according to the randomization block with refitting of both pipelines, and separately ablate individual features. If the number of valid days and representation of both classes do not permit nested tuning, analysis is restricted to technical description rather than replacing validation with random frame splits.
 
-\subsection{Kwalifikacja syntetyczna i ograniczenia dowodu}
-Przed pomiarami przewiduje się generator ruchu o znanym czasie, skali, wygładzeniu i kontrolowanym szumie, z symulacją utraty klatek, asymetrii jakości oraz przesunięcia znaczników. Przypadek bez dodatkowego sygnału poznawczego sprawdza fałszywy przyrost predykcji; wariant z dodatkową zmianą płynności odpowiada alternatywie; wariant, w którym sama utrata śledzenia zależy od instrukcji, sprawdza odporność wniosków. Zestawy testowe i rozwojowe mają rozłączne sesje i ziarna. Testy deterministyczne sprawdzają przeliczenia jednostek, skalowanie, stały kąt, niemonotoniczne timestampy, zerowe ruchy, remisy i przerwy. Zmiana cechy lub etykiety po ocenie dnia testowego wymaga nowej niezależnej sesji i odnotowania odstępstwa. Plan nie zmienia liczby uczestników studium technicznego ani nie stanowi planu mocy populacyjnej.
+\subsection{Synthetic qualification and limitations of evidence}
+Before measurement, a movement generator with known duration, scale, smoothing and controlled noise is planned, simulating frame loss, quality asymmetry and marker shifts. A case without additional cognitive information checks false predictive gain; a variant with an additional smoothness change represents the alternative; a variant in which tracking loss alone depends on instruction tests robustness of conclusions. Test and development sets use separate sessions and seeds. Deterministic tests check unit conversions, scaling, constant angles, nonmonotonic timestamps, zero movements, ties and gaps. Changing a feature or label after evaluating a test day requires a new independent session and documented deviation. The plan does not alter the participant count of the technical case study or constitute population power planning.
 
-\section{Eksperyment i zakres weryfikacji}
-Zaplanowano ocenę dwóch modeli na tych samych próbach odłożonej sesji. Przetwarzanie i wybór hiperparametrów wykonuje się w sesjach treningowych, aby próbki z jednej sesji nie przenosiły do testu informacji o aparaturze, osobie lub przebiegu ćwiczenia. Wynik może uzasadnić kolejny test techniczny, nie walidację populacyjną miernika ani kwalifikację urządzenia do nowych zastosowań.
+\section{Experiment and verification scope}
+Evaluation of the two models was planned on identical trials of a held-out session. Processing and hyperparameter selection are conducted in training sessions to prevent samples from one session transferring information about equipment, person or exercise progress to the test set. Results may justify further technical testing rather than population validation of an indicator or equipment qualification for new applications.
 
-\section{Wyniki}
+\section{Results}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+No empirical results, statistics or unperformed analyses are included in this file. This section requires completion after obtaining and verifying supporting material.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Równa waga sesji oznacza, że sesja z większą liczbą zarejestrowanych klatek nie uzyska większego udziału w głównym porównaniu. Związek wyniku z instrukcją należy odnieść do granic manipulacji: przy identycznej instrukcji o trudności ruchowej utrzymywać porównywalność rodzaju ruchu i dostępności zapisu, a nie uznawać zmiany jakości śledzenia za informację o wymaganiach poznawczych. Nawet gdy model rozszerzony poprawi predykcję w odłożonych sesjach, wynik dotyczy rozróżniania warunków przyjętego zadania. Nie potwierdzi swoistego pomiaru obciążenia w innym zadaniu.
+Equal session weighting means a session with more recorded frames does not contribute more to the primary comparison. The association with instruction must be interpreted within the manipulation boundaries: with identical instructions concerning motor difficulty, keep movement type and recording availability comparable rather than treating changes in tracking quality as cognitive-demand information. Even if the extended model improves prediction in held-out sessions, the result concerns discrimination of the adopted task conditions. It will not confirm specific load measurement in a different task.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Limitations include possible measurement errors, sampling, alternative mechanisms and limited generalizability. Correlation does not establish causation; technical correctness does not demonstrate clinical significance.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających poza dostępny stan dowodów.
+A framework has been defined, but no conclusions exceeding the available evidence have been drawn.
 
 \printbibliography
 

@@ -4,7 +4,7 @@
 
 ## 1–2. Dane wniosku i projektu
 
-Kandydat na kierownika/właściciel naukowy: Mateusz Pomianek; proponowana dyscyplina psychologia (badanie eksperymentalne osądu). Tytuł: Forma retoryczna a osąd wystarczalności dowodu przy jawnym progu decyzyjnym. Projekt publikacyjny (nie deklarować grantu). Do potwierdzenia w oficjalnym formularzu: formalny kierownik i afiliacja/jednostka, status pierwszego wniosku, data faktycznego złożenia, służbowy kontakt/telefon, członkowie zespołu i finansowanie/konflikty. Jeżeli wniosek składany jako student VIZJA: dane i pisemna akceptacja opiekuna (rzeczywisty podpis/datę pozostawić do uzupełnienia), zgodnie z pkt 2h wzoru i §1 ust.3 regulaminu; nie zakładać, że funkcja badacza PRz zastępuje wymóg VIZJA.
+Planowany wnioskodawca i właściciel naukowy: dr inż. Mateusz Pomianek, student psychologii Uniwersytetu VIZJA, Warszawa (ORCID: 0000-0001-7769-8919); dyscyplina psychologia (badanie eksperymentalne osądu). Tytuł: Forma retoryczna a osąd wystarczalności dowodu przy jawnym progu decyzyjnym. Projekt publikacyjny (nie deklarować grantu). Planowana komisja: Komisja ds. Etyki Badań Naukowych Uniwersytetu VIZJA. E-mail korespondencyjny: m.pomianek@prz.edu.pl (nie stanowi afiliacji PRz w tym projekcie). Do potwierdzenia w oficjalnym formularzu: formalny kierownik i jednostka odpowiedzialna, właściwość i tryb wniosku, data faktycznego złożenia, telefon, członkowie zespołu i finansowanie/konflikty. Wniosek przygotowywany w roli studenta VIZJA: dane i pisemna akceptacja opiekuna (rzeczywisty podpis/datę pozostawić do uzupełnienia), zgodnie z pkt 2h wzoru i §1 ust.3 regulaminu; funkcja badacza PRz nie zastępuje wymogu VIZJA.
 
 ## 3–4. Uzasadnienie, metoda i przebieg
 

@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -15,72 +15,75 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Wspólne wsparcie i selektywność polegania na poradach AI}
+\title{Common support and selective reliance on AI advice}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+\small VIZJA University, Warsaw, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 
-\date{Szkic naukowy, wersja 0.2.1, 24.12.2026}
+\date{Research manuscript, version 0.2.1, 24 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Ocena polegania na poradach AI wymaga rozdzielenia możliwości poprawienia błędu i ryzyka pogorszenia poprawnego osądu. Porównanie grup o różnej trafności początkowej może prowadzić do odmiennych wyników nawet wtedy, gdy ich warunkowa selektywność jest identyczna. Przedstawiono definicje estymandów, przykład analityczny oraz prospektywny plan benchmarku symulacyjnego uwzględniającego wspólne wsparcie zadań, heterogeniczność trafności, brakujące obserwacje i różnicowe funkcjonowanie pozycji. Wstępny ekran 20\,000 badań syntetycznych wykazał, że pełne pokrycie banku nie jest gwarantowane nawet przy dużej liczbie symulowanych osób. Monitorowanie mianowników i raportowanie nieestymowalności stanowią odrębne elementy kwalifikacji metody. Nie zebrano danych od uczestników.
+Assessing reliance on AI advice requires separating opportunities to correct errors from risks of undermining correct judgments. Comparing groups with different initial accuracies may yield different results even when conditional selectivity is identical. We present estimand definitions, an analytical example, and a prospective simulation benchmark plan that accounts for common item support, accuracy heterogeneity, missing observations, and differential item functioning. A preliminary screening of 20\,000 synthetic studies showed that full item-bank coverage is not guaranteed even with large numbers of simulated individuals. Monitoring denominators and reporting nonestimability are separate aspects of method qualification. No participant data were collected.
 \end{abstract}
 
-\section{Wprowadzenie}
-Zaufanie oznacza oczekiwanie wiarygodności źródła, a behawioralne poleganie na poradzie jest obserwowalnym wyborem, który może wynikać również z pewności siebie, zrozumienia zadania lub kosztu wysiłku. Selektywność polegania oznacza różnicowanie reakcji w zależności od trafności porady. Schemmer i współpracownicy (2023) rozróżnili względne poleganie na poprawnej poradzie oraz zachowanie poprawnej odpowiedzi własnej przy błędnej poradzie. Oba składniki są potrzebne: bezkrytyczne przyjmowanie wszystkich porad i odrzucanie wszystkich porad mogą dać identyczną wartość różnicy, mimo zupełnie różnych wzorców zachowania. Brown i Gummerum (2025) badali czujność epistemiczną nastolatków wobec źródeł internetowych; ich wyniki wskazują zasadność badania wieku i trafności źródła łącznie, lecz nie walidują zadania z poradą LLM.
+\section{Introduction}
+Trust denotes an expectation of source reliability, whereas behavioral reliance on advice is an observable choice that may also reflect self-confidence, task understanding, or effort cost. Selective reliance means differentiating responses according to advice accuracy. Schemmer and colleagues (2023) distinguished relative reliance on correct advice from retaining one's own correct response when advice is incorrect. Both components are needed: uncritically accepting all advice and rejecting all advice can yield the same difference despite entirely different behavioral patterns. Brown and Gummerum (2025) investigated adolescents' epistemic vigilance toward online sources; their findings support considering age and source accuracy jointly but do not validate a task involving LLM advice.
 
 
-Flanagan i współpracownicy (2024) porównali reakcje dzieci i dorosłych na wiarygodność rozmówcy w zadaniu odgadywania słów z robotem albo człowiekiem. Wynik nie wyznacza monotonicznej zmiany wraz z wiekiem ani nie przekłada się bezpośrednio na korzystanie z tekstowych porad AI. Zaufanie deklarowane i zmiana decyzji są odrębnymi miarami. Przejście na poradę poprawną i przejście na poradę błędną mają tu przeciwną interpretację, choć oba przypadki odzwierciedlają podążanie za rekomendacją.
+Flanagan and colleagues (2024) compared children's and adults' reactions to the reliability of an interlocutor in a word-guessing task involving a robot or a human. Their findings do not establish a monotonic change with age and do not directly extend to the use of text-based AI advice. Self-reported trust and decision change are distinct measures. Switching to correct advice and switching to incorrect advice have opposite interpretations here, although both reflect following the recommendation.
 
-Miary odpowiedniego polegania na AI rozdzielają korektę błędu i zachowanie poprawnej odpowiedzi (Schemmer i in., 2023). Samo porównanie wskaźników empirycznych nie rozstrzyga, czy różnice wynikają z odmiennej selektywności, trudności zadań czy dostępności prób niezgodnych. Wkład metodologiczny niniejszego badania dotyczy identyfikowalności kontrastu i warunków jego porównywalności, nie oceny rozwoju poznawczego. Przykład wieku jest motywacją, nie zmienną rzeczywistych uczestników.
+Measures of appropriate reliance on AI separate error correction from retention of a correct answer (Schemmer et al., 2023). A comparison of empirical measures alone cannot determine whether differences result from selectivity, task difficulty, or availability of disagreement trials. This study's methodological contribution concerns contrast identifiability and the conditions for comparability, rather than assessing cognitive development. Age provides a motivating example, not a variable measured in actual participants.
 
-\section{Cel i pytania badawcze}
-W jakim stopniu niejednakowa dostępność sytuacji niezgodności z poradą, heterogeniczność banku i braki obserwacji wpływają na błąd i pokrycie przedziałów estymacji różnic selektywności? Hipoteza metodologiczna przewiduje, że surowy odsetek zmian zależy od trafności początkowej przy $c\ne e$, a przyrost trafności przy $c+e>0$, także gdy parametry selektywności są równe między grupami. Adekwatność estymatorów warunkowych i standaryzowanych będzie zależeć od dostępności porównywalnych komórek. Odróżnia to projekt od badań wpływu tonu, retoryki i szkoleń.
+\section{Aim and research questions}
+How do unequal opportunities for disagreement with advice, item-bank heterogeneity, and missing observations influence bias and interval coverage when estimating differences in selectivity? The methodological hypothesis predicts that the raw proportion of changes depends on initial accuracy when $c\ne e$, and that accuracy gain depends on it when $c+e>0$, even when selectivity parameters are identical across groups. The adequacy of conditional and standardized estimators will depend on the availability of comparable cells. This distinguishes the project from studies of tone, rhetoric, and training effects.
 
-\section{Materiał i metody}
-\subsection{Estymandy i wspólny bank}
-Rozpatruje się wyłącznie zadania o dwóch odpowiedziach, z których dokładnie jedna jest poprawna. Po poradzie można zachować odpowiedź początkową lub przyjąć poradę; na próbach zgodnych odpowiedź nie ulega zmianie. Niech $B_{ij}$ oznacza poprawność odpowiedzi pierwszej, $A_{ij}$ poprawność porady, $F_{ij}$ poprawność odpowiedzi końcowej, a $Z_{ij}=1$ przejście na poradę tylko przy $B_{ij}\ne A_{ij}$. Wtedy $Z_{ij}=1$ wtedy i tylko wtedy, gdy $F_{ij}=A_{ij}$ na próbie niezgodnej. Sama binarna poprawność przy większej liczbie opcji nie identyfikuje tego zdarzenia; wzorów nie stosuje się poza przyjętym wyborem binarnym. Dla syntetycznej grupy $g$ i pozycji $j$:
+\section{Materials and methods}
+\subsection{Estimands and the common item bank}
+We consider only tasks with two response options, exactly one of which is correct. Following advice, an individual can retain the initial answer or accept the advice; responses do not change on agreement trials. Let $B_{ij}$ denote initial-response correctness, $A_{ij}$ advice correctness, $F_{ij}$ final-response correctness, and $Z_{ij}=1$ a switch to advice only when $B_{ij}\ne A_{ij}$. Then $Z_{ij}=1$ if and only if $F_{ij}=A_{ij}$ on a disagreement trial. Binary correctness alone does not identify this event when there are more than two options; the formulas do not apply outside the specified binary choice. For synthetic group $g$ and item $j$:
 \[
  c_{gj}=P(Z=1\mid g,j,B=0,A=1),\quad
  e_{gj}=P(Z=1\mid g,j,B=1,A=0).
 \]
-Docelowy estymand dla banku $J$ pozycji ma postać
+The target estimand for an item bank with $J$ items is
 \[
  S_g=J^{-1}\sum_{j=1}^J(c_{gj}-e_{gj}),\qquad \Delta_{gh}=S_g-S_h.
 \]
-Wagi pozostają równe w każdej grupie. Gdy brakuje obserwacji w którejkolwiek wymaganej komórce, wynik dla pełnego banku pozostaje nieestymowalny. Ograniczony wspólny podzbiór oznacza inny estymand i musi być raportowany oddzielnie. Nie wolno zastępować braków zerem ani traktować zgodnych prób jako odrzucenia porady. Składniki $c$ i $e$ raportuje się osobno także przy identycznym $S$.
+Weights remain equal in each group. When observations are absent in any required cell, the full-bank outcome remains nonestimable. A restricted common subset represents a different estimand and must be reported separately. Missing observations must not be replaced with zero, and agreement trials must not be treated as rejected advice. Components $c$ and $e$ are reported separately even when $S$ is identical.
 
-\subsection{Przykład analityczny}
-Przy równym prawdopodobieństwie poprawnej i błędnej porady, niezależnym od odpowiedzi początkowej o trafności $b$, odsetek zmian wszystkich decyzji wynosi
+\subsection{Analytical example}
+Assuming equal probability of correct and incorrect advice independently of initial response accuracy $b$, the proportion of all decisions that change is
 \[
  U=\tfrac12[(1-b)c+be],
 \]
-a oczekiwana zmiana trafności
+and the expected change in accuracy is
 \[
  G=\tfrac12[(1-b)c-be].
 \]
-Pochodne wynoszą $\partial U/\partial b=(e-c)/2$ oraz $\partial G/\partial b=-(c+e)/2$. Zatem $U$ jest stałe względem $b$ przy $c=e$, a $G$ przy $c=e=0$. Dla $c=0{,}7$, $e=0{,}3$ otrzymujemy $S=0{,}4$ niezależnie od $b$. Przy $b=0{,}55$ mamy $U=0{,}24$, $G=0{,}075$, zaś przy $b=0{,}85$ mamy $U=0{,}18$, $G=-0{,}075$. Są to wartości wyprowadzone z definicji, nie dane empiryczne. Zatem znak przyrostu poprawności może zmienić się mimo identycznego $S$. Pary $(0{,}7;0{,}3)$ i $(0{,}5;0{,}1)$ mają to samo $S$, ale różne ryzyka pogorszenia osądu.
+The derivatives are $\partial U/\partial b=(e-c)/2$ and $\partial G/\partial b=-(c+e)/2$. Thus, $U$ is constant with respect to $b$ when $c=e$, and $G$ is constant when $c=e=0$. For $c=0.7$, $e=0.3$, we obtain $S=0.4$ regardless of $b$. With $b=0.55$, we have $U=0.24$, $G=0.075$, whereas with $b=0.85$, we have $U=0.18$, $G=-0.075$. These values are derived from the definitions, not empirical data. Thus, the sign of accuracy gain can change even when $S$ is identical. Pairs $(0.7;0.3)$ and $(0.5;0.1)$ have the same $S$ but different risks of worsening judgment.
 
-\subsection{Projekt benchmarku}
-Zachowany generator ekranu wsparcia wykorzystuje 36 syntetycznych pozycji w trzech domenach, 24 próby na osobę, zrównoważone bloki trzyosobowe, niezależne przypisanie porad oraz efekty osoby i pozycji. Rozszerzenie przewiduje generowanie $Z$ jako zmiennej Bernoulliego tylko dla niezgodnych prób. Porównane zostaną trzy syntetyczne grupy o jednakowej lub różnej trafności bazowej (0,55/0,70/0,85), $N=60,102,162,222,300$ na grupę (wielokrotności trzech; historyczny ekran pozostaje bez zmian), odchylenia efektów losowych 0,4 lub 0,8 oraz brak odpowiedzi 0 lub 10\%. Cele $c,e$ zostaną określone na skali ryzyka dla każdej pozycji, a wspólne $S$ lub różnice 0,10 i 0,15 będą wynikać z konstrukcji generatora, nie z dopasowania na danych końcowych. Heterogeniczność pozycji i przesunięcia trudności w grupach obejmą scenariusze bez DIF i z DIF. Testowanie DIF na danych rzeczywistych pozostaje poza zakresem. Braki zależne od obserwowanej trafności i nieobserwowanego $Z$ stanowią zaplanowane oddzielne scenariusze wrażliwości.
+\subsection{Benchmark design}
+The retained common-support screening generator uses 36 synthetic items in three domains, 24 trials per individual, balanced three-person blocks, independent advice assignment, and person and item effects. The extension involves generating $Z$ as a Bernoulli variable only on disagreement trials. Three synthetic groups with identical or differing baseline accuracy (0.55/0.70/0.85) will be compared, using $N=60,102,162,222,300$ per group (multiples of three; the historical screen remains unchanged), random-effect standard deviations of 0.4 or 0.8, and nonresponse rates of 0 or 10\%. Target $c,e$ will be specified on the risk scale for each item, and common $S$ or differences of 0.10 and 0.15 will arise from the generator design rather than fitting to final data. Item heterogeneity and between-group shifts in difficulty will include scenarios both without and with DIF. Testing DIF using actual data remains outside the scope. Missingness depending on observed accuracy and unobserved $Z$ forms separate planned sensitivity scenarios.
 
-\subsection{Porównanie metod}
-Benchmark zestawi: (1) surowy odsetek zmian oraz przyrost trafności (inne estymandy niż $S$), (2) ilorazy liczników i mianowników po wszystkich niezgodnych próbach, (3) średnią warunkowych ryzyk po uprzednio ustalonym wspólnym banku. Model logistyczny z efektami osoby i pozycji pozostanie analizą opcjonalną tylko jeśli prostsze metody ujawnią konkretną potrzebę; nie przewiduje się ekstrapolacji do pustych komórek. Wnioskowanie warunkowe względem ustalonego banku wykorzysta resampling z powtórzeniami całych niezależnie losowanych bloków trzyosobowych wewnątrz grup, zachowując wszystkie próby i wielokrotności bloków. W nowej siatce nie ma niepełnych bloków; wartości historyczne 100, 160 i 220 nie zostaną wykorzystane do wnioskowania bootstrapowego. Prawda generatora dla danej replikacji to średnia skonfigurowanych ryzyk $c_{gj},e_{gj}$ warunkowych względem zrealizowanego banku, uśrednionych względem efektów osoby w populacji generatora, a nie proporcje w pojedynczej próbie. Jeżeli odpowiedzi końcowe są brakujące, dla liczby zmian $n$, obserwowanych prób $d$ i braków $m$ granice ryzyka wynoszą $n/(d+m)$ oraz $(n+m)/(d+m)$; komórka pozbawiona obserwacji nie daje estymaty punktowej. Granice dla selektywności wyznacza się przez różnicę odpowiednich przeciwległych krańców.
+\subsection{Comparison of methods}
+The benchmark will compare: (1) raw change proportion and accuracy gain (different estimands from $S$), (2) ratios of numerators to denominators across all disagreement trials, and (3) the mean conditional risks across the prespecified common item bank. A logistic model with person and item effects will remain optional, to be considered only if simpler methods reveal a specific need; extrapolation to empty cells is not planned. Inference conditional on the fixed bank will use resampling with replacement of independently randomized three-person blocks within groups, preserving all trials and multiples of blocks. The new grid contains no incomplete blocks; historical values of 100, 160, and 220 will not be used for bootstrap inference. The generator truth for each replication is the mean of configured risks $c_{gj},e_{gj}$ conditional on the realized bank and averaged across person effects in the generator population, not proportions in a single sample. If final responses are missing, for a count of switches $n$, observed trials $d$, and missing outcomes $m$, the risk bounds are $n/(d+m)$ and $(n+m)/(d+m)$; a cell without observations yields no point estimate. Bounds for selectivity are calculated by subtracting the appropriate opposite endpoints.
 
-Protokół przed uruchomieniem dalszego benchmarku określi generatory, dokładne konfiguracje, niezależne ziarna oraz kryteria kwalifikacji. Początkowy ekran po 100 replik na scenariusz służy wyłącznie rozpoznaniu. Dla uzasadnionych scenariuszy końcowych planuje się co najmniej 1000 niezależnych replik i niezależną weryfikację. Raport obejmie błąd systematyczny, RMSE, empiryczne pokrycie nominalnych 95-procentowych przedziałów, błąd I rodzaju przy $\Delta=0$, nieestymowalność i pokrycie banku wraz z niepewnością Monte Carlo. Dla każdej replikacji, w której pełny bank ma wsparcie, planuje się 999 losowań blokowych. Losowanie bez wsparcia nie daje estymaty, a przedział percentylowy zostanie wydany tylko przy co najmniej 95\% estymowalnych losowań (próg operacyjny wymagający kwalifikacji). Dla $K$ wszystkich prób symulacyjnych, $I$ wydanych przedziałów, $C$ przedziałów obejmujących prawdę i $R$ odrzuceń przy hipotezie zerowej raportuje się $I/K$, $C/K$, $C/I$, $R/K$ i $R/I$; wskaźniki z $I=0$ są nieokreślone. Brak przedziału nie jest sukcesem pokrycia ani odrzuceniem. Bias i RMSE warunkowe wymagają jawnej liczby estymowalnych punktów. Nie wybiera się warunków na podstawie korzystnego wyniku.
+Before running the extended benchmark, the protocol will specify the generators, exact configurations, independent seeds, and qualification criteria. Initial screening with 100 replications per scenario serves only an exploratory purpose. For justified final scenarios, at least 1000 independent replications and independent verification are planned. Reporting will include bias, RMSE, empirical coverage of nominal 95-percent intervals, type I error for $\Delta=0$, nonestimability, and bank coverage with Monte Carlo uncertainty. For each replication in which the full bank has support, 999 block resamples are planned. A resample without support yields no estimate, and a percentile interval will be issued only if at least 95\% of resamples are estimable (an operational threshold requiring qualification). For $K$ total simulation trials, $I$ intervals issued, $C$ intervals covering the truth, and $R$ rejections under the null hypothesis, we report $I/K$, $C/K$, $C/I$, $R/K$, and $R/I$; measures with $I=0$ are undefined. Absence of an interval does not constitute successful coverage or rejection. Conditional bias and RMSE require an explicit count of estimable point estimates. Conditions are not selected based on favorable outcomes.
 
-\section{Dotychczasowe wyniki syntetyczne}
-Ekran wspólnego wsparcia objął 20\,000 badań: cztery scenariusze, pięć liczebności i 1000 replik na każdą kombinację. W scenariuszu różnej trafności bazowej, SD 0,8 i 10\% MCAR pełne pokrycie 36 pozycji w sześciu komórkach osiągnięto w 823 z 1000 replik przy $N=300$ na grupę; dolna granica Wilsona wyniosła 0,798. Kwantyl 95\% największej szerokości granic surowego $S$ przy brakach wyniósł 0,225. W ekranie nie generowano $Z$ ani nie dopasowywano GLMM; nie oceniano mocy lub inwariancji. Wyniki pochodzą z \texttt{support\_screen.json}. Dalsza kwalifikacja porównywanych estymatorów pozostaje planem.
+\section{Synthetic results to date}
+The common-support screen included 20\,000 studies: four scenarios, five sample sizes, and 1000 replications per combination. Under differing baseline accuracy, SD 0.8, and 10\% MCAR, full coverage of 36 items across six cells was achieved in 823 of 1000 replications at $N=300$ per group; the Wilson lower bound was 0.798. The 95\% quantile of the maximum bound width for raw $S$ under missingness was 0.225. The screen did not generate $Z$ or fit a GLMM, and did not evaluate power or invariance. The results are from \texttt{support\_screen.json}. Further qualification of the compared estimators remains planned.
 
-\section{Dyskusja i ograniczenia}
-Warunkowe miary nie utożsamiają sposobności z zachowaniem, lecz odmienne składy prób i niepełny bank nadal mogą zniekształcać porównanie. Standaryzacja zmienia mianownik, a nie odtwarza brakujących informacji. Symulacja pozwala oddzielić te mechanizmy przy znanej prawdzie generatora, ale nie identyfikuje rzeczywistych procesów poznawczych, wieku ani skutków interwencji. Przykład analityczny wskazuje, że jeden wskaźnik nie wystarcza do opisu selektywności. Praca nie wymaga rekrutacji, płatnego API ani aparatury; wcześniej opracowany prospekt empiryczny pozostaje odroczony.
+\section{Discussion and limitations}
+Conditional measures do not confuse opportunities with behavior, but differing trial compositions and incomplete item banks can still distort comparisons. Standardization changes the denominator rather than recovering missing information. Simulation can separate these mechanisms when the generator truth is known, but cannot identify actual cognitive processes, age, or intervention effects. The analytical example shows that a single measure is insufficient to characterize selectivity. This work requires no recruitment, paid API, or apparatus; the previously developed empirical prospectus remains deferred.
 
-\section{Wnioski}
-Zdefiniowano jawne estymandy i kryterium nieestymowalności, a analityczny przykład wykazał rozbieżność surowej poprawy trafności i warunkowej selektywności. Ekran wsparcia motywuje kwalifikację dalszych metod; nie wyznaczono zwycięskiego estymatora ani liczebności badania empirycznego.
+\section{Conclusions}
+Explicit estimands and a nonestimability criterion were defined, and an analytical example demonstrated the discrepancy between raw accuracy improvement and conditional selectivity. The support screen motivates further qualification of the methods; no winning estimator or empirical-study sample size has been selected.
 
-\section*{Bibliografia}
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}

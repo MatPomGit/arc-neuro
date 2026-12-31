@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -15,11 +15,14 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Językowa dyfuzja norm w sieciach społecznych z AI}
+\title{Diffusion of linguistic norms in social networks involving AI}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+\small VIZJA University, Warsaw, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 
-\date{Szkic naukowy, wersja 0.1.2 | 22 grudnia 2026}
+\date{Scientific draft, version 0.1.2 | 22 December 2026}
 
 \begin{document}
 
@@ -27,84 +30,81 @@
 
 \begin{abstract}
 
-Zmianę częstości użycia wariantu językowego w sieci mogą generować transmisja między sąsiadami, wspólna ekspozycja na AI oraz podobieństwo połączonych użytkowników. Zaproponowano minimalny, binarny model aktualizacji logistycznej, w którym bezpośrednia ekspozycja i wpływ sąsiadów mają odrębne parametry. Pierwszorzędowy estymand obejmuje sparowaną różnicę końcowej adopcji przy włączeniu wpływu, przy zachowaniu tego samego grafu, ekspozycji i strumieni losowych. Zaplanowano porównanie topologii, warunków zerowych, homofilii i skorelowanej ekspozycji oraz kontrolę niepewności Monte Carlo. Model nie jest skalibrowany empirycznie.
+Changes in linguistic variant usage within a network may arise from transmission among neighbors, shared AI exposure and similarity among connected users. A minimal binary logistic update model was proposed with distinct parameters for direct exposure and peer influence. The primary estimand is the paired difference in final adoption when influence is enabled, holding the graph, exposure and random streams constant. Comparison of topologies, null conditions, homophily and correlated exposure was planned, together with Monte Carlo uncertainty control. The model has not been empirically calibrated.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Norma językowa jest tu rozumiana jako obserwowalna konwencja użycia: wybór jednego z dwóch równoważnych semantycznie sposobów sformułowania wypowiedzi przy takim samym kontekście. Przyjęcie oznacza użycie wariantu, nie internalizację norm moralnych, aprobatę ani zmianę przekonań. W modelu syntetycznym ten wybór ma jawny stan binarny. Pomiar empiryczny wymagałby zdefiniowania jednostki tekstu, kwalifikowanych kontekstów, słownika wariantów i trafności kodowania. Nie należy utożsamiać częstości wariantu ze zmianą postawy społecznej.
+A linguistic norm is understood here as an observable usage convention: the choice between two semantically equivalent phrasings in an otherwise identical context. Adoption denotes using a variant, not internalizing moral norms, endorsing them or changing beliefs. In the synthetic model, this choice has an explicit binary state. Empirical measurement would require defining the textual unit, eligible contexts, a lexicon of variants and coding validity. Variant frequency should not be equated with changes in social attitudes.
 
+Centola's (2010) network experiment showed that the arrangement of social contacts can alter behavioral diffusion in a controlled online environment. It does not follow that co-occurrence of utterances in an observed network demonstrates peer influence. Shared messages can reach many individuals without transmission along edges, and homophily may already produce similarity during tie formation. Persuasion in individual conversations with LLMs described by Salvi and colleagues (2025) provides grounds for separating direct exposure; it does not calibrate network parameters.
 
-Eksperyment sieciowy Centoli (2010) pokazał, że sposób rozmieszczenia kontaktów społecznych może zmieniać dyfuzję zachowania w kontrolowanym środowisku internetowym. Nie wynika z tego, że w obserwowanej sieci współwystępowanie wypowiedzi dowodzi wpływu sąsiedzkiego. Wspólne komunikaty mogą docierać do wielu osób bez transmisji przez krawędzie, a homofilia może powodować podobieństwo już w momencie formowania więzi. Perswazja w indywidualnych rozmowach z LLM opisana przez Salviego i współpracowników (2025) stanowi uzasadnienie wyodrębnienia bezpośredniej ekspozycji, nie źródło kalibracji parametrów sieciowych.
+\subsection{Ambiguity of diffusion mechanisms}
+Shalizi and Thomas (2011) formally analyzed the problem of indistinguishability between transmission and latent homophily in observational data. Network similarity may emerge because users select similar conversation partners rather than acquiring linguistic characteristics from them. Agarwal and colleagues (2025) found evidence of style homogenization under AI suggestions in controlled writing tasks. Shared exposure may thus alter the distribution of variants independently of transmission along edges. The project does not introduce the first network diffusion model, but investigates when these mechanisms produce similar final distributions and what is contributed by toggling influence in the model. P03 neither estimates an effect of an actual intervention on judgment ability in P02 nor addresses argument quality in P11. Simulation qualification requires neither text generation nor user data.
 
-\subsection{Wieloznaczność mechanizmów dyfuzji}
-Shalizi i Thomas (2011) formalnie analizowali problem nierozróżnialności transmisji i latentnej homofilii w danych obserwacyjnych. Podobieństwo w sieci może powstać dlatego, że użytkownicy wybierają podobnych rozmówców, a nie dlatego, że przejmują od nich własności języka. Agarwal i współautorzy (2025) uzyskali przesłanki homogenizacji stylu przy sugestiach AI w kontrolowanych zadaniach pisarskich. Wspólna ekspozycja może więc zmieniać rozkład wariantów niezależnie od transmisji przez krawędzie. Projekt nie wprowadza pierwszego modelu dyfuzji w sieci, lecz sprawdza, kiedy te mechanizmy generują podobne końcowe rozkłady oraz ile wnosi modelowe przełączenie samego wpływu. P03 nie estymuje efektu rzeczywistej interwencji na zdolność osądu P02 ani jakości argumentów P11. Nie wymaga generowania tekstów ani danych użytkowników do kwalifikacji symulacji.
+\section{Aim and research questions}
 
-\section{Cel i pytania badawcze}
+The primary question concerns the marginal effect of toggling peer influence with unchanged AI exposure and initialization. H1 is model-based: the magnitude and direction of the contrast depend on parameters describing network prevalence of the target variant, exposure and topology. No universally positive effect is assumed. In a specific null scenario ($\beta_S=0$ in both arms), identical random streams must yield identical trajectories. The secondary question concerns similarity of trajectories and variant segregation generated by different mechanisms.
 
-Pytanie główne dotyczy wartości marginalnego efektu przełączenia wpływu sąsiedzkiego przy niezmienionej ekspozycji AI i inicjalizacji. H1 ma charakter modelowy: wielkość i kierunek kontrastu zależą od parametrów zanurzenia sieci w wariancie docelowym, ekspozycji i topologii. Nie zakłada się uniwersalnie dodatniego efektu. W konkretnym scenariuszu zerowym ($\beta_S=0$ w obu ramionach) identyczne strumienie losowe muszą dać identyczne trajektorie. Pytanie wtórne dotyczy podobieństwa trajektorii i segregacji wariantów generowanych przez różne mechanizmy.
+\section{Materials and methods}
 
-\section{Materiał i metody}
+The plan involves simulating norm diffusion in networks with fixed topology, where text produced by humans and AI appears. Primary outcome: paired difference in final adoption; adoption trajectory and variant segregation are secondary. No completed analyses or results are presented. Before implementation, material sources, quality criteria, reproducibility procedures and licenses must be established.
 
-Plan zakłada symulację rozpowszechniania norm w sieciach o stałej topologii, w których pojawiają się teksty tworzone przez ludzi i AI. Pierwszorzędowy wskaźnik: sparowana różnica końcowej adopcji; trajektoria adopcji i segregacja wariantów są wtórne. Nie przedstawia się przeprowadzonych analiz ani uzyskanych wyników. Przed realizacją konieczne jest określenie źródeł materiału, kryteriów jakości, zasad reprodukowalności i licencji.
+\subsection{Levels of data generation}
+An edge defines the potential for exposure to a variant adopted by a neighbor. A node and iteration define a process observation but not an independent replication. Pairing concerns the entire network and independent initialization: the initial state, AI exposure and random stream are shared within the pair, with peer influence enabled in just one version. Thus, the difference in final variant proportion concerns this model toggle rather than the effect of modifying an actual social network.
 
-
-\subsection{Poziomy generowania danych}
-Krawędź określa możliwość ekspozycji na wariant przyjęty przez sąsiada. Węzeł i iteracja wyznaczają obserwację procesu, ale nie stanowią niezależnej replikacji. Sparowanie dotyczy całej sieci i niezależnej inicjalizacji: stan początkowy, ekspozycja na AI i strumień losowy są wspólne w parze, a wpływ sąsiadów jest włączony tylko w jednej wersji. Różnica końcowego udziału wariantu dotyczy więc tego modelowego przełączenia, nie efektu zmiany rzeczywistej sieci społecznej.
-
-\subsection{Formalny model minimalny}
-Sieć $G=(V,E)$ o $N$ węzłach jest nieskierowana, bez pętli własnych i stała w czasie. Stopień węzła $d_i$ określa liczbę sąsiadów. Stan $Y_{it}\in\{0,1\}$ oznacza przyjęcie wariantu w chwili $t$. Bezpośrednia ekspozycja $A_{it}\in\{0,1\}$ jest przydzielanym syntetycznie bodźcem AI, nie przewidywaniem pochodzenia tekstu. Dla $d_i>0$:
+\subsection{Formal minimal model}
+The network $G=(V,E)$ with $N$ nodes is undirected, has no self-loops and is fixed over time. Node degree $d_i$ denotes the number of neighbors. State $Y_{it}\in\{0,1\}$ denotes adoption of the variant at time $t$. Direct exposure $A_{it}\in\{0,1\}$ is a synthetically assigned AI stimulus, not a prediction of text provenance. For $d_i>0$:
 \[
  S_{it}=\frac1{d_i}\sum_{j:(i,j)\in E}Y_{j,t},\quad
  \tilde S_{it}=S_{it}-1/2.
 \]
-Dla węzłów izolowanych przyjmuje się $\tilde S_{it}=0$ (brak wpływu). Aktualizacja synchroniczna ma postać
+For isolated nodes assume $\tilde S_{it}=0$ (no influence). The synchronous update is
 \[
  q_{i,t+1}=\sigma(b_0+b_X X_i+b_PY_{it}+b_A A_{it}+b_S \tilde S_{it}),
  \quad Y_{i,t+1}=\mathbb 1(U_{it}<q_{i,t+1}),
 \]
-gdzie $\sigma(x)=(1+\exp(-x))^{-1}$, $X_i\in\{0,1\}$ to wcześniej przydzielona cecha grupowa, a $U_{it}$ to niezależna zmienna jednostajna. Centrowanie wpływu pozwala odróżnić przewagę wariantu w otoczeniu od stałego dodatkowego przesunięcia logitu; przy większości wariantu alternatywnego może zmniejszać przyjęcie celu. $b_P$ reprezentuje zależność od poprzedniego stanu, nie trwałość przekonań. Bezpośrednia ekspozycja i wpływ sąsiadów nie są identyfikowalne z samych rozkładów przyjęcia, lecz w symulacji parametry są jawne i kontrolowane.
+where $\sigma(x)=(1+\exp(-x))^{-1}$, $X_i\in\{0,1\}$ is a previously assigned group characteristic, and $U_{it}$ is an independent uniform random variable. Centering influence separates local variant predominance from a constant additional logit shift; when the alternative variant dominates it can reduce target adoption. $b_P$ represents dependence on the previous state, rather than persistence of beliefs. Direct exposure and peer influence are not identifiable from adoption distributions alone, but their parameters are explicit and controlled in simulation.
 
-\subsection{Topologie i warianty generatora}
-Kandydacki benchmark obejmuje $N=200$ węzłów i $T=50$ kroków, przy średnim oczekiwanym stopniu około 8: graf Erdősa--Rényiego z $p=8/(N-1)$, graf małego świata z początkowym pierścieniem stopnia 8 i prawdopodobieństwem przepięcia 0,1 oraz dwublokowy graf stochastyczny o analogicznym oczekiwanym stopniu. W ostatnim modelu $X_i$ identyfikuje dwie równoliczne grupy, a kandydackie $p_{\rm in}=0{,}06$, $p_{\rm out}=(8-99p_{\rm in})/100=0{,}0206$. Różnice stopnia i liczba izolowanych węzłów są raportowane, nie wymusza się spójności przez usuwanie grafów. Homofilia odpowiada jednoczesnemu uzależnieniu prawdopodobieństwa krawędzi i preferencji wyjściowych od $X_i$; dodatkowy scenariusz przyjmuje inicjalizację o różnych częstościach w grupach, zachowując ten sam graf w parze.
+\subsection{Topologies and generator variants}
+The candidate benchmark comprises $N=200$ nodes and $T=50$ steps, with mean expected degree approximately 8: an Erdős--Rényi graph with $p=8/(N-1)$, a small-world graph initially ring-connected with degree 8 and rewiring probability 0.1, and a two-block stochastic graph with an analogous expected degree. In the latter model, $X_i$ identifies two equally sized groups, and candidate values are $p_{\rm in}=0.06$, $p_{\rm out}=(8-99p_{\rm in})/100=0.0206$. Differences in degree and numbers of isolated nodes are reported; connectivity is not imposed by discarding graphs. Homophily corresponds to simultaneous dependence of edge probability and initial preferences on $X_i$; an additional scenario uses initialization with different group frequencies, holding the graph fixed within pairs.
 
-W scenariuszach bazowych przyjmuje się kandydacko $b_0=-0{,}5$, $b_P=1$, $b_X=0$, $b_A\in\{0,1\}$, $b_S\in\{0,1,2\}$ oraz niezależną ekspozycję Bernoullego z prawdopodobieństwem 0,3. Początkowa częstość wariantu jest generowana z Bernoullego o parametrze 0,2, 0,5 lub 0,8. Siatka nie reprezentuje efektów z literatury empirycznej. Cztery podstawowe kombinacje mechanizmów to $b_A=b_S=0$, tylko $b_A>0$, tylko $b_S>0$ oraz oba dodatnie. W alternatywie wspólnej ekspozycji wszyscy członkowie grupy w chwili $t$ otrzymują wspólną zmienną Bernoullego zamiast niezależnych bodźców, z zachowaniem identycznego prawdopodobieństwa marginalnego. Dla homofilii symetrycznej stosuje się odrębne preferencje wyjściowe i niezerowy $b_X$, z kontrolą wspólnej ekspozycji oddzielnie. Porównanie $b_S$ z zerem wewnątrz każdej konfiguracji wykorzystuje dokładnie te same $G,X,Y_0,A,U$. Zmienia się wyłącznie współczynnik wpływu; pozostają te same równoległe losowania także wtedy, gdy trajektorie się rozchodzą.
+Baseline scenarios provisionally assume $b_0=-0.5$, $b_P=1$, $b_X=0$, $b_A\in\{0,1\}$, $b_S\in\{0,1,2\}$ and independent Bernoulli exposure with probability 0.3. Initial variant prevalence is generated using Bernoulli parameters of 0.2, 0.5 or 0.8. The grid does not represent effects from empirical literature. The four basic mechanism combinations are $b_A=b_S=0$, only $b_A>0$, only $b_S>0$, and both positive. Under shared exposure, all group members at time $t$ receive a common Bernoulli variable instead of independent stimuli, with the same marginal probability. For symmetric homophily, distinct initial preferences and a nonzero $b_X$ are used, controlling shared exposure separately. Comparison of $b_S$ with zero within every configuration uses exactly the same $G,X,Y_0,A,U$. Only the influence coefficient changes; common parallel draws are retained even when trajectories diverge.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Proponowany plan analityczny: analiza parametrów dyfuzji, topologii i reprodukowalności symulacji. Zamrożenie estymandu, kryteriów jakości i analiz wrażliwości nastąpi przed dostępem do danych; na tym etapie nie ma oszacowań ani wyników.
+The proposed analysis examines diffusion parameters, topology and simulation reproducibility. The estimand, quality criteria and sensitivity analyses will be frozen before data access; estimates and results are unavailable at this stage.
 
-\subsection{Decyzja metodologiczna}
-Ujednolicono estymand z decyzją T01: różnica końcowej częstości wariantu docelowego w sparowanych niezależnych sieciach z wpływem sąsiadów i bez wpływu, przy identycznej ekspozycji AI i stanie początkowym. Trajektoria częstości i bezwzględna różnica między zdefiniowanymi grupami są wtórne; segregacja wariantów nie jest polaryzacją postaw. Model minimalny: synchroniczna binarna aktualizacja logistyczna z osobnymi predyktorami ekspozycji AI, poprzedniego stanu i udziału sąsiadów stosujących wariant. Warunki zerowe: brak obu mechanizmów, wyłącznie ekspozycja na AI, wyłącznie wpływ sąsiadów oraz oba mechanizmy; wspólna ekspozycja grupowa i homofilia jako alternatywne generatory. Sieci pozostają stałe w trakcie przebiegu. Niezależne ziarna generatora sieci wyznaczają jednostki analizy, a w parach stosuje się wspólne liczby losowe. Przed główną symulacją ustalić końcowy krok, siatkę parametrów i liczbę sieci według precyzji Monte Carlo; nie dobierać ich według kierunku efektu. Wnioskowanie ogranicza się do modelu.
+\subsection{Methodological decision}
+The estimand was aligned with decision T01: difference in final target-variant frequency in paired independent networks with and without peer influence, at identical AI exposure and initialization. Frequency trajectory and absolute difference between predefined groups are secondary; variant segregation is not attitude polarization. Minimal model: synchronous binary logistic update with separate predictors for AI exposure, previous state and proportion of neighbors using the variant. Null conditions: neither mechanism, only AI exposure, only peer influence, and both mechanisms; shared group exposure and homophily serve as alternative generators. Networks remain fixed during each run. Independent seeds for the network generator define units of analysis, and common random numbers are used within pairs. Before the main simulation, establish the final step, parameter grid and number of networks according to Monte Carlo precision rather than selecting them according to effect direction. Inference is limited to the model.
 
-\subsection{Estymand, precyzja i analiza wrażliwości}
-Dla replikacji sieci $r$ i warunku $s$ udział docelowego wariantu wynosi $p_{rs}(t)=N^{-1}\sum_i Y_{ri,t}^{(s)}$. Główny kontrast scenariusza $\hat\Delta=R^{-1}\sum_r D_r$ z $D_r=p_{r,1}(T)-p_{r,0}(T)$ opisuje efekt włączenia wpływu w określonym generatorze sieci. Standardowy błąd Monte Carlo to $s_D/\sqrt R$; 95-procentowy przedział wykorzystuje rozkład t po niezależnych sparowanych replikacjach. Przed głównym benchmarkiem niezależna seria 200 replikacji na konfigurację służy wyłącznie oszacowaniu odchylenia $s_D$; kandydacki cel połowy szerokości PU 0,01 daje $R=\lceil(1{,}96s_D/0{,}01)^2\rceil$, zaokrąglone w górę do 200, z minimum 200 i limitem zasobów 10000. Jeżeli szacowana precyzja nie jest osiągalna w limicie, raportuje się rzeczywistą niepewność, nie określa jej jako spełnioną. Ziarna serii głównej muszą być niezależne od serii planistycznej; deterministyczny scenariusz zerowy ma $\hat\Delta=0$, bez pozornej niepewności Monte Carlo. Wszystkie kombinacje składowych siatki są raportowane, bez selekcji korzystnego znaku. Nie traktuje się tysięcy węzłów ani powtarzanych chwil jako niezależnych sieci.
+\subsection{Estimand, precision and sensitivity analysis}
+For network replication $r$ and condition $s$, the target-variant proportion is $p_{rs}(t)=N^{-1}\sum_i Y_{ri,t}^{(s)}$. The primary scenario contrast $\hat\Delta=R^{-1}\sum_r D_r$ with $D_r=p_{r,1}(T)-p_{r,0}(T)$ describes the effect of enabling influence in a specified network generator. Monte Carlo standard error is $s_D/\sqrt R$; the 95 percent interval uses the t distribution across independent paired replications. Before the main benchmark, an independent series of 200 replications per configuration serves solely to estimate standard deviation $s_D$; a candidate target interval half-width of 0.01 gives $R=\lceil(1.96s_D/0.01)^2\rceil$, rounded up to 200, with a minimum of 200 and resource cap of 10000. If estimated precision cannot be achieved within the cap, actual uncertainty is reported rather than claiming the target was met. Main-series seeds must be independent of planning-series seeds; the deterministic null scenario has $\hat\Delta=0$, without spurious Monte Carlo uncertainty. All grid combinations are reported without selection based on favorable signs. Thousands of nodes or repeated time points are not treated as independent networks.
 
-Miara wtórna $B_r(t)=|\bar Y_{X=1}(t)-\bar Y_{X=0}(t)|$ opisuje rozdzielenie częstości między wcześniej zdefiniowanymi grupami. Wymaga obu niepustych grup. Trajektorie $p(t)$ i $B(t)$ odczytuje się jako opisy procesu, nie serię niezależnych testów. Analiza wrażliwości obejmuje wielkość grafu 100 i 400, inne stany początkowe, horyzont 25 i 100, gęstość i alternatywę z niesynchroniczną aktualizacją, wyłącznie w uprzednio określonych scenariuszach. W szczególności końcowe udziały zbliżone w przypadku wspólnej ekspozycji i transmisji nie są dowodem równoważnych mechanizmów.
+Secondary measure $B_r(t)=|\bar Y_{X=1}(t)-\bar Y_{X=0}(t)|$ describes separation of frequencies between predefined groups. Both groups must be nonempty. Trajectories $p(t)$ and $B(t)$ describe the process rather than a series of independent tests. Sensitivity analysis covers graph sizes of 100 and 400, other initial states, horizons of 25 and 100, density, and an asynchronous-update alternative, solely in prespecified scenarios. In particular, similar final proportions under shared exposure and transmission do not demonstrate equivalent mechanisms.
 
-\subsection{Weryfikacja implementacji}
-Dedykowane testy Python przed głównymi przebiegami obejmą graf bez krawędzi, symetrię etykiet w warunku z odpowiednio odwróconymi parametrami i stanami, przypadek $b_S=0$ w obu ramionach, brak ekspozycji, dokładną jednokrokową propagację na małym grafie i brak aktualizacji sekwencyjnej w wariancie synchronicznym. Należy sprawdzić, czy generowanie topologii, inicjalizacji, ekspozycji i aktualizacji wykorzystuje rozdzielne strumienie seedów i czy replay pary zachowuje identyczny wynik. Manifest ma zawierać parametry, definicję topologii, ziarna, wersje kodu i środowiska, liczbę replikacji oraz jawny rejestr awarii. Nie przeprowadzono tych symulacji na tym etapie.
+\subsection{Implementation verification}
+Dedicated Python tests before the main runs will cover edgeless graphs, label symmetry under appropriately reversed parameters and states, $b_S=0$ in both arms, no exposure, exact one-step propagation on a small graph and absence of sequential updating in the synchronous variant. Verify whether topology generation, initialization, exposure and updating use distinct seed streams and whether pair replay preserves identical results. The manifest must include parameters, topology definition, seeds, code and environment versions, replication count and an explicit failure log. These simulations have not been conducted at this stage.
 
-\section{Wyniki}
+\section{Results}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+No empirical results, statistics or unperformed analyses are included in this file. This section requires completion after obtaining and verifying supporting material.
 
+\subsection{Simulation experiment plan}
+The null conditions distinguish the absence of both mechanisms from exposure alone, influence alone and simultaneous mechanisms. Shared group exposure and homophily evaluate whether a similar final distribution can be obtained without the proposed transmission. Trajectories are not independent tests at every step, but a description of the process in relation to the primary final contrast. Project status denotes a decision to continue simulation development rather than a completed benchmark; this version does not report trajectories or effect sizes.
 
-\subsection{Plan doświadczenia symulacyjnego}
-Warunki zerowe oddzielają przypadek bez obu mechanizmów od przypadków samej ekspozycji, samego wpływu i współwystępowania mechanizmów. Wspólna ekspozycja grupowa i homofilia są wariantami sprawdzającymi, czy podobny rozkład końcowy można uzyskać bez postulowanej transmisji. Trajektorie nie są niezależnymi testami na każdym kroku, lecz opisem przebiegu względem głównego kontrastu końcowego. Status projektu oznacza decyzję o kontynuacji opracowania symulacji, nie zakończony benchmark; w tej wersji nie raportuje się przebiegów ani wielkości efektu.
+\section{Discussion and limitations}
 
-\section{Dyskusja i ograniczenia}
+In the generator, a large cluster at the end of a run may arise from a shared exposure source even with peer transmission disabled. Scenario contrasts should therefore be interpreted with attention to the sequence and timing of adoption rather than final variant proportions alone. A simulation design can show when the proposed observations distinguish mechanisms; it does not identify a mechanism in an actual network where relationships and exposures were not controlled.
 
-W generatorze duży klaster na końcu przebiegu może powstać wskutek wspólnego źródła ekspozycji również przy wyłączonej transmisji sąsiedzkiej. Kontrasty scenariuszy należy zatem interpretować z uwzględnieniem sekwencji przyjęć i czasu ich wystąpienia, a nie tylko końcowych udziałów wariantów. Układ symulacyjny może pokazać, kiedy proponowane obserwacje rozróżniają mechanizmy; nie identyfikuje mechanizmu w rzeczywistej sieci, w której relacje i ekspozycje nie były kontrolowane.
+Limitations include possible measurement errors, sampling, alternative mechanisms and limited generalizability. Correlation does not establish causation; technical correctness does not demonstrate clinical significance.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+\section{Conclusions}
 
-\section{Wnioski}
+A framework has been defined, but no conclusions exceeding the available evidence have been drawn.
 
-Zdefiniowano ramy opracowania, ale nie sformułowano wniosków wykraczających poza dostępny stan dowodów.
-
-\section*{Bibliografia}
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}

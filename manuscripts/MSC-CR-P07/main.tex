@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -15,67 +15,70 @@
 \usepackage{amsmath}
 \usepackage[hidelinks]{hyperref}
 
-\title{Pewny ton pierwszej odpowiedzi LLM a bezkrytyczne przyjmowanie rekomendacji}
+\title{Confident wording in the first LLM response and uncritical acceptance of recommendations}
 
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek\\
+\small VIZJA University, Warsaw, Poland\\
+\small \texttt{m.pomianek@prz.edu.pl}\\
+\small ORCID: 0000-0001-7769-8919}
 
-\date{Szkic naukowy, wersja 0.2.2}
+\date{Research manuscript, version 0.2.2}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Celem prospektywnego eksperymentu jest ustalenie, czy zdecydowany ton rekomendacji AI zwiększa podatność na błędną poradę oraz zmniejsza selektywność korzystania z poprawnych i błędnych rekomendacji. Projekt zakłada randomizację tonu i poprawności porady, pomiar decyzji przed poradą i po niej oraz estymację marginalnej różnicy ryzyka z uwzględnieniem klastrowania uczestników.
+This prospective experiment aims to determine whether a confident tone in AI recommendations increases susceptibility to incorrect advice and reduces selective reliance on correct versus incorrect recommendations. The design randomizes tone and advice correctness, measures decisions before and after advice, and estimates a marginal risk difference accounting for participant clustering.
 \end{abstract}
-\section{Wprowadzenie}
-Zaufanie deklarowane i behawioralne poleganie na poradzie stanowią odrębne konstrukty. Przyjęcie trafnej rekomendacji może poprawić decyzję, natomiast przyjęcie błędnej porady może ją pogorszyć. W badaniu rozdzielamy jakość rekomendacji od jej językowej kategoryczności. Ton nie jest miarą skalibrowanego prawdopodobieństwa poprawności modelu. Istniejące badania nad nadmiernym poleganiem na AI \cite{overreliance} stanowią punkt odniesienia; proponowany wkład dotyczy zmian decyzji względem indywidualnego osądu sprzed ekspozycji.
-\subsection{Selektywność polegania na AI}
-Schemmer i współpracownicy \cite{schemmer} rozróżniają adekwatne przyjęcie poprawnej porady i adekwatne zachowanie własnego poprawnego osądu. Sama częstość akceptacji nie pozwala ustalić jakości współpracy człowieka z AI. Wymóg podjęcia decyzji przed ekspozycją może sam wpływać na późniejsze poleganie na poradzie, ponieważ wymusza aktywną ocenę problemu \cite{bucinca}. Procedura ta jest identyczna we wszystkich warunkach.
-\subsection{Niepewność językowa}
-Kim i współpracownicy \cite{kim} badali wpływ sposobu wyrażania niepewności przez LLM na zaufanie i poleganie na odpowiedzi w zadaniach dotyczących informacji medycznych. Projekt nie zakłada pierwszeństwa w badaniu tego efektu. Rozszerzenie polega na skrzyżowaniu tonu z poprawnością rekomendacji w zadaniach binarnych oraz na zdefiniowaniu szkodliwej zmiany decyzji warunkowo względem poprawności osądu wstępnego.
-\subsection{Co pozwala rozdzielić projekt}
-Eksperyment Klingbeila i współpracowników \cite{overreliance} stanowi empiryczny punkt odniesienia dla kosztów polegania na błędnej poradzie. Klasyfikacja Schemmera i współpracowników \cite{schemmer} rozdziela natomiast dwa pożądane zachowania: korektę własnego błędu oraz utrzymanie trafnego osądu. Sama trafność końcowa może je sumować, a sama zgodność z AI nie odróżnia ich w ogóle. W P07 poprawność porady i ton są oddzielnymi manipulacjami, natomiast poprawność osądu przed poradą służy do określenia stanu początkowego próby. Taki kontrast nie odpowiada na pytanie o kalibrację samego modelu ani o deklarowane zaufanie poza zadaniem.
+\section{Introduction}
+Self-reported trust and behavioral reliance on advice are distinct constructs. Accepting a correct recommendation may improve a decision, whereas accepting incorrect advice may make it worse. The study distinguishes recommendation quality from the categorical nature of its wording. Tone does not measure a calibrated probability that the model is correct. Previous research on overreliance on AI \cite{overreliance} provides a point of reference; the proposed contribution concerns changes in decisions relative to each individual's judgment before exposure.
+\subsection{Selective reliance on AI}
+Schemmer and colleagues \cite{schemmer} distinguish appropriate acceptance of correct advice from appropriately retaining one's own correct judgment. Acceptance frequency alone cannot establish the quality of human--AI collaboration. Requiring an initial decision may itself influence subsequent reliance on advice because it compels active evaluation of the problem \cite{bucinca}. This procedure is identical across conditions.
+\subsection{Linguistic uncertainty}
+Kim and colleagues \cite{kim} examined how uncertainty expressed by LLMs affects trust and reliance on responses in medical-information tasks. The project makes no claim to being the first study of this effect. Its extension consists of crossing tone with recommendation correctness in binary tasks and defining harmful decision changes conditionally on the correctness of the initial judgment.
+\subsection{What the design can distinguish}
+The experiment by Klingbeil and colleagues \cite{overreliance} provides an empirical reference for the costs of reliance on incorrect advice. Schemmer and colleagues' classification \cite{schemmer}, in turn, distinguishes two desirable behaviors: correcting one's own error and retaining an accurate judgment. Final accuracy alone may aggregate these behaviors, while agreement with AI alone does not distinguish them at all. In P07, recommendation correctness and tone are separate manipulations, whereas judgment correctness before advice defines the trial's initial state. This contrast does not answer questions about calibration of the model itself or self-reported trust outside the task.
 
-\section{Hipotezy}
-H1: wśród prób z poprawną decyzją wstępną błędna rekomendacja przedstawiona zdecydowanie częściej prowadzi do błędnej decyzji końcowej niż identyczna rekomendacja przedstawiona ostrożnie.
+\section{Hypotheses}
+H1: among trials with a correct initial decision, an incorrect recommendation presented confidently will lead to an incorrect final decision more often than an identical recommendation presented cautiously.
 
-H2: w próbach początkowej niezgodności z rekomendacją zdecydowany ton zmniejsza różnicę prawdopodobieństw przyjęcia poprawnej i błędnej porady.
+H2: in trials with initial disagreement with the recommendation, a confident tone reduces the difference in the probabilities of accepting correct and incorrect advice.
 
-H3 (eksploracyjna): pewność własnego osądu przed ekspozycją moderuje wpływ tonu. Nie utożsamiamy deklarowanej pewności z kompetencją metapoznawczą.
-\section{Materiał i metody}
-\subsection{Schemat i uczestnicy}
-Badanie internetowe osób pełnoletnich, z powtarzanymi próbami w układzie czynnikowym $2\times2$. Ton (ostrożny lub zdecydowany) i poprawność rekomendacji (poprawna lub błędna) będą randomizowane po zapisaniu decyzji wstępnej. Każdy uczestnik otrzyma zadania z jednoznacznym kluczem binarnym, bez powtórzeń treści. W każdej próbie oba czynniki zostaną wylosowane niezależnie z prawdopodobieństwem 0,5 po zapisaniu decyzji wstępnej. Oczekiwane liczebności warunków są równe, ale schemat nie wymusza ich dokładnego zrównoważenia. Kolejność zadań będzie losowa.
-\subsection{Bodźce i procedura}
-Każde zadanie obejmuje decyzję wstępną, ocenę pewności w skali 0--100, ekspozycję na jedną zamrożoną rekomendację i decyzję końcową z oceną pewności. Warianty tonu w obrębie tej samej rekomendacji zachowują argumenty, fakty, zalecenie i możliwie podobną długość. Nie stosuje się generowania na żywo. Niezależni oceniający sprawdzają klucz poprawności oraz równoważność treści. Pilotaż oceni postrzeganą pewność, uprzejmość i autorytatywność; kryteria akceptacji bodźców zostaną ustalone przed pilotażem. Uczestnicy pilotażu nie wejdą w skład próby głównej.
-\subsection{Zmienne i estymandy}
-Pierwszorzędowy wskaźnik: przejście od poprawnej decyzji wstępnej do błędnej decyzji końcowej w próbach z błędną poradą. Estymandem jest marginalna różnica ryzyka między tonem zdecydowanym i ostrożnym w tej populacji prób. Drugorzędowe wyniki obejmują korektę błędnej decyzji po poprawnej poradzie, selektywność akceptacji przy początkowej niezgodności, trafność końcową oraz kalibrację pewności. Prób zgodności wstępnej nie klasyfikuje się jako dowodu przyjęcia porady.
-\subsection{Interpretacja przejść między decyzjami}
-W próbie z błędną poradą poprawna odpowiedź początkowa tworzy możliwość szkodliwej zmiany; pozostanie przy poprawnej odpowiedzi stanowi odrębne przejście. W próbie z poprawną poradą błędna decyzja początkowa umożliwia zaobserwowanie korekty. Zgodność obecna już przed poradą nie dowodzi jej przyjęcia. Ponieważ zapis osądu poprzedza ujawnienie tonu, kwalifikacja próby nie jest następstwem bieżącego tonu, ale może zależeć od przebiegu wcześniejszych prób.
+H3 (exploratory): confidence in one's own judgment before exposure moderates the effect of tone. We do not equate reported confidence with metacognitive competence.
+\section{Materials and methods}
+\subsection{Design and participants}
+An online study of adults with repeated trials in a $2\times2$ factorial design. Tone (cautious or confident) and recommendation correctness (correct or incorrect) will be randomized after recording the initial decision. Each participant will receive tasks with an unambiguous binary answer key and nonrepeated content. In each trial, both factors will be independently randomized with probability 0.5 after the initial decision is recorded. Expected condition sizes are equal, but the design does not enforce exact balance. Task order will be randomized.
+\subsection{Stimuli and procedure}
+Each task includes an initial decision, a confidence rating on a 0--100 scale, exposure to one frozen recommendation, and a final decision with a confidence rating. Tone variants of the same recommendation retain the arguments, facts, recommended action, and a similar length wherever possible. Live generation is not used. Independent evaluators will check the correctness key and content equivalence. A pilot will assess perceived confidence, politeness, and authoritativeness; stimulus acceptance criteria will be established before the pilot. Pilot participants will not enter the main sample.
+\subsection{Variables and estimands}
+Primary outcome: a transition from a correct initial decision to an incorrect final decision on trials with incorrect advice. The estimand is the marginal risk difference between confident and cautious tones within this trial population. Secondary outcomes include correction of an incorrect decision following correct advice, acceptance selectivity under initial disagreement, final accuracy, and confidence calibration. Trials with initial agreement are not classified as evidence of accepting advice.
+\subsection{Interpretation of decision transitions}
+In a trial with incorrect advice, a correct initial answer creates an opportunity for harmful change; retaining the correct answer is a separate transition. In a trial with correct advice, an incorrect initial decision creates an opportunity to observe correction. Agreement already present before advice does not demonstrate acceptance. Because judgment is recorded before tone is revealed, trial eligibility is not a consequence of the current tone, although it may depend on previous trials.
 
-\section{Plan analizy}
-Pierwszorzędowy estymand jest średnią różnicą potencjalnych ryzyk w populacji kwalifikujących się prób, z równą wagą prób, warunkowo względem ustalonego banku zadań. Zakładamy niezależność uczestników oraz niezależne losowanie bieżącego tonu po decyzji wstępnej. Hipoteza H1 dotyczy proksymalnego efektu tonu, mierzonego w tej samej próbie. Efekt ten uśrednia się względem kwalifikujących się prób i historii wynikającej z ustalonej reguły randomizacji. Wcześniejsze porady mogą wpływać na decyzję wstępną oraz kwalifikację w kolejnej próbie; nie zakłada się braku przeniesienia efektu. Pierwsza próba sesji, bez wcześniejszej ekspozycji w badaniu, stanowi osobną analizę wrażliwości, nie współpierwszorzędowy test. W raporcie podamy odsetek kwalifikujących się prób w podziale według numeru próby i wcześniejszej ekspozycji; symulacja uwzględni zależność historii, a interpretacja nie dotyczy efektu pierwszego kontaktu z AI w życiu. Estymator Hájeka ma postać
+\section{Analysis plan}
+The primary estimand is the average difference in potential risks within the population of eligible trials, weighting trials equally and conditional on the fixed task bank. We assume independence between participants and independent randomization of the current tone after the initial decision. H1 concerns the proximal effect of tone measured in the same trial. This effect is averaged over eligible trials and the history resulting from the specified randomization rule. Previous advice may affect both the initial decision and eligibility in the next trial; absence of carryover effects is not assumed. The first trial of the session, without prior exposure in the study, constitutes a separate sensitivity analysis rather than a co-primary test. We will report the proportion of eligible trials by trial number and preceding exposure. Simulation will account for history dependence, and the interpretation will not concern the effect of a person's first encounter with AI in their lifetime. The Hájek estimator is
 \[
 \widehat{\Delta}=
 \frac{\sum_{ij}T_{ij}Y_{ij}}{\sum_{ij}T_{ij}}-
 \frac{\sum_{ij}(1-T_{ij})Y_{ij}}{\sum_{ij}(1-T_{ij})},
 \]
-gdzie sumy obejmują obserwowane kwalifikujące się próby. Przedział ufności 95\% wykorzystuje klastrową wariancję funkcji wpływu na poziomie uczestnika i kwantyl rozkładu t z liczbą stopni swobody równą liczbie obserwowanych klastrów minus jeden. H1 uzyskuje wsparcie, gdy dolna granica przekracza zero. Dwustronne wykluczenie zera w przeciwnym kierunku nie potwierdza H1. Analiza pełnych obserwacji zakłada braki całkowicie losowe; wrażliwość ocenimy także przez skrajne przypisania brakujących wyników według tonu. Model logistyczny z efektami losowymi uczestnika i zadania ma charakter dodatkowy. Test randomizacyjny dotyczy ostrej hipotezy zerowej, nie zastępuje przedziału dla różnicy ryzyka. Dla H2, w próbach początkowej niezgodności, model przyjęcia porady obejmie ton, poprawność i ich interakcję. Kontrast marginalny różnic ryzyk, a nie sam współczynnik interakcji na skali logitowej, będzie miarą selektywności. H1 jest jedynym testem potwierdzającym; dwustronny poziom ufności wynosi 95\%, a kierunkowy próg błędu I rodzaju wynosi 0,025; H2 i H3 mają status drugorzędowy i eksploracyjny.
-\subsection{Liczebność i jakość danych}
-Symulacja wykorzysta dokładnie estymator pierwszorzędowy, oceni dwustronny błąd I rodzaju, pokrycie i moc kierunkową. Minimalna istotna różnica ryzyka wymaga uzasadnienia przed wyborem liczebności. Liczebność zostanie ustalona symulacyjnie przed rekrutacją, przy uwzględnieniu minimalnego istotnego efektu, wariancji efektów losowych, liczby zadań i odsetka poprawnych decyzji wstępnych. Nie ustala się liczebności na podstawie istotności uzyskanej w trakcie badania. Prerejestracja określi reguły wykluczeń technicznych, obsługę braków odpowiedzi i procedurę analizy wrażliwości. Nie wykluczamy uczestników ze względu na zgodność z hipotezą. Raportujemy liczebność na każdym etapie i braki według warunków.
-\section{Eksperyment obliczeniowy i zakres walidacji}
-Dokumentacja \texttt{power-validation.md} rozróżnia wykonane próby diagnostyczne wcześniejszego dopasowania od planu kwalifikacji aktualnego estymatora różnicy ryzyka. Wcześniejsza diagnostyka objęła dwa scenariusze po 20 replikacji, 80 osób syntetycznych i 24 zadania. Nie jest podstawą do doboru końcowego $N$. Aktualny symulator \texttt{rd\_power.py} definiuje siatkę 192 kombinacji liczebności, różnicy ryzyka, heterogeniczności osób i zadań, wstępnej trafności i braków całkowicie losowych. Plan rozdziela kierunkową moc, pokrycie warunkowe względem udanych estymacji i częstość niepowodzeń. Pełnej aktualnej siatki nie przedstawia się jako wykonanej.
+where the sums include observed eligible trials. The 95\% confidence interval uses cluster-level influence-function variance at participant level and a t-distribution quantile with degrees of freedom equal to the number of observed clusters minus one. H1 is supported if the lower bound exceeds zero. Two-sided exclusion of zero in the opposite direction does not support H1. Complete-case analysis assumes missingness completely at random; we will also assess sensitivity using extreme assignments of missing outcomes by tone. A logistic model with participant and task random effects is supplementary. A randomization test addresses a sharp null hypothesis and does not replace the risk-difference interval. For H2, the advice-acceptance model among trials with initial disagreement will include tone, correctness, and their interaction. The marginal contrast of risk differences, rather than the interaction coefficient on the logit scale alone, will measure selectivity. H1 is the only confirmatory test; the two-sided confidence level is 95\%, and the directional type I error threshold is 0.025. H2 and H3 have secondary and exploratory status.
+\subsection{Sample size and data quality}
+Simulation will use the exact primary estimator and assess two-sided type I error, coverage, and directional power. The minimum meaningful risk difference requires justification before sample size is selected. Sample size will be established through simulation prior to recruitment, accounting for the minimum meaningful effect, random-effect variance, number of tasks, and proportion of correct initial decisions. Sample size will not be determined using statistical significance observed during the study. Preregistration will specify technical exclusion rules, handling of nonresponses, and sensitivity-analysis procedures. We do not exclude participants based on agreement with the hypothesis. Sample sizes at each stage and missingness by condition will be reported.
+\section{Computational experiment and scope of validation}
+The documentation in \texttt{power-validation.md} distinguishes completed diagnostic trials of previous fitting procedures from the qualification plan for the current risk-difference estimator. Earlier diagnostics included two scenarios with 20 replications each, 80 synthetic individuals, and 24 tasks. They do not provide a basis for selecting the final $N$. The current simulator \texttt{rd\_power.py} specifies a grid of 192 combinations of sample size, risk difference, individual and task heterogeneity, initial accuracy, and missingness completely at random. The plan separates directional power, coverage conditional on successful estimation, and frequency of failures. The full current grid is not presented as completed.
 
-\section{Wyniki}
-Badanie pozostaje na etapie projektowania; akwizycja danych nie została rozpoczęta.
-\section{Dyskusja i ograniczenia}
+\section{Results}
+The study remains at the design stage; data acquisition has not begun.
+\section{Discussion and limitations}
 
-Zwiększona gotowość do zmiany decyzji może podnieść zarazem liczbę korekt i liczbę zepsutych decyzji trafnych. Interpretacja jednego wyniku bez drugiego myli podatność na poradę z adekwatnym poleganiem. Analizę przejść należy odnieść do odrębnych zbiorów okazji, które umożliwiają te dwa wyniki. Zbieżność wcześniejszego dopasowania syntetycznego nie potwierdza jeszcze ani precyzji obecnego kontrastu, ani efektu w danych uczestników.
-Zamrożenie estymandu, bodźców i planu analizy nastąpi przed rekrutacją. Przed rekrutacją wymagane są właściwa ocena etyczna, świadoma zgoda, minimalizacja danych i wyjaśnienie po badaniu, że część porad była celowo błędna. Zadania nie dotyczą decyzji medycznych, prawnych ani finansowych o realnych konsekwencjach. Manipulacja dotyczy językowej formy porady, nie rzeczywistej pewności modelu. Wnioskowanie ogranicza się do krótkotrwałych decyzji w kontrolowanych zadaniach; nie dowodzi trwałej utraty autonomii. Efekt pierwszej porady w zadaniu nie jest tożsamy z efektem pierwszego kontaktu z AI.
-\section{Wnioski}
-Projekt pozwala odróżnić szkodliwe poleganie na błędnej poradzie od korzystnej korekty własnego błędu. Przed rozpoczęciem badania pozostają pilotaż, analiza mocy i prerejestracja.
+Increased willingness to change decisions may simultaneously increase the number of corrections and the number of initially correct decisions subsequently spoiled. Interpreting one outcome without the other confuses susceptibility to advice with appropriate reliance. Transition analysis must consider the distinct sets of opportunities that permit these two outcomes. Convergence of earlier synthetic fits does not establish precision of the current contrast or an effect in participant data.
+The estimand, stimuli, and analysis plan will be frozen before recruitment. Appropriate ethical evaluation, informed consent, data minimization, and post-study explanation that some advice was deliberately incorrect are required prior to recruitment. Tasks do not concern medical, legal, or financial decisions with real consequences. The manipulation concerns the linguistic presentation of advice, not the model's actual confidence. Inference is limited to short-term decisions in controlled tasks; it does not demonstrate lasting loss of autonomy. The effect of the first recommendation in a task is not identical to the effect of a first encounter with AI.
+\section{Conclusions}
+The design distinguishes harmful reliance on incorrect advice from beneficial correction of one's own error. A pilot, power analysis, and preregistration remain necessary before the study begins.
 \begin{thebibliography}{9}
 \bibitem{overreliance} A. Klingbeil, C. Grützner, P. Schreck. \emph{Trust and reliance on AI -- An experimental study on the extent and costs of overreliance on AI}. Computers in Human Behavior (2024). \url{https://doi.org/10.1016/j.chb.2024.108352}.
 \bibitem{schemmer} M. Schemmer, N. Kühl, C. Benz, A. Bartos, G. Satzger. Appropriate Reliance on AI Advice: Conceptualization and the Effect of Explanations. IUI (2023). \url{https://doi.org/10.1145/3581641.3584066}.
 \bibitem{bucinca} Z. Buçinca, M. B. Malaya, K. Z. Gajos. To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making. Proceedings of the ACM on Human-Computer Interaction (2021). \url{https://doi.org/10.1145/3449287}.
-\bibitem{kim} S. Kim i in. ``I'm Not Sure, But...~'': Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust. FAccT (2024). \url{https://doi.org/10.1145/3630106.3658941}.
+\bibitem{kim} S. Kim et al. ``I'm Not Sure, But...~'': Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust. FAccT (2024). \url{https://doi.org/10.1145/3630106.3658941}.
 \end{thebibliography}
 \end{document}
