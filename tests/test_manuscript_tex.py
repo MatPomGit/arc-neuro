@@ -10,6 +10,46 @@ SEMVER = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 VERSION = re.compile(r"(?<![\w.\-])" + SEMVER + r"(?![\w.])")
 INPUT = re.compile(r"\\(?:input|include)\s*\{([^{}]+)\}")
 
+# Only previously verified public, immutable research sources may be cited here.
+# These paths were checked against public arc-neuro Git trees at both exact SHAs.
+# Any additional source requires its own visibility and provenance review.
+FROZEN = "e212434e2070b164f79f810596ef4358a5c7d4bd"
+RESULTS = "bade7ed3888b210e6b906670d2198385a6bdcb45"
+PUBLIC_RESEARCH = "https://github.com/MatPomGit/arc-neuro/"
+PUBLIC_LINKS = {
+    "MSC-CP-P03": {
+        f"tree/{FROZEN}/manuscripts/MSC-CP-P03",
+        f"blob/{FROZEN}/manuscripts/MSC-CP-P03/analysis/final_run.py",
+        f"blob/{RESULTS}/manuscripts/MSC-CP-P03/results/final-e14.json.gz",
+        f"blob/{RESULTS}/manuscripts/MSC-CP-P03/results/summary-e14.json",
+    },
+    "MSC-CP-P04": {
+        f"tree/{RESULTS}/manuscripts/MSC-CP-P04",
+        f"blob/{RESULTS}/manuscripts/MSC-CP-P04/results/final-itt-e14.jsonl.gz",
+        f"blob/{RESULTS}/manuscripts/MSC-CP-P04/results/final-itt-e14-summary.json",
+        f"tree/{FROZEN}",
+    },
+}
+DATA_AVAILABILITY = re.compile(r"\\section\s*\{Data and code availability\}")
+SECTION_END = re.compile(r"\\(?:section|subsection|subsubsection|printbibliography|end\{document\})(?![A-Za-z])")
+HREF = re.compile(r"(?<!\\)\\href\{([^{}\s]+)\}\{([^{}]+)\}")
+
+
+def has_unapproved_repository_reference(content, paper_id):
+    """Retain the repository-name ban except exact approved href targets in one data section."""
+    sections = list(DATA_AVAILABILITY.finditer(content))
+    allowed = {PUBLIC_RESEARCH + path for path in PUBLIC_LINKS.get(paper_id, ())}
+    if len(sections) == 1 and allowed:
+        start = sections[0].end()
+        end = SECTION_END.search(content, start)
+        stop = end.start() if end else len(content)
+
+        def keep_label(match):
+            return match.group(2) if match.group(1) in allowed else match.group(0)
+
+        content = content[:start] + HREF.sub(keep_label, content[start:stop]) + content[stop:]
+    return "matpomgit/" in content.lower()
+
 
 def has_versioned_date(content):
     dates = re.findall(r"\\date\s*\{([^{}]+)\}", content)
@@ -66,6 +106,44 @@ class ManuscriptTexTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     expand_source(folder, main)
 
+    def test_public_research_links_in_data_availability(self):
+        for paper_id, paths in PUBLIC_LINKS.items():
+            for path in paths:
+                with self.subTest(paper_id=paper_id, path=path):
+                    link = r"\href{" + PUBLIC_RESEARCH + path + "}{archive}"
+                    content = r"\section{Data and code availability}" + link
+                    self.assertFalse(has_unapproved_repository_reference(content, paper_id))
+
+    def test_unapproved_repository_references_remain_rejected(self):
+        paper_id = "MSC-CP-P03"
+        url = PUBLIC_RESEARCH + f"blob/{RESULTS}/manuscripts/MSC-CP-P03/results/final-e14.json.gz"
+        section = r"\section{Data and code availability}"
+
+        def href(target, label="archive"):
+            return r"\href{" + target + "}{" + label + "}"
+
+        invalid = (
+            href(url),  # outside the data section
+            section + url,  # not a literal href
+            section + href(url, "MatPomGit/another-repo"),
+            section + href(url.replace(RESULTS, "main")),
+            section + href(url.replace(RESULTS, "0" * 40)),
+            section + href(url.replace("arc-neuro", "private-repo")),
+            section + href(url.replace("MSC-CP-P03", "MSC-CP-P04")),
+            section + href(url.replace("final-e14.json.gz", "other.json")),
+            section + href(url.replace("github.com", "example.org")),
+            section + href(url + "?raw=1"),
+            section + href(url.lower()),  # owner alias is not an approved literal
+            section + r"\section{Discussion}" + href(url),
+            section + section + href(url),  # duplicate sections fail closed
+            section + href(url) + " MatPomGit/unverified",
+        )
+        for content in invalid:
+            with self.subTest(content=content):
+                self.assertTrue(has_unapproved_repository_reference(content, paper_id))
+        for other_paper in ("MSC-CP-P04", "MSC-CP-P01", "UNKNOWN"):
+            self.assertTrue(has_unapproved_repository_reference(section + href(url), other_paper))
+
     def test_complete_manuscript_sources(self):
         catalog = json.loads((ROOT / "manuscripts/catalog.json").read_text(encoding="utf-8"))
         for record in catalog["papers"]:
@@ -78,7 +156,10 @@ class ManuscriptTexTests(unittest.TestCase):
                 title = re.search(r"\\title\s*\{([^{}]+)\}", content)
                 self.assertIsNotNone(title)
                 self.assertTrue(title.group(1).strip())
-                self.assertNotIn("MatPomGit/", content)
+                self.assertFalse(
+                    has_unapproved_repository_reference(content, record["id"]),
+                    f"{record['id']}: unapproved repository reference in TeX",
+                )
                 # Imported works can omit a date; explicitly versioned dates must be valid.
                 dates = re.findall(r"\\date\s*\{([^{}]+)\}", content)
                 if any(re.search(r"\b(?:wersja|version)\b", date, re.I) for date in dates):
