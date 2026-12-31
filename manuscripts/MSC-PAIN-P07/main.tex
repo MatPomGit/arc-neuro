@@ -2,126 +2,126 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{babel}
-\babelprovide[main,import]{polish}
+\babelprovide[main,import]{english}
 \usepackage{lmodern,amsmath,booktabs,microtype}
 \usepackage[margin=27mm]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,babel}
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
-\title{Eksperymentalne odróżnianie motywów ponoszenia osobistego kosztu}
+\title{Experimentally distinguishing motives for incurring personal costs}
 \author{Mateusz Pomianek}
-\date{MSC-PAIN-P07 \enspace PROSPECTIVE \enspace wersja 1.0.0 \enspace 26.11.2026}
+\date{MSC-PAIN-P07 \enspace PROSPECTIVE \enspace version 1.0.0 \enspace 26.11.2026}
 \setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
-Przedstawiono projekt eksperymentu online, w którym uczestnik rozstrzyga, czy zaakceptować osobisty koszt w zamian za korzyść anonimowego odbiorcy. Niezależnie zmieniają się koszt, widoczność indywidualnej decyzji i wielkość korzyści odbiorcy. Głównym estymandem jest interakcja kosztu i widoczności na skali warunkowego logarytmu szans. Wzorzec wyborów pozwoli ocenić konkurencyjne przewidywania dotyczące wartości skutku dla odbiorcy i wartości społecznej czynu. Empatia, oczekiwana ocena oraz uwewnętrznione normy pozostają możliwymi wyjaśnieniami. Liczebność planuje się z użyciem symulacji Monte Carlo. Projekt nie obejmuje pozyskiwania danych neuronalnych. Nie przedstawiono wyników empirycznych.
+An online experiment was designed in which participants decide whether to accept a personal cost in exchange for a benefit to an anonymous recipient. Cost, visibility of the individual decision and magnitude of the recipient's benefit vary independently. The primary estimand is the cost-by-visibility interaction on the conditional log-odds scale. Choice patterns will evaluate competing predictions about the value of the outcome for the recipient and the social value of the act. Empathy, anticipated evaluation and internalized norms remain possible explanations. Sample size planning uses Monte Carlo simulation. The project does not involve acquiring neural data. No empirical results are presented.
 \end{abstract}
 
-\section{Wprowadzenie}
-Ta sama decyzja może mieć kilka źródeł. Troska o rezultat dla odbiorcy przewiduje częstsze udzielanie pomocy przy większej korzyści dla odbiorcy, również przy wyborze prywatnym. Model nieczystego altruizmu dopuszcza niezależną wartość samego udzielenia pomocy \citep{andreoni1990}. Pozytywna reakcja na akt pomocy może współistnieć z troską o odbiorcę. Badania nad empatią i możliwością opuszczenia sytuacji wskazują, jak rozdzielać przewidywania dotyczące troski o drugą osobę i redukcji własnego dyskomfortu \citep{batson1981}. P07 utrzymuje opis odbiorcy i jego potrzebę na stałym poziomie. Korzyść odbiorcy określa skuteczność działania, a empatia nie jest manipulowana.
+\section{Introduction}
+The same decision may have several sources. Concern for the recipient's outcome predicts more frequent helping at greater benefit to the recipient, including private choices. The impure altruism model allows independent value of the act of giving itself \citep{andreoni1990}. A positive reaction to giving may coexist with concern for the recipient. Research on empathy and the opportunity to leave a situation indicates how to separate predictions about concern for another person and reducing one's own discomfort \citep{batson1981}. P07 holds description of the recipient and their need constant. The recipient's benefit defines effectiveness of the action; empathy is not manipulated.
 
-Widoczność umożliwia ocenę społeczną wykonawcy. Model reputacji i obrazu siebie dopuszcza, że ten sam czyn niesie informację o preferencjach decydenta \citep{benabou2006}. Badania nad motywacją wizerunkową wykorzystują różnicę między działaniem widocznym a prywatnym \citep{ariely2009}. Metaanaliza wskazuje na zależność związku obserwowalności i prospołeczności od kontekstu \citep{bradley2018}. Przy wyborze partnera publiczna hojność może funkcjonować jako sygnał skłonności do współpracy \citep{barclay2007}. P07 bada słabsze przewidywanie: obserwator zna wymagany koszt, więc widoczność może podnosić atrakcyjność kosztownych decyzji silniej niż atrakcyjność decyzji tanich. Obserwator nie wybiera później partnera i nie przyznaje wypłaty. Test dotyczy zatem sygnalizacji ocenianej przez odbiorcę sygnału, bez testowania opłacalności w równowadze sygnalizacyjnej.
+Visibility enables social evaluation of the actor. A reputation and self-image model allows the same act to convey information about the decision-maker's preferences \citep{benabou2006}. Research on image motivation uses the distinction between visible and private action \citep{ariely2009}. A meta-analysis indicates that the association between observability and prosociality depends on context \citep{bradley2018}. In partner selection, public generosity may serve as a signal of willingness to cooperate \citep{barclay2007}. P07 examines a weaker prediction: the observer knows the required cost, so visibility may increase attractiveness of costly decisions more strongly than that of inexpensive decisions. The observer neither selects a partner afterwards nor awards compensation. Thus the test concerns signaling as assessed by a signal recipient, without testing profitability in a signaling equilibrium.
 
-Zgodność z normą może zwiększać pomoc prywatną, a oczekiwanie sankcji lub aprobaty może zmieniać wybory publiczne. Oceny stosowności przewidują decyzje w wariantach gry dyktatora \citep{krupka2013}. Manipulacja przejrzystością konsekwencji pokazuje, że interpretacja hojnego wyboru zależy także od możliwości usprawiedliwienia decyzji \citep{dana2007}. Niepewna skuteczność może też służyć usprawiedliwianiu odmowy przy konflikcie interesów \citep{exley2016}. W P07 konsekwencje są jawne w obu warunkach widoczności. Wzrost pomocy w sytuacji publicznej pozostaje zgodny zarówno z poszukiwaniem aprobaty, jak i z unikaniem potępienia. Wzrost pomocy wraz z korzyścią prywatną dla odbiorcy jest zgodny także z normą skutecznej pomocy.
+Conformity to a norm may increase private helping, while anticipated sanction or approval can alter public choices. Appropriateness ratings predict decisions in dictator game variants \citep{krupka2013}. Manipulating transparency of consequences shows that interpretation of generous choices also depends on opportunities to justify decisions \citep{dana2007}. Uncertain effectiveness may also justify refusal when interests conflict \citep{exley2016}. In P07, consequences are explicit under both visibility conditions. Increased public helping is consistent with both seeking approval and avoiding disapproval. Increased private helping as recipient benefit increases is also consistent with a norm of effective assistance.
 
-\subsection{Wartość decyzji}
-Różnicę użyteczności między podjęciem działania a odmową można zapisać jako
+\subsection{Decision value}
+The utility difference between taking action and refusing can be written as
 \[
 \Delta U_i=-a_i c+b_i g+w_i+n_i(c,g,v)+v\,r_i(c,g)+\varepsilon_i,
 \]
-gdzie $c$ oznacza koszt decydenta, $g$ oznacza korzyść odbiorcy, a $v=1$ oznacza widoczność. Współczynniki $a_i$ i $b_i$ opisują wrażliwość na koszt i korzyść. Składnik $w_i$ określa wartość aktu pomocy, $n_i$ zgodność z normą, a $r_i$ wartość oczekiwanej oceny. O dodatnim H1 może decydować wzrost $r_i$ wraz z kosztem, ale także zależność $n_i$ od kosztu i widoczności. Empatia może zwiększać $b_i$ lub $w_i$. Przy ośmiu warunkach i jednym wskaźniku wyboru nie da się oddzielnie oszacować wszystkich tych wielkości. GLMM estymuje kontrasty behawioralne wynikające z randomizacji.
+where $c$ denotes cost to the decision-maker, $g$ recipient benefit, and $v=1$ visibility. Coefficients $a_i$ and $b_i$ describe sensitivity to cost and benefit. Component $w_i$ denotes value of the helping act, $n_i$ norm conformity, and $r_i$ value of anticipated evaluation. A positive H1 may arise because $r_i$ increases with cost, but also from dependence of $n_i$ on cost and visibility. Empathy may increase $b_i$ or $w_i$. With eight conditions and one choice measure, not all these quantities can be separately estimated. The GLMM estimates behavioral contrasts attributable to randomization.
 
-\subsection{Kontekst neuropsychologiczny}
-W eksperymencie fMRI dotyczącym darowizn sygnał w brzuszno-przyśrodkowej korze przedczołowej wiązał się z subiektywną wartością darowizny. Autorzy analizowali też łączność funkcjonalną z obszarami związanymi z poznaniem społecznym \citep{hare2010}. Daje to podstawę do hipotezy o integracji informacji dotyczących siebie i innych podczas wyboru. Dane P07 będą obejmowały decyzje i odpowiedzi na pytania kontrolne. Estymowane kontrasty opiszą skutki warunków zadania na poziomie zachowania.
+\subsection{Neuropsychological context}
+In an fMRI donation experiment, activity in the ventromedial prefrontal cortex was associated with subjective donation value. The authors also analyzed functional connectivity with regions related to social cognition \citep{hare2010}. This motivates the hypothesis that self- and other-related information is integrated during choice. P07 data will comprise decisions and control-question responses. Estimated contrasts will describe effects of task conditions at the behavioral level.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[box/.style={draw,rounded corners,align=center,text width=33mm,minimum height=11mm},>=Latex]
-\node[box] (c) {Koszt osobisty};
-\node[box,right=7mm of c] (v) {Widoczność i jawny koszt};
-\node[box,right=7mm of v] (b) {Korzyść odbiorcy};
-\node[box,below=7mm of c] (s) {Własna strata};
-\node[box,below=7mm of v] (r) {Ocena społeczna i normy};
-\node[box,below=7mm of b] (o) {Wartość skutku i troska};
-\node[box,below=11mm of r,text width=55mm] (y) {Wybór kosztownej opcji};
+\node[box] (c) {Personal cost};
+\node[box,right=7mm of c] (v) {Visibility and explicit cost};
+\node[box,right=7mm of v] (b) {Recipient benefit};
+\node[box,below=7mm of c] (s) {Own loss};
+\node[box,below=7mm of v] (r) {Social evaluation and norms};
+\node[box,below=7mm of b] (o) {Outcome value and concern};
+\node[box,below=11mm of r,text width=55mm] (y) {Choice of the costly option};
 \draw[->] (c)--(s); \draw[->] (v)--(r); \draw[->] (b)--(o);
 \draw[->] (s)--(y); \draw[->] (r)--(y); \draw[->] (o)--(y);
 \end{tikzpicture}
-\caption{Konkurencyjne drogi wpływu warunków wyboru. Wartość samego aktu pomocy i uwewnętrzniona norma mogą działać w obu warunkach widoczności. Mechanizmy pośredniczące pozostają hipotezami.}
+\caption{Competing pathways through which choice conditions may exert effects. Value of the helping act and internalized norms can operate under both visibility conditions. Mediating mechanisms remain hypotheses.}
 \end{figure}
 
-\subsection{Uzasadnienie w świetle literatury}
+\subsection{Rationale in light of the literature}
 
-W modelu Andreoniego (1990) użyteczność może zależeć od samego aktu dawania niezależnie od jego skutku dla dobra publicznego. W niniejszym zadaniu analogiczna możliwość blokuje prostą interpretację wyboru pomocy jako wyłącznej troski o odbiorcę. Rozdzielona manipulacja korzyścią odbiorcy i widocznością decyzji pozwala zestawić przewidywania behawioralne, lecz nie mierzy oddzielnie wszystkich składników motywacji.
+In Andreoni's (1990) model, utility can depend on the act of giving independently of its effect on the public good. In the present task, an analogous possibility precludes a simple interpretation of helping as exclusive concern for the recipient. Separately manipulating recipient benefit and decision visibility enables comparison of behavioral predictions but does not measure all motivational components separately.
 
-\section{Pytania i hipotezy}
-Czy obserwacja osłabia spadek gotowości do pomocy przy wzroście kosztu? Czy pomoc prywatna reaguje na korzyść odbiorcy? Czy koszt ogranicza gotowość do pomocy uśrednioną po pozostałych warunkach?
+\section{Questions and hypotheses}
+Does observation attenuate the reduction in willingness to help as cost increases? Does private helping respond to recipient benefit? Does cost reduce willingness to help averaged across the remaining conditions?
 \begin{description}
-\item[H1.] Różnica publiczny kontra prywatny w warunkowych logarytmach szans wyboru pomocy jest większa przy wysokim niż przy niskim koszcie, po równym uśrednieniu kontrastu po poziomach korzyści.
-\item[H2.] W warunku prywatnym większa korzyść odbiorcy zwiększa warunkowy logarytm szans wyboru pomocy, po równym uśrednieniu po poziomach kosztu.
-\item[H3.] Wyższy koszt obniża warunkowy logarytm szans wyboru pomocy po równym uśrednieniu po poziomach korzyści i widoczności.
+\item[H1.] The public-versus-private difference in conditional log odds of choosing to help is greater at high than low cost, after averaging the contrast equally across benefit levels.
+\item[H2.] In the private condition, greater recipient benefit increases conditional log odds of choosing to help after averaging equally across cost levels.
+\item[H3.] Higher cost decreases conditional log odds of choosing to help after averaging equally across benefit and visibility levels.
 \end{description}
-Efekt w kierunku przeciwnym podważy dane przewidywanie. Nieprecyzyjny przedział przecinający zero pozostawi pytanie nierozstrzygnięte. Efekty H1 i H2 mogą współwystępować. H1 jest warunkiem przewidywanego wzorca kosztownej sygnalizacji, lecz oczekiwana aprobata dla wyrzeczenia lub popyt eksperymentalny mogą dawać ten sam wzorzec. H2 podważa opis oparty wyłącznie na stałej wartości aktu pomocy przy stałym koszcie, jeśli pozostałe determinanty są stałe. Rozdzielenie empatii, normy i korzyści dla obrazu siebie wymagałoby dodatkowych manipulacji.
+An effect in the opposite direction would challenge the relevant prediction. An imprecise interval crossing zero leaves the question unresolved. H1 and H2 effects may coexist. H1 is a prerequisite for the predicted costly-signaling pattern, but anticipated approval for sacrifice or experimental demand may yield the same pattern. H2 challenges an account based solely on a fixed value of helping at fixed cost if remaining determinants are constant. Distinguishing empathy, norms and self-image benefits would require additional manipulations.
 
-\section{Zakres i nowość}
-MSC-PAIN-P02 zakłada pomiar lęku przed szczęściem i przyszłością oraz analizę jego związku z unikaniem kosztu, z uwzględnieniem wspólnej wariancji negatywnego afektu. P07 szacuje kontrasty przyczynowe w obrębie osoby na podstawie losowej kolejności warunków i jawnie rozdzielonych skutków dla decydenta i odbiorcy. Brak wspólnego głównego predyktora, estymandu i planu danych. Porównanie odnosi się do jawnych szkiców ARC Neuro. Odczyt modelu P02 potwierdza różnicę w manipulacjach: wariancja, oczekiwana strata związana ze szczęściem, zasługiwanie i wartość wysiłku. P07 bada oddzielny kontrast obserwowalności, nie identyfikuje czterech mechanizmów P02 i nie zastępuje jego testów.
+\section{Scope and novelty}
+MSC-PAIN-P02 assumes measurement of fear of happiness and the future, analyzing its association with cost avoidance while accounting for shared variance of negative affect. P07 estimates within-person causal contrasts based on randomized condition order and explicitly separated consequences for decision-maker and recipient. There is no shared primary predictor, estimand or data plan. This comparison concerns public ARC Neuro drafts. Reading the P02 model confirms differences in manipulations: variance, anticipated loss associated with happiness, deservingness and value of effort. P07 examines a separate observability contrast; it neither identifies P02's four mechanisms nor replaces its tests.
 
-Wkład względem literatury polega na wspólnym teście w tym samym zadaniu, z osobnymi osiami kosztu i korzyści oraz obserwatorem bez prawa do rewanżu. Literatura obejmuje już manipulacje widocznością, wybór partnera, efektywność pomocy i ocenę norm. Przegląd ukierunkowany nie ustanawia pierwszeństwa. W niniejszym projekcie o jego wartości informuje zdolność oszacowania interakcji kosztu i widoczności przy stałej korzyści odbiorcy.
+The contribution relative to the literature is joint testing within the same task, with separate cost and benefit axes and an observer unable to reciprocate. Existing literature already covers visibility manipulations, partner selection, effectiveness of helping and norm assessment. The targeted review does not establish priority. Here, project value derives from its ability to estimate the cost-by-visibility interaction with recipient benefit fixed.
 
-\section{Materiał i metody}
-Schemat wewnątrzosobniczy $2\times2\times2$ obejmuje 24 próby, po trzy na kombinację. Decydent wybiera jedną z dwóch opcji. A zachowuje 6 zł bonusu decydenta i nie dodaje bonusu odbiorcy. B pomniejsza bonus decydenta o 1 lub 4 zł oraz zwiększa bonus anonimowego odbiorcy o 2 lub 5 zł, z niezależnego budżetu. Odbiorca nie zna decyzji ani tożsamości decydenta. Prywatność oznacza brak ujawnienia decyzji obserwatorowi. W warunku widocznym niezależny obserwator otrzymuje jednorazowy kod, obydwie opcje i decyzję w jednej wylosowanej do realizacji próbie. Widzi również odmowę, jeżeli wybrano A. Dane badawcze są pseudonimizowane w obu warunkach. Obserwator nie kontaktuje się z decydentem.
+\section{Materials and methods}
+The within-person $2\times2\times2$ design comprises 24 trials, three per combination. The decision-maker chooses one of two options. A retains the decision-maker's 6 PLN bonus without adding a recipient bonus. B reduces the decision-maker's bonus by 1 or 4 PLN and increases the anonymous recipient's bonus by 2 or 5 PLN from a separate budget. The recipient knows neither decision nor decision-maker identity. Privacy means no disclosure of the decision to the observer. Under visibility, an independent observer receives a one-time code, both options and the decision in one randomly selected trial implemented for payment. Refusal is also visible if A is selected. Research data are pseudonymized in both conditions. The observer does not contact the decision-maker.
 
-Kolejność 24 prób losuje się jednolicie z wielozbioru kombinacji, niezależnie dla każdej osoby. Pozycję opcji równoważy się losowo między osobami. Po zakończeniu losuje się jedną z 24 prób z równymi szansami do realizacji. Kwoty nie kumulują się. Dzięki temu widoczność i koszt jednej decyzji nie zmieniają budżetu pozostałych prób. Możliwe pozostają efekty porównywania warunków, przeniesienia i uczenia się. Instrukcje są neutralne i identyczne poza informacją o skutkach oraz ujawnieniu decyzji. Przed zadaniem badany przechodzi sprawdzian rozumienia reguł bez presji czasu. Po nim ocenia wiarygodność ujawnienia, oczekiwaną aprobatę i stosowność, bez wpływu na wypłatę. Oceny są wskaźnikami pomocniczymi bez deklarowanej trafności psychometrycznej.
+The 24 trial order is drawn uniformly from the multiset of combinations independently for each individual. Option position is randomly balanced across participants. After completion, one of the 24 trials is drawn with equal probabilities for implementation. Amounts do not accumulate. Thus visibility and cost of one choice do not alter the budget of remaining trials. Effects of condition comparison, carryover and learning remain possible. Instructions are neutral and identical except for information about consequences and disclosure. Before the task, participants complete a comprehension check without time pressure. Afterwards they rate disclosure credibility, anticipated approval and appropriateness, without affecting payment. These ratings are supplementary indicators without claimed psychometric validity.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[box/.style={draw,rounded corners,align=center,text width=55mm,minimum height=9mm},>=Latex,node distance=4mm]
-\node[box] (a) {Zgoda i kwalifikacja};
-\node[box,below=of a] (b) {Instrukcja i test reguł};
-\node[box,below=of b] (c) {24 próby w losowej kolejności};
-\node[box,below=of c] (d) {Ocena manipulacji};
-\node[box,below=of d] (e) {Losowanie próby i realizacja};
-\node[box,below=of e] (f) {Informacja końcowa};
+\node[box] (a) {Consent and eligibility};
+\node[box,below=of a] (b) {Instructions and rule check};
+\node[box,below=of b] (c) {24 trials in randomized order};
+\node[box,below=of c] (d) {Manipulation assessment};
+\node[box,below=of d] (e) {Trial selection and implementation};
+\node[box,below=of e] (f) {Debriefing};
 \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d);
 \draw[->] (d)--(e); \draw[->] (e)--(f);
 \end{tikzpicture}
-\caption{Przebieg projektowanego badania w wariancie z realnymi wypłatami.}
+\caption{Planned study procedure in the version with real payments.}
 \end{figure}
 
-Wariant hipotetyczny umożliwia bezpłatne sprawdzenie rozumienia zadania i użyteczności interfejsu. Daje estymand dla deklarowanych wyborów w opisie sytuacji. Hipotetyczny koszt i hipotetyczna ocena mogą zmniejszać stawkę decyzji w różnym stopniu, więc kierunku zmiany interakcji H1 nie można ustalić z góry. Wariant rozstrzygający dotyczy rzeczywistych konsekwencji finansowych i ujawnienia. Wymaga zabezpieczenia do 10 zł na decydenta i odbiorcę łącznie, osobno wynagrodzenia za udział, kosztów obserwatorów i obsługi płatności. Preferowany projekt z realnymi konsekwencjami obejmuje warunkowo 640 randomizowanych decydentów (limit bonusów 6400 zł, bez wynagrodzeń podstawowych, kosztów obserwatorów i obsługi). Osobny hipotetyczny pilotaż użyteczności obejmuje 20 osób. W razie braku finansowania odraczamy badanie główne, zamiast utożsamiać odpowiedzi hipotetyczne z rzeczywistymi wyborami. Możliwość wykonania zdalnego wymaga testu przypisania pseudonimów, logowania losowań i realizacji wypłat.
+A hypothetical variant allows cost-free evaluation of task comprehension and interface usability. It yields an estimand for reported choices in a described situation. Hypothetical costs and hypothetical evaluation may reduce the stakes of choice to different degrees, so the direction of change in H1 interaction cannot be determined in advance. The decisive variant concerns real financial consequences and disclosure. It requires securing up to 10 PLN per decision-maker and recipient combined, separately from participation payments, observer costs and payment administration. The preferred design with real consequences conditionally includes 640 randomized decision-makers (bonus ceiling 6400 PLN, excluding base compensation, observer and administration costs). A separate hypothetical usability pilot comprises 20 people. If funding is unavailable, the main study will be deferred rather than equating hypothetical responses with actual choices. Remote feasibility requires checking pseudonym assignment, logging random selections and processing payments.
 
-\subsection{Jednostka analizy i kontrola pomiaru}
+\subsection{Unit of analysis and measurement control}
 
-Próba łączy trzy niezależnie zróżnicowane czynniki, a losowanie tylko jednej decyzji do realizacji oddziela kontrast kosztu od kumulacji wypłat. Punktem odniesienia dla widoczności pozostaje ta sama decyzja z takimi samymi konsekwencjami pieniężnymi, lecz bez ujawnienia obserwatorowi. Pytania kontrolne nie zastępują głównego wyniku wyboru.
+Each trial combines three independently varied factors, and implementing just one randomly selected decision separates the cost contrast from accumulated payments. The visibility reference remains the same decision with identical financial consequences, but without disclosure to an observer. Control questions do not substitute for the primary choice outcome.
 
-\section{Plan analizy}
-\noindent Pierwszorzędowy wskaźnik: wybór kosztownej opcji B.
+\section{Analysis plan}
+\noindent Primary outcome: selection of costly option B.
 
-Jednostką obserwacji jest próba, a jednostką klastrowania jest osoba. Wynik $Y_{it}=1$ oznacza wybór B. Czynniki $C,V,B$ przyjmują wartości $-0{,}5$ i $+0{,}5$, gdzie dodatni poziom oznacza wyższy koszt, widoczność lub większą korzyść. Model ma pełną strukturę czynnikową:
+The observation unit is a trial and the clustering unit is a person. Outcome $Y_{it}=1$ denotes choosing B. Factors $C,V,B$ take values $-0{,}5$ and $+0{,}5$, with positive levels denoting greater cost, visibility or greater benefit. The model has a full factorial structure:
 \begin{align*}
 Y_{it}\mid u_i&\sim \operatorname{Bernoulli}(p_{it}), \qquad u_i\sim N(0,\sigma^2),\\
 \operatorname{logit}(p_{it})&=\beta_0+u_i+\beta_C C+\beta_V V+\beta_B B\\
 &\quad+\beta_{CV}CV+\beta_{CB}CB+\beta_{VB}VB+\beta_{CVB}CVB .
 \end{align*}
-Główny kontrast H1 to $\beta_{CV}>0$. Kontrasty H2 i H3 to odpowiednio $\beta_B-\beta_{VB}/2>0$ i $\beta_C<0$. Przyjmujemy dwustronny test Walda $\alpha=0{,}05$ i wymagamy zgodnego znaku. Dwa wtórne testy tworzą osobną rodzinę Holma. Pozostałe interakcje i standaryzowane predykcje prawdopodobieństw są opisowe. Raport obejmuje estymaty, 95\% przedziały i osiem prawdopodobieństw wyboru po scałkowaniu po rozkładzie efektu losowego. Iloraz ilorazów szans $\exp(\beta_{CV})$ jest warunkowy. Nie można go utożsamić z różnicą różnic prawdopodobieństw.
+The primary H1 contrast is $\beta_{CV}>0$. H2 and H3 contrasts are $\beta_B-\beta_{VB}/2>0$ and $\beta_C<0$, respectively. We adopt a two-sided Wald test $\alpha=0{,}05$ and require a consistent sign. The two secondary tests form a separate Holm family. Remaining interactions and standardized probability predictions are descriptive. Reporting includes estimates, 95\% intervals and eight choice probabilities integrated over the random-effect distribution. The odds-ratio ratio $\exp(\beta_{CV})$ is conditional. It cannot be equated to a difference-in-differences of probabilities.
 
-Zamrożenie estymandu i zasad analizy nastąpi przed akwizycją. Do analizy wchodzą dostępne decyzje po randomizacji. Nieukończoną próbę traktuje się jako brak wyniku. Oceny manipulacji i czas odpowiedzi nie służą do wykluczania uczestników. Braki mogą zależeć od trudności wyboru lub widoczności, dlatego podstawowe wnioskowanie zależy od zasadności założenia o ignorowalności braków. Protokół określa analizę wzorców rezygnacji, analizę alternatywnej struktury efektów losowych, model odporny na korelację wewnątrzosobniczą i skrajne imputacje ustalone według znaku kontrastu.
+The estimand and analysis rules will be frozen before acquisition. Available post-randomization decisions enter the analysis. An incomplete trial is treated as a missing outcome. Manipulation ratings and response time are not used to exclude participants. Missingness may depend on choice difficulty or visibility, so primary inference relies on the plausibility of the missingness ignorability assumption. The protocol specifies analysis of dropout patterns, an alternative random-effects structure, a model robust to within-person correlation, and extreme imputations specified by contrast sign.
 
-\section{Zakres eksperymentu obliczeniowego}
+\section{Computational experiment scope}
 
-Symulację liczebności przeprowadzono na syntetycznych decyzjach. Zapis konfiguracji i wyników zawiera liczbę niezależnych replik, nieudanych dopasowań oraz wersje bibliotek. W archiwalnym przebiegu wykonano po 300 replik na kombinację scenariusza i liczebności. Raportowana moc odnosi się do wszystkich replik, nie tylko udanych dopasowań. Wnioski dotyczą przyjętych scenariuszy i warunkowo uzasadniają planowaną liczebność. Nie dowodzą ani wpływu widoczności w rzeczywistych wyborach, ani trafności psychometrycznej pytań kontrolnych.
+Sample size simulation used synthetic decisions. Recorded configuration and outcomes include independent replication count, unsuccessful fits and library versions. The archived run used 300 replications per scenario and sample-size combination. Reported power refers to all replications, not merely successful fits. Conclusions concern the adopted scenarios and conditionally motivate planned sample size. They do not establish visibility effects in actual choices or psychometric validity of control questions.
 
-\section{Wyniki}
-\subsection{Symulacja liczebności próby}
-Kod napisany w Pythonie generuje syntetyczne decyzje, stosuje ten sam model logitowy z losowym wyrazem wolnym i sprawdza dodatni wynik H1. Poziomy efektu 0{,}25, 0{,}40 i 0{,}60 na skali logarytmu ilorazu ilorazów szans stanowią scenariusze projektowe. Scenariusz zerowy kontroluje błąd dodatniego rozstrzygnięcia. Scenariusz heterogeniczny uwzględnia losową wrażliwość na koszt i zwiększony odsetek rezygnacji. Liczebność oznacza uczestników randomizowanych. Zasada wyboru próby wymaga dolnej granicy 95\% przedziału Monte Carlo co najmniej 0{,}80. Nieudane dopasowania zalicza się jako brak rozstrzygnięcia. Wyniki liczbowe zawiera tabela wygenerowana z symulacji. Jako najmniejszy efekt interesujący projektowo przyjęto $\beta_{CV}=0{,}25$ (iloraz ilorazów szans 1{,}28); przy odniesieniu do pojedynczego logitu o prawdopodobieństwie 0{,}5 przesunięcie tej wielkości odpowiada około 6 punktom procentowym, lecz nie jest marginalną różnicą różnic. Wybór chroni przed przeoczeniem subtelnego efektu obserwowalności, a nie odzwierciedla oszacowania z literatury. W zachowanej siatce dla tego efektu 480 osób daje moc 0{,}817 (dolna granica 0{,}769), a 640 osób 0{,}920 (0{,}884). Przyjęto warunkowo 640 randomizowanych oraz 20 niezależnych osób w pilotażu, łącznie 660. Scenariusz małego efektu zakłada 10\% rezygnacji; przed zamrożeniem należy sprawdzić również 20\% rezygnacji i heterogeniczne nachylenie kosztu przy tym samym efekcie, z dolną granicą MC co najmniej 0{,}80. Jeśli warunek nie zostanie spełniony, wybrać najmniejsze wystarczające $N$ zaokrąglone w górę do wielokrotności 20 przed randomizacją albo odroczyć badanie. Nie zmieniać $N$ na podstawie obserwowanego H1.
+\section{Results}
+\subsection{Sample size simulation}
+Python code generates synthetic decisions, applies the same random-intercept logistic model and checks for a positive H1 result. Effect levels of 0.25, 0.40 and 0.60 on the log odds-ratio ratio scale are design scenarios. The null scenario controls the error of positive decisions. The heterogeneous scenario accounts for random cost sensitivity and increased dropout. Sample size denotes randomized participants. The sample selection rule requires a lower 95\% Monte Carlo interval bound of at least 0.80. Failed fits count as inconclusive. The numerical results are included in the simulation-generated table. The smallest effect of design interest was set to $\beta_{CV}=0{,}25$ (odds-ratio ratio 1.28); relative to a single logit at probability 0.5, a shift of this magnitude corresponds to approximately 6 percentage points, but is not a marginal difference-in-differences. This choice guards against missing a subtle observability effect rather than reflecting an estimate from the literature. In the retained grid for this effect, 480 people yield power 0.817 (lower bound 0.769), and 640 people 0.920 (0.884). A conditional plan of 640 randomized individuals and 20 independent pilot participants was adopted, 660 in total. The small-effect scenario assumes 10\% dropout; before freezing, also assess 20\% dropout and heterogeneous cost slopes at the same effect, with a lower Monte Carlo bound of at least 0.80. If the criterion is not met, select the smallest sufficient $N$ rounded upward to a multiple of 20 before randomization or defer the study. Do not change $N$ based on observed H1.
 \input{power-summary.tex}
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Efekt widoczności wyboru dotyczy konkretnego sposobu ujawnienia decyzji przy stałych konsekwencjach dla uczestnika i odbiorcy. Może być zgodny z dążeniem do reputacji, ale również ze zmianą normy odczuwanej w obecności obserwatora. Zależność od kosztu i skutku dla odbiorcy zawęża możliwe wyjaśnienia, nie pozwala jednak przypisać motywu pojedynczej osobie. Symulacja liczebności nie rozstrzyga tej wieloznaczności.
-Poziom korzyści może sygnalizować także społeczną stosowność wyboru. Osoby mogą traktować widoczność wobec jednego obserwatora inaczej niż publiczność złożoną ze znajomych. Wybór beneficjenta, rozkład dochodu, poziomy kwot i wiarygodność instrukcji ograniczają uogólnianie. Pilotaż wykonalności ma sprawdzić te elementy przed zamrożeniem protokołu. Stan projektu pozostaje \texttt{PROSPECTIVE}. Nie przeprowadzono rekrutacji ani pomiarów w ramach tej wersji.
+Effects of choice visibility concern a particular disclosure procedure with fixed consequences for the participant and recipient. They may be consistent with reputation seeking but also with changes in perceived norms in an observer's presence. Dependence on cost and recipient outcome narrows possible explanations but does not allow assigning motives to individuals. Sample size simulation does not resolve this ambiguity.
+Benefit magnitude may also signal social appropriateness of a choice. Individuals may treat visibility to one observer differently from an audience of acquaintances. Beneficiary selection, income distribution, payment amounts and instruction credibility limit generalization. A feasibility pilot is intended to check these factors before freezing the protocol. Project status remains \texttt{PROSPECTIVE}. No recruitment or measurements were conducted in this version.
 \bibliographystyle{abbrvnat}
 \bibliography{references}
 \end{document}
