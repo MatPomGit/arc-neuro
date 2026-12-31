@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -15,11 +15,11 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Niezgodności między obserwatorami jako informacja zależna od kontekstu}
+\title{Interobserver discrepancies as context-dependent information}
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
+\date{Scientific draft, version 1.1.0 | 22 December 2026}
 
 \begin{document}
 
@@ -27,96 +27,96 @@
 
 \begin{abstract}
 
-Niezgodność ocen zachowania dziecka może odzwierciedlać zróżnicowanie sposobu funkcjonowania między sytuacjami, różnice między obserwatorami lub niedoskonałość narzędzia pomiarowego. Zaproponowano skrzyżowany układ dwóch niezależnych obserwatorów i dwóch kontekstów, w którym te same pary obserwatorów dostarczają ocen w warunkach wspólnych i odmiennych. Głównym estymandem jest sparowana różnica prawdopodobieństwa rozbieżności co najmniej jednej kategorii. Zdefiniowano model generatywny, warunki równoważności skali, analizę niepełnych par oraz projekt symulacyjnej oceny niepewności. Badanie ma pozwolić oddzielić empiryczną zależność rozbieżności od kontekstu od interpretacji klinicznej konkretnego dziecka. Nie przeprowadzono badania empirycznego.
+Discrepancies in ratings of a child's behavior may reflect variation in functioning between situations, differences among observers, or limitations of the measurement instrument. A crossed design with two independent observers and two contexts was proposed, in which the same observer pairs provide ratings under shared and different conditions. The primary estimand is the paired difference in the probability of a discrepancy of at least one category. A generative model, conditions for scale equivalence, analysis of incomplete pairs and a simulation-based uncertainty evaluation were defined. The study aims to distinguish empirical dependence of discrepancies on context from clinical interpretation of an individual child. No empirical study has been conducted.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Rozbieżność ocen informatorów może odzwierciedlać zależne od sytuacji zachowania (De Los Reyes et al., 2015). Pomiary chwilowe umożliwiają osadzenie oceny w konkretnym kontekście (Shiffman et al., 2008).
+Discrepancies among informant ratings may reflect situation-dependent behavior (De Los Reyes et al., 2015). Momentary measurements allow ratings to be situated within a specific context (Shiffman et al., 2008).
 
-\subsection{Uzasadnienie w świetle literatury}
+\subsection{Rationale in light of the literature}
 
-De Los Reyes i in. (2015) odróżniają zgodność informatorów od trafności interpretowania rozbieżności jako sygnału zależności od kontekstu. Niska zgodność sama w sobie nie rozstrzyga, czy różni się zachowanie, punkt widzenia obserwatora czy pomiar. Pomiar chwilowy pomaga powiązać ocenę z konkretną sytuacją (Shiffman i in., 2008), ale nie usuwa automatycznie różnic między obserwatorami.
+De Los Reyes et al. (2015) distinguish informant agreement from the validity of interpreting discrepancies as signals of context dependence. Low agreement alone does not determine whether behavior, observer perspective or measurement differs. Momentary measurement helps link ratings to a specific situation (Shiffman et al., 2008), but does not automatically remove between-observer differences.
 
-W badaniu De Los Reyes i in. (2009) wykorzystano niezależny paradygmat bezpośredniej obserwacji zachowania w kilku interakcjach. Uzyskano podstawy do interpretowania części różnic między informacjami o zachowaniu jako zależnych od kontekstu. Nie wynika z tego, że każda różnica między ocenami jest informacją o dziecku: informatorzy mogą mieć różne kryteria oceny, poziom wiedzy, oczekiwania lub dostęp do zdarzeń. W szczególności typowy układ rodzic w domu i nauczyciel w szkole nie pozwala, na podstawie samych dwóch ocen, oddzielić osoby obserwatora od środowiska.
+In the study by De Los Reyes et al. (2009), an independent paradigm of direct behavioral observation across several interactions was used. The findings provided a basis for interpreting some discrepancies in behavioral information as context-dependent. This does not mean that every rating difference constitutes information about the child: informants may differ in evaluation criteria, knowledge, expectations or access to events. In particular, a conventional arrangement involving a parent at home and a teacher at school does not allow observer identity to be separated from setting based on only two ratings.
 
-\subsection{Uzasadnienie pomiarowe}
-Niech latentne natężenie operacyjnie zdefiniowanego zachowania dziecka $i$ w kontekście $c$ i okazji $t$ oznacza $Z_{ict}$. W prostym modelu porządkowym:
+\subsection{Measurement rationale}
+Let $Z_{ict}$ denote the latent intensity of operationally defined behavior of child $i$ in context $c$ on occasion $t$. In a simple ordinal model:
 \[
  Z_{ict}=\mu+b_i+\beta_c+u_{ic}+v_{ict},\qquad
  L_{irct}=Z_{ict}+a_r+d_{rc}+\varepsilon_{irct},
 \]
-gdzie $b_i$ jest stałą różnicą między dziećmi, $u_{ic}$ interakcją osoby i kontekstu, $v_{ict}$ zmiennością okazji, $a_r$ tendencją oceniającego, a $d_{rc}$ potencjalną zmianą jego kryterium w kontekście. Zaobserwowana kategoria $Y_{irct}=k$ powstaje, gdy $\tau_{k-1}<L_{irct}\leq\tau_k$; skrajne progi są nieskończone. Model referencyjny zakłada wspólne uporządkowanie i progi skali, a analiza wrażliwości dopuszcza progi kontekstowe lub obserwatorowe. Skala latentna musi mieć ustaloną lokalizację i wariancję błędu (np. jednostkową w modelu probitowym). Model jest propozycją operacyjną, nie dowodem zidentyfikowania wszystkich składowych.
+where $b_i$ is a stable difference between children, $u_{ic}$ the person-by-context interaction, $v_{ict}$ occasion variability, $a_r$ a rater tendency, and $d_{rc}$ a potential change in the rater's criterion across contexts. The observed category $Y_{irct}=k$ arises when $\tau_{k-1}<L_{irct}\leq\tau_k$; the extreme thresholds are infinite. The reference model assumes common ordering and scale thresholds, while sensitivity analysis allows context- or observer-specific thresholds. The latent scale must have a fixed location and error variance (e.g., unit variance in a probit model). The model is an operational proposal, not evidence that all components have been identified.
 
-Różnica ocen dwóch obserwatorów tej samej okazji może wynikać z $a_r$, $d_{rc}$ i błędu obserwacji, a porównanie kontekstów może również zawierać $\beta_c$ oraz $u_{ic}$. Współdzielony składnik okazji nie eliminuje systematycznych różnic kryteriów. Do oceny powtarzalności potrzebne są niezależne okazje w każdym kontekście, a nie dwukrotne kodowanie wyłącznie jednego nagrania z obu środowisk. Proponowany wkład polega na ocenie porównywalnego, sparowanego kontrastu i jego warunków identyfikacji, nie na twierdzeniu, że jako pierwsi przypisujemy rozbieżnościom znaczenie kontekstowe.
+The difference in ratings by two observers of the same occasion may arise from $a_r$, $d_{rc}$ and observation error, whereas comparisons between contexts may additionally reflect $\beta_c$ and $u_{ic}$. The shared occasion component does not eliminate systematic criterion differences. Assessing repeatability requires independent occasions in each context rather than double coding only a single recording from each setting. The proposed contribution lies in evaluating a comparable paired contrast and its identification conditions, not in claiming priority for assigning contextual meaning to discrepancies.
 
-\section{Cel i pytania badawcze}
+\section{Aim and research questions}
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+The working hypotheses require approval before formal verification begins.
 
-\paragraph{H1.} Prawdopodobieństwo różnicy o co najmniej jedną kategorię na wspólnej skali będzie większe, gdy dwie niezależne oceny dotyczą odmiennych kontekstów niż wtedy, gdy dotyczą tego samego kontekstu.
+\paragraph{H1.} The probability of a difference of at least one category on a common scale will be higher when two independent ratings concern different contexts than when they concern the same context.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Pierwszorzędowy wskaźnik: różnica prawdopodobieństwa rozbieżnej oceny między typami par obserwacji.
+Primary outcome: difference in the probability of discrepant ratings between types of observation pairs.
 
-Skrzyżowany układ dwóch obserwatorów i dwóch kontekstów dla każdego dziecka pozwoli oddzielić tożsamość oceniającego od sytuacji. Model mieszany oszacuje różnicę prawdopodobieństw, z efektami dziecka i pary obserwatorów. Analiza dodatkowa rozróżni kierunek różnicy i stopień rozbieżności.
+The crossed design of two observers and two contexts for each child will distinguish rater identity from situation. A mixed model will estimate the probability difference with effects of the child and observer pair. A supplementary analysis will distinguish the direction and magnitude of rating differences.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Ethical requirements, consent procedures and data protection must be approved before research involving humans.
 
-\subsection{Jednostka analizy i kontrola pomiaru}
+\subsection{Unit of analysis and measurement control}
 
-W projekcie przewidziano tę samą skalę i tych samych dwóch obserwatorów dla obu kontekstów danego dziecka. Pary ocen w obrębie jednego kontekstu stanowią odniesienie dla par międzykontekstowych. Powtórzone okazje pomagają ocenić, czy obserwowana różnica powtarza się, zamiast wynikać z pojedynczego momentu pomiaru.
+The design uses the same scale and the same two observers for both contexts of each child. Within-context rating pairs serve as the reference for cross-context pairs. Repeated occasions help determine whether observed differences recur rather than arising from a single measurement moment.
 
-\subsection{Organizacja obserwacji i równoważność skali}
-Układ warunkowo obejmuje ten sam rodzaj zachowania obserwowanego w dwóch naturalnych, wcześniej opisanych kontekstach, np. aktywności samodzielnej i kierowanej przez osobę dorosłą. Każdy z dwóch przeszkolonych obserwatorów ocenia materiał z obu kontekstów bez znajomości oceny drugiego i bez informacji o hipotezie przypisanej konkretnej parze ocen. Wspólne okna obserwacji, długość i reguły kwalifikacji muszą być jednakowe. Nie utożsamia się odmiennych zadań z niezmiennikiem pomiarowym; przed analizą trzeba sprawdzić, czy skala zachowuje znaczenie kategorii w obu warunkach. Jeśli kryteria i okazje wystąpienia zachowania są nieporównywalne, kontrast nie jest interpretowalny jako zmienność cechy.
+\subsection{Organization of observations and scale equivalence}
+The conditional design includes the same kind of behavior observed in two natural, prespecified contexts, for example independent and adult-directed activities. Each of two trained observers assesses material from both contexts without knowing the other's ratings or the hypothesis assigned to a specific rating pair. Observation windows, duration and eligibility rules must be identical. Different tasks are not treated as evidence of measurement invariance; before analysis, verify whether scale categories retain their meaning in both conditions. If criteria and opportunities for behavior to occur are not comparable, the contrast cannot be interpreted as trait variability.
 
-Planowana populacja, wiek i kryteria włączenia zostaną ustalone po kwalifikacji legalnego zbioru danych lub odrębnego protokołu obserwacyjnego. Nie zakłada się żadnej diagnozy u uczestników. Przed włączeniem dzieci potrzebne jest potwierdzenie praw do obserwacji i zgód. Wstępny zbiór symulowany może zbadać własności estymatora bez takich danych.
+The planned population, age and inclusion criteria will be determined after qualifying a legal dataset or a separate observation protocol. No diagnosis is assumed for participants. Rights to observe and applicable consent must be confirmed before including children. A preliminary simulated dataset can evaluate estimator properties without such data.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+The estimand, quality assessment rules and handling of missing observations will be frozen before outcome data are accessed. The report will include an estimate of the primary contrast with an uncertainty interval and complete denominators. If secondary hypotheses are specified, multiplicity control should be established before analysis.
 
-\subsection{Prospektywna decyzja metodologiczna}
-Dla każdego dziecka obaj niezależni obserwatorzy oceniają oba konteksty na tej samej uprzednio zakwalifikowanej skali. Dwa porównania w tym samym kontekście (obserwator 1 i 2 osobno w kontekstach A i B) i dwa w różnych kontekstach (1A z 2B i 1B z 2A). Główny estymand to średnia między dziećmi różnicy średniego wskaźnika rozbieżności co najmniej jednej kategorii w dwóch parach międzykontekstowych i dwóch wewnątrzkontekstowych. Obie strony kontrastu wykorzystują tych samych dwóch obserwatorów, bez selekcji zgodnych par. Prosty sparowany estymator, bootstrap niezależnych klastrów (placówek, jeżeli dzieci i obserwatorzy są współdzieleni); przy zbyt małej liczbie niezależnych klastrów wnioskowanie warunkowe lub opisowe. Model porządkowy ze skrzyżowanymi efektami i ocena wielkości rozbieżności będą analizami uzupełniającymi. Powtórzone niezależne sesje w każdym kontekście są potrzebne do odróżnienia wariancji okazji od interakcji osoba–kontekst. Nie imputować brakującego kontekstu; pełne mianowniki i granice braków. T01 i HOLD pozostają, dopóki dostępność legalnych danych, równoważność skali i wykonalność nie zostaną ustalone.
+\subsection{Prospective methodological decision}
+For each child, both independent observers assess both contexts on the same previously qualified scale. There are two comparisons in the same context (observers 1 and 2 separately in contexts A and B) and two in different contexts (1A with 2B, and 1B with 2A). The primary estimand is the between-child mean of the difference between average indicators of discrepancies of at least one category in two cross-context and two within-context pairs. Both sides of the contrast use the same two observers, without selecting agreeing pairs. A simple paired estimator and independent-cluster bootstrap (institutions, when children and observers are shared) are used; with too few independent clusters, inference is conditional or descriptive. An ordinal model with crossed effects and evaluation of discrepancy magnitude will be supplementary analyses. Repeated independent sessions in each context are required to distinguish occasion variance from the person-by-context interaction. Do not impute the missing context; report complete denominators and missing-data bounds. T01 and HOLD remain until legal data availability, scale equivalence and feasibility are established.
 
-\subsection{Definicja sparowanego kontrastu}
-Dla każdej kwalifikowanej pary okazji w kontekstach $A$ i $B$ definiujemy $D(a,b)=\mathbb{1}(|a-b|\geq1)$. Przy skrzyżowanym układzie ocen kontrast dziecka wynosi
+\subsection{Definition of the paired contrast}
+For every eligible pair of occasions in contexts $A$ and $B$, define $D(a,b)=\mathbb{1}(|a-b|\geq1)$. In the crossed rating design, the child-level contrast is
 \[
  d_i=\frac{D(Y_{i1A},Y_{i2B})+D(Y_{i1B},Y_{i2A})}{2}
     -\frac{D(Y_{i1A},Y_{i2A})+D(Y_{i1B},Y_{i2B})}{2}.
 \]
-W przypadku wielu dopasowanych okazji kontrasty najpierw uśrednia się w obrębie dziecka. Główny estymand $\Delta=E_i[d_i]$ przyjmuje wartości od $-1$ do $1$, a jego estymator jest średnią dla kwalifikowanych dzieci. Wartość dodatnia odpowiada hipotezie H1. Konstrukcja zachowuje tę samą parę obserwatorów po obu stronach i nie selekcjonuje par na podstawie zgodności. Nie traktuje się czterech składników jako niezależnych obserwacji; przedział niepewności otrzymuje się z resamplingu całych niezależnych klastrów. Współdzielenie obserwatorów i placówek wymaga grupowania na poziomie odpowiadającym faktycznej strukturze zależności.
+When there are multiple matched occasions, contrasts are first averaged within each child. The primary estimand $\Delta=E_i[d_i]$ ranges from $-1$ to $1$, and its estimator is the mean over eligible children. Positive values correspond to H1. The design retains the same observer pair on both sides and does not select pairs according to agreement. The four components are not treated as independent observations; the uncertainty interval is obtained by resampling whole independent clusters. Shared observers and institutions require clustering at the level corresponding to the actual dependency structure.
 
-Uzupełniająco opisuje się dokładny rozkład różnic kategorii, kierunek ocen, zgodność w ramach tego samego kontekstu oraz parametry porządkowego modelu mieszanego. W szczególności oszacowanie efektu $u_{ic}$ zależy od przyjęcia wspólnej skali, wariancji okazji i struktury obserwatorów. Ocenę zgodności prowadzi się niezależnie od testu H1; nie wymaga się, by wysoka zgodność była tożsama z trafnością. Dla małej liczby niezależnych placówek przedział oparty na asymptotyce może być niewiarygodny; wtedy raport ma charakter warunkowy lub opisowy.
+Supplementary descriptions cover the exact distribution of category differences, rating direction, agreement within the same context and parameters of the ordinal mixed model. In particular, estimation of $u_{ic}$ depends on the assumptions of a common scale, occasion variance and observer structure. Agreement is assessed independently of H1; high agreement is not required to be equivalent to validity. With a small number of independent institutions, an asymptotic interval may be unreliable; reporting is then conditional or descriptive.
 
-\subsection{Kwalifikacja symulacyjna i braki}
-Proponuje się syntetyczne, porządkowe zestawy ocen dla 50, 100, 200 i 400 dzieci z co najmniej dwiema okazjami w każdym kontekście. Liczby są scenariuszami planowania. Generator osobno zmienia wariancję obserwatorów, efekt wspólnych warunków, interakcję dziecko--kontekst, wariancję okazji, efekty przesunięcia progów i niezależną niedostępność ocen. Warunki kontrolne obejmują brak rzeczywistej zmiany kontekstowej przy dodatnim błędzie obserwatorów oraz zmianę progów bez zmiany latentnego zachowania. Ocenia się obciążenie estymatora $\Delta$, pokrycie 95-procentowego przedziału, precyzję i częstość nieestymowalnych replikacji. Dla modelu generatywnego prawdę o statystycznym kontraście można obliczyć przez niezależną dużą próbę symulacyjną; nie utożsamia się jej z wartością $\beta_c$.
+\subsection{Simulation qualification and missingness}
+Synthetic ordinal rating datasets are proposed for 50, 100, 200 and 400 children with at least two occasions in each context. These values are planning scenarios. The generator varies observer variance, the shared-context effect, child--context interaction, occasion variance, threshold shifts and independent rating unavailability separately. Control conditions include no true contextual change with positive observer error variance, and threshold changes without altered latent behavior. Assess bias of the estimator of $\Delta$, coverage of the 95 percent interval, precision and the rate of nonestimable replications. Under the generative model, the true statistical contrast can be calculated using an independently generated large simulated sample; it is not equated with $\beta_c$.
 
-Projekt wymaga określenia faktycznej liczby niezależnych placówek i obserwatorów, a nie tylko dzieci. Docelową liczebność dobiera się w symulacji na podstawie wcześniej ustalonej praktycznie istotnej różnicy i szerokości przedziału, przed wglądem do wyników empirycznych. Brak jednego z czterech wyników nie staje się zgodną oceną. Podaje się mianowniki wszystkich zakwalifikowanych i kompletnych bloków. Dla niekompletnych bloków granice kontrastu wyznacza się na podstawie możliwych uzupełnień brakujących kategorii, wspólnie dla wszystkich czterech porównań; nie imputuje się nieobserwowanego kontekstu jako jego prawdy.
+The design requires determining the actual number of independent institutions and observers, not only children. The target sample size is selected in simulation based on a prespecified practically important difference and interval width, before examining empirical results. A missing value among the four ratings does not become an agreeing rating. Report denominators of all eligible and complete blocks. For incomplete blocks, derive contrast bounds from possible completions of missing categories jointly across all four comparisons; do not impute an unobserved context as its true value.
 
-\section{Plan weryfikacji empirycznej i zakres interpretacji}
+\section{Empirical verification plan and scope of interpretation}
 
-Porównanie prospektywne opiera się na sparowanym kontraście na poziomie dziecka. Dodatnia różnica oznacza większą częstość rozbieżności między kontekstami w zdefiniowanym układzie obserwacji, a nie bezpośrednio gorszą pracę któregokolwiek obserwatora. Brak pełnego kontekstu ogranicza mianownik kwalifikowanych porównań, nie oznacza zgodności ocen.
+The prospective comparison is based on a paired child-level contrast. A positive difference means a higher rate of cross-context discrepancies in the specified observation design, not directly poorer performance by either observer. Lack of a complete context reduces the denominator of eligible comparisons and does not imply rating agreement.
 
-\subsection{Odniesienie dla rozbieżności ocen}
+\subsection{Reference for rating discrepancies}
 
-Wieloinformatorowy pomiar dostarcza użytecznej informacji tylko wtedy, gdy różnicę między kontekstami można odnieść do różnicy, jaka występuje nawet przy obserwacji tego samego kontekstu. W projekcie tę funkcję pełnią porównania wewnątrzkontekstowe obojga obserwatorów. Jeżeli oba rodzaje rozbieżności okażą się podobne, sam kontrast nie będzie argumentem za silną zależnością ocen od kontekstu. Nawet przy dodatnim kontraście trzeba odróżnić zmianę zachowania dziecka od cech zadania i warunków jego obserwacji. Wniosek nie zastąpi odrębnej kwalifikacji wspólnej skali.
+Multi-informant measurement provides useful information only when the difference between contexts can be compared with the difference that occurs even when the same context is observed. In this design, within-context comparisons of the two observers fulfill that role. If both types of discrepancy are similar, the contrast alone will not support strong context dependence of ratings. Even with a positive contrast, changes in the child's behavior must be distinguished from task characteristics and observation conditions. The conclusion cannot substitute for separate qualification of a common scale.
 
-\section{Wyniki}
+\section{Results}
 
-Nie przeprowadzono opisanej symulacji ani pomiarów. Wyniki dotyczące trafności i jakości rozdzielenia źródeł rozbieżności pozostają nierozstrzygnięte.
+Neither the described simulation nor measurements have been conducted. Results concerning validity and the quality of separation of discrepancy sources remain unresolved.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Dodatni kontrast może wynikać zarówno z rzeczywistej zmiany zachowania, jak i nieinwariancji skali, różnic warunków obserwacji czy odmiennej dostępności zdarzeń. Ujemny kontrast również nie dowodzi niezmienności zachowania, zwłaszcza w pobliżu podłogi lub sufitu skali. Interpretacja jest ograniczona do zbioru kontekstów i populacji, w których wykazano porównywalność ocen. P03 nie rozstrzyga wartości predykcyjnej połączenia raportów (odrębne P04) ani nie zastępuje indywidualnej oceny klinicznej.
+A positive contrast may arise from actual behavioral change or from scale noninvariance, differences in observation conditions, or differing event availability. A negative contrast likewise does not demonstrate behavioral invariance, particularly near the floor or ceiling of the scale. Interpretation is restricted to the set of contexts and population for which rating comparability has been demonstrated. P03 does not establish the predictive value of combining reports (a separate topic in P04) or substitute for an individual clinical assessment.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Formalizacja kontrastu oraz jego warunków pozwala zaplanować kontrolowany metodologicznie benchmark. Odbiór źródeł, równoważności skali i wykonalności empirycznej nadal wymaga weryfikacji.
+Formalization of the contrast and its conditions allows planning of a methodologically controlled benchmark. Verification of sources, scale equivalence and empirical feasibility remains outstanding.
 
-\section*{Bibliografia}
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
