@@ -19,6 +19,9 @@ Do cues adapted to gaze distribution improve spatial exploration compared with f
 \end{abstract}
 \noindent\textbf{Keywords:} stroke, spatial neglect, eye tracking, digital rehabilitation, training support
 
+\section{Introduction}
+Post-stroke spatial neglect disrupts awareness and exploration of the contralesional hemispace, reducing independence in everyday visual search and mobility. Digital eye-tracking tools enable objective quantification of gaze asymmetry and adaptive cue delivery, yet changes in gaze distribution during assisted viewing do not automatically translate into improved unassisted target detection. This prospective protocol evaluates whether gaze-adaptive cues improve independent spatial exploration in an uncued transfer trial compared with fixed, gaze-independent cues at matched exposure.
+
 \section{Research question and hypothesis}
 Adaptive cues increase the proportion of correctly located targets in the neglected hemispace on an independent uncued trial.
 \section{Proposed method}
@@ -65,6 +68,15 @@ This result pertains solely to the specific data generator and is not a clinical
 The E1.19 sensitivity analysis performed by the author (console report dated 19.12.2026) applied the E1.18 threshold without recalibration, using 10000 replications each under the null and alternative hypotheses for every scenario. For $N=120$ in the reference scenario, power was 0.8770 (exact 95\% CI: [0.8704; 0.8834]) and type I error was 0.0545 (95\% CI: [0.0501; 0.0591]). Based on the reported frequencies, 3 of 9 scenarios met both interval criteria. The numbers of failed fits and full computational configuration still require confirmation in the results file.
 
 Changing the effect to 0.3 and 0.2 yielded power of 0.6509 and 0.3447, respectively. Changing the number of trials from 20 to 12 and 40 yielded power of 0.6770 and 0.9926, respectively. Under 15\% MCAR missing trials, power was 0.8209; in the joint adverse scenario, it was 0.3250. The type I error interval exceeded the specified bounds in the effect\_030, person\_sd\_110, and trials\_40 scenarios. Increasing the number of trials requires evaluating feasibility and fatigue effects. The working N was not changed: further simulation should calibrate the threshold separately for each sample size and number of trials, then evaluate power for effects of 0.3 and 0.2, including conditions with missingness.
+\section{Discussion}
+Because prior gaze-contingent studies show that fixation shifts can occur without contralesional detection gains—and can even degrade ipsilesional performance—evaluating transfer on an independent uncued trial is essential. Separating eye-tracking process indicators from functional detection prevents overclaiming therapeutic efficacy based solely on altered scan paths. The E1.19 sensitivity analysis also indicates that the working sample size ($N=120$ before attrition) remains provisional until threshold calibration accounts for smaller effects, stimulus variance, and trial count without inflating type I error.
+
+\section{Conclusions}
+This prospective protocol outlines a controlled, counterbalanced test of gaze-adaptive versus fixed cueing for post-stroke spatial neglect, anchored on unassisted target detection in the neglected hemispace. No empirical results have been collected yet; advancing to participant recruitment requires clinical eligibility verification, eye-tracker calibration qualification, updated power calibration, and institutional ethics approval.
+
+\section{Data and code availability}
+No human-subjects data have been collected. Analysis scripts, randomization rules, and sensitivity-simulation configurations will be frozen and versioned prior to confirmatory data access.
+
 \section{Ethics and regulatory status}
 No human-subjects data have been collected. Prior to any pilot or empirical study, institutional ethics approval, informed consent procedures, and data-protection safeguards must be secured.
 

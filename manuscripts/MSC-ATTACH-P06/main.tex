@@ -85,6 +85,19 @@ The diagnostics comprised 72 synthetic datasets (15\,840 blocks) with known meas
 
 \section{Discussion}
 Separability of marginals is not equivalent to separability of joint structure. Superior joint-block prediction may also reflect local dependence, so the comparison requires alternative scenarios and invariance checks. This methodological study does not establish empirical separability of closeness and autonomy or the effectiveness of the manipulations. The separate CA protocol remains unchanged; research with participants requires separate justification and approval.
+
+\section{Limitations}
+The illustrative design considers synthetic ordinal responses with fixed item counts and seven categories; results may differ under shorter scales, extreme category sparsity, or nonlinear latent effects. The preliminary diagnostics assume known measurement parameters and therefore do not capture estimation uncertainty, weak identification without invariant anchors, or local optima during fitting. Furthermore, under MNAR missingness, marginalizing over the latent factor does not yield a proper predictive score conditional on the missingness pattern. Finally, predictive superiority on synthetic blocks does not validate the empirical constructs of closeness and autonomy.
+
+\section{Conclusions}
+When one- and two-factor ordinal models share similar marginal item distributions, itemwise predictive scores cannot reliably distinguish them, whereas joint person-level block scoring captures differences in cross-item dependence. The preliminary diagnostics show diminishing joint-block gain as the factor correlation approaches unity, underscoring the need for full parameter-recovery benchmarks with invariant anchors and disjoint test individuals before applying these criteria to empirical attachment data.
+
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
+
+\section{Data and code availability}
+No human-subjects data were collected. The preliminary diagnostics reported here are synthetic numerical checks; confirmatory simulation scripts, parameter grids, and disjoint random seeds will be frozen before executing the full benchmark.
+
 \section*{References}
 
 {\setlength{\parindent}{0pt}
@@ -94,8 +107,5 @@ Kluwer, E. S., Karremans, J. C., Riedijk, L., \& Knee, C. R. (2020). Autonomy in
 \hangindent=1.27cm
 Patrick, H., Knee, C. R., Canevello, A., \& Lonsbary, C. (2007). The role of need fulfillment in relationship functioning and well-being: A self-determination theory perspective. \textit{Journal of Personality and Social Psychology, 92}(3), 434--457. \url{https://doi.org/10.1037/0022-3514.92.3.434}\par
 }
-
-\section{Ethics statement}
-This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
 
 \end{document}

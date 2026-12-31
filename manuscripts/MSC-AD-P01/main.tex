@@ -19,6 +19,9 @@ Do personalized contextual cues improve execution of delayed intentions compared
 \end{abstract}
 \noindent\textbf{Keywords:} Alzheimer disease, episodic memory, prospective memory, digital support, cognitive assistance
 
+\section{Introduction}
+People living with mild Alzheimer's disease frequently experience impairments in both episodic memory (recalling event context) and prospective memory (executing delayed intentions at the right moment). While digital spaced-retrieval applications can strengthen recognition of practiced facts, remembering to carry out a real-world intention requires timely opportunity detection and action initiation. This prospective protocol tests whether personalized contextual cues improve execution of delayed intentions relative to neutral reminders delivered at the exact same schedule, while evaluating context recall separately.
+
 \section{Research question and hypothesis}
 Personalized cues increase the proportion of scheduled intentions correctly executed compared with reminders delivered at the same frequency.
 \section{Proposed method}
@@ -67,6 +70,18 @@ This result pertains solely to the specific data generator and is not a clinical
 The E1.19 sensitivity analysis performed by the author (console report dated 19.12.2026) applied the E1.18 threshold without recalibration, using 10000 replications each under the null and alternative hypotheses for every scenario. For $N=60$ in the reference scenario, power was 0.8924 (exact 95\% CI: [0.8862; 0.8984]) and type I error was 0.0486 (95\% CI: [0.0445; 0.0530]). Based on the reported frequencies, 5 of 9 scenarios met both interval criteria. The numbers of failed fits and full computational configuration still require confirmation in the results file.
 
 Changing the effect to 0.3 and 0.2 yielded power of 0.6701 and 0.3606, respectively. Changing the number of trials from 20 to 12 and 40 yielded power of 0.6920 and 0.9957, respectively. Under 15\% MCAR missing trials, power was 0.8371; in the joint adverse scenario, it was 0.3426. All type I error intervals were within the specified bounds. Increasing the number of trials requires evaluating feasibility and fatigue effects. The working N was not changed: further simulation should calibrate the threshold separately for each sample size and number of trials, then evaluate power for effects of 0.3 and 0.2, including conditions with missingness.
+\section{Discussion}
+Separating prospective intention execution from retrospective context recall and from caregiver assistance allows the protocol to evaluate compensation efficacy without conflating assisted completion with autonomous memory performance. Although the preliminary E1.18 and E1.19 simulations indicate that $N=60$ (before attrition; candidate recruitment of 80 plus a pilot of 20) achieves high power under the nominal effect ($\beta=0.4$), smaller effects and combined adverse conditions substantially reduce power. Clinical feasibility, fatigue, and carryover between sessions must therefore be assessed before freezing the protocol.
+
+\section{Conclusions}
+This prospective within-person protocol defines a matched-frequency comparison of personalized contextual cues and neutral reminders for delayed intentions in mild Alzheimer's disease. No empirical data have been collected; advancing to a pilot requires clinical team approval, ethics clearance, informed consent procedures, and finalized simulation calibration.
+
+\section{Ethics and regulatory status}
+No human-subjects data have been collected. Prior to any pilot or empirical study, institutional ethics approval, clinical capacity and consent procedures, and data-protection safeguards must be secured.
+
+\section{Data and code availability}
+No human-subjects data have been collected. Study protocols, randomization schemes, and analysis scripts will be frozen and versioned prior to data access.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
