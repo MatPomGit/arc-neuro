@@ -2,8 +2,8 @@
 % Data: results/final-itt-e14-summary.json SHA256 7490fc482026a7441c676be522714403a38418a92ae2b229ce201d5f66fbc33f
 \begin{tikzpicture}
 \begin{axis}[width=144mm,height=76mm,xmin=-26,xmax=17,ymin=.5,ymax=5.5,
-  xlabel={Różnica zawsze minus nigdy [pp]},
-  ytick={1,2,3,4,5},yticklabels={Selekcja,Mieszanka,Utrata praktyki,Zastępowanie,Transfer},
+  xlabel={Always minus never [pp]},
+  ytick={1,2,3,4,5},yticklabels={Selection,Mixture,Lost practice,Substitution,Transfer},
   xtick={-25,-20,-15,-10,-5,0,5,10,15},
   tick label style={font=\small},label style={font=\small},
   axis line style={black!65},tick style={black!65},
@@ -17,20 +17,20 @@
     (2.59000000,3.23)
     (9.33000000,2.23)
     (7.79750000,1.23)
-  };\addlegendentry{Trening}
+  };\addlegendentry{Training}
   \addplot+[only marks,mark=*,mark size=2.5pt,blue!70!black,mark options={draw=blue!70!black,fill=blue!70!black},error bars/.cd,x dir=both,x explicit] coordinates {
     (6.62911400,5.00) +- (0.21298725,0)
     (-22.74497336,4.00) +- (0.45612143,0)
     (-9.65675517,3.00) +- (0.35342511,0)
     (0.02445488,2.00) +- (0.18083015,0)
     (0.00000000,1.00) +- (0.00000000,0)
-  };\addlegendentry{Bez AI: pierwsza próba}
+  };\addlegendentry{Unassisted: first probe}
   \addplot+[only marks,mark=triangle*,mark size=2.5pt,orange!90!black,mark options={draw=orange!90!black,fill=orange!90!black},error bars/.cd,x dir=both,x explicit] coordinates {
     (3.60274702,4.77) +- (0.13723324,0)
     (-15.41656215,3.77) +- (0.42021560,0)
     (-5.92679573,2.77) +- (0.27106368,0)
     (0.05175087,1.77) +- (0.11139546,0)
     (0.00000000,0.77) +- (0.00000000,0)
-  };\addlegendentry{Bez AI: próba odroczona}
+  };\addlegendentry{Unassisted: delayed probe}
 \end{axis}
 \end{tikzpicture}
