@@ -1,0 +1,1665 @@
+{
+  "schema": 1,
+  "frozen_commit": "e212434e2070b164f79f810596ef4358a5c7d4bd",
+  "header": {
+    "type": "header",
+    "schema": 1,
+    "mode": "final",
+    "root": 4404,
+    "R": 1000,
+    "cells": [
+      4000,
+      4001,
+      4002,
+      4003,
+      4004,
+      4005,
+      4006,
+      4007,
+      4008,
+      4009,
+      4010,
+      4011,
+      4012,
+      4013,
+      4014,
+      4015,
+      4016,
+      4017,
+      4018,
+      4019,
+      4020,
+      4021,
+      4022,
+      4023,
+      4024,
+      4025,
+      4026,
+      4027,
+      4028,
+      4029,
+      4030,
+      4031,
+      4032,
+      4033,
+      4034,
+      4035,
+      4036,
+      4037,
+      4038,
+      4039,
+      4040,
+      4041,
+      4042,
+      4043,
+      4044,
+      4045,
+      4046,
+      4047,
+      4048,
+      4049,
+      4050,
+      4051,
+      4052,
+      4053,
+      4054,
+      4055,
+      4056,
+      4057,
+      4058,
+      4059,
+      4060,
+      4061,
+      4062,
+      4063,
+      4064,
+      4065,
+      4066,
+      4067,
+      4068,
+      4069,
+      4070,
+      4071,
+      4072,
+      4073,
+      4074,
+      4075,
+      4076,
+      4077,
+      4078,
+      4079,
+      4080,
+      4081,
+      4082,
+      4083,
+      4084,
+      4085,
+      4086,
+      4087,
+      4088,
+      4089,
+      4090,
+      4091,
+      4092,
+      4093,
+      4094,
+      4095,
+      4096,
+      4097,
+      4098,
+      4099,
+      4100,
+      4101,
+      4102,
+      4103,
+      4104,
+      4105,
+      4106,
+      4107,
+      4108,
+      4109,
+      4110,
+      4111,
+      4112,
+      4113,
+      4114,
+      4115,
+      4116,
+      4117,
+      4118,
+      4119,
+      4120,
+      4121,
+      4122,
+      4123,
+      4124,
+      4125,
+      4126,
+      4127,
+      4128,
+      4129,
+      4130,
+      4131,
+      4132,
+      4133,
+      4134,
+      4135,
+      4136,
+      4137,
+      4138
+    ],
+    "article_sha256": "ce61d99e87572f0d99ef3912788c756601f43ed20e27b9562c945447cbf079d8",
+    "manifest_sha256": "a4afc72bc8240a6a84a4690719865b9ea3519279771a46f49d8766b1773e3f84",
+    "environment": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "primary": "paired conditional probability ITT in percentage points"
+  },
+  "terminal": {
+    "type": "terminal",
+    "status": "COMPLETE",
+    "completed": 139,
+    "remaining": 0,
+    "precision_limited": 0
+  },
+  "artifact": "final-itt-e14.jsonl.gz",
+  "raw_sha256": "548067998362dd6b3ef4885801a51874f7c2c8b980363876302f20f3db8e1793",
+  "gzip_sha256": "92690f554e2dc22ce1dc2e006fad5f918fa8f81d1af453261e8618c34e78ecb7",
+  "raw_bytes": 119429,
+  "gzip_bytes": 19108,
+  "unique_cells": 139,
+  "paired_replicas": 139000,
+  "structural_nulls": 27,
+  "alias_surface_cells": 16,
+  "alias_comparisons": 96,
+  "validated_summary_count": 338,
+  "max_mcse_reaggregation_error_pp": 0.0,
+  "max_ci_reaggregation_error_pp": 0.0,
+  "max_immediate_mcse_pp": 0.2932808516463924,
+  "max_immediate_mcse_cell": 4041,
+  "max_delayed_mcse_pp": 0.26959131800172953,
+  "max_delayed_mcse_cell": 4045,
+  "nominal": [
+    {
+      "cell": 4000,
+      "family": "transfer",
+      "immediate": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": 6.6291139974042155,
+        "sd": 0.03436414287050041,
+        "mcse_pp": 0.10866896131021793,
+        "mc_ci95_pp": [
+          6.4161267469988115,
+          6.8421012478096195
+        ],
+        "bounds_pp": [
+          6.6291139974042155,
+          6.6291139974042155
+        ],
+        "status": "PASS"
+      },
+      "delayed": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": 3.602747024360535,
+        "sd": 0.02214171337450396,
+        "mcse_pp": 0.07001824556204529,
+        "mc_ci95_pp": [
+          3.4655137847982447,
+          3.739980263922825
+        ],
+        "bounds_pp": [
+          3.602747024360535,
+          3.602747024360535
+        ],
+        "status": "PASS"
+      },
+      "policies": {
+        "never": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.580675,
+          "mean_uptake": 0.0,
+          "mean_latent_reference_state": 0.6883000836020985,
+          "users": 0,
+          "nonusers": 1000,
+          "naive_probe_association_pp": null
+        },
+        "always": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 6.6291139974042155,
+            "sd": 0.03436414287050041,
+            "mcse_pp": 0.10866896131021793,
+            "mc_ci95_pp": [
+              6.4161267469988115,
+              6.8421012478096195
+            ],
+            "bounds_pp": [
+              6.6291139974042155,
+              6.6291139974042155
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 3.602747024360535,
+            "sd": 0.02214171337450396,
+            "mcse_pp": 0.07001824556204529,
+            "mc_ci95_pp": [
+              3.4655137847982447,
+              3.739980263922825
+            ],
+            "bounds_pp": [
+              3.602747024360535,
+              3.602747024360535
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 5.8999999999999995,
+            "sd": 0.2357426023750789,
+            "mcse_pp": 0.7454835650406691,
+            "mc_ci95_pp": [
+              4.438879061453765,
+              7.361120938546234
+            ],
+            "bounds_pp": [
+              5.9,
+              5.9
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.714275,
+          "mean_uptake": 0.367725,
+          "mean_latent_reference_state": 0.7984803656056922,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "random": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 4.3389743967106265,
+            "sd": 0.02840314889520085,
+            "mcse_pp": 0.08981864322972984,
+            "mc_ci95_pp": [
+              4.162933090840103,
+              4.51501570258115
+            ],
+            "bounds_pp": [
+              4.3389743967106265,
+              4.3389743967106265
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 2.404814808152802,
+            "sd": 0.018583777300891464,
+            "mcse_pp": 0.0587670638001533,
+            "mc_ci95_pp": [
+              2.289633479627334,
+              2.51999613667827
+            ],
+            "bounds_pp": [
+              2.404814808152802,
+              2.404814808152802
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 3.6999999999999997,
+            "sd": 0.18885620632287056,
+            "mcse_pp": 0.5972157622389639,
+            "mc_ci95_pp": [
+              2.5294786150119943,
+              4.870521384988005
+            ],
+            "bounds_pp": [
+              3.7,
+              3.7
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.6581,
+          "mean_uptake": 0.193925,
+          "mean_latent_reference_state": 0.7592542885697408,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "stress": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 4.502279225569949,
+            "sd": 0.029029698239317916,
+            "mcse_pp": 0.09179996622362438,
+            "mc_ci95_pp": [
+              4.322354597989652,
+              4.682203853150246
+            ],
+            "bounds_pp": [
+              4.502279225569949,
+              4.502279225569949
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 2.473534052855452,
+            "sd": 0.018499624177337207,
+            "mcse_pp": 0.05850094825750428,
+            "mc_ci95_pp": [
+              2.358874301209302,
+              2.5881938045016017
+            ],
+            "bounds_pp": [
+              2.4735340528554515,
+              2.4735340528554515
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 3.6999999999999997,
+            "sd": 0.18885620632287056,
+            "mcse_pp": 0.5972157622389639,
+            "mc_ci95_pp": [
+              2.5294786150119943,
+              4.870521384988005
+            ],
+            "bounds_pp": [
+              3.7,
+              3.7
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.667725,
+          "mean_uptake": 0.216675,
+          "mean_latent_reference_state": 0.7618220674966746,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        }
+      },
+      "training_success_difference_pp": 13.359999999999994
+    },
+    {
+      "cell": 4026,
+      "family": "substitution",
+      "immediate": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": -22.744973363038063,
+        "sd": 0.07359230235746145,
+        "mcse_pp": 0.2327192937053571,
+        "mc_ci95_pp": [
+          -23.201094797208164,
+          -22.288851928867963
+        ],
+        "bounds_pp": [
+          -22.744973363038063,
+          -22.744973363038063
+        ],
+        "status": "PASS"
+      },
+      "delayed": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": -15.416562145932385,
+        "sd": 0.06779912316401754,
+        "mcse_pp": 0.21439965256057716,
+        "mc_ci95_pp": [
+          -15.836777743249018,
+          -14.996346548615753
+        ],
+        "bounds_pp": [
+          -15.416562145932387,
+          -15.416562145932387
+        ],
+        "status": "PASS"
+      },
+      "policies": {
+        "never": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.5741,
+          "mean_uptake": 0.0,
+          "mean_latent_reference_state": 0.6853819948511648,
+          "users": 0,
+          "nonusers": 1000,
+          "naive_probe_association_pp": null
+        },
+        "always": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -22.744973363038063,
+            "sd": 0.07359230235746145,
+            "mcse_pp": 0.2327192937053571,
+            "mc_ci95_pp": [
+              -23.201094797208164,
+              -22.288851928867963
+            ],
+            "bounds_pp": [
+              -22.744973363038063,
+              -22.744973363038063
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -15.416562145932385,
+            "sd": 0.06779912316401754,
+            "mcse_pp": 0.21439965256057716,
+            "mc_ci95_pp": [
+              -15.836777743249018,
+              -14.996346548615753
+            ],
+            "bounds_pp": [
+              -15.416562145932387,
+              -15.416562145932387
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -22.5,
+            "sd": 0.41779127509983927,
+            "mcse_pp": 1.3211720158614835,
+            "mc_ci95_pp": [
+              -25.089449568470688,
+              -19.910550431529312
+            ],
+            "bounds_pp": [
+              -22.5,
+              -22.5
+            ],
+            "status": "PRECISION_LIMIT"
+          },
+          "mean_training_success": 0.536125,
+          "mean_uptake": 0.4725,
+          "mean_latent_reference_state": 0.33918897131369924,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "random": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -10.436309875409101,
+            "sd": 0.053212707168823925,
+            "mcse_pp": 0.16827335511705369,
+            "mc_ci95_pp": [
+              -10.766119590996245,
+              -10.106500159821957
+            ],
+            "bounds_pp": [
+              -10.436309875409101,
+              -10.436309875409101
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -6.381740977137245,
+            "sd": 0.040968742403509534,
+            "mcse_pp": 0.12955453886781118,
+            "mc_ci95_pp": [
+              -6.63566320735185,
+              -6.12781874692264
+            ],
+            "bounds_pp": [
+              -6.381740977137244,
+              -6.381740977137244
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -10.5,
+            "sd": 0.30670681288336105,
+            "mcse_pp": 0.9698921026024959,
+            "mc_ci95_pp": [
+              -12.400953589990719,
+              -8.599046410009281
+            ],
+            "bounds_pp": [
+              -10.5,
+              -10.5
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.55405,
+          "mean_uptake": 0.216525,
+          "mean_latent_reference_state": 0.5261490607603111,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "stress": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -10.313265540772164,
+            "sd": 0.05200642717848648,
+            "mcse_pp": 0.16445876285170144,
+            "mc_ci95_pp": [
+              -10.635598792903513,
+              -9.990932288640815
+            ],
+            "bounds_pp": [
+              -10.313265540772164,
+              -10.313265540772164
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -6.229134197586507,
+            "sd": 0.03930586724657735,
+            "mcse_pp": 0.12429606590739557,
+            "mc_ci95_pp": [
+              -6.4727500101850195,
+              -5.985518384987995
+            ],
+            "bounds_pp": [
+              -6.229134197586507,
+              -6.229134197586507
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -10.4,
+            "sd": 0.305413289293831,
+            "mcse_pp": 0.9658016218524242,
+            "mc_ci95_pp": [
+              -12.292936395041124,
+              -8.507063604958876
+            ],
+            "bounds_pp": [
+              -10.4,
+              -10.4
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.56115,
+          "mean_uptake": 0.241075,
+          "mean_latent_reference_state": 0.5279093477282613,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        }
+      },
+      "training_success_difference_pp": -3.797500000000009
+    },
+    {
+      "cell": 4052,
+      "family": "lost_practice",
+      "immediate": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": -9.656755165565258,
+        "sd": 0.05702290189734411,
+        "mcse_pp": 0.18032224878794437,
+        "mc_ci95_pp": [
+          -10.0101802788009,
+          -9.303330052329615
+        ],
+        "bounds_pp": [
+          -9.656755165565258,
+          -9.656755165565258
+        ],
+        "status": "PASS"
+      },
+      "delayed": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": -5.9267957300523655,
+        "sd": 0.04373440616721795,
+        "mcse_pp": 0.13830033560332353,
+        "mc_ci95_pp": [
+          -6.197859406884682,
+          -5.655732053220049
+        ],
+        "bounds_pp": [
+          -5.926795730052365,
+          -5.926795730052365
+        ],
+        "status": "PASS"
+      },
+      "policies": {
+        "never": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.5806,
+          "mean_uptake": 0.0,
+          "mean_latent_reference_state": 0.6878241100986057,
+          "users": 0,
+          "nonusers": 1000,
+          "naive_probe_association_pp": null
+        },
+        "always": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -9.656755165565258,
+            "sd": 0.05702290189734411,
+            "mcse_pp": 0.18032224878794437,
+            "mc_ci95_pp": [
+              -10.0101802788009,
+              -9.303330052329615
+            ],
+            "bounds_pp": [
+              -9.656755165565258,
+              -9.656755165565258
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -5.9267957300523655,
+            "sd": 0.04373440616721795,
+            "mcse_pp": 0.13830033560332353,
+            "mc_ci95_pp": [
+              -6.197859406884682,
+              -5.655732053220049
+            ],
+            "bounds_pp": [
+              -5.926795730052365,
+              -5.926795730052365
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -11.700000000000001,
+            "sd": 0.3215811163834319,
+            "mcse_pp": 1.0169287802713343,
+            "mc_ci95_pp": [
+              -13.693143784174062,
+              -9.70685621582594
+            ],
+            "bounds_pp": [
+              -11.7,
+              -11.7
+            ],
+            "status": "PRECISION_LIMIT"
+          },
+          "mean_training_success": 0.6065,
+          "mean_uptake": 0.4302,
+          "mean_latent_reference_state": 0.54014116145363,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "random": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -4.193964875393832,
+            "sd": 0.035186302686909886,
+            "mcse_pp": 0.11126885893073775,
+            "mc_ci95_pp": [
+              -4.412047831498946,
+              -3.9758819192887183
+            ],
+            "bounds_pp": [
+              -4.1939648753938314,
+              -4.1939648753938314
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -2.4848212667191776,
+            "sd": 0.024967029230020858,
+            "mcse_pp": 0.07895267877486589,
+            "mc_ci95_pp": [
+              -2.639565673600875,
+              -2.3300768598374804
+            ],
+            "bounds_pp": [
+              -2.4848212667191776,
+              -2.4848212667191776
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -5.2,
+            "sd": 0.22213812222431645,
+            "mcse_pp": 0.7024624213817089,
+            "mc_ci95_pp": [
+              -6.5768010464009485,
+              -3.823198953599052
+            ],
+            "bounds_pp": [
+              -5.2,
+              -5.2
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.593675,
+          "mean_uptake": 0.2089,
+          "mean_latent_reference_state": 0.6228233386348838,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "stress": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -3.235141654311282,
+            "sd": 0.026683126417855262,
+            "mcse_pp": 0.08437945457463242,
+            "mc_ci95_pp": [
+              -3.400522346312695,
+              -3.069760962309869
+            ],
+            "bounds_pp": [
+              -3.2351416543112816,
+              -3.2351416543112816
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -1.8883906224381009,
+            "sd": 0.01883965120998888,
+            "mcse_pp": 0.05957620814671201,
+            "mc_ci95_pp": [
+              -2.005157844741118,
+              -1.7716234001350835
+            ],
+            "bounds_pp": [
+              -1.8883906224381009,
+              -1.8883906224381009
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -3.3000000000000003,
+            "sd": 0.17872588772459053,
+            "mcse_pp": 0.5651808820452346,
+            "mc_ci95_pp": [
+              -4.40773417355924,
+              -2.19226582644076
+            ],
+            "bounds_pp": [
+              -3.3,
+              -3.3
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.605375,
+          "mean_uptake": 0.226725,
+          "mean_latent_reference_state": 0.6372355286379927,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        }
+      },
+      "training_success_difference_pp": 2.5900000000000034
+    },
+    {
+      "cell": 4078,
+      "family": "mixture",
+      "immediate": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": 0.02445488307240077,
+        "sd": 0.029175798006314587,
+        "mcse_pp": 0.09226197425295377,
+        "mc_ci95_pp": [
+          -0.1563752636059504,
+          0.2052850297507519
+        ],
+        "bounds_pp": [
+          0.024454883072400766,
+          0.024454883072400766
+        ],
+        "status": "PASS"
+      },
+      "delayed": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": 0.051750866297041745,
+        "sd": 0.0179729519095319,
+        "mcse_pp": 0.05683546431079334,
+        "mc_ci95_pp": [
+          -0.059644596796724805,
+          0.1631463293908083
+        ],
+        "bounds_pp": [
+          0.05175086629704174,
+          0.05175086629704174
+        ],
+        "status": "PASS"
+      },
+      "policies": {
+        "never": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.5794,
+          "mean_uptake": 0.0,
+          "mean_latent_reference_state": 0.6887840478607743,
+          "users": 0,
+          "nonusers": 1000,
+          "naive_probe_association_pp": null
+        },
+        "always": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.02445488307240077,
+            "sd": 0.029175798006314587,
+            "mcse_pp": 0.09226197425295377,
+            "mc_ci95_pp": [
+              -0.1563752636059504,
+              0.2052850297507519
+            ],
+            "bounds_pp": [
+              0.024454883072400766,
+              0.024454883072400766
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.051750866297041745,
+            "sd": 0.0179729519095319,
+            "mcse_pp": 0.05683546431079334,
+            "mc_ci95_pp": [
+              -0.059644596796724805,
+              0.1631463293908083
+            ],
+            "bounds_pp": [
+              0.05175086629704174,
+              0.05175086629704174
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.1414921199926696,
+            "mcse_pp": 0.44743737014268287,
+            "mc_ci95_pp": [
+              -0.8769611308169757,
+              0.8769611308169757
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.6727,
+          "mean_uptake": 0.38815,
+          "mean_latent_reference_state": 0.6890784906517192,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "random": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.16908596014489524,
+            "sd": 0.023087915599274464,
+            "mcse_pp": 0.07301039971943868,
+            "mc_ci95_pp": [
+              0.025988206197922165,
+              0.3121837140918683
+            ],
+            "bounds_pp": [
+              0.16908596014489524,
+              0.16908596014489524
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.11589453987281242,
+            "sd": 0.01415800665128935,
+            "mcse_pp": 0.04477154814588764,
+            "mc_ci95_pp": [
+              0.02814391797477163,
+              0.20364516177085323
+            ],
+            "bounds_pp": [
+              0.11589453987281241,
+              0.11589453987281241
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.8999999999999999,
+            "sd": 0.1137186525242536,
+            "mcse_pp": 0.35960995442189764,
+            "mc_ci95_pp": [
+              0.1951774408509902,
+              1.6048225591490097
+            ],
+            "bounds_pp": [
+              0.9,
+              0.9
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.628575,
+          "mean_uptake": 0.1951,
+          "mean_latent_reference_state": 0.6911845653221392,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "stress": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -0.22939736541481406,
+            "sd": 0.02377407868218558,
+            "mcse_pp": 0.07518023790776075,
+            "mc_ci95_pp": [
+              -0.37674792406317803,
+              -0.08204680676645007
+            ],
+            "bounds_pp": [
+              -0.22939736541481404,
+              -0.22939736541481404
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -0.11518064611961973,
+            "sd": 0.014592805812332393,
+            "mcse_pp": 0.046146503819514004,
+            "mc_ci95_pp": [
+              -0.20562613161830723,
+              -0.024735160620932242
+            ],
+            "bounds_pp": [
+              -0.11518064611961974,
+              -0.11518064611961974
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": -0.2,
+            "sd": 0.1342162956351203,
+            "mcse_pp": 0.42442919331749573,
+            "mc_ci95_pp": [
+              -1.0318659328896798,
+              0.6318659328896798
+            ],
+            "bounds_pp": [
+              -0.2,
+              -0.2
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.63425,
+          "mean_uptake": 0.21995,
+          "mean_latent_reference_state": 0.6851013232322603,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        }
+      },
+      "training_success_difference_pp": 9.329999999999995
+    },
+    {
+      "cell": 4113,
+      "family": "selection",
+      "immediate": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": 0.0,
+        "sd": 0.0,
+        "mcse_pp": 0.0,
+        "mc_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "status": "PASS"
+      },
+      "delayed": {
+        "n": 1000,
+        "valid_pairs": 1000,
+        "failed_pairs": 0,
+        "mean_pp": 0.0,
+        "sd": 0.0,
+        "mcse_pp": 0.0,
+        "mc_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "bounds_pp": [
+          0.0,
+          0.0
+        ],
+        "status": "PASS"
+      },
+      "policies": {
+        "never": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.582625,
+          "mean_uptake": 0.0,
+          "mean_latent_reference_state": 0.6901050208880627,
+          "users": 0,
+          "nonusers": 1000,
+          "naive_probe_association_pp": null
+        },
+        "always": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.6606,
+          "mean_uptake": 0.399575,
+          "mean_latent_reference_state": 0.6901050208880627,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "random": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.62135,
+          "mean_uptake": 0.197975,
+          "mean_latent_reference_state": 0.6901050208880627,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        },
+        "stress": {
+          "immediate_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "delayed_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "bernoulli_vs_never": {
+            "n": 1000,
+            "valid_pairs": 1000,
+            "failed_pairs": 0,
+            "mean_pp": 0.0,
+            "sd": 0.0,
+            "mcse_pp": 0.0,
+            "mc_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "bounds_pp": [
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          "mean_training_success": 0.6299,
+          "mean_uptake": 0.223725,
+          "mean_latent_reference_state": 0.6901050208880627,
+          "users": 1000,
+          "nonusers": 0,
+          "naive_probe_association_pp": null
+        }
+      },
+      "training_success_difference_pp": 7.797500000000001
+    }
+  ],
+  "sensitivity_by_family": {
+    "transfer": {
+      "cells": 26,
+      "immediate_range_pp": [
+        -9.521418742264864,
+        29.96862877649737
+      ],
+      "delayed_range_pp": [
+        -6.022690611479327,
+        24.233983277263345
+      ],
+      "positive_means": 23,
+      "negative_means": 3,
+      "zero_means": 0
+    },
+    "substitution": {
+      "cells": 26,
+      "immediate_range_pp": [
+        -31.439813692807295,
+        0.02368983455637569
+      ],
+      "delayed_range_pp": [
+        -22.92552599360203,
+        0.11183492062936484
+      ],
+      "positive_means": 1,
+      "negative_means": 25,
+      "zero_means": 0
+    },
+    "lost_practice": {
+      "cells": 26,
+      "immediate_range_pp": [
+        -31.165131741685837,
+        6.472784661303272
+      ],
+      "delayed_range_pp": [
+        -22.752938733449678,
+        3.5103176831989997
+      ],
+      "positive_means": 2,
+      "negative_means": 23,
+      "zero_means": 1
+    },
+    "mixture": {
+      "cells": 35,
+      "immediate_range_pp": [
+        -31.026948079310422,
+        22.036863308178766
+      ],
+      "delayed_range_pp": [
+        -23.11182946473989,
+        17.46094450643254
+      ],
+      "positive_means": 13,
+      "negative_means": 22,
+      "zero_means": 0
+    },
+    "selection": {
+      "cells": 26,
+      "immediate_range_pp": [
+        0.0,
+        0.0
+      ],
+      "delayed_range_pp": [
+        0.0,
+        0.0
+      ],
+      "positive_means": 0,
+      "negative_means": 0,
+      "zero_means": 26
+    }
+  },
+  "limitations": [
+    "Independent reaggregation checks stored summary arithmetic and denominator; individual-level draws were not saved or rerun.",
+    "Pointwise normal Monte Carlo uncertainty within given synthetic generator; not clinical confidence or hypothesis test.",
+    "No parameter recovery, no new classifier fit, no empirical data."
+  ],
+  "nominal_secondary_precision_limits": [
+    {
+      "family": "substitution",
+      "policy": "always",
+      "endpoint": "bernoulli_vs_never",
+      "mcse_pp": 1.3211720158614835,
+      "status": "PRECISION_LIMIT"
+    },
+    {
+      "family": "lost_practice",
+      "policy": "always",
+      "endpoint": "bernoulli_vs_never",
+      "mcse_pp": 1.0169287802713343,
+      "status": "PRECISION_LIMIT"
+    }
+  ],
+  "nominal_naive_associations_undefined": 20
+}

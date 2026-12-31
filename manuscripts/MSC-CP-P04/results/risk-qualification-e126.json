@@ -1,0 +1,2420 @@
+{
+  "stage": "PARTIAL_T03",
+  "primary_contrast": "NOT_RUN",
+  "base_sha": "2ca852b71c26cf62413c23bc370c88a3b9df50cb",
+  "configuration": {
+    "families": [
+      "transfer",
+      "substitution",
+      "lost_practice",
+      "mixture",
+      "selection"
+    ],
+    "roots": {
+      "training": 2202,
+      "calibration": 1101,
+      "pilot": 3303
+    },
+    "cell_offsets": {
+      "individual": 2100,
+      "cohort": 2300
+    },
+    "splits": "IID family draws at offset stream 9; train offset+10+j, cal offset+20+j, pilot offset+30+j, unlabeled offset+40+i",
+    "mixture_stream": 10,
+    "mask_stream": 7,
+    "assignment_stream": 8,
+    "episodes": 40,
+    "arm_size": 20,
+    "margin_candidates": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.75
+    ],
+    "nominal_risk_limit": 0.4,
+    "nominal_familywise_alpha": 0.05,
+    "radius": "95th percentile of training RMS nearest-centroid distance",
+    "threshold": "largest calibration coverage subject to Bonferroni-adjusted one-sided exact error bound",
+    "mar": "event p=.1+.4*late+.1*(2*arm-1) when cohort; probe p=.3+.2*(2*arm-1) when cohort",
+    "unknown_mix": "independent uniform participant-level mixture of MCAR30, MAR and MNAR, labels unavailable to classifier",
+    "nuisance": {
+      "omega": 0.5,
+      "alpha": 0.12,
+      "phi": 0.04,
+      "eta_s": 2.2,
+      "heterogeneity": 0.5
+    },
+    "weak": {
+      "transfer": {
+        "tau": 0.04
+      },
+      "substitution": {
+        "kappa": 0.02
+      },
+      "mixture": {
+        "tau": 0.04,
+        "kappa": 0.02
+      },
+      "lost_practice": {},
+      "selection": {}
+    }
+  },
+  "source_sha256": {
+    "risk_qualification.py": "94cd046477c97516eb5f5e106045670450f06d909fae2e9b2b392d5501db6adb",
+    "transport_qualification.py": "19b83b6b5250ff796c0b1db4dd8a6cf4845313a599ea4f55db11fc073fe52adf",
+    "event_qualification.py": "87c374b48a4171dd897e12ebb6a0b84d9b6d2e6597dfe347b91c75c9856af2bc",
+    "simulate.py": "b098cb2aa988c5b1815c87cbe14a485537182f6ba6f25eb8b549241f7063bf17",
+    "cp_pilot.py": "9431eb298896981efc079b012085338d34820dd4566312d79db82efb8b0acdc9"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "elapsed_seconds": 121.90143758100004,
+  "results": {
+    "individual": {
+      "train_per_family": 400,
+      "calibration_counts": [
+        209,
+        192,
+        208,
+        194,
+        197
+      ],
+      "pilot_counts": [
+        197,
+        204,
+        178,
+        208,
+        213
+      ],
+      "calibration": {
+        "radius": 1.3636022158633978,
+        "chosen_margin": null,
+        "candidates": [
+          {
+            "margin": 0.0,
+            "accepted": 952,
+            "errors": 716,
+            "upper": 0.7863115151430922,
+            "eligible": false
+          },
+          {
+            "margin": 0.05,
+            "accepted": 430,
+            "errors": 299,
+            "upper": 0.7496381044119028,
+            "eligible": false
+          },
+          {
+            "margin": 0.1,
+            "accepted": 159,
+            "errors": 108,
+            "upper": 0.7685726730871602,
+            "eligible": false
+          },
+          {
+            "margin": 0.2,
+            "accepted": 5,
+            "errors": 4,
+            "upper": 0.9987468632297357,
+            "eligible": false
+          },
+          {
+            "margin": 0.3,
+            "accepted": 0,
+            "errors": 0,
+            "upper": null,
+            "eligible": false
+          },
+          {
+            "margin": 0.4,
+            "accepted": 0,
+            "errors": 0,
+            "upper": null,
+            "eligible": false
+          },
+          {
+            "margin": 0.5,
+            "accepted": 0,
+            "errors": 0,
+            "upper": null,
+            "eligible": false
+          },
+          {
+            "margin": 0.75,
+            "accepted": 0,
+            "errors": 0,
+            "upper": null,
+            "eligible": false
+          }
+        ],
+        "n": 1000
+      },
+      "fit": {
+        "active_features": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "mean": [
+          1.000450245562334,
+          0.2029125000000001,
+          0.6135875000000015,
+          0.20989999999999892,
+          0.19592499999999977,
+          0.585325000000001,
+          0.6418499999999998,
+          0.991740454298308,
+          0.615
+        ],
+        "scale": [
+          0.1096888241316851,
+          0.06588307706649701,
+          0.11181767455885581,
+          0.09042671065564639,
+          0.09185392955666058,
+          0.14942688638595178,
+          0.1310384580953248,
+          0.6974578704463974,
+          0.48659531440407694
+        ],
+        "centroids": [
+          [
+            0.010708634814445188,
+            -0.11725317553403135,
+            0.42066247742650126,
+            -0.009952811436724813,
+            -0.1584036749459316,
+            0.25296652372429235,
+            0.4294540764442034,
+            -0.011494277322399547,
+            0.13871896831284927
+          ],
+          [
+            0.07246941573380872,
+            0.1654446101386296,
+            -0.47085579455767423,
+            0.04948759019934155,
+            0.18861468511603785,
+            -0.24978771158755844,
+            -0.5187408413379742,
+            -0.03354992019949447,
+            -0.19009636398427487
+          ],
+          [
+            -0.07395402496892048,
+            0.006071361839948189,
+            -0.16399464639509623,
+            -0.032070170185028675,
+            0.04028134689347038,
+            -0.08415486867283876,
+            -0.18391547298632055,
+            0.00976813725197652,
+            -0.010275479134285115
+          ],
+          [
+            -0.04449898846068931,
+            -0.03661790109719865,
+            0.13560020864159214,
+            -0.04036417971564268,
+            -0.01279204935130135,
+            0.04467067581638753,
+            0.1804813666442552,
+            0.017509628955071087,
+            0.04623965610428307
+          ],
+          [
+            0.035274962881379636,
+            -0.017644895347355617,
+            0.0785877548846102,
+            0.032899571138113676,
+            -0.0577003077122621,
+            0.036305380719684484,
+            0.09272087123584435,
+            0.01776643131483419,
+            0.015413218701427618
+          ]
+        ]
+      },
+      "heuristic": {
+        "radius": 1.3615576537720502,
+        "margin": 0.0025270295512692244
+      },
+      "labeled": {
+        "nominal": {
+          "calibrated": {
+            "n": 1000,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.003682083896865671
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.271,
+            "forced_accuracy_ci95": [
+              0.24365923756561741,
+              0.29969599551450626
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 1000,
+            "accepted": 868,
+            "coverage": 0.868,
+            "coverage_ci95": [
+              0.845434553391546,
+              0.8883719870272047
+            ],
+            "accepted_counts": [
+              381,
+              258,
+              100,
+              67,
+              62
+            ],
+            "forced_accuracy": 0.271,
+            "forced_accuracy_ci95": [
+              0.24365923756561741,
+              0.29969599551450626
+            ],
+            "accepted_errors": 627,
+            "accepted_by_true_family": [
+              175,
+              171,
+              146,
+              187,
+              189
+            ],
+            "errors_by_true_family": [
+              75,
+              81,
+              130,
+              173,
+              168
+            ],
+            "selective_risk": 0.7223502304147466,
+            "selective_risk_ci95": [
+              0.6912604122477113,
+              0.7519221163881061
+            ]
+          },
+          "event_missing": 0.0,
+          "probe_missing": 0.0,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "mcar30": {
+          "calibrated": {
+            "n": 1000,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.003682083896865671
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.27,
+            "forced_accuracy_ci95": [
+              0.242694150087595,
+              0.29866703746504736
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 1000,
+            "accepted": 838,
+            "coverage": 0.838,
+            "coverage_ci95": [
+              0.8136753450752311,
+              0.8603148884154221
+            ],
+            "accepted_counts": [
+              360,
+              258,
+              95,
+              59,
+              66
+            ],
+            "forced_accuracy": 0.27,
+            "forced_accuracy_ci95": [
+              0.242694150087595,
+              0.29866703746504736
+            ],
+            "accepted_errors": 622,
+            "accepted_by_true_family": [
+              164,
+              163,
+              147,
+              177,
+              187
+            ],
+            "errors_by_true_family": [
+              75,
+              87,
+              132,
+              165,
+              163
+            ],
+            "selective_risk": 0.7422434367541766,
+            "selective_risk_ci95": [
+              0.7112127756600131,
+              0.7715595009510945
+            ]
+          },
+          "event_missing": 0.29607500000000003,
+          "probe_missing": 0.293,
+          "unknown_aggregate_fraction": 0.05327272727272727
+        },
+        "mar": {
+          "calibrated": {
+            "n": 1000,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.003682083896865671
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.261,
+            "forced_accuracy_ci95": [
+              0.2340163968420651,
+              0.28939840889365154
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 1000,
+            "accepted": 809,
+            "coverage": 0.809,
+            "coverage_ci95": [
+              0.7832406199865389,
+              0.8329252149458908
+            ],
+            "accepted_counts": [
+              368,
+              247,
+              92,
+              52,
+              50
+            ],
+            "forced_accuracy": 0.261,
+            "forced_accuracy_ci95": [
+              0.2340163968420651,
+              0.28939840889365154
+            ],
+            "accepted_errors": 602,
+            "accepted_by_true_family": [
+              169,
+              150,
+              140,
+              171,
+              179
+            ],
+            "errors_by_true_family": [
+              78,
+              77,
+              125,
+              161,
+              161
+            ],
+            "selective_risk": 0.7441285537700866,
+            "selective_risk_ci95": [
+              0.7125864954998704,
+              0.7738799232434791
+            ]
+          },
+          "event_missing": 0.300175,
+          "probe_missing": 0.293,
+          "unknown_aggregate_fraction": 0.05327272727272727
+        },
+        "mnar": {
+          "calibrated": {
+            "n": 1000,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.003682083896865671
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.252,
+            "forced_accuracy_ci95": [
+              0.22535344517347927,
+              0.2801150324246185
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 1000,
+            "accepted": 796,
+            "coverage": 0.796,
+            "coverage_ci95": [
+              0.7696691682398447,
+              0.8205749456359209
+            ],
+            "accepted_counts": [
+              636,
+              66,
+              25,
+              39,
+              30
+            ],
+            "forced_accuracy": 0.252,
+            "forced_accuracy_ci95": [
+              0.22535344517347927,
+              0.2801150324246185
+            ],
+            "accepted_errors": 600,
+            "accepted_by_true_family": [
+              166,
+              153,
+              141,
+              164,
+              172
+            ],
+            "errors_by_true_family": [
+              21,
+              122,
+              136,
+              157,
+              164
+            ],
+            "selective_risk": 0.7537688442211056,
+            "selective_risk_ci95": [
+              0.7223053114188189,
+              0.783339599947357
+            ]
+          },
+          "event_missing": 0.252775,
+          "probe_missing": 0.247,
+          "unknown_aggregate_fraction": 0.044909090909090905
+        },
+        "unknown_mix": {
+          "calibrated": {
+            "n": 1000,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.003682083896865671
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.259,
+            "forced_accuracy_ci95": [
+              0.23208999976457684,
+              0.28733672823591655
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 1000,
+            "accepted": 814,
+            "coverage": 0.814,
+            "coverage_ci95": [
+              0.7884716407300623,
+              0.8376640223583915
+            ],
+            "accepted_counts": [
+              463,
+              169,
+              75,
+              55,
+              52
+            ],
+            "forced_accuracy": 0.259,
+            "forced_accuracy_ci95": [
+              0.23208999976457684,
+              0.28733672823591655
+            ],
+            "accepted_errors": 611,
+            "accepted_by_true_family": [
+              170,
+              153,
+              143,
+              165,
+              183
+            ],
+            "errors_by_true_family": [
+              61,
+              98,
+              131,
+              155,
+              166
+            ],
+            "selective_risk": 0.7506142506142506,
+            "selective_risk_ci95": [
+              0.7194026409321478,
+              0.779998613582112
+            ]
+          },
+          "event_missing": 0.28307499999999997,
+          "probe_missing": 0.274,
+          "unknown_aggregate_fraction": 0.04981818181818181
+        },
+        "nuisance": {
+          "calibrated": {
+            "n": 1000,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.003682083896865671
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.218,
+            "forced_accuracy_ci95": [
+              0.19277002345964267,
+              0.24490179945824508
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 1000,
+            "accepted": 761,
+            "coverage": 0.761,
+            "coverage_ci95": [
+              0.7333213811147896,
+              0.7871325096240909
+            ],
+            "accepted_counts": [
+              307,
+              285,
+              103,
+              37,
+              29
+            ],
+            "forced_accuracy": 0.218,
+            "forced_accuracy_ci95": [
+              0.19277002345964267,
+              0.24490179945824508
+            ],
+            "accepted_errors": 614,
+            "accepted_by_true_family": [
+              150,
+              145,
+              129,
+              158,
+              179
+            ],
+            "errors_by_true_family": [
+              94,
+              80,
+              115,
+              152,
+              173
+            ],
+            "selective_risk": 0.8068331143232589,
+            "selective_risk_ci95": [
+              0.7769594953303756,
+              0.8343057916680269
+            ]
+          },
+          "event_missing": 0.0,
+          "probe_missing": 0.0,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "nuisance_mar": {
+          "calibrated": {
+            "n": 1000,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.003682083896865671
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.222,
+            "forced_accuracy_ci95": [
+              0.19659092626388383,
+              0.24905691838110663
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 1000,
+            "accepted": 688,
+            "coverage": 0.688,
+            "coverage_ci95": [
+              0.6582616238554309,
+              0.7166268236127107
+            ],
+            "accepted_counts": [
+              300,
+              251,
+              78,
+              36,
+              23
+            ],
+            "forced_accuracy": 0.222,
+            "forced_accuracy_ci95": [
+              0.19659092626388383,
+              0.24905691838110663
+            ],
+            "accepted_errors": 544,
+            "accepted_by_true_family": [
+              133,
+              127,
+              118,
+              148,
+              162
+            ],
+            "errors_by_true_family": [
+              72,
+              69,
+              106,
+              142,
+              155
+            ],
+            "selective_risk": 0.7906976744186046,
+            "selective_risk_ci95": [
+              0.7583562093058767,
+              0.8205220900202796
+            ]
+          },
+          "event_missing": 0.300175,
+          "probe_missing": 0.293,
+          "unknown_aggregate_fraction": 0.05327272727272727
+        },
+        "nuisance_unknown_mix": {
+          "calibrated": {
+            "n": 1000,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.003682083896865671
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.226,
+            "forced_accuracy_ci95": [
+              0.20041527968213338,
+              0.25320860289595154
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 1000,
+            "accepted": 706,
+            "coverage": 0.706,
+            "coverage_ci95": [
+              0.6766852804811292,
+              0.7340962857634874
+            ],
+            "accepted_counts": [
+              357,
+              228,
+              69,
+              27,
+              25
+            ],
+            "forced_accuracy": 0.226,
+            "forced_accuracy_ci95": [
+              0.20041527968213338,
+              0.25320860289595154
+            ],
+            "accepted_errors": 557,
+            "accepted_by_true_family": [
+              138,
+              134,
+              122,
+              147,
+              165
+            ],
+            "errors_by_true_family": [
+              66,
+              80,
+              109,
+              146,
+              156
+            ],
+            "selective_risk": 0.7889518413597734,
+            "selective_risk_ci95": [
+              0.7569660123983554,
+              0.8185005474859166
+            ]
+          },
+          "event_missing": 0.29045,
+          "probe_missing": 0.279,
+          "unknown_aggregate_fraction": 0.05072727272727273
+        },
+        "weak": {
+          "calibrated": {
+            "n": 1000,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.003682083896865671
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.224,
+            "forced_accuracy_ci95": [
+              0.1985026757937927,
+              0.2511331858385404
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 1000,
+            "accepted": 863,
+            "coverage": 0.863,
+            "coverage_ci95": [
+              0.8401190348945826,
+              0.8837183105663188
+            ],
+            "accepted_counts": [
+              330,
+              300,
+              108,
+              61,
+              64
+            ],
+            "forced_accuracy": 0.224,
+            "forced_accuracy_ci95": [
+              0.1985026757937927,
+              0.2511331858385404
+            ],
+            "accepted_errors": 667,
+            "accepted_by_true_family": [
+              174,
+              173,
+              146,
+              181,
+              189
+            ],
+            "errors_by_true_family": [
+              108,
+              94,
+              130,
+              167,
+              168
+            ],
+            "selective_risk": 0.7728852838933952,
+            "selective_risk_ci95": [
+              0.7434469908784149,
+              0.8004465874697606
+            ]
+          },
+          "event_missing": 0.0,
+          "probe_missing": 0.0,
+          "unknown_aggregate_fraction": 0.0
+        }
+      },
+      "unlabeled": {
+        "boundary_transfer_zero": {
+          "calibrated": {
+            "n": 200,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.01827534035513624
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "compatible_labels": [
+              "transfer",
+              "lost_practice"
+            ],
+            "compatible_accepted": 0
+          },
+          "heuristic": {
+            "n": 200,
+            "accepted": 168,
+            "coverage": 0.84,
+            "coverage_ci95": [
+              0.7817009846486592,
+              0.8879125023541982
+            ],
+            "accepted_counts": [
+              69,
+              62,
+              17,
+              8,
+              12
+            ],
+            "compatible_labels": [
+              "transfer",
+              "lost_practice"
+            ],
+            "compatible_accepted": 86
+          },
+          "alias_exact_observed_logs": true
+        },
+        "boundary_mixture_zero_kappa": {
+          "calibrated": {
+            "n": 200,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.01827534035513624
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "compatible_labels": [
+              "mixture",
+              "transfer"
+            ],
+            "compatible_accepted": 0
+          },
+          "heuristic": {
+            "n": 200,
+            "accepted": 181,
+            "coverage": 0.905,
+            "coverage_ci95": [
+              0.8556233600231474,
+              0.9418303902748797
+            ],
+            "accepted_counts": [
+              101,
+              31,
+              18,
+              11,
+              20
+            ],
+            "compatible_labels": [
+              "mixture",
+              "transfer"
+            ],
+            "compatible_accepted": 112
+          },
+          "alias_exact_observed_logs": true
+        },
+        "off_negative_transfer": {
+          "calibrated": {
+            "n": 200,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.01827534035513624
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "heuristic": {
+            "n": 200,
+            "accepted": 171,
+            "coverage": 0.855,
+            "coverage_ci95": [
+              0.7984385038268202,
+              0.9006913774447924
+            ],
+            "accepted_counts": [
+              34,
+              101,
+              21,
+              11,
+              4
+            ]
+          },
+          "alias_exact_observed_logs": null
+        },
+        "off_negative_kappa": {
+          "calibrated": {
+            "n": 200,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.01827534035513624
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "heuristic": {
+            "n": 200,
+            "accepted": 182,
+            "coverage": 0.91,
+            "coverage_ci95": [
+              0.8614917915261779,
+              0.9457857455439036
+            ],
+            "accepted_counts": [
+              93,
+              41,
+              19,
+              15,
+              14
+            ]
+          },
+          "alias_exact_observed_logs": null
+        }
+      }
+    },
+    "cohort": {
+      "train_per_family": 60,
+      "calibration_counts": [
+        95,
+        105,
+        98,
+        97,
+        105
+      ],
+      "pilot_counts": [
+        109,
+        104,
+        114,
+        98,
+        75
+      ],
+      "calibration": {
+        "radius": 1.0765273826335011,
+        "chosen_margin": 0.0,
+        "candidates": [
+          {
+            "margin": 0.0,
+            "accepted": 465,
+            "errors": 144,
+            "upper": 0.3659868143779943,
+            "eligible": true
+          },
+          {
+            "margin": 0.05,
+            "accepted": 367,
+            "errors": 91,
+            "upper": 0.3085414437589885,
+            "eligible": true
+          },
+          {
+            "margin": 0.1,
+            "accepted": 264,
+            "errors": 47,
+            "upper": 0.2441059312416057,
+            "eligible": true
+          },
+          {
+            "margin": 0.2,
+            "accepted": 113,
+            "errors": 10,
+            "upper": 0.17689916027084482,
+            "eligible": true
+          },
+          {
+            "margin": 0.3,
+            "accepted": 54,
+            "errors": 2,
+            "upper": 0.15617459618744123,
+            "eligible": true
+          },
+          {
+            "margin": 0.4,
+            "accepted": 16,
+            "errors": 0,
+            "upper": 0.2718137047489127,
+            "eligible": true
+          },
+          {
+            "margin": 0.5,
+            "accepted": 2,
+            "errors": 0,
+            "upper": 0.9209430584957906,
+            "eligible": false
+          },
+          {
+            "margin": 0.75,
+            "accepted": 0,
+            "errors": 0,
+            "upper": null,
+            "eligible": false
+          }
+        ],
+        "n": 500
+      },
+      "fit": {
+        "active_features": [
+          0,
+          2,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "mean": [
+          1.0008972337194812,
+          0.5798083333333337,
+          0.5475083333333334,
+          0.6121083333333333,
+          1.0110555612967056,
+          0.625666666666666,
+          1.0020798021199504,
+          0.41229583333333336,
+          0.6412291666666664,
+          0.41972499999999996,
+          0.4048666666666664,
+          0.6279666666666663,
+          0.6544916666666671,
+          0.9929599108911508,
+          0.5836666666666661,
+          0.0011825684004714758,
+          0.41229583333333336,
+          0.061420833333333355,
+          0.41972499999999996,
+          0.4048666666666664,
+          0.08045833333333335,
+          0.04238333333333334,
+          -0.0180956504055558,
+          -0.041999999999999996
+        ],
+        "scale": [
+          0.02267780412804326,
+          0.0252030242343167,
+          0.03583149123172087,
+          0.027179816602684332,
+          0.15718352985634407,
+          0.11168954989413982,
+          0.024540049578376584,
+          0.0394321012328647,
+          0.059885781765281226,
+          0.03479923670139907,
+          0.05442600991764472,
+          0.04894970775080162,
+          0.07821692547368218,
+          0.15931660330286623,
+          0.14815494891797887,
+          0.03407930580802532,
+          0.0394321012328647,
+          0.0662045990923004,
+          0.03479923670139907,
+          0.05442600991764472,
+          0.06300808755407693,
+          0.08247365067435516,
+          0.20448604727053937,
+          0.17879970171488901
+        ],
+        "centroids": [
+          [
+            0.0938171472707485,
+            -0.003967777798038869,
+            -0.016512476771910384,
+            0.014410202702695699,
+            -0.07717269732175577,
+            0.016414546706219266,
+            0.14600232638908528,
+            -1.0028842515846925,
+            1.1212316405337694,
+            -0.7296615981707953,
+            -0.98666060733198,
+            1.0000059703972124,
+            1.0910895071602025,
+            -0.06910393204686795,
+            0.8133376635748529,
+            0.04270443320308508,
+            -1.0028842515846925,
+            1.01572752127962,
+            -0.7296615981707953,
+            -0.98666060733198,
+            0.7862747242430955,
+            1.0300259453218896,
+            0.005481416751665884,
+            0.663684925246075
+          ],
+          [
+            -0.14214210031072178,
+            0.12415838026317427,
+            0.12070387950170275,
+            0.07113121334095007,
+            0.17189172531379038,
+            0.0014922315187523628,
+            -0.02442560149749688,
+            1.4211137182133096,
+            -1.5119058981569125,
+            0.9071080189927734,
+            1.4792253456602027,
+            -1.1382430912624575,
+            -1.6028073963204998,
+            0.04136940728716079,
+            -1.2621920588256954,
+            0.07699878783460198,
+            1.4211137182133096,
+            -1.4148689761377506,
+            0.9071080189927734,
+            1.4792253456602027,
+            -0.9529199980103457,
+            -1.5435232823952512,
+            -0.09989784125098816,
+            -1.0467951840608742
+          ],
+          [
+            0.172804238015546,
+            -0.09654925975194888,
+            -0.10488911301593291,
+            -0.04077780764803966,
+            0.025812488148246684,
+            -0.05073587163738179,
+            -0.09579998735235139,
+            0.458488543633545,
+            -0.49990998059168723,
+            0.32759339228672546,
+            0.4548989237093988,
+            -0.5143033770122437,
+            -0.4436379950996159,
+            0.08641339035152291,
+            -0.2216148267278596,
+            -0.18397549342019565,
+            0.458488543633545,
+            -0.4154419336989147,
+            0.32759339228672546,
+            0.4548989237093988,
+            -0.3399034552236763,
+            -0.4073018035699956,
+            0.04748387461530586,
+            -0.15193910507740213
+          ],
+          [
+            -0.04193128343907713,
+            -0.25774023279670155,
+            -0.15489168352241878,
+            -0.2737938513511395,
+            -0.08285158199192955,
+            0.038798019487419656,
+            -0.044659545170827104,
+            -0.5421767037067813,
+            0.5927951335617594,
+            -0.4099706780664255,
+            -0.5234935779745536,
+            0.5182189604850412,
+            0.5834201875997695,
+            -0.13686352291988588,
+            0.39710677073571826,
+            -0.0042558971356499815,
+            -0.5421767037067813,
+            0.6343340781323062,
+            -0.4099706780664255,
+            -0.5234935779745536,
+            0.4906777505369019,
+            0.6435388704880433,
+            -0.04294536274334178,
+            0.30481035190374517
+          ],
+          [
+            -0.08254800153676661,
+            0.23409889008344179,
+            0.15558939380855388,
+            0.22903024295555008,
+            -0.037679934148328355,
+            -0.005968926074981155,
+            0.01888280763181295,
+            -0.3345413065553833,
+            0.2977891046530924,
+            -0.09506913504227156,
+            -0.42397008406304043,
+            0.13432153739248104,
+            0.3719356966601139,
+            0.07818465732806354,
+            0.27336245124300274,
+            0.06852816951815842,
+            -0.3345413065553833,
+            0.18024931042473685,
+            -0.09506913504227156,
+            -0.42397008406304043,
+            0.015870978454023275,
+            0.27726027015531324,
+            0.08987791262735847,
+            0.2302390119884558
+          ]
+        ]
+      },
+      "heuristic": {
+        "radius": 1.110304578582795,
+        "margin": 0.00795417082564341
+      },
+      "labeled": {
+        "nominal": {
+          "calibrated": {
+            "n": 500,
+            "accepted": 465,
+            "coverage": 0.93,
+            "coverage_ci95": [
+              0.9039889084073668,
+              0.9507613552796211
+            ],
+            "accepted_counts": [
+              112,
+              98,
+              102,
+              62,
+              91
+            ],
+            "forced_accuracy": 0.714,
+            "forced_accuracy_ci95": [
+              0.6722049578565129,
+              0.7532431372762428
+            ],
+            "accepted_errors": 133,
+            "accepted_by_true_family": [
+              101,
+              92,
+              110,
+              91,
+              71
+            ],
+            "errors_by_true_family": [
+              7,
+              9,
+              27,
+              58,
+              32
+            ],
+            "selective_risk": 0.2860215053763441,
+            "selective_risk_ci95": [
+              0.24534632855490557,
+              0.3294429700506428
+            ]
+          },
+          "heuristic": {
+            "n": 500,
+            "accepted": 456,
+            "coverage": 0.912,
+            "coverage_ci95": [
+              0.8836648293368344,
+              0.9353315424589416
+            ],
+            "accepted_counts": [
+              110,
+              100,
+              100,
+              59,
+              87
+            ],
+            "forced_accuracy": 0.714,
+            "forced_accuracy_ci95": [
+              0.6722049578565129,
+              0.7532431372762428
+            ],
+            "accepted_errors": 132,
+            "accepted_by_true_family": [
+              98,
+              93,
+              109,
+              88,
+              68
+            ],
+            "errors_by_true_family": [
+              6,
+              9,
+              28,
+              57,
+              32
+            ],
+            "selective_risk": 0.2894736842105263,
+            "selective_risk_ci95": [
+              0.24823399934106877,
+              0.33346906578793356
+            ]
+          },
+          "event_missing": 0.0,
+          "probe_missing": 0.0,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "mcar30": {
+          "calibrated": {
+            "n": 500,
+            "accepted": 388,
+            "coverage": 0.776,
+            "coverage_ci95": [
+              0.7368793167566787,
+              0.8118207974992855
+            ],
+            "accepted_counts": [
+              80,
+              76,
+              101,
+              59,
+              72
+            ],
+            "forced_accuracy": 0.658,
+            "forced_accuracy_ci95": [
+              0.6145792138319859,
+              0.6995394737059455
+            ],
+            "accepted_errors": 133,
+            "accepted_by_true_family": [
+              77,
+              77,
+              96,
+              77,
+              61
+            ],
+            "errors_by_true_family": [
+              11,
+              13,
+              22,
+              52,
+              35
+            ],
+            "selective_risk": 0.3427835051546392,
+            "selective_risk_ci95": [
+              0.295625200319535,
+              0.3923618522167613
+            ]
+          },
+          "heuristic": {
+            "n": 500,
+            "accepted": 380,
+            "coverage": 0.76,
+            "coverage_ci95": [
+              0.7200904909967294,
+              0.7968034218253506
+            ],
+            "accepted_counts": [
+              83,
+              77,
+              96,
+              52,
+              72
+            ],
+            "forced_accuracy": 0.658,
+            "forced_accuracy_ci95": [
+              0.6145792138319859,
+              0.6995394737059455
+            ],
+            "accepted_errors": 130,
+            "accepted_by_true_family": [
+              79,
+              78,
+              89,
+              75,
+              59
+            ],
+            "errors_by_true_family": [
+              11,
+              13,
+              20,
+              54,
+              32
+            ],
+            "selective_risk": 0.34210526315789475,
+            "selective_risk_ci95": [
+              0.29448373376308584,
+              0.39220916452496846
+            ]
+          },
+          "event_missing": 0.2999275,
+          "probe_missing": 0.30124999999999996,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "mar": {
+          "calibrated": {
+            "n": 500,
+            "accepted": 375,
+            "coverage": 0.75,
+            "coverage_ci95": [
+              0.7096339931941312,
+              0.7873807366857285
+            ],
+            "accepted_counts": [
+              74,
+              72,
+              87,
+              67,
+              75
+            ],
+            "forced_accuracy": 0.658,
+            "forced_accuracy_ci95": [
+              0.6145792138319859,
+              0.6995394737059455
+            ],
+            "accepted_errors": 132,
+            "accepted_by_true_family": [
+              79,
+              70,
+              92,
+              78,
+              56
+            ],
+            "errors_by_true_family": [
+              17,
+              12,
+              28,
+              46,
+              29
+            ],
+            "selective_risk": 0.352,
+            "selective_risk_ci95": [
+              0.30366519181881596,
+              0.4026925185304109
+            ]
+          },
+          "heuristic": {
+            "n": 500,
+            "accepted": 370,
+            "coverage": 0.74,
+            "coverage_ci95": [
+              0.6992042214568566,
+              0.7779311181112019
+            ],
+            "accepted_counts": [
+              71,
+              75,
+              92,
+              62,
+              70
+            ],
+            "forced_accuracy": 0.658,
+            "forced_accuracy_ci95": [
+              0.6145792138319859,
+              0.6995394737059455
+            ],
+            "accepted_errors": 125,
+            "accepted_by_true_family": [
+              74,
+              75,
+              91,
+              74,
+              56
+            ],
+            "errors_by_true_family": [
+              15,
+              13,
+              24,
+              44,
+              29
+            ],
+            "selective_risk": 0.33783783783783783,
+            "selective_risk_ci95": [
+              0.28976129137215234,
+              0.3885339543940484
+            ]
+          },
+          "event_missing": 0.3000525,
+          "probe_missing": 0.30169999999999997,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "mnar": {
+          "calibrated": {
+            "n": 500,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.007350610051907784
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.51,
+            "forced_accuracy_ci95": [
+              0.46523484757571587,
+              0.5546462643969765
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "heuristic": {
+            "n": 500,
+            "accepted": 0,
+            "coverage": 0.0,
+            "coverage_ci95": [
+              0.0,
+              0.007350610051907784
+            ],
+            "accepted_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "forced_accuracy": 0.51,
+            "forced_accuracy_ci95": [
+              0.46523484757571587,
+              0.5546462643969765
+            ],
+            "accepted_errors": 0,
+            "accepted_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors_by_true_family": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "selective_risk": null,
+            "selective_risk_ci95": null
+          },
+          "event_missing": 0.25528124999999996,
+          "probe_missing": 0.26184999999999997,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "unknown_mix": {
+          "calibrated": {
+            "n": 500,
+            "accepted": 261,
+            "coverage": 0.522,
+            "coverage_ci95": [
+              0.4771970215726315,
+              0.566541419025252
+            ],
+            "accepted_counts": [
+              77,
+              48,
+              46,
+              25,
+              65
+            ],
+            "forced_accuracy": 0.628,
+            "forced_accuracy_ci95": [
+              0.5839770022582277,
+              0.6704997436050206
+            ],
+            "accepted_errors": 90,
+            "accepted_by_true_family": [
+              56,
+              53,
+              62,
+              47,
+              43
+            ],
+            "errors_by_true_family": [
+              2,
+              10,
+              25,
+              36,
+              17
+            ],
+            "selective_risk": 0.3448275862068966,
+            "selective_risk_ci95": [
+              0.28730535573630805,
+              0.40592008913063304
+            ]
+          },
+          "heuristic": {
+            "n": 500,
+            "accepted": 265,
+            "coverage": 0.53,
+            "coverage_ci95": [
+              0.4851857922600129,
+              0.5744575273252565
+            ],
+            "accepted_counts": [
+              80,
+              51,
+              50,
+              20,
+              64
+            ],
+            "forced_accuracy": 0.628,
+            "forced_accuracy_ci95": [
+              0.5839770022582277,
+              0.6704997436050206
+            ],
+            "accepted_errors": 86,
+            "accepted_by_true_family": [
+              59,
+              55,
+              66,
+              42,
+              43
+            ],
+            "errors_by_true_family": [
+              1,
+              9,
+              25,
+              34,
+              17
+            ],
+            "selective_risk": 0.32452830188679244,
+            "selective_risk_ci95": [
+              0.26851754866850985,
+              0.3845169761669749
+            ]
+          },
+          "event_missing": 0.285165,
+          "probe_missing": 0.2855,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "nuisance": {
+          "calibrated": {
+            "n": 500,
+            "accepted": 109,
+            "coverage": 0.218,
+            "coverage_ci95": [
+              0.18256730066622817,
+              0.25680543499882685
+            ],
+            "accepted_counts": [
+              2,
+              30,
+              39,
+              20,
+              18
+            ],
+            "forced_accuracy": 0.448,
+            "forced_accuracy_ci95": [
+              0.4038311905218627,
+              0.4927871198675923
+            ],
+            "accepted_errors": 60,
+            "accepted_by_true_family": [
+              15,
+              28,
+              32,
+              21,
+              13
+            ],
+            "errors_by_true_family": [
+              14,
+              9,
+              14,
+              14,
+              9
+            ],
+            "selective_risk": 0.5504587155963303,
+            "selective_risk_ci95": [
+              0.4522240262216125,
+              0.6458824101718217
+            ]
+          },
+          "heuristic": {
+            "n": 500,
+            "accepted": 118,
+            "coverage": 0.236,
+            "coverage_ci95": [
+              0.1994352969849772,
+              0.2757191802332755
+            ],
+            "accepted_counts": [
+              3,
+              35,
+              41,
+              20,
+              19
+            ],
+            "forced_accuracy": 0.448,
+            "forced_accuracy_ci95": [
+              0.4038311905218627,
+              0.4927871198675923
+            ],
+            "accepted_errors": 64,
+            "accepted_by_true_family": [
+              15,
+              32,
+              38,
+              21,
+              12
+            ],
+            "errors_by_true_family": [
+              13,
+              10,
+              19,
+              14,
+              8
+            ],
+            "selective_risk": 0.5423728813559322,
+            "selective_risk_ci95": [
+              0.44817160524621824,
+              0.6343964514609262
+            ]
+          },
+          "event_missing": 0.0,
+          "probe_missing": 0.0,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "nuisance_mar": {
+          "calibrated": {
+            "n": 500,
+            "accepted": 55,
+            "coverage": 0.11,
+            "coverage_ci95": [
+              0.08394905540685549,
+              0.14076584477314388
+            ],
+            "accepted_counts": [
+              1,
+              16,
+              23,
+              2,
+              13
+            ],
+            "forced_accuracy": 0.432,
+            "forced_accuracy_ci95": [
+              0.3880950490657598,
+              0.4767136012233087
+            ],
+            "accepted_errors": 34,
+            "accepted_by_true_family": [
+              7,
+              13,
+              16,
+              12,
+              7
+            ],
+            "errors_by_true_family": [
+              7,
+              3,
+              8,
+              11,
+              5
+            ],
+            "selective_risk": 0.6181818181818182,
+            "selective_risk_ci95": [
+              0.4772622549605021,
+              0.7459083516774546
+            ]
+          },
+          "heuristic": {
+            "n": 500,
+            "accepted": 65,
+            "coverage": 0.13,
+            "coverage_ci95": [
+              0.10178293283994648,
+              0.1626764819370015
+            ],
+            "accepted_counts": [
+              2,
+              20,
+              25,
+              4,
+              14
+            ],
+            "forced_accuracy": 0.432,
+            "forced_accuracy_ci95": [
+              0.3880950490657598,
+              0.4767136012233087
+            ],
+            "accepted_errors": 36,
+            "accepted_by_true_family": [
+              9,
+              15,
+              20,
+              12,
+              9
+            ],
+            "errors_by_true_family": [
+              8,
+              3,
+              9,
+              10,
+              6
+            ],
+            "selective_risk": 0.5538461538461539,
+            "selective_risk_ci95": [
+              0.4253190646598256,
+              0.6773057382251546
+            ]
+          },
+          "event_missing": 0.3000525,
+          "probe_missing": 0.30169999999999997,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "nuisance_unknown_mix": {
+          "calibrated": {
+            "n": 500,
+            "accepted": 131,
+            "coverage": 0.262,
+            "coverage_ci95": [
+              0.22396194545212783,
+              0.3028786160691025
+            ],
+            "accepted_counts": [
+              10,
+              23,
+              40,
+              26,
+              32
+            ],
+            "forced_accuracy": 0.404,
+            "forced_accuracy_ci95": [
+              0.3606678283492637,
+              0.44847410743137056
+            ],
+            "accepted_errors": 79,
+            "accepted_by_true_family": [
+              19,
+              31,
+              43,
+              20,
+              18
+            ],
+            "errors_by_true_family": [
+              16,
+              15,
+              21,
+              16,
+              11
+            ],
+            "selective_risk": 0.6030534351145038,
+            "selective_risk_ci95": [
+              0.5139044197174025,
+              0.6874347161568766
+            ]
+          },
+          "heuristic": {
+            "n": 500,
+            "accepted": 149,
+            "coverage": 0.298,
+            "coverage_ci95": [
+              0.25820617460187023,
+              0.3402017257031031
+            ],
+            "accepted_counts": [
+              17,
+              25,
+              45,
+              27,
+              35
+            ],
+            "forced_accuracy": 0.404,
+            "forced_accuracy_ci95": [
+              0.3606678283492637,
+              0.44847410743137056
+            ],
+            "accepted_errors": 90,
+            "accepted_by_true_family": [
+              20,
+              38,
+              45,
+              24,
+              22
+            ],
+            "errors_by_true_family": [
+              16,
+              20,
+              21,
+              19,
+              14
+            ],
+            "selective_risk": 0.6040268456375839,
+            "selective_risk_ci95": [
+              0.5207170136453554,
+              0.6831136771892898
+            ]
+          },
+          "event_missing": 0.29175625000000005,
+          "probe_missing": 0.29295,
+          "unknown_aggregate_fraction": 0.0
+        },
+        "weak": {
+          "calibrated": {
+            "n": 500,
+            "accepted": 470,
+            "coverage": 0.94,
+            "coverage_ci95": [
+              0.9154514462923999,
+              0.9591558182372231
+            ],
+            "accepted_counts": [
+              7,
+              73,
+              218,
+              60,
+              112
+            ],
+            "forced_accuracy": 0.39,
+            "forced_accuracy_ci95": [
+              0.3470082599687477,
+              0.43430043773709404
+            ],
+            "accepted_errors": 287,
+            "accepted_by_true_family": [
+              102,
+              97,
+              110,
+              90,
+              71
+            ],
+            "errors_by_true_family": [
+              100,
+              45,
+              27,
+              83,
+              32
+            ],
+            "selective_risk": 0.6106382978723405,
+            "selective_risk_ci95": [
+              0.564907879803288,
+              0.6549673663529083
+            ]
+          },
+          "heuristic": {
+            "n": 500,
+            "accepted": 461,
+            "coverage": 0.922,
+            "coverage_ci95": [
+              0.8949122735699343,
+              0.9439488262244397
+            ],
+            "accepted_counts": [
+              7,
+              75,
+              211,
+              59,
+              109
+            ],
+            "forced_accuracy": 0.39,
+            "forced_accuracy_ci95": [
+              0.3470082599687477,
+              0.43430043773709404
+            ],
+            "accepted_errors": 282,
+            "accepted_by_true_family": [
+              99,
+              95,
+              109,
+              90,
+              68
+            ],
+            "errors_by_true_family": [
+              97,
+              42,
+              28,
+              83,
+              32
+            ],
+            "selective_risk": 0.6117136659436009,
+            "selective_risk_ci95": [
+              0.5655392113992954,
+              0.6564451690331583
+            ]
+          },
+          "event_missing": 0.0,
+          "probe_missing": 0.0,
+          "unknown_aggregate_fraction": 0.0
+        }
+      },
+      "unlabeled": {
+        "boundary_transfer_zero": {
+          "calibrated": {
+            "n": 200,
+            "accepted": 185,
+            "coverage": 0.925,
+            "coverage_ci95": [
+              0.8793157746003387,
+              0.9574171962629073
+            ],
+            "accepted_counts": [
+              0,
+              27,
+              134,
+              6,
+              18
+            ],
+            "compatible_labels": [
+              "transfer",
+              "lost_practice"
+            ],
+            "compatible_accepted": 134
+          },
+          "heuristic": {
+            "n": 200,
+            "accepted": 183,
+            "coverage": 0.915,
+            "coverage_ci95": [
+              0.8673948341704476,
+              0.9497040813697427
+            ],
+            "accepted_counts": [
+              0,
+              29,
+              133,
+              4,
+              17
+            ],
+            "compatible_labels": [
+              "transfer",
+              "lost_practice"
+            ],
+            "compatible_accepted": 133
+          },
+          "alias_exact_observed_logs": true
+        },
+        "boundary_mixture_zero_kappa": {
+          "calibrated": {
+            "n": 200,
+            "accepted": 191,
+            "coverage": 0.955,
+            "coverage_ci95": [
+              0.916297311924146,
+              0.9792195777729956
+            ],
+            "accepted_counts": [
+              163,
+              0,
+              0,
+              17,
+              11
+            ],
+            "compatible_labels": [
+              "mixture",
+              "transfer"
+            ],
+            "compatible_accepted": 180
+          },
+          "heuristic": {
+            "n": 200,
+            "accepted": 192,
+            "coverage": 0.96,
+            "coverage_ci95": [
+              0.9227080317739839,
+              0.9825751910055194
+            ],
+            "accepted_counts": [
+              164,
+              0,
+              0,
+              17,
+              11
+            ],
+            "compatible_labels": [
+              "mixture",
+              "transfer"
+            ],
+            "compatible_accepted": 181
+          },
+          "alias_exact_observed_logs": true
+        },
+        "off_negative_transfer": {
+          "calibrated": {
+            "n": 200,
+            "accepted": 146,
+            "coverage": 0.73,
+            "coverage_ci95": [
+              0.6628474093126695,
+              0.7901966625338547
+            ],
+            "accepted_counts": [
+              0,
+              146,
+              0,
+              0,
+              0
+            ]
+          },
+          "heuristic": {
+            "n": 200,
+            "accepted": 150,
+            "coverage": 0.75,
+            "coverage_ci95": [
+              0.6840371666701309,
+              0.8083928303774125
+            ],
+            "accepted_counts": [
+              0,
+              150,
+              0,
+              0,
+              0
+            ]
+          },
+          "alias_exact_observed_logs": null
+        },
+        "off_negative_kappa": {
+          "calibrated": {
+            "n": 200,
+            "accepted": 189,
+            "coverage": 0.945,
+            "coverage_ci95": [
+              0.9037223555660872,
+              0.9722277454479935
+            ],
+            "accepted_counts": [
+              46,
+              0,
+              1,
+              65,
+              77
+            ]
+          },
+          "heuristic": {
+            "n": 200,
+            "accepted": 180,
+            "coverage": 0.9,
+            "coverage_ci95": [
+              0.8497872121322442,
+              0.937840633745934
+            ],
+            "accepted_counts": [
+              45,
+              0,
+              1,
+              63,
+              71
+            ]
+          },
+          "alias_exact_observed_logs": null
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Fixed candidate rules conditional on train; independent IID nominal family mixture for calibration and heldout.",
+    "Nominal calibration risk bound applies only to nominal mixture, not every family, unknown mechanism, prevalence or parameter shift.",
+    "Pilot intervals are pointwise exact binomial, conditional on fitted rule and simulation assumptions; scenarios paired, no simultaneous claim.",
+    "No eligible rule or zero accepted implies undefined selective risk, not zero.",
+    "Unlabeled stress tests have no unique truth; coverage alone is not OOD validation.",
+    "Synthetic secondary classification only; no parameter recovery, protocol freeze or final seeds, primary ITT unchanged."
+  ]
+}

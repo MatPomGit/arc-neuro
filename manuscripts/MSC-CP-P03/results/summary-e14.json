@@ -1,0 +1,2777 @@
+{
+  "schema_version": 1,
+  "stage": "FINAL_SIMULATION_REAGGREGATED",
+  "paper": "MSC-CP-P03",
+  "committed_head": "e212434e2070b164f79f810596ef4358a5c7d4bd",
+  "frozen_article_sha256": "ab0b4865ab40c9bebf35e8c0f970ae64a40d980cfe1cd4d5d27e7459a9ac62c9",
+  "final_root": 4404,
+  "raw_file": "final-e14.json",
+  "raw_sha256": "651e63c965a214453b0dcbad342aa77966ac3b142baa208f467c5b2421009d41",
+  "raw_bytes": 6258978,
+  "artifact_file": "final-e14.json.gz",
+  "artifact_sha256": "850191180f4053483e6ed45e101050355dfad225cb8ef1fb08bcb4e7ea389353",
+  "artifact_bytes": 1668349,
+  "verified_lossless_decompression": true,
+  "verification": "independent reaggregation of all 120 cells, 80320 raw pairs, all five endpoints, equal eight strata, MCSE and CP differences; no additional simulation",
+  "stochastic_cells": 80,
+  "stochastic_pairs": 80000,
+  "deterministic_cells": 40,
+  "deterministic_pairs": 320,
+  "failed_cells": 0,
+  "primary_cell": 1034,
+  "primary": {
+    "persistent": {
+      "difference": 0.0,
+      "arm_means": [
+        0.0,
+        0.0
+      ],
+      "mcse": null,
+      "mc_interval95": null,
+      "counts": [
+        0,
+        0
+      ],
+      "difference_ci95": [
+        -0.05037845306960166,
+        0.05037845306960166
+      ]
+    },
+    "last_step": {
+      "difference": 0.0,
+      "arm_means": [
+        0.0,
+        0.0
+      ],
+      "mcse": null,
+      "mc_interval95": null,
+      "counts": [
+        0,
+        0
+      ],
+      "difference_ci95": [
+        -0.05037845306960166,
+        0.05037845306960166
+      ]
+    },
+    "area": {
+      "difference": 1.3407102838287301,
+      "arm_means": [
+        2.5660818817298154,
+        1.2253715979010855
+      ],
+      "mcse": 0.005233195481142812,
+      "mc_interval95": [
+        1.3304532206856903,
+        1.35096734697177
+      ],
+      "precision_met": true,
+      "nonzero_pairs": 987,
+      "positive_pairs": 500,
+      "negative_pairs": 487,
+      "zero_pairs": 13,
+      "stratum_differences": [
+        2.77572596401491,
+        -0.0672183993887184,
+        -0.07368083018856124,
+        2.744998769914087,
+        2.719811966958237,
+        -0.06526287168411528,
+        -0.07246610301495009,
+        2.7637737740189507
+      ]
+    },
+    "restricted_return": {
+      "difference": 2.436,
+      "arm_means": [
+        6.765,
+        4.329
+      ],
+      "mcse": 0.03979179685279609,
+      "mc_interval95": [
+        2.3580080781685195,
+        2.5139919218314803
+      ]
+    },
+    "censored": {
+      "difference": 0.0,
+      "arm_means": [
+        0.0,
+        0.0
+      ],
+      "mcse": null,
+      "mc_interval95": null,
+      "counts": [
+        0,
+        0
+      ],
+      "difference_ci95": [
+        -0.05037845306960166,
+        0.05037845306960166
+      ]
+    }
+  },
+  "precision_met": 80,
+  "precision_not_met": [],
+  "max_area_mcse": {
+    "cell": 1065,
+    "value": 0.03769529937876734
+  },
+  "elapsed_seconds": 131.13806979499998,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cells": [
+    {
+      "cell": 1000,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.02656249999999999,
+        "arm_means": [
+          0.37656249999999997,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1001,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.040315560850125116,
+        "arm_means": [
+          0.39185807821403684,
+          0.35154251736391173
+        ],
+        "mcse": 0.0010571711825952757,
+        "mc_interval95": [
+          0.03824350533223837,
+          0.04238761636801186
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 530
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1002,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.1991613403321593,
+        "arm_means": [
+          0.9894514337647404,
+          0.7902900934325809
+        ],
+        "mcse": 0.005326862621875803,
+        "mc_interval95": [
+          0.18872068959328273,
+          0.20960199107103586
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        23,
+        10
+      ]
+    },
+    {
+      "cell": 1003,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.26191406250000004,
+        "arm_means": [
+          1.4931640625000002,
+          1.2312500000000002
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1004,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.26414938847759467,
+        "arm_means": [
+          1.509990721028375,
+          1.2458413325507804
+        ],
+        "mcse": 0.0018567222621443925,
+        "mc_interval95": [
+          0.26051021284379167,
+          0.2677885641113977
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1005,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.36418212802163186,
+        "arm_means": [
+          2.127225237809147,
+          1.7630431097875152
+        ],
+        "mcse": 0.00695626481334135,
+        "mc_interval95": [
+          0.35054784898748287,
+          0.37781640705578096
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        19,
+        9
+      ]
+    },
+    {
+      "cell": 1006,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.04999999999999999,
+        "arm_means": [
+          0.39999999999999997,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1007,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.05683499715651691,
+        "arm_means": [
+          0.40742422456584515,
+          0.35058922740932824
+        ],
+        "mcse": 0.00134696880402817,
+        "mc_interval95": [
+          0.05419493830062169,
+          0.059475056012412125
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 497
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1008,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.19960381593185306,
+        "arm_means": [
+          0.9767367354920764,
+          0.7771329195602232
+        ],
+        "mcse": 0.005392275507419912,
+        "mc_interval95": [
+          0.18903495593731007,
+          0.2101726759263961
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 997
+      },
+      "persistent_counts": [
+        21,
+        11
+      ]
+    },
+    {
+      "cell": 1009,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.3375,
+        "arm_means": [
+          1.5375,
+          1.2000000000000002
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1010,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.32050081121244783,
+        "arm_means": [
+          1.540085378260011,
+          1.2195845670475634
+        ],
+        "mcse": 0.0017676007395617636,
+        "mc_interval95": [
+          0.31703631376290675,
+          0.3239653086619889
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 984
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1011,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.40713830511547694,
+        "arm_means": [
+          2.1586029039244297,
+          1.7514645988089523
+        ],
+        "mcse": 0.00672635317852717,
+        "mc_interval95": [
+          0.3939546528855637,
+          0.4203219573453902
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        22,
+        8
+      ]
+    },
+    {
+      "cell": 1012,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.04999999999999999,
+        "arm_means": [
+          0.39999999999999997,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1013,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.0569607249753296,
+        "arm_means": [
+          0.4068381965552331,
+          0.3498774715799035
+        ],
+        "mcse": 0.0012694474664871529,
+        "mc_interval95": [
+          0.05447260794101478,
+          0.05944884200964442
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 498
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1014,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.17478655514581998,
+        "arm_means": [
+          0.9230104785486986,
+          0.7482239234028786
+        ],
+        "mcse": 0.005362678898404802,
+        "mc_interval95": [
+          0.16427570450494655,
+          0.1852974057866934
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 999
+      },
+      "persistent_counts": [
+        11,
+        6
+      ]
+    },
+    {
+      "cell": 1015,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.3125000000000001,
+        "arm_means": [
+          1.5625,
+          1.25
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1016,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.30661182288820843,
+        "arm_means": [
+          1.5648723354232548,
+          1.2582605125350466
+        ],
+        "mcse": 0.0017378340555208557,
+        "mc_interval95": [
+          0.30320566813938754,
+          0.3100179776370293
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 995
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1017,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.3730821654788879,
+        "arm_means": [
+          2.0993953580201175,
+          1.7263131925412294
+        ],
+        "mcse": 0.006634638353534128,
+        "mc_interval95": [
+          0.360078274305961,
+          0.3860860566518148
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        12,
+        4
+      ]
+    },
+    {
+      "cell": 1018,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.04999999999999999,
+        "arm_means": [
+          0.39999999999999997,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1019,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.055320106390410954,
+        "arm_means": [
+          0.40574466179075813,
+          0.35042455540034717
+        ],
+        "mcse": 0.0012528325216297905,
+        "mc_interval95": [
+          0.052864554648016565,
+          0.057775658132805344
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 497
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1020,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.16361994678459932,
+        "arm_means": [
+          0.9022358165194562,
+          0.7386158697348569
+        ],
+        "mcse": 0.005077633458205759,
+        "mc_interval95": [
+          0.15366778520651606,
+          0.17357210836268264
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        10,
+        1
+      ]
+    },
+    {
+      "cell": 1021,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.3125,
+        "arm_means": [
+          1.5625000000000002,
+          1.2500000000000002
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1022,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.30543644581355284,
+        "arm_means": [
+          1.5623428921873712,
+          1.2569064463738184
+        ],
+        "mcse": 0.0017886436999944428,
+        "mc_interval95": [
+          0.30193070416156376,
+          0.3089421874655419
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 993
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1023,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.3504057282606293,
+        "arm_means": [
+          2.0594020591562168,
+          1.7089963308955871
+        ],
+        "mcse": 0.006319806419920649,
+        "mc_interval95": [
+          0.33801890767758486,
+          0.3627925488436738
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 999
+      },
+      "persistent_counts": [
+        9,
+        3
+      ]
+    },
+    {
+      "cell": 1024,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.4525390624999999,
+        "arm_means": [
+          0.8025390625,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1025,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.4635411113896981,
+        "arm_means": [
+          0.8144076262477028,
+          0.3508665148580047
+        ],
+        "mcse": 0.0035334639446478657,
+        "mc_interval95": [
+          0.4566155220581883,
+          0.47046670072120794
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 591
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1026,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.3837045097448328,
+        "arm_means": [
+          2.187628930243836,
+          0.803924420499003
+        ],
+        "mcse": 0.022689817924527136,
+        "mc_interval95": [
+          1.3392324666127595,
+          1.4281765528769057
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        103,
+        7
+      ]
+    },
+    {
+      "cell": 1027,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.3507080078125,
+        "arm_means": [
+          2.5819580078125,
+          1.2312500000000002
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1028,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.3622673113135275,
+        "arm_means": [
+          2.607581407669127,
+          1.2453140963555998
+        ],
+        "mcse": 0.0046356226632783964,
+        "mc_interval95": [
+          1.3531814908935018,
+          1.3713531317335532
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1029,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 2.1455912382271234,
+        "arm_means": [
+          3.8998788902331745,
+          1.7542876520060513
+        ],
+        "mcse": 0.022813105448727472,
+        "mc_interval95": [
+          2.1008775515476175,
+          2.1903049249066293
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        74,
+        7
+      ]
+    },
+    {
+      "cell": 1030,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.4124999999999999,
+        "arm_means": [
+          0.7625,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1031,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.4207631238802895,
+        "arm_means": [
+          0.7706493645283709,
+          0.3498862406480812
+        ],
+        "mcse": 0.0030679950287408673,
+        "mc_interval95": [
+          0.41474985362395744,
+          0.4267763941366216
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 512
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1032,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.2539754273006143,
+        "arm_means": [
+          2.0167344435902743,
+          0.7627590162896601
+        ],
+        "mcse": 0.020749075958263558,
+        "mc_interval95": [
+          1.2133072384224177,
+          1.2946436161788109
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        97,
+        8
+      ]
+    },
+    {
+      "cell": 1033,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.3359375,
+        "arm_means": [
+          2.5359375,
+          1.2000000000000002
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1034,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.3407102838287301,
+        "arm_means": [
+          2.5660818817298154,
+          1.2253715979010855
+        ],
+        "mcse": 0.005233195481142812,
+        "mc_interval95": [
+          1.3304532206856903,
+          1.35096734697177
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 987
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1035,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 2.0536040359926195,
+        "arm_means": [
+          3.7835824129310907,
+          1.7299783769384711
+        ],
+        "mcse": 0.024175066403990943,
+        "mc_interval95": [
+          2.006220905840797,
+          2.1009871661444413
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 999
+      },
+      "persistent_counts": [
+        74,
+        12
+      ]
+    },
+    {
+      "cell": 1036,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.4124999999999999,
+        "arm_means": [
+          0.7625,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1037,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.4183293838947398,
+        "arm_means": [
+          0.7691514637088153,
+          0.3508220798140755
+        ],
+        "mcse": 0.0026963530415624205,
+        "mc_interval95": [
+          0.41304453193327745,
+          0.4236142358562021
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 502
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1038,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.1690630583894521,
+        "arm_means": [
+          1.9151882479555633,
+          0.7461251895661111
+        ],
+        "mcse": 0.019267052678288644,
+        "mc_interval95": [
+          1.1312996351400066,
+          1.206826481638898
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        76,
+        6
+      ]
+    },
+    {
+      "cell": 1039,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.1812500000000004,
+        "arm_means": [
+          2.4312500000000004,
+          1.25
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1040,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.1932331281771005,
+        "arm_means": [
+          2.4508604862402112,
+          1.2576273580631108
+        ],
+        "mcse": 0.003998995435127413,
+        "mc_interval95": [
+          1.185395097124251,
+          1.2010711592299503
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 999
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1041,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.9015002320930494,
+        "arm_means": [
+          3.638383471783078,
+          1.7368832396900287
+        ],
+        "mcse": 0.022151830978101705,
+        "mc_interval95": [
+          1.8580826433759703,
+          1.944917820810129
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        85,
+        5
+      ]
+    },
+    {
+      "cell": 1042,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.41250000000000003,
+        "arm_means": [
+          0.7625,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1043,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.4101465340405083,
+        "arm_means": [
+          0.7599670825881752,
+          0.3498205485476669
+        ],
+        "mcse": 0.0026923770901743035,
+        "mc_interval95": [
+          0.4048694749437667,
+          0.41542359313724997
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 511
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1044,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.036952543323273,
+        "arm_means": [
+          1.7629054831984041,
+          0.7259529398751313
+        ],
+        "mcse": 0.01739411678577114,
+        "mc_interval95": [
+          1.0028600744231615,
+          1.0710450122233843
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 999
+      },
+      "persistent_counts": [
+        71,
+        4
+      ]
+    },
+    {
+      "cell": 1045,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.1812500000000001,
+        "arm_means": [
+          2.4312500000000004,
+          1.2500000000000002
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1046,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.1906985257444924,
+        "arm_means": [
+          2.447822557562965,
+          1.2571240318184724
+        ],
+        "mcse": 0.0035740825287623357,
+        "mc_interval95": [
+          1.183693323988118,
+          1.1977037275008664
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 995
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1047,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.799726346598767,
+        "arm_means": [
+          3.521423463736478,
+          1.721697117137711
+        ],
+        "mcse": 0.020559325383249505,
+        "mc_interval95": [
+          1.7594300688475981,
+          1.8400226243499362
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        73,
+        1
+      ]
+    },
+    {
+      "cell": 1048,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.5440962601114477,
+        "arm_means": [
+          0.8984735136383131,
+          0.3543772535268652
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 6
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1049,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.3991701541488453,
+        "arm_means": [
+          0.7491701541488454,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1050,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.5440962601114477,
+        "arm_means": [
+          0.8984735136383131,
+          0.3543772535268652
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 6
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1051,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.5685684934943526,
+        "arm_means": [
+          0.9331584954318034,
+          0.36459000193745084
+        ],
+        "mcse": 0.006323768309075996,
+        "mc_interval95": [
+          0.5561739076085638,
+          0.5809630793801416
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 699
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1052,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.40966307092298415,
+        "arm_means": [
+          0.760155112908819,
+          0.35049204198583483
+        ],
+        "mcse": 0.0033740434542928574,
+        "mc_interval95": [
+          0.40304994575257014,
+          0.41627619609339817
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 568
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1053,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.5720472109229562,
+        "arm_means": [
+          0.9363494535304798,
+          0.3643022426075237
+        ],
+        "mcse": 0.006293279291787695,
+        "mc_interval95": [
+          0.5597123835110525,
+          0.5843820383348601
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 699
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1054,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.7393050865481332,
+        "arm_means": [
+          2.6906860635088963,
+          0.951380976960763
+        ],
+        "mcse": 0.03519641732603127,
+        "mc_interval95": [
+          1.670320108589112,
+          1.8082900645071545
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        159,
+        34
+      ]
+    },
+    {
+      "cell": 1055,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.3180666197445239,
+        "arm_means": [
+          2.109474892529406,
+          0.7914082727848823
+        ],
+        "mcse": 0.021569339386847082,
+        "mc_interval95": [
+          1.2757907145463037,
+          1.360342524942744
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        82,
+        6
+      ]
+    },
+    {
+      "cell": 1056,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.8314984762949749,
+        "arm_means": [
+          2.8412954684868197,
+          1.0097969921918448
+        ],
+        "mcse": 0.03710746094654706,
+        "mc_interval95": [
+          1.7587678528397426,
+          1.9042290997502072
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        185,
+        49
+      ]
+    },
+    {
+      "cell": 1057,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.2706317607502533,
+        "arm_means": [
+          2.552037962237438,
+          1.2814062014871848
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1058,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.9832472520265533,
+        "arm_means": [
+          2.1807121889108023,
+          1.1974649368842492
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1059,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.2706317607502533,
+        "arm_means": [
+          2.552037962237438,
+          1.2814062014871848
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1060,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.296109906469465,
+        "arm_means": [
+          2.602727258980853,
+          1.306617352511388
+        ],
+        "mcse": 0.007262827065776343,
+        "mc_interval95": [
+          1.2818747654205433,
+          1.3103450475183867
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 930
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1061,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.9932777354893243,
+        "arm_means": [
+          2.206894922777097,
+          1.2136171872877728
+        ],
+        "mcse": 0.003914683475827632,
+        "mc_interval95": [
+          0.985604955876702,
+          1.0009505151019464
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1062,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.296358866838681,
+        "arm_means": [
+          2.5986131954879923,
+          1.3022543286493113
+        ],
+        "mcse": 0.007097830233528841,
+        "mc_interval95": [
+          1.2824471195809644,
+          1.3102706140963976
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 926
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1063,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 2.343779444619289,
+        "arm_means": [
+          4.2919803807375505,
+          1.9482009361182615
+        ],
+        "mcse": 0.03747902538152632,
+        "mc_interval95": [
+          2.2703205548714975,
+          2.4172383343670805
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        184,
+        42
+      ]
+    },
+    {
+      "cell": 1064,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.796544842135877,
+        "arm_means": [
+          3.49857985289047,
+          1.7020350107545932
+        ],
+        "mcse": 0.02162295333421528,
+        "mc_interval95": [
+          1.754163853600815,
+          1.8389258306709388
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        100,
+        8
+      ]
+    },
+    {
+      "cell": 1065,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 2.327918976300331,
+        "arm_means": [
+          4.2848388069868095,
+          1.9569198306864788
+        ],
+        "mcse": 0.03769529937876734,
+        "mc_interval95": [
+          2.2540361895179477,
+          2.4018017630827155
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        176,
+        42
+      ]
+    },
+    {
+      "cell": 1066,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.4925340874963093,
+        "arm_means": [
+          0.8425340874963092,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1067,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.37201278923695796,
+        "arm_means": [
+          0.7220127892369579,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1068,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.4925340874963093,
+        "arm_means": [
+          0.8425340874963092,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1069,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.5155019806730095,
+        "arm_means": [
+          0.8732945116667955,
+          0.35779253099378605
+        ],
+        "mcse": 0.005652638363974905,
+        "mc_interval95": [
+          0.5044228094796186,
+          0.5265811518664003
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 553
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1070,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.3826305934563833,
+        "arm_means": [
+          0.7311451725041402,
+          0.3485145790477569
+        ],
+        "mcse": 0.0027814140245260555,
+        "mc_interval95": [
+          0.3771790219683122,
+          0.38808216494445436
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 508
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1071,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.5208348821278239,
+        "arm_means": [
+          0.8776955572897571,
+          0.35686067516193326
+        ],
+        "mcse": 0.005387109563765326,
+        "mc_interval95": [
+          0.5102761473828439,
+          0.531393616872804
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 553
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1072,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.605255764539046,
+        "arm_means": [
+          2.524926931801582,
+          0.9196711672625357
+        ],
+        "mcse": 0.0337649314911651,
+        "mc_interval95": [
+          1.5390764988163623,
+          1.6714350302617296
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        152,
+        45
+      ]
+    },
+    {
+      "cell": 1073,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.1862413901652826,
+        "arm_means": [
+          1.9296656390034719,
+          0.7434242488381892
+        ],
+        "mcse": 0.01932521769999263,
+        "mc_interval95": [
+          1.1483639634732972,
+          1.224118816857268
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        81,
+        14
+      ]
+    },
+    {
+      "cell": 1074,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.5661025091470926,
+        "arm_means": [
+          2.4812360440916685,
+          0.9151335349445762
+        ],
+        "mcse": 0.03269529182668191,
+        "mc_interval95": [
+          1.5020197371667958,
+          1.630185281127389
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        155,
+        43
+      ]
+    },
+    {
+      "cell": 1075,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.3079268330247715,
+        "arm_means": [
+          2.5298797994060105,
+          1.221952966381239
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 6
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1076,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.0303145149760549,
+        "arm_means": [
+          2.191043073785528,
+          1.1607285588094731
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1077,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.3079268330247715,
+        "arm_means": [
+          2.5298797994060105,
+          1.221952966381239
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 6
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1078,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.3417726795615443,
+        "arm_means": [
+          2.585588580036565,
+          1.2438159004750204
+        ],
+        "mcse": 0.007867553799668458,
+        "mc_interval95": [
+          1.3263522741141944,
+          1.3571930850088947
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 848
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1079,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.0388541049475777,
+        "arm_means": [
+          2.2091740419066666,
+          1.1703199369590886
+        ],
+        "mcse": 0.004096119976588524,
+        "mc_interval95": [
+          1.030825709793464,
+          1.0468825001016913
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 828
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1080,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.335248798721086,
+        "arm_means": [
+          2.57614241803053,
+          1.2408936193094444
+        ],
+        "mcse": 0.008254939133296724,
+        "mc_interval95": [
+          1.3190691180198246,
+          1.3514284794223477
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 859
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1081,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 2.2900661145884,
+        "arm_means": [
+          4.1873250781935125,
+          1.8972589636051123
+        ],
+        "mcse": 0.03527811025299586,
+        "mc_interval95": [
+          2.220921018492528,
+          2.359211210684272
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        179,
+        41
+      ]
+    },
+    {
+      "cell": 1082,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.7495860840356336,
+        "arm_means": [
+          3.4078435188102687,
+          1.658257434774635
+        ],
+        "mcse": 0.020826525140924382,
+        "mc_interval95": [
+          1.7087660947594219,
+          1.7904060733118454
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        86,
+        7
+      ]
+    },
+    {
+      "cell": 1083,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 2.2946332502491593,
+        "arm_means": [
+          4.18583059725389,
+          1.8911973470047307
+        ],
+        "mcse": 0.03506617245818988,
+        "mc_interval95": [
+          2.2259035522311077,
+          2.363362948267212
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        179,
+        49
+      ]
+    },
+    {
+      "cell": 1084,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.4477150535592534,
+        "arm_means": [
+          0.7977150535592534,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1085,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.37201278923695796,
+        "arm_means": [
+          0.7220127892369579,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1086,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.4477150535592534,
+        "arm_means": [
+          0.7977150535592534,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1087,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.46228160439351373,
+        "arm_means": [
+          0.819066371464342,
+          0.35678476707082835
+        ],
+        "mcse": 0.0040626114275320565,
+        "mc_interval95": [
+          0.45431888599555087,
+          0.4702443227914765
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 533
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1088,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.3820193789880045,
+        "arm_means": [
+          0.7336795544277493,
+          0.35166017543974487
+        ],
+        "mcse": 0.002620230515128228,
+        "mc_interval95": [
+          0.37688372717835317,
+          0.3871550307976558
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 509
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1089,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.46728730007168845,
+        "arm_means": [
+          0.8239481849175525,
+          0.356660884845864
+        ],
+        "mcse": 0.004279305961137783,
+        "mc_interval95": [
+          0.45889986038785846,
+          0.47567473975551855
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 534
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1090,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.4633906842347506,
+        "arm_means": [
+          2.3395388967489343,
+          0.8761482125141837
+        ],
+        "mcse": 0.030562562313696008,
+        "mc_interval95": [
+          1.4034880620999066,
+          1.523293306369595
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        161,
+        30
+      ]
+    },
+    {
+      "cell": 1091,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.1021748314893733,
+        "arm_means": [
+          1.837967497278997,
+          0.7357926657896234
+        ],
+        "mcse": 0.01905797546899404,
+        "mc_interval95": [
+          1.064821199570145,
+          1.1395284634086016
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        87,
+        7
+      ]
+    },
+    {
+      "cell": 1092,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.406207756642027,
+        "arm_means": [
+          2.2622550272323,
+          0.8560472705902729
+        ],
+        "mcse": 0.029374210366694804,
+        "mc_interval95": [
+          1.348634304323305,
+          1.463781208960749
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        157,
+        23
+      ]
+    },
+    {
+      "cell": 1093,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.162006919944194,
+        "arm_means": [
+          2.391959886325433,
+          1.229952966381239
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 6
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1094,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.9990785690096323,
+        "arm_means": [
+          2.1598071278191053,
+          1.1607285588094731
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1095,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.162006919944194,
+        "arm_means": [
+          2.391959886325433,
+          1.229952966381239
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 6
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1096,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.1965865741237671,
+        "arm_means": [
+          2.446170841575889,
+          1.2495842674521218
+        ],
+        "mcse": 0.006498953781550015,
+        "mc_interval95": [
+          1.183848624711929,
+          1.2093245235356052
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 841
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1097,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.9924668555843609,
+        "arm_means": [
+          2.1719617636688486,
+          1.1794949080844879
+        ],
+        "mcse": 0.003351507830250202,
+        "mc_interval95": [
+          0.9858979002370705,
+          0.9990358109316513
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 849
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1098,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.2061276901116935,
+        "arm_means": [
+          2.4558793231118936,
+          1.2497516330001999
+        ],
+        "mcse": 0.006707080331267864,
+        "mc_interval95": [
+          1.1929818126624085,
+          1.2192735675609785
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 835
+      },
+      "persistent_counts": [
+        3,
+        0
+      ]
+    },
+    {
+      "cell": 1099,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 2.063415895242117,
+        "arm_means": [
+          3.9220288323328414,
+          1.8586129370907247
+        ],
+        "mcse": 0.03066296921599768,
+        "mc_interval95": [
+          2.0033164755787616,
+          2.123515314905472
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        152,
+        39
+      ]
+    },
+    {
+      "cell": 1100,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.6199142801871296,
+        "arm_means": [
+          3.257820913022465,
+          1.637906632835335
+        ],
+        "mcse": 0.019969421969412468,
+        "mc_interval95": [
+          1.5807742131270812,
+          1.659054347247178
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        76,
+        6
+      ]
+    },
+    {
+      "cell": 1101,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 2.1050457912707183,
+        "arm_means": [
+          3.988320228117641,
+          1.8832744368469223
+        ],
+        "mcse": 0.031779755453465654,
+        "mc_interval95": [
+          2.042757470581926,
+          2.167334111959511
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        174,
+        33
+      ]
+    },
+    {
+      "cell": 1102,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.44771505355925345,
+        "arm_means": [
+          0.7977150535592534,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1103,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.3720127892369581,
+        "arm_means": [
+          0.7220127892369581,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1104,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.44771505355925345,
+        "arm_means": [
+          0.7977150535592534,
+          0.35
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 4
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1105,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.4622594702428649,
+        "arm_means": [
+          0.8208703475588842,
+          0.35861087731601926
+        ],
+        "mcse": 0.003948454909821239,
+        "mc_interval95": [
+          0.45452049861961535,
+          0.46999844186611456
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 538
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1106,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.37566508033819274,
+        "arm_means": [
+          0.726978047114702,
+          0.35131296677650925
+        ],
+        "mcse": 0.0027036673481974994,
+        "mc_interval95": [
+          0.37036589233572564,
+          0.38096426834065983
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 504
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1107,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.4653962256814695,
+        "arm_means": [
+          0.822456980243578,
+          0.35706075456210856
+        ],
+        "mcse": 0.003822825565517355,
+        "mc_interval95": [
+          0.4579034875730555,
+          0.4728889637898835
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 533
+      },
+      "persistent_counts": [
+        1,
+        0
+      ]
+    },
+    {
+      "cell": 1108,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.2692465655374892,
+        "arm_means": [
+          2.114287347221448,
+          0.8450407816839589
+        ],
+        "mcse": 0.026105004539846183,
+        "mc_interval95": [
+          1.2180807566393907,
+          1.3204123744355876
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 999
+      },
+      "persistent_counts": [
+        127,
+        22
+      ]
+    },
+    {
+      "cell": 1109,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.9621144508264841,
+        "arm_means": [
+          1.6710009959563308,
+          0.7088865451298467
+        ],
+        "mcse": 0.016672425044161165,
+        "mc_interval95": [
+          0.9294364977399283,
+          0.99479240391304
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        56,
+        2
+      ]
+    },
+    {
+      "cell": 1110,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.2441225684305015,
+        "arm_means": [
+          2.1030598562960625,
+          0.8589372878655612
+        ],
+        "mcse": 0.02478388481688076,
+        "mc_interval95": [
+          1.1955461541894152,
+          1.2926989826715878
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        137,
+        20
+      ]
+    },
+    {
+      "cell": 1111,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.1433389608017455,
+        "arm_means": [
+          2.3732919271829847,
+          1.229952966381239
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 6
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1112,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 0.9990785690096325,
+        "arm_means": [
+          2.1598071278191058,
+          1.1607285588094731
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 8
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1113,
+      "mode": "deterministic",
+      "n": 8,
+      "area": {
+        "difference": 1.1433389608017455,
+        "arm_means": [
+          2.3732919271829847,
+          1.229952966381239
+        ],
+        "mcse": null,
+        "mc_interval95": null,
+        "precision_met": null,
+        "nonzero_pairs": 6
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1114,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.1615868045354005,
+        "arm_means": [
+          2.4113338952592884,
+          1.2497470907238883
+        ],
+        "mcse": 0.005416001022818354,
+        "mc_interval95": [
+          1.1509714425306765,
+          1.1722021665401245
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 839
+      },
+      "persistent_counts": [
+        7,
+        0
+      ]
+    },
+    {
+      "cell": 1115,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 0.9897187025985229,
+        "arm_means": [
+          2.166591453954627,
+          1.1768727513561044
+        ],
+        "mcse": 0.003262514251076185,
+        "mc_interval95": [
+          0.9833241746664135,
+          0.9961132305306323
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 879
+      },
+      "persistent_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 1116,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.1647078978588485,
+        "arm_means": [
+          2.4144205291019527,
+          1.249712631243104
+        ],
+        "mcse": 0.00541766670970771,
+        "mc_interval95": [
+          1.1540892711078214,
+          1.1753265246098756
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 843
+      },
+      "persistent_counts": [
+        6,
+        0
+      ]
+    },
+    {
+      "cell": 1117,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.84848896884029,
+        "arm_means": [
+          3.6635406708738807,
+          1.8150517020335908
+        ],
+        "mcse": 0.026965807475457928,
+        "mc_interval95": [
+          1.7956359861883924,
+          1.9013419514921874
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        160,
+        24
+      ]
+    },
+    {
+      "cell": 1118,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.5237639689905749,
+        "arm_means": [
+          3.152552069296602,
+          1.6287881003060272
+        ],
+        "mcse": 0.018504585531624915,
+        "mc_interval95": [
+          1.4874949813485898,
+          1.5600329566325595
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        74,
+        4
+      ]
+    },
+    {
+      "cell": 1119,
+      "mode": "stochastic",
+      "n": 1000,
+      "area": {
+        "difference": 1.885391407551896,
+        "arm_means": [
+          3.727695251172178,
+          1.8423038436202819
+        ],
+        "mcse": 0.02654684297231643,
+        "mc_interval95": [
+          1.8333595953261559,
+          1.9374232197776362
+        ],
+        "precision_met": true,
+        "nonzero_pairs": 1000
+      },
+      "persistent_counts": [
+        136,
+        25
+      ]
+    }
+  ],
+  "sensitivity": {
+    "stochastic_positive_area_means": 80,
+    "deterministic_positive_area_means": 40,
+    "stochastic_persistent_equal_arm_counts": 36,
+    "stochastic_persistent_higher_asymmetric_counts": 44,
+    "stochastic_persistent_lower_asymmetric_counts": 0,
+    "stochastic_area_difference_range": [
+      0.040315560850125116,
+      2.343779444619289
+    ]
+  }
+}
