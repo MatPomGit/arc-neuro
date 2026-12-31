@@ -10,7 +10,7 @@ Plik [`LICENSE`](../LICENSE) zawiera standardową licencję MIT dla autorskiego 
 
 ## Bramka publicznego indeksowania
 
-Sama deklaracja `public_listing=true` nie jest zgodą na publikację. Wymagany jest odrębny wpis w [rejestrze zatwierdzeń](../portfolio/publication-approvals.json), powiązany skrótem SHA-256 z całym rekordem projektu. Rejestr wymaga odnośnika do publicznej recenzji GitHub, której autor i treść muszą być **rzeczywiście sprawdzone przez osobę scalającą**. CI sprawdza jedynie składnię, kompletność i zgodność skrótu, nie weryfikuje autentyczności ani uprawnień recenzenta.
+Sama deklaracja `public_listing=true` nie jest zgodą na publikację. Wymagany jest odrębny wpis w rejestrze zatwierdzeń (`portfolio/publication-approvals.json`, jeśli aktywny dla danej linii publikacji), powiązany skrótem SHA-256 z całym rekordem projektu. Rejestr wymaga odnośnika do publicznej recenzji GitHub, której autor i treść muszą być **rzeczywiście sprawdzone przez osobę scalającą**. CI sprawdza jedynie składnię, kompletność i zgodność skrótu, nie weryfikuje autentyczności ani uprawnień recenzenta.
 
 Domyślnie generator akceptuje wyłącznie witrynę GitHub Pages odpowiadającą wskazanemu publicznemu repozytorium (`https://OWNER.github.io/REPOSITORY/`). Niestandardowe domeny wymagają osobnego, zatwierdzonego rozszerzenia polityki. Do skutecznej bramki właścicielskiej zalecane jest wymuszenie recenzji w regułach ochrony gałęzi `main`. Bez sprawdzenia dowodu zgody nie wolno scalać PR z nowym wpisem w rejestrze. Rejestry pozostają puste do momentu odrębnej decyzji publikacyjnej.
 
@@ -23,7 +23,7 @@ Przy każdym zatwierdzeniu projektu recenzja GitHub właściciela musi mieć tre
 Skrypt `scripts/verify_public_reviews.py` odpytuje publiczne API GitHub bez tokenów, weryfikuje identyfikator, adres, autora, treść, stan i datę recenzji. Jeśli recenzja nie istnieje albo API jest niedostępne, kontrola blokuje walidację. Gdy rejestr jest pusty, nie wykonuje żądań sieciowych. Nadal trzeba zweryfikować, czy projekt źródłowy jest rzeczywiście publiczny, czy właściciel ma prawo do ujawnienia treści i czy reguły gałęzi nie pozwalają omijać wymaganych kontroli.
 
 
-**Źródła publicznej strony:** wyłącznie `pages/` z `config/pages-policy.json`; generator indeksu zapisuje `pages/projects.md`. `docs/`, `papers/` i `portfolio/` nie są bezpośrednimi źródłami stron. Publikację plików i metadanych autoryzuje się oddzielnie od zaakceptowania kodu. Szczegóły: [Pages](pages.md) i [ADR-0002](adr/0002-publication-boundaries.md).
+**Źródła publicznej strony:** wyłącznie `site/` z `config/pages-policy.json`; generator indeksu zapisuje `site/projects.md`. `docs/`, `manuscripts/` i `portfolio/` nie są bezpośrednimi źródłami stron. Publikację plików i metadanych autoryzuje się oddzielnie od zaakceptowania kodu. Szczegóły: [Pages](pages.md) i [ADR-0002](adr/0002-publication-boundaries.md).
 
 ## Nazewnictwo artykułów i odrębność publikacji Pages
 
