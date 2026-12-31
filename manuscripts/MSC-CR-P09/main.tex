@@ -8,273 +8,167 @@
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}
 \fi
-\usepackage[polish]{babel}
+\usepackage[american]{babel}
 \usepackage{geometry}
 \usepackage{amsmath,amssymb,booktabs}
 \geometry{margin=27mm}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=apa]{biblatex}
-\DeclareLanguageMapping{polish}{american-apa}
+\DeclareLanguageMapping{american}{american-apa}
 \addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
-\title{Porady AI, odpowiedzialność i relacje rówieśnicze}
+\title{AI advice, responsibility and peer relationships}
 \author{Mateusz Pomianek}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Opracowano projekt eksperymentu nad wpływem etykiety źródła porady i ramy odpowiedzialności na ocenę decyzji w fikcyjnych sytuacjach rówieśniczych. W schemacie czynnikowym \(2\times2\) planuje się osiem winiet w czterech wersjach, z równoważeniem przydziału i kolejności. Wynik główny stanowi udział odpowiedzialności przypisanej decydentowi, niezależny od deklarowanego zaufania. Proponowana analiza opiera się na kontrastach interakcyjnych i niepewności na poziomie bloków randomizacji. Przeprowadzono analizę matematyczną i symulację 60 konfiguracji kompletności danych i heterogeniczności. Przy pięcioprocentowej utracie niezależnych odpowiedzi prawdopodobieństwo zachowania pełnego bloku wynosiło 0,194, w porównaniu z 0,950 przy utracie całych bloków. W symulacji selektywna utrata bloków obniżała pokrycie nominalnego przedziału 95\% do 82,4--88,0\%. Estymator wykorzystujący odpowiedzi z niepełnych bloków zachowywał pokrycie 93,8--95,0\% przy 5\% niezależnych braków, lecz także zawodził przy selekcji. Wyznaczono granice wrażliwości kontrastu i warunkowe liczebności. Wyniki dotyczą właściwości procedury, a nie zachowania młodzieży.
+An experiment was designed to examine effects of advice-source labels and responsibility framing on judgments of decisions in fictional peer situations. The factorial \(2\times2\) design includes eight vignettes in four versions with balanced assignment and order. The primary outcome is the share of responsibility attributed to the decision-maker, independent of reported trust. The proposed analysis uses interaction contrasts and uncertainty at the randomization-block level. Mathematical analysis and simulation examined 60 configurations of data completeness and heterogeneity. With five percent independently missing responses, probability of retaining a complete block was 0.194, compared with 0.950 when whole blocks were lost. In simulation, selective block loss reduced nominal 95\% interval coverage to 82.4--88.0\%. An estimator using responses from incomplete blocks maintained coverage of 93.8--95.0\% at 5\% independent missingness but likewise failed under selection. Contrast sensitivity bounds and conditional sample sizes were derived. Findings concern procedural properties rather than adolescent behavior.
 \end{abstract}
-\section{Wprowadzenie}
-Porady generowane przez AI mogą wpływać na ocenę dylematów moralnych \parencite{krugel2023}. Przypisywanie odpowiedzialności po decyzji podjętej na podstawie rady i wybór reakcji wobec decydenta nie są jednak równoważnymi konstruktami \parencite{leib2025}. W odmiennych kontekstach eksperymentalnych analizowano również sprawstwo i odpowiedzialność w warunkach wsparcia AI \parencite{salatino2025}. Badania nad zaufaniem do informacji przekazywanej przez roboty wskazują na znaczenie wieku \parencite{flanagan2024}, a model przetwarzania informacji społecznych u dzieci dostarcza ram rozróżnienia oceny sytuacji i wyboru reakcji \parencite{crick1994}. Żadne z tych ustaleń nie przesądza o kierunku interakcji w neutralnych relacjach rówieśniczych młodzieży.
-\subsection{Etykieta porady a ocena odpowiedzialności}
-W eksperymencie Krügla i współpracowników \parencite{krugel2023} ujawnienie, że porady udzielił chatbot, nie znosiło jego wpływu na osąd moralny. Nie jest to dowód, że młodzież przypisze AI więcej odpowiedzialności za fikcyjną decyzję rówieśniczą. W projektowanym eksperymencie odbiorca ocenia następstwa decyzji bohatera, który zastosował identyczną poradę we wszystkich wersjach danej winiety. Odpowiedzialność przypisywana bohaterowi oraz hipotetyczna reakcja wobec niego są analizowane oddzielnie. Konstrukcja wyodrębnia efekt etykiety i ramy narracji, ale nie porównuje skuteczności różnych doradców.
+\section{Introduction}
+AI-generated advice may influence judgments of moral dilemmas \parencite{krugel2023}. Attribution of responsibility after an advice-informed decision and choosing a response toward the decision-maker are, however, distinct constructs \parencite{leib2025}. Agency and responsibility under AI support have also been examined in different experimental contexts \parencite{salatino2025}. Research on trust in information supplied by robots indicates the importance of age \parencite{flanagan2024}, and a model of social information processing in children provides a framework for distinguishing evaluation of a situation from response selection \parencite{crick1994}. None of these findings determines the direction of interaction in neutral adolescent peer relationships.
+\subsection{Advice label and responsibility attribution}
+In the experiment of Krügel and colleagues \parencite{krugel2023}, disclosing that a chatbot supplied advice did not remove its influence on moral judgment. This does not demonstrate that adolescents will assign more responsibility to AI for a fictional peer decision. In the proposed experiment, the recipient evaluates consequences of a protagonist's decision to follow identical advice in every version of a vignette. Responsibility attributed to the protagonist and the hypothetical response toward them are analyzed separately. The design isolates label and narrative-frame effects rather than comparing effectiveness of different advisors.
 
-\section{Cel i pytania badawcze}
-Celem jest ocena wpływu etykiety źródła identycznej porady (AI lub człowiek) oraz ramy narracji (własna decyzja lub udział doradcy) na przypisywanie odpowiedzialności decydentowi. Hipoteza główna jest dwustronna: interakcja obu czynników różni się od zera. Wybór hipotetycznej reakcji naprawczej i przyjęcie porady stanowią wyniki wtórne. Projekt jest kontekstowym rozszerzeniem badań nad odpowiedzialnością; nie zakłada bezwzględnej nowości ani efektu w rzeczywistych relacjach.
-\section{Materiał i metody}
-Proponowana populacja obejmuje młodzież w wieku 12--17 lat. Osiem fikcyjnych sytuacji obejmuje współpracę, kolejność działań, wybór wspólnej aktywności i drobne nieporozumienia. Każda winieta ma cztery warianty różniące się wyłącznie etykietą źródła porady i ramą narracji, bez zmiany treści rady lub konsekwencji. Uczestnik otrzymuje każdą winietę raz, po dwie w każdej komórce schematu. W bloku czterech niezależnie odpowiadających uczestników każda winieta występuje raz na komórkę. Kolejność winiet i opcji reakcji jest losowa.
-Wynik główny \(Y\) to liczba punktów odpowiedzialności przypisanych decydentowi z puli 10, podzielona przez 10. Pozostałe punkty są przypisywane doradcy. Pomiar dotyczy oceny udziału w następstwach, nie odpowiedzialności prawnej. Osobno koduje się wybór reakcji naprawczej i przyjęcie rady (0/1). Zaufanie wyjściowe jest zmienną eksploracyjną. Sprawdzenia manipulacji następują po pomiarach; nie stanowią kryterium wykluczenia w analizie głównej.
-Przed badaniem należy uzyskać wymagane zgody, przeprowadzić ocenę ekspercką materiałów oraz pilotaż poznawczy. Projekt zakłada dobrowolność, możliwość pominięcia pytania, pseudonimizację, rozdzielenie dokumentacji zgód od danych analitycznych i brak realnych opisów konfliktów. Liczebność próby głównej pozostaje nieustalona do czasu planowania precyzji i zamrożenia protokołu.
-\paragraph{Liczebność planistyczna.} Pilotaż poznawczy 40 osób, po 20 w każdej grupie wieku (pięć pełnych bloków czteroosobowych na grupę). Próba główna: co najmniej 30 kompletnych bloków, docelowa połowa szerokości CI kontrastu 0,10; po uwzględnieniu ryzyka niekompletnych bloków wybrać najmniejszą wystarczającą wielokrotność pięciu bloków (20 uczestników). Kalibracja wariancji blokowej i pokrycia CI przed zamrożeniem; bez uznawania 120 osób za potwierdzone minimum mocy. Zgody pozostają warunkiem.
+\section{Aim and research questions}
+The aim is to evaluate effects of the source label for identical advice (AI or human) and narrative frame (own decision or advisor involvement) on responsibility attribution to the decision-maker. The primary hypothesis is two-sided: the interaction between the factors differs from zero. Choosing a hypothetical restorative response and advice acceptance are secondary outcomes. The project is a contextual extension of responsibility research; it assumes neither absolute novelty nor an effect in actual relationships.
+\section{Materials and methods}
+The proposed population includes adolescents aged 12--17. Eight fictional situations involve collaboration, activity sequencing, selection of a shared activity and minor misunderstandings. Each vignette has four variants that differ solely in advice-source label and narrative frame, without changes in advice content or consequences. Each participant receives every vignette once, two per design cell. In a block of four independently responding participants, every vignette appears once per cell. Vignette and response-option order are randomized.
+Primary outcome \(Y\) is the number of responsibility points attributed to the decision-maker from a pool of 10, divided by 10. Remaining points are allocated to the advisor. The measure concerns attributed involvement in consequences rather than legal liability. Restorative-response choice and advice acceptance (0/1) are coded separately. Baseline trust is exploratory. Manipulation checks follow measurement and do not constitute exclusion criteria in the primary analysis.
+Before the study, obtain required approvals, conduct expert material assessment and cognitive piloting. The design requires voluntary participation, the ability to skip questions, pseudonymization, separation of consent documentation from analytical data, and no descriptions of actual conflicts. Main sample size remains undetermined until precision planning and protocol freezing.
+\paragraph{Planning sample size.} Cognitive pilot of 40 people, 20 per age group (five complete four-person blocks per group). Main sample: at least 30 complete blocks and target contrast CI half-width 0.10; accounting for incomplete-block risk, select the smallest sufficient multiple of five blocks (20 participants). Calibrate block variance and CI coverage before freezing; 120 people are not a confirmed power-based minimum. Approvals remain a prerequisite.
 
-\subsection{Tworzenie i kontrola bodźców}
-W protokole T02 określono cztery warianty każdej z ośmiu fikcyjnych sytuacji (np. przydział zadań przy plakacie lub uzgodnienie godziny spotkania), łącznie 32 warianty. Zmieniają się wyłącznie określenie nadawcy rady i zdanie akcentujące decyzję bohatera lub udział doradcy; zalecenie, zastosowanie się do niego i opis następstw pozostają identyczne. Rama narracyjna nie instruuje respondenta, któremu podmiotowi przydzielić punkty. Rozłożenie etykiet i ram po winietach oddziela kontrasty od cech scenariusza.
+\subsection{Stimulus construction and control}
+The T02 protocol specifies four variants of each of eight fictional situations (e.g., assigning tasks for a poster or arranging a meeting time), totaling 32 variants. Only the identity label of the advice provider and the sentence emphasizing the protagonist's decision or advisor involvement change; the recommendation, adherence and description of consequences remain identical. The narrative frame does not instruct respondents which party to allocate points to. Distribution of labels and frames across vignettes separates contrasts from scenario characteristics.
 
-\section{Plan analizy}
-Niech \(A=1\) oznacza etykietę AI, a \(B=1\) ramę udziału doradcy. Estymand główny to
+\section{Analysis plan}
+Let \(A=1\) denote the AI label and \(B=1\) the advisor-involvement frame. The primary estimand is
 \[
 D=(\mu_{11}-\mu_{10})-(\mu_{01}-\mu_{00}).
 \]
-Kontrast oblicza się dla każdej winiety w kompletnym bloku, uśrednia najpierw względem ośmiu winiet, a następnie względem bloków. Przedział ufności 95\% opiera się na odchyleniu standardowym kontrastów blokowych i przybliżeniu normalnym przy odpowiednio licznych niezależnych blokach. Analiza kompletnych bloków wymaga jawnego raportowania braków i analizy wrażliwości z przypisaniami skrajnymi 0/1. Zaufanie po ekspozycji nie jest zmienną kontrolną. Zależność uczestników w obrębie klasy, jeśli występuje, wymaga uwzględnienia przed zamrożeniem protokołu.
-\section{Techniczna kontrola eksperymentu}
-Kod T02 rozdziela kontrolę kompletności przydziału i strukturę kontrastu. Testy z syntetycznymi odpowiedziami pozwalają sprawdzić, czy porównywane są cztery wersje tych samych winiet i czy niekompletny blok nie jest traktowany jako kompletny. Nie zebrano odpowiedzi na pytania sprawdzające rozpoznanie etykiety i interpretację ramy. Sprawdzeń tych nie interpretuje się jako pomiaru odpowiedzialności ani jako podstawy do wykluczania odpowiedzi tylko dlatego, że nie zgadzają się z hipotezą.
+The contrast is calculated for each vignette within a complete block, averaging first across eight vignettes and then across blocks. The 95\% confidence interval uses standard deviation of block contrasts and a normal approximation with a sufficient number of independent blocks. Complete-block analysis requires explicit reporting of missingness and sensitivity analysis using extreme 0/1 assignments. Post-exposure trust is not a control variable. Dependence among participants within a classroom, if present, must be accounted for before freezing the protocol.
+\section{Technical control of the experiment}
+T02 code separates allocation completeness checks from contrast structure. Tests using synthetic responses verify whether the four versions of identical vignettes are compared and whether incomplete blocks are prevented from being treated as complete. No responses were collected for checks of label recognition or frame interpretation. Such checks are not interpreted as responsibility measures or grounds for excluding responses merely because they disagree with the hypothesis.
 
-
-\section{Analiza kompletności i niepewności}
-\subsection{Utrata danych a liczba niezależnych jednostek}
-Niech \(G\) oznacza liczbę przydzielonych bloków. W bloku cztery osoby
-oceniają po osiem winiet; każda z czterech wersji winiety występuje
-dokładnie raz, a każda osoba odpowiada po dwa razy w każdej komórce.
-Dla obserwacji \(Y_{gij}\) osoby \(i\) i winiety \(j\) zdefiniowano
-\(s_{gij}=1\) przy \(A=B\) oraz \(s_{gij}=-1\) w pozostałych
-komórkach. Kontrast blokowy i kontrast wszystkich przydzielonych bloków mają postać
+\section{Completeness and uncertainty analysis}
+\subsection{Data loss and the number of independent units}
+Let \(G\) denote the number of allocated blocks. In a block of four people, each evaluates eight vignettes; every one of four versions of a vignette occurs exactly once and each person responds twice within every cell. For observation \(Y_{gij}\) of person \(i\) and vignette \(j\), define \(s_{gij}=1\) when \(A=B\) and \(s_{gij}=-1\) in the remaining cells. The block contrast and contrast over all allocated blocks are
 \begin{equation}
  D_g=\frac{1}{8}\sum_{i=1}^{4}\sum_{j=1}^{8}s_{gij}Y_{gij},
  \qquad D_{\mathrm{full}}=\frac{1}{G}\sum_{g=1}^G D_g.
 \end{equation}
-Przy brakach estymator kompletnych bloków uśredniał wyłącznie
-\(K\) dostępnych kontrastów. W modelu addytywnym stałe efekty osoby i winiety znoszą się w kontrastach,
-ponieważ sumy znaków dla każdej osoby i winiety wynoszą zero.
-Nie oznacza to zniesienia indywidualnych interakcji czynników ani
-zależności między blokami. Dwie wartości głównego efektu nie
-wystarczają do oszacowania interakcji.
+Under missingness, the complete-block estimator averages only \(K\) available contrasts. In an additive model, fixed person and vignette effects cancel in the contrasts, because signs sum to zero for every person and vignette.
+This does not imply cancellation of individual factor interactions or dependence across blocks. Two main-effect values do not suffice to estimate the interaction.
 
-Przy prawdopodobieństwie braku pojedynczej odpowiedzi \(q\) i jej niezależności
-od pozostałych 31 odpowiedzi prawdopodobieństwo kompletności bloku
-wynosi \(p_c=(1-q)^{32}\). Jeżeli jednostkami utraty są niezależni
-uczestnicy (całe osiem odpowiedzi) lub bloki, przy tym samym
-marginalnym udziale brakujących wierszy otrzymuje się odpowiednio
-\(p_c=(1-q)^4\) i \(p_c=1-q\). Udział zebranych odpowiedzi nie
-identyfikuje więc liczby kompletnych bloków. Dla niezależnych
-bloków \(K\sim\operatorname{Bin}(G,p_c)\). Porównano liczebność opartą
-na oczekiwanej liczbie 30 kompletnych bloków z najmniejszą
-wielokrotnością pięciu bloków spełniającą
+With missing probability \(q\) for an individual response and independence from the other 31 responses, the block-completeness probability is \(p_c=(1-q)^{32}\). If independent participants (all eight responses) or blocks are the loss units, with the same marginal proportion of missing rows, the respective probabilities are \(p_c=(1-q)^4\) and \(p_c=1-q\). Therefore, the proportion of collected responses does not identify the number of complete blocks. For independent blocks, \(K\sim\operatorname{Bin}(G,p_c)\). Sample size based on an expected count of 30 complete blocks was compared with the smallest multiple of five blocks satisfying
 \begin{equation}
  G_{.90}=\min\left\{G\in 5\mathbb{N}:
  \sum_{k=30}^{G}\binom{G}{k}p_c^k(1-p_c)^{G-k}\geq 0{,}90\right\}.
 \end{equation}
-Próg 0,90 był roboczym kryterium ilustracyjnym, a nie założeniem
-potwierdzonym dla rzeczywistej rekrutacji. W szczególności nie
-zastępował warunku docelowej precyzji \(1{,}96\sigma_D/\sqrt K\leq0{,}10\).
+The 0.90 threshold was a working illustrative criterion rather than a confirmed assumption for actual recruitment. In particular, it does not replace the target precision condition \(1{,}96\sigma_D/\sqrt K\leq0{,}10\).
 
-\subsection{Granice kontrastu przy niepełnych blokach}
-Metody częściowej identyfikacji pozwalają oddzielić wiedzę wynikającą
-z obserwacji od założeń o nieobserwowanych wartościach \parencite{manski2005}.
-Niech \(\mathcal{O}\) będzie zbiorem obserwowanych odpowiedzi, a \(\mathcal{M}\)
-zbiorem wszystkich niezebranych, ustalonym na podstawie rejestru przydziałów,
-włącznie z nieobserwowanymi w całości blokami. Z warunku \(0\leq Y\leq1\)
-wyprowadzono ostre granice kontrastu zrealizowanego w przydzielonych
-blokach:
+\subsection{Contrast bounds for incomplete blocks}
+Partial-identification methods distinguish knowledge deriving from observations from assumptions about unobserved values \parencite{manski2005}.
+Let \(\mathcal{O}\) be the set of observed responses and \(\mathcal{M}\) the set of all missing responses established from the allocation register, including wholly unobserved blocks. From \(0\leq Y\leq1\), sharp bounds for contrasts realized in assigned blocks were derived:
 \begin{align}
  L &= \frac{\sum_{\mathcal O}sY+\sum_{\mathcal M}\min(0,s)}{8G},\\
  U &= \frac{\sum_{\mathcal O}sY+\sum_{\mathcal M}\max(0,s)}{8G}.
 \end{align}
-Szerokość zakresu wynosi dokładnie
-\(U-L=|\mathcal{M}|/(8G)=4q_{\mathrm{obs}}\), gdzie
+The range width is exactly
+\(U-L=|\mathcal{M}|/(8G)=4q_{\mathrm{obs}}\), where
 \(q_{\mathrm{obs}}=|\mathcal M|/(32G)\).
-Jeżeli zebrano 95\% odpowiedzi, szerokość jest równa 0,20,
-niezależnie od tego, czy braki objęły pojedyncze odpowiedzi czy całe bloki.
-Zwiększenie liczebności przy niezmienionym udziale braków nie zawęża
-tego zakresu. Granice dotyczą zrealizowanego kontrastu, nie są
-przedziałem ufności efektu w populacji i nie uwzględniają niepewności
-wynikającej z losowania uczestników. Przedział ufności obliczony
-z kompletnych bloków odnosi się do populacyjnego efektu jedynie
-przy odpowiednich warunkach doboru i niezależności bloków.
+If 95\% of responses are collected, width is 0.20 regardless of whether missingness affects individual responses or whole blocks.
+Increasing sample size at an unchanged missing proportion does not narrow this range. The bounds concern the realized contrast rather than being a population-effect confidence interval and do not account for participant sampling uncertainty. A confidence interval calculated from complete blocks refers to a population effect only under appropriate block selection and independence conditions.
 
-\subsection{Symulacja projektu}
-Wygenerowano odpowiedzi całkowitoliczbowe \(10Y\sim\operatorname{Bin}(10,p)\),
-warunkowo niezależne przy
+\subsection{Design simulation}
+Integer-valued responses \(10Y\sim\operatorname{Bin}(10,p)\) were generated, conditionally independent given
 \[
 p_{gij}=0{,}50+u_{gi}+v_g+w_j-0{,}07B_{gij}
              +(\delta+h_{gi})A_{gij}B_{gij}.
 \]
-Niezależne efekty \(u\) i \(v\) przyjmowały wartości odpowiednio
-\(\pm0{,}10\) i \(\pm0{,}03\) z jednakowym prawdopodobieństwem;
-\(w_j\) przyjmowało osiem równomiernie rozłożonych parami wartości
+Independent effects \(u\) and \(v\) took values \(\pm0{,}10\) and \(\pm0{,}03\), respectively, with equal probability;
+\(w_j\) took eight evenly distributed paired values
 \(\pm0{,}02\), \(\pm0{,}04\), \(\pm0{,}06\), \(\pm0{,}08\).
-Efekt interakcji \(h_{gi}\) przyjmował wartość zero lub symetrycznie
-\(\pm0{,}15\); analizowano \(\delta\in\{0;0{,}12\}\). Na podstawie
-konstrukcji modelu oczekiwany pełny kontrast wynosił \(\delta\).
-Wszystkie prawdopodobieństwa były z przedziału \([0,1]\), bez
-obcinania. Rozkład dwumianowy był przykładowym generatorem
-ograniczonych ocen, a nie zweryfikowanym modelem odpowiedzi psychologicznych.
+Interaction effect \(h_{gi}\) was zero or symmetrically
+\(\pm0{,}15\); \(\delta\in\{0;0{,}12\}\) was examined. By model construction, the expected full contrast was \(\delta\).
+All probabilities lay within \([0,1]\) without clipping.
+The binomial distribution was an illustrative generator of bounded ratings rather than a verified model of psychological responses.
 
-Wykorzystano przydziały z istniejącego generatora T02 (ziarno 909),
-z 30, 40 i 60 blokami. Dla każdej z 12 kombinacji liczebności,
-wartości \(\delta\) i zmienności indywidualnej wygenerowano
-2000 niezależnych syntetycznych prób; te same odpowiedzi wykorzystano
-w pięciu wariantach braków: brak utraty, niezależna utrata 1\% i 5\%
-wierszy, utrata 5\% całych bloków oraz selektywne pomijanie całych
-bloków z prawdopodobieństwem 0,30, gdy \(D_g>\delta\), lub 0,02
-w przeciwnym razie. Ostatni wariant był celowym testem naruszenia
-założenia o losowości braków, nie oszacowaniem ryzyka w badaniu.
-Łącznie obliczono 120\,000 powtórzeń wariantów analizy, opartych
-na 24\,000 niezależnie wygenerowanych próbach; pięciu wariantów
-każdej próby nie traktowano jako niezależnych. Kod używał NumPy 2.3.5,
-ziarna bazowego 20261222 i osobnych deterministycznych strumieni
-dla 12 kombinacji. Przed obliczeniami porównano wektorowy estymator
-i granice z istniejącymi funkcjami T02. W każdej konfiguracji
-raportowano średnią liczbę kompletnych bloków, częstość uzyskania
-co najmniej 30, obciążenie oraz pokrycie nominalnego przedziału 95\%
-w powtórzeniach z co najmniej dwoma blokami. Przy 2000 powtórzeniach
-maksymalny błąd standardowy Monte Carlo estymowanej proporcji
-wynosi około 0,011 (w podzbiorach poprawnych powtórzeń jest zbliżony). W obu metodach zastosowano ten sam kwantyl normalny; liczba powtórzeń poprawnych i współdzielone maski pozwalały rozdzielić niewykonalność estymacji od pokrycia warunkowego.
+Assignments from the existing T02 generator (seed 909) were used with 30, 40 and 60 blocks. For each of 12 combinations of sample size, \(\delta\) and individual variation, 2000 independent synthetic samples were generated. Identical responses were used across five missingness variants: no loss, independent loss of 1\% and 5\% of rows, loss of 5\% of whole blocks, and selective omission of whole blocks with probability 0.30 when \(D_g>\delta\), or 0.02 otherwise. The last variant intentionally violated the random-missingness assumption rather than estimating study risk.
+In total, 120\,000 analysis-variant replications were calculated based on 24\,000 independently generated samples; five variants of each sample were not treated as independent.
+The code used NumPy 2.3.5, base seed 20261222 and separate deterministic streams for 12 combinations. Before computations, the vectorized estimator and bounds were compared with existing T02 functions. Each configuration reported mean complete-block count, frequency of obtaining at least 30, bias and nominal 95\% interval coverage in replications with at least two blocks. At 2000 replications, maximum Monte Carlo standard error of an estimated proportion is approximately 0.011 (similar in subsets of valid replications). Both methods used the same normal quantile; recording valid-replication counts and sharing masks separated estimation infeasibility from conditional coverage.
 
-\subsection{Estymator wykorzystujący częściowe bloki}
-Jako prostą metodę porównawczą zastosowano różnicę różnic
-czterech średnich dostępnych odpowiedzi. Dla każdej komórki
-\(c\) zdefiniowano \(n_{gc}\) jako liczbę dostępnych ocen w bloku
-\(g\), a \(S_{gc}\) jako ich sumę. Przy co najmniej jednej
-obserwacji w każdej komórce
+\subsection{Estimator using partial blocks}
+As a simple comparator, use the difference-in-differences of four means of available responses. For each cell
+\(c\), define \(n_{gc}\) as number of available ratings in block
+\(g\) and \(S_{gc}\) as their sum. With at least one observation in every cell,
 \[
 \widetilde\mu_c=\frac{\sum_g S_{gc}}{\sum_g n_{gc}},
 \qquad \widetilde D=\sum_c s_c\widetilde\mu_c.
 \]
-Przez liniaryzację ilorazów uzyskano blokowy wkład do
-wariancji:
+Ratio linearization gives the block contribution to variance:
 \[
 \psi_g=\sum_c s_c\frac{S_{gc}-n_{gc}\widetilde\mu_c}{\bar n_c},
 \qquad
 \widehat{\mathrm{SE}}(\widetilde D)
 =\frac{\mathrm{SD}_g(\psi_g)}{\sqrt G},
 \]
-gdzie \(\bar n_c=G^{-1}\sum_g n_{gc}\). W przypadku pełnych
-danych \(n_{gc}=8\); estymator i błąd standardowy redukują się
-do odpowiedników opartych na równoważonych kontrastach blokowych.
-Przy braku warunków identyfikacji kontrastu populacyjnego
-(np. utracie zależnej od wartości odpowiedzi) średnie dostępnych
-odpowiedzi mogą być obciążone. Niezależność bloków pozostaje
-założeniem. Metoda nadal nie zastępuje walidacji psychometrycznej
-ani oceny mechanizmu braków. Porównanie ma charakter metodologiczny:
-nie zmieniono prospektywnego protokołu głównego.
+where \(\bar n_c=G^{-1}\sum_g n_{gc}\). With complete data,
+\(n_{gc}=8\); the estimator and standard error reduce to their counterparts based on balanced block contrasts. When conditions identifying the population contrast do not hold (e.g., loss depending on response values), means of available responses may be biased. Block independence remains an assumption. The method still does not replace psychometric validation or evaluation of the missingness mechanism. The comparison is methodological: the main prospective protocol was not changed.
 
-\section{Wyniki analizy metodologicznej}
+\section{Methodological analysis results}
 \begin{table}[htbp]
 \centering
-\caption{Plan uzyskania co najmniej 30 kompletnych bloków z prawdopodobieństwem co najmniej 0,90. Wartości warunkowe wobec mechanizmu utraty; nie są ustaloną liczebnością badania.}
+\caption{Planning to obtain at least 30 complete blocks with probability at least 0.90. Values are conditional on the loss mechanism and do not establish study sample size.}
 \label{tab:recruitment}
 \begin{tabular}{lrrrr}
 \toprule
-Mechanizm & \(q\) & \(p_c\) & \(N_E\) & \(N_{.90}\)\\
+Mechanism & \(q\) & \(p_c\) & \(N_E\) & \(N_{.90}\)\\
 \midrule
-Wiersze & 0,01 & 0,725 & 180 & 200\\
-Osoby & 0,01 & 0,961 & 140 & 140\\
-Bloki & 0,01 & 0,990 & 140 & 140\\
-Wiersze & 0,05 & 0,194 & 620 & 760\\
-Osoby & 0,05 & 0,815 & 160 & 180\\
-Bloki & 0,05 & 0,950 & 140 & 140\\
-Wiersze & 0,10 & 0,034 & 3500 & 4320\\
-Osoby & 0,10 & 0,656 & 200 & 220\\
-Bloki & 0,10 & 0,900 & 140 & 160\\
+Rows & 0.01 & 0.725 & 180 & 200\\
+People & 0.01 & 0.961 & 140 & 140\\
+Blocks & 0.01 & 0.990 & 140 & 140\\
+Rows & 0.05 & 0.194 & 620 & 760\\
+People & 0.05 & 0.815 & 160 & 180\\
+Blocks & 0.05 & 0.950 & 140 & 140\\
+Rows & 0.10 & 0.034 & 3500 & 4320\\
+People & 0.10 & 0.656 & 200 & 220\\
+Blocks & 0.10 & 0.900 & 140 & 160\\
 \bottomrule
 \end{tabular}
-\par\smallskip\small \(N_E\): plan według wartości oczekiwanej;
-\(N_{.90}\): plan z uwzględnieniem prawdopodobieństwa retencji.
+\par\smallskip\small \(N_E\): plan based on expectation;
+\(N_{.90}\): plan accounting for retention probability.
 \end{table}
-W tabeli~\ref{tab:recruitment} zestawiono liczebności dla trzech
-struktur braków. Przy 5\% niezależnie brakujących odpowiedzi
-uzyskanie 30 pełnych bloków z prawdopodobieństwem co najmniej 0,90
-wymagało 760 osób, wobec 140 w przypadku utraty całych bloków.
-Dla planu opartego wyłącznie na oczekiwanej liczbie pełnych bloków
-(620 osób) w pierwszym przypadku prawdopodobieństwo uzyskania
-tej liczby wynosiło 0,534. Nie stanowi to zalecenia zwiększenia próby
-do 760; wskazuje, że założenie o małej utracie odpowiedzi nie
-uzasadnia pomijania niekompletnych bloków bez oceny wykonalności.
+Table~\ref{tab:recruitment} compares sample sizes for three missingness structures. With 5\% independently missing responses, obtaining 30 complete blocks with probability at least 0.90 required 760 people, compared with 140 under whole-block loss. For a plan based solely on expected complete-block count (620 people) in the first case, probability of achieving that count was 0.534. This is not a recommendation to increase the sample to 760; it shows that assuming little response loss does not justify discarding incomplete blocks without feasibility assessment.
 
 \begin{table}[htbp]
 \centering
-\caption{Symulacja 40 bloków, \(\delta=0{,}12\), \(h=\pm0{,}15\).
-Pokrycie i średni półprzedział CI dla kompletnych (K) oraz dostępnych (D) odpowiedzi. K wymagało co najmniej dwóch pełnych bloków.}
+\caption{Simulation of 40 blocks, \(\delta=0{,}12\), \(h=\pm0{,}15\).
+Coverage and mean CI half-width for complete (K) and available (D) responses. K required at least two complete blocks.}
 \label{tab:sim}
 \begin{tabular}{lrrrrrr}
 \toprule
-Braki & \(\bar K\) & Pokr. K & Pokr. D & CI K & CI D & \(U-L\)\\
+Missingness & \(\bar K\) & Cov. K & Cov. D & CI K & CI D & \(U-L\)\\
 \midrule
-Brak & 40,00 & 0,945 & 0,945 & 0,040 & 0,040 & 0,000\\
-1\% wierszy & 29,02 & 0,944 & 0,939 & 0,047 & 0,041 & 0,040\\
-5\% wierszy & 7,88 & 0,898 & 0,941 & 0,092 & 0,042 & 0,199\\
-5\% bloków & 37,95 & 0,942 & 0,941 & 0,041 & 0,041 & 0,205\\
-Selekcja & 33,48 & 0,863 & 0,862 & 0,044 & 0,044 & 0,652\\
+None & 40.00 & 0.945 & 0.945 & 0.040 & 0.040 & 0.000\\
+1\% rows & 29.02 & 0.944 & 0.939 & 0.047 & 0.041 & 0.040\\
+5\% rows & 7.88 & 0.898 & 0.941 & 0.092 & 0.042 & 0.199\\
+5\% blocks & 37.95 & 0.942 & 0.941 & 0.041 & 0.041 & 0.205\\
+Selection & 33.48 & 0.863 & 0.862 & 0.044 & 0.044 & 0.652\\
 \bottomrule
 \end{tabular}
 \end{table}
-Przy braku utraty pokrycie w 12 konfiguracjach mieściło się
-w zakresie 0,935--0,952. Utrata 5\% niezależnych wierszy
-obniżyła pokrycie do 0,857--0,934; w niektórych powtórzeniach
-pozostało mniej niż dwa bloki niezbędne do estymacji
-wariancji (minimum 1973 z 2000 powtórzeń spełniało warunek dwóch
-bloków). Przy utracie całych bloków w sposób zależny od wyniku
-pokrycie wyniosło 0,824--0,880, mimo że średnia proporcja
-kompletnych bloków była większa niż w przypadku utraty 5\% wierszy.
-W tabeli~\ref{tab:sim} pokazano, że podobna dostępność wierszy
-przy dwóch losowych mechanizmach nie zapewniała podobnej
-precyzji estymatora. W warunkach utraty 5\% niezależnych wierszy
-metoda dostępnych odpowiedzi osiągnęła pokrycie 0,938--0,950 we
-wszystkich 12 konfiguracjach, a w przykładzie z tabeli jej średni
-półprzedział wyniósł 0,042 zamiast 0,092. Nie stwierdzono poprawy
-przy selektywnych brakach bloków: pokrycie alternatywy wyniosło
-0,822--0,877, zaś obciążenie w pokazanym przykładzie wyniosło
--0,017 w obu metodach. Wynik ten odróżnia stratę informacji od
-selekcji zależnej od wyniku. We wszystkich 120\,000 powtórzeniach
-granice \([L,U]\) zawierały pełny zrealizowany kontrast; jest to
-kontrola poprawności obliczeń, nie dowód 100-procentowego
-pokrycia efektu populacyjnego.
+Without loss, coverage across 12 configurations ranged from 0.935--0.952. Loss of 5\% of independent rows reduced coverage to 0.857--0.934; in some replications fewer than the two blocks needed to estimate variance remained (at least 1973 of 2000 replications met the two-block condition). Under outcome-dependent whole-block loss, coverage was 0.824--0.880 despite a higher average proportion of complete blocks than under loss of 5\% of rows. Table~\ref{tab:sim} shows that similar row availability under two random mechanisms did not guarantee comparable estimator precision. With 5\% independent row loss, the available-response method achieved coverage 0.938--0.950 in all 12 configurations; in the table example, mean half-width was 0.042 rather than 0.092. No improvement occurred under selective block missingness: coverage for the alternative was 0.822--0.877, and bias in the example was -0.017 for both methods. This result distinguishes information loss from outcome-dependent selection. Across all 120\,000 replications, bounds \([L,U]\) contained the full realized contrast; this validates computation rather than demonstrating 100 percent coverage of the population effect.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Zasadniczym wynikiem analizy była różnica między kompletnością
-odpowiedzi i kompletnością jednostek wnioskowania oraz między
-niepewnością próbkowania a nieidentyfikowalnością wynikającą
-z braków. Przed rozpoczęciem badania należy na podstawie pilotażu
-ocenić wzorce utraty, a nie tylko odsetek odpowiedzi. Jeżeli
-docelowa liczba kompletnych bloków okaże się niewykonalna przy
-niewielkiej próbie, rozsądnym rozwiązaniem jest dalsza kwalifikacja prostego estymatora
-wykorzystującego częściowe bloki przed zamrożeniem planu, zamiast
-arbitralnego zwiększania rekrutacji lub wymuszania odpowiedzi.
-Zaobserwowana poprawa przy niezależnych brakach uzasadnia
-rozważenie tej metody, lecz nie kwalifikuje jej przy dowolnym
-mechanizmie utraty danych.
-W przypadku braków zależnych od nieobserwowanej odpowiedzi
-samo modelowanie nie identyfikuje efektu. Wysoka kompletność
-bloków nie wyklucza selekcji, a wąski przedział ufności
-nie stanowi zabezpieczenia przed obciążeniem. Model nie
-uwzględniał klas szkolnych, porządku pytań, efektów uczenia się
-ani rzeczywistej struktury rozkładu odpowiedzialności.
+A central finding was the distinction between response completeness and completeness of inference units, and between sampling uncertainty and nonidentifiability due to missingness. Before beginning the study, assess patterns of loss using the pilot rather than response rate alone. If target complete-block count proves infeasible with a small sample, further qualifying the simple partial-block estimator before freezing the plan is reasonable rather than arbitrarily increasing recruitment or forcing responses.
+Improvement observed under independent missingness supports considering this method but does not qualify it for arbitrary loss mechanisms.
+When missingness depends on unobserved responses, modeling alone does not identify the effect. High block completeness does not rule out selection, and a narrow confidence interval does not safeguard against bias. The model did not include classrooms, question order, learning effects or the actual distribution structure of responsibility.
 
-Jeżeli efekt ramy pojawi się przy obu etykietach doradcy, można mówić o reakcji na sposób przedstawienia decyzji, bez przypisywania jej swoistości dla AI. Jeżeli różnica wystąpi tylko przy jednej etykiecie, interpretacja wymaga sprawdzenia kontrastu interakcji, a nie zestawienia samej istotności z dwóch osobnych testów. Wynik będzie dotyczył sądów o opisanym przypadku, nie rzeczywistego przekazywania odpowiedzialności przy wspólnej pracy.
-Etykieta źródła pozwala badać atrybucję, lecz nie jakość rzeczywistych porad AI. Wybory są hipotetyczne, a wnioskowanie jest ograniczone do zdefiniowanych winiet i zweryfikowanej populacji. Możliwe efekty kolejności, społecznej aprobaty i selekcji kompletnych bloków wymagają kontroli w protokole. Brak danych nie pozwala wnioskować o wielkości lub kierunku efektu.
-\section{Wnioski}
-Zdefiniowano projekt eksperymentalny i estymand pozwalający odróżnić przypisywanie odpowiedzialności od zaufania i deklarowanej reakcji społecznej. Analiza wykazała, że sposób rozmieszczenia braków stanowi warunek wykonalności próby, a pełne bloki nie chronią przed selekcją. Obok precyzji należy raportować granice wrażliwości kontrastu. Rozstrzygnięcie hipotezy psychologicznej wymaga niezależnych danych empirycznych.
-\printbibliography[title={Bibliografia}]
+If a frame effect occurs under both advisor labels, one may describe response to presentation of a decision without attributing AI specificity. If a difference occurs under just one label, interpretation requires checking the interaction contrast rather than juxtaposing significance from two separate tests. The result will concern judgments of a described case rather than actual transfer of responsibility during collaboration.
+The source label permits studying attribution but not quality of actual AI advice. Choices are hypothetical and inference is restricted to defined vignettes and a verified population. Possible order, social desirability and complete-block selection effects require protocol control. Absence of data precludes conclusions about effect magnitude or direction.
+\section{Conclusions}
+An experimental design and estimand were defined to distinguish responsibility attribution from trust and reported social response. Analysis showed that distribution of missingness is a determinant of sample feasibility and complete blocks do not protect against selection. Contrast sensitivity bounds should be reported alongside precision. Resolving the psychological hypothesis requires independent empirical data.
+\printbibliography[title={References}]
 \end{document}
