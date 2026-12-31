@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -15,11 +15,11 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Selektor jakości gaze przy zmianie telefonu i warunków}
+\title{Gaze quality selection across changes in phones and recording conditions}
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.1.0 | 22 grudnia 2026}
+\date{Scientific draft, version 1.1.0 | 22 December 2026}
 
 \begin{document}
 
@@ -27,92 +27,92 @@
 
 \begin{abstract}
 
-Jakość estymacji kierunku spojrzenia zależy od warunków rejestracji, a wskaźnik pewności modelu nie musi zachowywać znaczenia po zmianie urządzenia. Zaproponowano porównanie selektora opartego na pewności bazowej z regularyzowanym modelem wykorzystującym także cechy obrazu i geometrii twarzy. Miara główna to międzyosobnicza różnica ryzyka błędu kątowego przekraczającego $3^\circ$ przy pokryciu 0,70 na odłożonym telefonie. Oddzielono ranking retrospektywny, kalibrację prawdopodobieństwa i ocenę progu operacyjnego, uwzględniając dostępność oraz niepewność odniesienia. Projekt ma charakter prospektywny.
+Gaze-direction estimation quality depends on recording conditions, and a model confidence score need not retain its meaning after a device change. A comparison was proposed between a selector based on baseline confidence and a regularized model additionally using image and facial geometry features. The primary measure is the between-person average difference in the risk of angular error exceeding $3^\circ$ at coverage 0.70 on a held-out phone. Retrospective ranking, probability calibration and operational-threshold evaluation were separated, accounting for reference availability and uncertainty. The project is prospective.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Estymacja spojrzenia z kamer urządzeń mobilnych jest wykonalna w warunkach opisanych przez Krafkę et al. (2016). Kalibracja prawdopodobieństwa wymaga niezależnych danych i jawnej definicji trafności (Guo et al., 2017).
+Gaze estimation from mobile-device cameras is feasible under the conditions described by Krafka et al. (2016). Probability calibration requires independent data and an explicit accuracy definition (Guo et al., 2017).
 
-Krafka i współautorzy (2016) pokazali, że sygnał spojrzenia można oszacować z obrazu kamery konsumenckiej. Nie wynika z tego, że pewność zwracana przez estymator jest prawdopodobieństwem trafnego pomiaru. Guo i współautorzy (2017) analizują rozbieżność między zadeklarowaną pewnością a częstością trafnych predykcji. W P02 rozróżnienie to prowadzi do dwóch ocen: czy selektor właściwie porządkuje klatki według ryzyka oraz czy wartość jego oceny ma interpretację probabilistyczną.
+Krafka and colleagues (2016) showed that gaze can be estimated from consumer-camera images. This does not imply that the confidence returned by an estimator is the probability of an accurate measurement. Guo and colleagues (2017) analyzed the discrepancy between reported confidence and the frequency of correct predictions. In P02, this distinction gives rise to two evaluations: whether the selector correctly ranks frames by risk, and whether its score has a probabilistic interpretation.
 
-\subsection{Selekcja a kalibracja pomiaru}
-W modelu estymującym współrzędne nawet niewielki błąd powtarzalny może prowadzić do nieprawidłowej decyzji. Zhang i współautorzy (2015) ocenili zależność między właściwościami obrazu, pozą głowy i generalizacją między zbiorami danych. Selektywne przewidywanie formalizuje możliwość niewydania odpowiedzi przy nieakceptowalnym ryzyku (Geifman i El-Yaniv, 2019). W badaniu Zheng i współautorów (2026) problem kalibracji rozkładu predykcyjnego kierunku spojrzenia analizowano również przy zmianie domeny. P02 nie zakłada nowości samej kalibracji. Wkład stanowi porównanie prostych selektorów dla tego samego, zamrożonego estymatora Android, bez etykiet z docelowego urządzenia, z jawnym rozróżnieniem rankingu, kalibracji, dostępności technicznej i progu pracy. P01 dotyczy dokładności położenia i powtarzalności, P03 decyzji o regionie, a P02 ryzyka warunkowego odrzucenia próbek. Wyniki tych prac nie są wymienne.
+\subsection{Selection and measurement calibration}
+In a model estimating coordinates, even a small systematic error may result in an incorrect decision. Zhang and colleagues (2015) assessed associations between image characteristics, head pose and cross-dataset generalization. Selective prediction formalizes the possibility of abstaining when risk is unacceptable (Geifman and El-Yaniv, 2019). Zheng and colleagues (2026) also analyzed calibration of gaze-direction predictive distributions under domain shift. P02 does not presume novelty of calibration itself. Its contribution is a comparison of simple selectors for the same frozen Android estimator, without labels from the target device, explicitly separating ranking, calibration, technical availability and the operational threshold. P01 concerns positional accuracy and repeatability, P03 region decisions, and P02 risk conditional on sample rejection. Results of these studies are not interchangeable.
 
-\section{Cel i pytania badawcze}
+\section{Aim and research questions}
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+The working hypotheses require approval before formal verification begins.
 
-\paragraph{H1.} Przy porównywalnym pokryciu wynoszącym 70 procent selektor oparty na jakości obrazu i geometrii twarzy osiągnie niższy odsetek błędnych zaakceptowanych pomiarów niż selektor oparty wyłącznie na pewności modelu bazowego.
+\paragraph{H1.} At comparable coverage of 70 percent, the selector based on image quality and facial geometry will achieve a lower proportion of erroneous accepted measurements than a selector based solely on baseline model confidence.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Pierwszorzędowy wskaźnik: różnica ryzyka błędu wśród zachowanych klatek przy wspólnym pokryciu.
+Primary outcome: difference in error risk among retained frames at common coverage.
 
-Trafność oznacza błąd kątowy nie większy niż 3 stopnie względem referencji, a pokrycie oznacza udział zachowanych klatek. Operacyjny próg ustali walidacja rozwojowa, a analiza krzywej ryzyko–pokrycie wykorzysta osobny telefon i nowych użytkowników. Wynik Briera opisze kalibrację.
+Accuracy denotes an angular error of no more than 3 degrees against the reference, while coverage denotes the proportion of retained frames. Development validation will determine the operational threshold; risk--coverage curve analysis will use a separate phone and new users. The Brier score will describe calibration.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Ethical requirements, consent procedures and data protection must be approved before research involving humans.
 
-\subsection{Uzasadnienie operacjonalizacji}
-Porównanie selektorów opiera się na tej samej puli klatek spełniających reguły kwalifikacji. Przy wspólnym pokryciu selektory mogą zatrzymać inne klatki. Różnicę ryzyka interpretuje się wówczas jako różnicę w składzie zaakceptowanych zbiorów, a nie jako różnicę w liczbie zwracanych oszacowań. Ocena trafności wymaga zsynchronizowanej informacji referencyjnej; sama ocena obrazu lub obecność twarzy nie stanowią etykiety błędu.
+\subsection{Rationale for operationalization}
+Selectors are compared using the same pool of frames that meet eligibility rules. At common coverage, different frames may be retained by each selector. The difference in risk is then interpreted as a difference in the composition of accepted sets rather than in the number of returned estimates. Accuracy evaluation requires synchronized reference information; image quality ratings or face presence alone do not provide error labels.
 
-\subsection{Model metrologiczny i selektory}
-Niech $i$ oznacza osobę, $d$ urządzenie, $w$ warunek i $t$ zaplanowany moment pomiaru. Niech $\hat{\mathbf g}$ będzie jednostkowym wektorem oszacowania, a $\mathbf g_r$ zsynchronizowanym wektorem referencyjnym w tym samym układzie. Miara niezgodności to
+\subsection{Metrological model and selectors}
+Let $i$ denote person, $d$ device, $w$ condition and $t$ a scheduled measurement moment. Let $\hat{\mathbf g}$ be the estimated unit vector and $\mathbf g_r$ the synchronized reference vector in the same coordinate system. The discrepancy measure is
 \[
  e_{idwt}=\frac{180}{\pi}\operatorname{atan2}
  \left(\|\hat{\mathbf g}\times\mathbf g_r\|,\hat{\mathbf g}\cdot\mathbf g_r\right),
  \quad Y_{idwt}=\mathbb{1}\{e_{idwt}\leq3^\circ\}.
 \]
-Wskaźnik $Y$ opisuje zgodność z referencją, a nie bezbłędnie poznaną rzeczywistą oś wzroku. Kwalifikacja wymaga pomiaru składowych błędu odniesienia, rejestracji czasu i transformacji współrzędnych. W przybliżeniu niewielkie niedopasowanie czasu $\delta t$ może dać odchylenie $\|\dot{\mathbf g}\|\lvert\delta t\rvert$ radianów. Dlatego nie wolno dopasowywać czasu do minimalizacji chwilowego błędu na zbiorze testowym. W analizie wrażliwości ponawia się klasyfikację przy perturbacjach kalibracji i synchronizacji w granicach udokumentowanej niepewności.
+Indicator $Y$ describes agreement with the reference, not an actual gaze axis known without error. Qualification requires measurement of reference-error components, capture of timing and coordinate transformations. Approximately, slight time misalignment $\delta t$ may produce a deviation of $\|\dot{\mathbf g}\|\lvert\delta t\rvert$ radians. Time must therefore not be fitted to minimize instantaneous error in the test set. In sensitivity analysis, classification is repeated under perturbations of calibration and synchronization within documented uncertainty bounds.
 
-Selektor B korzysta tylko z bazowej pewności $s$. Selektor Q wykorzystuje $s$ oraz wektor cech $\mathbf x$: ostrość standaryzowanego wycinka oka, odsetek nasyconych pikseli, względną wielkość obszaru oczu, ocenę pozy głowy i widoczności punktów charakterystycznych. Definicje i znaki cech zostaną ustalone w kwalifikacji. Obie metody mają dostęp wyłącznie do informacji znanej w chwili decyzji. Model Q ma postać
+Selector B uses only baseline confidence $s$. Selector Q uses $s$ and feature vector $\mathbf x$: sharpness of the standardized eye crop, proportion of saturated pixels, relative eye-region size, head-pose estimate and landmark visibility. Feature definitions and signs will be established during qualification. Both methods have access solely to information known at decision time. Model Q has the form
 \[
  q_Q=\operatorname{logit}^{-1}(\beta_0+\beta_s s+\boldsymbol\beta^\top\mathbf x).
 \]
-Dla porównania probabilistycznego dodatkowo dopasowuje się $q_B=\operatorname{logit}^{-1}(a+bs)$ z ograniczeniem $b\geq0$. Regularyzacja L2, standaryzacja i ewentualne wskaźniki braków cech wymagają ustalenia w treningu, bez korzystania z telefonu testowego. Główny ranking B pozostaje rankingiem surowej pewności. Estymator kierunku jest identyczny dla obu metod; dopasowanie selektora nie może zmieniać współrzędnych spojrzenia.
+For probabilistic comparison, $q_B=\operatorname{logit}^{-1}(a+bs)$ is additionally fitted with constraint $b\geq0$. L2 regularization, standardization and any feature-missingness indicators must be established in training without using the test phone. The primary B ranking remains raw-confidence ranking. The direction estimator is identical for both methods; fitting the selector must not change gaze coordinates.
 
-\subsection{Projekt pomiaru i kwalifikacja}
-Ocenę planuje się dla dorosłych użytkowników, z oddzielną grupą rozwojową i testową. Telefon rozwojowy ma służyć do dopasowania, drugi do głównego testu u nowych osób. Te same osoby testowe mogą wykonać oba urządzenia w zrównoważonej kolejności, przy warunkach bazowych oraz osobnych zmianach oświetlenia i pozy głowy; porównanie na telefonie rozwojowym pozostaje drugorzędowe. Kandydacki plan obejmuje pilot 20 osób i przynajmniej dwa rozłączne bloki warunków na urządzenie, niezależne od właściwej próby. Przed zamrożeniem wymagane są sprawdzenia powtarzalności pomiaru natężenia światła, synchronizacji, kalibracji geometrycznej i dostępności cech. Zależność od P01 i praw do danych pozostaje warunkiem przejścia dalej.
+\subsection{Measurement design and qualification}
+The evaluation is planned for adult users with separate development and test groups. A development phone is used for fitting, and a second phone for the main test in new individuals. The same test participants can use both devices in balanced order under baseline conditions and separate changes in illumination and head pose; comparison on the development phone remains secondary. The candidate plan includes a pilot of 20 people and at least two separate blocks of conditions per device, independent of the main sample. Before freezing, repeatability of illuminance measurement, synchronization, geometric calibration and feature availability must be checked. Dependence on P01 and data rights remains a prerequisite for proceeding.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+The estimand, quality assessment rules and handling of missing observations will be frozen before outcome data are accessed. The report will include an estimate of the primary contrast with an uncertainty interval and complete denominators. If secondary hypotheses are specified, multiplicity control should be established before analysis.
 
-\subsection{Decyzja projektowa}
-Przyjęto dwa odrębne cele: porównanie selektorów na krzywej ryzyko–pokrycie w punkcie 0,70 oraz przyszłą regułę wdrożeniową z progiem zamrożonym na danych rozwojowych. W głównej analizie retrospektywny ranking wyników jakości na wspólnych kwalifikowanych klatkach testowych określa 70 procent pokrycia (reguła remisów z góry, bez dostępu do błędu referencyjnego); nie przedstawia się tego jako progu działającego online. Błąd to ponad 3 stopnie względem niezależnego zsynchronizowanego odniesienia. Niedostępne wyniki i brak referencji raportować osobno, również względem wszystkich zaplanowanych klatek. Porównać prostą regułę pewności i regularyzowaną regresję logistyczną przewidującą poprawność z cech obrazu, geometrii oraz pewności bazowej, na tych samych danych. Oddzielić osoby i urządzenie testowe, bootstrap bloków osób, ryzyko i pokrycie per osoba; bez strojenia po teście. Stały próg rozwojowy ocenić na urządzeniu testowym przy rzeczywiście uzyskanym pokryciu. Zachować HOLD do kwalifikacji P01 i praw do danych.
+\subsection{Design decision}
+Two separate objectives were adopted: comparing selectors on the risk--coverage curve at 0.70 and a future deployment rule with a threshold frozen on development data. In the primary analysis, retrospective ranking of quality scores within common eligible test frames defines 70 percent coverage (prespecified tie handling without access to reference error); this is not presented as an operating online threshold. An error is a discrepancy exceeding 3 degrees from an independent synchronized reference. Missing estimates and unavailable references should be reported separately, including relative to all scheduled frames. Compare a simple confidence rule and regularized logistic regression predicting accuracy using image, geometry and baseline-confidence features, on the same data. Separate test individuals and device, bootstrap whole participant blocks, assess risk and coverage per individual, and do not tune after testing. Evaluate the fixed development threshold on the test device at actual achieved coverage. HOLD remains until P01 and data rights are qualified.
 
-\subsection{Zakres planowanej weryfikacji}
-Retrospektywne porównanie przy zadanym pokryciu nie zastępuje walidacji wdrożeniowej. W porównaniu rankingowym wyznacza się zbiory o tej samej względnej liczebności, nie używając referencyjnej etykiety do ich wyboru. W ocenie wdrożeniowej wcześniejszy próg zostaje zastosowany bez ponownego dopasowania, dlatego uzyskane pokrycie może być inne. Wyniku Briera nie interpretuje się jako dowodu jakości tego progu, ponieważ dotyczy zgodności prognoz prawdopodobieństwa z obserwacjami.
+\subsection{Scope of planned verification}
+Retrospective comparison at specified coverage does not substitute for deployment validation. Ranking-based comparison selects sets of equal relative sizes without using reference labels to choose them. In deployment assessment, the previously determined threshold is applied without refitting, so achieved coverage may differ. The Brier score is not interpreted as evidence of threshold quality, because it concerns agreement between probability predictions and observations.
 
-\subsection{Estymand, dostępność i niepewność}
-Niech $T_i$ oznacza liczbę zaplanowanych momentów na telefonie testowym, a $M_i$ wspólną liczbę momentów z ważną referencją i dostępnymi oboma wynikami jakości oraz oszacowaniem. Warunki otrzymują równe wagi projektowe przez identyczny harmonogram. Dla każdej osoby i selektora $j$ wyznacza się zbiór $A_{ij}$ z najwyższymi ocenami w liczbie $k_i=\lceil 0{,}70 M_i\rceil$; remisy rozstrzyga uprzednio ustalony porządek identyfikatorów pomiaru. Osoby z $M_i=0$ pozostają w analizie dostępności. Ryzyko i kontrast to
+\subsection{Estimand, availability and uncertainty}
+Let $T_i$ denote the number of scheduled moments on the test phone, and $M_i$ the common number of moments with valid reference, both quality scores and an estimate available. Conditions receive equal design weights through an identical schedule. For each person and selector $j$, the set $A_{ij}$ contains the highest scores, with size $k_i=\lceil 0{,}70 M_i\rceil$; ties are broken using the prespecified order of measurement identifiers. Individuals with $M_i=0$ remain in the availability analysis. Risk and contrast are
 \[
  R_{ij}=\frac1{k_i}\sum_{t\in A_{ij}}(1-Y_{it}),\qquad
  \Delta=\frac1{n_+}\sum_{i:M_i>0}(R_{iB}-R_{iQ}).
 \]
-Dodatnia wartość $\Delta$ odpowiada H1. Pokrycie warunkowe wynosi $k_i/M_i$, zaś odsetek faktycznie zachowanych momentów $k_i/T_i$. Osobno raportuje się niedostępność estymatora, referencji i cech; wspólna pula porównania nie może maskować różnic dostępności w ocenie progu operacyjnego. Analiza uzupełniająca agreguje ryzyko w siatce pokryć od 0,2 do 1 i raportuje wykresy osobnicze oraz skład warunków. Dla prognoz prawdopodobieństwa B i Q oblicza się wynik Briera $\mathrm{BS}=\operatorname{mean}_i\operatorname{mean}_t(q_{it}-Y_{it})^2$ na tej samej puli przed selekcją. Wykres kalibracji opisuje relację między prawdopodobieństwem a częstością zgodności.
+Positive $\Delta$ corresponds to H1. Conditional coverage is $k_i/M_i$, while the proportion of actually retained moments is $k_i/T_i$. Unavailability of estimates, reference and features is reported separately; the common comparison pool must not obscure availability differences in operational-threshold assessment. Supplementary analysis aggregates risk over a coverage grid from 0.2 to 1 and reports individual plots and condition composition. For B and Q probability forecasts, calculate the Brier score $\mathrm{BS}=\operatorname{mean}_i\operatorname{mean}_t(q_{it}-Y_{it})^2$ on the same pool before selection. The calibration plot describes the relationship between probability and observed agreement frequency.
 
-Przedział ufności 95 procent dla $\Delta$ uzyskuje się poprzez bootstrap 5000 całych osób testowych, zachowując wszystkie ich bloki i pary selektorów. Nie traktuje się klatek jako niezależnych replikacji. Ocenę progu dopasowanego na grupie rozwojowej wykonuje się bez ponownego rankingu testowego, z odsetkiem zachowanych danych, ryzykiem i odsetkiem poprawnych wyników na wszystkich zaplanowanych momentach.
+A 95 percent confidence interval for $\Delta$ is obtained through bootstrap resampling of 5000 whole test participants, retaining all their blocks and selector pairs. Frames are not treated as independent replications. Evaluation of the threshold fitted in development is conducted without reranking the test set, reporting the proportion retained, risk and proportion of correct results across all scheduled moments.
 
-\subsection{Planowanie liczebności i sprawdzenia kontrolne}
-Przed pomiarami przewiduje się generator syntetyczny z losowym efektem osoby, warunku i urządzenia, zależnością czasową sąsiednich klatek i zmienną dostępnością referencji. Scenariusz zerowy przyjmuje brak dodatkowej informacji cech, alternatywny uwzględnia ich związek z $Y$, a scenariusz zmiany domeny odwrócenie lub osłabienie tego związku. Rozłączne ziarna służą do strojenia i końcowej oceny symulacji. Kandydacki cel precyzji dla $\Delta$ to połowa szerokości PU nie większa niż 5 punktów procentowych w co najmniej 90 procent symulacji; przybliżenie $n=(1{,}96\sigma_\Delta/0{,}05)^2$ ilustruje zależność od zmienności między osobami, nie jest wynikiem pilota. N testowe będzie wielokrotnością 20 dobraną po niezależnym pilocie i uwzględnieniu osób bez ważnych danych. Testy deterministyczne sprawdzą remisy, pustą pulę, równe rankingi, błędną referencję i brak cech; w scenariuszu identycznego rankingu kontrast ma wynosić zero. Bez potwierdzonej synchronizacji i referencji nie można kwalifikować metody empirycznie.
+\subsection{Sample size planning and control checks}
+Before measurement, a synthetic generator is planned with random effects of person, condition and device, temporal dependence of adjacent frames and variable reference availability. The null scenario assumes no additional feature information; the alternative accounts for its association with $Y$; the domain-shift scenario reverses or weakens that association. Separate seeds serve tuning and final simulation evaluation. The candidate precision target for $\Delta$ is an interval half-width of no more than 5 percentage points in at least 90 percent of simulations; the approximation $n=(1{,}96\sigma_\Delta/0{,}05)^2$ illustrates dependence on between-person variability and is not a pilot result. Test N will be a multiple of 20 selected after an independent pilot and accounting for people without valid data. Deterministic tests will cover ties, empty pools, identical rankings, erroneous references and missing features; in the identical-ranking scenario the contrast must be zero. Without confirmed synchronization and reference, the method cannot be empirically qualified.
 
-\section{Wyniki}
+\section{Results}
 
-W niniejszym pliku nie umieszczono wyników empirycznych, statystyk ani nieprzeprowadzonych analiz. Sekcja wymaga uzupełnienia po uzyskaniu i weryfikacji materiału dowodowego.
+No empirical results, statistics or unperformed analyses are included in this file. This section requires completion after obtaining and verifying supporting material.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Gdy dwa selektory zatrzymują inny skład prób, niższy błąd w wybranych klatkach może mieć zastosowanie tylko przy odpowiednim pokryciu. Próg uzyskany na jednej konfiguracji nie staje się przenośny przez samą zmianę skali pewności. Rozbieżność między oceną przy wspólnym pokryciu a wynikiem zamrożonego progu może wskazywać, że kolejność klatek jest użyteczna, choć w nowym środowisku zmienił się udział przypadków możliwych do zaakceptowania.
+When two selectors retain different compositions of trials, lower error in the selected frames may apply only at the relevant coverage. A threshold obtained in one configuration does not become portable merely through changing the confidence scale. Divergence between common-coverage evaluation and the frozen-threshold result may indicate that frame ordering is useful even though the proportion of acceptable cases changed in a new setting.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Limitations include possible measurement errors, sampling, alternative mechanisms and limited generalizability. Correlation does not establish causation; technical correctness does not demonstrate clinical significance.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+The hypotheses and measurement approach provide a basis for feasibility assessment and preparation of the formal protocol.
 
-\section*{Bibliografia}
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
