@@ -8,169 +8,168 @@
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}
 \fi
-\usepackage[polish]{babel}
+\usepackage[american]{babel}
 \usepackage{geometry}
 \geometry{margin=27mm}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=apa]{biblatex}
-\DeclareLanguageMapping{polish}{american-apa}
 \addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
-\title{Kiedy adaptacyjny interfejs powinien podpowiadać? Ostrożna adaptacja 2D oparta na jakości spojrzenia}
+\title{When should an adaptive interface offer hints? Cautious 2D adaptation based on gaze quality}
 \author{Mateusz Pomianek}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Opracowano model oceny polityk podpowiedzi w interfejsie mobilnym z niepewnym pomiarem spojrzenia, uwzględniający zbędne interwencje, pominięcie potrzebnej pomocy oraz poprawne ukończenie zadania. W dziesięciu konfiguracjach syntetycznego procesu poszukiwania celu porównano sześć polityk, stosując wspólny harmonogram okazji decyzyjnych, niezależną kwalifikację progu jakości oraz dokładne wartości oczekiwane procesu z pochłaniającymi stanami końcowymi. W nominalnej konfiguracji bramka wysokiej jakości ograniczyła zbędne podpowiedzi z 3,91\% do 0,51\% zaplanowanych okazji, lecz obniżyła ukończenie względem adaptacji bez bramki z 84,67\% do 77,00\%. W sprzyjającym bramce scenariuszu ukończenie wzrosło z 55,71\% do 70,40\%. Wykazano ponadto, że sama koniunkcja ograniczenia zbędnych podpowiedzi względem adaptacji reaktywnej i niegorszości ukończenia względem trybu bez podpowiedzi może zostać spełniona przez politykę nieudzielającą żadnej pomocy. Wyniki określają warunki interpretacji kryteriów sukcesu; nie są pomiarami wzroku ani wynikami badań uczestników.
+A model was developed to evaluate hint policies in a mobile interface with uncertain gaze measurement, accounting for unnecessary interventions, omission of needed assistance and successful task completion. Six policies were compared in ten configurations of a synthetic target-search process, using a common schedule of decision opportunities, independent qualification of the quality threshold, and exact expectations for a process with absorbing terminal states. In the nominal configuration, the high-quality gate reduced unnecessary hints from 3.91\% to 0.51\% of scheduled opportunities, but reduced completion relative to ungated adaptation from 84.67\% to 77.00\%. In a gate-favorable scenario, completion increased from 55.71\% to 70.40\%. We also showed that the conjunction of fewer unnecessary hints than reactive adaptation and noninferior completion relative to no hints can be satisfied by a policy providing no assistance. The results establish conditions for interpreting success criteria; they are neither gaze measurements nor results from participant studies.
 \end{abstract}
-\section{Wprowadzenie}
-Automatyczne dostosowanie interfejsu do zachowania użytkownika opiera się na pośrednim wnioskowaniu o jego aktualnej potrzebie. Estymacja spojrzenia na urządzeniach wyposażonych w kamerę RGB jest technicznie wykonalna, ale jej błąd zależy m.in. od geometrii urządzenia, indywidualnych cech i kalibracji. W eksperymentach \textcite{source1} błąd estymacji punktu na ekranie różnił się pomiędzy telefonami i tabletami; kalibracja mogła go zmniejszyć. Wynik ten nie ustala trafności rozpoznania trudności użytkownika: kierunek spojrzenia nie jest tożsamy z intencją, potrzebą pomocy ani stanem afektywnym.
+\section{Introduction}
+Automatic interface adaptation to user behavior relies on indirect inference about the user's current need. Gaze estimation on devices equipped with RGB cameras is technically feasible, but its error depends in part on device geometry, individual characteristics and calibration. In experiments by \textcite{source1}, screen-point estimation error differed between phones and tablets; calibration could reduce it. These findings do not establish accurate recognition of user difficulty: gaze direction is not equivalent to intention, need for assistance or affective state.
 
-W projektowaniu interakcji mieszanej \textcite{horvitz1999} uzasadnił zależność decyzji o autonomicznej pomocy od prawdopodobieństwa potrzeby oraz konsekwencji błędnego działania i zaniechania. \Textcite{source2} opisali znaczenie dopasowania polegania na automatyzacji do jej właściwości i kontekstu. Z tych prac wynika, że ograniczenie liczby pomyłek estymatora nie przesądza o jakości działania interfejsu. W szczególności odmowa wydania podpowiedzi może być pożądana, jeżeli pomoc jest zbędna, albo niekorzystna, gdy użytkownik faktycznie jej potrzebuje. Wskaźnik jakości pomiaru jest podstawą decyzji, a nie samodzielnym kryterium jej trafności.
+In mixed-initiative interaction design, \textcite{horvitz1999} motivated autonomous assistance decisions based on the probability of need and consequences of erroneous action and inaction. \Textcite{source2} described the importance of aligning reliance on automation with its properties and context. This work implies that reducing estimator errors alone does not determine interface performance. In particular, withholding hints may be desirable when assistance is unnecessary or disadvantageous when the user genuinely needs it. A measurement-quality indicator informs the decision but is not a standalone criterion of decision accuracy.
 
-Rozróżniono trzy poziomy problemu: metrologię estymacji spojrzenia, klasyfikację regionu ekranu oraz użyteczność decyzji o interwencji. Pierwsze dwa dotyczą zależności między sygnałem a niezależnym odniesieniem; trzecie wymaga porównania zachowania polityk i skutków zaniechań. Celem niniejszej pracy nie jest stworzenie nowego estymatora punktu spojrzenia ani diagnoza funkcji poznawczych. Przeprowadzono analizę warunków, w których kontrola jakości sygnału może poprawiać decyzję, oraz sprawdzono, czy przyjęte kryteria oceny rzeczywiście odróżniają użyteczną pomoc od jej ograniczenia.
+We distinguished three levels: gaze-estimation metrology, screen-region classification, and utility of an intervention decision. The first two concern relationships between signals and independent references; the third requires comparing policy behavior and consequences of omissions. This paper does not develop a new gaze-point estimator or diagnose cognition. We analyzed conditions under which signal-quality control may improve decisions, and examined whether evaluation criteria actually distinguish useful assistance from its restriction.
 
-\section{Cel i pytania badawcze}
-W planowanym eksperymencie mobilnym sformułowano dwie rozłączne hipotezy dotyczące polityki z bramką jakości:
-\paragraph{H1.} Polityka podpowiedzi warunkowana jakością spojrzenia obniży odsetek niepotrzebnych podpowiedzi wśród wszystkich zaplanowanych okazji decyzyjnych względem polityki adaptacyjnej bez bramki jakości.
-\paragraph{H2.} Odsetek poprawnie zakończonych prób będzie niższy od wyniku trybu statycznego o mniej niż 5 punktów procentowych lub będzie wyższy.
+\section{Objective and research questions}
+Two separate hypotheses concerning the quality-gated policy were formulated for the planned mobile experiment:
+\paragraph{H1.} A gaze-quality-conditioned hint policy will reduce unnecessary hints as a proportion of all scheduled decision opportunities compared with an adaptive policy without quality gating.
+\paragraph{H2.} The proportion of successfully completed trials will be less than 5 percentage points below the static-mode outcome or higher.
 
-W analizie metodologicznej zbadano właściwości tych dwóch warunków przy kontrolowanej zmianie jakości sygnału, jej związku z zapotrzebowaniem na pomoc oraz kosztu interwencji. Weryfikacja dotyczyła syntetycznych polityk i określonej mechaniki zadania, nie faktycznych efektów u ludzi. Odrębnie rozważono, czy wyniki uzasadniają przewagę bramki nad polityką reaktywną lub prostą polityką czasową.
+The methodological analysis examined these two conditions under controlled variation of signal quality, its association with assistance needs, and intervention cost. Verification concerned synthetic policies and specified task mechanics, not actual human effects. We separately considered whether results justify an advantage of gating over a reactive or simple time-based policy.
 
-\section{Model decyzji}
-Niech \(N\in\{0,1\}\) oznacza potrzebę pomocy, \(X\) wynik detektora trudności, \(Q\) jakość sygnału, a \(A\in\{0,1\}\) wydanie podpowiedzi. Przy ustalonym stanie gry i użyteczności jednego działania można zapisać korzyść z poprawnej interwencji jako \(b>0\), a koszt zbędnej jako \(c>0\). Jeżeli \(p=P(N=1\mid X,Q)\), różnica oczekiwanych użyteczności wynosi
+\section{Decision model}
+Let \(N\in\{0,1\}\) denote assistance need, \(X\) the difficulty-detector output, \(Q\) signal quality, and \(A\in\{0,1\}\) issuing a hint. For a fixed game state and single-action utility, benefit from correct intervention is \(b>0\), and cost of unnecessary intervention is \(c>0\). If \(p=P(N=1\mid X,Q)\), the expected utility difference is
 \begin{equation}
  \Delta U=bp-c(1-p),\qquad
  A=1\ \Longleftrightarrow\ p>\frac{c}{b+c}.
  \label{eq:utility}
 \end{equation}
-Równanie~\ref{eq:utility} ilustruje zasadę decyzji z niepewnym rozpoznaniem, zgodną z ujęciem \textcite{horvitz1999}. Jakość pomiaru nie jest tu bezpośrednio prawdopodobieństwem potrzeby. Bramka wykorzystująca samo \(Q\) jest przybliżeniem reguły decyzyjnej i może być nieoptymalna, gdy niska jakość występuje częściej właśnie w sytuacjach potrzeby pomocy. W zadaniu wieloetapowym konsekwencje interwencji wpływają także na kolejne okazje; równanie nie uwzględnia całego procesu ani kosztów psychologicznych użytkownika.
+Equation~\ref{eq:utility} illustrates decision-making with uncertain recognition, in line with \textcite{horvitz1999}. Measurement quality is not itself the probability of need. A gate based solely on \(Q\) approximates the decision rule and may be suboptimal when low quality occurs more often precisely when assistance is needed. In a multistep task, consequences of interventions also affect subsequent opportunities; the equation does not capture the entire process or psychological costs to the user.
 
-\subsection{Stały mianownik i rozdzielenie wyników}
-Dla każdej próby ustalono z góry harmonogram \(K\) momentów, niezależny od polityki. Niech \(S_t=1\) oznacza aktywną próbę w momencie \(t\). Zbędna podpowiedź w aktywnym stanie to \(A_t(1-N_t)\); każda podpowiedź po udokumentowanym zakończeniu jest również zbędna. W benchmarku żaden algorytm nie działał po zakończeniu, zatem
+\subsection{Fixed denominator and separate outcomes}
+For every trial, a schedule of \(K\) moments independent of the policy was prespecified. Let \(S_t=1\) indicate an active trial at moment \(t\). An unnecessary hint in an active state is \(A_t(1-N_t)\); any hint after documented termination is also unnecessary. No algorithm operated after termination in the benchmark, so
 \[
  F=\frac{1}{K}\sum_{t=0}^{K-1}S_t A_t(1-N_t).
 \]
-Miarą kosztu zaniechania w aktywnych punktach z potrzebą było
+The omission-cost measure at active points of need was
 \[
  M=\frac{\sum_t S_t N_t(1-A_t)}{\sum_t S_tN_t},
 \]
-gdy mianownik był dodatni. Pokrycie potrzebnych okazji wynosiło \(1-M\). Wartości zagregowano jako iloraz sum dla wszystkich prób, nie jako uśrednienie indywidualnych ilorazów o różnych mianownikach. W przeciwieństwie do \(F\), miara \(M\) zależy od czasu pozostawania w zadaniu. Jej niskiej lub wysokiej wartości nie można interpretować jako izolowanego efektu klasyfikacji przy różnych historiach interwencji. Odrębnie raportowano prawdopodobieństwo poprawnego ukończenia \(C\), niepoprawne zakończenie oraz przekroczenie czasu.
+when the denominator was positive. Coverage of needed opportunities was \(1-M\). Values were aggregated as a ratio of sums across trials, rather than averaging individual ratios with different denominators. Unlike \(F\), \(M\) depends on time spent in the task. Its low or high value cannot be interpreted as an isolated classification effect under different intervention histories. Probability of successful completion \(C\), incorrect termination and timeout were reported separately.
 
-\subsection{Przypadek graniczny koniunkcji hipotez}
-Oznaczmy polityki statyczną bez podpowiedzi, reaktywną i z bramką odpowiednio \(s,r,g\). Hipotezy dotyczą \(F_g-F_r<0\) i \(C_g-C_s>-0{,}05\). Jeżeli bramka nigdy nie wydaje podpowiedzi, zachowuje się jak polityka statyczna: \(F_g=F_s=0\) oraz \(C_g=C_s\). Gdy polityka reaktywna ma dodatni odsetek zbędnych podpowiedzi, obie nierówności są spełnione, mimo że adaptacja z bramką nie udzieliła żadnej pomocy. Koniunkcja jest zatem ważna jako ograniczone kryterium dwóch porównań, lecz matematycznie nie identyfikuje poprawy użyteczności wskutek adaptacji. Tę własność odróżniono od błędu estymacji pomiaru wzrokowego.
+\subsection{Limiting case of the hypothesis conjunction}
+Denote the static no-hint, reactive and gated policies by \(s,r,g\), respectively. The hypotheses concern \(F_g-F_r<0\) and \(C_g-C_s>-0{,}05\). If the gate never issues a hint, it behaves like the static policy: \(F_g=F_s=0\) and \(C_g=C_s\). When the reactive policy has a positive proportion of unnecessary hints, both inequalities hold despite the gated adaptation providing no assistance. The conjunction is thus valid as a limited criterion involving two comparisons, but mathematically does not identify improved utility due to adaptation. We distinguished this property from gaze-measurement estimation error.
 
-\section{Materiał i metody analizy obliczeniowej}
-\subsection{Proces poszukiwania celu}
-Wygenerowano fikcyjne próby wyszukiwania symbolu na ekranie. Próba mogła zakończyć się poprawnym wyborem, wyborem niepoprawnym lub upływem maksymalnego czasu. Przyjęto \(K=12\) dyskretnych okazji decyzyjnych. Czy próba jest trudna, losowano ze stałym prawdopodobieństwem 0,45. Potrzebę określał niezależny klucz: \(N_t=1\), gdy próba była trudna albo liczba upływających punktów osiągnęła próg późnego zapotrzebowania \(l\). Nominalnie \(l=6\); w jednym scenariuszu losowano z jednakowym prawdopodobieństwem \(l=3\) lub \(l=9\). Klucz stanowił założenie modelu; nie był empirycznym wskaźnikiem potrzeby uczestnika.
+\section{Materials and methods of computational analysis}
+\subsection{Target-search process}
+Fictitious trials of searching for an on-screen symbol were generated. Trials could end with a correct choice, incorrect choice or timeout. We specified \(K=12\) discrete decision opportunities. Trial difficulty was sampled with a fixed probability of 0.45. Need was determined by an independent key: \(N_t=1\) if the trial was difficult or the number of elapsed points reached the late-need threshold \(l\). Nominally \(l=6\); in one scenario, \(l=3\) or \(l=9\) was drawn with equal probability. The key was a model assumption, not an empirical indicator of participant need.
 
-Prawdopodobieństwo poprawnego wyboru w aktywnym punkcie bez podpowiedzi wynosiło 0,04 przy potrzebie i 0,22 bez potrzeby. Podpowiedź zwiększała je o \(b=0{,}18\) przy potrzebie lub zmniejszała o \(c=0{,}08\) bez potrzeby. Ryzyko niepoprawnego wyboru w aktywnym punkcie wynosiło 0,025 przy potrzebie i 0,015 bez potrzeby, niezależnie od podpowiedzi. Oba rodzaje wyboru prowadziły do zakończenia, a pozostałe prawdopodobieństwo do następnego punktu. Parametry określały wyłącznie warunki syntetyczne. Nie modelowano rozkładu czasów reakcji człowieka, lokalizacji fiksacji ani przetwarzania obrazu.
+The probability of correct choice at an active point without a hint was 0.04 when assistance was needed and 0.22 when not needed. A hint increased it by \(b=0{,}18\) when needed or decreased it by \(c=0{,}08\) when not needed. Incorrect-choice probability at an active point was 0.025 with need and 0.015 without need, regardless of hints. Either choice terminated the trial, with the remaining probability assigned to the next point. Parameters specified only synthetic conditions. Human reaction-time distributions, fixation locations and image processing were not modelled.
 
-\subsection{Sygnał jakości i polityki}
-Jakość \(Q\) przyjmowała trzy wartości: niską, średnią lub wysoką. Rozkład nominalny tych wartości wynosił (0,20; 0,35; 0,45), niezależnie od potrzeby. Detektor \(X\) generował binarny sygnał potrzeby z prawdopodobieństwem (0,60; 0,75; 0,90) przy \(N=1\) oraz (0,55; 0,27; 0,07) przy \(N=0\), odpowiednio dla trzech poziomów jakości. Były to arbitralne, jawne prawdopodobieństwa błędu detektora, a nie parametry otrzymane z kamery telefonu.
+\subsection{Quality signal and policies}
+Quality \(Q\) took three values: low, medium or high. The nominal distribution was (0.20; 0.35; 0.45), independent of need. Detector \(X\) generated a binary need signal with probabilities (0.60; 0.75; 0.90) given \(N=1\) and (0.55; 0.27; 0.07) given \(N=0\), respectively, for the three quality levels. These were arbitrary explicit detector-error probabilities, not parameters obtained with a phone camera.
 
-Porównano sześć polityk: bez podpowiedzi (statyczną), reaktywną wydającą podpowiedź przy \(X=1\), dwie reaktywne z bramką (przynajmniej średnia lub wyłącznie wysoka jakość), czasową wydającą podpowiedź od punktu \(t=6\) i referencyjną z dostępem do rzeczywistej potrzeby \(N\) w modelu. Polityka referencyjna jest nieosiągalnym w rzeczywistości punktem odniesienia, nie konstrukcją wdrożeniową. Każda polityka przestawała działać po zakończeniu próby. Polityka czasowa nie korzystała z sygnału wzrokowego; dodano ją jako obowiązkowy prosty konkurent, aby oddzielić przyrost informacji z pomiaru od informacji wynikającej z samego upływu czasu.
+Six policies were compared: static without hints, reactive giving a hint when \(X=1\), two gated reactive policies (at least medium or high quality only), time-based giving hints from \(t=6\), and reference with access to actual need \(N\) within the model. The reference policy is an unattainable real-world reference point, not an implementation design. All policies ceased operation after trial termination. The time-based policy did not use gaze; it was included as a required simple competitor to distinguish information gained from measurement from information derived from elapsed time alone.
 
-Próg bramki wybrano na niezależnym zbiorze 4096 prób konfiguracji nominalnej, minimalizując średnie \(F\) spośród dwóch kandydatów przy pokryciu co najmniej 25\% potrzebnych okazji i ukończeniu nie gorszym o więcej niż 0,05 od trybu statycznego. Była to ilustracyjna reguła kwalifikacji, a nie zweryfikowany próg jakości dla ludzi. Wybrany próg pozostał niezmienny we wszystkich testach; pozostały wariant raportowano jako analizę czułości.
+The gate threshold was selected on an independent set of 4096 nominal-configuration trials by minimizing mean \(F\) among two candidates, subject to coverage of at least 25\% of needed opportunities and completion no more than 0.05 below static mode. This was an illustrative qualification rule rather than a verified human quality threshold. The selected threshold remained unchanged in all tests; the alternative was reported as sensitivity analysis.
 
-\subsection{Wariancja i scenariusze przesunięć}
+\subsection{Variation and distribution-shift scenarios}
 \begin{table}[htbp]
 \centering
-\caption{Konfiguracje odmienne od nominalnej; pozostałe parametry pozostawały bez zmian.}
+\caption{Configurations differing from the nominal case; other parameters remained unchanged.}
 \label{tab:scenarios}
 \small
 \begin{tabular}{p{.29\linewidth}p{.62\linewidth}}
 \toprule
-Konfiguracja & Zmienione parametry\\
+Configuration & Changed parameters\\
 \midrule
-Niska jakość przy potrzebie & \(P(Q\mid N=1)=(0{,}70;0{,}20;0{,}10)\)\\
-Odwrócona jakość & Czułość (0,90; 0,75; 0,60), fałszywy alarm (0,07; 0,27; 0,55)\\
-Łączne przesunięcie & Oba powyższe jednocześnie\\
-Słaba pomoc & \(b=0{,}03\)\\
-Kosztowna interwencja & \(c=0{,}18\)\\
-Brak efektu & \(b=c=0\)\\
-Zmienny próg potrzeby & \(l=3\) lub \(l=9\) z równą szansą\\
-Sprzyjająca bramka & \(P(Q\mid N=1)=(0{,}10;0{,}05;0{,}85)\), \(P(Q\mid N=0)=(0{,}85;0{,}10;0{,}05)\); czułość (0,20; 0,50; 0,90), fałszywy alarm (0,95; 0,50; 0,07), \(b=0{,}05\), \(c=0{,}18\)\\
-Wyłącznie niska jakość & \(P(Q=\text{niska})=1\)\\
+Low quality when needed & \(P(Q\mid N=1)=(0{,}70;0{,}20;0{,}10)\)\\
+Reversed quality & Sensitivity (0.90; 0.75; 0.60), false alarm (0.07; 0.27; 0.55)\\
+Combined shift & Both of the above\\
+Weak assistance & \(b=0{,}03\)\\
+Costly intervention & \(c=0{,}18\)\\
+No effect & \(b=c=0\)\\
+Variable need threshold & \(l=3\) or \(l=9\) with equal probability\\
+Gate-favorable & \(P(Q\mid N=1)=(0{,}10;0{,}05;0{,}85)\), \(P(Q\mid N=0)=(0{,}85;0{,}10;0{,}05)\); sensitivity (0.20; 0.50; 0.90), false alarm (0.95; 0.50; 0.07), \(b=0{,}05\), \(c=0{,}18\)\\
+Low quality only & \(P(Q=\text{low})=1\)\\
 \bottomrule
 \end{tabular}
 \end{table}
-W tabeli~\ref{tab:scenarios} przedstawiono dziewięć wariantów stresowych, do których dodano konfigurację nominalną. Miały one umożliwić zarówno obserwację potencjalnej korzyści z kontroli jakości, jak i przypadków, w których kontrola obniżała dostępność użytecznej pomocy. Każdy wariant oceniono z użyciem 8192 wspólnych początkowych losowań trudności, poziomu jakości, etykiety sygnału i wyniku kroku, niezależnych od zbioru kwalifikacyjnego. Zrealizowano 60 porównań konfiguracji i polityki (491\,520 syntetycznych przebiegów polityk testowych), opartych na 8192 wspólnych ścieżkach losowych; nie traktowano porównań jako niezależnych badań. Dodatkowo wykonano 24\,576 przebiegów kwalifikacyjnych. Użyto NumPy 2.3.5, ziaren 2026122201 i 2026122202.
+Table~\ref{tab:scenarios} shows nine stress scenarios in addition to the nominal configuration. These allowed observation of potential benefits of quality control and cases where control reduced access to helpful assistance. Each scenario was evaluated with 8192 common initial random draws of difficulty, quality level, signal label and step outcome, independent of the qualification set. Sixty configuration–policy combinations were executed (491\,520 synthetic test-policy runs), based on 8192 common random paths; comparisons were not treated as independent studies. An additional 24\,576 qualification runs were executed. NumPy 2.3.5 and seeds 2026122201 and 2026122202 were used.
 
-\subsection{Dokładne odniesienie obliczeniowe}
-Niezależnie od symulacji obliczono wartości oczekiwane przez rekurencję prawdopodobieństwa pozostawania w aktywnym stanie. Dla ustalonej trudności i progu \(l\) prawdopodobieństwo wydania podpowiedzi \(a_t\) jest sumą po trzech wartościach jakości oraz dwóch wartościach detektora. Jeżeli \(p_0,p_1\) oznaczają prawdopodobieństwa poprawnego wyboru bez i z podpowiedzią, a \(e_t\) prawdopodobieństwo błędnego wyboru, to
+\subsection{Exact computational reference}
+Independently of simulation, expected values were computed by recursing over probabilities of remaining active. For fixed difficulty and threshold \(l\), the probability of issuing a hint \(a_t\) is summed over three quality levels and two detector values. If \(p_0,p_1\) are the probabilities of correct choice without and with hints, and \(e_t\) the probability of incorrect choice, then
 \[
  p_t=(1-a_t)p_0+a_t p_1,\qquad
  w_{t+1}=w_t(1-p_t-e_t).
 \]
-Dla \(w_0=1\) uzyskano \(C=\sum_t w_t p_t\); analogicznie \(F=K^{-1}\sum_t w_t a_t(1-N_t)\). Następnie uśredniono wartości po stratach trudności i progu, zgodnie z ich rozkładem. Wartości oczekiwane porównano z częstościami symulacji oraz z przypadkiem o stałym prawdopodobieństwie zakończenia, dla którego istnieje rozwiązanie przez sumę szeregu geometrycznego. Była to kontrola implementacji, a nie walidacja modelu ludzkiego zachowania.
+For \(w_0=1\), we obtained \(C=\sum_t w_t p_t\); similarly \(F=K^{-1}\sum_t w_t a_t(1-N_t)\). Values were averaged across difficulty and threshold strata according to their distribution. Expectations were compared with simulated frequencies and a constant-termination-probability case having a geometric-series solution. This checked the implementation rather than validating a model of human behavior.
 
-Dla sparowanych wyników poszczególnych sztucznych prób oszacowano różnice i jednostronne przedziały 95\% z kwantylem normalnym. Jednostką Monte Carlo była sztuczna próba, nie pojedynczy punkt kontrolny. Zastosowano te same dwa kryteria (H1/H2) wyłącznie do opisu właściwości symulatora. Nie była to kalibracja planowanego bootstrapu uczestników, dowód niegorszości przy rzeczywistych danych ani estymacja mocy.
+Differences and one-sided 95\% intervals using the normal quantile were estimated for paired outcomes of individual artificial trials. The Monte Carlo unit was an artificial trial, not an individual checkpoint. The same H1/H2 criteria were used solely to describe properties of the simulator. This was not calibration of the planned participant bootstrap, evidence of noninferiority in actual data or a power estimate.
 
-\section{Wyniki analizy obliczeniowej}
-W kwalifikacji na zbiorze nominalnym wybrano próg najwyższej jakości: odsetek zbędnych podpowiedzi wyniósł 0,48\%, przy pokryciu potrzebnych okazji 40,47\% i poprawnym ukończeniu 76,88\%. Bramka obejmująca również średnią jakość miała większe pokrycie 65,89\% i ukończenie 82,40\%, lecz więcej zbędnych podpowiedzi (2,04\%). Wybór progu nie był zatem optymalizacją ukończenia, ale minimalizacją zbędnej interwencji przy zadanych ograniczeniach.
+\section{Computational analysis results}
+Qualification on the nominal set selected the highest-quality threshold: unnecessary hints accounted for 0.48\%, with coverage of needed opportunities 40.47\% and successful completion 76.88\%. The gate including medium quality had higher coverage of 65.89\% and completion 82.40\%, but more unnecessary hints (2.04\%). Threshold selection therefore minimized unnecessary interventions under specified constraints rather than optimizing completion.
 
 \begin{table}[htbp]
 \centering
-\caption{Nominalna konfiguracja testowa: odsetek zbędnych podpowiedzi \(F\), pokrycie potrzebnych okazji \(1-M\) oraz odsetek poprawnego ukończenia \(C\). Wszystkie wartości w procentach.}
+\caption{Nominal test configuration: proportion of unnecessary hints \(F\), coverage of needed opportunities \(1-M\), and successful completion rate \(C\). All values in percent.}
 \label{tab:nom}
 \begin{tabular}{lrrr}
 \toprule
-Polityka & \(F\) & \(1-M\) & \(C\)\\
+Policy & \(F\) & \(1-M\) & \(C\)\\
 \midrule
-Statyczna & 0,00 & 0,00 & 59,29\\
-Reaktywna & 3,91 & 78,17 & 84,67\\
-Bramka średnia lub wyższa & 2,07 & 66,14 & 83,20\\
-Bramka wysoka & 0,51 & 40,23 & 77,00\\
-Czasowa & 0,00 & 37,22 & 80,38\\
-Referencyjna & 0,00 & 100,00 & 88,05\\
+Static & 0.00 & 0.00 & 59.29\\
+Reactive & 3.91 & 78.17 & 84.67\\
+Medium-or-higher gate & 2.07 & 66.14 & 83.20\\
+High-quality gate & 0.51 & 40.23 & 77.00\\
+Time-based & 0.00 & 37.22 & 80.38\\
+Reference & 0.00 & 100.00 & 88.05\\
 \bottomrule
 \end{tabular}
 \end{table}
-W teście nominalnym (tabela~\ref{tab:nom}) wybrana bramka zmniejszyła odsetek zbędnych komunikatów o 3,40 punktu procentowego względem reaktywnej. Ukończenie było wyższe od trybu statycznego o 17,71 punktu procentowego, lecz niższe od reaktywnego o 7,67 punktu. Polityka czasowa nie generowała zbędnych podpowiedzi w konfiguracji nominalnej, ponieważ próg potrzeby wynosił w modelu dokładnie sześć. Korzystna zbieżność konstrukcji czasowej z kluczem stała się słabsza przy zmiennym progu: wówczas polityka czasowa generowała 1,19\% zbędnych podpowiedzi, wobec 0,48\% dla bramki. Nie należy traktować zerowej częstości błędnych podpowiedzi w nominalnej konfiguracji jako właściwości czasu w każdym zadaniu.
+In the nominal test (Table~\ref{tab:nom}), the selected gate reduced unnecessary messages by 3.40 percentage points relative to the reactive policy. Completion was 17.71 percentage points higher than static mode but 7.67 points lower than reactive mode. The time-based policy provided no unnecessary hints in the nominal configuration because the model's need threshold was exactly six. The favorable alignment of the time-based design with the key weakened with a variable threshold: the time-based policy then generated 1.19\% unnecessary hints, against 0.48\% for the gate. Zero erroneous-hint frequency in the nominal configuration should not be considered a property of timing in every task.
 
 \begin{table}[htbp]
 \centering
-\caption{Wyniki testowe wybranej bramki. Kontrasty w punktach procentowych: \(\Delta F=F_g-F_r\), \(\Delta C_s=C_g-C_s\), \(\Delta C_r=C_g-C_r\). Pokrycie potrzebnych okazji w procentach.}
+\caption{Selected gate test results. Contrasts in percentage points: \(\Delta F=F_g-F_r\), \(\Delta C_s=C_g-C_s\), \(\Delta C_r=C_g-C_r\). Coverage of needed opportunities in percent.}
 \label{tab:stress}
 \begin{tabular}{lrrrr}
 \toprule
-Konfiguracja & \(\Delta F\) & \(\Delta C_s\) & \(\Delta C_r\) & Pokrycie\\
+Configuration & \(\Delta F\) & \(\Delta C_s\) & \(\Delta C_r\) & Coverage\\
 \midrule
-Nominalna & -3,40 & 17,71 & -7,67 & 40,23\\
-Niska przy potrzebie & -3,40 & 5,11 & -18,15 & 9,01\\
-Odwrócona jakość & -1,95 & 12,34 & -11,45 & 26,96\\
-Łączne przesunięcie & -1,95 & 2,23 & -23,74 & 6,10\\
-Słaba pomoc & -3,40 & 3,69 & -1,99 & 40,17\\
-Kosztowna interwencja & -3,59 & 17,60 & -6,79 & 40,24\\
-Brak efektu & -3,24 & 0,00 & 0,00 & 40,10\\
-Zmienny próg potrzeby & -3,12 & 18,93 & -7,89 & 40,03\\
-Sprzyjająca bramka & -19,50 & 11,11 & 14,69 & 76,11\\
-Wyłącznie niska jakość & -9,71 & 0,00 & -20,56 & 0,00\\
+Nominal & -3.40 & 17.71 & -7.67 & 40.23\\
+Low quality when needed & -3.40 & 5.11 & -18.15 & 9.01\\
+Reversed quality & -1.95 & 12.34 & -11.45 & 26.96\\
+Combined shift & -1.95 & 2.23 & -23.74 & 6.10\\
+Weak assistance & -3.40 & 3.69 & -1.99 & 40.17\\
+Costly intervention & -3.59 & 17.60 & -6.79 & 40.24\\
+No effect & -3.24 & 0.00 & 0.00 & 40.10\\
+Variable need threshold & -3.12 & 18.93 & -7.89 & 40.03\\
+Gate-favorable & -19.50 & 11.11 & 14.69 & 76.11\\
+Low quality only & -9.71 & 0.00 & -20.56 & 0.00\\
 \bottomrule
 \end{tabular}
 \end{table}
-W wariantach stresowych (tabela~\ref{tab:stress}) oba kryteria H1/H2 spełniono przy wybranej bramce we wszystkich dziesięciu konfiguracjach. Jednocześnie w ośmiu konfiguracjach ukończenie było niższe względem polityki reaktywnej, w jednej identyczne i w jednej wyższe. Gdy wysoka jakość sygnału była rzadka przy rzeczywistej potrzebie, pokrycie potrzebnych okazji obniżyło się do 9,01\%; przy łącznym przesunięciu wyniosło 6,10\%, a ukończenie spadło o 23,74 punktu względem reaktywnej. W scenariuszu sprzyjającym bramce wynik ukończenia poprawił się o 14,69 punktu procentowego względem reaktywnej, przy znacznym zmniejszeniu zbędnych interwencji. Wniosek o użyteczności bramki zależał od relacji między jakością sygnału, potrzebą i kosztem pomyłki, a nie od samego ograniczenia komunikatów.
+In stress scenarios (Table~\ref{tab:stress}), the selected gate met both H1/H2 criteria in all ten configurations. Nevertheless, completion was lower than the reactive policy in eight configurations, identical in one and higher in one. When high signal quality was rare during genuine need, coverage of needed opportunities fell to 9.01\%; in the combined shift it was 6.10\%, and completion fell 23.74 points below reactive adaptation. In the gate-favorable scenario, completion improved by 14.69 percentage points against the reactive policy while substantially reducing unnecessary interventions. The gate's utility depended on relationships among signal quality, need and error cost, not merely a reduction in messages.
 
-W wariancie wyłącznie niskiej jakości bramka i polityka statyczna dawały identyczne wyniki każdej sparowanej próby; pokrycie potrzebnych okazji wyniosło zero. W obu przypadkach koniunkcja H1/H2 została spełniona. Sama polityka statyczna spełniała obie nierówności w każdym z dziesięciu scenariuszy, gdy potraktowano ją jako przypadek graniczny bramki. Tym samym obserwacje symulacyjne potwierdziły własność modelu wyprowadzoną analitycznie, a nie istnienie efektu psychologicznego.
+In the low-quality-only case, the gate and static policy produced identical outcomes on every paired trial; coverage of needed opportunities was zero. Both met the H1/H2 conjunction. The static policy itself satisfied both inequalities in every scenario when treated as a limiting case of gating. Simulation observations thus confirmed an analytically derived model property, not the existence of a psychological effect.
 
-W sześciu testach jednostkowych sprawdzono relacje liczników, zakończenie, przypadki zerowego efektu i całkowitej abstencji, politykę referencyjną oraz kontrolę zamkniętej postaci procesu. W 420 zestawieniach surowych wartości oczekiwanych z symulacją największe odchylenie w jednostkach błędu standardowego Monte Carlo wyniosło 2,503. Nie uznano tej wartości za globalny test statystyczny ani kalibrację pokrycia. Wyniki JSON odtworzono bajtowo identycznie.
+Six unit tests checked relationships between counts, termination, zero-effect and complete-abstention cases, the reference policy and a closed-form process check. Across 420 comparisons of raw expectations with simulation, the largest deviation in Monte Carlo standard-error units was 2.503. This was not interpreted as a global statistical test or coverage calibration. JSON results were reproduced byte for byte.
 
-\section{Plan empiryczny i ograniczenia}
-Projekt empiryczny zachowuje trzy podstawowe warunki: statyczny bez wskazówek, reaktywny i ta sama polityka reaktywna z bramką jakości ustaloną na niezależnych danych. Uczestnika należy przypisać do jednej ze zrównoważonych sekwencji warunków, z porównywalnymi zestawami plansz i zadaniami o kontrolowanej trudności. Wybór symbolu następuje dotykiem, nie spojrzeniem. Klucz potrzeby pomocy powinien wykorzystywać stan gry i być oceniany bez wiedzy o przypisanej polityce. Kwalifikacja punktów pomiarowych i reguły jakości wymagają odrębnej walidacji na rzeczywistym urządzeniu; symulacja nie zastępuje badań P02/P03.
+\section{Empirical plan and limitations}
+The empirical design retains three basic conditions: static without hints, reactive, and the same reactive policy with a quality gate determined on independent data. Participants should be assigned to balanced condition sequences with comparable board sets and controlled-difficulty tasks. Symbol selection is by touch, not gaze. The assistance-need key should use game state and be assessed without knowledge of the assigned policy. Qualification of measurement points and quality rules requires separate validation on real devices; simulation does not substitute for P02/P03 research.
 
-Przed randomizacją należy zamrozić liczbę \(K\) punktów kontrolnych, ich czasy względem startu i maksymalny czas próby. Punkty istnieją również po wcześniejszym ukończeniu lub przerwaniu. Znany brak podpowiedzi, także po udokumentowanym zakończeniu z potwierdzonym wyłączeniem podpowiedzi, daje zero dla zbędnej podpowiedzi; wydanie po zakończeniu jest zbędne. Nieznany stan lub niepotwierdzony zapis wydania, w tym przy awarii, stanowi brak, chyba że informacja o wydaniu jednoznacznie ustala wynik. Nie definiuje się potrzeby po zakończeniu. Koszt abstencji raportuje się osobno w obserwowanych aktywnych punktach z potrzebą, z mianownikiem, liczbą nieobserwowalnych punktów i zakresem wrażliwości. Udokumentowane nieukończenie jest zerem w wyniku ukończenia; brak informacji o wyniku jest nieznany.
+Before randomization, the number \(K\) of checkpoints, their timing relative to start and maximum trial duration must be frozen. Checkpoints exist even after early completion or termination. Known absence of a hint, including after documented termination with verified hint shutdown, scores zero for unnecessary hints; issuance after termination is unnecessary. Unknown status or unverified issuance records, including during failure, constitute missingness unless issuance information determines the outcome unambiguously. Need is undefined after termination. Abstention cost is reported separately at observed active points with need, with denominator, number of unobservable points and sensitivity range. Documented noncompletion scores zero for completion; absent outcome information is unknown.
 
-Plan pierwotny zakłada równe wagi osób oraz bootstrap całych uczestników w stratach kolejności (5000 replik), po kwalifikacji pokrycia. H1 wymaga górnej jednostronnej granicy ufności 95\% dla różnicy bramka minus reaktywna poniżej zera; H2 dolnej jednostronnej granicy ufności 95\% dla różnicy bramka minus statyczna powyżej minus 0,05. Margines wymaga uzasadnienia aplikacyjnego przed zamrożeniem. Przy brakach należy podać granice kontrastów dla wszystkich przydzielonych prób przez zastąpienie nieznanych wyników skrajnymi 0/1 i stosować najbardziej niekorzystne granice, nie jako imputację główną. Niezależnie od obu hipotez należy raportować ukończenie względem reaktywnej, pokrycie potrzebnych okazji i porównanie z prostą polityką czasową. Przed zamrożeniem warto ustalić także minimalny przyrost użyteczności względem statycznej lub dopuszczalny koszt ukończenia względem reaktywnej. Bez tego nie formułuje się rekomendacji wdrożenia na podstawie samej koniunkcji. Nie zmieniono dotychczasowych H1/H2 ani marginesu; ewentualne rozszerzenie wymaga kwalifikacji przed uzyskaniem danych.
+The original plan assumes equal participant weights and bootstrap of whole participants within order strata (5000 replicates), following coverage qualification. H1 requires the upper one-sided 95\% confidence limit for the gated-minus-reactive difference below zero; H2 requires the lower one-sided 95\% confidence limit for gated-minus-static above minus 0.05. The margin requires application-level justification before freezing. With missing data, bounds for contrasts across all assigned trials should replace unknown outcomes with extreme 0/1 values and use the least favorable bounds, not as primary imputation. Independently of both hypotheses, completion versus reactive, coverage of needed opportunities and comparison with a simple time-based policy should be reported. Before freezing, a minimum utility increment versus static or acceptable completion cost versus reactive should also be considered. Without this, no deployment recommendation is made from the conjunction alone. Existing H1/H2 and margin were unchanged; any extension requires qualification before data access.
 
-\section{Dyskusja}
-Rozdzielenie pomiaru od decyzji pozwala uniknąć dwóch błędów: utożsamienia jakości estymacji spojrzenia z trafnością rozpoznania potrzeby oraz utożsamienia małej liczby błędnych interwencji z użytecznością interfejsu. W przedstawionej analizie najbardziej selektywna bramka była preferowana przez nominalną regułę redukcji zbędnych podpowiedzi, lecz często traciła potrzebne okazje. W szczególności, gdy stan powodujący potrzebę pomocy równocześnie obniżał jakość dostarczanego sygnału, reguła uzależniająca działanie od jakości redukowała dostęp do pomocy właśnie w istotnych stanach. Rozpoznanie takiego mechanizmu wymaga analizy warunkowej, nie jedynie globalnej dokładności klasyfikacji regionów.
+\section{Discussion}
+Separating measurement and decision avoids two mistakes: equating gaze-estimation quality with accuracy of need recognition and equating fewer erroneous interventions with interface utility. In this analysis, the most selective gate was favored by the nominal rule of reducing unnecessary hints, yet often lost needed opportunities. In particular, when a state causing assistance need also reduced signal quality, a quality-dependent action rule restricted access precisely in important states. Detecting such a mechanism requires conditional analysis, not merely global screen-region classification accuracy.
 
-Wartości progów, rozkłady jakości i prawdopodobieństwa zakończenia miały charakter ilustracyjny. Model nie uwzględniał ruchu głowy, parametrów telefonu, zmienności wzorca fiksacji ani reakcji emocjonalnych. W rzeczywistej grze podpowiedź może zarówno ułatwić zadanie, jak i zakłócić samodzielne poszukiwanie celu; nie zmierzono żadnego z tych efektów. Przeprowadzony benchmark umożliwia kontrolę logiki polityk przed implementacją i pomaga uniknąć rozbudowanego badania, które nie rozróżnia pomocy od abstencji. Nie stanowi jednak dowodu skuteczności systemu adaptacyjnego ani podstawy do interpretacji klinicznej.
+Thresholds, quality distributions and termination probabilities were illustrative. The model did not include head movement, phone characteristics, fixation-pattern variability or emotional responses. In a real game, a hint may facilitate the task or disrupt independent target search; neither effect was measured. The benchmark enables checking policy logic before implementation and helps avoid a lengthy study that cannot distinguish assistance from abstention. It does not establish adaptive-system effectiveness or support clinical interpretation.
 
-\section{Wnioski}
-Przedstawiono odtwarzalny model oraz analizę warunków, w których polityka wycofująca pomoc może spełnić formalne kryteria poprawy bez rzeczywistego przyrostu użyteczności. Do oceny interwencji potrzebne są informacje o zbędnych i pominiętych podpowiedziach, ukończeniu zadania względem obu komparatorów oraz dostępności jakości w stanach potrzeby. Testy na niezależnym zbiorze i ścisłe określenie jednostek oceny są konieczne przed weryfikacją empiryczną.
-\printbibliography[title={Bibliografia}]
+\section{Conclusions}
+We presented a reproducible model and an analysis of conditions under which a policy withholding assistance may meet formal improvement criteria without a genuine utility increment. Intervention assessment requires information about unnecessary and omitted hints, task completion against both comparators, and availability of quality in states of need. Independent-set testing and precise definition of evaluation units are essential before empirical verification.
+\printbibliography[title={References}]
 \end{document}
