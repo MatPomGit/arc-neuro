@@ -4,7 +4,7 @@
 
 \usepackage[T1]{fontenc}
 
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 
 \usepackage{lmodern}
 
@@ -14,11 +14,11 @@
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Informacyjne braki danych i nieregularne interwały pomiaru przywiązania}
+\title{Informative missingness and irregular measurement intervals in attachment research}
 
 \author{Mateusz Pomianek}
 
-\date{Szkic naukowy, wersja 1.0.0 | 28 listopada 2026}
+\date{Research manuscript, version 1.0.0 | 28 November 2026}
 
 \begin{document}
 
@@ -26,61 +26,61 @@
 
 \begin{abstract}
 
-Proponowana miara główna to obciążenie estymatora trendu względem wartości z generatora.
+The proposed primary measure is the bias of the trend estimator relative to the value specified by the data-generating process.
 
 \end{abstract}
 
-\section{Wprowadzenie}
+\section{Introduction}
 
-Pomiary chwilowe ujawniają dynamikę doświadczenia w kontekście (Shiffman et al., 2008). Modele mieszanin wzorców pozwalają jawnie uzależnić wnioski od założeń o brakujących obserwacjach (Little, 1993).
+Momentary assessments reveal the dynamics of experience in context (Shiffman et al., 2008). Pattern-mixture models make it possible to explicitly condition inference on assumptions about missing observations (Little, 1993).
 
-\subsection{Odstępy pomiaru i proces odpowiedzi}
-Modele mieszanin wzorców Little'a (1993) porządkują model wyniku według wzorca braków, lecz nie usuwają konieczności przyjęcia założeń o wartościach nieobserwowanych. W projekcie odróżniamy nierównomierne odstępy czasu od selektywnego nieudzielania odpowiedzi: właściwa skala czasu nie koryguje sama w sobie selekcji zależnej od nieobserwowanej reakcji. Z drugiej strony analiza braków nie zastępuje rzeczywistych znaczników czasu. To rozróżnienie stanowi podstawę osobnych hipotez H1 i H2.
+\subsection{Measurement intervals and the response process}
+Little's (1993) pattern-mixture models structure the outcome model according to patterns of missingness, but do not remove the need for assumptions about unobserved values. In this project, we distinguish irregular measurement intervals from selective nonresponse: using an appropriate time scale does not in itself correct selection that depends on an unobserved response. Conversely, an analysis of missingness cannot replace actual timestamps. This distinction underlies the separate hypotheses H1 and H2.
 
-\section{Cel i pytania badawcze}
+\section{Aim and research questions}
 
-Hipotezy robocze wymagają zatwierdzenia przed rozpoczęciem właściwej weryfikacji.
+The working hypotheses require approval before formal verification begins.
 
-\paragraph{H1.} Jeżeli prawdopodobieństwo odpowiedzi maleje wraz z nieobserwowaną intensywnością reakcji i ta zależność nasila się w czasie, analiza dostępnych pomiarów zaniży dodatni trend względem wartości zadanej w generatorze.
+\paragraph{H1.} If the probability of responding decreases as unobserved response intensity increases, and this relationship becomes stronger over time, analyzing available measurements will underestimate the positive trend relative to the value specified by the generator.
 
-\paragraph{H2.} Przy brakach MAR i nieregularnych odstępach model uwzględniający rzeczywisty czas zmniejszy błąd estymacji trendu względem modelu indeksującego czas numerem pomiaru.
+\paragraph{H2.} Under MAR and irregular intervals, a model using actual time will reduce trend-estimation error relative to a model indexing time by measurement number.
 
-\section{Materiał i metody}
+\section{Materials and methods}
 
-Pierwszorzędowy wskaźnik: obciążenie estymatora trendu względem wartości z generatora.
+Primary outcome: bias of the trend estimator relative to the value specified by the generator.
 
-Porównanie symulacyjne wykorzysta obciążenie estymatora nachylenia i pokrycie 95-procentowych przedziałów. W analizie MNAR zmienimy założoną wielkość różnicy między obserwowanymi a brakującymi wynikami i wskażemy, kiedy zmienia się kierunek wniosku.
+The simulation comparison will use slope-estimator bias and coverage of 95\% intervals. In the MNAR analysis, we will vary the assumed difference between observed and missing outcomes and identify when the direction of inference changes.
 
-Przed badaniem z udziałem ludzi należy zatwierdzić wymagania etyczne, zasady zgody i ochronę danych.
+Ethical requirements, consent procedures, and data-protection arrangements must be approved before any study involving human participants.
 
-\subsection{Kontrasty porównania symulacyjnego}
-W części dotyczącej osi czasu porównuje się model wykorzystujący znaczniki czasu z modelem zastępującym odstępy kolejnymi numerami pomiarów. W części dotyczącej procesu obserwacji bada się wrażliwość kierunku wniosku na założoną różnicę pomiędzy wynikiem obserwowanym a brakującym. W symulacji można ocenić błąd względem wartości zadanej oraz pokrycie przedziału; w realnej serii brak prawdziwej wartości wymaga analizy wrażliwości, nie empirycznej kalibracji nieobserwowanych wyników.
+\subsection{Contrasts in the simulation comparison}
+The time-axis component compares a model using timestamps with a model that replaces intervals with successive measurement numbers. The observation-process component examines the sensitivity of the direction of inference to the assumed difference between observed and missing outcomes. In a simulation, error relative to the specified true value and interval coverage can be evaluated; in an actual time series, the absence of a known true value requires sensitivity analysis rather than empirical calibration of unobserved outcomes.
 
-\section{Decyzja o zakresie}
-Na obecnym etapie nie rozwijamy odrębnego artykułu o obciążeniu trendu, ponieważ istniejący audyt zawiera już kontrprzykład nieidentyfikowalności, a główny problem obserwacji w badaniach relacji jest wspólny dla P02 i H1. Preferowana jest integracja wyników metodologicznych z P02 jako analizy wrażliwości na proces obserwacji, bez ponawiania benchmarku. Samodzielna replikacja byłaby zasadna tylko po wskazaniu odrębnego pytania o generalizację do niezależnego generatora i użytecznego wyniku, którego P02 nie raportuje. Nie oznacza to wykonanej integracji ani zmiany zamrożonego H1.
+\section{Decision on scope}
+At this stage, we are not developing a separate paper on trend-estimation bias because the existing audit already contains a counterexample demonstrating non-identifiability, and the central observation problem in relationship studies is shared by P02 and H1. The preferred option is to integrate the methodological results into P02 as a sensitivity analysis of the observation process, without repeating the benchmark. A standalone replication would be warranted only if a distinct question about generalization to an independent generator and a useful outcome not reported in P02 were identified. This does not imply that integration has occurred or that the frozen H1 has changed.
 
-\section{Plan analizy}
+\section{Analysis plan}
 
-Zamrożenie estymandu, reguł oceny jakości i obsługi braków nastąpi przed dostępem do danych wynikowych. Raport obejmie oszacowanie kontrastu głównego z przedziałem niepewności i pełne mianowniki. Jeśli przewidziano hipotezy drugorzędowe, przed analizą należy ustalić sposób kontroli wielokrotności.
+The estimand, quality-assessment rules, and handling of missing observations will be frozen before access to outcome data. The report will include an estimate of the primary contrast, an uncertainty interval, and complete denominators. If secondary hypotheses are specified, the method for controlling multiplicity must be established before analysis.
 
-\section{Zakres eksperymentu i stan dowodów}
-W audycie F-ATT-01 wskazano kontrprzykład nieidentyfikowalności jako materiał powiązany z P02 i H1. Jest to podstawa decyzji o zakresie programu, a nie wynik nowego benchmarku w P05. Projekt kontrastu z niezależnym generatorem ma sens tylko wtedy, gdy odpowiada na nowe pytanie o generalizację poza istniejący materiał metodologiczny. Nie przeprowadzono odrębnego eksperymentu P05 i nie wykonano integracji z P02.
+\section{Experimental scope and evidence status}
+The F-ATT-01 audit identified a counterexample of non-identifiability as material related to P02 and H1. This informs the decision about the scope of the research program; it is not the result of a new benchmark in P05. A contrast using an independent generator is meaningful only if it answers a new question about generalization beyond the existing methodological evidence. No separate P05 experiment was conducted, and integration with P02 has not occurred.
 
-\section{Wyniki}
+\section{Results}
 
-Na tym etapie nie przedstawiono wyników empirycznych ani wyników analiz. Zostaną one przedstawione po uzyskaniu i weryfikacji materiału badawczego.
+At this stage, neither empirical results nor analytical findings are presented. They will be reported after the research material has been obtained and verified.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-W modelu z regularną numeracją dwie kolejne obserwacje mają taki sam odstęp niezależnie od rzeczywistego czasu między nimi. Odmienny szacunek dynamiki po użyciu znaczników może więc dotyczyć skali czasu, a nie procesu selektywnego nieudzielania odpowiedzi. Wnioski o rozróżnialności mechanizmów należy odnosić do zakresu testowanych odstępów i założeń o wartościach nieobserwowanych. Odwrócenie kierunku w analizie wrażliwości wskazuje zależność wniosku od tych założeń, nie potwierdzenie żadnego scenariusza.
+In a model indexed by successive measurement numbers, adjacent observations have the same interval regardless of the actual elapsed time between them. A different estimate of dynamics obtained using timestamps may therefore concern the time scale rather than selective nonresponse. Conclusions about the distinguishability of mechanisms must be restricted to the range of intervals and assumptions about unobserved values under study. A reversal in the direction of inference during sensitivity analysis indicates dependence on these assumptions, not confirmation of any scenario.
 
-Ograniczenia obejmują możliwe błędy pomiaru, dobór próby, alternatywne mechanizmy i ograniczoną możliwość uogólniania. Korelacja nie dowodzi przyczynowości; poprawność techniczna nie jest dowodem znaczenia klinicznego.
+Limitations include potential measurement error, sample selection, alternative mechanisms, and limited generalizability. Correlation does not establish causality, and technical validity does not demonstrate clinical significance.
 
-\section{Wnioski}
+\section{Conclusions}
 
-Hipotezy i sposób pomiaru stanowią podstawę oceny wykonalności oraz przygotowania właściwego protokołu.
+The hypotheses and measurement approach form the basis for evaluating feasibility and preparing the formal protocol.
 
-\section*{Bibliografia}
+\section*{References}
 
 {\setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
