@@ -1,116 +1,116 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\IfFileExists{polish.ldf}{\usepackage[polish]{babel}}{}
+\usepackage[english]{babel}
 \IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
 \usepackage{amsmath,booktabs,tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[margin=25mm]{geometry}
 \usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
-\title{Transfer odporności poznawczej między dziedzinami}
-\author{Mateusz Pomianek\\\small Właściciel naukowy i autor\quad\texttt{m.pomianek@prz.edu.pl}}
-\date{MSC-CR-P12 | Protokół prospektywny 1.1.0 | 23 grudnia 2026}
+\title{Cross-domain transfer of cognitive resilience}
+\author{Mateusz Pomianek\\\small Scientific owner and author\quad\texttt{m.pomianek@prz.edu.pl}}
+\date{MSC-CR-P12 | Prospective protocol 1.1.0 | 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Projekt sprawdza, czy trening oceny rekomendacji przypisywanych AI poprawia rozróżnianie poprawnych i błędnych porad w nowych dziedzinach po dwóch tygodniach. W dwuramiennym eksperymencie online porównamy trening weryfikacji przesłanek z aktywną kontrolą. Pierwszorzędowy kontrast dotyczy zmiany czułości detekcji między pomiarem wyjściowym a odroczonym w dwóch dziedzinach nieobjętych treningiem. Osobno oszacujemy kryterium odrzucania, przyjmowanie poprawnych porad oraz kalibrację pewności. Dokument opisuje planowany eksperyment i założenia do pilotażu.
+The project examines whether training in evaluating recommendations attributed to AI improves discrimination between correct and incorrect advice in new domains after two weeks. In a two-arm online experiment, premise-verification training will be compared with an active control. The primary contrast concerns change in detection sensitivity between baseline and delayed assessment in two domains not covered by training. Rejection criterion, acceptance of correct advice and confidence calibration will be estimated separately. This document describes the planned experiment and pilot assumptions.
 \end{abstract}
 
-\section{Wprowadzenie}
-Transfer ma określony zakres wynikający z podobieństwa treści, kontekstu i wymaganej reakcji \citep{barnett2002}. Indukcja schematu przez porównanie przypadków dostarcza podstaw do nauczania reguły wyabstrahowanej z konkretnych przykładów \citep{gick1983}. Struktura zadania i monitorowanie metapoznawcze są również składnikami modelu nauczania myślenia krytycznego \citep{halpern1998}. Sceptycyzm wobec szerokiego transferu w literaturze o treningu funkcji poznawczych uzasadnia ścisłe ograniczenie wnioskowania do konkretnych kontekstów testowych \citep{sala2019}. Tutaj odległość obejmuje zmianę dziedziny, formatu i części rodzin błędów. Interfejs, język oraz zadanie oceny rekomendacji pozostają wspólne.
+\section{Introduction}
+Transfer has a specific scope depending on similarity in content, context and required response \citep{barnett2002}. Schema induction through comparison of cases provides a basis for teaching rules abstracted from concrete examples \citep{gick1983}. Task structure and metacognitive monitoring are also components of a model for teaching critical thinking \citep{halpern1998}. Skepticism about broad transfer in the cognitive-training literature motivates strict restriction of inference to specific test contexts \citep{sala2019}. Here, transfer distance covers changes in domain, format and some error families. Interface, language and the recommendation-evaluation task remain common.
 
-Badania nad inokulacją dostarczają precedensu dla ostrzeżenia i ćwiczenia na osłabionych przykładach technik wprowadzania w błąd \citep{roozenbeek2022}. W tym projekcie dwa warianty porad mają jednakową prezentację. Trening obejmuje również poprawne rekomendacje, aby zachować ich akceptację. Błąd automatyzacji uzasadnia obserwację przyjmowania niepoprawnych porad \citep{skitka1999}. Zaufanie deklarowane, faktyczne poleganie i obiektywna poprawność porad wymagają odrębnego pomiaru \citep{lee2004,schemmer2023}. Wymuszanie zastanowienia może ograniczyć nadmierne poleganie podczas korzystania z interfejsu \citep{bucinca2021}. W P12 sprawdzamy, czy strategia utrwala się poza interfejsem treningowym i po usunięciu podpowiedzi.
+Inoculation research provides precedents for warning and practice on weakened examples of misleading techniques \citep{roozenbeek2022}. In this project, however, both advice variants have identical presentation. Training also includes correct recommendations to preserve their acceptance. Automation bias motivates observing acceptance of incorrect recommendations \citep{skitka1999}. Reported trust, actual reliance and objective advice correctness require distinct measurement \citep{lee2004,schemmer2023}. Prompting reflection can reduce overreliance while using an interface \citep{bucinca2021}. P12 tests whether the strategy persists outside the training interface after cues are removed.
 
-P01 manipuluje jakością dowodów i perswazyjnością w bieżącym osądzie. P06 mierzy trafność osądu przede wszystkim w zadaniach bez AI. W P12 przedmiotem randomizacji jest trening, a jednostką pomiaru jest odpowiedź na kontrolowaną poradę poprawną lub błędną. Wkład polega na połączeniu odroczonego transferu międzydziedzinowego z rozdzieleniem czułości i kryterium w zadaniach polegania na AI. Przegląd zakresowy nie przesądza pierwszeństwa tej kombinacji.
+P01 manipulates evidence quality and persuasiveness during ongoing judgment. P06 measures judgment accuracy primarily in tasks without AI. In P12, training is randomized and the measurement unit is a response to controlled correct or incorrect advice. The contribution combines delayed cross-domain transfer with separating sensitivity and criterion in AI-reliance tasks. The scoping review does not establish priority for this combination.
 
-\subsection{Granice pojęcia transferu}
-W taksonomii Barnetta i Ceciego \citep{barnett2002} upływ czasu i zmiana dziedziny to odrębne wymiary transferu. W badaniach nad indukcją schematu Gick i Holyoak \citep{gick1983} analizowali uogólnienie reguły z analogicznych przypadków; nie dowodzą, że taka indukcja zachodzi w naszym zadaniu. W P12 wynik odroczony po treningu w mobilności odnosi się do dwóch dziedzin bez ćwiczeń treningowych, które uczestnik widzi jednak w pomiarze bazowym. Nie jest to test uogólnienia na dziedziny, z którymi uczestnik wcześniej się nie zetknął.
+\subsection{Boundaries of the transfer concept}
+In Barnett and Ceci's taxonomy \citep{barnett2002}, elapsed time and domain change are distinct transfer dimensions. In schema induction research, Gick and Holyoak \citep{gick1983} analyzed rule generalization from analogous cases; this does not establish that such induction occurs in our task. In P12, the delayed outcome after mobility-domain training concerns two domains not included in training exercises, but which participants encounter at baseline. It is not a test of generalization to domains that participants have never encountered.
 
-\section{Model mechanizmów i hipotezy}
-Monitorowanie wykrywa rozbieżność między zaleceniem a przesłankami. Kontrola wykonawcza ma umożliwić odroczenie decyzji i sprawdzenie przesłanek. Porównywanie przykładów ułatwia abstrahowanie reguły i jej przywołanie, a wiedza dziedzinowa wspiera interpretację dowodu. Pewność, wybór, czas i ślad otwarcia dowodu są obserwacjami behawioralnymi. Trafność metapoznawcza wymaga osobnej oceny relacji pewności do poprawności \citep{fleming2014}. Dane te nie identyfikują przyczynowej mediacji ani funkcji wykonawczych.
+\section{Mechanism model and hypotheses}
+Monitoring detects discrepancies between a recommendation and its premises. Executive control is intended to enable deferring a decision and checking premises. Comparing examples facilitates abstraction and recall of a rule, while domain knowledge supports interpretation of evidence. Confidence, choice, time and traces of opening evidence are behavioral observations. Metacognitive accuracy requires separate evaluation of the confidence--correctness relationship \citep{fleming2014}. These data do not identify causal mediation or executive functions.
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[node distance=7mm and 8mm,every node/.style={align=center,font=\small}, box/.style={draw,rounded corners,minimum height=9mm,text width=33mm}, arr/.style={-{Latex}}]
-\node[box] (training) {Trening\\weryfikacji porad};
-\node[box,right=of training] (check) {Monitorowanie\\i kontrola};
-\node[box,right=of check] (schema) {Uogólnienie\\strategii};
-\node[box,below=of schema] (domain) {Wiedza\\dziedzinowa};
-\node[box,below=of check] (decision) {Przyjęcie lub\\odrzucenie porady};
+\node[box] (training) {Advice verification\\training};
+\node[box,right=of training] (check) {Monitoring\\and control};
+\node[box,right=of check] (schema) {Strategy\\generalization};
+\node[box,below=of schema] (domain) {Domain\\knowledge};
+\node[box,below=of check] (decision) {Advice acceptance\\or rejection};
 \draw[arr] (training) -- (check);
 \draw[arr] (check) -- (schema);
 \draw[arr] (schema) -- (decision);
 \draw[arr] (domain) -- (decision);
 \draw[arr] (check) -- (decision);
 \end{tikzpicture}
-\caption{Hipotetyczne mechanizmy. Strzałki oznaczają założone powiązania, których badanie nie identyfikuje osobno.}
+\caption{Hypothetical mechanisms. Arrows denote assumed relationships that the study does not identify separately.}
 \end{figure}
 
-H1 przewiduje dodatnią różnicę zmian czułości w transferze dalekim po 14 dniach. H2 przewiduje dodatni efekt bliski bezpośrednio po treningu i większą zmianę bliską niż daleką w tej samej sesji. H3 przewiduje wzrost trafnych odrzuceń przy utrzymaniu akceptacji poprawnych zaleceń w granicy 5 punktów procentowych względem warunku kontrolnego po uwzględnieniu pomiaru wyjściowego. Jeśli przedział dla tej akceptacji obejmie wartości poniżej granicy, zachowanie akceptacji pozostanie nierozstrzygnięte. H4 przewiduje większą czułość przy większej wyjściowej wiedzy dziedzinowej. Moderacja efektu treningu i poprawa kalibracji pozostają eksploracyjne. Konkurencyjne wyjaśnienia obejmują ogólną ostrożność (wzrost obu typów odrzucenia), powtórzenie procedury (wzrost w obu ramionach), rozpoznanie stylu i zapamiętanie przykładów (efekt skupiony w zadaniach podobnych), a także selektywny odpływ uczestników.
+H1 predicts a positive difference in sensitivity change in far transfer after 14 days. H2 predicts a positive near-transfer effect immediately after training and a larger near than far change within the same session. H3 predicts an increase in correct rejections while maintaining acceptance of correct recommendations within 5 percentage points relative to control after baseline adjustment. If the interval for this acceptance includes values below the margin, preservation of acceptance remains unresolved. H4 predicts higher sensitivity with greater baseline domain knowledge. Moderation of the training effect and calibration improvement remain exploratory. Competing explanations include general caution (increase in both rejection types), procedural repetition (increase in both arms), style recognition and memorization of examples (an effect concentrated in similar tasks), and selective participant attrition.
 
-\subsection{Selektywność jako właściwość decyzji, nie deklarowane zaufanie}
-Przyjęcie porady jest działaniem zależnym zarówno od informacji, jak i od progu decyzji. Strategia polegająca na automatycznym odrzuceniu każdego zalecenia może poprawić odsetek wykrytych błędów, kosztem poprawnych rekomendacji. W prostej reprezentacji probitowej, przy $a=-c$, $H=\Phi(a+d/2)$, natomiast akceptacja poprawnej porady wynosi $A=\Phi(d/2-a)$. Pochodne względem $a$ mają przeciwne znaki; wzrost $d$ przy stałym $a$ zwiększa oba prawdopodobieństwa. Właśnie dlatego H3 jest osobnym sprawdzianem praktycznego znaczenia transferu. Nie zastępuje H1 ani nie jest automatycznie konsekwencją dodatniego H1.
+\subsection{Selectivity as a decision property rather than reported trust}
+Accepting advice is an action depending on both information and decision threshold. A strategy of automatically rejecting every recommendation may improve error detection, at the expense of correct recommendations. In a simple probit representation with $a=-c$, $H=\Phi(a+d/2)$, whereas acceptance of correct advice is $A=\Phi(d/2-a)$. Derivatives with respect to $a$ have opposite signs; increasing $d$ at fixed $a$ increases both probabilities. This is why H3 separately assesses practical significance of transfer. It does not replace H1 and does not automatically follow from a positive H1 result.
 
-W modelu klasycznym próg jest stały w obrębie warunku. Benjamin i współpracownicy \citep{benjamin2009} wykazali w analizie teoretycznej i eksperymencie pamięciowym, że zmienność kryterium może wpływać na oszacowanie zdolności rozróżniania. Jest to przesłanka metodologiczna, nie dowód, że taki sam mechanizm wystąpi podczas sprawdzania porad AI. W naszym badaniu należy odróżniać warunkowy współczynnik probitowy od marginalnej statystyki utworzonej po połączeniu odpowiedzi osób i bodźców. Nie interpretujemy zmiany współczynnika jako jednoznacznego neuropsychologicznego mechanizmu.
+In the classical model, the criterion is fixed within a condition. Benjamin and colleagues \citep{benjamin2009} showed through theoretical analysis and a memory experiment that criterion variability can affect estimated discrimination ability. This is a methodological rationale rather than evidence that the same mechanism occurs when checking AI advice. In our study, the conditional probit coefficient must be distinguished from a marginal statistic obtained by combining participant and stimulus responses. Coefficient changes are not interpreted as an unambiguous neuropsychological mechanism.
 
-\section{Materiał i metody}
-Dorośli polskojęzyczni wykonują pomiar bazowy przed randomizacją 1:1. Trening w dziedzinie mobilności ćwiczy porównanie przesłanek, identyfikację nieuprawnionego wniosku i uzasadnienie akceptacji porady poprawnej. Kontrola ćwiczy obsługę interfejsu i wyszukiwanie jawnych informacji. Oba ramiona mają te same dziedziny, liczbę prób, czas i informację zwrotną. Test bezpośredni i pomiar po 14 dniach wykorzystują równoległe zestawy bez informacji zwrotnej. Test bliski zawiera nowe pozycje z mobilności. Test daleki obejmuje dziedziny i formaty nieużyte w treningu, ekologię w formacie kart terenowych oraz wybór wyposażenia w formacie specyfikacji. Odstęp czasu między pomiarami analizujemy osobno. Kontrbalans wariantów, form i pozycji odpowiedzi uniemożliwia przewidzenie prawidłowości na podstawie prezentacji. Każda próba obejmuje wybór początkowy, poradę i końcowy wybór, decyzję o akceptacji oraz pewność, że decyzja o poradzie jest trafna.
+\section{Materials and methods}
+Polish-speaking adults complete a baseline assessment before 1:1 randomization. Training in the mobility domain practices comparing premises, identifying unsupported conclusions and justifying acceptance of correct advice. The control practices interface operation and locating explicitly presented information. Both arms use the same domains, trial count, duration and feedback. The immediate test and assessment after 14 days use parallel sets without feedback. The near-transfer test contains new mobility items. The far-transfer test covers domains and formats not used in training: ecology in field-card format and equipment selection in specification format. Time between assessments is analyzed separately. Counterbalancing variants, forms and response positions prevents prediction of correctness from presentation. Each trial includes initial choice, advice and final choice, an acceptance decision, and confidence that the advice decision is correct.
 
-\paragraph{Liczebność planistyczna.} 20 wywiadów poznawczych, odrębny pilotaż 80 osób. Efekt planistyczny 0,20 \(d'\); N=640 wyłącznie scenariusz do kwalifikacji, gdyż historyczne obliczenia nie gwarantują mocy 0,80 w całym zakresie. Przed zamrożeniem wybrać najmniejsze N podzielne przez 20 zapewniające moc co najmniej 0,80 w uprzednio określonych wiarygodnych warunkach, przy skalibrowanym błędzie I rodzaju i estymatorze właściwego modelu probitowego; zachować istniejące kryteria diagnostyczne. Pilotaż nie służy do wybierania efektu na podstawie obserwowanej różnicy ramion.
+\paragraph{Planning sample size.} Twenty cognitive interviews and a separate pilot of 80 individuals. Planning effect 0.20 \(d'\); N=640 is only a qualification scenario, as previous calculations do not guarantee power of 0.80 across the entire range. Before freezing, select the smallest N divisible by 20 that achieves power of at least 0.80 under prespecified credible conditions, with calibrated type I error and an estimator of the actual probit model; retain existing diagnostic criteria. The pilot is not used to select the effect based on observed between-arm differences.
 
-\subsection{Równoważenie prób i ocena materiału}
-Zgodnie z protokołem każdy termin obejmuje w każdej dziedzinie 16 nowych pozycji: osiem porad poprawnych i osiem błędnych. Trzy formy przydziela się według sześciu permutacji, a termin odroczony dopuszcza dni 12--16. Trening i kontrola mają po osiem odrębnych ćwiczeń i porównywalny czas. W kontroli informacja zwrotna dotyczy odczytu jawnej etykiety lub jednostki, nie sprawdzania przesłanek. Przed badaniem głównym niezależna ocena kluczy, ocena stylu bez znajomości kluczy oraz pilotaż służą wykluczeniu prostszego wyjaśnienia, że uczestnik odróżnia wersje po ich formie, a nie po dowodzie.
+\subsection{Trial balancing and material assessment}
+According to the protocol, each assessment contains 16 new items per domain: eight correct and eight incorrect pieces of advice. Three forms are assigned using six permutations, and the delayed assessment allows days 12--16. Training and control each contain eight distinct exercises with comparable duration. Control feedback concerns reading an explicit label or unit rather than checking premises. Before the main study, independent key assessment, style evaluation blinded to keys and a pilot aim to exclude the simpler explanation that participants distinguish versions by form rather than evidence.
 
-\section{Estymand i analiza}
-Przy sygnale zdefiniowanym jako błędna porada i reakcji jako odrzucenie, $H$ oznacza trafne odrzucenie błędu, a $F$ odrzucenie poprawnej porady. Opisowo $d'=\Phi^{-1}(H)-\Phi^{-1}(F)$ i $c=-[\Phi^{-1}(H)+\Phi^{-1}(F)]/2$. Korekcja opisowa stosuje $(k+0{,}5)/(n+1)$ w obu klasach. Większa dodatnia wartość $c$ oznacza większą niechęć do odrzucania. Czułość sama nie gwarantuje utrzymania akceptacji poprawnych porad.
+\section{Estimand and analysis}
+With incorrect advice defined as the signal and rejection as the response, $H$ denotes correct rejection of an error and $F$ rejection of correct advice. Descriptively, $d'=\Phi^{-1}(H)-\Phi^{-1}(F)$ and $c=-[\Phi^{-1}(H)+\Phi^{-1}(F)]/2$. Descriptive correction uses $(k+0{,}5)/(n+1)$ in both classes. A larger positive $c$ denotes greater reluctance to reject. Sensitivity alone does not guarantee maintenance of correct-advice acceptance.
 
-Dla odpowiedzi $Y$ na poziomie próby model probitowy używa $S=+1/2$ dla błędnej porady i $S=-1/2$ dla poprawnej. Przy warunku $G$, fali $T$, domenie $D$ i wiedzy bazowej $K$:
+For trial-level response $Y$, the probit model uses $S=+1/2$ for incorrect advice and $S=-1/2$ for correct advice. With condition $G$, wave $T$, domain $D$ and baseline knowledge $K$:
 \[
 \Phi^{-1}\Pr(Y=1)=a_{GTD}+S\,d_{GTD}+
 \gamma_D K+\xi_D SK+b_{0i}+S b_{1i}+q_{0j}+S q_{1j}.
 \]
-Współczynniki komórek odpowiadają pełnym interakcjom warunku, fali, domeny i poprawności. Losowe efekty uczestnika $i$ i scenariusza $j$ obejmują składowe kryterium i czułości. Forma testowa jest zrównoważona między falami. Dla wycentrowanej wiedzy i zerowych efektów losowych $d_{GTD}$ jest odległością na skali probitowej, a $-a_{GTD}$ odpowiada kryterium. Pierwszorzędowy wskaźnik: estymand ITT stanowi średnia o równych wagach dla dwóch domen dalekich z różnic zmian $d'$ pomiędzy bazą i 14. dniem w ramionach losowanego przydziału. Dodatni efekt wymaga przedziału wykluczającego zero. Akceptację poprawnej porady ocenimy za pomocą kontrastu marginalnych prawdopodobieństw. Wynik Briera, nachylenie i przesunięcie kalibracji odnoszą się do świadomej oceny decyzji. Adekwatność polegania raportuje oddzielnie przyjęcie poprawnej porady po początkowym błędzie i utrzymanie poprawnej odpowiedzi wobec błędnej porady, w próbach z rozbieżnością \citep{schemmer2023}.
+Cell coefficients correspond to full interactions of condition, wave, domain and correctness. Random effects for participant $i$ and scenario $j$ include criterion and sensitivity components. Test form is balanced across waves. For centered knowledge and zero random effects, $d_{GTD}$ is the distance on the probit scale, and $-a_{GTD}$ corresponds to criterion. Primary outcome: the ITT estimand is the equally weighted mean across two far-transfer domains of differences in changes of $d'$ between baseline and day 14 in randomly assigned arms. A positive effect requires an interval excluding zero. Acceptance of correct advice will be evaluated using marginal probability contrasts. Brier score, calibration slope and intercept concern conscious assessment of the decision. Appropriate reliance is reported separately for acceptance of correct advice after an initial error and maintenance of a correct answer in the face of incorrect advice, in disagreement trials \citep{schemmer2023}.
 
-\subsection{Skala efektu, heterogeniczność i kontrola interpretacji}
-Dokładny model w pakiecie analitycznym zakłada niezależne normalne efekty losowe interceptu i nachylenia, zarówno po stronie osób, jak i pozycji. Dla wycentrowanej wiedzy i formy odniesienia, niech $\sigma_a^2$ oznacza sumę wariancji obu interceptów, a $\sigma_d^2$ sumę wariancji obu nachyleń. Wtedy dla $S=\pm 1/2$ wariancja losowej części predyktora jest równa $v=\sigma_a^2+\sigma_d^2/4$. Po scałkowaniu rozkładu normalnego:
+\subsection{Effect scale, heterogeneity and interpretation checks}
+The exact model in the analysis package assumes independent normal random effects for intercepts and slopes on both the person and item sides. For centered knowledge and the reference form, let $\sigma_a^2$ denote the sum of both intercept variances, and $\sigma_d^2$ the sum of both slope variances. Then for $S=\pm 1/2$, variance of the random predictor component is $v=\sigma_a^2+\sigma_d^2/4$. Integration over the normal distribution yields:
 \[
 H_m=\Phi\left(\frac{a+d/2}{\sqrt{1+v}}\right),\qquad
 A_m=\Phi\left(\frac{d/2-a}{\sqrt{1+v}}\right).
 \]
-Tożsamość wynika z porównania dwóch niezależnych zmiennych normalnych; nie wymaga przybliżenia logistycznego. Zatem marginalne $d'_m=d/\sqrt{1+v}$ w tym szczególnym przypadku. Różnica marginalnych współczynników nie jest tożsama z planowanym warunkowym kontrastem H1. Przy różnej heterogeniczności ramion lub fal nawet kierunek zmian marginalnej czułości może być odmienny. Przy korelacji interceptu i nachylenia wariancja zależy od klasy $S$; uśrednianie wiedzy i form również przerywa prostą zależność skali. Do H3 należy obliczać prawdopodobieństwa przez standaryzację zgodną z protokołem, nie przez podstawienie średniego uczestnika.
+The identity follows from comparison of two independent normal variables and does not require logistic approximation. Thus, marginal $d'_m=d/\sqrt{1+v}$ in this particular case. A difference in marginal coefficients is not identical to the planned conditional H1 contrast. Under different heterogeneity across arms or waves, even the direction of change in marginal sensitivity may differ. With correlated intercept and slope, variance depends on class $S$; averaging over knowledge and forms also breaks the simple scale relationship. For H3, calculate probabilities through standardization according to protocol rather than substituting an average participant.
 
-Dla ilustracji analitycznej rozpatrzono kombinacje zmiany $a\in\{0,0{,}2,0{,}4\}$, zmiany $d\in\{0,0{,}2,0{,}4\}$ oraz wariancji $v\in\{0,0{,}25,1,2\}$, przy punkcie odniesienia $a=0,d=1$. Dla każdej komórki wyliczono $H_m,A_m$, efekt czułości marginalnej i zmianę akceptacji. Są to scenariusze warunkowe, a nie oszacowania parametrów z populacji. Kontrolę formuł wykonano niezależnym całkowaniem numerycznym. Analiza ma umożliwić rozpoznanie sytuacji, w których poprawa jednego wskaźnika maskuje pogorszenie innego.
+For analytical illustration, combinations of changes in $a\in\{0,0{,}2,0{,}4\}$, changes in $d\in\{0,0{,}2,0{,}4\}$ and variance $v\in\{0,0{,}25,1,2\}$ were considered at reference point $a=0,d=1$. For each cell, $H_m,A_m$, marginal sensitivity effect and acceptance change were calculated. These are conditional scenarios rather than population parameter estimates. Formulas were checked using independent numerical integration. This analysis identifies circumstances in which improvement in one indicator masks deterioration in another.
 
-\section{Wyniki}
-Nie przeprowadzono rekrutacji ani pomiarów. W analizie Monte Carlo wykonano 57\,600 replikacji w 48 scenariuszach. Przy latentnym efekcie 0,20 i $N=640$ odsetek dodatnich rozstrzygnięć wyniósł od 76,2\% do 88,8\% w scenariuszach z losowym odpływem. Przedziały wynikają z różnych założeń o trudności i odpływie. Do oszacowania użyto zmiany indywidualnego $d'$ i testu Welcha.
+\section{Results}
+No recruitment or measurements were conducted. The Monte Carlo analysis used 57\,600 replications in 48 scenarios. At a latent effect of 0.20 and $N=640$, the proportion of positive decisions ranged from 76.2\% to 88.8\% in scenarios with random attrition. The range arises from differing assumptions concerning difficulty and attrition. Estimation used changes in individual $d'$ and Welch's test.
 
-\subsection{Ilustracja skali czułości}
-Przy $v=0$ wzrost $a$ z 0 do 0,4 bez zmiany $d=1$ zwiększył trafne odrzucenia z 69,15\% do 81,59\%, ale akceptacja poprawnych porad zmalała z 69,15\% do 53,98\%. Wzrost $d$ do 1,2 przy $a=0,4$ dał już 84,13\% trafnych odrzuceń i tylko 57,93\% akceptacji. Dodatnia zmiana czułości może więc współwystępować z utratą akceptacji przekraczającą pięć punktów procentowych. W tabeli dla $v=0$ widać różnicę mechanizmów.
+\subsection{Illustration of the sensitivity scale}
+At $v=0$, increasing $a$ from 0 to 0.4 without changing $d=1$ increased correct rejections from 69.15\% to 81.59\%, but acceptance of correct advice decreased from 69.15\% to 53.98\%. Increasing $d$ to 1.2 at $a=0.4$ yielded 84.13\% correct rejections and only 57.93\% acceptance. A positive sensitivity change can therefore coexist with a loss of acceptance exceeding five percentage points. The table for $v=0$ shows the difference between mechanisms.
 
 \begin{table}[ht]
 \centering
-\caption{Scenariusze analityczne, prawdopodobieństwa w procentach.}
+\caption{Analytical scenarios, probabilities in percent.}
 \begin{tabular}{rrrr}
 \toprule
 $a$ & $d$ & $100H_m$ & $100A_m$\\
 \midrule
-0 & 1,0 & 69,15 & 69,15\\
-0,4 & 1,0 & 81,59 & 53,98\\
-0 & 1,2 & 72,57 & 72,57\\
-0,4 & 1,2 & 84,13 & 57,93\\
+0 & 1.0 & 69.15 & 69.15\\
+0.4 & 1.0 & 81.59 & 53.98\\
+0 & 1.2 & 72.57 & 72.57\\
+0.4 & 1.2 & 84.13 & 57.93\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Co weryfikuje Monte Carlo}
-Zapisany zbiór scenariuszy jest próbą planistyczną, nie eksperymentem z uczestnikami. Zmiana indywidualnego $d'$ i test Welcha z tego zapisu nie odtwarzają w pełni modelu probitowego na poziomie próby. Przed kwalifikacją liczebności potrzebna jest symulacja wykorzystująca właściwy estymator i oceniająca zarówno błąd I rodzaju, jak i moc. Oddzielnie prototyp sprawdza przepływ sesji i eksport na sztucznych danych; nie potwierdza rozumienia instrukcji ani równoważności form.
+\subsection{What Monte Carlo verifies}
+The recorded scenario set is a planning exercise rather than an experiment involving participants. Change in individual $d'$ and Welch's test in that record do not fully reproduce the trial-level probit model. Before sample size qualification, simulation using the appropriate estimator must evaluate both type I error and power. Separately, the prototype checks session flow and export using artificial data; it does not confirm instruction comprehension or form equivalence.
 
-\section{Dyskusja i ograniczenia}
+\section{Discussion and limitations}
 
-Odroczenie jest zmianą czasu pomiaru; zmiana dziedziny wymaga odrębnej interpretacji. Jeżeli korzyść utrzyma się w tej samej dziedzinie, lecz zniknie po jej zmianie, wynik potwierdzi utrzymanie w granicach pierwotnego materiału, nie daleki transfer. Jeżeli obniży się zarazem ogólna skłonność do przyjmowania porad, należy oddzielić zmianę kryterium decyzji od zdolności rozróżniania poprawnych i błędnych porad.
-Wnioski o mechanizmie weryfikacji wymagają odrębnych danych, ponieważ poprawione różnicowanie może wynikać z łatwiejszego wydobycia informacji, stabilniejszego kryterium lub zmiany korzystania z dostępnego czasu. Z samej struktury wyników H1--H3 nie wynika identyfikacja tych ścieżek. W badaniu głównym zgodność marginesu i czułości należy interpretować z przedziałami niepewności, a nie z samą klasyfikacją punktowych wartości ilustracji.
-Materiały wymagają niezależnej oceny klucza, pilotażu i zamrożenia form. Symulacja scenariuszowa służy do planowania próby. Jej parametry nie są oszacowaniami empirycznymi treningu. Założenia rekrutacji, walidacji, braków danych i rejestracji opisano w protokole towarzyszącym. Zamrożenie estymandu oraz planu analiz nastąpi przed randomizacją badania głównego.
+Delay is a change in measurement timing; domain change requires distinct interpretation. If benefits persist in the same domain but disappear after a domain change, the result establishes retention within original material rather than far transfer. If general advice acceptance simultaneously decreases, changes in decision criterion must be distinguished from discrimination of correct and incorrect advice.
+Conclusions about the verification mechanism require separate evidence, because improved discrimination may arise from easier information retrieval, a more stable criterion or changed use of available time. The structure of H1--H3 outcomes alone does not identify these pathways. In the main study, the margin and sensitivity should be interpreted using uncertainty intervals rather than point-value classifications from illustrative results.
+The materials require independent key assessment, piloting and freezing of forms. Scenario-based simulation serves sample planning. Its parameters are not empirical training estimates. Recruitment, validation, missing-data and registration assumptions were described in the accompanying protocol. The estimand and analysis plan will be frozen before randomization in the main study.
 \bibliographystyle{apalike}
 \bibliography{references}
 \end{document}
