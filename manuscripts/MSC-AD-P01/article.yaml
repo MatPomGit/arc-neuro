@@ -172,6 +172,18 @@ study:
     ### T02 E1.9 — lokalizacja checkpointu
 
     Potwierdzono odczyt binarny scripts/neurorehab/optimize_e121.sqlite z gałęzi artykułu: blob Git 40376441b76ea759b993ed6a1966785b34a519b2, nagłówek SQLite format 3, odpowiedź base64 7817720 znaków (z separatorami). Nie jest to wskaźnik LFS. Nie ustalono jeszcze SHA-256 bajtów ani liczby rekordów AD-P01; sam odczyt nagłówka nie potwierdza integralności. Dokumentacja scripts/neurorehab/README.md wskazuje runner glmm_e121_optimize.py i wznowienie z identycznym DB, kodem i seed. Raport JSON nie zawiera AD-P01. Następny krok: lokalny audyt tylko do odczytu (SHA-256, PRAGMA integrity_check, schemat i agregacja rekordów według config/projektu/fazy); nie uruchamiać runnera ani modyfikować checkpointu przed tym audytem. HOLD bez zmian.
+
+    ### T02 E1.10 — warianty parametrów i warunkowy odbiór (2026-12-31)
+
+    Decyzja o kontynuacji dotyczy przygotowania wariantów i dowodów do odrębnego odbioru, nie zamrożenia protokołu, liczebności ani rozpoczęcia pomiarów. Utrzymać AB/BA w dwóch odrębnych sesjach, cztery kombinacje kolejności i zestawu intencji, jednakowy harmonogram wskazówki i okno [60,90) s. Rozważane warianty różnią się wyłącznie liczbą zaplanowanych okazji, nie treścią komparatora ani estymandem. W każdym okresie wskazówka w 65 s przez 10 s; odpoczynek co najmniej 5 min między blokami, przerwanie na żądanie/dystres. Czas poniżej jest arytmetyczną dolną granicą jednej sesji: 90 s na próbę + przerwy, bez instrukcji, sprawdzania rozumienia, pomiaru epizodycznego, dodatkowego odpoczynku i transferu.
+
+    | Wariant | Próby łącznie / na okres | Bloki (na sesję) | Dolna granica czasu sesji | Historyczna moc N=60, beta=0,4 | Decyzja robocza |
+    | --- | --- | --- | --- | --- | --- |
+    | Lekki | 12 / 6 | 3+3 | 14 min | 0,6920 (95% CI 0,6828–0,7010) | ograniczona wykonalność/obciążenie, nie projekt potwierdzający bez ponownej kwalifikacji |
+    | Podstawowy | 20 / 10 | 5+5 | 20 min | 0,8924 (0,8862–0,8984) | preferowany punkt wyjścia, nie freeze |
+    | Intensywny | 40 / 20 | 5+5+5+5 | 45 min | 0,9957 (0,9942–0,9969) | wyłącznie wariant warunkowy, ocenić zmęczenie i dostępność; nie preferować na podstawie mocy |
+
+    Źródło: [E1.20](../../scripts/neurorehab/sensitivity_e119_console.json), blob 5b0cb758f9c7ed9f873948a9bbd6d0ac03aa24fd, B=10000 na fazę, raport z konsoli autora, fit_failures/qualified null. Wartości odnoszą się do historycznego generatora przy N=60 i beta=0,4; nie porównują nowych wariantów przy wspólnym mniejszym efekcie, przerwaniach bloków ani pełnym kontrbalansowaniu. Przy 20 próbach beta=0,3: moc 0,6701 (0,6608–0,6793); beta=0,2: 0,3606 (0,3512–0,3701). Nie wyznaczono minimalnego efektu klinicznego. Do dyskusji z klinicystą/zespołem: marginalne 5/7,5/10 pp, czyli 0,5/0,75/1 dodatkowej poprawnej okazji na 10 (średnia, nie próg indywidualny); nie utożsamiać z beta=0,2/0,3/0,4. Po uzgodnieniu SESOI wyznaczyć beta przez numeryczne rozwiązanie standaryzowanej marginalnej różnicy ryzyk w zatwierdzonym generatorze, z predefiniowanym bazowym ryzykiem i efektami losowymi. Przy dostępnych scenariuszach 20 prób jako domyślny kandydat; 12 rozważyć, jeśli obciążenie wykluczy 20; 40 tylko po odrębnej akceptacji obciążenia. Najpierw read-only audyt checkpointu E1.21; nie powtarzać istniejących obliczeń. Po akceptacji minimalnego efektu, maksymalnego czasu/obciążenia, kryteriów kwalifikacji klinicznej i zasobów rekrutacji, porównać dopuszczone warianty na zgodnym generatorze i najmniejszej siatce N=60,80,... (rozszerzać tylko gdy zasoby potwierdzone) z kryteriami E1.8 i dodatkowymi brakami/przerwaniem. Jeżeli żaden projekt nie mieści się w granicach klinicznych i mocy/precyzji, pozostawić HOLD, nie narzucać większej próby. Bez nowych symulacji, rekrutacji, pomiarów, zmiany H1 lub zgód. T02 nadal BLOCKED na odbiór zamrożenia.
   provenance: ''
 dependencies:
   tools: []
@@ -191,7 +203,7 @@ roadmap:
     | T04 | T03 | NOT_RUN | Po wymaganych zgodach przeprowadzić pilotaż wykonalności i zaktualizować parametry przed badaniem głównym. Odbiór: kompletna ewidencja i kryteria protokołu. | Brak |
     | T05 | T04 | NOT_RUN | Po zatwierdzeniu protokołu i rekrutacji zebrać dane, wykonać analizę i zredagować manuskrypt. Odbiór: odtwarzalne wyniki, rzetelne wnioski, przegląd i kompilacja PDF. | Brak |
 
-    Następne zadanie: T02 (rozstrzygnięcie parametrów przed zamrożeniem). N=60 przy beta=0,4 wyłącznie referencyjne; 20 prób jako kandydat techniczny. Właściciel wraz z zespołem klinicznym musi zaakceptować minimalny istotny efekt, obciążenie i kryteria kwalifikacji; następnie potwierdzić moc dla zgodnego generatora. Nie utożsamiać GO T01 z akceptacją T02. Nie rozpoczynać pomiarów ani publikacji w ramach tego etapu.
+    Następne zadanie: T02 (warianty przygotowane w E1.10; odrębny odbiór przed zamrożeniem). N=60 przy beta=0,4 wyłącznie referencyjne; 20 prób jako kandydat techniczny. Właściciel wraz z zespołem klinicznym musi zaakceptować minimalny istotny efekt, obciążenie i kryteria kwalifikacji; następnie potwierdzić moc dla zgodnego generatora. Nie utożsamiać GO T01 z akceptacją T02. Nie rozpoczynać pomiarów ani publikacji w ramach tego etapu.
 
 
     ## Ścieżka publikacyjna do zgłoszenia
