@@ -157,6 +157,12 @@ roadmap:
     Wersja 1.1.0 `main.tex` rozszerza uzasadnienie decyzji, definicje map czasu i przedziałów predykcji, pokrycie na wspólnym zbiorze zdarzeń oraz osobne miary dostępności i szerokości. Są to propozycje metodyczne, nie aktywacja T02. Przejrzane źródła: Bland i Altman (1986), sekcje Measuring Agreement i Precision of Estimated Limits of Agreement; Pernet et al. (2020), Box 1 i opis parametrów akwizycji; Kothe et al. (2025), wprowadzenie i omówienie opóźnień toru; Gneiting i Raftery (2007), sekcja 6.2, równanie 43. DOI w bibliografii. Nie zmieniono study.md, study.yaml, paper.json, aparatury ani zakresu innych prac. Decyzja STOP_STANDALONE pozostaje aktualna; następny krok naukowy wyłącznie po odrębnej decyzji właściciela.
 
 
+    ## T01 REASSESS (2026-12-31)
+
+    Ponowna ocena odrębności i wykonalności, bez decyzji GO. Bazy: arc-neuro bade7ed3888b210e6b906670d2198385a6bdcb45, arc-ai 8a943c6e155e32994c73c785a2f18945b2a579ac. Porównano [ADHD-P05](https://github.com/MatPomGit/arc-neuro/blob/bade7ed3888b210e6b906670d2198385a6bdcb45/manuscripts/MSC-ADHD-P05/article.yaml), [SYNC-P01](https://github.com/MatPomGit/arc-ai/blob/8a943c6e155e32994c73c785a2f18945b2a579ac/manuscripts/MSC-SYNC-P01/article.yaml) i [SYNC-P02](https://github.com/MatPomGit/arc-ai/blob/8a943c6e155e32994c73c785a2f18945b2a579ac/manuscripts/MSC-SYNC-P02/article.yaml). P01 ocenia błąd syntetycznego czasu recovery; P02 kalibrację opóźnienia kamery, z pokryciem jako miarą pomocniczą. ADHD-P05 zawiera już syntetyczną kwalifikację modelu afinicznego, jitteru i niespójnych kotwic; jego T1 pozostaje PARTIAL, fizyczna kwalifikacja Muse NOT_RUN. Żaden z tych dowodów nie potwierdza fizycznego pokrycia nominalnych przedziałów P04.
+
+    **Rozstrzygnięcie: utrzymać STOP_STANDALONE (T01 VERIFIED_STOP).** Pokrycie 95%, szerokość i dostępność pozostają wartościowym, ale odrębnym aspektem jakości synchronizacji, niewystarczającym samoistnie do drugiego artykułu o tych samych mapach czasu i zbiorze referencyjnym. Najmniejszy sensowny wariant to ewentualny komponent metrologiczny ADHD-P05: wspólne repliki syntetyczne, odrębne zdarzenia dopasowania i walidacji, wspólny mianownik pokrycia i jawne braki, bez powtarzania infrastruktury. SYNC-P01 zachowuje wynik recovery, SYNC-P02 wynik opóźnienia kamery. Przeniesienie komponentu wymaga odrębnego zatwierdzenia jego zakresu. Samodzielność można ponownie rozważyć przy udokumentowanej luce metodycznej, odrębnym estymatorze lub benchmarku oraz niezależnej referencji odpowiedniej do deklarowanego rodzaju walidacji. Nie przeprowadzono nowych eksperymentów, symulacji ani systematycznego przeglądu literatury. T02–T04 i PUB pozostają BLOCKED, research_state deferred, protocol_frozen=false.
+
     ## Ścieżka publikacyjna do zgłoszenia
 
     **Stan:** nie zgłaszać osobno; tylko zaakceptowany wynik przenieść do odpowiedniego istniejącego projektu po odrębnym uzgodnieniu. Ten plan nie jest upoważnieniem do wznowienia ani zgłoszenia.
@@ -202,6 +208,10 @@ evidence:
   stage_present: true
 history: |
   # Historia zmian MSC-SYNC-P04
+
+  ## 2026-12-31: REASSESS
+
+  Ponowiono T01 na aktualnych źródłach ADHD-P05, SYNC-P01 i SYNC-P02; utrzymano STOP_STANDALONE, bez aktywacji badań, wyników, zmiany statusu publikacji ani zgód.
 
   ## 2026-12-15: wersja 1.1.0
 
