@@ -13,7 +13,12 @@ class PredictionCutoffContract(unittest.TestCase):
 
     def test_p06_missing_labels(self):
         root = ROOT / "manuscripts/MSC-ADHD-P06"
-        for name in ("main.tex", "article.yaml"):
+        for name, missing, complete in (
+            ("main.tex", "a missing label, not a negative outcome",
+             "full observation through the 30th second"),
+            ("article.yaml", "brak etykiety, nie wynik ujemny",
+             "kompletnej obserwacji do 30. sekundy"),
+        ):
             source = (root / name).read_text(encoding="utf-8")
-            self.assertIn("brak etykiety, nie wynik ujemny", source)
-            self.assertIn("kompletnej obserwacji do 30. sekundy", source)
+            self.assertIn(missing, source)
+            self.assertIn(complete, source)
