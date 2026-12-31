@@ -25,7 +25,7 @@ overview: |
 
   **Tytuł w katalogu:** Reprodukowany schemat zdarzeń recovery i deterministyczny replay
 
-  **Status:** Methods manuscript; finite synthetic validation completed for the documented revisions. Independent clean-checkout replay and final evidence-package review remain pending. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
+  **Status:** Methods manuscript; finite synthetic validation completed for the documented revisions. Clean hosted-runner replay has passed on the recorded exact revision; independent final evidence-package review remains pending. Public manuscript release authorized by the owner on 2026-11-26. Scientific review and final visual verification remain pending.
 
   - [Manuscript](main.tex)
   - [Study record](article.yaml)
@@ -92,7 +92,7 @@ study:
 
     ## Imported manuscript and scientific contracts
 
-    The complete source is [main.tex](main.tex). Methods manuscript; synthetic execution evidence is recorded in ROADMAP.md. Clean independent checkout, package archive and scientific review remain pending. The following contract snapshots complement the manuscript; their presence does not authorize participant recruitment.
+    The complete source is [main.tex](main.tex). Methods manuscript; synthetic execution evidence is recorded in article.yaml. Clean hosted-runner replay has passed; independent final package and scientific review remain pending. The following contract snapshots complement the manuscript; their presence does not authorize participant recruitment.
 
     - [contracts/config/controller_rules.example.json](contracts/config/controller_rules.example.json)
     - [contracts/config/core_session_state_machine.example.json](contracts/config/core_session_state_machine.example.json)
@@ -241,6 +241,13 @@ roadmap:
     Statusy i zgody bez zmian; koszt publikacji sprawdzić w PUB1.
 
     24.12: recenzja #231: kwalifikacja kopert odrzuca dodatkowe start/end po deduplikacji; nowy test obejmuje oba błędy i identyczną dostawę granic. Nie dopisywać tych przypadków do historycznej dziewiątki. Rozdzielono walidator korpusu, kwalifikację sekwencji i replay decyzji; tabela xAPI jest mapowaniem projektu, nie adapterem. T05 IN_PROGRESS, T06 BLOCKED; exact CI i clean package nadal wymagane.
+
+    ## T05: clean hosted-runner replay and traceable evidence (2026-12-31)
+
+    Dokładny HEAD `bade7ed3888b210e6b906670d2198385a6bdcb45`, [CI 52874404279 / job 163687515677](https://github.com/MatPomGit/arc-neuro/actions/runs/52874404279/job/163687515677): checkout i przypięte czyste zależności lib-events/lib-adapt, Python 3.12.3, Ubuntu 24.04. Wykonano dwa niezależne procesy konformancji i replay; wszystkie trzy porównania cmp zakończone PASS. Z logów potwierdzono 3/3 referencje, 7/7 odrzuceń i diagnostyk, 9/9 decyzji oraz 9/9 metod unittest (w tym pełna dziedzina referencyjna, dodatkowe granice i tabela schematu); kompilacja PDF PASS.
+
+    [Archiwum logów CSV/JSON/replay/unittest i manifest źródeł](conformance/ci-52874404279.json) zachowuje treść outputów znormalizowaną do LF po usunięciu prefiksów logu, nie bezpośrednio pobrane oryginalne pliki; nie przypisuje im SHA-256 oryginałów. Dowód ogranicza się do testów syntetycznych i wskazanego SHA. Kolejka 7/7 pozostaje dowodem historycznym w METHOD_VALIDATION_CHECKLIST.md; transport, sprzęt i uczestnicy NOT_RUN. T05 nadal IN_PROGRESS: niezależny końcowy odbiór pakietu, kompletność archiwum, konfrontacja z literaturą i kontrola wizualna PDF; T06/PUB bez zmian. Nie wymagać rekrutacji dla tego artykułu metodycznego.
+
   todo: null
   results_plan: null
 publication:
