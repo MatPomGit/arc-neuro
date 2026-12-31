@@ -1,71 +1,71 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[polish]{babel}
+\usepackage[english]{babel}
 \usepackage{lmodern}
 \usepackage[margin=27mm]{geometry}
 \usepackage{microtype}
 \usepackage{amsmath}
 \usepackage[hidelinks]{hyperref}
-\title{Dwuwymiarowa mapa doliny niesamowitości: realizm wyglądu i naturalność zachowania}
+\title{A two-dimensional map of the uncanny valley: Appearance realism and behavioral naturalness}
 \author{Mateusz Pomianek}
-\date{Szkic naukowy, wersja 0.4.0, 27 listopada 2026}
+\date{Research manuscript, version 0.4.0, 27 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Czy realizm wyglądu postaci i naturalność jej ruchu mają niezależne efekty w ocenach niesamowitości i czy wchodzą ze sobą w interakcję? Przedstawiono prospektywny projekt badania oparty na wspólnej platformie ST-08, wykorzystujący archiwalne nagrania zachowań odtwarzane na syntetycznych postaciach o kontrolowanym wyglądzie. Pierwszorzędowy wskaźnik: interakcja czynników A i B na skali zmiennej ukrytej w modelu porządkowym. Marginalna powierzchnia ocen stanowi odrębny estymand. Badanie nie dostarczyło dotąd danych ani wyników empirycznych.
+Do a character's appearance realism and movement naturalness have independent effects on eeriness ratings, and do they interact? We present a prospective study design based on the shared ST-08 platform, using archived recordings of behavior reproduced on synthetic characters with controlled appearance. Primary outcome: the interaction of factors A and B on the latent-variable scale of an ordinal model. The marginal rating surface constitutes a separate estimand. The study has not yet yielded data or empirical results.
 \end{abstract}
-\section{Wprowadzenie}
-Zależność między wyglądem jednostki a widocznym przebiegiem jej zachowania jest zasadniczym elementem społecznej percepcji. W kontaktach z robotami społecznymi i realistycznymi awatarami nieoczekiwana mimika, gest, kontakt wzrokowy i dynamika wypowiedzi mogą wpływać na reakcje odbiorcy. Nie oznacza to jednak, że każda atypowa ekspresja musi być oceniana negatywnie, ani że jest uprawnione utożsamianie ekspresji z intensywnością doświadczanych emocji.
+\section{Introduction}
+The relationship between an individual's appearance and the visible progression of their behavior is a fundamental aspect of social perception. In interactions with social robots and realistic avatars, unexpected facial expressions, gestures, gaze, and speech dynamics may influence the observer's responses. This does not imply, however, that every atypical expression must be evaluated negatively or that expression can legitimately be equated with the intensity of experienced emotions.
 
-Projekt stanowiska ST-08 umożliwi oddzielenie zachowania rzeczywistego człowieka, wyodrębnionego z istniejących nagrań interakcji, od syntetycznej formy jego reprezentacji. Pozwala to porównywać te same zdarzenia w kontrolowanym wyglądzie awatara. Nie można jednak przyjąć, że retargeting automatycznie zachowuje wszystkie własności zachowania. Jego dokładność i sposób deformowania sygnałów muszą być sprawdzone niezależnie od właściwego eksperymentu.
-\section{Podstawy teoretyczne}
-Hipoteza doliny niesamowitości zakłada możliwość niemonotonicznej zależności między podobieństwem do człowieka a reakcją afektywną (Mori et al., 2012). Przegląd Kätsyri et al. (2015) wskazuje niedopasowanie percepcyjne jako jeden z możliwych mechanizmów, nie jako uniwersalne wyjaśnienie wszystkich efektów. Badania nad predykcją działania (Saygin et al., 2012) uzasadniają odrębne rozpatrywanie wyglądu i ruchu, lecz nie dowodzą, że ich interakcja musi generować lokalne maksimum subiektywnego dyskomfortu.
+The proposed ST-08 platform will enable separation of real human behavior extracted from existing recordings of interactions from its synthetic representation. This permits comparison of the same events across controlled avatar appearances. However, retargeting cannot be assumed to preserve all behavioral properties automatically. Its accuracy and the ways it distorts signals must be assessed independently of the principal experiment.
+\section{Theoretical background}
+The uncanny valley hypothesis proposes a potentially nonmonotonic relationship between human likeness and affective response (Mori et al., 2012). The review by Kätsyri et al. (2015) identifies perceptual mismatch as one possible mechanism, not a universal explanation for all effects. Research on action prediction (Saygin et al., 2012) provides grounds for considering appearance and motion separately but does not establish that their interaction must generate a local maximum of subjective discomfort.
 
-Projekt rozróżnia trzy konkurencyjne struktury: addytywność, interakcję bez maksimum wewnętrznego oraz interakcję z maksimum wewnętrznym. Rozbieżność między wyglądem i zachowaniem jest hipotezą mechanistyczną, której nie można utożsamiać z samym statystycznym odrzuceniem addytywności. Oceny niesamowitości należy odróżniać od atrakcyjności, znajomości i przypisywanej sprawczości. Badanie nie obejmuje bezpośredniego pomiaru neuronalnego błędu predykcji.
+The project distinguishes three competing structures: additivity, an interaction without an interior maximum, and an interaction with an interior maximum. Mismatch between appearance and behavior is a mechanistic hypothesis that cannot be equated with statistical rejection of additivity alone. Eeriness ratings must be distinguished from attractiveness, familiarity, and attributed agency. The study does not directly measure neural prediction error.
 
-Saygin et al. (2012) porównali człowieka, robota i androida w trzech kombinacjach wyglądu i ruchu. Takie porównanie uzasadnia pytanie o niedopasowanie, lecz nie lokalizuje maksimum na dwuwymiarowej powierzchni. W projekcie P02 kilka stopni każdego czynnika pozwala odróżnić podwyższenie ocen w jednym kierunku od lokalnego maksimum zdefiniowanego wobec sąsiadów. Sposób kodowania skali ma tu znaczenie: nieliniowe przejście od skali latentnej do oczekiwanej kategorii oceny może zmieniać kształt powierzchni marginalnej, dlatego test rodziny interakcji i test położenia maksimum są odrębne.
+Saygin et al. (2012) compared a human, a robot, and an android across three combinations of appearance and motion. Such a comparison motivates the question of mismatch but does not locate a maximum on a two-dimensional surface. In P02, several levels of each factor enable discrimination between increased ratings in one direction and a local maximum defined relative to neighbors. The scale coding matters: nonlinear transformation from the latent scale to the expected rating category may alter the shape of the marginal surface, so testing the interaction family and testing the location of a maximum are distinct tasks.
 
-\section{Cel i hipotezy}
-Czy realizm wyglądu postaci i naturalność jej ruchu mają niezależne efekty w ocenach niesamowitości i czy wchodzą ze sobą w interakcję?
-\paragraph{H1.} W ocenie niesamowitości wystąpi interakcja realizmu wyglądu i naturalności ruchu, wykraczająca poza sumę ich efektów.
-\paragraph{H2.} Powierzchnia ocen może mieć lokalne maksima dyskomfortu, lecz istnienie takiej struktury nie jest przyjmowane z góry.
-Przed badaniem potwierdzającym konieczne jest ustalenie estymandu, sposobu kodowania efektu, kryteriów jakości, mocy oraz procedury radzenia sobie z wielokrotnymi porównaniami.
-\section{Materiał i metody}
-Wspólne zwalidowane klipy ST-08 z niezależną manipulacją wyglądu A i kinematyki B. Zależności czasowe pierwotnego zachowania, kadr i kontekst są kontrolowane.
+\section{Aim and hypotheses}
+Do a character's appearance realism and movement naturalness have independent effects on eeriness ratings, and do they interact?
+\paragraph{H1.} An interaction between appearance realism and movement naturalness will occur in eeriness ratings, beyond the sum of their effects.
+\paragraph{H2.} The rating surface may contain local maxima of discomfort, but their existence is not assumed in advance.
+Before the confirmatory study, the estimand, effect-coding scheme, quality criteria, power, and procedure for handling multiple comparisons must be established.
+\section{Materials and methods}
+Shared validated ST-08 clips with independent manipulation of appearance A and kinematics B. The temporal dependencies of the original behavior, framing, and context are controlled.
 
-Randomizowany eksperyment ekranowy z kilkoma poziomami A i B; kalibracja percepcyjna, kilka postaci i źródłowych interakcji, efekty wewnątrzosobnicze.
+A randomized screen-based experiment with several levels of A and B; perceptual calibration, several characters and source interactions, and within-person effects.
 
-Pierwszorzędowy wskaźnik: interakcja czynników A i B na skali zmiennej ukrytej w modelu porządkowym. Marginalna powierzchnia ocen stanowi odrębny estymand. Jednostką analizy jest ocena konkretnej sekwencji przez konkretnego obserwatora; należy uwzględnić zależność prób od źródłowej osoby, scenariusza i postaci. Zbieranie odpowiedzi behawioralnych nie wymaga EEG ani okulografii. Szacowana orientacja spojrzenia w archiwalnym filmie nie jest laboratoryjnym pomiarem eye trackingu.
-\subsection{Kalibracja niezależności manipulacji}
+Primary outcome: interaction of factors A and B on the latent-variable scale of an ordinal model. The marginal rating surface constitutes a separate estimand. The unit of analysis is a specific observer's rating of a specific sequence; dependence of trials on source person, scenario, and character must be taken into account. Collection of behavioral responses does not require EEG or eye tracking. Estimated gaze orientation in archived video is not laboratory eye tracking.
+\subsection{Calibration of manipulation independence}
 
-Każda komórka układu zawiera określone połączenie realizmu i naturalności. Podwyższenie realizmu obrazu powinno zmieniać ocenę wyglądu także wtedy, gdy naturalność ruchu jest niska; analogicznie różnica naturalności powinna być czytelna przy każdym poziomie wyglądu. Dodatkowo ocenia się, czy zmiana jednego czynnika mieści się w dopuszczalnym zakresie wpływu na ocenę drugiego. Sam brak istotności efektu krzyżowego nie potwierdza równoważności. Klipy muszą zachować akceptowalną jakość renderowania w całym układzie, aby wada rekonstrukcji nie występowała tylko w komórce o określonej kombinacji A i B.
+Each cell of the design contains a specified combination of realism and naturalness. Increased visual realism should change appearance ratings even when movement naturalness is low; likewise, differences in naturalness should be discernible at every level of appearance. We additionally assess whether changing one factor has an acceptably small influence on ratings of the other. Mere nonsignificance of a cross-effect does not establish equivalence. Clips must maintain acceptable rendering quality throughout the design so that a reconstruction defect does not occur solely in a particular cell combining A and B.
 
-\section{Plan analizy}
-Podstawowy model konfirmacyjny jest kumulacyjnym modelem porządkowym z interakcją czynników A i B. Modele GAMM pozostają eksploracyjne.
+\section{Analysis plan}
+The principal confirmatory model is a cumulative ordinal model with an interaction of factors A and B. GAMM models remain exploratory.
 
-Zamrożenie estymandu i planu porównań nastąpi po pilotażu technicznym i przed dostępem do danych konfirmacyjnych. Należy zachować oddzielnie analizy eksploracyjne, raportować przedziały niepewności, wielkości efektów oraz reguły wyłączenia bodźców z błędną animacją. Trafność konstruktu wymaga niezależnej kalibracji realizmu wyglądu i percepcyjnej naturalności zachowania.
+The estimand and comparison plan will be frozen after the technical pilot and before access to confirmatory data. Exploratory analyses must be kept separate. Reports must include uncertainty intervals, effect sizes, and rules for excluding stimuli with erroneous animation. Construct validity requires independent calibration of appearance realism and perceptual naturalness of behavior.
 \input{design.tex}
-\subsection{Prospektywna decyzja metodologiczna}
-Zachować cztery poziomy każdego czynnika i globalną rodzinę dziewięciu interakcji latentnych; nie wybierać po danych najkorzystniejszej komórki. Kalibracja na dwóch oddzielnych skalach 1–5. Robocze kryteria: dla każdego sąsiedniego poziomu zamierzonego wymiaru punktowa różnica oczekiwanych ocen co najmniej 0,5 pkt i jednoczesna dolna granica 95-procentowa powyżej zera; dla krzyżowych efektów sąsiednich poziomów jednoczesne przedziały 90-procentowe całkowicie w granicach ±0,25 pkt. Ocenić kontrasty we wszystkich poziomach drugiego czynnika, nie maskować niepowodzenia przez agregację. Pilot 80 obserwatorów jako scenariusz do symulacji precyzji; każdy widzi po jednym klipie na komórkę z odrębnych sekwencji, przy zrównoważonych źródłach i awatarach. Jeżeli obciążenie nieakceptowalne, z góry zrównoważone bloki niepełne i ponowna symulacja. Główny model kumulacyjny: utrzymać istniejącą rodzinę przedziałów a posteriori z korektą Bonferroniego jako kandydata, sprawdzić częstość fałszywych decyzji pod pełnym H0 i przy efektach addytywnych oraz pokrycie. Marginalne maksima są wtórne; cztery komórki wewnętrzne, 16 kontrastów z sąsiadami, jednoczesna rodzina. Progi i N wymagają kwalifikacji, HOLD bez zmian.
+\subsection{Prospective methodological decision}
+Retain four levels per factor and the global family of nine latent interactions; do not choose the most favorable cell after observing the data. Calibration uses two separate 1--5 scales. Provisional criteria: for every adjacent level of the intended dimension, the point difference in expected ratings must be at least 0.5 points and the simultaneous 95\% lower bound must exceed zero; for cross-effects of adjacent levels, simultaneous 90\% intervals must lie entirely within ±0.25 points. Evaluate contrasts at all levels of the other factor and do not conceal failures through aggregation. A pilot of 80 observers is a scenario for precision simulation; each observer sees one clip per cell from distinct sequences, with balanced sources and avatars. If the burden is unacceptable, define balanced incomplete blocks in advance and repeat the simulation. Principal cumulative model: retain the existing family of Bonferroni-adjusted posterior intervals as a candidate and check the frequency of false decisions under the global H0 and additive effects, as well as coverage. Marginal maxima are secondary: four interior cells, 16 contrasts with neighbors, and a simultaneous family. Thresholds and N require qualification; HOLD remains unchanged.
 
-\section{Eksperymenty obliczeniowe}
+\section{Computational experiments}
 
-W rozwojowej symulacji ciągłej wygenerowano cztery scenariusze na siatce $4\times4$: brak efektów, efekty addytywne, interakcję i lokalny szczyt. Interakcję testowano po odjęciu średnich wierszy i kolumn od odpowiedzi. Szum bodźców jest w tym generatorze niezależny między osobami, dlatego symulacja nie odtwarza współdzielenia klipów ani porządkowej skali pomiaru. W zapisanym przebiegu kontrolnym wykonano po dziesięć replikacji na scenariusz, z zerową składową szumu bodźców. Nie jest to podstawa oceny liczebności.
+A developmental continuous-response simulation generated four scenarios on a $4\times4$ grid: no effects, additive effects, interaction, and a local peak. The interaction was tested after subtracting row and column means from the responses. Stimulus noise in this generator is independent across individuals, so the simulation does not reproduce clip sharing or an ordinal measurement scale. The saved control run comprised ten replications per scenario with a zero stimulus-noise component. This does not provide a basis for estimating sample size.
 
-W odrębnym przebiegu technicznym generatora porządkowego wykonano po pięć replikacji dla scenariusza zerowego i scenariusza interakcji; w każdym zapisano po trzy prawidłowe dopasowania. Są to dane syntetyczne. Tak mały przebieg służy wykrywaniu problemów z dopasowaniem i agregacją wyników. Ocenę reguły decyzji należy przeprowadzić odrębnie dla scenariusza bez interakcji, addytywności i alternatyw, z uwzględnieniem niepowodzeń dopasowania oraz niepewności Monte Carlo.
+A separate technical run of the ordinal generator used five replications each for the null and interaction scenarios; three successful fits were recorded in each. These are synthetic data. Such a small run serves to detect problems with fitting and aggregation. The decision rule must be evaluated separately for no-interaction, additive, and alternative scenarios, considering failed fits and Monte Carlo uncertainty.
 
-\section{Wyniki}
-Nie zebrano jeszcze danych empirycznych i nie wykonano analiz potwierdzających. W niniejszym opracowaniu nie przypisuje się wartości statystycznych, wyników skal, skuteczności diagnostycznej ani dowodów występowania doliny niesamowitości.
-\section{Dyskusja i ograniczenia}
+\section{Results}
+Empirical data have not yet been collected and confirmatory analyses have not been performed. This work does not assign statistical values, scale scores, diagnostic effectiveness, or evidence that the uncanny valley occurs.
+\section{Discussion and limitations}
 
-Niedopasowanie może powodować interakcję bez wyraźnego lokalnego maksimum. Model może wtedy różnie opisywać nachylenie w zależności od poziomu drugiego czynnika, ale żadna komórka nie przewyższy sąsiadów zgodnie z przyjętym kryterium. Wniosek o lokalnym szczycie wymaga odrębnego sprawdzenia położenia i porównania sąsiedztwa. Rozwojowy wynik na zmiennej ciągłej nie zastępuje kwalifikacji skali porządkowej i materiału współdzielonego między obserwatorami.
-Jest to mapa podstawowego efektu, nie test przyczynowego wpływu oczekiwań z P03 ani naturalnych profili komunikacji z P04. Prawa do korzystania z oryginalnych nagrań i rozpowszechniania pochodnych animacji nie wynikają automatycznie z publicznej dostępności bazy. Rekonstrukcja mimiki i ruchu z pojedynczej kamery może zawierać systematyczne błędy. Dla badań z udziałem nowych obserwatorów konieczne są właściwa kwalifikacja etyczna, ochrona danych i jasno określona procedura zgody.
+Mismatch may produce an interaction without a distinct local maximum. A model may then describe slopes differently depending on the level of the other factor, while no cell exceeds its neighbors according to the adopted criterion. A conclusion about a local peak requires separate verification of its location and comparison with the neighborhood. A developmental result using a continuous variable cannot replace qualification of the ordinal scale and stimuli shared among observers.
+This is a map of the basic effect, not a test of the causal effect of expectations in P03 or natural communication profiles in P04. Rights to use original recordings and distribute derivative animations do not automatically follow from public availability of a database. Reconstruction of facial expressions and motion from a single camera may contain systematic errors. Studies with new observers require appropriate ethical evaluation, data protection, and a clearly specified consent procedure.
 
-Wyniki negatywne oraz niejednoznaczne mają znaczenie naukowe, jeśli kontrolowano jakość bodźców, precyzję analizy i heterogeniczność kontekstu. Szczególnie w przypadku różnorodności komunikacji nie można wywodzić wewnętrznych stanów psychicznych z nietypowej ekspresji widocznej na twarzy ani sprowadzać zróżnicowania do jednolitej cechy klinicznej.
-\section{Wnioski}
-Zaproponowano odrębny problem naukowy i sposób jego przyszłego falsyfikowania. Uprawnienia do nagrań, walidacja rekonstrukcji zachowania, prerejestracja i badania obserwatorów pozostają do wykonania. Powstanie szkicu LaTeX nie stanowi dowodu gotowości publikacyjnej.
-\section*{Literatura}
+Negative and inconclusive findings are scientifically informative when stimulus quality, analytical precision, and contextual heterogeneity have been controlled. In particular, with respect to communication diversity, internal psychological states cannot be inferred from atypical facial expressions, nor can variation be reduced to a uniform clinical characteristic.
+\section{Conclusions}
+We propose a distinct scientific problem and a prospective means of falsifying it. Permissions for recordings, validation of behavior reconstruction, preregistration, and observer studies remain outstanding. Creating a LaTeX draft does not demonstrate publication readiness.
+\section*{References}
 \begin{description}
 \item Kätsyri, J., Förger, K., Mäkäräinen, M., \& Takala, T. (2015). A review of empirical evidence on different uncanny valley hypotheses: Support for perceptual mismatch as one road to the valley of eeriness. \textit{Frontiers in Psychology, 6}, Article 390. \url{https://doi.org/10.3389/fpsyg.2015.00390}
 \item Mori, M., MacDorman, K. F., \& Kageki, N. (2012). The uncanny valley [From the field]. \textit{IEEE Robotics \& Automation Magazine, 19}(2), 98--100. \url{https://doi.org/10.1109/MRA.2012.2192811}
