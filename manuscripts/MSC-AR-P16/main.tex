@@ -73,7 +73,7 @@ After calibration and randomization, the policy controls difficulty during the t
 
 The estimand, quality assessment rules and handling of missing observations will be frozen before outcome data are accessed. The report will include an estimate of the primary contrast with an uncertainty interval and complete denominators. If secondary hypotheses are specified, handling of multiple testing should be determined before analysis.
 
-The proposed H2 estimand is the marginal difference in resumption probabilities between the challenge-maintaining and difficulty-reducing groups according to randomized assignment. For H1, the difference in mean frustration is specified in the reverse group order. A conclusion about the paradox requires evidence of a positive H2 contrast and a negative H1 contrast. The proposed conjunction rule (intersection-union test, IUT) requires rejecting both one-sided null hypotheses at $\alpha=0{,}05$ for each test; global $p=\max(p_{H1},p_{H2})$. Separate claims require multiplicity control. Missing values may be informative; they will be reported by assignment and reason. Sensitivity analysis will cover extreme contrast bounds assigning missing values either 0 or 1 for H2 and 0 or 10 for H1, subject to consent and data-retention rules. Working practical targets are one frustration point and a resumption risk difference of 0.15; these are not validated clinical thresholds. The scenario of 220 R, 220 W and 60 S (500 total) is based on approximate power with frustration SD no greater than 3.33 and about 10\% missingness. Arm S is exploratory. Final N requires independent calibration and power simulation for the conjunction before freezing; robustness to MNAR missingness is not claimed when extreme bounds cross zero. Baseline competencies should be evaluated before randomization; the primary contrast should not be conditioned on post-training variables.
+The proposed H2 estimand is the marginal difference in resumption probabilities between the challenge-maintaining and difficulty-reducing groups according to randomized assignment. For H1, the difference in mean frustration is specified in the reverse group order. A conclusion about the paradox requires evidence of a positive H2 contrast and a negative H1 contrast. The proposed conjunction rule (intersection-union test, IUT) requires rejecting both one-sided null hypotheses at $\alpha=0.05$ for each test; global $p=\max(p_{H1},p_{H2})$. Separate claims require multiplicity control. Missing values may be informative; they will be reported by assignment and reason. Sensitivity analysis will cover extreme contrast bounds assigning missing values either 0 or 1 for H2 and 0 or 10 for H1, subject to consent and data-retention rules. Working practical targets are one frustration point and a resumption risk difference of 0.15; these are not validated clinical thresholds. The scenario of 220 R, 220 W and 60 S (500 total) is based on approximate power with frustration SD no greater than 3.33 and about 10\% missingness. Arm S is exploratory. Final N requires independent calibration and power simulation for the conjunction before freezing; robustness to MNAR missingness is not claimed when extreme bounds cross zero. Baseline competencies should be evaluated before randomization; the primary contrast should not be conditioned on post-training variables.
 
 Between-group contrasts in the delayed measurement will be exploratory and separate for retention and transfer. Visits outside the window yield missing target outcomes; sensitivity analysis will include all available visits and actual intervals. Retest effects, order and unverified form equivalence limit interpretation. H2 remains the sole primary outcome.
 
@@ -88,14 +88,14 @@ $\max(0,a+b-1)\leq c\leq \min(a,b)$; under independence,
 $c=ab$. The actual dependence between outcomes remains unknown.
 
 To assess feasibility, 72 scenarios were simulated with 5000 replications each of a randomized R/W comparison. Frustration was represented by an illustrative three-point distribution $\{1,5,9\}$, with middle mass 0.35 and lower-value probabilities
-$0{,}325+d_F/8$ in R and $0{,}325$ in W. The resulting means were
+$0.325+d_F/8$ in R and $0.325$ in W. The resulting means were
 $5-d_F$ and 5, with standard deviations close to 3.2 points.
 Resumption was a Bernoulli variable with risk 0.45 in R
-and $0{,}45+d_Y$ in W. Dependence was generated using a normal copula with latent correlation $-0{,}6$, 0 or 0.6, and MCAR missingness (shared across both outcomes) with probability 0.10 or 0.20.
+and $0.45+d_Y$ in W. Dependence was generated using a normal copula with latent correlation $-0.6$, 0 or 0.6, and MCAR missingness (shared across both outcomes) with probability 0.10 or 0.20.
 Assignment comprised 180, 220 or 260 participants per arm.
 In each replication, two one-sided Welch tests were estimated for observed outcomes, treating the binary outcome as 0/1 for the difference-of-means test. These are planning candidates rather than the established tests of the final protocol.
-The alternative $(d_F,d_Y)=(1,0{,}15)$ and three null cases
-$(0,0{,}15)$, $(1,0)$ and $(0,0)$ were considered.
+The alternative $(d_F,d_Y)=(1,0.15)$ and three null cases
+$(0,0.15)$, $(1,0)$ and $(0,0)$ were considered.
 Arm S was not simulated and remains exploratory.
 
 \section{Results}

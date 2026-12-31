@@ -122,7 +122,7 @@ For scales bounded by 0--100, the function was
  g(x)=\min(100,\max(0,x)),\qquad
  Y_{dt}=g\left(\alpha_d+10(Z_d+\delta_d A\mathbf 1_{t=1}+e_d E_{dt})\right).
 \]
-Variables \(Z_d,E_{dt}\) took values \(-1\) and \(+1\) with equal probability. Errors were independent of latent values. Equation~\ref{eq:attenuation} held under the linear condition; near the ceiling, transformation changed both expected increment and baseline variability. Exact expectations for each domain were obtained by summing four equally probable combinations \((Z,E)\). Five positions relative to ceiling (\(\alpha_d\in\{50,80,90,95,100\}\)) and four error magnitudes (\(e_d\in\{0;0{,}5;1;2\}\)) yielded 20 measurement modes for each of two domains. Three latent-change pairs were considered: \((0{,}5;0{,}5)\), \((0{,}25;0{,}5)\) and \((0{,}5;0{,}25)\). In 1200 configurations, exact raw effects, baseline deviations, proportion of ceiling observations and standardized contrast were computed. Value 0.10 was an illustrative difference threshold, not a clinical or psychometric minimum effect. Reversal was defined as strict sign disagreement between two nonzero contrasts. The one-point SD threshold was a technical condition of this simulation, not an approved study threshold.
+Variables \(Z_d,E_{dt}\) took values \(-1\) and \(+1\) with equal probability. Errors were independent of latent values. Equation~\ref{eq:attenuation} held under the linear condition; near the ceiling, transformation changed both expected increment and baseline variability. Exact expectations for each domain were obtained by summing four equally probable combinations \((Z,E)\). Five positions relative to ceiling (\(\alpha_d\in\{50,80,90,95,100\}\)) and four error magnitudes (\(e_d\in\{0;0.5;1;2\}\)) yielded 20 measurement modes for each of two domains. Three latent-change pairs were considered: \((0.5;0.5)\), \((0.25;0.5)\) and \((0.5;0.25)\). In 1200 configurations, exact raw effects, baseline deviations, proportion of ceiling observations and standardized contrast were computed. Value 0.10 was an illustrative difference threshold, not a clinical or psychometric minimum effect. Reversal was defined as strict sign disagreement between two nonzero contrasts. The one-point SD threshold was a technical condition of this simulation, not an approved study threshold.
 
 \subsection{Two-arm simulation and bootstrap}
 Synthetic pre- and post-intervention measurements were generated, with two arms of 20 or 40 fictitious persons each. Dependence between latent domain values arose by setting \(Z_F,Z_N\) to have the same sign in 75\% of cases, yielding correlation 0.5. Measurement errors were drawn independently across domains and times. Additional latent effects occurred only after correction; zero temporal effect in controls was a model assumption. Parameters and absence of heterogeneous intervention effects were simulation conditions, not pilot findings.
@@ -174,7 +174,7 @@ Width is \(U-L=100\sum_{\mathcal M}|w_{id}|\). For the same missing-value count,
 \label{tab:grid}
 \begin{tabular}{lrrrr}
 \toprule
-Latent contrast & Configurations & \(|D_Y|\geq0{,}10\) & Reversal & Range of \(D_Y\)\\
+Latent contrast & Configurations & \(|D_Y|\geq0.10\) & Reversal & Range of \(D_Y\)\\
 \midrule
 0 & 400 & 230 & -- & -0.356; 0.356\\
 -0.25 & 400 & 263 & 46 & -0.428; 0.106\\
@@ -184,7 +184,7 @@ Latent contrast & Configurations & \(|D_Y|\geq0{,}10\) & Reversal & Range of \(D
 \end{table}
 Under equal latent change, 230 of 400 configurations exhibited deviation of the observed comparison from zero by at least 0.10. Varying position and reliability produced both difference signs. In 92 of 800 configurations with unequal latent change, the standardized-effect sign was opposite to the latent contrast. All grid configurations had estimable denominators; an intentionally degenerate configuration was separately included in simulation.
 
-With equal latent change of 0.5 and both scales centered in their ranges, \(e_F=0{,}5\), \(e_N=2\) produced exactly the same raw effect of 5 points in both domains. Standardized effects were 0.447 and 0.224, respectively; observed contrast was 0.224 instead of latent zero. With equal error \(e_F=e_N=0{,}5\) but norms near the ceiling (\(\alpha_N=95\)), raw effects were 5 and 2.5 points and observed contrast 0.146 despite equal latent changes.
+With equal latent change of 0.5 and both scales centered in their ranges, \(e_F=0.5\), \(e_N=2\) produced exactly the same raw effect of 5 points in both domains. Standardized effects were 0.447 and 0.224, respectively; observed contrast was 0.224 instead of latent zero. With equal error \(e_F=e_N=0.5\) but norms near the ceiling (\(\alpha_N=95\)), raw effects were 5 and 2.5 points and observed contrast 0.146 despite equal latent changes.
 
 \begin{table}[htbp]
 \centering
@@ -217,21 +217,21 @@ Multi-item measurement can reduce random error under a fixed latent structure. I
 \]
 In the linear example of equal changes of 0.5 and unequal errors (0.5 and 2), apparent contrast is
 \[
- D_Y(m)=0{,}5\left[(1+0{,}25k_m)^{-1/2}-(1+4k_m)^{-1/2}\right].
+ D_Y(m)=0.5\left[(1+0.25k_m)^{-1/2}-(1+4k_m)^{-1/2}\right].
 \]
 With four independent errors per domain it decreases from 0.224 to 0.132, and with eight to 0.084. For \(\rho_e=1\) no reduction occurs.
 
-A separate intentionally idealized calculation assumed equal unit errors in both domains, latent contrast 0.5, fixed individual changes and independent errors across domains and measurements. Then \(\operatorname{Var}(D_i)=4k_m/(1+k_m)\), and standardized effect is \(0{,}5/\sqrt{1+k_m}\). With two-sided level 0.05 and nominal power 0.80 under normal approximation, sample size per arm is
+A separate intentionally idealized calculation assumed equal unit errors in both domains, latent contrast 0.5, fixed individual changes and independent errors across domains and measurements. Then \(\operatorname{Var}(D_i)=4k_m/(1+k_m)\), and standardized effect is \(0.5/\sqrt{1+k_m}\). With two-sided level 0.05 and nominal power 0.80 under normal approximation, sample size per arm is
 \[
- n\geq\frac{2\operatorname{Var}(D_i)(z_{0{,}975}+z_{0{,}80})^2}
-                   {(0{,}5/\sqrt{1+k_m})^2}.
+ n\geq\frac{2\operatorname{Var}(D_i)(z_{0.975}+z_{0.80})^2}
+                   {(0.5/\sqrt{1+k_m})^2}.
 \]
 \begin{table}[htbp]
 \centering
 \caption{Illustrative total sample sizes rounded upward to multiples of 20 under idealized assumptions, not a study design or bootstrap power.}
 \begin{tabular}{rrrr}
 \toprule
-Item count & \(\rho_e=0\) & \(\rho_e=0{,}5\) & \(\rho_e=1\)\\
+Item count & \(\rho_e=0\) & \(\rho_e=0.5\) & \(\rho_e=1\)\\
 \midrule
 1 & 520 & 520 & 520\\
 4 & 140 & 320 & 520\\

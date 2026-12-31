@@ -87,7 +87,7 @@ Predictor E has six features: proportions of premises with a recognized referenc
             \boldsymbol\beta^\top\tilde{\mathbf x}_{ij})^2+
             \lambda\|\boldsymbol\beta\|^2\right].
 \]
-The grid is $\lambda=\{0{,}01,\,0{,}1,\,1,\,10,\,100\}$, with unpenalized intercept and standardization fitted in train. The model is selected by the highest estimable correlation on the common dev pool (tie: stronger penalty). If all values are nonestimable, confirmatory inference is not performed. The scaler and model are then fitted once on train+dev without further tuning. Missing data do not justify assigning zero prediction. NLI assessment relative to supplied excerpts may reflect textual consistency; it does not guarantee truth. Asymmetric source access is a property of the system comparison rather than evidence of algorithm superiority given identical information.
+The grid is $\lambda=\{0.01,\,0.1,\,1,\,10,\,100\}$, with unpenalized intercept and standardization fitted in train. The model is selected by the highest estimable correlation on the common dev pool (tie: stronger penalty). If all values are nonestimable, confirmatory inference is not performed. The scaler and model are then fitted once on train+dev without further tuning. Missing data do not justify assigning zero prediction. NLI assessment relative to supplied excerpts may reflect textual consistency; it does not guarantee truth. Asymmetric source access is a property of the system comparison rather than evidence of algorithm superiority given identical information.
 
 \section{Analysis plan}
 

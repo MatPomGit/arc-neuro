@@ -44,13 +44,13 @@ If $P(A)>0$, $f>0$ and $0<p<1$, posterior odds satisfy
  \frac{P(C\mid A)}{1-P(C\mid A)}
  =\frac{p}{1-p}\frac{s}{f}.
 \]
-High sensitivity alone does not determine process probability. For example, $p=0{,}1$, $s=0{,}9$, $f=0{,}1$ yield $P(C\mid A)=0{,}5$. At the same $s$, changing p or f changes the conclusion. If $P(A)=0$, the conditional posterior is undefined in the model considered.
+High sensitivity alone does not determine process probability. For example, $p=0.1$, $s=0.9$, $f=0.1$ yield $P(C\mid A)=0.5$. At the same $s$, changing p or f changes the conclusion. If $P(A)=0$, the conditional posterior is undefined in the model considered.
 
 Verification of a numerical claim $P(C\mid A)\geq t$ requires accounting for the relation
 \[
  (1-t)ps\geq t(1-p)f.
 \]
-At the illustrative threshold $t=0{,}8$, the condition is $ps\geq4(1-p)f$. This is a technical benchmark threshold, not a diagnostic threshold. If parameters are known only within intervals and their rectangular domain is permitted, monotonicity at a positive denominator enables calculation of posterior bounds from lower p and s values and upper f values (and vice versa). These bounds follow from assumptions about admissible parameters rather than being confidence intervals. Crossing the threshold is not justified if the lower bound does not reach it; an unresolved situation is not automatically an erroneous claim. Imaging studies must account for heterogeneity in populations, tasks, measurement procedures, study selection and dependence among indicators.
+At the illustrative threshold $t=0.8$, the condition is $ps\geq4(1-p)f$. This is a technical benchmark threshold, not a diagnostic threshold. If parameters are known only within intervals and their rectangular domain is permitted, monotonicity at a positive denominator enables calculation of posterior bounds from lower p and s values and upper f values (and vice versa). These bounds follow from assumptions about admissible parameters rather than being confidence intervals. Crossing the threshold is not justified if the lower bound does not reach it; an unresolved situation is not automatically an erroneous claim. Imaging studies must account for heterogeneity in populations, tasks, measurement procedures, study selection and dependence among indicators.
 
 \section{Audit rubric and unit of classification}
 The assessment unit is one extracted claim with its scope and evidential context. Four flags can be coded in parallel for each unit:
@@ -85,26 +85,26 @@ where a missing rating is not a hit. Analogously, $R_{obs}$ uses only available 
 The first enumeration comprised 100 configurations:
 \[
 \begin{aligned}
- p&\in\{0{,}01;\ 0{,}05;\ 0{,}10;\ 0{,}25;\ 0{,}50\},\\
- s&\in\{0{,}50;\ 0{,}80;\ 0{,}90;\ 0{,}95\},\\
- f&\in\{0{,}01;\ 0{,}05;\ 0{,}10;\ 0{,}25;\ 0{,}50\}.
+ p&\in\{0.01;\ 0.05;\ 0.10;\ 0.25;\ 0.50\},\\
+ s&\in\{0.50;\ 0.80;\ 0.90;\ 0.95\},\\
+ f&\in\{0.01;\ 0.05;\ 0.10;\ 0.25;\ 0.50\}.
 \end{aligned}
 \]
-A simplified rule $s\geq0{,}8$ was compared with rule $P(C\mid A)\geq0{,}8$ at known parameters. The threshold and configurations were selected for illustration; they do not represent empirical frequencies of states or the distribution of published studies.
+A simplified rule $s\geq0.8$ was compared with rule $P(C\mid A)\geq0.8$ at known parameters. The threshold and configurations were selected for illustration; they do not represent empirical frequencies of states or the distribution of published studies.
 
 For the same 100 central configurations, additional intervals were calculated with radius 0.02 for p and 0.05 for s and f, restricted to [0,1] (lower bounds for p and s at least 0.001). These were not estimated uncertainties. A threshold-crossing claim was considered supported when the lower bound reached 0.8, contradicted by these premises when the upper bound was less than 0.8, and unresolved otherwise.
 
 The second enumeration comprised two sets of five class counts (vectors $(20,20,20,20,20)$ and $(60,20,10,5,5)$), 100 excerpts, four scheduled ratings per excerpt, and 0, 5, 10, 20 or 40 difficult excerpts. In the reference variant, three ratings of each difficult excerpt matched the key whereas the fourth received a class shifted cyclically by one. All other ratings matched the key. Two stress variants applied a common cyclic permutation to every label (including correct labels) or masked all ratings of difficult excerpts. This gives 30 rating matrices as dependent variants of a constructed dataset rather than 30 independent samples. A case with one category in all ratings was also checked. Actual coder work, training and the effect of instructions on behavior were not simulated.
 
 \subsection{Reverse inference results}
-Table~\ref{tab:bayes} lists decision counts for successive base rates. Of 75 configurations with sensitivity of at least 0.8, 54 failed to reach the posterior threshold. Five configurations with sensitivity below 0.8 reached it. For example, with $p=0{,}5$, $s=0{,}5$ and $f=0{,}01$, the posterior was $50/51$ despite a signal sensitivity of 0.5.
+Table~\ref{tab:bayes} lists decision counts for successive base rates. Of 75 configurations with sensitivity of at least 0.8, 54 failed to reach the posterior threshold. Five configurations with sensitivity below 0.8 reached it. For example, with $p=0.5$, $s=0.5$ and $f=0.01$, the posterior was $50/51$ despite a signal sensitivity of 0.5.
 \begin{table}[htbp]
 \centering
 \caption{Decision counts in the finite enumeration. Twenty configurations per base rate.}
 \label{tab:bayes}
 \begin{tabular}{rrrrr}
 \toprule
-$p$ & $s\geq0{,}8$ & posterior $\geq0{,}8$ & Excess & Missed\\
+$p$ & $s\geq0.8$ & posterior $\geq0.8$ & Excess & Missed\\
 \midrule
 0.01&15&0&15&0\\
 0.05&15&3&12&0\\

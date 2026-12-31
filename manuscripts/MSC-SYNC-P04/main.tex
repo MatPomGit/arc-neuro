@@ -76,12 +76,12 @@ For an illustrative assumed rate difference of 20 ppm and segment of 600 s, abso
 A confidence interval for the mean time map describes uncertainty in model parameters. It does not directly assess the time of a new event. A prediction interval must also account for variability of new measurements, including short-term jitter and other components relevant to the defined prediction target. Assuming independent, normally distributed, homoscedastic residuals and negligible error on the $x$ axis, the classical linear-regression prediction interval is
 \begin{align}
  I_1(x)&=[\widehat y(x)-h_1(x),\widehat y(x)+h_1(x)],\\
- h_1(x)&=t_{n-2,0{,}975}\,s_1
+ h_1(x)&=t_{n-2,0.975}\,s_1
  \sqrt{1+\frac{1}{n}+\frac{(x-\overline x)^2}
  {\sum_{j=1}^n(x_j-\overline x)^2}},
  \label{eq:pi}
 \end{align}
-where $n>2$ is the number of calibration pairs, $s_1$ is residual standard deviation with denominator $n-2$, and $t_{\nu,p}$ denotes a Student t quantile. The sum of squared deviations of timestamps from their mean is assumed positive. For model $M_0$, the analogous half-width under the same assumptions is $h_0=t_{n-1,0{,}975}s_0\sqrt{1+1/n}$, where $s_0$ describes residual spread about the fixed unit slope. These expressions are proposed simple reference models, not validated event qualification rules.
+where $n>2$ is the number of calibration pairs, $s_1$ is residual standard deviation with denominator $n-2$, and $t_{\nu,p}$ denotes a Student t quantile. The sum of squared deviations of timestamps from their mean is assumed positive. For model $M_0$, the analogous half-width under the same assumptions is $h_0=t_{n-1,0.975}s_0\sqrt{1+1/n}$, where $s_0$ describes residual spread about the fixed unit slope. These expressions are proposed simple reference models, not validated event qualification rules.
 
 In Equation \eqref{eq:pi}, the term depending on distance from the mean calibration-pair time reflects increasing slope-estimation uncertainty during extrapolation. It does not cover arbitrary future nonlinear drift, sudden clock offset or latency-variance change. When distributional assumptions fail, the nominal coverage level is not a guarantee; without independent assessment, empirical verification should not be replaced by the formula alone.
 
@@ -124,7 +124,7 @@ Coverage $C_m$ concerns events for which the method supplied predictions. The su
 
 Direct paired comparison requires the common set $V_*=V_0\cap V_1$. Let $C_m^*$ be method $m$ coverage on the same set $V_*$. The primary contrast specified in H1 can be written
 \begin{equation}
- \Delta=|C_0^*-0{,}95|-|C_1^*-0{,}95|.
+ \Delta=|C_0^*-0.95|-|C_1^*-0.95|.
 \end{equation}
 A positive value means that affine-model coverage is closer to its nominal level. The contrast would be reported in percentage points after multiplication by 100. A common denominator permits comparing methods on the same events but restricts inference to events handled by both. Availability differences, method-specific coverage $C_m$, counts $|V|$, $|V_m|$, $|V_*|$ and reasons for absent predictions must accompany the contrast.
 
@@ -134,7 +134,7 @@ Width $W_{mi}=U_{mi}-L_{mi}$ would be reported in milliseconds with a distributi
                      +\frac{2}{q}\max(0,y-U),
  \label{eq:score}
 \end{equation}
-where $q=0{,}05$ for a central 95-percent interval. This measure penalizes both width and distance from the reference when the interval fails to cover it. It does not replace the proposed primary contrast.
+where $q=0.05$ for a central 95-percent interval. This measure penalizes both width and distance from the reference when the interval fails to cover it. It does not replace the proposed primary contrast.
 
 \subsection{Error diagnostics and estimation uncertainty}
 

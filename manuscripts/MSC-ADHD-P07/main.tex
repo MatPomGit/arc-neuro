@@ -37,7 +37,7 @@ The primary question is whether error reversibility moderates the effect of rand
 
 \section{Prospective study design}
 \subsection{Randomization and operationalization}
-Availability $I_{it}=1$ denotes a qualifying error for participant $i$ at opportunity $t$, feasibility of both prompts, absence of an active previous randomization window and no stopping indication. Context $C_{it}=1$ denotes availability of a way to reverse the error consequence, and $C_{it}=0$ its absence. In both cases recovery toward the common goal remains possible. Context and availability are determined before assignment. For $I_{it}=1$, Bernoulli randomization with probability $p_{it}=0{,}5$ is proposed: $A_{it}=1$ denotes an action-change prompt, $A_{it}=0$ a brief pause. Assignment and actual probability are recorded before presentation; episodes are not excluded because prompts were undelivered or not followed. Common time $t_0$ is allocation time, followed by 5 s of identical presentation and response lockout and 25 s of assessment. Windows must not overlap. Prompts require matching of duration, burden and rule information.
+Availability $I_{it}=1$ denotes a qualifying error for participant $i$ at opportunity $t$, feasibility of both prompts, absence of an active previous randomization window and no stopping indication. Context $C_{it}=1$ denotes availability of a way to reverse the error consequence, and $C_{it}=0$ its absence. In both cases recovery toward the common goal remains possible. Context and availability are determined before assignment. For $I_{it}=1$, Bernoulli randomization with probability $p_{it}=0.5$ is proposed: $A_{it}=1$ denotes an action-change prompt, $A_{it}=0$ a brief pause. Assignment and actual probability are recorded before presentation; episodes are not excluded because prompts were undelivered or not followed. Common time $t_0$ is allocation time, followed by 5 s of identical presentation and response lockout and 25 s of assessment. Windows must not overlap. Prompts require matching of duration, burden and rule information.
 
 Outcome $Y_{it}=1$ denotes first qualifying recovery within 30 s, operationalized as three consecutive correct responses to the common rule. $Y_{it}=0$ denotes a valid complete window without success. Reversing the previous error is not itself a success criterion. Each arm has five response intervals: $[t_0+5,t_0+10)$, $[t_0+10,t_0+15)$, $[t_0+15,t_0+20)$, $[t_0+20,t_0+25)$ and $[t_0+25,t_0+30]$ (seconds). The first admissible response after symbol presentation counts; late responses are not assigned to the next opportunity. STOP takes precedence when event ordering cannot be resolved. Error or nonresponse with functioning measurement resets the count. A technical gap interrupts the sequence; responses across a gap are not joined. Success occurs at the third consecutive correct response. Unavailable and unexecuted opportunities are marked separately. The record includes pseudonym, session, opportunity, pre-assignment history, context, availability, assignment, probability, delivery, adherence, outcome, and quality and safety status.
 
@@ -79,15 +79,15 @@ Sample-size selection requires assessment of estimation error, coverage, H1 conj
 \subsection{Objective and data-generating mechanism}
 Simulation description separates aim, data generating process (DGP), estimands, methods and performance measures according to ADEMP recommendations (Morris et al., 2019). T03 used the historical H1 contrast for $Y$ (not $W$), serving as estimation-method check and policy simulator with random history-dependent context, not a full power study. T05 is a separate computational experiment with a well-defined binary outcome; it does not generate raw response sequences, safety interruptions or clinical data.
 
-In T05, two sessions each contain 20 planned opportunities in five 2+2 blocks. In the basic DGP, profile $x_i\in\{-1,1\}$ is drawn with equal probabilities, and $u_i\sim N(0,0{,}45^2)$ and $v_i\sim N(0,\sigma_v^2)$ are independent. For last-assignment history $h_{it}$, success-risk logits are
+In T05, two sessions each contain 20 planned opportunities in five 2+2 blocks. In the basic DGP, profile $x_i\in\{-1,1\}$ is drawn with equal probabilities, and $u_i\sim N(0,0.45^2)$ and $v_i\sim N(0,\sigma_v^2)$ are independent. For last-assignment history $h_{it}$, success-risk logits are
 \begin{align*}
-\eta_{it}(0)&=-0{,}2+0{,}3x_i+0{,}2C_{it}+0{,}4h_{it}+u_i,\\
-\eta_{it}(1)&=\eta_{it}(0)-0{,}15+0{,}7C_{it}+0{,}15x_i+v_i.
+\eta_{it}(0)&=-0.2+0.3x_i+0.2C_{it}+0.4h_{it}+u_i,\\
+\eta_{it}(1)&=\eta_{it}(0)-0.15+0.7C_{it}+0.15x_i+v_i.
 \end{align*}
-Availability probability is $0{,}65+0{,}12C_{it}+s(y_{i,\mathrm{prev}}-0{,}5)$, clipped to $[0,1]$; at baseline $s=0{,}2$. Assignment in an available episode is randomized with $p=0{,}5$. History $h$ and previous outcome $y_{\mathrm{prev}}$ start at zero and update to $A,Y$ only in available episodes, even if $Y$ measurement is lost. At the second session start both states are multiplied by retention factor $r\in\{0;0{,}5;1\}$ (baseline 0.5). Selection parameter $s$ takes 0, 0.2 or 0.6. Full reset, no reset, independent withdrawal and outcome-dependent withdrawal, no selection and stronger selection, MCAR, MAR dependent on $C,A$ or additionally $x$, MNAR and $N=40,80,120,200,400$ are also considered. Baseline $N=80$, with half for training and half evaluation. Four $\sigma_v$ levels are 0, 0.2, 0.5 and 1.0. Withdrawal occurs only between sessions: nominal probability $d$ is 0, 0.1 or 0.25. For the informative variant ($d=0{,}25$) probability is $\operatorname{logit}^{-1}[\operatorname{logit}(d)+1{,}5(0{,}5-y_{\mathrm{prev}})]$, before state reset. Outcome missingness is generated with probability $m$ (MCAR), $m(0{,}5+0{,}5C+0{,}5A)$ (MAR), $m(0{,}5+0{,}5C+0{,}5A+0{,}25(x+1))$ (profile-dependent MAR) or $m(0{,}5+Y)$ (MNAR), with $m=0$ baseline and $m=0{,}25$ in missingness scenarios. These are computational assumptions, not estimates for ADHD.
+Availability probability is $0.65+0.12C_{it}+s(y_{i,\mathrm{prev}}-0.5)$, clipped to $[0,1]$; at baseline $s=0.2$. Assignment in an available episode is randomized with $p=0.5$. History $h$ and previous outcome $y_{\mathrm{prev}}$ start at zero and update to $A,Y$ only in available episodes, even if $Y$ measurement is lost. At the second session start both states are multiplied by retention factor $r\in\{0;0.5;1\}$ (baseline 0.5). Selection parameter $s$ takes 0, 0.2 or 0.6. Full reset, no reset, independent withdrawal and outcome-dependent withdrawal, no selection and stronger selection, MCAR, MAR dependent on $C,A$ or additionally $x$, MNAR and $N=40,80,120,200,400$ are also considered. Baseline $N=80$, with half for training and half evaluation. Four $\sigma_v$ levels are 0, 0.2, 0.5 and 1.0. Withdrawal occurs only between sessions: nominal probability $d$ is 0, 0.1 or 0.25. For the informative variant ($d=0.25$) probability is $\operatorname{logit}^{-1}[\operatorname{logit}(d)+1.5(0.5-y_{\mathrm{prev}})]$, before state reset. Outcome missingness is generated with probability $m$ (MCAR), $m(0.5+0.5C+0.5A)$ (MAR), $m(0.5+0.5C+0.5A+0.25(x+1))$ (profile-dependent MAR) or $m(0.5+Y)$ (MNAR), with $m=0$ baseline and $m=0.25$ in missingness scenarios. These are computational assumptions, not estimates for ADHD.
 
 \subsection{Model, individual effects and policies}
-A logistic model with predictors $1,A,C,AC,x,Ax,h$ and independent normal random intercept and random slope for $A$ was fitted. Marginal likelihood was approximated by tensor Gauss–Hermite quadrature initially of order 7 per dimension, restricting SD to $[0{,}05;2{,}5]$. Negative marginal log-likelihood with penalty $0{,}005\sum_{j=0}^{6}\beta_j^2$ was minimized using L-BFGS-B (maximum 100 iterations, relative function-change tolerance $10^{-8}$). Sensitivity was assessed for orders 7, 11, 15 and lower bound 0.005. The model conditions on observed episodes; selection depending on the unobserved previous outcome may be informative.
+A logistic model with predictors $1,A,C,AC,x,Ax,h$ and independent normal random intercept and random slope for $A$ was fitted. Marginal likelihood was approximated by tensor Gauss–Hermite quadrature initially of order 7 per dimension, restricting SD to $[0.05;2.5]$. Negative marginal log-likelihood with penalty $0.005\sum_{j=0}^{6}\beta_j^2$ was minimized using L-BFGS-B (maximum 100 iterations, relative function-change tolerance $10^{-8}$). Sensitivity was assessed for orders 7, 11, 15 and lower bound 0.005. The model conditions on observed episodes; selection depending on the unobserved previous outcome may be informative.
 
 Population parameters were fitted on training participants, and each test participant's random-effect distribution was updated using only their first session. Standardized individual effect averages risk differences on a common grid $C=0,1$ and $h=0,1$ (four equal weights, individual profile retained). A conditional empirical Bayes (EB) interval was derived from effect-distribution quantiles at quadrature nodes with fixed estimated population parameters. The interval ignores their uncertainty. Coverage was assessed against known individual synthetic effects on the same grid, including persons without observations in the second session. A single observation does not identify an individual effect.
 
@@ -117,10 +117,10 @@ Table~\ref{tab:gain} and Figure~\ref{fig:gain} present the additional value of i
 \toprule
 $\sigma_v$ & Order & Reference & 95\% MC interval & OPE (95\% MC)\\
 \midrule
-0 & 7 & $-0{,}026$ & $[-0{,}062;0{,}010]$ & $0{,}037\;[-0{,}117;0{,}191]$\\
-0.2 & 7 & 0.015 & $[-0{,}039;0{,}068]$ & $-0{,}059\;[-0{,}300;0{,}182]$\\
-0.5 & 15 & 0.253 & $[0{,}149;0{,}358]$ & $0{,}233\;[-0{,}156;0{,}621]$\\
-1.0 & 15 & 3.467 & $[3{,}133;3{,}800]$ & $4{,}033\;[3{,}291;4{,}775]$\\
+0 & 7 & $-0.026$ & $[-0.062;0.010]$ & $0.037\;[-0.117;0.191]$\\
+0.2 & 7 & 0.015 & $[-0.039;0.068]$ & $-0.059\;[-0.300;0.182]$\\
+0.5 & 15 & 0.253 & $[0.149;0.358]$ & $0.233\;[-0.156;0.621]$\\
+1.0 & 15 & 3.467 & $[3.133;3.800]$ & $4.033\;[3.291;4.775]$\\
 \bottomrule
 \end{tabular}
 \par\smallskip\footnotesize\raggedright Note. 100 replications per row; Monte Carlo mean intervals. Source: \texttt{results/t05\_review\_e4.csv}.
@@ -140,7 +140,7 @@ $\sigma_v$ & Order & Reference & 95\% MC interval & OPE (95\% MC)\\
 \label{fig:gain}
 \end{figure}
 
-For $\sigma_v=0{,}5$, gain over constant action change was 1.462 pp, and over the context policy 0.320 pp; for $\sigma_v=1$, corresponding gains were 4.139 and 3.323 pp. These comparisons do not measure individual updating alone. In the moderate scenario, reference gain was small and the OPE interval included zero. In the large-heterogeneity scenario, both contrasts with the unupdated model were positive. Sequential deployment value of the T05 model was not assessed.
+For $\sigma_v=0.5$, gain over constant action change was 1.462 pp, and over the context policy 0.320 pp; for $\sigma_v=1$, corresponding gains were 4.139 and 3.323 pp. These comparisons do not measure individual updating alone. In the moderate scenario, reference gain was small and the OPE interval included zero. In the large-heterogeneity scenario, both contrasts with the unupdated model were positive. Sequential deployment value of the T05 model was not assessed.
 
 \subsection{Uncertainty and stability}
 \begin{table}[H]
@@ -159,7 +159,7 @@ $\sigma_v$ & Coverage (\%) & Width (pp) & Agreement $C=0$ (\%) & Agreement $C=1$
 \end{tabular}
 \par\smallskip\footnotesize\raggedright Note. Quadrature orders and replication counts as in Table~\ref{tab:gain}. Coverage concerns synthetic truth; nominally 95\%. Source: \texttt{results/t05\_review\_e4.csv}.
 \end{table}
-Conditional EB interval coverage was below 95\% in all four scenarios (Table~\ref{tab:eb}); under profile-dependent missingness it was 51.63\%. At $\sigma_v=0$ the lower SD bound prevents estimation of exact zero; 58\% of random-slope estimates were at the boundary. With large heterogeneity the largest prediction difference between orders 7 and 15 was 8.88 pp, and decision disagreement 9.84\%; between 11 and 15 these were 1.54 pp and 0.89\%, respectively. Higher order is not evidence of absolute accuracy. Decision agreement also depends on strategy-selection frequency; high agreement can reflect constant choice. At $\sigma_v=0;0{,}2;0{,}5;1$, Monte Carlo standard errors of EB coverage were 3.48, 3.13, 2.51 and 1.05 pp, respectively (100 replications, each with 40 test participants). At $\sigma_v=0$, frequency of choosing action change in $C=1$ was 97.28\% in the first and 97.18\% in the second session; high agreement does not imply high updating value.
+Conditional EB interval coverage was below 95\% in all four scenarios (Table~\ref{tab:eb}); under profile-dependent missingness it was 51.63\%. At $\sigma_v=0$ the lower SD bound prevents estimation of exact zero; 58\% of random-slope estimates were at the boundary. With large heterogeneity the largest prediction difference between orders 7 and 15 was 8.88 pp, and decision disagreement 9.84\%; between 11 and 15 these were 1.54 pp and 0.89\%, respectively. Higher order is not evidence of absolute accuracy. Decision agreement also depends on strategy-selection frequency; high agreement can reflect constant choice. At $\sigma_v=0;0.2;0.5;1$, Monte Carlo standard errors of EB coverage were 3.48, 3.13, 2.51 and 1.05 pp, respectively (100 replications, each with 40 test participants). At $\sigma_v=0$, frequency of choosing action change in $C=1$ was 97.28\% in the first and 97.18\% in the second session; high agreement does not imply high updating value.
 
 \begin{table}[H]
 \centering\small
@@ -169,14 +169,14 @@ Conditional EB interval coverage was below 95\% in all four scenarios (Table~\re
 \toprule
 Scenario & Ref. gain (95\% MC; pp) & OPE (95\% MC; pp) & EB (\%)\\
 \midrule
-MAR, profile & $0{,}242\;[0{,}012;0{,}471]$ & $0{,}086\;[-0{,}796;0{,}967]$ & 51.63\\
-MNAR & $0{,}428\;[0{,}025;0{,}831]$ & $0{,}420\;[-0{,}498;1{,}337]$ & 75.38\\
-Informative withdrawal & $0{,}324\;[0{,}122;0{,}527]$ & $1{,}056\;[-0{,}116;2{,}228]$ & 66.38\\
-Strong selection & $0{,}315\;[-0{,}005;0{,}635]$ & $0{,}854\;[-0{,}181;1{,}889]$ & 75.50\\
-$N=400$ & $0{,}412\;[0{,}337;0{,}487]$ & $0{,}228\;[-0{,}126;0{,}582]$ & 90.20\\
+MAR, profile & $0.242\;[0.012;0.471]$ & $0.086\;[-0.796;0.967]$ & 51.63\\
+MNAR & $0.428\;[0.025;0.831]$ & $0.420\;[-0.498;1.337]$ & 75.38\\
+Informative withdrawal & $0.324\;[0.122;0.527]$ & $1.056\;[-0.116;2.228]$ & 66.38\\
+Strong selection & $0.315\;[-0.005;0.635]$ & $0.854\;[-0.181;1.889]$ & 75.50\\
+$N=400$ & $0.412\;[0.337;0.487]$ & $0.228\;[-0.126;0.582]$ & 90.20\\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize\raggedright Note. Order 7, $\sigma_v=0{,}5$, $N=80$ except last row. EB: coverage. MC mean intervals. Source: \texttt{results/t05\_review\_e4.csv}.
+\par\smallskip\footnotesize\raggedright Note. Order 7, $\sigma_v=0.5$, $N=80$ except last row. EB: coverage. MC mean intervals. Source: \texttt{results/t05\_review\_e4.csv}.
 \end{table}
 In Table~\ref{tab:sens} all OPE intervals include zero. Under informative withdrawal, mean number of late available episodes was 397.75; under profile-dependent missingness it was 565.00 (382.90 observed), while updating ESS was 198.20 and 176.80, respectively. For $N=400$, corresponding counts were 2797.65 and 1401.30 (without missingness). Across these five scenarios all replications had OPE support for updating. The $N=400$ result does not justify empirical sample size. Remaining scenarios, denominators and diagnostics: \texttt{results/T05\_REVIEW.md}.
 

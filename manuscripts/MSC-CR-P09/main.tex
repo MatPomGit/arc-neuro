@@ -66,9 +66,9 @@ This does not imply cancellation of individual factor interactions or dependence
 With missing probability \(q\) for an individual response and independence from the other 31 responses, the block-completeness probability is \(p_c=(1-q)^{32}\). If independent participants (all eight responses) or blocks are the loss units, with the same marginal proportion of missing rows, the respective probabilities are \(p_c=(1-q)^4\) and \(p_c=1-q\). Therefore, the proportion of collected responses does not identify the number of complete blocks. For independent blocks, \(K\sim\operatorname{Bin}(G,p_c)\). Sample size based on an expected count of 30 complete blocks was compared with the smallest multiple of five blocks satisfying
 \begin{equation}
  G_{.90}=\min\left\{G\in 5\mathbb{N}:
- \sum_{k=30}^{G}\binom{G}{k}p_c^k(1-p_c)^{G-k}\geq 0{,}90\right\}.
+ \sum_{k=30}^{G}\binom{G}{k}p_c^k(1-p_c)^{G-k}\geq 0.90\right\}.
 \end{equation}
-The 0.90 threshold was a working illustrative criterion rather than a confirmed assumption for actual recruitment. In particular, it does not replace the target precision condition \(1{,}96\sigma_D/\sqrt K\leq0{,}10\).
+The 0.90 threshold was a working illustrative criterion rather than a confirmed assumption for actual recruitment. In particular, it does not replace the target precision condition \(1.96\sigma_D/\sqrt K\leq0.10\).
 
 \subsection{Contrast bounds for incomplete blocks}
 Partial-identification methods distinguish knowledge deriving from observations from assumptions about unobserved values \parencite{manski2005}.
@@ -86,14 +86,14 @@ Increasing sample size at an unchanged missing proportion does not narrow this r
 \subsection{Design simulation}
 Integer-valued responses \(10Y\sim\operatorname{Bin}(10,p)\) were generated, conditionally independent given
 \[
-p_{gij}=0{,}50+u_{gi}+v_g+w_j-0{,}07B_{gij}
+p_{gij}=0.50+u_{gi}+v_g+w_j-0.07B_{gij}
              +(\delta+h_{gi})A_{gij}B_{gij}.
 \]
-Independent effects \(u\) and \(v\) took values \(\pm0{,}10\) and \(\pm0{,}03\), respectively, with equal probability;
+Independent effects \(u\) and \(v\) took values \(\pm0.10\) and \(\pm0.03\), respectively, with equal probability;
 \(w_j\) took eight evenly distributed paired values
-\(\pm0{,}02\), \(\pm0{,}04\), \(\pm0{,}06\), \(\pm0{,}08\).
+\(\pm0.02\), \(\pm0.04\), \(\pm0.06\), \(\pm0.08\).
 Interaction effect \(h_{gi}\) was zero or symmetrically
-\(\pm0{,}15\); \(\delta\in\{0;0{,}12\}\) was examined. By model construction, the expected full contrast was \(\delta\).
+\(\pm0.15\); \(\delta\in\{0;0.12\}\) was examined. By model construction, the expected full contrast was \(\delta\).
 All probabilities lay within \([0,1]\) without clipping.
 The binomial distribution was an illustrative generator of bounded ratings rather than a verified model of psychological responses.
 
@@ -146,7 +146,7 @@ Table~\ref{tab:recruitment} compares sample sizes for three missingness structur
 
 \begin{table}[htbp]
 \centering
-\caption{Simulation of 40 blocks, \(\delta=0{,}12\), \(h=\pm0{,}15\).
+\caption{Simulation of 40 blocks, \(\delta=0.12\), \(h=\pm0.15\).
 Coverage and mean CI half-width for complete (K) and available (D) responses. K required at least two complete blocks.}
 \label{tab:sim}
 \begin{tabular}{lrrrrrr}

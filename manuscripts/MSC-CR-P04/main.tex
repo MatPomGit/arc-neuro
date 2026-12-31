@@ -92,7 +92,7 @@ The number of responses is not the number of independent participants. Factor $1
 For known probabilities, a two-sided level of 0.05, power of 0.80 and contrast of 0.15, an auxiliary normal approximation was calculated:
 \[
  n_0=\left\lceil
- \frac{(z_{0{,}975}+z_{0{,}80})^2}{0{,}15^2}
+ \frac{(z_{0.975}+z_{0.80})^2}{0.15^2}
  \sum_{f,c}\frac{p_{f,c}(1-p_{f,c})}{12}(1+11\rho)
  \right\rceil.
 \]
@@ -103,10 +103,10 @@ A 10\% allowance was then added (division by 0.90 and upward rounding), and arm 
 The first analysis exhaustively enumerated 252 configurations in which individual d was identical across both frames:
 \[
 \begin{aligned}
-d&\in\{0{,}5;1;1{,}5;2\},\\
+d&\in\{0.5;1;1.5;2\},\\
 k_K&=d/2,\quad k_B=k_K+\delta_k,\\
-\delta_k&\in\{-2;-1;-0{,}5;0;0{,}5;1;2\},\\
-\tau_B,\tau_K&\in\{0;0{,}5;1\}.
+\delta_k&\in\{-2;-1;-0.5;0;0.5;1;2\},\\
+\tau_B,\tau_K&\in\{0;0.5;1\}.
 \end{aligned}
 \]
 No probability distribution over configurations was determined; counts describe this finite grid.
@@ -114,22 +114,22 @@ No probability distribution over configurations was determined; counts describe 
 The second analysis adopted four probabilities in the order BI, BC, KI, KC:
 \[
 \begin{aligned}
-H_0:&\quad (0{,}60;\ 0{,}20;\ 0{,}60;\ 0{,}20),\\
-H_1:&\quad (0{,}75;\ 0{,}20;\ 0{,}60;\ 0{,}20)
+H_0:&\quad (0.60;\ 0.20;\ 0.60;\ 0.20),\\
+H_1:&\quad (0.75;\ 0.20;\ 0.60;\ 0.20)
 \end{aligned}
 \]
-with alternative contrast $\Delta=0{,}15$.
-Each configuration was crossed with $\rho\in\{0;0{,}1;0{,}3;0{,}5\}$ and $n\in\{20;40;80;140\}$ per arm. Each of the 32 simulation cells contained 1500 replications (48~000 artificial experiments). Independent participant success counts were generated using the exact beta-binomial mixture. The Python Random generator and seeds 20261222--20261253 were used. Missing data, scenario differences and unequal ICCs were not modeled.
+with alternative contrast $\Delta=0.15$.
+Each configuration was crossed with $\rho\in\{0;0.1;0.3;0.5\}$ and $n\in\{20;40;80;140\}$ per arm. Each of the 32 simulation cells contained 1500 replications (48~000 artificial experiments). Independent participant success counts were generated using the exact beta-binomial mixture. The Python Random generator and seeds 20261222--20261253 were used. Missing data, scenario differences and unequal ICCs were not modeled.
 
-Two two-sided Wald tests were compared: one used the variance of participant means, the other naive Bernoulli variance across all episodes; a zero variance estimate meant nonrejection and was counted separately. These are auxiliary approximate tests rather than the planned primary bootstrap analysis. Neither missingness nor control components were simulated. The standard error of estimated rejection rate did not exceed $\sqrt{0{,}25/1500}\approx0{,}013$, which describes Monte Carlo uncertainty only.
+Two two-sided Wald tests were compared: one used the variance of participant means, the other naive Bernoulli variance across all episodes; a zero variance estimate meant nonrejection and was counted separately. These are auxiliary approximate tests rather than the planned primary bootstrap analysis. Neither missingness nor control components were simulated. The standard error of estimated rejection rate did not exceed $\sqrt{0.25/1500}\approx0.013$, which describes Monte Carlo uncertainty only.
 
 \subsection{Results: interpretation of the contrast}
-In 86 of 252 configurations, the absolute probability difference reached the threshold of 0.15 despite fixed d. Among configurations with identical criterion dispersion across frames, this occurred in 26 of 84, and without heterogeneity in 12 of 28. In 2 of 36 configurations with identical mean criteria, the effect occurred solely because criterion dispersion differed. The range of $\Delta$ was from $-0{,}5254$ to $0{,}1622$. Asymmetry arose because criterion K was set at the maximum of J, not because of a preferred direction of an actual effect.
+In 86 of 252 configurations, the absolute probability difference reached the threshold of 0.15 despite fixed d. Among configurations with identical criterion dispersion across frames, this occurred in 26 of 84, and without heterogeneity in 12 of 28. In 2 of 36 configurations with identical mean criteria, the effect occurred solely because criterion dispersion differed. The range of $\Delta$ was from $-0.5254$ to $0.1622$. Asymmetry arose because criterion K was set at the maximum of J, not because of a preferred direction of an actual effect.
 
-For example, $d=1{,}5$, $k_K=0{,}75$, $k_B=1{,}75$ and $\tau_B=\tau_K=0$ yielded a probability vector of approximately $(0{,}4013;0{,}0401;0{,}7734;0{,}2266)$. The resulting $\Delta=-0{,}1855$, while $d'_B=d'_K=1{,}5$. With the same d and different criterion dispersions (0 versus 1), marginal $d'$ values are 1.5 and $1{,}5/\sqrt{2}\approx1{,}061$, respectively. Changes in individual ability cannot be inferred from these findings.
+For example, $d=1.5$, $k_K=0.75$, $k_B=1.75$ and $\tau_B=\tau_K=0$ yielded a probability vector of approximately $(0.4013;0.0401;0.7734;0.2266)$. The resulting $\Delta=-0.1855$, while $d'_B=d'_K=1.5$. With the same d and different criterion dispersions (0 versus 1), marginal $d'$ values are 1.5 and $1.5/\sqrt{2}\approx1.061$, respectively. Changes in individual ability cannot be inferred from these findings.
 
 \subsection{Results: response correlation}
-In H0 cells, the participant-aware test yielded 4.2\% to 6.1\% rejections, with no zero variance estimates. Under episode independence both tests gave similar results. At $\rho=0{,}3$, naive rejections reached 32.9--36.5\%, and at $\rho=0{,}5$ they reached 42.3--44.8\%. Table~\ref{tab:mc} shows rows with 80 individuals per arm. Differences of several percentage points between analytical approximation and simulation should be interpreted accounting for Monte Carlo error and estimated variance.
+In H0 cells, the participant-aware test yielded 4.2\% to 6.1\% rejections, with no zero variance estimates. Under episode independence both tests gave similar results. At $\rho=0.3$, naive rejections reached 32.9--36.5\%, and at $\rho=0.5$ they reached 42.3--44.8\%. Table~\ref{tab:mc} shows rows with 80 individuals per arm. Differences of several percentage points between analytical approximation and simulation should be interpreted accounting for Monte Carlo error and estimated variance.
 \begin{table}[htbp]
 \centering
 \caption{H0 rejection rates (\%) at 80 units per arm and 1500 replications per cell.}
@@ -145,7 +145,7 @@ $\rho$ & H0: participant & H0: episode & H1: participant & H1: episode\\
 \bottomrule
 \end{tabular}
 \end{table}
-The apparently high power of the naive test under H1 coexisted with unacceptably high type I error. Under the adopted alternative, approximate recruitment size after allowance and rounding increased from 160 at $\rho=0$ to 240 at $\rho=0{,}1$, 480 at $\rho=0{,}3$ and 640 at $\rho=0{,}5$ (Table~\ref{tab:n}). In boundary illustrations with $\rho=0{,}8$ and 1, the numbers were 960 and 1200. These are not recommended sample sizes without piloting.
+The apparently high power of the naive test under H1 coexisted with unacceptably high type I error. Under the adopted alternative, approximate recruitment size after allowance and rounding increased from 160 at $\rho=0$ to 240 at $\rho=0.1$, 480 at $\rho=0.3$ and 640 at $\rho=0.5$ (Table~\ref{tab:n}). In boundary illustrations with $\rho=0.8$ and 1, the numbers were 960 and 1200. These are not recommended sample sizes without piloting.
 \begin{table}[htbp]
 \centering
 \caption{Sample size sensitivity to correlation at assumed effect 0.15; not power of the planned bootstrap.}

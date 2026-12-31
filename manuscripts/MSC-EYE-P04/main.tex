@@ -63,13 +63,13 @@ The omission-cost measure at active points of need was
 when the denominator was positive. Coverage of needed opportunities was \(1-M\). Values were aggregated as a ratio of sums across trials, rather than averaging individual ratios with different denominators. Unlike \(F\), \(M\) depends on time spent in the task. Its low or high value cannot be interpreted as an isolated classification effect under different intervention histories. Probability of successful completion \(C\), incorrect termination and timeout were reported separately.
 
 \subsection{Limiting case of the hypothesis conjunction}
-Denote the static no-hint, reactive and gated policies by \(s,r,g\), respectively. The hypotheses concern \(F_g-F_r<0\) and \(C_g-C_s>-0{,}05\). If the gate never issues a hint, it behaves like the static policy: \(F_g=F_s=0\) and \(C_g=C_s\). When the reactive policy has a positive proportion of unnecessary hints, both inequalities hold despite the gated adaptation providing no assistance. The conjunction is thus valid as a limited criterion involving two comparisons, but mathematically does not identify improved utility due to adaptation. We distinguished this property from gaze-measurement estimation error.
+Denote the static no-hint, reactive and gated policies by \(s,r,g\), respectively. The hypotheses concern \(F_g-F_r<0\) and \(C_g-C_s>-0.05\). If the gate never issues a hint, it behaves like the static policy: \(F_g=F_s=0\) and \(C_g=C_s\). When the reactive policy has a positive proportion of unnecessary hints, both inequalities hold despite the gated adaptation providing no assistance. The conjunction is thus valid as a limited criterion involving two comparisons, but mathematically does not identify improved utility due to adaptation. We distinguished this property from gaze-measurement estimation error.
 
 \section{Materials and methods of computational analysis}
 \subsection{Target-search process}
 Fictitious trials of searching for an on-screen symbol were generated. Trials could end with a correct choice, incorrect choice or timeout. We specified \(K=12\) discrete decision opportunities. Trial difficulty was sampled with a fixed probability of 0.45. Need was determined by an independent key: \(N_t=1\) if the trial was difficult or the number of elapsed points reached the late-need threshold \(l\). Nominally \(l=6\); in one scenario, \(l=3\) or \(l=9\) was drawn with equal probability. The key was a model assumption, not an empirical indicator of participant need.
 
-The probability of correct choice at an active point without a hint was 0.04 when assistance was needed and 0.22 when not needed. A hint increased it by \(b=0{,}18\) when needed or decreased it by \(c=0{,}08\) when not needed. Incorrect-choice probability at an active point was 0.025 with need and 0.015 without need, regardless of hints. Either choice terminated the trial, with the remaining probability assigned to the next point. Parameters specified only synthetic conditions. Human reaction-time distributions, fixation locations and image processing were not modelled.
+The probability of correct choice at an active point without a hint was 0.04 when assistance was needed and 0.22 when not needed. A hint increased it by \(b=0.18\) when needed or decreased it by \(c=0.08\) when not needed. Incorrect-choice probability at an active point was 0.025 with need and 0.015 without need, regardless of hints. Either choice terminated the trial, with the remaining probability assigned to the next point. Parameters specified only synthetic conditions. Human reaction-time distributions, fixation locations and image processing were not modelled.
 
 \subsection{Quality signal and policies}
 Quality \(Q\) took three values: low, medium or high. The nominal distribution was (0.20; 0.35; 0.45), independent of need. Detector \(X\) generated a binary need signal with probabilities (0.60; 0.75; 0.90) given \(N=1\) and (0.55; 0.27; 0.07) given \(N=0\), respectively, for the three quality levels. These were arbitrary explicit detector-error probabilities, not parameters obtained with a phone camera.
@@ -88,14 +88,14 @@ The gate threshold was selected on an independent set of 4096 nominal-configurat
 \toprule
 Configuration & Changed parameters\\
 \midrule
-Low quality when needed & \(P(Q\mid N=1)=(0{,}70;0{,}20;0{,}10)\)\\
+Low quality when needed & \(P(Q\mid N=1)=(0.70;0.20;0.10)\)\\
 Reversed quality & Sensitivity (0.90; 0.75; 0.60), false alarm (0.07; 0.27; 0.55)\\
 Combined shift & Both of the above\\
-Weak assistance & \(b=0{,}03\)\\
-Costly intervention & \(c=0{,}18\)\\
+Weak assistance & \(b=0.03\)\\
+Costly intervention & \(c=0.18\)\\
 No effect & \(b=c=0\)\\
 Variable need threshold & \(l=3\) or \(l=9\) with equal probability\\
-Gate-favorable & \(P(Q\mid N=1)=(0{,}10;0{,}05;0{,}85)\), \(P(Q\mid N=0)=(0{,}85;0{,}10;0{,}05)\); sensitivity (0.20; 0.50; 0.90), false alarm (0.95; 0.50; 0.07), \(b=0{,}05\), \(c=0{,}18\)\\
+Gate-favorable & \(P(Q\mid N=1)=(0.10;0.05;0.85)\), \(P(Q\mid N=0)=(0.85;0.10;0.05)\); sensitivity (0.20; 0.50; 0.90), false alarm (0.95; 0.50; 0.07), \(b=0.05\), \(c=0.18\)\\
 Low quality only & \(P(Q=\text{low})=1\)\\
 \bottomrule
 \end{tabular}
