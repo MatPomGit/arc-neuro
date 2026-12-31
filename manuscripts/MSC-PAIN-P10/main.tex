@@ -8,80 +8,80 @@
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}
 \fi
-\usepackage[polish]{babel}
+\usepackage[american]{babel}
 \usepackage{csquotes}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[margin=26mm]{geometry}
 \usepackage[backend=biber,style=apa]{biblatex}
-\DeclareLanguageMapping{polish}{american-apa}
+\DeclareLanguageMapping{american}{american-apa}
 \addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
-\title{Otwarty audyt błędów wnioskowania odwrotnego w neurokognicji}
+\title{An open audit of reverse inference errors in neurocognition}
 \author{Mateusz Pomianek\\
-\small Katedra Informatyki i Automatyki, Politechnika Rzeszowska\\
+\small Department of Computer Science and Automation, Rzeszów University of Technology\\
 \small \texttt{m.pomianek@prz.edu.pl}}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Opracowano skończony benchmark syntetyczny dwóch problemów audytu twierdzeń neuronaukowych: odwrócenia prawdopodobieństwa warunkowego oraz utożsamienia zgodności kodowania z trafnością. W 100 konfiguracjach parametrów modelu Bayesa porównano decyzję opartą na czułości wskaźnika z decyzją opartą na prawdopodobieństwie procesu po obserwacji wskaźnika, przy ilustracyjnym progu 0,8. Spośród 75 konfiguracji wspieranych przez pierwszą regułę, 54 nie osiągnęły progu prawdopodobieństwa a posteriori. Przy dodatkowych ilustracyjnych przedziałach parametrów 38 ze 100 konfiguracji nie pozwalało rozstrzygnąć przekroczenia progu. W drugiej części zbadano 30 deterministycznych macierzy czterech ocen 100 fragmentów. Wspólna permutacja kategorii zachowywała alfę Krippendorffa, mimo utraty zgodności z kluczem. W przykładzie z równą reprezentacją klas i 20 trudnymi fragmentami odrzucenie tych fragmentów zwiększyło alfę z 0,875 do 1 oraz trafność na dostępnych ocenach z 0,95 do 1, lecz zmniejszyło trafność względem wszystkich zaplanowanych ocen do 0,80. Syntetyczne kontrprzykłady uzasadniają osobne raportowanie przesłanek wnioskowania, zgodności, trafności i dostępności kodowania. Nie stanowią empirycznej walidacji rubryki ani oszacowania częstości błędów w literaturze.
+A finite synthetic benchmark was developed for two problems in auditing neuroscientific claims: reversal of conditional probabilities and equating coding agreement with accuracy. Across 100 configurations of Bayesian model parameters, decisions based on indicator sensitivity were compared with decisions based on probability of the process after observing the indicator, using an illustrative threshold of 0.8. Of the 75 configurations supported by the first rule, 54 failed to reach the posterior probability threshold. With additional illustrative parameter intervals, 38 of the 100 configurations did not allow a decision about threshold crossing. The second part examined 30 deterministic matrices of four ratings of 100 excerpts. A common permutation of categories preserved Krippendorff's alpha despite loss of agreement with the answer key. In an example with balanced classes and 20 difficult excerpts, dropping those excerpts increased alpha from 0.875 to 1 and accuracy among available ratings from 0.95 to 1, but reduced accuracy relative to all scheduled ratings to 0.80. These synthetic counterexamples motivate reporting inference premises, agreement, accuracy and coding availability separately. They do not constitute empirical validation of the rubric or estimation of error frequencies in the literature.
 \end{abstract}
-\noindent\textbf{Słowa kluczowe:} wnioskowanie odwrotne; neuroobrazowanie; prawdopodobieństwo warunkowe; alfa Krippendorffa; audyt metodologiczny.
+\noindent\textbf{Keywords:} reverse inference; neuroimaging; conditional probability; Krippendorff's alpha; methodological audit.
 
-\section{Wprowadzenie}
-Aktywność określonej struktury mózgowej w zadaniu eksperymentalnym może stanowić dowód wspierający udział badanego procesu psychicznego. Kierunek wnioskowania ma jednak znaczenie: prawdopodobieństwo aktywacji przy zajściu procesu i prawdopodobieństwo procesu przy wystąpieniu aktywacji są odrębnymi wielkościami. \textcite{poldrack062006} wykazał znaczenie selektywności aktywacji i częstości bazowej dla interpretacji wnioskowania odwrotnego. W późniejszym ujęciu \textcite{poldrack112011} odróżnił nieformalną interpretację aktywacji od formalnie ocenianej zdolności predykcyjnej. Metaanaliza automatyczna może dostarczyć ilościowych map i narzędzi dekodowania, ale ich zastosowanie zależy od definicji badanych terminów i rozkładu danych \parencite{yarkoni2011}. Nie uzasadnia to automatycznego przypisania znaczenia psychologicznego każdej zaobserwowanej aktywacji.
+\section{Introduction}
+Activity of a particular brain structure during an experimental task may provide evidence supporting involvement of the investigated mental process. The direction of inference matters, however: probability of activation given the process and probability of the process given activation are distinct quantities. \textcite{poldrack062006} demonstrated the importance of activation selectivity and base rates for interpretation of reverse inference. In a later account, \textcite{poldrack112011} distinguished informal interpretation of activation from formally evaluated predictive performance. Automated meta-analysis can provide quantitative maps and decoding tools, but their use depends on definitions of the terms considered and the data distribution \parencite{yarkoni2011}. This does not justify automatically attributing psychological meaning to every observed activation.
 
-Audyt twierdzeń powinien w związku z tym rozdzielać poprawność przesłanek, siłę uzasadnionego wniosku i granice jego stosowalności. Wysoka zgodność koderów jest pożądana, ponieważ niespójne klasyfikacje obniżają reprodukowalność audytu, lecz nie gwarantuje prawidłowej interpretacji konkretnych twierdzeń. Celem pracy było skonstruowanie i sprawdzenie kontrprzykładów dla obu problemów oraz określenie ich znaczenia dla projektowania rubryki. Przedmiotem analizy była procedura metodologiczna, nie neurobiologiczny mechanizm cierpienia ani diagnoza stanu psychicznego.
+Auditing claims should accordingly distinguish accuracy of premises, strength of the justified conclusion and boundaries of its applicability. High interrater agreement is desirable because inconsistent classifications reduce audit reproducibility, but it does not guarantee correct interpretation of particular claims. The study aimed to construct and test counterexamples for both problems and determine their significance for rubric design. The analysis concerns a methodological procedure rather than the neurobiological mechanism of suffering or diagnosis of a mental state.
 
-\section{Formalizacja wnioskowania odwrotnego}
-Oznaczmy przez $C$ obecność procesu, przez $A$ wystąpienie zdefiniowanego sygnału, przez $p=P(C)$ częstość bazową, przez $s=P(A\mid C)$ czułość i przez $f=P(A\mid\neg C)$ częstość fałszywie dodatniej obserwacji. Z twierdzenia Bayesa wynika
+\section{Formalization of reverse inference}
+Let $C$ denote process presence, $A$ occurrence of a defined signal, $p=P(C)$ the base rate, $s=P(A\mid C)$ sensitivity, and $f=P(A\mid\neg C)$ the false-positive observation rate. Bayes' theorem gives
 \begin{equation}
  P(C\mid A)=\frac{ps}{ps+(1-p)f}.
 \end{equation}
-Jeżeli $P(A)>0$, $f>0$ i $0<p<1$, iloraz szans posteriori spełnia
+If $P(A)>0$, $f>0$ and $0<p<1$, posterior odds satisfy
 \[
  \frac{P(C\mid A)}{1-P(C\mid A)}
  =\frac{p}{1-p}\frac{s}{f}.
 \]
-Sama wysoka czułość nie pozwala obliczyć prawdopodobieństwa procesu. Przykładowo $p=0{,}1$, $s=0{,}9$, $f=0{,}1$ prowadzą do $P(C\mid A)=0{,}5$. Przy tym samym $s$ zmiana p lub f zmienia wniosek. Gdy $P(A)=0$, w rozpatrywanym modelu posterior warunkowy nie jest zdefiniowany.
+High sensitivity alone does not determine process probability. For example, $p=0{,}1$, $s=0{,}9$, $f=0{,}1$ yield $P(C\mid A)=0{,}5$. At the same $s$, changing p or f changes the conclusion. If $P(A)=0$, the conditional posterior is undefined in the model considered.
 
-Weryfikacja twierdzenia liczbowego $P(C\mid A)\geq t$ wymaga uwzględnienia relacji
+Verification of a numerical claim $P(C\mid A)\geq t$ requires accounting for the relation
 \[
  (1-t)ps\geq t(1-p)f.
 \]
-Dla przykładowego progu $t=0{,}8$ warunek ma postać $ps\geq4(1-p)f$. Jest to próg techniczny benchmarku, nie próg diagnostyczny. Jeśli parametry są znane tylko w przedziałach i dozwolona jest ich prostokątna dziedzina, monotoniczność przy dodatnim mianowniku umożliwia obliczenie granic posteriori z dolnych wartości p i s oraz górnej wartości f (i odwrotnie). Takie granice wynikają z założeń o dopuszczalnych parametrach, a nie są przedziałami ufności. Nie uzasadnia się przekroczenia progu, jeśli dolna granica nie osiąga progu; sytuacja nieokreślona nie jest automatycznie błędnym twierdzeniem. W badaniach obrazowych trzeba uwzględnić zróżnicowanie populacji, czynności, procedur pomiaru, doboru badań i zależności między wskaźnikami.
+At the illustrative threshold $t=0{,}8$, the condition is $ps\geq4(1-p)f$. This is a technical benchmark threshold, not a diagnostic threshold. If parameters are known only within intervals and their rectangular domain is permitted, monotonicity at a positive denominator enables calculation of posterior bounds from lower p and s values and upper f values (and vice versa). These bounds follow from assumptions about admissible parameters rather than being confidence intervals. Crossing the threshold is not justified if the lower bound does not reach it; an unresolved situation is not automatically an erroneous claim. Imaging studies must account for heterogeneity in populations, tasks, measurement procedures, study selection and dependence among indicators.
 
-\section{Rubryka audytu i jednostka klasyfikacji}
-Jednostką oceny jest pojedyncze wyodrębnione twierdzenie wraz z jego zakresem i kontekstem dowodowym. Dla każdej jednostki można zakodować równolegle cztery flagi:
+\section{Audit rubric and unit of classification}
+The assessment unit is one extracted claim with its scope and evidential context. Four flags can be coded in parallel for each unit:
 \begin{enumerate}
-\item nieuzasadnione rozpoznanie procesu na podstawie aktywacji (brak odpowiednich przesłanek o selektywności, częstości bazowej lub uprawnionej alternatywnej analizie predykcyjnej);
-\item nieuprawnione przejście od zależności obserwacyjnej do przyczynowości;
-\item generalizacja poza populację, zadanie lub zakres miary;
-\item inne jednoznaczne przekroczenie zakresu dowodu.
+\item unjustified identification of a process from activation (lack of appropriate premises concerning selectivity, base rates or a justified alternative predictive analysis);
+\item unsupported transition from observational association to causality;
+\item generalization beyond population, task or scope of the measure;
+\item another unambiguous overreach beyond the evidence.
 \end{enumerate}
-Klasa 0 oznacza poprawnie ograniczony wniosek i wymaga braku wszystkich flag. W przypadku współwystępowania błędów do analizy nominalnej przyjmuje się pierwszą flagę zgodnie z kolejnością 1--4, zachowując wszystkie flagi do analiz dodatkowych. Brak kontekstu niezbędnego do rozstrzygnięcia stanowi odrębny brak klasyfikowalności. Na przykład opis korelacji powinien otrzymać klasę 0, gdy wniosek ograniczono do stwierdzonej zależności, natomiast twierdzenie o wywołaniu procesu wyłącznie na podstawie korelacji uruchamia flagę 2. Dekodowanie wspierane niezależną walidacją i odpowiednimi ograniczeniami nie powinno być automatycznie kwalifikowane jako błąd klasy 1.
+Class 0 denotes an appropriately bounded conclusion and requires absence of all flags. When errors coexist, nominal analysis uses the first flag in order 1--4, retaining all flags for supplementary analyses. Missing context needed for a decision constitutes a separate unclassifiable state. For example, a correlation description receives class 0 when its conclusion is limited to the observed association, whereas a claim of causing a process solely on the basis of correlation triggers flag 2. Decoding supported by independent validation and appropriate limitations should not automatically be classified as a class 1 error.
 
-Rubryka jest projektem instrukcji do późniejszej oceny. Oceny ludzkie wymagają oddzielnego korpusu walidacyjnego i ustalonego przed kodowaniem klucza referencyjnego. Zastosowany niżej klucz syntetyczny ma wartości znane z konstrukcji; nie reprezentuje rozstrzygnięć panelu ekspertów.
+The rubric is a draft instruction set for later evaluation. Human ratings require a separate validation corpus and a reference key established before coding. The synthetic key used below has values known by construction and does not represent decisions by an expert panel.
 
-\section{Miary zgodności i trafności}
-Dla nominalnej alfy Krippendorffa \parencite{krippendorff1971,krippendorffalpha} przyjęto zbiór jednostek $I$ z co najmniej dwiema dostępnymi ocenami. Niech $m_i$ będzie liczbą ocen jednostki i, $n_{ic}$ liczebnością kategorii c, $N=\sum_{i\in I}m_i$, $n_c=\sum_{i\in I}n_{ic}$. Wówczas obserwowana i oczekiwana niezgodność wynoszą
+\section{Agreement and accuracy measures}
+For nominal Krippendorff's alpha \parencite{krippendorff1971,krippendorffalpha}, take set $I$ of units with at least two available ratings. Let $m_i$ denote number of ratings for unit i, $n_{ic}$ the count in category c, $N=\sum_{i\in I}m_i$, $n_c=\sum_{i\in I}n_{ic}$. Observed and expected disagreement are then
 \begin{align}
  D_o&=\frac{1}{N}\sum_{i\in I}
  \frac{m_i^2-\sum_c n_{ic}^2}{m_i-1},\\
  D_e&=\frac{N^2-\sum_c n_c^2}{N(N-1)},\\
  \alpha&=1-\frac{D_o}{D_e}.
 \end{align}
-Jeżeli $N<2$ lub $D_e=0$, nie ma estymowalnej alfy. W szczególności jednomyślne stosowanie jednej kategorii do wszystkich fragmentów nie daje podstaw do przyjęcia alfy równej 1. Zmiana nazw kategorii wspólna dla wszystkich ocen zachowuje obie niezgodności, lecz może zmienić zgodność z niezależnym kluczem.
+If $N<2$ or $D_e=0$, alpha is not estimable. In particular, unanimous assignment of one category to all excerpts does not justify assigning alpha a value of 1. Renaming categories uniformly across all ratings preserves both disagreements but may alter agreement with an independent key.
 
-Oznaczmy klucz fragmentu i przez $g_i$ i ocenę kodera j przez $y_{ij}$. Dla M zaplanowanych ocen z ważnym kluczem, przy równych wagach w kompletnym układzie, trafność wszystkich planowanych ocen wynosi
+Let $g_i$ denote the key for excerpt i and $y_{ij}$ rating by coder j. For M scheduled ratings with a valid key, under equal weighting in a complete design, accuracy of all scheduled ratings is
 \[
  R=\frac{1}{M}\sum_{i,j}\mathbf1(y_{ij}=g_i),
 \]
-gdzie brak oceny nie jest trafieniem. Analogicznie $R_{obs}$ wykorzystuje tylko dostępne oceny. Przy dostępności $v=M_{obs}/M$ zachodzi $R=vR_{obs}$, gdy $M_{obs}>0$. Raportuje się również liczbę jednostek z co najmniej dwiema ocenami, ponieważ mianownik alfy i mianownik trafności mogą być różne.
+where a missing rating is not a hit. Analogously, $R_{obs}$ uses only available ratings. With availability $v=M_{obs}/M$, $R=vR_{obs}$ when $M_{obs}>0$. The number of units with at least two ratings is also reported, because denominators of alpha and accuracy can differ.
 
-\section{Eksperyment syntetyczny}
-\subsection{Plan i realizacja}
-Pierwsza enumeracja obejmowała 100 konfiguracji:
+\section{Synthetic experiment}
+\subsection{Plan and implementation}
+The first enumeration comprised 100 configurations:
 \[
 \begin{aligned}
  p&\in\{0{,}01;\ 0{,}05;\ 0{,}10;\ 0{,}25;\ 0{,}50\},\\
@@ -89,70 +89,70 @@ Pierwsza enumeracja obejmowała 100 konfiguracji:
  f&\in\{0{,}01;\ 0{,}05;\ 0{,}10;\ 0{,}25;\ 0{,}50\}.
 \end{aligned}
 \]
-Porównano uproszczoną regułę $s\geq0{,}8$ z regułą $P(C\mid A)\geq0{,}8$ przy znanych parametrach. Próg i konfiguracje wybrano ilustracyjnie; nie reprezentują empirycznych częstości występowania stanów ani rozkładu opublikowanych badań.
+A simplified rule $s\geq0{,}8$ was compared with rule $P(C\mid A)\geq0{,}8$ at known parameters. The threshold and configurations were selected for illustration; they do not represent empirical frequencies of states or the distribution of published studies.
 
-Dla tych samych stu środkowych konfiguracji wyznaczono dodatkowo przedziały p o promieniu 0,02 oraz s i f o promieniu 0,05, ograniczone do [0,1] (dolne granice p i s co najmniej 0,001). Nie były to estymowane niepewności. Twierdzenie o przekroczeniu progu uznawano za wspierane, gdy dolna granica osiągała 0,8, za sprzeczne z tymi przesłankami, gdy górna granica była mniejsza niż 0,8, a w pozostałych przypadkach za nierozstrzygnięte.
+For the same 100 central configurations, additional intervals were calculated with radius 0.02 for p and 0.05 for s and f, restricted to [0,1] (lower bounds for p and s at least 0.001). These were not estimated uncertainties. A threshold-crossing claim was considered supported when the lower bound reached 0.8, contradicted by these premises when the upper bound was less than 0.8, and unresolved otherwise.
 
-Druga enumeracja obejmowała dwie liczebności pięciu klas (wektory $(20,20,20,20,20)$ i $(60,20,10,5,5)$), 100 fragmentów, cztery zaplanowane oceny każdego fragmentu oraz 0, 5, 10, 20 lub 40 trudnych fragmentów. W wariancie odniesienia trzy oceny każdego trudnego fragmentu odpowiadały kluczowi, a czwarta uzyskała klasę przesuniętą cyklicznie o jeden. Wszystkie pozostałe oceny odpowiadały kluczowi. W dwóch wariantach stresowych zastosowano wspólną cykliczną permutację każdej etykiety (także poprawnych) lub zamaskowano wszystkie oceny trudnych fragmentów. Daje to 30 macierzy ocen, zależnych wariantów skonstruowanego zbioru, a nie 30 niezależnych prób. Dodatkowo sprawdzono przypadek jednej kategorii we wszystkich ocenach. Nie symulowano rzeczywistej pracy koderów, ich szkolenia ani wpłynięcia instrukcji na zachowanie.
+The second enumeration comprised two sets of five class counts (vectors $(20,20,20,20,20)$ and $(60,20,10,5,5)$), 100 excerpts, four scheduled ratings per excerpt, and 0, 5, 10, 20 or 40 difficult excerpts. In the reference variant, three ratings of each difficult excerpt matched the key whereas the fourth received a class shifted cyclically by one. All other ratings matched the key. Two stress variants applied a common cyclic permutation to every label (including correct labels) or masked all ratings of difficult excerpts. This gives 30 rating matrices as dependent variants of a constructed dataset rather than 30 independent samples. A case with one category in all ratings was also checked. Actual coder work, training and the effect of instructions on behavior were not simulated.
 
-\subsection{Wyniki wnioskowania odwrotnego}
-W tabeli~\ref{tab:bayes} zestawiono liczebności decyzji dla kolejnych częstości bazowych. Spośród 75 konfiguracji z czułością co najmniej 0,8, aż 54 nie osiągnęły progu posteriori. Dla pięciu konfiguracji o czułości poniżej 0,8 próg posteriori został osiągnięty. Na przykład przy $p=0{,}5$, $s=0{,}5$ i $f=0{,}01$ posterior wyniósł $50/51$, mimo że sygnał miał czułość 0,5.
+\subsection{Reverse inference results}
+Table~\ref{tab:bayes} lists decision counts for successive base rates. Of 75 configurations with sensitivity of at least 0.8, 54 failed to reach the posterior threshold. Five configurations with sensitivity below 0.8 reached it. For example, with $p=0{,}5$, $s=0{,}5$ and $f=0{,}01$, the posterior was $50/51$ despite a signal sensitivity of 0.5.
 \begin{table}[htbp]
 \centering
-\caption{Liczebności decyzji w skończonej enumeracji. Po 20 konfiguracji na częstość bazową.}
+\caption{Decision counts in the finite enumeration. Twenty configurations per base rate.}
 \label{tab:bayes}
 \begin{tabular}{rrrrr}
 \toprule
-$p$ & $s\geq0{,}8$ & posterior $\geq0{,}8$ & Nadmiarowe & Pominięte\\
+$p$ & $s\geq0{,}8$ & posterior $\geq0{,}8$ & Excess & Missed\\
 \midrule
-0,01&15&0&15&0\\
-0,05&15&3&12&0\\
-0,10&15&4&12&1\\
-0,25&15&7&9&1\\
-0,50&15&12&6&3\\
+0.01&15&0&15&0\\
+0.05&15&3&12&0\\
+0.10&15&4&12&1\\
+0.25&15&7&9&1\\
+0.50&15&12&6&3\\
 \midrule
-Razem&75&26&54&5\\
+Total&75&26&54&5\\
 \bottomrule
 \end{tabular}
 \end{table}
-Nadmiarowe oznaczają spełnienie reguły czułości bez spełnienia posteriori, pominięte zaś sytuację odwrotną. Są to kontrprzykłady dla uproszczonej reguły, nie oszacowania odsetka błędnych publikacji. W dodatkowej analizie przedziałowej uzyskano 13 przypadków jednoznacznego wsparcia progu, 49 jednoznacznej sprzeczności oraz 38 nierozstrzygniętych. W 13 z 26 przypadków, w których wartość środkowa przekraczała próg, nie można było go potwierdzić przy przyjętej dziedzinie parametrów; w 25 przypadkach wartość środkowa była poniżej progu, lecz przedział obejmował próg. Nie należy utożsamiać takiego wyniku z wykazaniem błędu twierdzenia.
+Excess denotes satisfying the sensitivity rule without satisfying the posterior rule, whereas missed denotes the reverse. These are counterexamples to the simplified rule rather than estimates of the proportion of erroneous publications. Additional interval analysis yielded 13 cases unambiguously supporting the threshold, 49 unambiguously contradicting it and 38 unresolved. In 13 of the 26 cases where the central value exceeded the threshold, this could not be confirmed under the adopted parameter domain; in 25 cases the central value was below threshold but the interval included it. Such a result must not be equated with demonstrating that the claim is erroneous.
 
-\subsection{Wyniki oceny zgodności i trafności}
-W każdym z dziesięciu układów liczebności klas i liczby trudnych fragmentów wspólna permutacja zachowała alfę dokładnie, a trafność względem klucza spadła do zera. Dla równych liczebności i 20 trudnych fragmentów alfa wyniosła 0,8753125 zarówno dla odniesienia, jak i dla permutacji. Przy zamaskowaniu trudnych fragmentów alfa i trafność dostępnych ocen osiągnęły 1, lecz dostępność spadła do 0,80 i taki sam był udział trafnych ocen zaplanowanych (tab.~\ref{tab:agreement}). Dla tego samego mechanizmu przy nierównych liczebnościach klas alfa wariantu odniesienia wyniosła 0,8358194. Zmiana wartości nie wynikała z różnicy odsetka poprawnych ocen.
+\subsection{Agreement and accuracy results}
+In each of the ten combinations of class counts and difficult-excerpt counts, common permutation preserved alpha exactly while accuracy against the key fell to zero. With equal counts and 20 difficult excerpts, alpha was 0.8753125 in both the reference and permutation variants. Masking difficult excerpts yielded alpha and available-rating accuracy of 1, but availability fell to 0.80, as did the proportion of accurate scheduled ratings (Table~\ref{tab:agreement}). With the same mechanism but unequal class counts, reference alpha was 0.8358194. The value change did not reflect a difference in the proportion of correct ratings.
 \begin{table}[htbp]
 \centering
-\caption{Kontrprzykład dla 20 trudnych fragmentów; trafność względem klucza syntetycznego.}
+\caption{Counterexample with 20 difficult excerpts; accuracy against the synthetic key.}
 \label{tab:agreement}
 \begin{tabular}{llrrrr}
 \toprule
-Rozkład & Wariant & $\alpha$ & $R$ & $R_{obs}$ & $v$\\
+Distribution & Variant & $\alpha$ & $R$ & $R_{obs}$ & $v$\\
 \midrule
-Równy & Odniesienie & 0,875 & 0,95 & 0,95 & 1,00\\
- & Permutacja & 0,875 & 0,00 & 0,00 & 1,00\\
- & Maskowanie & 1,000 & 0,80 & 1,00 & 0,80\\
-Nierówny & Odniesienie & 0,836 & 0,95 & 0,95 & 1,00\\
- & Permutacja & 0,836 & 0,00 & 0,00 & 1,00\\
- & Maskowanie & 1,000 & 0,80 & 1,00 & 0,80\\
+Equal & Reference & 0.875 & 0.95 & 0.95 & 1.00\\
+ & Permutation & 0.875 & 0.00 & 0.00 & 1.00\\
+ & Masking & 1.000 & 0.80 & 1.00 & 0.80\\
+Unequal & Reference & 0.836 & 0.95 & 0.95 & 1.00\\
+ & Permutation & 0.836 & 0.00 & 0.00 & 1.00\\
+ & Masking & 1.000 & 0.80 & 1.00 & 0.80\\
 \bottomrule
 \end{tabular}
 \end{table}
-Dla jednej kategorii we wszystkich 400 ocenach alfa była niezdefiniowana, mimo pełnej zgodności między ocenami i dostępności 1; trafność wobec równomiernego klucza wyniosła 0,20. Wynik pokazuje również, że wysoka zgodność nie stanowi gwarancji rozróżniania kategorii.
+For a single category across all 400 ratings, alpha was undefined despite full agreement between ratings and availability of 1; accuracy against the uniform key was 0.20. The result also shows that high agreement does not guarantee category discrimination.
 
-\subsection{Kontrola reprodukowalności}
-Obliczenia przeprowadzono w Pythonie, z dokładną arytmetyką ułamkową dla alfy i posteriori. Zweryfikowano równoważność formuły progu Bayesa w każdej konfiguracji i granice posteriori przez obliczenie wszystkich ośmiu narożników każdej dziedziny oraz alfę przez niezależne zliczenie uporządkowanych par w małej macierzy z brakami i nierówną liczbą ocen. Pięć testów regresji przeszło, a ponowne wygenerowanie raportu JSON dało wynik identyczny bajtowo. Nie obliczono przedziałów ufności z deterministycznych wariantów i nie traktowano powielonych ocen jako niezależnych osób.
+\subsection{Reproducibility checks}
+Computations were performed in Python, using exact rational arithmetic for alpha and posterior probabilities. Equivalence of the Bayesian threshold formula was verified in every configuration, posterior bounds by calculating all eight corners of each domain, and alpha through independent counting of ordered pairs in a small matrix with missingness and unequal rating counts. Five regression tests passed, and regeneration of the JSON report yielded byte-identical results. Confidence intervals were not computed from deterministic variants, and repeated ratings were not treated as independent people.
 
-\section{Dyskusja}
-Rozdzielenie posteriori i czułości pozwoliło wskazać warunki, w których język pewnego rozpoznania procesu nie był uzasadniony nawet w prostym modelu z dokładnie znanymi parametrami. Rzeczywisty audyt musi uwzględniać niepewność oszacowań, alternatywne procesy, zależności między sygnałami oraz trafność przeniesienia modelu. Brak określonych przesłanek nie rozstrzyga o faktycznym niezaistnieniu danego procesu.
+\section{Discussion}
+Separating posterior probability from sensitivity identified conditions under which confident language about identifying a process was not justified even in a simple model with exactly known parameters. An actual audit must account for estimation uncertainty, alternative processes, signal dependence and validity of model transfer. Absence of particular premises does not establish that the process did not occur.
 
-Kontrprzykłady kodowania potwierdziły matematyczną odrębność zgodności i trafności. Mechanizmy permutacji i maskowania były celowo wybrane, aby ujawnić tę odrębność. Nie dowodzą, że koderzy rzeczywiście stosują błędną instrukcję, że selektywnie pomijają fragmenty ani że rozbudowana rubryka zwiększa zgodność. Ocena tej ostatniej hipotezy wymaga niezależnego klucza, identycznego zbioru testowego w dwóch losowo przypisanych ramionach i rejestrowania nieklasyfikowalnych jednostek. Porównanie alf i trafności powinno zachować zależność wyników wewnątrz publikacji i kodera. Rekomendacja rubryki wymaga osobnego kryterium poprawy zgodności oraz niepogorszenia trafności w uprzednio uzasadnionym marginesie; niewykazanie poprawy nie dowodzi pogorszenia.
+The coding counterexamples confirmed mathematical distinctness of agreement and accuracy. Permutation and masking mechanisms were deliberately selected to expose this distinction. They do not show that coders actually use incorrect instructions, selectively omit excerpts, or that a more elaborate rubric improves agreement. Assessing the latter hypothesis requires an independent key, an identical test set across two randomly assigned arms, and recording of unclassifiable units. Comparing alpha and accuracy should preserve dependence within publication and coder. Recommending the rubric requires distinct criteria for improved agreement and noninferior accuracy within a previously justified margin; failure to demonstrate improvement does not demonstrate deterioration.
 
-Przypadki syntetyczne mogą służyć jako automatyczne testy regresji narzędzia audytu i sprawdziany jawności jego mianowników. Nie zastępują korpusu empirycznego ani oceny eksperckiej. Wyniki nie opisują mechanizmów cierpienia, częstości błędów w piśmiennictwie czy diagnostycznej dokładności neuroobrazowania.
+Synthetic cases may serve as automated regression tests of an audit tool and checks of denominator transparency. They do not substitute for an empirical corpus or expert evaluation. Results do not describe mechanisms of suffering, frequencies of errors in literature, or diagnostic accuracy of neuroimaging.
 
-\section{Wnioski}
-Uzasadnienie wnioskowania odwrotnego zależy od informacji o częstości bazowej i selektywności wskaźnika, a zgodność kodowania od wspólnej struktury ocen, nie od ich poprawności wobec niezależnego odniesienia. Audyt powinien raportować osobno siłę przesłanek, zgodność, trafność i dostępność ocen. Analiza wykazała, że pominięcie któregokolwiek z tych wymiarów może prowadzić do błędnej oceny procedury nawet w skończonych, kontrolowanych kontrprzykładach.
+\section{Conclusions}
+Justification of reverse inference depends on information concerning base rates and indicator selectivity, whereas coding agreement depends on the shared structure of ratings rather than their correctness against an independent reference. An audit should report strength of premises, agreement, accuracy and rating availability separately. The analysis showed that omission of any of these dimensions can lead to incorrect evaluation of a procedure even in finite controlled counterexamples.
 
-\section*{Dostępność kodu i danych}
-Wykorzystano wyłącznie skonstruowane dane syntetyczne. Kod, testy i raport JSON udostępniono w repozytorium badawczym \parencite{auditcode}. Nie prowadzono kodowania publikacji przez ludzi ani nie korzystano z danych neuroobrazowych.
+\section*{Code and data availability}
+Only constructed synthetic data were used. Code, tests and the JSON report are available in the research repository \parencite{auditcode}. No human coding of publications was performed and no neuroimaging data were used.
 
-\printbibliography[title={Bibliografia}]
+\printbibliography[title={References}]
 \end{document}
