@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "scope": "finite synthetic software qualification; not human, physiological or hardware validation",
+  "record_kind": "line-normalized extraction from public GitHub Actions job log; original runner files not retrieved directly and direct file digests unavailable",
+  "run_url": "https://github.com/MatPomGit/arc-neuro/actions/runs/52874404279/job/163687515677",
+  "arc_commit": "bade7ed3888b210e6b906670d2198385a6bdcb45",
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "python": "3.12.3"
+  },
+  "dependencies": {
+    "lib-events": "786335535e7362626505e3dfe3a498d9ffd629ad",
+    "lib-adapt": "f35f59264a1ebadb63d6b699d3fe86c5e4476225"
+  },
+  "source_blobs": {
+    "analysis/conformance.py": "9fb6cfbabaf634a63a029f6dbb89316d397d7b06",
+    "analysis/replay.py": "b3e48590b107786ccfb0c2e2d8de1461b8b360cb",
+    "conformance/T04_REPORT.md": "2ff703bfe682479658ae52c9f1ee97196e4a83c0",
+    "conformance/expectations.json": "a6963dddc4d75c6b40335d3d469afbe267379c41",
+    "conformance/manifest.yaml": "1154dd736823addb3bc1d33a6dddf45c6175a781",
+    "contracts/config/controller_rules.example.json": "9e612a85535d2d9786f17916ee2ba328e9a47134",
+    "sections/04_replay_validation.tex": "c180b1fa6407efa132638a345049e683078b5a04",
+    "tests/test_conformance.py": "91732bdcbfbfeeeea6fa0f34a6945b4ad1c48dfb",
+    "tests/test_replay.py": "5ee5485cc24706567666402bbc48502e5627bc6f",
+    "tests/test_schema_table.py": "2a48b7e318842bb9b620d14de875b7ddf7368787",
+    "contracts/schemas/recovery_event.schema.json": "0a7ee0a3c7e8db771d64c2aa188692fbe0f6c751",
+    "tables/schema_fields.tex": "5f0881600e5caa3e390721445ee68146ce6cfdd1"
+  },
+  "commands": [
+    "python3 -B analysis/conformance.py --events \"$S02_EVENTS\" --output \"$out/first\"",
+    "python3 -B analysis/conformance.py --events \"$S02_EVENTS\" --output \"$out/second\"",
+    "cmp \"$out/first/conformance_report.json\" \"$out/second/conformance_report.json\"",
+    "cmp \"$out/first/conformance_cases.csv\" \"$out/second/conformance_cases.csv\"",
+    "python3 -B analysis/replay.py --adapt \"$S02_ADAPT\" > \"$out/replay-first.json\"",
+    "python3 -B analysis/replay.py --adapt \"$S02_ADAPT\" > \"$out/replay-second.json\"",
+    "cmp \"$out/replay-first.json\" \"$out/replay-second.json\"",
+    "python3 -B scripts/run_manuscript_ci.py"
+  ],
+  "outcomes": {
+    "reference_accepted": 3,
+    "reference_total": 3,
+    "mutations_rejected": 7,
+    "mutation_total": 7,
+    "diagnostics_matched": 7,
+    "replay_matched": 9,
+    "replay_total": 9,
+    "unittest_passed": 9,
+    "unit_total": 9,
+    "byte_equality_all_three_files": "PASS per successful CI cmp",
+    "pdf_build": "PASS",
+    "queue_tests": "not rerun in this job step; prior exact evidence in METHOD_VALIDATION_CHECKLIST.md",
+    "physical": "NOT_RUN",
+    "human": "NOT_RUN"
+  },
+  "archived_logs": {
+    "conformance_report.json": "{\n  \"dependency_sha\": \"786335535e7362626505e3dfe3a498d9ffd629ad\",\n  \"cases\": [\n    {\n      \"id\": \"observed\",\n      \"expected_accept\": true,\n      \"accepted\": true,\n      \"diagnostic\": \"\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    },\n    {\n      \"id\": \"censored\",\n      \"expected_accept\": true,\n      \"accepted\": true,\n      \"diagnostic\": \"\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    },\n    {\n      \"id\": \"invalid_context\",\n      \"expected_accept\": true,\n      \"accepted\": true,\n      \"diagnostic\": \"\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    },\n    {\n      \"id\": \"required_field\",\n      \"expected_accept\": false,\n      \"accepted\": false,\n      \"diagnostic\": \"$: missing required fields ['schema_version']\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    },\n    {\n      \"id\": \"terminal_state_exclusivity\",\n      \"expected_accept\": false,\n      \"accepted\": false,\n      \"diagnostic\": \"$: recovery_observed and right_censored cannot both be true\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    },\n    {\n      \"id\": \"challenge_eligibility\",\n      \"expected_accept\": false,\n      \"accepted\": false,\n      \"diagnostic\": \"$.challenge_eligibility.core_eligible: expected constant True, got False\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    },\n    {\n      \"id\": \"reference_context_identity\",\n      \"expected_accept\": false,\n      \"accepted\": false,\n      \"diagnostic\": \"$.target_rule_recovery_reference.rule_id: must match recovery target rule\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    },\n    {\n      \"id\": \"score_domain\",\n      \"expected_accept\": false,\n      \"accepted\": false,\n      \"diagnostic\": \"$.recovery_score_q: non-compensatory q cannot exceed zero\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    },\n    {\n      \"id\": \"timing_invariant\",\n      \"expected_accept\": false,\n      \"accepted\": false,\n      \"diagnostic\": \"$.recovery_latency_ms: must equal threshold entry minus recovery-monitoring onset\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    },\n    {\n      \"id\": \"timing_qualification\",\n      \"expected_accept\": false,\n      \"accepted\": false,\n      \"diagnostic\": \"$.target_rule_recovery_reference.correct_go_rt_trials: timing-eligible Phase 0 event requires at least 4\",\n      \"verdict_match\": true,\n      \"diagnostic_match\": true\n    }\n  ],\n  \"reference_accepted\": 3,\n  \"mutations_rejected\": 7,\n  \"diagnostics_matched\": 7\n}\n",
+    "conformance_cases.csv": "id,expected_accept,accepted,diagnostic,verdict_match,diagnostic_match\nobserved,True,True,,True,True\ncensored,True,True,,True,True\ninvalid_context,True,True,,True,True\nrequired_field,False,False,$: missing required fields ['schema_version'],True,True\nterminal_state_exclusivity,False,False,$: recovery_observed and right_censored cannot both be true,True,True\nchallenge_eligibility,False,False,\"$.challenge_eligibility.core_eligible: expected constant True, got False\",True,True\nreference_context_identity,False,False,$.target_rule_recovery_reference.rule_id: must match recovery target rule,True,True\nscore_domain,False,False,$.recovery_score_q: non-compensatory q cannot exceed zero,True,True\ntiming_invariant,False,False,$.recovery_latency_ms: must equal threshold entry minus recovery-monitoring onset,True,True\ntiming_qualification,False,False,$.target_rule_recovery_reference.correct_go_rt_trials: timing-eligible Phase 0 event requires at least 4,True,True\n",
+    "replay-first.json": "[{\"actual\": {\"clipped\": false, \"cognitive_level\": 3, \"proposed_action\": \"safe_stop\", \"reason_code\": \"safety_override\", \"sensory_level\": 2}, \"case_id\": \"safety_overrides_everything\", \"expected\": {\"clipped\": false, \"cognitive_level\": 3, \"proposed_action\": \"safe_stop\", \"reason_code\": \"safety_override\", \"sensory_level\": 2}, \"full_actual\": {\"clipped\": false, \"cognitive_level\": 3, \"controller_version\": \"reference-0.1\", \"previous_cognitive_level\": 3, \"previous_sensory_level\": 2, \"proposed_action\": \"safe_stop\", \"reason_code\": \"safety_override\", \"sensory_level\": 2}, \"match\": true}, {\"actual\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"safe_stop\", \"reason_code\": \"child_stop\", \"sensory_level\": 1}, \"case_id\": \"child_stop_overrides_performance\", \"expected\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"safe_stop\", \"reason_code\": \"child_stop\", \"sensory_level\": 1}, \"full_actual\": {\"clipped\": false, \"cognitive_level\": 2, \"controller_version\": \"reference-0.1\", \"previous_cognitive_level\": 2, \"previous_sensory_level\": 1, \"proposed_action\": \"safe_stop\", \"reason_code\": \"child_stop\", \"sensory_level\": 1}, \"match\": true}, {\"actual\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"pause\", \"reason_code\": \"child_pause\", \"sensory_level\": 1}, \"case_id\": \"child_pause_precedes_adaptation\", \"expected\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"pause\", \"reason_code\": \"child_pause\", \"sensory_level\": 1}, \"full_actual\": {\"clipped\": false, \"cognitive_level\": 2, \"controller_version\": \"reference-0.1\", \"previous_cognitive_level\": 2, \"previous_sensory_level\": 1, \"proposed_action\": \"pause\", \"reason_code\": \"child_pause\", \"sensory_level\": 1}, \"match\": true}, {\"actual\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"decrease_sensory\", \"reason_code\": \"sensory_overload\", \"sensory_level\": 1}, \"case_id\": \"overload_simplifies_sensory_first\", \"expected\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"decrease_sensory\", \"reason_code\": \"sensory_overload\", \"sensory_level\": 1}, \"full_actual\": {\"clipped\": false, \"cognitive_level\": 2, \"controller_version\": \"reference-0.1\", \"previous_cognitive_level\": 2, \"previous_sensory_level\": 2, \"proposed_action\": \"decrease_sensory\", \"reason_code\": \"sensory_overload\", \"sensory_level\": 1}, \"match\": true}, {\"actual\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"decrease_sensory\", \"reason_code\": \"performance_below_with_sensory_load\", \"sensory_level\": 0}, \"case_id\": \"low_performance_simplifies_sensory_before_cognitive\", \"expected\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"decrease_sensory\", \"reason_code\": \"performance_below_with_sensory_load\", \"sensory_level\": 0}, \"full_actual\": {\"clipped\": false, \"cognitive_level\": 2, \"controller_version\": \"reference-0.1\", \"previous_cognitive_level\": 2, \"previous_sensory_level\": 1, \"proposed_action\": \"decrease_sensory\", \"reason_code\": \"performance_below_with_sensory_load\", \"sensory_level\": 0}, \"match\": true}, {\"actual\": {\"clipped\": false, \"cognitive_level\": 1, \"proposed_action\": \"decrease_cognitive\", \"reason_code\": \"performance_below\", \"sensory_level\": 0}, \"case_id\": \"low_performance_reduces_cognitive_at_minimum_sensory\", \"expected\": {\"clipped\": false, \"cognitive_level\": 1, \"proposed_action\": \"decrease_cognitive\", \"reason_code\": \"performance_below\", \"sensory_level\": 0}, \"full_actual\": {\"clipped\": false, \"cognitive_level\": 1, \"controller_version\": \"reference-0.1\", \"previous_cognitive_level\": 2, \"previous_sensory_level\": 0, \"proposed_action\": \"decrease_cognitive\", \"reason_code\": \"performance_below\", \"sensory_level\": 0}, \"match\": true}, {\"actual\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"hold\", \"reason_code\": \"recovery_not_observed\", \"sensory_level\": 0}, \"case_id\": \"unrecovered_event_blocks_escalation\", \"expected\": {\"clipped\": false, \"cognitive_level\": 2, \"proposed_action\": \"hold\", \"reason_code\": \"recovery_not_observed\", \"sensory_level\": 0}, \"full_actual\": {\"clipped\": false, \"cognitive_level\": 2, \"controller_version\": \"reference-0.1\", \"previous_cognitive_level\": 2, \"previous_sensory_level\": 0, \"proposed_action\": \"hold\", \"reason_code\": \"recovery_not_observed\", \"sensory_level\": 0}, \"match\": true}, {\"actual\": {\"clipped\": false, \"cognitive_level\": 3, \"proposed_action\": \"increase_cognitive\", \"reason_code\": \"performance_above\", \"sensory_level\": 0}, \"case_id\": \"good_performance_increases_cognitive\", \"expected\": {\"clipped\": false, \"cognitive_level\": 3, \"proposed_action\": \"increase_cognitive\", \"reason_code\": \"performance_above\", \"sensory_level\": 0}, \"full_actual\": {\"clipped\": false, \"cognitive_level\": 3, \"controller_version\": \"reference-0.1\", \"previous_cognitive_level\": 2, \"previous_sensory_level\": 0, \"proposed_action\": \"increase_cognitive\", \"reason_code\": \"performance_above\", \"sensory_level\": 0}, \"match\": true}, {\"actual\": {\"clipped\": true, \"cognitive_level\": 4, \"proposed_action\": \"increase_cognitive\", \"reason_code\": \"performance_above\", \"sensory_level\": 0}, \"case_id\": \"cognitive_ceiling_is_explicitly_clipped\", \"expected\": {\"clipped\": true, \"cognitive_level\": 4, \"proposed_action\": \"increase_cognitive\", \"reason_code\": \"performance_above\", \"sensory_level\": 0}, \"full_actual\": {\"clipped\": true, \"cognitive_level\": 4, \"controller_version\": \"reference-0.1\", \"previous_cognitive_level\": 4, \"previous_sensory_level\": 0, \"proposed_action\": \"increase_cognitive\", \"reason_code\": \"performance_above\", \"sensory_level\": 0}, \"match\": true}]\n",
+    "unittest_stdout_stderr.txt": "Testing manuscripts/MSC-ADHD-S02/tests\ntest_exact_corpus_and_diagnostics (test_conformance.ConformanceTests.test_exact_corpus_and_diagnostics) ... ok\ntest_bounded_session (test_replay.ReplayTests.test_bounded_session) ... ok\ntest_duplicate_boundaries (test_replay.ReplayTests.test_duplicate_boundaries) ... ok\ntest_reference (test_replay.ReplayTests.test_reference) ... ok\ntest_reference_finite_domain (test_replay.ReplayTests.test_reference_finite_domain)\nCompare every valid discrete reference input with a separate decision table. ... ok\ntest_sequence_perturbations (test_replay.ReplayTests.test_sequence_perturbations) ... ok\ntest_detect_changed_requirement_and_constraint (test_schema_table.SchemaTableTests.test_detect_changed_requirement_and_constraint) ... ok\ntest_inventory (test_schema_table.SchemaTableTests.test_inventory) ... ok\ntest_schema_version (test_schema_table.SchemaTableTests.test_schema_version) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.093s\n\nOK\n"
+  },
+  "repository_source_blobs": {
+    ".github/workflows/arc-contract-tests.yml": "beb0a0618809773af7390bf0b995e1cddff5ad64",
+    "scripts/run_manuscript_ci.py": "ebeee7832b52ad16957450a0298714d2b40b6836",
+    "config/manuscript-ci.json": "bab6f369d0859c0c483d294aa17010a1642b2a58"
+  },
+  "working_directories": {
+    "source_blobs": "paths relative to manuscripts/MSC-ADHD-S02 at arc_commit",
+    "repository_source_blobs": "paths relative to repository root at arc_commit",
+    "conformance_replay_commands": "manuscripts/MSC-ADHD-S02 (commands[0:7])",
+    "suite_runner": "repository root (commands[7]); S02 unittest uses repository root default, with absolute suite path manuscripts/MSC-ADHD-S02/tests",
+    "temporary_output": "runner-local $out; dependencies $S02_EVENTS/$S02_ADAPT are pinned clean checkout roots"
+  }
+}
