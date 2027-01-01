@@ -1,4 +1,27 @@
-# M03: prospective psychometric protocol and measurement plan
+# M03: comparative measurement plan
+
+Version 0.4.0, 2027-01-01. Owner-approved direction, not a frozen protocol.
+
+## Current direction
+
+Use existing measures to operationalize intentional initiation of relational change. The historical item bank below is retained for content mapping only. Do not administer it or develop a full scale under the current decision.
+
+| Candidate | Role and boundary |
+|---|---|
+| ISQ-self (Denton & Burleson, 2007; [DOI](https://doi.org/10.1111/j.1475-6811.2007.00153.x), Appendix A) | Primary candidate: initiation of relationship discussions; includes avoidance, comfort and persistence, not all changes in arrangements |
+| RPI-process (Farrell et al., 2015; [DOI](https://doi.org/10.1111/pere.12072), Appendices A–B) | Primary candidate: relative process influence; distinguish actor and partner perceptions and outcome power; not absolute attempt frequency |
+| DBZ-R/DBZ-RS (Lubiewska et al., 2016; [DOI](https://doi.org/10.4467/20843879PR.16.004.4793)) | Attachment anxiety and avoidance, contextual baseline; choose authorized Polish version |
+| BSRERS (Wilson et al., 2005; [DOI](https://doi.org/10.1037/0893-3200.19.3.385)) | Candidate comparator: self-regulation strategies and effort |
+| Partner Regulation (Overall et al., 2006; [DOI](https://doi.org/10.1037/0022-3514.91.4.662)) | Candidate comparator: attempts to change partner attributes; verify exact measures |
+| RMBM, CPQ, IRQ | Candidate coverage of maintenance, communication and interpersonal emotion regulation |
+
+Before selecting a battery, obtain authorized complete forms, Polish adaptation evidence, permissions and scoring rules. Map coverage of closeness, availability, autonomy, conflict, information and organization, and distinguish opportunities, attempts, efficacy, consent and power. Do not alter source items or combine published scores without justification. Select the smallest adequate battery; assess contextual opportunity separately only as authorized. If an uncovered domain is essential, document it and seek a new scientific decision before adding items.
+
+Proposed comparison: an attachment/context baseline versus the same model with qualified ISQ and RPI-process scores, using independently coded neutral hypothetical vignettes as an initial criterion. Prespecify training/evaluation splits, scoring, reliability, CFA, uncertainty and minimally useful incremental effect. Test individual contributions and overlap; no assumed common factor or total score. Determine sample size via Python simulation for the selected design; the previous 820-person scenario and 0.02 design target are historical, not approved. Use established measures without adaptation where feasible; translation or material change requires appropriate validation. Preserve the ethics and data-governance gates.
+
+## Historical development proposal (v0.3.1; superseded)
+
+Everything below documents the earlier new-scale pathway and is not an active protocol. Do not run its recruitment, item development, or sample-size plan without a new decision.
 
 Version 0.3.1, 2026-12-01. Proposed design, not a preregistration. Independent development and confirmation are mandatory; no ESM protocol is included.
 
