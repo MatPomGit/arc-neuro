@@ -1,4 +1,5 @@
 """Tests for process supervision only; no statistical results are generated."""
+import contextlib
 import importlib.util
 import json
 import sqlite3
@@ -40,27 +41,30 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             db, out, runner = [root / name for name in ("db.sqlite", "out.json", "child.py")]
-            with sqlite3.connect(db) as connection:
-                connection.execute("CREATE TABLE fits (b INTEGER PRIMARY KEY)")
-                connection.execute("INSERT INTO fits VALUES (1)")
+            with contextlib.closing(sqlite3.connect(db)) as connection:
+                with connection:
+                    connection.execute("CREATE TABLE fits (b INTEGER PRIMARY KEY)")
+                    connection.execute("INSERT INTO fits VALUES (1)")
             report = repr(complete_report())
             runner.write_text(
-                "import json, os, sys, sqlite3\nfrom pathlib import Path\n"
+                "import contextlib, json, os, sys, sqlite3\nfrom pathlib import Path\n"
                 "db=Path(sys.argv[sys.argv.index('--db')+1])\n"
                 "out=Path(sys.argv[sys.argv.index('--out')+1])\n"
                 "assert '--resume-e121' in sys.argv\n"
-                "with sqlite3.connect(db) as c:\n"
+                "with contextlib.closing(sqlite3.connect(db)) as c:\n"
                 "    assert c.execute('SELECT COUNT(*) FROM fits').fetchone()[0]>=1\n"
                 "workers=sys.argv[sys.argv.index('--workers')+1]\n"
                 "if workers=='4':\n"
-                "    with sqlite3.connect(db) as c: c.execute('INSERT INTO fits VALUES (2)')\n"
+                "    with contextlib.closing(sqlite3.connect(db)) as c:\n"
+                "        with c: c.execute('INSERT INTO fits VALUES (2)')\n"
                 "    print('simulated premature exit', flush=True)\n"
                 "    os._exit(0)\n"
                 "assert workers=='2'\n"
-                "with sqlite3.connect(db) as c: assert c.execute('SELECT COUNT(*) FROM fits').fetchone()[0]==2\n"
+                "with contextlib.closing(sqlite3.connect(db)) as c:\n"
+                "    assert c.execute('SELECT COUNT(*) FROM fits').fetchone()[0]==2\n"
                 f"out.write_text(json.dumps({report}))\n")
             self.assertEqual(supervisor.supervise(db, out, 4, 1, runner=runner), 0)
-            with sqlite3.connect(db) as connection:
+            with contextlib.closing(sqlite3.connect(db)) as connection:
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM fits").fetchone()[0], 2)
             self.assertIn("workers=2", (root / "out.json.log").read_text())
 
