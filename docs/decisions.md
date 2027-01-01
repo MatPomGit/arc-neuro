@@ -21,7 +21,7 @@ Właściciel naukowy: Mateusz Pomianek. Źródło: bezpośrednia dyspozycja wła
 
 | ID | Status | Zakres dopuszczony | Bramka pozostająca w mocy |
 | --- | --- | --- | --- |
-| D01 | DEFER | MSC-ATTACH-P03: ocena konieczności własnej walidacji psychometrycznej, projekt i symulacje ([#77](https://github.com/MatPomGit/arc-neuro/issues/77)) | Ponowna decyzja naukowa po ocenie; niezależna etyka; bez rekrutacji |
+| D01 | GO przygotowawcze (decyzja 2027-01-01) | MSC-ATTACH-P03: wykorzystanie istniejących skal; [kanoniczny plan](../manuscripts/MSC-ATTACH-P03/article.yaml) | Nowa pełna skala poza zakresem; prawa, kwalifikacja metod, protokół, niezależna etyka; bez rekrutacji |
 | D02 | DEFER | MSC-ATTACH-P04: audyt legalnych danych wtórnych i wykonalności ([#76](https://github.com/MatPomGit/arc-neuro/issues/76), [#78](https://github.com/MatPomGit/arc-neuro/issues/78)) | Ponowna decyzja po audycie; bez nowego ESM i rekrutacji |
 | D03 | GO przygotowawcze | ADHD: przygotowanie protokołów, planów analiz i dokumentacji etycznej ([#45](https://github.com/MatPomGit/arc-neuro/issues/45)) | Formalne zgody przed kontaktem, rekrutacją i akwizycją |
 | D04 | GO przygotowawcze | Kinematyka dłoni: najpierw walidacja techniczna ([#63](https://github.com/MatPomGit/arc-neuro/issues/63)) | Potwierdzony dostęp do urządzeń; osobne zgody na pomiary uczestników |

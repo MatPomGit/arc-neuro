@@ -1,4 +1,6 @@
-# M03: online questionnaire implementation blueprint
+# M03: historical online questionnaire implementation blueprint
+
+**SUPERSEDED 2027-01-01.** The owner selected existing instruments. Retain the former blueprint as historical evidence only. Do not implement its experimental item bank or recruitment plan. A revised blueprint must follow the qualified battery in [the current measurement plan](measurement_plan.md) and obtain separate ethics and deployment approval.
 
 **Version 0.1.1, 2026-12-04. PROPOSAL, NOT APPROVED/DEPLOYED.** Extends `measurement_plan.md` without modifying its construct definitions or replacing the ethics application. M03 measures **relational-control propensity**; this is neither attachment anxiety/avoidance nor a computational P/PI/PID gain.
 

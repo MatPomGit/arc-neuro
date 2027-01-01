@@ -22,9 +22,9 @@ Praca dotyczy identyfikowalności mechanizmów regulacji relacyjnej na podstawie
 
 ---
 
-#### **MSC-ATTACH-P03 — Opracowanie i walidacja skali regulacji relacyjnej**
+#### **MSC-ATTACH-P03 — Aktywna regulacja relacyjna: porównawcza ocena istniejących narzędzi psychometrycznych**
 
-Projekt obejmuje opracowanie narzędzia pomiarowego do oceny regulacji w relacjach oraz analizę jego właściwości psychometrycznych. Szczególne znaczenie mają struktura mierzonego konstruktu, rzetelność uzyskiwanych wyników i zasadność ich interpretacji.
+Projekt obejmuje porównanie istniejących narzędzi psychometrycznych do pomiaru aktywnej regulacji w relacjach. Szczególne znaczenie mają pokrycie konstruktu, rzetelność, trafność przyrostowa oraz obciążenie uczestników; nie zakłada się jednego wspólnego czynnika.
 
 ---
 

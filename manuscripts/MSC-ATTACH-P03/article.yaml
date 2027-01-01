@@ -1,7 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-ATTACH-P03
-  title: Opracowanie i walidacja skali regulacji relacyjnej
+  title: 'Aktywna regulacja relacyjna: porównawcza ocena istniejących narzędzi psychometrycznych'
   area: social
   research_state: planned
   relation: primary
@@ -15,13 +15,13 @@ metadata:
   study_plan: manuscripts/MSC-ATTACH-P03/article.yaml
   schema_version: 3
 overview: |
-  # MSC-ATTACH-P03 — Opracowanie i walidacja skali regulacji relacyjnej
+  # MSC-ATTACH-P03 — Aktywna regulacja relacyjna: porównawcza ocena istniejących narzędzi psychometrycznych
 
   **Właściciel naukowy i autor szkicu:** Mateusz Pomianek.
 
   **Rodzaj pracy:** `MANUSCRIPT`. **Etap badań:** `PLANNED`.
 
-  Manuskrypt planowanej walidacji psychometrycznej. [Plan pomiarowy](human_study/measurement_plan.md), [projekt kwestionariusza](human_study/online_questionnaire_blueprint.md), [plan wyników](article.yaml). Brak danych, zgody etycznej i zamrożonego protokołu.
+  Manuskrypt planowanej porównawczej oceny pomiaru aktywnej regulacji relacyjnej przy użyciu istniejących narzędzi. Decyzja właściciela z 2027-01-01: priorytet dla istniejących skal; opracowanie nowej skali poza bieżącym zakresem. [Plan pomiarowy](human_study/measurement_plan.md), [projekt kwestionariusza](human_study/online_questionnaire_blueprint.md), [plan wyników](article.yaml). Brak danych, zgody etycznej i zamrożonego protokołu.
 
   [Manuskrypt lub szkic](main.tex) · [Karta badania](article.yaml) · [Metadane](article.yaml).
 study:
@@ -29,10 +29,10 @@ study:
     schema_version: 1
     paper_id: MSC-ATTACH-P03
     study_type: empirical
-    research_question: Czy odrębna miara skłonności do regulacji relacyjnej wykazuje trafność różnicową i inkrementalną?
+    research_question: W jakim stopniu istniejące narzędzia mierzą skłonność do aktywnego inicjowania zmian w relacji i przewidują hipotetyczne zachowania regulacyjne ponad przywiązaniem i kontekstem?
     hypotheses: []
     design:
-      type: Ocena treści, wywiady poznawcze, próba rozwojowa, niezależna konfirmacyjna, retest.
+      type: Porównanie treści i wersji istniejących narzędzi, kwalifikacja psychometryczna, niezależna ocena predykcyjna; retest tylko przy uzasadnionej potrzebie.
       unit_of_analysis: Uczestnik
       population: Dorośli pozostający w związku romantycznym
       sample_size: null
@@ -40,26 +40,26 @@ study:
       primary:
         name: Przyrost R² poza próbą
         unit: R²
-        definition: Różnica R² modeli dla niezależnie kodowanej miary winiet, po dodaniu zamrożonej skali do modelu komparatorów; cel projektowy 0,02, niezamrożony.
+        definition: Proponowana różnica R² poza próbą dla niezależnie kodowanych winiet po dodaniu zakwalifikowanych miar inicjowania i wpływu (ISQ, RPI-process) do modelu przywiązania i kontekstu. Estymand i próg wymagają kwalifikacji przed zamrożeniem.
       secondary: []
     analysis:
       methods:
-      - EFA w próbie rozwojowej; CFA zamrożonej struktury w niezależnej próbie; rzetelność i retest, inwariancja przy odpowiednich liczebnościach.
-      - Trafność różnicowa i inkrementalna względem sąsiednich konstruktów oraz niezależnie kodowanych neutralnych winiet.
-      validation: Prawa do narzędzi, etyka, zamrożenie struktury, liczebności i punktu końcowego; warunkowo 400 EFA + 400 CFA + 20 wywiadów, retest 120 z CFA; wymagana symulacja i porównanie RPI-process; brak norm, diagnozy i pomiaru dzienniczkowego.
+      - Weryfikacja opublikowanych struktur i skoringu istniejących skal (ordinalna CFA, rzetelność i niepewność); odrębna walidacja adaptacji, jeśli potrzebna. EFA tylko przy uzasadnionej rewizji struktury.
+      - Porównanie ISQ-self, RPI-process, przywiązania i zakwalifikowanych komparatorów; inkrementalna predykcja niezależnie kodowanych neutralnych winiet poza próbą. Bez tworzenia arbitralnego wspólnego wyniku.
+      validation: Prawa, polskie wersje, trafność treści, etyka i kwalifikacja estymatora przed zamrożeniem. Poprzedni scenariusz 820 osób jest historyczny; N ustalić symulacyjnie dla wybranych miar i estymandu. Brak norm, diagnozy i pomiaru dzienniczkowego.
   description: |
-    # MSC-ATTACH-P03 — Opracowanie i walidacja skali regulacji relacyjnej
+    # MSC-ATTACH-P03 — Aktywna regulacja relacyjna: porównawcza ocena istniejących narzędzi psychometrycznych
 
     **Program:** `arc-neuro` · **obszar:** `psychometrics` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
 
     ## Projekt badania
 
-    **Przedmiot:** Opracowanie i walidacja skali regulacji relacyjnej.
+    **Przedmiot:** Pomiar aktywnej regulacji relacyjnej za pomocą istniejących miar inicjowania, wpływu i przywiązania.
 
-    - **Proponowany wynik główny:** Projektowo wybrano przyrost R² dla niezależnie kodowanych winiet ponad komparatory i kontekst; cel 0,02. Warunkowo 400 EFA + 400 CFA + 20 wywiadów, do kwalifikacji symulacyjnej; retest 120 z CFA. [Plan pomiaru](human_study/measurement_plan.md).
-    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Proponowany wynik główny:** Przyrost R² poza próbą dla niezależnie kodowanych winiet po dodaniu miar inicjowania i wpływu do modelu przywiązania i kontekstu. N i minimalny efekt do ponownego uzasadnienia. [Plan pomiaru](human_study/measurement_plan.md).
+    - **Zakres i odrębność:** Ocena pokrycia konstruktu i użyteczności istniejących miar; brak założenia, że konieczna jest nowa skala.
     - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
-    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+    - **Powiązane MSC:** P01 (teoria), P02 (identyfikowalność modeli), P04 (odrębna predykcja podłużna). Wyniki P02 nie walidują skal; P03 nie identyfikuje parametrów regulatora.
 
     ## Stanowisko badawcze
 
@@ -112,29 +112,32 @@ roadmap:
   plan: |
     # ROADMAP — MSC-ATTACH-P03
 
-    ROADMAP.md jest kanonicznym rejestrem planu, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności. Nie przyznaje nowych zgód.
-
-    Plan prospektywny oparty na [study.md](article.yaml) i [main.tex](main.tex); nie zmienia statusu naukowego ani zgód. Powiązany [plan programu](../../ROADMAP.md#attachment-dynamics), nie stanowi dowodu ani zezwolenia. Przed realizacją uzgodnić aktualne Issues i dowody.
+    Kanoniczny plan: article.yaml, sekcja roadmap. Decyzja właściciela naukowego 2027-01-01: GO przygotowawcze dla wykorzystania istniejących skal; STOP dla opracowania osobnej pełnej skali w bieżącym zakresie. Ewentualny moduł nowych pozycji wymaga wykazanej luki pomiarowej i ponownej decyzji. Bez rekrutacji, danych lub publikacji.
 
     | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
     | --- | --- | --- | --- | --- |
-    | T01 | Ustalić mapę konstruktu, pulę pozycji, zagrożenia procesu odpowiedzi i odrębne próby EFA/CFA. | Macierz dowodów, decyzja GO/DEFER/STOP | brak | PASS (GO dla przygotowawczego T02; DEFER dla badań z ludźmi) |
-    | T02 | Symulować precyzję, zaplanować wywiady poznawcze, ocenę ekspercką i osobną decyzję GO/DEFER/STOP; rekrutacja dopiero po zgodach. | Jawny protokół, metryka i plan analizy; kod Python, jeśli dotyczy | T01 GO | PARTIAL |
-    | T03 | Po zatwierdzeniu protokołu ocenić strukturę, rzetelność i trafność na niezależnych próbach, z raportem obciążenia uczestników. | Raport z dowodami, niepewnością i ograniczeniami | T02 | BLOCKED |
-    | T04 | Audyt redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
+    | T01 | Ocenić odrębność konstruktu i istniejące miary. | Mapa treści i decyzja właściciela | brak | PASS (wybór istniejących skal 2027-01-01; nie dowód trafności) |
+    | T02 | Ustalić autoryzowane wersje ISQ-self, pełny RPI z podskalami procesu, ECR-RS-PL (partner) lub DBZ-RS; ocenić BSRERS, Partner Regulation, RMBM, CPQ i IRQ jako komparatory; wybrać minimalną baterię. | Mapa domen, wersje, prawa, skoring, obciążenie, model i symulacja N; rozliczenie P02 oraz odrębna etyka | T01 | PARTIAL |
+    | T03 | Po wymaganych zgodach ocenić strukturę miar i predykcję poza próbą, bez wymuszania nowego czynnika. | Raport z oszacowaniami, przedziałami, brakami i wynikami negatywnymi | T02 i zgody | BLOCKED |
+    | T04 | Audyt naukowy, redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-    Następne zadanie: T02, symulacja precyzji i przygotowanie protokołu; bez rekrutacji. Statusy nie cofają potwierdzonych prac. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+    Następne zadanie: T02 / E1.3, decyzja o priorytecie pomiarowym lub predykcyjnym i kwalifikacja praw, polskich wersji, estymatora oraz kryterium winiet. Nie rozwijać puli 30 pozycji ani nie zamrażać dawnego N. Ocena treści nie potwierdza empirycznej równoważności. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
-    ## Kryteria szczegółowe i bramki (status i dowody w roadmapie)
+    ## Wynik przeglądu 2027-01-01
 
-    ### Etap szczegółowy — [validate] [P1] MSC-ATTACH-P03: M03 psychometric design and ethical gate
-    - [ ] AI: inventory items, construct map, cognitive response threats and independent EFA/CFA sample-size/power simulations.
-    - [ ] AI: prepare separate protocol, data dictionary, consent and anonymization plan; quantify anticipated respondent burden.
-    - [ ] Human gate: decide whether new human psychometric validation is scientifically necessary and obtain ethics/governance determination before contacting anyone.
-    - [ ] AI after approval: freeze reproducible preregistration and analysis plan, leaving recruitment unstarted.
+    Podstawa: [plan v0.3.1 i karta przed zmianą](https://github.com/MatPomGit/arc-neuro/tree/dc0700759620d9c1e4f8dbf2e7b212e0313ed4a4/manuscripts/MSC-ATTACH-P03). Najbliższe miary: ISQ, Denton i Burleson (2007), [DOI](https://doi.org/10.1111/j.1475-6811.2007.00153.x), dodatek A; RPI, Farrell i in. (2015), [DOI](https://doi.org/10.1111/pere.12072), dodatki A–B. Porównano treść tych opublikowanych dodatków z domenami P03. BSRERS, Wilson i in. (2005), [DOI](https://doi.org/10.1037/0893-3200.19.3.385), oraz Partner Regulation, Overall i in. (2006), [DOI](https://doi.org/10.1037/0022-3514.91.4.662), stanowią dodatkowe istotne źródła na poziomie opisu konstruktu. Polska DBZ-RS: Lubiewska i in. (2016), [DOI](https://doi.org/10.4467/20843879PR.16.004.4793). Nie potwierdzono polskich wersji i uprawnień ISQ/RPI/BSRERS. To przegląd ukierunkowany, nie systematyczny ani pełny audyt wszystkich narzędzi.
 
-    ### Definition of Done
-    Explicit GO/DEFER/STOP, prospective independent development/confirmation datasets specified, written authorization evidence only when real.
+    ## E1.1: kwalifikacja pomiaru (2027-01-01)
+
+    [Plan v0.4.1](human_study/measurement_plan.md) zawiera mapę sześciu domen, skoring, kwalifikację wersji, prawa i model porównawczy. Proponowana bateria warunkowa: 39 pozycji (ISQ-self 10, pełny RPI 20, ECR-RS-PL partner 9); czas i braki do kwalifikacji. ECR-RS-PL dostępna w [UAM](https://psychodynamics.web.amu.edu.pl/wp-content/uploads/2026/11/ECR-RS_PL.pdf); DBZ-RS jest alternatywą, nie równoważnym zamiennikiem. ISQ i RPI: brak potwierdzonej walidowanej polskiej wersji i uprawnień do adaptacji. Nie kontaktowano się z autorami. RPI: osobne podskale procesu własnego i partnera w samoopisie, z rozróżnieniem wpływu na wynik. ISQ: inicjowanie rozmów, a nie bezwzględna częstość prób. Brak pełnego pokrycia domenowych prób i okazji; zakres empiryczny ograniczony do pomiarów dostępnych. B0: przywiązanie i kontekst; B1: B0 + ISQ; B2: B0 + dwie podskale procesu RPI; B3: B0 + oba bloki. Proponowany estymand: przyrost R² B3 względem B0 na niezależnym zbiorze oceny winiet, nie zachowań rzeczywistych. T02 nadal PARTIAL; brak upoważnienia do rekrutacji, zamrożenia i publikacji.
+
+    ## E1.2: symulacyjna analiza liczebności (2027-01-01)
+
+    [Plan v0.4.2](human_study/measurement_plan.md), [kod Python](human_study/t02_existing_scales.py), [manifest](human_study/e12_manifest.json), [pomiar](human_study/e12_measurement.csv), [predykcja](human_study/e12_prediction.csv). Seed 20270101, 21 scenariuszy N i jakości pomiaru, 300 replikacji, 6300 dopasowań ordinalnego modelu momentowego, 25200 porównań predykcyjnych na zbiorze 40%. N=800 jest najmniejszą badaną liczebnością spełniającą robocze progi pomiaru we wszystkich trzech scenariuszach (adverse: 97% poprawnych dopasowań; przedział Wilsona 94,4–98,4%). W referencyjnym modelu N=600: 23,3% dodatnich dolnych granic 95% CI dla latentnego przyrostu R²=0,05, 48,0% dla 0,10. N=1600 daje 93,7% dla 0,10, lecz przy 0,05 nawet N=2400 daje 75,3%. Adverse: przy N=2400 i 0,10 odsetek 69,0%. Wyniki syntetyczne, zależne od założeń, nie empiryczne. Propozycja N=800 (pomiar jako cel główny; predykcja eksploracyjna) lub N=1600 (predykcja przy silnym efekcie) wymaga decyzji właściciela; formalne N pozostaje null, wynik główny bez zmiany. Estymator momentowy nie jest WLSMV ani docelowo zakwalifikowaną CFA, kryterium jest ciągłym substytutem winiet, braki MCAR. T02 PARTIAL, brak zgód i zamrożenia.
+
+    ## Historyczne dowody T01–T02 (przed zmianą kierunku)
+
+    Poniższe zapisy zachowują wcześniejsze działania i wyniki syntetyczne. Dawna decyzja warunkowa, pula pozycji, scenariusz badań, cele i następne kroki zostały zastąpione powyższą decyzją 2027-01-01; nie stanowią aktywnego protokołu.
 
     ## T01: macierz dowodów i decyzja (2026-12-03)
 
@@ -178,7 +181,7 @@ roadmap:
 
     ## Ścieżka publikacyjna do zgłoszenia
 
-    **Zakres:** psychometria. Bramka wejściowa: T04; kwalifikacja pozycji, oddzielone walidacje, rzetelność i niepewność bez przedwczesnego wyniku łącznego. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
+    **Zakres:** psychometria porównawcza. Bramka wejściowa: T04; kwalifikacja istniejących miar i ich struktur, rzetelność, niepewność oraz odrębna ocena predykcyjna. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
 
     | Etap | Czynność i kryterium odbioru | Zależność / stan |
     | --- | --- | --- |
@@ -193,13 +196,13 @@ roadmap:
 
     | Output | Required content |
     |---|---|
-    | Table 1 | Domain map, expert review, cognitive revisions and frozen item version |
+    | Table 1 | Domain coverage, instrument versions, rights and scoring, burden |
     | Table 2 | Separate sample flow/characteristics, phase exclusions, burden and missingness |
-    | Table 3 | EFA loadings/retention, then independent CFA and prespecified alternatives |
+    | Table 3 | CFA of published structures and prespecified alternatives; EFA only if justified |
     | Table 4 | Reliability intervals, retest, comparator correlations and discriminant tests |
     | Table 5 | Independent vignette criterion, coder agreement, incremental estimates and intervals |
-    | Figure 1 | Development/confirmation/retest flow; no participant counted as independent twice |
-    | Figure 2 | Frozen factor structure with uncertainty and comparator overlap |
+    | Figure 1 | Instrument qualification and independent evaluation flow |
+    | Figure 2 | Published measurement structures with uncertainty and comparator overlap |
     | Figure 3 | Retest or criterion estimates with intervals and explicit measurement source |
 
     Invariance is reported only where group information supports it. No ESM trajectories, gain recovery, dynamic prediction or partner-report results belong here. A weak factor structure, overlap with an established trait or failure of incremental validity must be reported; do not redefine items on confirmation data and retain a confirmatory label.
@@ -211,7 +214,7 @@ publication:
     preprint_url: null
     preregistration_url: null
     publication_url: null
-    public_summary: Plan niezależnej walidacji psychometrycznej skali aktywnej regulacji relacyjnej.
+    public_summary: Plan porównawczej oceny pomiaru aktywnej regulacji relacyjnej z użyciem istniejących narzędzi.
   strategy: |
     # Czasopisma docelowe MSC-ATTACH-P03
 
@@ -219,7 +222,7 @@ publication:
 
     ## Kryterium dopasowania
 
-    Walidacja skali regulacji relacyjnej; struktura, rzetelność i trafność. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
+    Porównawcza ocena istniejących miar regulacji relacyjnej; pokrycie treści, struktura, rzetelność i trafność. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml).
 
     ## Kandydaci w kolejności tematycznej
 
@@ -242,3 +245,15 @@ history: |
   ## 2026-11-29: punkt odniesienia dokumentacji
 
   Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-neuro/tree/fe43fd9050995c0ca441392b437d5b5d4c82aef6/manuscripts/MSC-ATTACH-P03). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2027-01-01: zmiana kierunku naukowego
+
+  Właściciel zaakceptował wykorzystanie istniejących skal zamiast opracowywania nowej. Status PLANNED i T02 PARTIAL bez zmian; etyka, prawa, N i protokół niezatwierdzone.
+
+  ## 2027-01-01: E1.1
+
+  Warunkowa kwalifikacja istniejących miar, domen i porównania predykcyjnego; plan pomiarowy v0.4.1. T02 PARTIAL, brak zatwierdzonej baterii i N.
+
+  ## 2027-01-01: E1.2
+
+  Wykonano syntetyczne symulacje liczebności, plan pomiarowy v0.4.2; decyzja o priorytecie i N, prawa, etyka, kwalifikacja estymatora oraz winiet pozostają otwarte.

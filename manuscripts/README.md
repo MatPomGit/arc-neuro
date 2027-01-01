@@ -68,7 +68,7 @@
 - [MSC-AAL-P06 — Autonomia użytkownika, zaufanie i obciążenie opiekuna przy eskalacji alarmów AAL](MSC-AAL-P06/article.yaml)
 - [MSC-ATTACH-P01 — Teoria dynamicznej regulacji przywiązania u dorosłych](MSC-ATTACH-P01/article.yaml)
 - [MSC-ATTACH-P02 — Identyfikowalność mechanizmów regulacji relacyjnej](MSC-ATTACH-P02/article.yaml)
-- [MSC-ATTACH-P03 — Opracowanie i walidacja skali regulacji relacyjnej](MSC-ATTACH-P03/article.yaml)
+- [MSC-ATTACH-P03 — Aktywna regulacja relacyjna: porównawcza ocena istniejących narzędzi psychometrycznych](MSC-ATTACH-P03/article.yaml)
 - [MSC-ATTACH-P04 — Predykcja przy selektywnych brakach](MSC-ATTACH-P04/article.yaml)
 - [MSC-ATTACH-P05 — Informacyjne braki danych i nieregularne interwały pomiaru przywiązania](MSC-ATTACH-P05/article.yaml)
 - [MSC-ATTACH-P06 — Identyfikowalność modeli](MSC-ATTACH-P06/article.yaml)
