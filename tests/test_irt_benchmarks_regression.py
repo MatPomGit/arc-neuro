@@ -6,6 +6,7 @@ manuscript files. Synthetic outputs only; never empirical evidence.
 from __future__ import annotations
 
 import csv
+import importlib.util
 import os
 from pathlib import Path
 import re
@@ -74,6 +75,11 @@ class IRTBenchmarkRegressionTests(unittest.TestCase):
                 self.assertEqual(sorted(cited - bib_keys), [], f"{name}: missing bib keys")
                 self.assertEqual(sorted(bib_keys - cited), [], f"{name}: unused bib keys")
 
+    @unittest.skipUnless(
+        importlib.util.find_spec("numpy") is not None
+        and importlib.util.find_spec("scipy") is not None,
+        "requires numpy and scipy",
+    )
     def test_benchmark_csv_reproduction(self) -> None:
         env = os.environ.copy()
         env["OPENBLAS_NUM_THREADS"] = "1"
