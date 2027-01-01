@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from article_metadata import assemble, document, dumps, load_article, parse, paper_record, study_record
+from article_metadata import assemble, document, dumps, load_article, parse, paper_record, study_record, validate
 from migrate_article import apply, legacy_targets, prepare
 
 
@@ -29,6 +29,38 @@ class ArticleMetadataTests(unittest.TestCase):
             (folder / name).write_text(body)
         (folder / "protocol.md").write_text("Frozen protocol")
         return folder, paper, study, docs
+
+    def test_completion_percent_validation_and_legacy_projection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, _, _, _ = self.fixture(tmp)
+            data, _ = prepare(folder)
+            self.assertIsNone(data["metadata"]["completion_percent"])
+            expected = paper_record(data)
+            self.assertNotIn("completion_percent", expected)
+            del data["metadata"]["completion_percent"]
+            validate(data)
+            self.assertEqual(expected, paper_record(data))
+            for value in (None, 0, 5, 65, 100):
+                with self.subTest(value=value):
+                    data["metadata"]["completion_percent"] = value
+                    validate(data)
+                    self.assertEqual(expected, paper_record(data))
+            for value in (-1, 101, True, False, "50", 50.0):
+                with self.subTest(value=value), self.assertRaisesRegex(ValueError, "completion_percent"):
+                    data["metadata"]["completion_percent"] = value
+                    validate(data)
+
+    def test_mixed_migration_preserves_optional_completion_percent(self):
+        for value in (None, 45, "absent"):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                folder, _, _, _ = self.fixture(tmp)
+                data, paths = prepare(folder)
+                if value == "absent":
+                    data["metadata"].pop("completion_percent")
+                else:
+                    data["metadata"]["completion_percent"] = value
+                apply(folder, data, paths, False)
+                self.assertEqual(data, prepare(folder, compare_existing=True)[0])
 
     def test_roundtrip_and_removal(self):
         with tempfile.TemporaryDirectory() as tmp:
