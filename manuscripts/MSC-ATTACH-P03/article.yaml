@@ -117,15 +117,19 @@ roadmap:
     | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
     | --- | --- | --- | --- | --- |
     | T01 | Ocenić odrębność konstruktu i istniejące miary. | Mapa treści i decyzja właściciela | brak | PASS (wybór istniejących skal 2027-01-01; nie dowód trafności) |
-    | T02 | Ustalić autoryzowane wersje ISQ-self, RPI-process, ECR-R/DBZ-RS; ocenić BSRERS, Partner Regulation, RMBM, CPQ i IRQ jako komparatory; wybrać minimalną baterię. | Mapa domen, wersje, prawa, skoring, obciążenie, model i symulacja N; rozliczenie P02 oraz odrębna etyka | T01 | PARTIAL |
+    | T02 | Ustalić autoryzowane wersje ISQ-self, pełny RPI z podskalami procesu, ECR-RS-PL (partner) lub DBZ-RS; ocenić BSRERS, Partner Regulation, RMBM, CPQ i IRQ jako komparatory; wybrać minimalną baterię. | Mapa domen, wersje, prawa, skoring, obciążenie, model i symulacja N; rozliczenie P02 oraz odrębna etyka | T01 | PARTIAL |
     | T03 | Po wymaganych zgodach ocenić strukturę miar i predykcję poza próbą, bez wymuszania nowego czynnika. | Raport z oszacowaniami, przedziałami, brakami i wynikami negatywnymi | T02 i zgody | BLOCKED |
     | T04 | Audyt naukowy, redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-    Następne zadanie: T02. Weryfikacja pełnych autoryzowanych narzędzi i polskich wersji, mapowanie domen, ustalenie hipotez oraz planu porównawczego. Nie rozwijać puli 30 pozycji ani nie zamrażać dawnego N. Ocena treści nie potwierdza empirycznej równoważności. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+    Następne zadanie: T02 / E1.2, symulacja N w Pythonie dla warunkowej baterii oraz kwalifikacja praw i polskich wersji. Nie rozwijać puli 30 pozycji ani nie zamrażać dawnego N. Ocena treści nie potwierdza empirycznej równoważności. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
     ## Wynik przeglądu 2027-01-01
 
     Podstawa: [plan v0.3.1 i karta przed zmianą](https://github.com/MatPomGit/arc-neuro/tree/dc0700759620d9c1e4f8dbf2e7b212e0313ed4a4/manuscripts/MSC-ATTACH-P03). Najbliższe miary: ISQ, Denton i Burleson (2007), [DOI](https://doi.org/10.1111/j.1475-6811.2007.00153.x), dodatek A; RPI, Farrell i in. (2015), [DOI](https://doi.org/10.1111/pere.12072), dodatki A–B. Porównano treść tych opublikowanych dodatków z domenami P03. BSRERS, Wilson i in. (2005), [DOI](https://doi.org/10.1037/0893-3200.19.3.385), oraz Partner Regulation, Overall i in. (2006), [DOI](https://doi.org/10.1037/0022-3514.91.4.662), stanowią dodatkowe istotne źródła na poziomie opisu konstruktu. Polska DBZ-RS: Lubiewska i in. (2016), [DOI](https://doi.org/10.4467/20843879PR.16.004.4793). Nie potwierdzono polskich wersji i uprawnień ISQ/RPI/BSRERS. To przegląd ukierunkowany, nie systematyczny ani pełny audyt wszystkich narzędzi.
+
+    ## E1.1: kwalifikacja pomiaru (2027-01-01)
+
+    [Plan v0.4.1](human_study/measurement_plan.md) zawiera mapę sześciu domen, skoring, kwalifikację wersji, prawa i model porównawczy. Proponowana bateria warunkowa: 39 pozycji (ISQ-self 10, pełny RPI 20, ECR-RS-PL partner 9); czas i braki do kwalifikacji. ECR-RS-PL dostępna w [UAM](https://psychodynamics.web.amu.edu.pl/wp-content/uploads/2026/11/ECR-RS_PL.pdf); DBZ-RS jest alternatywą, nie równoważnym zamiennikiem. ISQ i RPI: brak potwierdzonej walidowanej polskiej wersji i uprawnień do adaptacji. Nie kontaktowano się z autorami. RPI: osobne podskale procesu własnego i partnera w samoopisie, z rozróżnieniem wpływu na wynik. ISQ: inicjowanie rozmów, a nie bezwzględna częstość prób. Brak pełnego pokrycia domenowych prób i okazji; zakres empiryczny ograniczony do pomiarów dostępnych. B0: przywiązanie i kontekst; B1: B0 + ISQ; B2: B0 + dwie podskale procesu RPI; B3: B0 + oba bloki. Proponowany estymand: przyrost R² B3 względem B0 na niezależnym zbiorze oceny winiet, nie zachowań rzeczywistych. T02 nadal PARTIAL; brak upoważnienia do rekrutacji, zamrożenia i publikacji.
 
     ## Historyczne dowody T01–T02 (przed zmianą kierunku)
 
@@ -241,3 +245,7 @@ history: |
   ## 2027-01-01: zmiana kierunku naukowego
 
   Właściciel zaakceptował wykorzystanie istniejących skal zamiast opracowywania nowej. Status PLANNED i T02 PARTIAL bez zmian; etyka, prawa, N i protokół niezatwierdzone.
+
+  ## 2027-01-01: E1.1
+
+  Warunkowa kwalifikacja istniejących miar, domen i porównania predykcyjnego; plan pomiarowy v0.4.1. T02 PARTIAL, brak zatwierdzonej baterii i N.

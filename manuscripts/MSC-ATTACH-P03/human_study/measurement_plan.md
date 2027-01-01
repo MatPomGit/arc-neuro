@@ -1,23 +1,56 @@
 # M03: comparative measurement plan
 
-Version 0.4.0, 2027-01-01. Owner-approved direction, not a frozen protocol.
+Version 0.4.1, 2027-01-01. E1.1 targeted qualification; owner-approved direction, not a frozen protocol.
 
 ## Current direction
 
-Use existing measures to operationalize intentional initiation of relational change. The historical item bank below is retained for content mapping only. Do not administer it or develop a full scale under the current decision.
+Use existing measures to operationalize aspects of intentional initiation of relational change. The historical item bank below is retained for content mapping only. Do not administer it or develop a full scale under the current decision.
 
-| Candidate | Role and boundary |
+## E1.1: conditional battery and source qualification
+
+This is a targeted source and content review, not a systematic review or empirical validation. No protected item text is reproduced. Preferred candidate battery: 39 items (10 ISQ-self + 20 full RPI + 9 ECR-RS-PL partner module), excluding vignettes and context questions. Administration time awaits an authorized cognitive pilot.
+
+| Instrument and source | Version, scoring and interpretation | Polish version / access gate |
+|---|---|---|
+| ISQ-self, Denton & Burleson (2007), [DOI](https://doi.org/10.1111/j.1475-6811.2007.00153.x), Appendix A | 10 items, 1–9; reverse 3, 4, 7, 8, 10 (10 minus response); sum 10–90. General tendency to initiate relationship discussions, including avoidance, persistence and comfort. Original studies support a unidimensional measure; not an absolute action rate. | No Polish validated version located in targeted search. [Bakker's 2010 thesis](https://digitalcommons.usu.edu/etd/661/) (Appendix B, p. 71) reproduces historical author correspondence stating that the ISQ is available for use; verify current research, translation and electronic administration permissions before use. |
+| RPI, Farrell et al. (2015), [DOI](https://doi.org/10.1111/pere.12072), final Appendix B | Full 20 items, 1–7. Four dimensions: self outcome (1–6), partner outcome (7–12), self process (13–16), partner process (17–20). Preserve four-factor structure; candidate separate means in original response direction for self/partner process, pending exact scoring confirmation. Published overall relative-power score reverses partner items before averaging; it is not a process-only or initiation score. Outcome dimensions reserved for secondary specificity. | No validated Polish version or adaptation permission located. [Spanish adaptation](https://doi.org/10.1007/s12144-022-03072-4) provides precedent for four-factor validation and author permission to translate, not rights for Polish use. Contact details via [author's institutional profile](https://miamioh.edu/profiles/ehs/allison-farrell.html); no contact made. |
+| ECR-RS-PL, partner/spouse module (9 items), Fraley et al. (2011), [DOI](https://doi.org/10.1037/a0022898); [UAM research tool page](https://psychodynamics.web.amu.edu.pl/), [Polish form](https://psychodynamics.web.amu.edu.pl/wp-content/uploads/2026/11/ECR-RS_PL.pdf), section C | 1–7; avoidance mean of 1–6 (reverse 1–4: 8 minus response), anxiety mean of 7–9. Original instrument supports relationship-specific administration. Use current romantic partner only; no parent/friend modules. | Polish form made available for research/clinical use by adaptation team; separate evidence of Polish partner-module psychometrics and scope of electronic hosting or redistribution not verified. Assess structure in study sample; do not republish items. |
+| DBZ-RS, Lubiewska et al. (2016), [DOI](https://doi.org/10.4467/20843879PR.16.004.4793) | Alternative Polish attachment measure, 16 items, 8 per dimension; published factor evidence in N=781. More general close-relationship reference, not equivalent to partner-specific ECR-RS. | Verify authorized form, scope of use and scoring before substitution; do not administer both by default. If substituted, battery is 46 items. |
+
+Use the full RPI initially rather than assuming that the eight process items constitute an independently validated short form. An authorized process-only form would reduce the battery to 27 items, contingent on substantive and measurement evidence. No unapproved translation, altered response anchors, item redistribution or online implementation. Where no authorized Polish form exists, first confirm with authors or rights holders, then obtain permission as required, use independent translations, reconciliation, back translation and expert review; after ethics authorization, assess comprehension in a cognitive pilot and test the adapted structure independently. Document versions, permissions, source scoring and missing-item rules before freeze. A failure to qualify ISQ or RPI requires reconsideration of feasibility or an alternative existing instrument, not resumption of the historical item bank.
+
+### Coverage of the six domains
+
+General discussion initiation (ISQ) and decision-process influence (RPI) can apply to the following domains but their generic items do not separately quantify attempts or opportunities within each domain. ECR-RS is a contextual attachment measure, not an action measure.
+
+| Historical content stratum | ISQ / RPI coverage and criterion example |
 |---|---|
-| ISQ-self (Denton & Burleson, 2007; [DOI](https://doi.org/10.1111/j.1475-6811.2007.00153.x), Appendix A) | Primary candidate: initiation of relationship discussions; includes avoidance, comfort and persistence, not all changes in arrangements |
-| RPI-process (Farrell et al., 2015; [DOI](https://doi.org/10.1111/pere.12072), Appendices A–B) | Primary candidate: relative process influence; distinguish actor and partner perceptions and outcome power; not absolute attempt frequency |
-| DBZ-R/DBZ-RS (Lubiewska et al., 2016; [DOI](https://doi.org/10.4467/20843879PR.16.004.4793)) | Attachment anxiety and avoidance, contextual baseline; choose authorized Polish version |
-| BSRERS (Wilson et al., 2005; [DOI](https://doi.org/10.1037/0893-3200.19.3.385)) | Candidate comparator: self-regulation strategies and effort |
-| Partner Regulation (Overall et al., 2006; [DOI](https://doi.org/10.1037/0022-3514.91.4.662)) | Candidate comparator: attempts to change partner attributes; verify exact measures |
-| RMBM, CPQ, IRQ | Candidate coverage of maintenance, communication and interpersonal emotion regulation |
+| Closeness | Indirect: raising changes in closeness; RPI process influence; vignette about shared time |
+| Availability | Indirect: raising contact expectations; vignette about availability |
+| Autonomy | Indirect: raising personal boundaries and influence in decisions; vignette about private time |
+| Conflict | Closest to ISQ initiating relationship-problem discussions; RPI decision process; vignette about handling disagreement |
+| Information | Indirect: initiating discussion; not frequency of changing information arrangements; vignette about plan updates |
+| Organization | Closest to RPI decision process, not absolute attempts; vignette about shared scheduling |
 
-Before selecting a battery, obtain authorized complete forms, Polish adaptation evidence, permissions and scoring rules. Map coverage of closeness, availability, autonomy, conflict, information and organization, and distinguish opportunities, attempts, efficacy, consent and power. Do not alter source items or combine published scores without justification. Select the smallest adequate battery; assess contextual opportunity separately only as authorized. If an uncovered domain is essential, document it and seek a new scientific decision before adding items.
+ISQ directly addresses initiation of relationship discussions; RPI directly addresses perceived process influence. Neither separately measures absolute domain-specific attempt frequency conditional on opportunities, consent, effectiveness or realized changes. Domain-balanced standardized vignettes give comparable hypothetical opportunities, but do not recover actual frequency or behavior. Preserve this distinction in interpretation; narrow the empirical operationalization instead of claiming full construct coverage.
 
-Proposed comparison: an attachment/context baseline versus the same model with qualified ISQ and RPI-process scores, using independently coded neutral hypothetical vignettes as an initial criterion. Prespecify training/evaluation splits, scoring, reliability, CFA, uncertainty and minimally useful incremental effect. Test individual contributions and overlap; no assumed common factor or total score. Determine sample size via Python simulation for the selected design; the previous 820-person scenario and 0.02 design target are historical, not approved. Use established measures without adaptation where feasible; translation or material change requires appropriate validation. Preserve the ethics and data-governance gates.
+### Reserve and exclusion rationale
+
+BSRERS (Wilson et al., 2005, [DOI](https://doi.org/10.1037/0893-3200.19.3.385)): 16-item self-report of relationship self-regulation strategies and effort; relevant reserve, not identical to initiating changes, and Polish version/permissions not established. Partner Regulation (Overall et al., 2006, [DOI](https://doi.org/10.1037/0022-3514.91.4.662)), RMBM, CPQ and IRQ remain reserves; complete source and rights audit required before inclusion. Polish DCI ([validation](https://doi.org/10.1007/s12144-020-00623-5)) is a reserve if stress-related dyadic coping becomes an essential comparator; because it is condition-specific and adds burden, it is not in the default battery. These are selection judgments, not empirical evidence of equivalence or exclusion of all alternatives.
+
+### Measurement and prediction model (provisional)
+
+Test published ordinal structures and report reliability with uncertainty, including cross-instrument factor associations. In particular, ECR-RS avoidance contains communication/openness content that may overlap with ISQ; do not constrain their association to zero. No pooled scale, latent ARC factor by assumption, or inference of controller gains. Proposed fixed candidate predictor blocks:
+- B0: ECR-RS anxiety and avoidance plus prospectively selected relational context (e.g. relationship duration and cohabitation).
+- B1: B0 + ISQ-self.
+- B2: B0 + separate RPI self-process and partner-process scores, both rated by the participant (no partner report).
+- B3: B0 + ISQ-self + both RPI process scores.
+
+Primary candidate estimand: paired out-of-sample delta R-squared (B3 minus B0) on the same untouched evaluation participants, using independently coded vignette responses. Secondary: B1 and B2 increments and separate contributions within B3, outcome-power specificity and cross-instrument overlap. Select model complexity, context, complete/missing scoring rules, sample split and criterion before collection; fit all preprocessing and prediction only on training data. Use paired uncertainty estimates on the evaluation data and prospectively consider residual couple dependence. Negative incremental performance is informative; do not select the battery on test results.
+
+Criterion proposal: neutral scenarios across the six domains and a prespecified blinded two-coder rubric (0 no initiation/defer, 1 raise the issue without a specific change, 2 initiate a specific change). Flag coercion separately, not as greater initiation. Nonresponses and indeterminate responses are missing, not zero; freeze aggregation, adjudication, agreement and quantitative suitability before adopting R-squared. Vignettes must avoid reproducing scale wording. This is hypothetical intention, not enacted behavior.
+
+E1.1 establishes a conditional comparison design; no instrument is cleared for administration as a complete battery. E1.2: Python simulation of ordinal CFA/reliability and independent predictive evaluation, including uncertainty, missingness and effect scenarios; specify a scientifically useful effect, not the historical 0.02 or N=820 by default. Remaining gates: permissions, Polish qualification, P02 dependency, ethics, analysis plan and owner approval.
 
 ## Historical development proposal (v0.3.1; superseded)
 
