@@ -8,6 +8,8 @@
 \geometry{margin=27mm}
 \usepackage[hidelinks]{hyperref}
 \usepackage{float}
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{references.bib}
 \raggedbottom
 \title{Individual selection of regulation strategies and context-dependent effectiveness}
 \author{Mateusz Pomianek\\
@@ -23,9 +25,9 @@ Regulatory flexibility requires accounting for available action in a given conte
 \noindent\textit{Keywords:} ADHD, regulatory flexibility, microrandomization, effect heterogeneity, personalization, Monte Carlo simulation.
 
 \section{Introduction}
-Emotion regulation difficulties co-occur with ADHD in adulthood (Beheshti et al., 2020). Regulatory flexibility emphasizes matching strategies to situational demands and changing them in response to feedback (Bonanno \& Burton, 2013). However, emotion-regulation findings do not establish which of two brief prompts is preferable after a particular task error. In particular, reversibility of error consequences may moderate assignment effects, and personal characteristics may further modify this effect.
+Emotion regulation difficulties co-occur with ADHD in adulthood \parencite{beheshti2020}. Regulatory flexibility emphasizes matching strategies to situational demands and changing them in response to feedback \parencite{bonanno2013}. However, emotion-regulation findings do not establish which of two brief prompts is preferable after a particular task error. In particular, reversibility of error consequences may moderate assignment effects, and personal characteristics may further modify this effect.
 
-Micro-randomized trials (MRTs) enable assessment of proximal assignment effects and their moderation (Boruvka et al., 2018; Klasnja et al., 2015; Qian et al., 2021). Prediction alone does not demonstrate superiority of a decision based on it. The proposed contribution is prospective operationalization of error reversibility, comparison of strategies with equal assessment time, and separation of causal contrast from the value of a prompt-selection policy. This is a hypothesis concerning a particular task, not a claim of priority in personalization research. Recovery is an indicator of task behavior rather than direct emotion change; a brief pause and action change are not complete psychotherapeutic interventions.
+Micro-randomized trials (MRTs) enable assessment of proximal assignment effects and their moderation \parencite{boruvka2018,klasnja2015,qian2021}. Prediction alone does not demonstrate superiority of a decision based on it. The proposed contribution is prospective operationalization of error reversibility, comparison of strategies with equal assessment time, and separation of causal contrast from the value of a prompt-selection policy. This is a hypothesis concerning a particular task, not a claim of priority in personalization research. Recovery is an indicator of task behavior rather than direct emotion change; a brief pause and action change are not complete psychotherapeutic interventions.
 
 \subsection{Relevance of previous research to the design}
 Microrandomization focuses inference on short-term response following an eligible assignment opportunity. A positive mean effect does not establish that different strategies can be successfully chosen for different individuals. Estimation of the assignment effect and value of an updated choice rule are therefore separate problems in this project.
@@ -60,7 +62,7 @@ Let $H_{it}$ denote predecision history and $W_{it}(a)$ the potential composite 
 \[
 \Delta_c=\frac{E[\sum_{t=1}^{T}D_{itc}\{W_{it}(1)-W_{it}(0)\}]}{E[\sum_{t=1}^{T}D_{itc}]},\qquad \theta=\Delta_1-\Delta_0.
 \]
-Expectations concern participants and histories in the reference MRT; the denominator must be positive. The target is episode-weighted, not person-weighted. The risk-difference contrast is distinct from relative effects for binary outcomes (Qian et al., 2021). Randomization identifies assignment effects in strata under consistency, positivity, sequential randomization and absence of between-person interference; it does not automatically identify causal effects of changing context among available episodes. H1 requires $\theta>0$ and $\Delta_1>0$. Full H1 is supported exclusively when both lower ends of two-sided 95\% intervals exceed zero. The conjunction rule is conservative.
+Expectations concern participants and histories in the reference MRT; the denominator must be positive. The target is episode-weighted, not person-weighted. The risk-difference contrast is distinct from relative effects for binary outcomes \parencite{qian2021}. Randomization identifies assignment effects in strata under consistency, positivity, sequential randomization and absence of between-person interference; it does not automatically identify causal effects of changing context among available episodes. H1 requires $\theta>0$ and $\Delta_1>0$. Full H1 is supported exclusively when both lower ends of two-sided 95\% intervals exceed zero. The conjunction rule is conservative.
 
 For complete outcomes, a ratio estimator uses Horvitz–Thompson terms:
 \[
@@ -71,13 +73,13 @@ Z_{it}=\frac{A_{it}W_{it}}{p_{it}}-\frac{(1-A_{it})W_{it}}{1-p_{it}},\quad
 $n_c$ is the count of all available randomized episodes in the stratum. A random denominator does not guarantee exact finite-sample unbiasedness. Percentage points and two-sided 95\% intervals using participant bootstrap preserving entire sessions and episodes are reported. Empty strata, absence of empirical support for both arms and non-estimable replications are reported explicitly; unreliable intervals preclude resolving H1. Equally weighting individuals addresses a different target.
 
 \subsection{Missing outcomes and sample-size selection}
-For a well-defined outcome let $R_{it}=1$ indicate observation. Missingness completely at random (MCAR), conditionally at random given observed data (MAR), and dependent on unobserved data (MNAR) are distinguished. Under MAR conditional on $H,C,A,I=1$, we propose estimating $q_{it}=P(R_{it}=1\mid H_{it},C_{it},A_{it},I_{it}=1)$ and replacing term $Z_{it}$ with $R_{it}Z_{it}/\widehat q_{it}$, with zero contribution at $R=0$ without outcome imputation. Denominator includes all randomized episodes; observation model is refitted during bootstrap. Positivity, support and weight checks are needed (Zhang et al., 2025). Complete-observation analysis is supplementary. Under extreme binary fills, lower and upper bounds $L_c,U_c$ are obtained by assigning missing active-arm outcomes 0 and 1, respectively, and the reverse for control, using randomization weights. Bounds for $\theta$ are $[L_1-U_0,U_1-L_0]$; they are not confidence intervals. MNAR scenarios are considered. Missingness and interruption reasons are reported by context and arm. Known $W=0$ after STOP remains observed even when $Y$ is unknown. Extreme fills under execution failure without STOP require an explicit hypothetical target under functioning apparatus; H1 is not resolved before its qualification. The observation model does not exclude consequences of STOP.
+For a well-defined outcome let $R_{it}=1$ indicate observation. Missingness completely at random (MCAR), conditionally at random given observed data (MAR), and dependent on unobserved data (MNAR) are distinguished. Under MAR conditional on $H,C,A,I=1$, we propose estimating $q_{it}=P(R_{it}=1\mid H_{it},C_{it},A_{it},I_{it}=1)$ and replacing term $Z_{it}$ with $R_{it}Z_{it}/\widehat q_{it}$, with zero contribution at $R=0$ without outcome imputation. Denominator includes all randomized episodes; observation model is refitted during bootstrap. Positivity, support and weight checks are needed \parencite{zhang2025}. Complete-observation analysis is supplementary. Under extreme binary fills, lower and upper bounds $L_c,U_c$ are obtained by assigning missing active-arm outcomes 0 and 1, respectively, and the reverse for control, using randomization weights. Bounds for $\theta$ are $[L_1-U_0,U_1-L_0]$; they are not confidence intervals. MNAR scenarios are considered. Missingness and interruption reasons are reported by context and arm. Known $W=0$ after STOP remains observed even when $Y$ is unknown. Extreme fills under execution failure without STOP require an explicit hypothetical target under functioning apparatus; H1 is not resolved before its qualification. The observation model does not exclude consequences of STOP.
 
-Sample-size selection requires assessment of estimation error, coverage, H1 conjunction power, partial null hypotheses, selection and carryover effects, and non-estimability. The Cohn et al. (2023) formula for relative effect does not directly transfer to a conjunction of two risk differences. T03 supplies a reproducible simulator but its full power run was not performed. Before determining N, simulation aligned with the final schedule and stopping solution is necessary. The plan must be frozen before access to outcome data.
+Sample-size selection requires assessment of estimation error, coverage, H1 conjunction power, partial null hypotheses, selection and carryover effects, and non-estimability. The \textcite{cohn2023} formula for relative effect does not directly transfer to a conjunction of two risk differences. T03 supplies a reproducible simulator but its full power run was not performed. Before determining N, simulation aligned with the final schedule and stopping solution is necessary. The plan must be frozen before access to outcome data.
 
 \section{Synthetic analysis methods}
 \subsection{Objective and data-generating mechanism}
-Simulation description separates aim, data generating process (DGP), estimands, methods and performance measures according to ADEMP recommendations (Morris et al., 2019). T03 used the historical H1 contrast for $Y$ (not $W$), serving as estimation-method check and policy simulator with random history-dependent context, not a full power study. T05 is a separate computational experiment with a well-defined binary outcome; it does not generate raw response sequences, safety interruptions or clinical data.
+Simulation description separates aim, data generating process (DGP), estimands, methods and performance measures according to ADEMP recommendations \parencite{morris2019}. T03 used the historical H1 contrast for $Y$ (not $W$), serving as estimation-method check and policy simulator with random history-dependent context, not a full power study. T05 is a separate computational experiment with a well-defined binary outcome; it does not generate raw response sequences, safety interruptions or clinical data.
 
 In T05, two sessions each contain 20 planned opportunities in five 2+2 blocks. In the basic DGP, profile $x_i\in\{-1,1\}$ is drawn with equal probabilities, and $u_i\sim N(0,0.45^2)$ and $v_i\sim N(0,\sigma_v^2)$ are independent. For last-assignment history $h_{it}$, success-risk logits are
 \begin{align*}
@@ -199,22 +201,5 @@ Code, reports and synthetic-result extracts are stored with the manuscript. Ther
 \section{Limitations}
 No empirical participant data have been collected yet. Task reliability, compliance, missingness, and generalizability beyond the target study context remain to be evaluated during piloting and confirmatory testing.
 
-\section*{References}
-{\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\hangindent=1.27cm
-Beheshti, A., Chavanon, M.-L., \& Christiansen, H. (2020). Emotion dysregulation in adults with attention deficit hyperactivity disorder: A meta-analysis. \textit{BMC Psychiatry, 20}, Article 120. \url{https://doi.org/10.1186/s12888-020-2442-7}\par
-\hangindent=1.27cm
-Bonanno, G. A., \& Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. \textit{Perspectives on Psychological Science, 8}(6), 591--612. \url{https://doi.org/10.1177/1745691613504116}\par
-\hangindent=1.27cm
-Boruvka, A., Almirall, D., Witkiewitz, K., \& Murphy, S. A. (2018). Assessing time-varying causal effect moderation in mobile health. \textit{Journal of the American Statistical Association, 113}(523), 1112--1121. \url{https://doi.org/10.1080/01621459.2017.1305274}\par
-\hangindent=1.27cm
-Cohn, E. R., Qian, T., \& Murphy, S. A. (2023). Sample size considerations for micro-randomized trials with binary proximal outcomes. \textit{Statistics in Medicine, 42}(16), 2777--2796. \url{https://doi.org/10.1002/sim.9748}\par
-\hangindent=1.27cm
-Klasnja, P., Hekler, E. B., Shiffman, S., Boruvka, A., Almirall, D., Tewari, A., \& Murphy, S. A. (2015). Microrandomized trials: An experimental design for developing just-in-time adaptive interventions. \textit{Health Psychology, 34}(Suppl.), 1220--1228. \url{https://doi.org/10.1037/hea0000305}\par
-\hangindent=1.27cm
-Morris, T. P., White, I. R., \& Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. \textit{Statistics in Medicine, 38}(11), 2074--2102. \url{https://doi.org/10.1002/sim.8086}\par
-\hangindent=1.27cm
-Qian, T., Yoo, H., Klasnja, P., Almirall, D., \& Murphy, S. A. (2021). Estimating time-varying causal excursion effects in mobile health with binary outcomes. \textit{Biometrika, 108}(3), 507--527. \url{https://doi.org/10.1093/biomet/asaa070}\par
-\hangindent=1.27cm
-Zhang, S., Dziak, J. J., Benson, L., Yap, J. R. T., Jones, D. R., Lam, C. Y., Potter, L. N., Wetter, D. W., \& Nahum-Shani, I. (2025). Missing data in microrandomized trials: Challenges and opportunities. \textit{Behavior Research Methods, 57}(12), Article 344. \url{https://doi.org/10.3758/s13428-025-02885-y}\par}
+\printbibliography[title={References}]
 \end{document}
