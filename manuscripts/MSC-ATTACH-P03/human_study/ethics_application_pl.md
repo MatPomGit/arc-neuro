@@ -1,30 +1,30 @@
 # M03: projekt wniosku o ocenę etyczną
 
-**Wersja 0.3, 31 grudnia 2026 r. Treść przygotowana do uzupełnienia; wniosek niezłożony, decyzji brak.** Dokument nie jest oficjalnym drukiem komisji. Planowaną ścieżką jest Komisja ds. Etyki Badań Naukowych Uniwersytetu VIZJA; formalną właściwość, uprawnienie do złożenia i aktualny tryb należy potwierdzić przed przekazaniem.
+**Wersja 0.4, 2 stycznia 2027 r. HOLD przed złożeniem. Treść przygotowana do uzupełnienia; wniosek niezłożony, decyzji brak.** Dokument nie jest oficjalnym drukiem komisji. Planowaną ścieżką jest Komisja ds. Etyki Badań Naukowych Uniwersytetu VIZJA; formalną właściwość, uprawnienie do złożenia i aktualny tryb należy potwierdzić przed przekazaniem.
 
 ## 1. Identyfikacja projektu
 
-Tytuł: **Rozwój i niezależna walidacja miary inicjowania zmian w relacji romantycznej**. Identyfikator: **M03**, protokół 0.2. Planowany wnioskodawca i właściciel naukowy: **dr inż. Mateusz Pomianek, student psychologii Uniwersytetu VIZJA, Warszawa** (ORCID: 0000-0001-7769-8919). Formalny kierownik, opiekun naukowy i jego pisemna akceptacja oraz jednostka odpowiedzialna i organizator: **[potwierdzić zgodnie z wymogami VIZJA]**. Zespół i zakres kompetencji, w tym osoba przeszkolona do kontaktu w razie dyskomfortu: **[uzupełnić]**. E-mail korespondencyjny: **m.pomianek@prz.edu.pl**; telefon: **[uzupełnić]**. Adres korespondencyjny nie oznacza afiliacji PRz w tym projekcie. Niezależny kontakt/skargi: **[uzupełnić]**. Finansowanie i konflikty interesów: **[uzupełnić]**. Projekt publikacyjny; ewentualny związek z pracą dyplomową: **[określić, jeśli dotyczy]**. Planowana komisja: **Komisja ds. Etyki Badań Naukowych Uniwersytetu VIZJA**; formalna właściwość, tryb pierwszego wniosku/modyfikacji oraz data złożenia: **[potwierdzić/ustalić]**.
+Tytuł: **Aktywna regulacja relacyjna: porównawcza ocena istniejących narzędzi psychometrycznych**. Identyfikator: **M03**, plan pomiarowy 0.4.3 (niezamrożony). Planowany wnioskodawca i właściciel naukowy: **dr inż. Mateusz Pomianek, student psychologii Uniwersytetu VIZJA, Warszawa** (ORCID: 0000-0001-7769-8919). Planowany opiekun naukowy i pisemna akceptacja: dane do potwierdzenia w prywatnym formularzu. Formalny kierownik, jego uprawnienia oraz jednostka odpowiedzialna i organizator: **[potwierdzić zgodnie z wymogami VIZJA]**. Zespół i zakres kompetencji, w tym osoba przeszkolona do kontaktu w razie dyskomfortu: **[uzupełnić]**. E-mail korespondencyjny: **m.pomianek@prz.edu.pl**; telefon: **[uzupełnić]**. Adres korespondencyjny nie oznacza afiliacji PRz w tym projekcie. Niezależny kontakt/skargi: **[uzupełnić]**. Finansowanie i konflikty interesów: **[uzupełnić]**. Projekt publikacyjny; ewentualny związek z pracą dyplomową: **[określić, jeśli dotyczy]**. Planowana komisja: **Komisja ds. Etyki Badań Naukowych Uniwersytetu VIZJA**; formalna właściwość, tryb pierwszego wniosku/modyfikacji oraz data złożenia: **[potwierdzić/ustalić]**.
 
 ## 2. Uzasadnienie i zakres wnioskowanej oceny
 
-Sama możliwość matematycznego opisania kontroli nie dowodzi istnienia odrębnej cechy osobowej. Badanie ma ustalić, czy eksperymentalne pozycje tworzą użyteczną miarę różną od konstruktów sąsiednich, lub uzasadnić jej ograniczenie bądź odrzucenie.
+Sama możliwość matematycznego opisania kontroli nie dowodzi istnienia odrębnej cechy osobowej. Badanie ma ustalić, w jakim zakresie istniejące narzędzia opisują aktywne inicjowanie zmian i wpływ na proces decyzji w relacji. Nie przewiduje opracowywania nowej skali.
 
-Pytanie: **Czy kandydacka skłonność ma odrębną treść i strukturę, rzetelność, stabilność oraz początkową trafność różnicową i kryterialną?** Projekt może dać wynik negatywny; nie zakłada potwierdzenia konstruktu lub mechanizmu. Zakres faz wnioskowanej oceny: **[zaznaczyć dokładnie fazy objęte finalnym dossier]**. Poza wnioskiem: ESM, partner reporting, identyfikacja regulatorów i badanie podłużne M04. M02 jest syntetyczny i nie rekrutuje ludzi. Opinia dla jednej fazy lub artykułu nie jest automatycznie opinią dla innych.
+Pytanie: **Jakie są struktury, rzetelność i wzajemne powiązania istniejących miar inicjowania rozmów, wpływu i przywiązania? Predykcja hipotetycznych odpowiedzi pozostaje eksploracyjna.** Projekt może dać wynik negatywny; nie zakłada potwierdzenia konstruktu lub mechanizmu. Zakres faz wnioskowanej oceny: **[zaznaczyć dokładnie fazy objęte finalnym dossier]**. Poza wnioskiem: ESM, partner reporting, identyfikacja regulatorów i badanie podłużne M04. M02 jest syntetyczny i nie rekrutuje ludzi. Opinia dla jednej fazy lub artykułu nie jest automatycznie opinią dla innych.
 
 ## 3. Plan udziału i rekrutacja
 
-Ocena treści przez ekspertów; wywiady kognitywne; próba rozwojowa/EFA; niezależna próba potwierdzająca/CFA; dobrowolny retest; krótkie neutralne winiety z niezależnym kodowaniem odpowiedzi. Próby rozwojowa i potwierdzająca są rozłączne. Retest nie stanowi dodatkowej niezależnej próby.
+Kwalifikacja językowa i prawna istniejących miar; badanie przekrojowe publikowanych struktur, ocena rzetelności i korelacji latentnych. Wywiady kognitywne i osobna walidacja adaptacji wyłącznie jeśli konieczne i dopuszczone; retest tylko uzasadniony i dobrowolny. Winiety opcjonalne, eksploracyjne, z niezależnym kodowaniem; bez wnioskowania o zachowaniu rzeczywistym.
 
 Proponowane kryteria: co najmniej 18 lat, możliwość świadomej dobrowolnej decyzji, zrozumienie finalnej polskiej informacji i odniesienie odpowiedzi do aktualnej relacji romantycznej. Dokładny kontekst/czas trwania relacji: **[zamrozić]**. Brak diagnozowania i kryteriów opartych na wyniku przywiązania. Nie ograniczać płci lub rodzaju relacji bez uzasadnienia. Osoby pozostające pod oceną dydaktyczną kierownika nie są osobiście rekrutowane; kanały niezależne: **[zatwierdzić]**. Partner nie decyduje o udziale drugiej osoby.
 
-Liczebność docelowa i maksymalna dla każdej fazy: **[uzupełnić po kalibracji]**. Uzasadnienie precyzji/mocy i założeń, kryteria zatrzymania: **[załącznik do planu analizy]**. Miejsce/platforma i terminy rozpoczęcia/zakończenia: **[ustalić po decyzji]**. Czas i liczba kontaktów dla każdej fazy oraz całkowite obciążenie: **[oszacowanie i podstawa]**. Nie deklarujemy zrealizowanej próby ani wyników kalibracji. Wynagrodzenie/zwrot kosztów, częściowa wypłata i rezygnacja: **[ustalić]**.
+Liczebność docelowa i maksymalna dla każdej fazy: **[uzupełnić po kalibracji]**. Uzasadnienie precyzji/mocy i założeń, kryteria zatrzymania: **[załącznik do planu analizy]**. Miejsce/platforma i terminy rozpoczęcia/zakończenia: **[ustalić po decyzji]**. Czas i liczba kontaktów dla każdej fazy oraz całkowite obciążenie: **[oszacowanie i podstawa]**. N=800 to warunkowy wariant symulacyjny pomiaru, nie liczebność zatwierdzona. Brak wykonalności oznacza odroczenie fazy empirycznej. Nie deklarujemy zrealizowanej próby ani wyników kalibracji. Udział bez wynagrodzenia.
 
 ## 4. Narzędzia i analizy
 
-Eksperymentalne pozycje i autorskie neutralne winiety opisane w measurement_plan.md; wybrane uprawnione polskie narzędzia konstruktów sąsiednich, minimalna metryczka i informacje o okazjach/kontekście działania. Finalne wersje i pełny zestaw pytań wymagają dołączenia przed złożeniem.
+Warunkowa bateria istniejących ISQ-self (10 pozycji), pełnego RPI (20 pozycji) oraz ECR-RS-PL partner (9 pozycji), zgodnie z measurement_plan.md; niepotwierdzone polskie wersje i uprawnienia ISQ/RPI. Nie używać historycznej puli pozycji. Minimalna metryczka i neutralne winiety tylko jeśli uzasadnione. Finalne wersje i pełny zestaw pytań wymagają dołączenia przed złożeniem.
 
-Wszystkie tłumaczenia, licencje, klucze punktacji i reguły braków sprawdzić przed wdrożeniem. Narzędzia autorskie są eksperymentalne, bez norm diagnostycznych. Nie przypisywać wyniku do P/PI/PID. Plan analizy i wyników wskazują measurement_plan.md oraz ../RESULTS_PLAN.md. Liczbowe reguły, podział danych, wersje instrumentów i odstępstwa mają być jawnie zamrożone przed właściwą fazą. Opublikować również wyniki negatywne i nierozstrzygające.
+Wszystkie tłumaczenia, licencje, klucze punktacji i reguły braków sprawdzić przed wdrożeniem. Ocena opublikowanych struktur, rzetelności i korelacji z przedziałami niepewności jest celem głównym. Winiety eksploracyjne nie są testem diagnostycznym. Nie przypisywać wyniku do P/PI/PID. Plan analizy i wyników wskazują measurement_plan.md oraz sekcja planu wyników w ../article.yaml. Liczbowe reguły, podział danych, wersje instrumentów i odstępstwa mają być jawnie zamrożone przed właściwą fazą. Opublikować również wyniki negatywne i nierozstrzygające.
 
 ## 5. Ryzyko, korzyści i zgoda
 
@@ -43,8 +43,8 @@ Administrator/IOD, podstawy przetwarzania, zakres danych, odbiorcy/platforma, re
 ## 7. Załączniki i pola blokujące złożenie
 
 1. measurement_plan.md oraz finalny liczbowy plan analizy/kalibracji i harmonogram.
-2. Pełne finalne narzędzia, instrukcje i potwierdzone uprawnienia/klucze; przykłady autorskie nie zastępują finalnego zestawu.
-3. participant_information_pl.md, consent_pl.md, recruitment_pl.md.
+2. Pełne finalne narzędzia, instrukcje i potwierdzone uprawnienia/klucze; historyczna pula autorska pozostaje poza zakresem.
+3. Zaktualizowane participant_information_pl.md, consent_pl.md, recruitment_pl.md zgodne z nowym zakresem; historyczne wersje nie są gotowe do wysłania.
 4. ethics_protocol.md z procedurą dyskomfortu i zakresem kompetencji kontaktu.
 5. Zatwierdzony plan danych, retencja, informacja administratora oraz dowody testów systemu.
 6. Dokumenty zespołu/opiekuna i źródło finansowania, jeśli wymagane przez właściwą instytucję.
