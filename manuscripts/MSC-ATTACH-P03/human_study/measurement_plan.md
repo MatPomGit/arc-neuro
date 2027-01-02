@@ -1,6 +1,6 @@
 # M03: comparative measurement plan
 
-Version 0.4.2, 2027-01-01. E1.1 targeted qualification and E1.2 synthetic screening; owner-approved direction, not a frozen protocol.
+Version 0.4.3, 2027-01-02. E1.3 selects measurement-first; E1.2 synthetic screening retained, not a frozen protocol.
 
 ## Current direction
 
@@ -46,7 +46,7 @@ Test published ordinal structures and report reliability with uncertainty, inclu
 - B2: B0 + separate RPI self-process and partner-process scores, both rated by the participant (no partner report).
 - B3: B0 + ISQ-self + both RPI process scores.
 
-Primary candidate estimand: paired out-of-sample delta R-squared (B3 minus B0) on the same untouched evaluation participants, using independently coded vignette responses. Secondary: B1 and B2 increments and separate contributions within B3, outcome-power specificity and cross-instrument overlap. Select model complexity, context, complete/missing scoring rules, sample split and criterion before collection; fit all preprocessing and prediction only on training data. Use paired uncertainty estimates on the evaluation data and prospectively consider residual couple dependence. Negative incremental performance is informative; do not select the battery on test results.
+Exploratory prediction estimand: paired out-of-sample delta R-squared (B3 minus B0) on the same untouched evaluation participants, using independently coded vignette responses. Secondary: B1 and B2 increments and separate contributions within B3, outcome-power specificity and cross-instrument overlap. Select model complexity, context, complete/missing scoring rules, sample split and criterion before collection; fit all preprocessing and prediction only on training data. Use paired uncertainty estimates on the evaluation data and prospectively consider residual couple dependence. Negative incremental performance is informative; do not select the battery on test results.
 
 Criterion proposal: neutral scenarios across the six domains and a prespecified blinded two-coder rubric (0 no initiation/defer, 1 raise the issue without a specific change, 2 initiate a specific change). Flag coercion separately, not as greater initiation. Nonresponses and indeterminate responses are missing, not zero; freeze aggregation, adjudication, agreement and quantitative suitability before adopting R-squared. Vignettes must avoid reproducing scale wording. This is hypothetical intention, not enacted behavior.
 
@@ -108,7 +108,7 @@ Latent increments .02/.05/.10 correspond to approximate oracle observed-score in
 
 - **Measurement-first option:** N=800 retained is a conditional planning target if psychometric qualification is the primary purpose and incremental prediction is secondary/exploratory. With an illustrative additional 15% participant-level loss, recruit 960 (ceiling to a multiple of 20); this loss was not simulated. N=600 retained is defensible only under more favorable measurement assumptions and does not ensure the adverse screening gates.
 - **Prediction-first option:** N=1600 retained (1900 recruitment target under the same loss assumption) is conditional on the largest reference latent increment .10 and the current 60/40 split. It is not justified for small increments, and the adverse case is unresolved. A more efficient, prospectively specified evaluation procedure could be simulated separately, not adopted after seeing real test data.
-- No scientifically minimal useful effect or N is approved. The user's scientific decision is required to prioritize measurement versus prediction and select a feasible recruitment ceiling. Do not silently downgrade the current primary endpoint to exploratory or modify the formal sample_size.
+- E1.3 decision: prioritize measurement (published factor structures, cross-instrument correlations and reliability with uncertainty). Prediction is exploratory, without a confirmatory hypothesis. N=800 retained is a conditional reference for resource planning, not the approved sample size. Qualify instruments/permissions, ordinal estimator and recruitment feasibility before freeze; if infeasible, defer human data collection and narrow to methodological review. Formal sample_size remains null. Historical simulation outputs unchanged.
 - Before freeze, qualify the Polish forms, rights and manual scoring; specify blinded vignette count and criterion distribution, coder agreement and a defensible observable-scale SESOI. Repeat with the qualified ordinal estimator including uncertainty/coverage, alternative structures and non-MCAR missingness, vignette discreteness and coder error, and potential couple dependence. The current model uses independent participants, a correctly specified structure and a continuous proxy, not actual vignette scores; it cannot establish psychometric validity or actual power. The P02 dependency and ethics gates remain open.
 
 ## Historical development proposal (v0.3.1; superseded)
