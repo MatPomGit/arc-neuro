@@ -22,7 +22,7 @@ overview: |
 
   **Rodzaj pracy:** `IDEA`. **Etap badań:** `DEFER`.
 
-  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 0.2.1 zawiera kompletny benchmark 12 000 prób, odrębną replikację precyzji 500 prób oraz analizę granic. [PDF](MSC-ADHD-P10.pdf), [wyniki główne](results/T04-summary.json), [rozszerzenie precyzji](results/precision-extension/summary.json), [analiza wrażliwości](results/horizon-audit.json). Bez danych uczestników.
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 0.2.1 zawiera kompletny benchmark 12 000 prób, odrębną replikację precyzji 500 prób oraz analizę granic. [PDF v0.2.1 po E3.1](MSC-ADHD-P10.pdf), [wyniki główne](results/T04-summary.json), [rozszerzenie precyzji](results/precision-extension/summary.json), [analiza wrażliwości](results/horizon-audit.json). Bez danych uczestników.
 
   Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
 study:
@@ -289,26 +289,30 @@ roadmap:
     - Zachowano rozróżnienie CIF, ryzyka netto, granic zrealizowanego odsetka i pokrycia populacyjnego CIF. Uzupełniono bibliografię i cytowania dotyczące cenzorowania przedziałowego i zależnego (commity `ef0496c5f9fec56d84f61edb323c8c7bfe799d54`, `7ffb5e625d1327471383c67bf2e8834dbe738274`).
     - T06 PARTIAL: pozostają kontrola metadanych bibliografii, kompilacja, odbiór PDF i decyzja właściciela. Bez zmian statusu DEFER i bez zgody na publikację.
 
-    ### T06 — kryteria odbioru PDF (2026-12-24)
+    ### T06 — kryteria odbioru PDF (aktualizacja 2027-01-02, E3.1)
 
     | ID | Kryterium | Status |
     |---|---|---|
-    | PDF01 | Kompilacja bez błędów | PENDING |
-    | PDF02 | Brak nierozwiązanych cytowań | PENDING |
-    | PDF03 | Widoczność wszystkich sześciu pozycji bibliograficznych | PENDING |
-    | PDF04 | Tabele mieszczą się w obszarze tekstu | PENDING |
-    | PDF05 | Poprawne wzory i symbole matematyczne | PENDING |
-    | PDF06 | Poprawna paginacja i czytelność | PENDING |
-    | PDF07 | Zgodność PDF z dokładną rewizją HEAD | PENDING |
+    | PDF01 | Kompilacja bez błędów | LOCAL PASS |
+    | PDF02 | Brak nierozwiązanych cytowań | LOCAL PASS |
+    | PDF03 | Widoczność wszystkich siedmiu pozycji bibliograficznych | LOCAL PASS |
+    | PDF04 | Tabele mieszczą się w obszarze tekstu | LOCAL PASS |
+    | PDF05 | Poprawne wzory i symbole matematyczne | LOCAL PASS |
+    | PDF06 | Poprawna paginacja i czytelność | LOCAL PASS |
+    | PDF07 | Zgodność PDF z dokładnymi blobami źródeł | LOCAL PASS; CI HEAD/merge do weryfikacji |
 
-    Dowody historyczne: logi kompilacji, kontrola bibliografii oraz inspekcja PDF przypisanego do dokładnej rewizji.
+    Kryteria początkowo PENDING (24.12.2026); obecny odbiór lokalny odnotowano poniżej. Nie zastępuje on CI ani odbioru autora.
 
     ## T06: redakcja metodologiczna i odbiór lokalny (2027-01-02)
 
     - Rozbudowano rozróżnienie estymandów, wzory AJ/IPCW zgodne z analysis/recovery.py, tabelę N=200 wyliczoną bezpośrednio z T04-summary.json, interpretację granic i przykładową sytuację 100 epizodów (ilustracja, nie nowe badanie). Uaktualniono dostępność danych i kodu z przypiętymi odnośnikami.
     - Odczytano zachowane raporty: 30 000 rekordów, zero nieudanych punktowych estymat/CI, 8000/8000 odtworzonych odsetków w granicach, 2000/2000 zgodnych granic S06 i kryteria precyzji w rozszerzeniu. Nie powtarzano symulacji ani nie zmieniano hipotez, scenariuszy, konfiguracji lub wyników.
     - Sprawdzono metadane 7 DOI i zgodność kluczy; Brumby 2013 (PMID 23795978) wykorzystano w zakresie abstraktu: resumption lag i liczba błędów to odrębne wyniki. Pełne teksty Austin, Morris, Zabor/Eaton i Huang/Zhang potwierdzają zakres wnioskowania.
-    - Lokalny PDF 7 stron, pdfLaTeX i Biber 2.20 PASS, brak nierozwiązanych cytowań i przepełnień; wszystkie strony i 3 tabele obejrzano. Bloby źródeł: main.tex ce888023dc309d06a87308dbf4dca381c72b9f39, references.bib a65b1db91ecca48a1b1b0019539ca548c3fc90dd. T06 PARTIAL tylko do niezależnego odbioru naukowego, akceptacji autora i finalnej deklaracji rzeczywistego wykorzystania AI. T07 wstępna preferencja BRM. Status empiryczny DEFER bez zmian.
+    - E1: lokalny PDF 7 stron, pdfLaTeX i Biber 2.20 PASS (historyczne bloby ce888023dc309d06a87308dbf4dca381c72b9f39 i a65b1db91ecca48a1b1b0019539ca548c3fc90dd). E3.0: 84/84 komórek tabel i 8/8 kontrastów zgodnych; sześć uwag, CI FAIL na rewizji 8d68c0602f75f4ee4e8cd0dc4dcaf581b05507ea.
+
+    - E3.1: doprecyzowano algorytm bootstrapu, mianowniki i MCSE, rozdzielono 12 000 + 500 niezależnych prób od 8000 odtworzeń; przypięte odnośniki przeniesiono z TeX do metadanych z zachowaniem identyfikatora archiwum. Bez modyfikacji danych, wyników, zasad CI ani protokołu. Metadane bibliografii 7/7 DOI zweryfikowane 02.01.2027, zakres źródeł jak wyżej; Graf i Hudgens na podstawie abstraktów.
+    - Archiwum: [wyniki](https://github.com/MatPomGit/arc-neuro/tree/5f694c2d54c9d16b53f16774a03be7e1e1be0036/manuscripts/MSC-ADHD-P10/results), [kod analizy i konfiguracja](https://github.com/MatPomGit/arc-neuro/tree/5f694c2d54c9d16b53f16774a03be7e1e1be0036/manuscripts/MSC-ADHD-P10/analysis).
+    - E3.1 lokalny PDF 8 stron, pdfLaTeX + Biber 2.20 + powtórzenia PASS; 8/8 stron i 3 tabele obejrzano, bez błędów, nierozwiązanych cytowań i przepełnień. Bloby: main.tex 3d0a6f92b59ce664d9b91d476c90347e6243536c, references.bib 4f57624bc16084a1dbcd453cd740cea77ce73a28, MSC-ADHD-P10.pdf a2a0c6eb0d6bdf647c8a6112bbfb327991bf0d17; SHA256 PDF 430bdac10529e737dab8f17371433dff2308189b8b91bf6d7b44ed933d14f25f. T06 PARTIAL do niezależnej weryfikacji korekt, CI i akceptacji autora; deklaracja rzeczywistego wykorzystania AI oraz format BRM nadal do odbioru. Status empiryczny DEFER bez zmian.
 
     Ocenę ukończenia 75% oparto na istniejących wynikach, kompletnej redakcji metod i wyników oraz lokalnej weryfikacji PDF, nie na liczbie zadań.
   todo: null
@@ -351,7 +355,7 @@ history: |
 
   ## 0.2.1 (2027-01-02)
 
-  Rozbudowano wprowadzenie, definicje estymatorów, tabelę N=200, dyskusję i dostępność danych/kodu; 7/7 cytowań i PDF zweryfikowane lokalnie. Bez nowych symulacji, zmian danych ani statusu publikacji.
+  Rozbudowano wprowadzenie, definicje estymatorów, tabelę N=200, dyskusję i dostępność danych/kodu; E3.1 doprecyzował bootstrap, MCSE i abstrakt, poprawił odnośniki i zaktualizował PDF oraz 7/7 cytowań. Bez nowych symulacji, zmian danych ani statusu publikacji.
 
   ## 0.2.0 (2026-12-23)
 
