@@ -1,6 +1,6 @@
 schema_version: 1
 metadata:
-  completion_percent: 85
+  completion_percent: 90
   id: MSC-ADHD-P10
   title: Wnioskowanie o czasie recovery przy cenzorowaniu i niepełnej obserwacji
   area: ndd
@@ -22,7 +22,7 @@ overview: |
 
   **Rodzaj pracy:** `IDEA`. **Etap badań:** `DEFER`.
 
-  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 0.3.1 zawiera kompletny benchmark 12 000 prób, odrębną replikację precyzji 500 prób oraz analizę granic. [PDF v0.3.1 – format BRM](MSC-ADHD-P10.pdf), [wyniki główne](results/T04-summary.json), [rozszerzenie precyzji](results/precision-extension/summary.json), [analiza wrażliwości](results/horizon-audit.json). Bez danych uczestników.
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 0.3.2 zawiera kompletny benchmark 12 000 prób, odrębną replikację precyzji 500 prób oraz analizę granic. [PDF v0.3.2 – format BRM](MSC-ADHD-P10.pdf), [wyniki główne](results/T04-summary.json), [rozszerzenie precyzji](results/precision-extension/summary.json), [analiza wrażliwości](results/horizon-audit.json). Bez danych uczestników.
 
   Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
 study:
@@ -150,7 +150,7 @@ roadmap:
     | T08 | Zakończyć redakcję zgłoszeniową, odtworzyć benchmark i odebrać pakiet. | Manuskrypt BRM, wyniki, kod, PDF, deklaracje autora i odbiór | T07 | PARTIAL |
     | T09 | Zatwierdzić i przekazać artykuł do czasopisma. | Decyzja autora dla dokładnej wersji, potwierdzenie zgłoszenia i identyfikator systemu redakcyjnego; bez nieautoryzowanego wysłania | T08 | BLOCKED |
 
-    Następne zadanie: E3.2 niezależny odbiór korekt wersji 0.3.1 (T06/T08), akceptacja autora, potwierdzenie deklaracji i archiwum danych; następnie T09. Artykuł metodologiczny może być zgłoszony na podstawie wiarygodnej symulacji i analizy identyfikowalności bez rekrutacji; kwalifikacja empiryczna nadal DEFER i nie jest warunkiem tej zawężonej ścieżki. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+    Następne zadanie: Odbiór wersji 0.3.2 (T06/T08) i akceptacja autora, potwierdzenie deklaracji i archiwum danych; następnie T09. Artykuł metodologiczny może być zgłoszony na podstawie wiarygodnej symulacji i analizy identyfikowalności bez rekrutacji; kwalifikacja empiryczna nadal DEFER i nie jest warunkiem tej zawężonej ścieżki. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
     ## T01. Macierz dowodów i wykonalność (2026-12-02)
 
@@ -318,7 +318,7 @@ roadmap:
 
     E1.0, wersja 0.3.0: rozwinięto podstawy poznawcze (Altmann i Trafton 2002; Trafton i in. 2003), metodę, tabelę sześciu scenariuszy, rycinę 8 sparowanych kontrastów z istniejącego JSON, praktyczne kodowanie zdarzeń i ograniczenia. BRM: APA 7, Letter, margines 1 cal, 12 pt/2 interlinie, osobna strona tytułowa, deklaracje i Open Practices Statement, bezpośrednie odnośniki do dokładnie dwóch publicznych archiwów (test ścisłej listy dopuszczeń). Odbiór lokalny: 18 stron, 9 źródeł, 4 tabele, 1 wykres; pdfLaTeX/Biber PASS, bez przepełnień. PDF SHA256 `998381c230ce0e69f1888ffe6cf67e52c5f431fadde7966c186b0214efcd22c2`. Zweryfikowano 142 bloby archiwum, 12 000 prób i 30 000 rekordów; ponowne agregacje T04, rozszerzenia i deterministyczny audyt horyzontu identyczne z trzema JSON. Pakiet zgłoszeniowy przygotowany do odbioru autora; brak zgłoszenia i nowych niezależnych symulacji. Rekomendowane archiwum z DOI przed wysłaniem, jeśli BRM wymaga dodatkowego depozytu. Zakres ewentualnego wcześniejszego użycia AI do badań potwierdza autor. Ocenę 85% oparto na napisanym manuskrypcie i istniejących wynikach.
 
-    E3.0: [recenzja PR #263](https://github.com/MatPomGit/arc-neuro/pull/263#issuecomment-8307300432), 2 P2/3 P3; CI 2/2 PASS. E3.1 (0.3.1): S06 bez X w obserwacji i z inspekcjami po horyzoncie; cytowanie zbioru danych z przypiętym URL (bez DOI); definicja ESS i skrajności, odwołanie do tabeli 4, styl APA. Trzy tabele wyników i rycina identyczne, 10/10 cytowań; PDF 19 stron, lokalny PASS, SHA256 `70b80093dfc406ee71c834cde2a02cd91b9e71d55cc8bd02debf922413d3e89e`. Pakiet odświeżono, dane identyczne. Oczekuje E3.2 i CI.
+    E3.0: [recenzja PR #263](https://github.com/MatPomGit/arc-neuro/pull/263#issuecomment-8307300432), 2 P2/3 P3; CI 2/2 PASS. E3.1 (0.3.1): S06 bez X w obserwacji i z inspekcjami po horyzoncie; cytowanie zbioru danych z przypiętym URL (bez DOI); definicja ESS i skrajności, odwołanie do tabeli 4, styl APA. Trzy tabele wyników i rycina identyczne, 10/10 cytowań; PDF 19 stron, lokalny PASS, SHA256 `70b80093dfc406ee71c834cde2a02cd91b9e71d55cc8bd02debf922413d3e89e`. Pakiet odświeżono, dane identyczne. E3.2: 5/5 korekt zaakceptowane na `ded4a79880946d2770d4619bfcbcdccffdf33a65`. E3.3: końcowa redakcja akademicka 0.3.2, liczby i cytowania zgodne, PDF 19 stron, SHA256 `eda17a0c6b6b9902d9ce1974101f96ef46ed1bed764f3d39fff65a5f548608bf`, pakiet zaktualizowany. 90%: pozostaje finalny odbiór PR, potwierdzenie deklaracji autora i zgłoszenie; bez nowych wyników.
   todo: null
   results_plan: null
 publication:
@@ -332,7 +332,7 @@ publication:
   strategy: |
     # Czasopisma docelowe MSC-ADHD-P10
 
-    Aktualizacja: 2027-01-02. BRM wybrano jako cel wersji 0.3.1; brak zgłoszenia.
+    Aktualizacja: 2027-01-02. BRM wybrano jako cel wersji 0.3.2; brak zgłoszenia.
 
     ## Kryterium dopasowania
 
@@ -356,6 +356,10 @@ evidence:
   stage_present: true
 history: |
   # Historia zmian MSC-ADHD-P10
+
+  ## 0.3.2 (2027-01-02)
+
+  Końcowa redakcja języka, rytmu zdań i czytelności. Dane bez zmian; 90%.
 
   ## 0.3.1 (2027-01-02)
 
