@@ -35,14 +35,15 @@
 \makeatletter
 \renewcommand{\section}{\@startsection{section}{1}{\z@}{2ex plus .5ex}{1ex}{\normalfont\centering\bfseries}}
 \renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{1.5ex plus .5ex}{.5ex}{\normalfont\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{1ex plus .2ex}{-1em}{\normalfont\bfseries}}
 \makeatother
 \makeatletter
-\renewenvironment{abstract}{\begin{center}\bfseries Abstract\end{center}\noindent\ignorespaces}{\par}
+\renewenvironment{abstract}{\begin{center}\bfseries Abstract\end{center}\setlength{\parindent}{0pt}\noindent\ignorespaces}{\par}
 \makeatother
 
 \usepackage[hidelinks]{hyperref}
 
-\title{Estimating correct task resumption under competing risks and incomplete observation: A simulation study}
+\title{\normalfont\bfseries\normalsize Estimating correct task resumption under competing risks and incomplete observation: A simulation study}
 
 \author{Mateusz Pomianek\\
 Department of Computer and Control Engineering,\\
@@ -62,7 +63,6 @@ The author received no funding for this research and declares no competing inter
 \clearpage
 
 \begin{abstract}
-
 Estimation of the cumulative incidence of correct goal resumption was compared in the presence of terminal abandonment, censoring dependent on observed and latent covariates, and observation gaps. The primary simulation grid comprised 12\,000 synthetic samples across six scenarios and two sample sizes. A separate precision extension added 500 independent replications in one configuration; point-estimator intervals used 399 bootstrap draws. In eight configurations with competing risks, the Aalen--Johansen estimator had lower absolute bias against the cumulative incidence function (CIF) than the complement of Kaplan--Meier. Under censoring dependent on an observed covariate, inverse probability of censoring weighting reduced bias relative to unweighted estimation, but does not guarantee identification with latent factors. In 8000 deterministic replays of existing samples with incomplete observations, sharp bounds contained the full realized proportion of recoveries. These replays were not additional independent samples, and the bounds are not confidence intervals. The results delineate conditions for use of these procedures rather than establishing clinical validity of recovery.
 
 \end{abstract}
@@ -77,7 +77,7 @@ An interruption does not end at the moment a person leaves a secondary task. The
 When a competing event precludes the target event, the probability of the target event depends on both event processes \parencite{austin2016}. In contrast, the Brier score evaluates prediction error in survival analysis \parencite{graf1999}; it is not the bias of a marginal event probability. This study addresses the latter problem. In a digital experiment, loss of a record can occur when task progress is not known. Conditioning an analysis on successful, continuously observed returns then changes the population represented in the estimate. A feedback system that records completed actions alone cannot distinguish a participant who did not return from one whose return was missed by the recording system. The methodological contribution is a comparison of established estimators and a transparent alternative when the data do not support point identification. Its motivating application is correct goal resumption, but neither ADHD diagnosis nor individual intervention response is inferred from simulated data.
 
 \subsection{Relevance of previous research}
-Distinguishing net risk from cumulative incidence is central to the comparison. \Textcite{zabor2026} presented IPCW for competing-event data with dependent censoring. The present study analyzes application of these established methods to a defined goal-resumption event rather than proposing a new estimator. The simulation description distinguishes aim, data-generating mechanisms, estimand, methods and performance measures, following recommendations from \textcite{morris2019}. When abandonment precludes later return within an episode, censoring abandonment is not a neutral technical choice. Cumulative incidence addresses the probability of recovery in the presence of that competing event, whereas the Kaplan--Meier complement serves a different interpretive purpose.
+Distinguishing net risk from cumulative incidence is central to the comparison. \Textcite{zabor2026} presented inverse probability of censoring weighting (IPCW) for competing-event data with dependent censoring. The present study analyzes application of these established methods to a defined goal-resumption event rather than proposing a new estimator. The simulation description distinguishes aim, data-generating mechanisms, estimand, methods and performance measures, following recommendations from \textcite{morris2019}. When abandonment precludes later return within an episode, censoring abandonment is not a neutral technical choice. Cumulative incidence addresses the probability of recovery in the presence of that competing event, whereas the Kaplan--Meier complement serves a different interpretive purpose.
 
 \section{Aim and research questions}
 
@@ -104,7 +104,7 @@ The marginal reference value was obtained by averaging over the distribution of 
 \[
 F_R(t)=\tfrac12 F_R(t\mid X=0)+\tfrac12 F_R(t\mid X=1).
 \]
-The recovery and abandonment times were generated separately. Random observation loss, when present, occurred according to a third time process; the observed record ended at the earliest applicable event, loss, or administrative endpoint. In S06, the record instead resolves events through discrete observation intervals. The reference calculation used the latent event process, not the observed records. Scenarios include absence of competing risks, abandonment, independent censoring, censoring dependent on observed and latent covariates, and observation gaps. The numerical design is recorded in \texttt{analysis/config.json}.
+The recovery and abandonment times were generated separately. Random observation loss, when present, occurred according to a third time process; the observed record ended at the earliest applicable event, loss, or administrative endpoint. In S06, scheduled inspections disclose terminal state rather than exact event time, including inspections after the 30 s target horizon. Thus 30 s defines the estimand, not the end of observation in that scenario. The reference calculation used the latent event process, not the observed records. Scenarios include absence of competing risks, abandonment, independent censoring, censoring dependent on observed and latent covariates, and observation gaps. The numerical design is recorded in \texttt{analysis/config.json}.
 
 The scenario structure is summarized in Table~\ref{tab:design}. S01 separates a numerical implementation check from the comparison with genuine competing risks. S02 adds abandonment without any loss of event information. S03--S05 isolate censoring mechanisms, and S06 addresses unresolved observation intervals. The two sample sizes characterize finite-sample behavior rather than a sample-size recommendation for a clinical study.
 
@@ -122,10 +122,10 @@ S02 & Abandonment & Exact; no loss & Yes \\
 S03 & Abandonment & Independent loss & Yes \\
 S04 & Abandonment & Loss conditional on $X$ & Yes \\
 S05 & Abandonment & Loss conditional on $X$ & No \\
-S06 & Abandonment & Periodic with gap & Yes \\
+S06 & Abandonment & Periodic with gap & Not returned \\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize\textit{Note.} In S06, only horizon bounds are computed. S05 lacks the covariate needed for IPCW-AJ.
+\par\smallskip\footnotesize\textit{Note.} In S06, the generator draws $X$, but the observation record does not return it and the bounds do not use it (the configuration flag is true). S05 lacks the covariate needed for IPCW-AJ.
 \end{table}
 
 No human recruitment or measurement was included.
@@ -140,7 +140,11 @@ Three methods were compared: the Kaplan--Meier complement (net risk), the Aalen-
 \widehat F_R(t)=\sum_{u\leq t}\widehat S(u-)\frac{d_1(u)}{Y(u)},\quad
 \widehat S(u-)=\prod_{v<u}\left(1-\frac{d_1(v)+d_2(v)}{Y(v)}\right).
 \]
-The Kaplan--Meier complement was calculated as $1-\prod_{u\leq t}(1-d_1(u)/Y(u))$. Only $d_1$ entered this product; abandonment removed episodes from subsequent risk sets. In contrast, the AJ survival term incorporates both event types. This is the reason a numerical difference can arise even when all event times are accurately observed. In the IPCW implementation, the risk-set and event counts were replaced by weighted sums, with weights $w_i(u)=\exp\{\widehat\gamma_{X_i}u\}$. The fitted rate $\widehat\gamma_x$ was the number of observation losses in stratum $x$ divided by its observed time at risk. The weight model was refitted in every bootstrap sample. The absence of competing risks provided a negative control: the point estimates from AJ and the Kaplan--Meier complement should agree on identical exact data.
+The Kaplan--Meier complement was calculated as $1-\prod_{u\leq t}(1-d_1(u)/Y(u))$. Only $d_1$ entered this product; abandonment removed episodes from subsequent risk sets. In contrast, the AJ survival term incorporates both event types. This is the reason a numerical difference can arise even when all event times are accurately observed. In the IPCW implementation, the risk-set and event counts were replaced by weighted sums, with weights $w_i(u)=\exp\{\widehat\gamma_{X_i}u\}$. The fitted rate $\widehat\gamma_x$ was the number of observation losses in stratum $x$ divided by its observed time at risk. The weight model was refitted in every bootstrap sample. At a retained observation time $u$, the effective risk-set size (ESS) was
+\[
+\operatorname{ESS}(u)=\frac{\left(\sum_{i\in R(u)}w_i(u)\right)^2}{\sum_{i\in R(u)}w_i(u)^2},
+\]
+where $R(u)$ is the set at risk immediately before $u$. Weight maxima and ESS minima were taken over retained distinct observation times up to 30 s, including censor-only times, and then over the 1000 primary Monte Carlo replications in each configuration. They are extrema, not mean weights or mean effective sample sizes. The absence of competing risks provided a negative control: the point estimates from AJ and the Kaplan--Meier complement should agree on identical exact data.
 
 The primary measure is $|\overline{\widehat F_R(30)}-F_R(30)|$, rather than mean absolute error. Sample sizes were $N=200$ and $500$, with 1000 replications per configuration. Within each point-estimator replication, 399 samples of $N$ episodes were drawn with replacement. A nominal 95\% percentile interval used the 2.5th and 97.5th percentiles of the finite bootstrap estimates in $[0,1]$; at least $\lceil0.95\times399\rceil=380$ valid estimates were required. A failed interval was recorded rather than imputed.
 
@@ -155,7 +159,7 @@ Estimator choice depends on identification assumptions. If event types and times
 A computational pilot used 10 replications and 39 bootstrap samples for each scenario and sample size, giving 120 samples in total. Calculations were also checked against a scalar reference across 360 comparisons at absolute tolerance 1e-12. Piloting assessed computational feasibility, but low Monte Carlo precision precludes treating it as the final benchmark or confirmation of H1.
 
 \subsection{Implementation and precision checks}
-Recovery intensities of \(0.05\) and \(0.025\,\mathrm{s}^{-1}\) were used, depending on a balanced binary covariate, and abandonment intensity was 0 in S01 and \(0.02\,\mathrm{s}^{-1}\) in other scenarios. In S01 and S02, observation loss did not occur; in S03 its intensity was \(0.01\,\mathrm{s}^{-1}\) independently of the covariate; and in S04 and S05 intensities were \(0.005\) and \(0.03\,\mathrm{s}^{-1}\). The covariate was available to the estimator in S04 but not S05. In S06, observations were interval-based every 5 s with a gap spanning 25--35 s, without random censoring. S05 represents an unobserved common factor; weighting via an observed-state model does not remove this problem. For exactly observed times, an exponential censoring model was fitted separately in observed covariate strata using exposure until the first event or end of observation. The reference value is the analytical CIF rather than an estimate from another random sample.
+Recovery intensities of \(0.05\) and \(0.025\,\mathrm{s}^{-1}\) were used, depending on a balanced binary covariate, and abandonment intensity was 0 in S01 and \(0.02\,\mathrm{s}^{-1}\) in other scenarios. In S01 and S02, observation loss did not occur; in S03 its intensity was \(0.01\,\mathrm{s}^{-1}\) independently of the covariate; and in S04 and S05 intensities were \(0.005\) and \(0.03\,\mathrm{s}^{-1}\). The covariate was available to the estimator in S04 but not S05. In S06, observations were interval-based every 5 s with a gap spanning 25--35 s, without random censoring. The next inspection at 35 s can identify a terminal state in the interval $(25,35]$ without telling whether a recovery occurred by 30 s. The classification also uses observed terminal type at later inspections: an eventual definitive abandonment rules out a prior correct recovery in this model, and a recovery whose lower interval endpoint is at least 30 s cannot meet the horizon. Neither classification is available merely from a log that ends at 30 s. The bounds therefore apply to the stated inspection design, not to an arbitrary recording process with no follow-up. S05 represents an unobserved common factor; weighting via an observed-state model does not remove this problem. For exactly observed times, an exponential censoring model was fitted separately in observed covariate strata using exposure until the first event or end of observation. The reference value is the analytical CIF rather than an estimate from another random sample.
 
 The final 4520 replications completed 7480 previously validated replications without regenerating them, retaining the same mapping of seeds to scenario, sample size, and replication. There were 12\,000 samples and 30\,000 method-result records, including 28\,000 point estimates with 399 bootstrap replications each. The complete dataset was verified by the checkpoint validator (matching configuration, generator identity, nonoverlapping ranges and full method set). NumPy 2.3.5 and base seed 20261203 were used, retaining independent streams across configurations. In S01, identical point estimates from the two methods were a negative control; separate bootstrap streams for individual methods meant that intervals need not be identical.
 
@@ -235,11 +239,12 @@ For every sample with incomplete observation, \(L\) was defined as the proportio
 \[
  F_{\mathrm{real}}=L+q(U-L),\qquad q\in[0,1],
 \]
-where \(q\) is the unknown proportion of recoveries among unresolved episodes. In simulation, the full realized proportion can be verified by replaying latent times using the same deterministic streams, which was performed for S03--S06. Latent values were not used for estimation from observed data. In 8000 of 8000 replications, bounds contained the full realized proportion; additionally 2000/2000 S06 bounds reproduced previous checkpoints exactly. This is not population CIF coverage. In S06, the proportion of samples in which bounds contained the true population CIF was 0.633 at \(N=200\) and 0.835 at \(N=500\). This difference separates identifiability at the realized sample level from sampling uncertainty. The empirical frequency with which a realized bound contains the population CIF can increase with sample size, while the mean width remains almost unchanged. It would therefore be misleading to select a nominal confidence level for these bounds or to compare that frequency directly with bootstrap interval coverage.
+where \(q\) is the unknown proportion of recoveries among unresolved episodes. The S06 classifications retain the terminal-state information available at scheduled inspections, including the first inspection after the horizon; an unresolved recovery interval spanning 30 s remains unresolved. In simulation, the full realized proportion can be verified by replaying latent times using the same deterministic streams, which was performed for S03--S06. Latent values were not used for estimation from observed data. In 8000 of 8000 replications, bounds contained the full realized proportion; additionally 2000/2000 S06 bounds reproduced previous checkpoints exactly. This is not population CIF coverage. In S06, the proportion of samples in which bounds contained the true population CIF was 0.633 at \(N=200\) and 0.835 at \(N=500\). This difference separates identifiability at the realized sample level from sampling uncertainty. The empirical frequency with which a realized bound contains the population CIF can increase with sample size, while the mean width remains almost unchanged. It would therefore be misleading to select a nominal confidence level for these bounds or to compare that frequency directly with bootstrap interval coverage.
 
 \begin{table}[htbp]
 \centering
 \caption{Mean horizon bounds and sensitivity analysis results under assumptions about \(q\), \(N=500\)}
+\label{tab:horizon}
 \begin{tabular}{lrrrrrr}
 \toprule
 Scenario & \(L\) & \(q=0.25\) & \(q=0.5\) & \(q=0.75\) & \(U\) & Full proportion\\
@@ -251,7 +256,7 @@ S06 & 0.482 & 0.498 & 0.514 & 0.530 & 0.546 & 0.519\\
 \bottomrule
 \end{tabular}
 \end{table}
-With a latent covariate (S05), mean bound width was 0.209, and for S06 it was 0.064. Increasing sample size does not remove unresolved outcomes if the observation mechanism remains unchanged. Parameter \(q\) is not identifiable from observed data alone; values in the table are sensitivity assumptions rather than outcome imputations or clinical probabilities. Reconstructed latent proportions of 0.343 and 0.572 among unresolved episodes in S05 and S06, respectively, serve generator checks rather than assumption selection in empirical data.
+With a latent covariate (S05), mean bound width was 0.209, and for S06 it was 0.064. Increasing sample size does not remove unresolved outcomes if the observation mechanism remains unchanged. Parameter \(q\) is not identifiable from observed data alone; the values in Table~\ref{tab:horizon} are sensitivity assumptions rather than outcome imputations or clinical probabilities. Reconstructed latent proportions of 0.343 and 0.572 among unresolved episodes in S05 and S06, respectively, serve generator checks rather than assumption selection in empirical data.
 
 \section{Discussion}
 
@@ -285,7 +290,7 @@ In the canonical synthetic grid, AJ had lower absolute bias against CIF than 1-K
 \paragraph{Use of generative AI.} ChatGPT and Codex (OpenAI) provided assistance with drafting, language editing, and checking the presentation of existing computational results, including the preparation of plotting code. The scientific author is responsible for the study and manuscript. The plot displays archived numerical values, not generated experimental imagery.
 
 \section{Data and code availability}
-\paragraph{Availability of data and materials.} The synthetic results, checkpoint batches, precision extension, and horizon audit are available in the \href{https://github.com/MatPomGit/arc-neuro/tree/5f694c2d54c9d16b53f16774a03be7e1e1be0036/manuscripts/MSC-ADHD-P10/results}{versioned public results archive}. No participant data are associated with the study.
+\paragraph{Availability of data and materials.} The synthetic results, checkpoint batches, precision extension, and horizon audit are available in the \href{https://github.com/MatPomGit/arc-neuro/tree/5f694c2d54c9d16b53f16774a03be7e1e1be0036/manuscripts/MSC-ADHD-P10/results}{versioned public results archive} \parencite{pomianek2027dataset}. No participant data are associated with the study.
 \paragraph{Code availability.} The \href{https://github.com/MatPomGit/arc-neuro/tree/5f694c2d54c9d16b53f16774a03be7e1e1be0036/manuscripts/MSC-ADHD-P10/analysis}{versioned Python analysis archive} contains the simulation, configuration, seed and summary procedures. The analysis and result archives refer to the same immutable revision. The archived reports, rather than newly generated experimental data, support this manuscript.
 \paragraph{Open Practices Statement.} The synthetic data, configuration, and analysis code are accessible at the two versioned links immediately above. No preregistration is reported for the simulation. The plan for any future human study remains separate from the reported work.
 
