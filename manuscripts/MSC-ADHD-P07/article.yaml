@@ -209,7 +209,9 @@ roadmap:
     | T03 | Zbudować symulator polityk stałych i personalizowanych z kontrolą selekcji i carryover. | Reprodukowalny kod Python, konfiguracja i testy | T02 | GO |
     | T04 | Opracować warunkowy protokół porównań wewnątrzosobniczych, z bramką etyczną i bezpieczeństwem. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | GO historyczne; W PARTIAL |
     | T05 | Ocenić heterogeniczność efektów oraz stabilność personalizacji bez ekstrapolacji klinicznej. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | GO |
-    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | BLOCKED |
+    | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami | T05 | READY (tylko odbiór syntetyczny) |
+
+    Decyzja 2027-01-02: GO wyłącznie dla dalszej pracy syntetycznej po T05, bez aktywacji badań z ludźmi. Dowody E5 audytu (9 stron, 25/25 testów, 35/35 pozycji) dotyczą dawnego źródła 0.5.1; obecny blob main.tex 4ee6a7fad716ccf1ca3b9c3502c394254d4aca51 ma wersję 0.6.0 i wymaga aktualnego odbioru T06. Następnie kwalifikować W na syntetycznych przypadkach STOP, braków i awarii oraz scenariuszach reset/carryover, bez twierdzeń klinicznych i bez ponownego uruchamiania historycznych wyników. Niewystarczające pokrycie EB pozostaje ograniczeniem; publikacja dopiero po osobnym odbiorze. Stan naukowy DEFER i bramki G1–G7 bez zmian.
 
     Rekrutacja, pomiary i publikacja: osobne zgody.
 
@@ -352,3 +354,7 @@ history: |
   ## 2026-12-02: T06, odbiór E5
 
   F01–F05 PASS redakcyjnie; ponowna kompilacja 9 stron, 25/25 testów, 35/35 wartości nowej tabeli zgodnych. T06 BLOCKED do decyzji właściciela naukowego. Wersja 0.5.1 i status IDEA/DEFER bez zmian; CI odrębne, brak autoryzacji publikacji i badania.
+
+  ## 2027-01-02: odblokowanie odbioru syntetycznego
+
+  T06 READY dla aktualnej rewizji, z zachowaniem DEFER badań empirycznych i zakazu wniosków klinicznych.
