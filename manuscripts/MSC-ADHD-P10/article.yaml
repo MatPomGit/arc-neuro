@@ -1,6 +1,6 @@
 schema_version: 1
 metadata:
-  completion_percent: 75
+  completion_percent: 90
   id: MSC-ADHD-P10
   title: Wnioskowanie o czasie recovery przy cenzorowaniu i niepełnej obserwacji
   area: ndd
@@ -22,7 +22,7 @@ overview: |
 
   **Rodzaj pracy:** `IDEA`. **Etap badań:** `DEFER`.
 
-  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 0.2.1 zawiera kompletny benchmark 12 000 prób, odrębną replikację precyzji 500 prób oraz analizę granic. [PDF v0.2.1 po E3.1](MSC-ADHD-P10.pdf), [wyniki główne](results/T04-summary.json), [rozszerzenie precyzji](results/precision-extension/summary.json), [analiza wrażliwości](results/horizon-audit.json). Bez danych uczestników.
+  [Manuskrypt LaTeX](main.tex) zawiera odrębny tytuł, pytanie badawcze i projekt analizy. Wersja 0.3.2 zawiera kompletny benchmark 12 000 prób, odrębną replikację precyzji 500 prób oraz analizę granic. [PDF v0.3.2 – format BRM](MSC-ADHD-P10.pdf), [wyniki główne](results/T04-summary.json), [rozszerzenie precyzji](results/precision-extension/summary.json), [analiza wrażliwości](results/horizon-audit.json). Bez danych uczestników.
 
   Temat i status odpowiadają jednoznacznemu identyfikatorowi MSC w rejestrze portfolio. Materiały źródłowe i dowody eksperymentalne zachowują właściciela we właściwym projekcie badawczym.
 study:
@@ -146,11 +146,11 @@ roadmap:
     | T04 | Porównać obciążenie i pokrycie przedziałów względem znanej prawdy; ustalić scenariusze nieidentyfikowalne. | Raport wykonalności lub walidacji, jawne bramki i zgody | T03 | PASS (syntetyczne) |
     | T05 | Opracować analizę wrażliwości i warunki zastosowania do danych empirycznych. | Wyniki z niepewnością, ograniczenia i analiza wrażliwości | T04 | PASS (syntetyczne) |
     | T06 | Redakcja i audyt manuskryptu | Kompilacja, zgodność twierdzeń z dowodami, decyzja właściciela | T05 | PARTIAL |
-    | T07 | Wybrać czasopismo dla artykułu metodologicznego o estymacji ryzyka recovery. | Uzasadnione dopasowanie i bieżące instrukcje wydawcy dotyczące typu pracy, objętości, kosztów i plików; alternatywa bez obowiązkowych opłat | T06 | PARTIAL |
-    | T08 | Zakończyć redakcję zgłoszeniową, odtworzyć benchmark i odebrać pakiet. | Zgodny manuskrypt, tabele, ryciny, bibliografia, PDF po kontroli wizualnej, odtwarzalne 12 000 + 500 prób, właściwe deklaracje właściciela i wymagany pakiet; brak roszczeń empirycznych | T07 | BLOCKED |
+    | T07 | Wybrać czasopismo dla artykułu metodologicznego o estymacji ryzyka recovery. | Dopasowanie, instrukcje i wariant bez APC | T06 | PASS (BRM, 2027-01-02) |
+    | T08 | Zakończyć redakcję zgłoszeniową, odtworzyć benchmark i odebrać pakiet. | Manuskrypt BRM, wyniki, kod, PDF, deklaracje autora i odbiór | T07 | PARTIAL |
     | T09 | Zatwierdzić i przekazać artykuł do czasopisma. | Decyzja autora dla dokładnej wersji, potwierdzenie zgłoszenia i identyfikator systemu redakcyjnego; bez nieautoryzowanego wysłania | T08 | BLOCKED |
 
-    Następne zadanie: T06 niezależny odbiór naukowy wyniku symulacyjnego i akceptacja autora; następnie T07–T09, format wydawcy i przygotowanie pakietu. Artykuł metodologiczny może być zgłoszony na podstawie wiarygodnej symulacji i analizy identyfikowalności bez rekrutacji; kwalifikacja empiryczna nadal DEFER i nie jest warunkiem tej zawężonej ścieżki. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+    Następne zadanie: Odbiór wersji 0.3.2 (T06/T08) i akceptacja autora, potwierdzenie deklaracji i archiwum danych; następnie T09. Artykuł metodologiczny może być zgłoszony na podstawie wiarygodnej symulacji i analizy identyfikowalności bez rekrutacji; kwalifikacja empiryczna nadal DEFER i nie jest warunkiem tej zawężonej ścieżki. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
     ## T01. Macierz dowodów i wykonalność (2026-12-02)
 
@@ -314,7 +314,11 @@ roadmap:
     - Archiwum: [wyniki](https://github.com/MatPomGit/arc-neuro/tree/5f694c2d54c9d16b53f16774a03be7e1e1be0036/manuscripts/MSC-ADHD-P10/results), [kod analizy i konfiguracja](https://github.com/MatPomGit/arc-neuro/tree/5f694c2d54c9d16b53f16774a03be7e1e1be0036/manuscripts/MSC-ADHD-P10/analysis).
     - E3.1 lokalny PDF 8 stron, pdfLaTeX + Biber 2.20 + powtórzenia PASS; 8/8 stron i 3 tabele obejrzano, bez błędów, nierozwiązanych cytowań i przepełnień. Bloby: main.tex 3d0a6f92b59ce664d9b91d476c90347e6243536c, references.bib 4f57624bc16084a1dbcd453cd740cea77ce73a28, MSC-ADHD-P10.pdf a2a0c6eb0d6bdf647c8a6112bbfb327991bf0d17; SHA256 PDF 430bdac10529e737dab8f17371433dff2308189b8b91bf6d7b44ed933d14f25f. T06 PARTIAL do niezależnej weryfikacji korekt, CI i akceptacji autora; deklaracja rzeczywistego wykorzystania AI oraz format BRM nadal do odbioru. Status empiryczny DEFER bez zmian.
 
-    Ocenę ukończenia 75% oparto na istniejących wynikach, kompletnej redakcji metod i wyników oraz lokalnej weryfikacji PDF, nie na liczbie zadań.
+    E3.2–E4.1: [PR #262](https://github.com/MatPomGit/arc-neuro/pull/262) scalony; 6/6 uwag zamknięte, 84/84 komórek, 8/8 kontrastów, CI HEAD/merge PASS.
+
+    E1.0, wersja 0.3.0: rozwinięto podstawy poznawcze (Altmann i Trafton 2002; Trafton i in. 2003), metodę, tabelę sześciu scenariuszy, rycinę 8 sparowanych kontrastów z istniejącego JSON, praktyczne kodowanie zdarzeń i ograniczenia. BRM: APA 7, Letter, margines 1 cal, 12 pt/2 interlinie, osobna strona tytułowa, deklaracje i Open Practices Statement, bezpośrednie odnośniki do dokładnie dwóch publicznych archiwów (test ścisłej listy dopuszczeń). Odbiór lokalny: 18 stron, 9 źródeł, 4 tabele, 1 wykres; pdfLaTeX/Biber PASS, bez przepełnień. PDF SHA256 `998381c230ce0e69f1888ffe6cf67e52c5f431fadde7966c186b0214efcd22c2`. Zweryfikowano 142 bloby archiwum, 12 000 prób i 30 000 rekordów; ponowne agregacje T04, rozszerzenia i deterministyczny audyt horyzontu identyczne z trzema JSON. Pakiet zgłoszeniowy przygotowany do odbioru autora; brak zgłoszenia i nowych niezależnych symulacji. Rekomendowane archiwum z DOI przed wysłaniem, jeśli BRM wymaga dodatkowego depozytu. Zakres ewentualnego wcześniejszego użycia AI do badań potwierdza autor. Ocenę 85% oparto na napisanym manuskrypcie i istniejących wynikach.
+
+    E3.0: [recenzja PR #263](https://github.com/MatPomGit/arc-neuro/pull/263#issuecomment-8307300432), 2 P2/3 P3; CI 2/2 PASS. E3.1 (0.3.1): S06 bez X w obserwacji i z inspekcjami po horyzoncie; cytowanie zbioru danych z przypiętym URL (bez DOI); definicja ESS i skrajności, odwołanie do tabeli 4, styl APA. Trzy tabele wyników i rycina identyczne, 10/10 cytowań; PDF 19 stron, lokalny PASS, SHA256 `70b80093dfc406ee71c834cde2a02cd91b9e71d55cc8bd02debf922413d3e89e`. Pakiet odświeżono, dane identyczne. E3.2: 5/5 korekt zaakceptowane na `ded4a79880946d2770d4619bfcbcdccffdf33a65`. E3.3: końcowa redakcja akademicka 0.3.2, liczby i cytowania zgodne, PDF 19 stron, SHA256 `eda17a0c6b6b9902d9ce1974101f96ef46ed1bed764f3d39fff65a5f548608bf`, pakiet zaktualizowany. 90%: pozostaje finalny odbiór PR, potwierdzenie deklaracji autora i zgłoszenie; bez nowych wyników.
   todo: null
   results_plan: null
 publication:
@@ -328,7 +332,7 @@ publication:
   strategy: |
     # Czasopisma docelowe MSC-ADHD-P10
 
-    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+    Aktualizacja: 2027-01-02. BRM wybrano jako cel wersji 0.3.2; brak zgłoszenia.
 
     ## Kryterium dopasowania
 
@@ -336,7 +340,7 @@ publication:
 
     ## Kandydaci w kolejności tematycznej
 
-    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope) — preferowany kandydat: metody i techniki badań eksperymentalnych, praktyczna analiza komputerowo rejestrowanych zdarzeń. Artykuł oryginalny o zastosowaniu istniejących estymatorów i identyfikowalności; nie zgłaszać jako nowy estymator. [Instrukcje](https://link.springer.com/journal/13428/submission-guidelines), [opłaty](https://link.springer.com/journal/13428/how-to-publish-with-us), sprawdzono 02.01.2027: model subskrypcyjny bez APC, APA 7, abstrakt do 250 słów, podwójna interlinia, marginesy 1 cal, numer strony u góry po prawej, dane i kod dostępne. Wymaga dostosowania layoutu, ostatecznych deklaracji i akceptacji autora; zgłoszenie przez https://mc.manuscriptcentral.com/brmic.
+    1. [Behavior Research Methods](https://link.springer.com/journal/13428/aims-and-scope) — preferowany kandydat: metody i techniki badań eksperymentalnych, praktyczna analiza komputerowo rejestrowanych zdarzeń. Artykuł oryginalny o zastosowaniu istniejących estymatorów i identyfikowalności; nie zgłaszać jako nowy estymator. [Instrukcje](https://link.springer.com/journal/13428/submission-guidelines), [opłaty](https://link.springer.com/journal/13428/how-to-publish-with-us), sprawdzono 02.01.2027: model subskrypcyjny bez APC, APA 7, abstrakt do 250 słów, podwójna interlinia, marginesy 1 cal, numer strony u góry po prawej, dane i kod dostępne. Layout przygotowano; pozostają odbiór wersji, deklaracje i wymagania archiwum; zgłoszenie przez https://mc.manuscriptcentral.com/brmic.
     2. [Psychological Methods](https://www.apa.org/pubs/journals/met/about). Alternatywa przy wykazaniu szerszego wkładu metodologicznego; nie deklarować dopasowania bez tego dowodu.
     3. [Journal of Attention Disorders](https://journals.sagepub.com/home/jad). Warunek: wkład dotyczący uwagi lub ADHD, odpowiednia populacja i zwalidowany pomiar.
 
@@ -352,6 +356,18 @@ evidence:
   stage_present: true
 history: |
   # Historia zmian MSC-ADHD-P10
+
+  ## 0.3.2 (2027-01-02)
+
+  Końcowa redakcja języka, rytmu zdań i czytelności. Dane bez zmian; 90%.
+
+  ## 0.3.1 (2027-01-02)
+
+  Pięć korekt E3.1, nowy PDF i pakiet BRM, wyniki i protokół bez zmian.
+
+  ## 0.3.0 (2027-01-02)
+
+  Rozwinięto treść i praktyczny kontekst, uzupełniono 9 cytowań, dodano tabelę scenariuszy i wykres kontrastów z archiwum, dostosowano format BRM i deklaracje. Bez nowych symulacji. 85%; odbiór niezależny oraz akceptacja przed zgłoszeniem.
 
   ## 0.2.1 (2027-01-02)
 

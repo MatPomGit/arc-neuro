@@ -17,6 +17,10 @@ FROZEN = "e212434e2070b164f79f810596ef4358a5c7d4bd"
 RESULTS = "bade7ed3888b210e6b906670d2198385a6bdcb45"
 PUBLIC_RESEARCH = "https://github.com/MatPomGit/arc-neuro/"
 PUBLIC_LINKS = {
+    "MSC-ADHD-P10": {
+        "tree/5f694c2d54c9d16b53f16774a03be7e1e1be0036/manuscripts/MSC-ADHD-P10/results",
+        "tree/5f694c2d54c9d16b53f16774a03be7e1e1be0036/manuscripts/MSC-ADHD-P10/analysis",
+    },
     "MSC-CP-P03": {
         f"tree/{FROZEN}/manuscripts/MSC-CP-P03",
         f"blob/{FROZEN}/manuscripts/MSC-CP-P03/analysis/final_run.py",
@@ -143,6 +147,19 @@ class ManuscriptTexTests(unittest.TestCase):
                 self.assertTrue(has_unapproved_repository_reference(content, paper_id))
         for other_paper in ("MSC-CP-P04", "MSC-CP-P01", "UNKNOWN"):
             self.assertTrue(has_unapproved_repository_reference(section + href(url), other_paper))
+
+    def test_adhd_p10_public_link_scope(self):
+        section = r"\section{Data and code availability}"
+        paper_id = "MSC-ADHD-P10"
+        for path in PUBLIC_LINKS[paper_id]:
+            target = PUBLIC_RESEARCH + path
+            href = r"\href{" + target + "}{archive}"
+            self.assertFalse(has_unapproved_repository_reference(section + href, paper_id))
+            for invalid in (href, section + href.replace("5f694c2d54c9d16b53f16774a03be7e1e1be0036", "main"),
+                            section + href.replace("MSC-ADHD-P10", "MSC-ADHD-P09"),
+                            section + href.replace("github.com", "example.org")):
+                self.assertTrue(has_unapproved_repository_reference(invalid, paper_id))
+            self.assertTrue(has_unapproved_repository_reference(section + href, "MSC-CP-P03"))
 
     def test_complete_manuscript_sources(self):
         catalog = json.loads((ROOT / "manuscripts/catalog.json").read_text(encoding="utf-8"))
