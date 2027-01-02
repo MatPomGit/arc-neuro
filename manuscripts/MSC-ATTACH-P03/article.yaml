@@ -39,10 +39,13 @@ study:
       sample_size: null
     outcomes:
       primary:
-        name: Przyrost R² poza próbą
+        name: Rozróżnialność struktur istniejących miar
+        unit: Korelacje latentne i oszacowania rzetelności
+        definition: Pierwotnie opublikowane struktury ISQ, RPI i miary przywiązania, z oszacowaniami korelacji między czynnikami, przedziałami niepewności oraz rzetelnością; bez narzuconego wspólnego czynnika. Estymator, wersje, kryteria i N do kwalifikacji przed zamrożeniem.
+      secondary:
+      - name: Eksploracyjna predykcja winiet poza próbą
         unit: R²
-        definition: Proponowana różnica R² poza próbą dla niezależnie kodowanych winiet po dodaniu zakwalifikowanych miar inicjowania i wpływu (ISQ, RPI-process) do modelu przywiązania i kontekstu. Estymand i próg wymagają kwalifikacji przed zamrożeniem.
-      secondary: []
+        definition: Sparowana różnica R² modelu B3 i B0 na tych samych uczestnikach zbioru oceny; wyłącznie hipotetyczne zachowania, bez potwierdzającej hipotezy predykcyjnej.
     analysis:
       methods:
       - Weryfikacja opublikowanych struktur i skoringu istniejących skal (ordinalna CFA, rzetelność i niepewność); odrębna walidacja adaptacji, jeśli potrzebna. EFA tylko przy uzasadnionej rewizji struktury.
@@ -57,7 +60,7 @@ study:
 
     **Przedmiot:** Pomiar aktywnej regulacji relacyjnej za pomocą istniejących miar inicjowania, wpływu i przywiązania.
 
-    - **Proponowany wynik główny:** Przyrost R² poza próbą dla niezależnie kodowanych winiet po dodaniu miar inicjowania i wpływu do modelu przywiązania i kontekstu. N i minimalny efekt do ponownego uzasadnienia. [Plan pomiaru](human_study/measurement_plan.md).
+    - **Proponowany wynik główny:** struktury opublikowanych miar, korelacje latentne i rzetelność z niepewnością. Przyrost R² dla winiet pozostaje eksploracyjny. N, progi i estymator wymagają kwalifikacji. [Plan pomiaru](human_study/measurement_plan.md).
     - **Zakres i odrębność:** Ocena pokrycia konstruktu i użyteczności istniejących miar; brak założenia, że konieczna jest nowa skala.
     - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
     - **Powiązane MSC:** P01 (teoria), P02 (identyfikowalność modeli), P04 (odrębna predykcja podłużna). Wyniki P02 nie walidują skal; P03 nie identyfikuje parametrów regulatora.
@@ -122,7 +125,7 @@ roadmap:
     | T03 | Po wymaganych zgodach ocenić strukturę miar i predykcję poza próbą, bez wymuszania nowego czynnika. | Raport z oszacowaniami, przedziałami, brakami i wynikami negatywnymi | T02 i zgody | BLOCKED |
     | T04 | Audyt naukowy, redakcyjny i reprodukowalność | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T03 | BLOCKED |
 
-    Następne zadanie: T02 / E1.3, decyzja o priorytecie pomiarowym lub predykcyjnym i kwalifikacja praw, polskich wersji, estymatora oraz kryterium winiet. Nie rozwijać puli 30 pozycji ani nie zamrażać dawnego N. Ocena treści nie potwierdza empirycznej równoważności. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
+    Następne zadanie: T02 / E1.3: kwalifikacja minimalnej baterii, praw, polskich wersji, estymatora oraz wykonalności rekrutacji. Wariant pomiarowy jest wybrany; predykcja winiet eksploracyjna, N=800 jedynie warunkowy scenariusz planistyczny. Jeśli pozyskanie odpowiedniej próby lub praw jest niewykonalne, odroczyć fazę empiryczną i zawęzić do przeglądu metod. Nie rozwijać puli 30 pozycji ani nie zamrażać dawnego N. Ocena treści nie potwierdza empirycznej równoważności. Rekrutacja, pomiary i publikacja wymagają odrębnych zgód.
 
     ## Wynik przeglądu 2027-01-01
 
@@ -180,6 +183,10 @@ roadmap:
     Decyzja projektowa 2026-12-13: warunkowo rozwijać własną miarę tylko przy odrębności treści od RPI-process; scenariusz 400 EFA + 400 CFA + 20 wywiadów, retest 120 z CFA; cel przyrostu R² 0,02 i granica różnicowania 0,85. [Plan pomiaru](human_study/measurement_plan.md). T02 PARTIAL; kwalifikacja ordinalna, symulacja, prawa i zgody nadal wymagane.
 
 
+    ## Decyzja projektowa 2027-01-02
+
+    Przyjęto pomiar jako cel główny; predykcję winiet zachowano eksploracyjnie. W E1.2 N=800 to najmniejszy badany wariant przechodzący robocze progi pomiaru, nie zatwierdzona liczebność; N=1600 nie gwarantuje precyzji małego efektu. T02 PARTIAL, formalne N pozostaje null. Nie uruchamiać rekrutacji, nie zatwierdzać praw ani etyki, nie zamrażać modelu. Najpierw potwierdzić dostęp do narzędzi i wykonalność; brak kwalifikacji oznacza DEFER fazy empirycznej. Projekt wniosku etycznego dostosowano do aktualnego zakresu, nadal HOLD przed złożeniem.
+
     ## Ścieżka publikacyjna do zgłoszenia
 
     **Zakres:** psychometria porównawcza. Bramka wejściowa: T04; kwalifikacja istniejących miar i ich struktur, rzetelność, niepewność oraz odrębna ocena predykcyjna. Zachować wszystkie wcześniejsze kryteria i statusy; ukończenie szkicu nie stanowi gotowości do zgłoszenia.
@@ -201,7 +208,7 @@ roadmap:
     | Table 2 | Separate sample flow/characteristics, phase exclusions, burden and missingness |
     | Table 3 | CFA of published structures and prespecified alternatives; EFA only if justified |
     | Table 4 | Reliability intervals, retest, comparator correlations and discriminant tests |
-    | Table 5 | Independent vignette criterion, coder agreement, incremental estimates and intervals |
+    | Table 5 | Optional exploratory vignette criterion, coder agreement, incremental estimates and intervals |
     | Figure 1 | Instrument qualification and independent evaluation flow |
     | Figure 2 | Published measurement structures with uncertainty and comparator overlap |
     | Figure 3 | Retest or criterion estimates with intervals and explicit measurement source |
@@ -258,3 +265,7 @@ history: |
   ## 2027-01-01: E1.2
 
   Wykonano syntetyczne symulacje liczebności, plan pomiarowy v0.4.2; decyzja o priorytecie i N, prawa, etyka, kwalifikacja estymatora oraz winiet pozostają otwarte.
+
+  ## 2027-01-02: E1.3
+
+  Wybrano pomiar jako cel główny i predykcję eksploracyjną; zaktualizowano szkic wniosku etycznego. T02 PARTIAL, N i etyka niezatwierdzone.
